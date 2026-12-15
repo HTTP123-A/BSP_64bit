@@ -3,7 +3,7 @@
 #   --compare: says which files differ from another package. --to: copies it there; user\ and boot.ini that exist there are kept. Not while somebody plays.
 import filecmp, glob, os, re, shutil, subprocess, sys, zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\', '/'); os.chdir(ROOT); sys.path.insert(0, 'tools/build')
-import toolchain
+import toolchain, assets
 from locks import SET, compiler_slot, playing
 P = 'out/package/BSP64'; FILMS = 'src/platform/films/bink64/'; opt = lambda n: sys.argv[sys.argv.index(n) + 1] if n in sys.argv else None
 def put(a, b): os.makedirs(os.path.dirname(P + '/' + b), exist_ok=True); shutil.copy2(a, P + '/' + b)
@@ -46,8 +46,16 @@ def install(to):
     if os.path.exists(to + '/HUONG_DAN.txt'): os.remove(to + '/HUONG_DAN.txt')   # the help file of older packages, now README_x64.txt
     for n in os.listdir(P):
         if n in ('user', 'boot.ini') and os.path.exists(to + '/' + n): print('kept', n); continue
-        (shutil.copytree if os.path.isdir(P + '/' + n) else shutil.copy2)(P + '/' + n, to + '/' + n)
-    print('installed in', to)
+        (shutil.copytree if os.path.isdir(P + '/' + n) else shutil.copy2)(P + '/' + n, to + '/' + n, **({'copy_function': linked} if n == 'bin' else {}))
+    print('installed in', to + (' (%d files of bin\\renderer\\analysis as hard links of assets\\)' % linked.n if linked.n else ''))
+def linked(src, dst):                                                        # bin\renderer\analysis of the game = hard links of assets\shaders, as tools/build/assets.py place makes them
+    rel = os.path.relpath(src, P).replace('/', '\\'); k = assets.kind(rel) if rel.lower().startswith('bin\\renderer\\analysis\\') else None
+    if k and os.path.isfile(os.path.join(assets.A, k)) and filecmp.cmp(src, os.path.join(assets.A, k), shallow=False):   # same bytes only
+                                                                             # (copies here would be "broken links" for assets.py check and swapped back by the next place)
+        try: os.link(os.path.join(assets.A, k), dst); linked.n += 1; return dst
+        except OSError: pass                                                 # another drive than assets\: a copy
+    return shutil.copy2(src, dst)
+linked.n = 0
 if __name__ == '__main__':
     make()
     if opt('--compare'): compare(opt('--compare'))
