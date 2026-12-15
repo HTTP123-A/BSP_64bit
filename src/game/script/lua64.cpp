@@ -1,0 +1,194 @@
+// lua64.cpp - the game's Lua 5.1.1 as one block of x64 code. Design: lua64_design.txt. Source: own\lua64 (made by make_p4.py from the proved 64-bit port).
+// The state stays in guest memory, byte for byte as the exe keeps it, so the parts that still run translated (io, os, debug, opening of the libraries, files)
+// work on the same objects. Switch in clean\replace.ini: lua64 (all rows or none).
+#include "../replace/x64/reg_common.inc"
+extern "C" {
+#include "../../runtime/crt2008/crt/crt2008_math.h"
+}
+#include <ctype.h>
+#include <errno.h>
+#include <float.h>
+#include <limits.h>
+#include <locale.h>
+#include <math.h>
+#include <stdarg.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <assert.h>
+#include <emmintrin.h>
+#undef A
+#undef M
+#undef FPUSH
+#undef FPOP
+#undef call
+#undef small
+#undef hyper
+#define P32 __ptr32 __uptr
+#define size_t unsigned int          // as in the exe: lengths in objects, sizes in byte code, limits
+#define ptrdiff_t int
+struct lua_State;
+namespace lua64 {
+using x32::Cpu; using x32::u32; using x32::m32;
+struct lua_State; struct lua_Debug;
+static int lua64_callC(lua_State* L, u32 f);
+static void lua64_callhook(lua_State* L, u32 hook, lua_Debug* ar);
+static void* lua64_alloc(u32 f, void* ud, void* p, unsigned osize, unsigned nsize);
+[[noreturn]] static void lua64_stop(const char* why) { x32::gstop(x32::cur(), "lua64: %s", why); }
+[[noreturn]] static void lua64_throw(lua_State* L, int code);
+#define LUA_CORE
+#define LUA_LIB
+#define CRT2008_NO 1
+#include "lua64/vm64_num.c"
+#include "lua64/lapi.c"
+#include "lua64/lcode.c"
+#include "lua64/ldebug.c"
+#include "lua64/ldo.c"
+#include "lua64/ldump.c"
+#include "lua64/lfunc.c"
+#include "lua64/lgc.c"
+#include "lua64/llex.c"
+#include "lua64/lmem.c"
+#include "lua64/lobject.c"
+#include "lua64/lopcodes.c"
+#include "lua64/lparser.c"
+#include "lua64/lstate.c"
+#include "lua64/lstring.c"
+#include "lua64/ltable.c"
+#include "lua64/ltm.c"
+#include "lua64/lundump.c"
+#include "lua64/lvm.c"
+#include "lua64/lzio.c"
+#include "lua64/lauxlib.c"
+#include "lua64/lbaselib.c"
+#include "lua64/lstrlib.c"
+#include "lua64/ltablib.c"
+#define CW_ (vm64_pc == 24 ? 0x7Fu : 0x27Fu)
+#define sin(x) crt2008_sin(x, CW_)
+#define cos(x) crt2008_cos(x, CW_)
+#define tan(x) crt2008_tan(x, CW_)
+#define asin(x) crt2008_asin(x, CW_)
+#define acos(x) crt2008_acos(x, CW_)
+#define atan(x) crt2008_atan(x, CW_)
+#define atan2(y, x) crt2008_atan2(y, x, CW_)
+#define exp(x) crt2008_exp(x, CW_)
+#define log(x) crt2008_log(x, CW_)
+#define log10(x) crt2008_log10(x, CW_)
+#define pow(x, y) crt2008_pow(x, y, CW_)
+#define sinh(x) crt2008_sinh(x, CW_)
+#define cosh(x) crt2008_cosh(x, CW_)
+#define tanh(x) crt2008_tanh(x, CW_)
+#define fmod(x, y) lua64_fmod(x, y)
+static double lua64_fmod(double x, double y);
+#include "lua64/lmathlib.c"
+#undef fmod
+#undef pow
+#undef exp
+#undef log
+static double lua64_fmod(double x, double y) { return x32::m8(0xBF857A) == 0xE9 && x == x && y == y && fabs(x) <= DBL_MAX && y != 0 ? ::fmod(x, y) : crt2008_fmod(x, y, CW_); }   // EXE_SPEED patch: fprem, exact
+static_assert(sizeof(TValue) == 16 && sizeof(Node) == 32 && sizeof(Table) == 32 && sizeof(TString) == 16 && sizeof(Udata) == 24 && sizeof(CallInfo) == 24 && sizeof(Proto) == 76);
+static_assert(sizeof(CClosure) == 40 && offsetof(CClosure, upvalue) == 24 && sizeof(LClosure) == 24 && sizeof(UpVal) == 32 && sizeof(LocVar) == 12);
+static_assert(sizeof(lua_State) == 0x78 && sizeof(global_State) == 0x100 && offsetof(lua_State, hookmask) == 0x36 && offsetof(lua_State, hook) == 0x40 && offsetof(lua_State, l_gt) == 0x48 && offsetof(lua_State, errorJmp) == 0x70 && offsetof(global_State, panic) == 0x58 && offsetof(global_State, totalbytes) == 0x44 && sizeof(lua_Debug) == 100);
+
+// ---- errors. The exe: longjmp, which first lets the handlers of the game frames in between run (RtlUnwind on the guest's chain). Here: the same unwind, then a
+// C++ throw of a type of its own, which takes away the x64 frames. The block that waits for it lies on the guest stack, L->errorJmp holds its address as in the exe
+struct lua_longjmp { lua_longjmp* P32 previous; int status; u32 fs, esp, ebp, ebx, esi, edi, top, df; unsigned short cw; };
+struct LuaError { lua_longjmp* to; };
+static void lua64_throw(lua_State* L, int code) {
+    Cpu& c = *x32::cur(); lua_longjmp* j = L->errorJmp; j->status = code;
+    if (m32(x32::g_fs) != j->fs) { static const u32 unwind = x32::import_address("kernel32", "RtlUnwind"); x32::gcall(c, unwind, {j->fs, 0, 0, 0}); m32(x32::g_fs) = j->fs; }
+    throw LuaError{j};
+}
+static int luaD_rawrunprotected(lua_State* L, Pfunc f, void* ud) {
+    Cpu& c = *x32::cur(); const u32 sp = c.esp; c.esp = (sp - (u32)sizeof(lua_longjmp) - 16) & ~15u; lua_longjmp* const j = x32::gp<lua_longjmp>(c.esp);
+    j->previous = L->errorJmp; j->status = 0; j->fs = m32(x32::g_fs); j->esp = sp; j->ebp = c.ebp; j->ebx = c.ebx; j->esi = c.esi; j->edi = c.edi; j->top = c.top; j->df = c.df; j->cw = c.cw; L->errorJmp = j; const int pc = vm64_pc;
+    try { f(L, ud); } catch (const LuaError& e) {
+        if (e.to != j) throw;                                              // of another Lua state further out
+        c.ebp = j->ebp; c.ebx = j->ebx; c.esi = j->esi; c.edi = j->edi; c.top = j->top; c.df = j->df; c.cw = j->cw; vm64_pc = pc;
+    }
+    const int status = j->status; L->errorJmp = j->previous; c.esp = sp; return status;
+}
+
+// ---- calls out: a C function of the game (int __fastcall f(L)), the game's memory pool
+static __forceinline void to_exe(Cpu& c, u32 va) { c.esp -= 4; m32(c.esp) = 0xA69330; x32::call(c, va); }
+typedef int (*Native)(lua_State*); struct NativeRow { u32 va; Native fn; };
+static constexpr NativeRow kNative[] = {
+#include "lua64/natives.inc"
+};
+static const u32 kLo = 0xA60870, kN = (0xA67230 - kLo) >> 4; static Native g_native[kN];
+static int lua64_callC(lua_State* L, u32 f) {
+    const u32 k = f - kLo; if (k < kN * 16 && !(k & 15) && g_native[k >> 4]) return g_native[k >> 4](L);
+    Cpu& c = *x32::cur(); c.ecx = (u32)(uintptr_t)L; to_exe(c, f); vm64_pc = c.cw & 0x300 ? 53 : 24; return (int)c.eax;
+}
+static void lua64_callhook(lua_State* L, u32 hook, lua_Debug* ar) {
+    Cpu& c = *x32::cur(); const u32 sp = c.esp; c.esp = (sp - (u32)sizeof(lua_Debug)) & ~15u; memcpy(x32::gp(c.esp), ar, sizeof(lua_Debug)); c.ecx = (u32)(uintptr_t)L; c.edx = c.esp; to_exe(c, hook); c.esp = sp;
+}
+static void* lua64_alloc(u32 f, void* ud, void* p, unsigned osize, unsigned nsize) {
+    Cpu& c = *x32::cur(); const u32 sp = c.esp;
+    if (f != 0xA6A1D0) { c.esp -= 8; m32(c.esp) = osize; m32(c.esp + 4) = nsize; c.ecx = (u32)(uintptr_t)ud; c.edx = (u32)(uintptr_t)p; to_exe(c, f); c.esp = sp; return x32::gp(c.eax); }
+    u32 n = 0; c.esp -= 8;                                                 // l_alloc: always a new block, copy, then the old one back
+    if (nsize) { m32(c.esp) = nsize; to_exe(c, 0xBD1780); n = c.eax; }
+    if (const unsigned k = osize < nsize ? osize : nsize; (int)k > 0) memcpy(x32::gp(n), p, k);
+    if (osize) { m32(c.esp) = (u32)(uintptr_t)p; m32(c.esp + 4) = osize; to_exe(c, 0xBD17A0); }
+    c.esp = sp; return x32::gp(n);
+}
+
+// ---- entries: __fastcall as the exe's Lua was compiled (first two whole numbers in ecx, edx, the rest on the stack, the callee takes it away)
+struct In { Cpu& c; int reg = 0; u32 at; template <class T> T get() {
+    if constexpr (std::is_same_v<T, double>) { const double v = *x32::gp<double>(at); at += 8; return v; }
+    else { const u32 v = reg == 0 ? c.ecx : reg == 1 ? c.edx : m32(at); if (reg++ >= 2) at += 4; if constexpr (std::is_pointer_v<T>) return (T)(uintptr_t)v; else return (T)v; } } };
+static inline void enter(const Cpu& c) { vm64_pc = c.cw & 0x300 ? 53 : 24; }
+template <class R> inline void leave(Cpu& c, R r) { if constexpr (std::is_same_v<R, double>) x64::push_st0(c, r); else if constexpr (std::is_pointer_v<R>) c.eax = (u32)(uintptr_t)r; else c.eax = (u32)r; }
+template <class F> struct Sig; template <class R, class... P> struct Sig<R(P...)> { template <auto F> static void go(Cpu& c) {
+    enter(c); In in{c, 0, c.esp + 4}; std::tuple<P...> a{in.get<P>()...};   // braces: left to right
+    if constexpr (std::is_void_v<R>) std::apply(F, a); else leave(c, std::apply(F, a)); c.esp = in.at; } };
+template <auto F> void api(Cpu& c) { Sig<std::remove_pointer_t<decltype(F)>>::template go<F>(c); }
+// a list of arguments of the exe (4-byte words, 8-byte doubles) as an x64 list
+struct Args { unsigned long long v[64]; int n = 0; Args(const char* f, u32 sp) { for (; *f; ++f) if (*f == '%') { const char t = *++f; if (!t) break; if (t == 'f') { v[n++] = *x32::gp<unsigned long long>(sp); sp += 8; } else if (strchr("sdcp", t)) { v[n++] = m32(sp); sp += 4; } if (n == 64) lua64_stop("too many arguments of lua_pushfstring"); } } va_list list() { return (va_list)v; } };
+static void pushvf(Cpu& c) { enter(c); Args a(x32::gp<char>(c.edx), m32(c.esp + 4)); leave(c, lua_pushvfstring(x32::gp<lua_State>(c.ecx), x32::gp<char>(c.edx), a.list())); c.esp += 8; }
+static void pushf(Cpu& c) { enter(c); const char* f = x32::gp<char>(m32(c.esp + 8)); Args a(f, c.esp + 12); leave(c, lua_pushvfstring(x32::gp<lua_State>(m32(c.esp + 4)), f, a.list())); c.esp += 4; }
+static void pushf_raw(Cpu& c) { enter(c); const char* f = x32::gp<char>(m32(c.esp + 8)); Args a(f, c.esp + 12); leave(c, luaO_pushvfstring(x32::gp<lua_State>(m32(c.esp + 4)), f, a.list())); c.esp += 4; }
+static void error_f(Cpu& c) { enter(c); lua_State* L = x32::gp<lua_State>(m32(c.esp + 4)); const char* f = x32::gp<char>(m32(c.esp + 8)); Args a(f, c.esp + 12); luaL_where(L, 1); lua_pushvfstring(L, f, a.list()); lua_concat(L, 2); lua_error(L); }
+struct Reader { u32 fn, ud; };
+static const char* read_exe(lua_State* L, void* ud, size_t* n) {
+    const Reader& r = *(Reader*)ud; Cpu& c = *x32::cur(); const u32 sp = c.esp; c.esp -= 8; const u32 at = c.esp + 4; m32(at) = 0; m32(c.esp) = at; c.ecx = (u32)(uintptr_t)L; c.edx = r.ud; to_exe(c, r.fn); *n = m32(at); c.esp = sp; return x32::gp<char>(c.eax);
+}
+static void load(Cpu& c) { enter(c); Reader r{c.edx, m32(c.esp + 4)}; leave(c, lua_load(x32::gp<lua_State>(c.ecx), &read_exe, &r, x32::gp<char>(m32(c.esp + 8)))); c.esp += 12; }
+static int write_exe(lua_State* L, const void* p, size_t n, void* ud) {   // the block is a host buffer or guest memory: below 4 GB or copied
+    const Reader& r = *(Reader*)ud; Cpu& c = *x32::cur(); const u32 sp = c.esp; u32 at = (u32)(uintptr_t)p; if ((uintptr_t)p >> 32) { if (n > 0x8000) lua64_stop("lua_dump: block too big"); c.esp = (c.esp - n) & ~15u; at = c.esp; memcpy(x32::gp(at), p, n); }
+    c.esp -= 8; m32(c.esp) = n; m32(c.esp + 4) = r.ud; c.ecx = (u32)(uintptr_t)L; c.edx = at; to_exe(c, r.fn); c.esp = sp; return (int)c.eax;
+}
+static void dump(Cpu& c) { enter(c); Reader r{c.edx, m32(c.esp + 4)}; leave(c, lua_dump(x32::gp<lua_State>(c.ecx), &write_exe, &r)); c.esp += 8; }
+// luaD_rawrunprotected and luaD_throw for the parts of Lua that still run translated
+static void run_exe(lua_State* L, void* ud) { const Reader& r = *(Reader*)ud; Cpu& c = *x32::cur(); c.ecx = (u32)(uintptr_t)L; c.edx = r.ud; to_exe(c, r.fn); }
+static void rawrun(Cpu& c) { enter(c); Reader r{c.edx, m32(c.esp + 4)}; c.eax = (u32)luaD_rawrunprotected(x32::gp<lua_State>(c.ecx), &run_exe, &r); c.esp += 8; }
+static void raise(Cpu& c) { enter(c); luaD_throw(x32::gp<lua_State>(c.ecx), (int)c.edx); }
+template <Native F> void lib(Cpu& c) { enter(c); c.eax = (u32)F(x32::gp<lua_State>(c.ecx)); c.esp += 4; }
+static void lib_row(Cpu& c);
+static const struct { u32 va; const char* n; x32::Fn fn; } kRows[] = {
+#define R_(va, f) {va, #f, &api<&f>},
+    R_(0xA672F0, lua_checkstack) R_(0xA67340, lua_xmove) R_(0xA67390, lua_atpanic) R_(0xA673A0, lua_newthread) R_(0xA673D0, lua_gettop) R_(0xA673E0, lua_settop) R_(0xA67430, lua_remove) R_(0xA67470, lua_insert) R_(0xA674C0, lua_replace)
+    R_(0xA67570, lua_pushvalue) R_(0xA675A0, lua_type) R_(0xA675C0, lua_typename) R_(0xA675E0, lua_iscfunction) R_(0xA67600, lua_isnumber) R_(0xA67630, lua_isstring) R_(0xA67660, lua_isuserdata) R_(0xA67680, lua_rawequal) R_(0xA676C0, lua_equal)
+    R_(0xA67720, lua_lessthan) R_(0xA67770, lua_tonumber) R_(0xA677A0, lua_tointeger) R_(0xA677E0, lua_toboolean) R_(0xA67810, lua_tolstring) R_(0xA67880, lua_objlen) R_(0xA678F0, lua_tocfunction) R_(0xA67910, lua_touserdata) R_(0xA67930, lua_tothread)
+    R_(0xA67950, lua_topointer) R_(0xA679C0, lua_pushnil) R_(0xA679D0, lua_pushnumber) R_(0xA679F0, lua_pushinteger) R_(0xA67A10, lua_pushlstring) R_(0xA67A50, lua_pushstring) R_(0xA67B20, lua_pushcclosure) R_(0xA67BC0, lua_pushboolean)
+    R_(0xA67BE0, lua_pushlightuserdata) R_(0xA67C00, lua_pushthread) R_(0xA67C20, lua_gettable) R_(0xA67C40, lua_getfield) R_(0xA67CA0, lua_rawget) R_(0xA67CD0, lua_rawgeti) R_(0xA67D10, lua_createtable) R_(0xA67D50, lua_getmetatable) R_(0xA67DA0, lua_getfenv)
+    R_(0xA67E10, lua_settable) R_(0xA67E40, lua_setfield) R_(0xA67EA0, lua_rawset) R_(0xA67F00, lua_rawseti) R_(0xA67F70, lua_setmetatable) R_(0xA68010, lua_setfenv) R_(0xA68090, lua_call) R_(0xA680E0, lua_pcall) R_(0xA681C0, lua_cpcall) R_(0xA68270, lua_status)
+    R_(0xA68280, lua_gc) R_(0xA68390, lua_error) R_(0xA683A0, lua_next) R_(0xA683D0, lua_concat) R_(0xA68460, lua_setallocf) R_(0xA68480, lua_newuserdata) R_(0xA68520, lua_getupvalue) R_(0xA685B0, lua_setupvalue) R_(0xA68950, lua_newstate) R_(0xA68A90, lua_close)
+    R_(0xA69170, lua_yield) R_(0xA69670, lua_resume) R_(0xA6AAB0, lua_sethook) R_(0xA6AAE0, lua_gethook) R_(0xA6AAF0, lua_gethookmask) R_(0xA6AB00, lua_gethookcount) R_(0xA6AB10, lua_getstack) R_(0xA6AC20, lua_getlocal) R_(0xA6AC70, lua_setlocal) R_(0xA6B840, lua_getinfo)
+    R_(0xA69850, luaL_where) R_(0xA698F0, luaL_newmetatable) R_(0xA69950, luaL_checkstack) R_(0xA69980, luaL_getmetafield) R_(0xA699E0, luaL_callmeta) R_(0xA69A60, luaL_findtable) R_(0xA69DA0, luaL_ref) R_(0xA69E40, luaL_unref) R_(0xA6A160, luaL_loadbuffer)
+    R_(0xA6A190, luaL_loadstring) R_(0xA6A290, luaL_argerror) R_(0xA6A340, luaL_typerror) R_(0xA6A3C0, luaL_checkudata) R_(0xA6A450, luaL_checktype) R_(0xA6A4B0, luaL_checkany) R_(0xA6A4E0, luaL_checklstring) R_(0xA6A540, luaL_optlstring) R_(0xA6A5A0, luaL_checknumber)
+    R_(0xA6A620, luaL_optnumber) R_(0xA6A650, luaL_checkinteger) R_(0xA6A6C0, luaL_optinteger) R_(0xA6A6F0, luaI_openlib) R_(0xA6A820, luaL_gsub) R_(0xA6AA00, luaL_register)
+    {0xA67AC0, "lua_pushvfstring", &pushvf}, {0xA67AF0, "lua_pushfstring", &pushf}, {0xA6BF60, "luaO_pushfstring", &pushf_raw}, {0xA698B0, "luaL_error", &error_f}, {0xA681F0, "lua_load", &load}, {0xA68230, "lua_dump", &dump},
+    {0xA68B80, "luaD_rawrunprotected", &rawrun}, {0xA69330, "luaD_throw", &raise},
+};
+template <size_t... I> static void libs(std::integer_sequence<size_t, I...>) { static x32::Rep* r[] = {new x32::Rep(kNative[I].va, "lua64", "library function", &lib<kNative[I].fn>)...}; for (x32::Rep* q : r) x32::rep_own(q); }
+}
+static const bool g_reg = [] {
+    for (const auto& r : lua64::kNative) lua64::g_native[(r.va - lua64::kLo) >> 4] = r.fn;
+    for (const auto& r : lua64::kRows) x32::rep_own(new x32::Rep(r.va, "lua64", r.n, r.fn));
+    lua64::libs(std::make_integer_sequence<unsigned, (unsigned)std::size(lua64::kNative)>{});
+    return true;
+}();
+extern "C" int x64_keep_lua64() { return g_reg; }

@@ -1,0 +1,8 @@
+// lượt 5 batch 14 (ports_ai_b14.h)
+AIP(0x415970, "az_cliparc_415970", RK_EAX, az_cliparc_415970)
+AIP(0x41CCD0, "az_fromscene_41CCD0", RK_EAX, az_fromscene_41ccd0)
+AIP(0x415D70, "az_endclear_415D70", RK_ST0, az_endclear_415d70)
+AIP(0x41EA30, "az_simplify_41EA30", RK_VOID, az_simplify_41ea30)
+AIP(0x421CE0, "az_tracegrid_421CE0", RK_EAX, az_tracegrid_421ce0)
+AIP(0x424D00, "az_rebuild_424D00", RK_VOID, az_rebuild_424d00)
+AIP(0x422500, "az_tangent_422500", RK_EAX, az_tangent_422500)

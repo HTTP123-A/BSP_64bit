@@ -1,0 +1,5 @@
+GUI_ROW(0x730160, "exe", fire, "Gun_Fire", void)
+GUI_ROW(0x72F830, "exe", spawnShot, "Gun_SpawnShotAndEffects", void)
+GUI_ROW(0x72BF10, "exe", createShot, "Gun_CreateProjectile", void)
+GUI_ROW(0x72C170, "exe", shootBetween, "Gun_ComputeAimForTarget", void)
+GUI_ROW(0x731AE0, "exe", readShotOrder, "GunShotCommand_ReadAndCreate", eax)

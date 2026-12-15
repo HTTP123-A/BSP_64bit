@@ -1,0 +1,62 @@
+out/
+__pycache__/
+*.log
+local.json
+# left over from the 32-bit tree, copies in MOD/agents/sub/src32
+/data/packages/
+/config/paths.json
+/exe_sites.pkl
+# game data sorted by kind, hard links of out/game files (tools/build/assets.py); only the map is tracked
+/assets/*
+!/assets/layout.tsv
+/locks/
+/tools/mod/
+
+# ---- added for the first local commit (see docs/git_scan.md) ----
+# private: machine names, IPs, ssh, owner's notes and agent prompts; backups of local settings
+/docs/mod/
+/docs/proposals/network_design.md
+/local.json.*
+!/local.json.example
+*.bak
+*.bak_*
+*.__pre_*
+*.pre_*
+# build outputs, debugger and editor files
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.exe
+*.dll
+*.map
+*.pch
+*.idb
+*.rsp
+.vs/
+.vscode/
+*.pkl
+# game data, films, sound, archives, dumps (copyrighted or large; they live in assets/, not in git)
+*.dds
+*.tga
+*.mmod
+*.glb
+*.wav
+*.fsb
+*.bik
+*.pak
+*.dmp
+*.mp4
+*.avi
+*.zip
+*.7z
+*.rar
+# runs, saves, user folders, caches, recordings
+/user/
+saves/
+logs/
+recordings/
+dumps/
+*.cache
+*.tmp

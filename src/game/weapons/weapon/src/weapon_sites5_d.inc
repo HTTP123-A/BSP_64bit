@@ -1,0 +1,5 @@
+    {199, 0x9D0F10, (void*)weapon32_torpedo_goaway_tick_9d0f10, "BotStateTorpedoGoAway_Tick"},
+    {200, 0x9D15F0, (void*)weapon32_torpedo_aim_tick_9d15f0, "BotStateTorpedoAim_Tick"},
+    {201, 0x9D2DA0, (void*)weapon32_torpedo_construct_states_9d2da0, "BotTaskTorpedo_ConstructStates"},
+    {202, 0x9D3420, (void*)weapon32_approach_torpedo_update_9d3420, "BotApproachTorpedo_Update"},
+    {203, 0x9D07B0, (void*)weapon32_torpedo_attackrun_tick_9d07b0, "BotStateTorpedoAttackRun_Tick"},

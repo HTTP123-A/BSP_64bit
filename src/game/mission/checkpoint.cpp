@@ -1,0 +1,256 @@
+// checkpoint.cpp - saved missions. The scripts hand over a table; it is kept in the global table BSP_Chk_Save under the name of the mission and written to the file
+// of the player:   BSP_Chk_Save = { mission = { __difficulty, __unlockFrom, __unlockTo, __unlockName, __playTime, what the script saved }, other missions ... }
+#include "archive.h"
+#include "profile.h"
+#include "script_value.h"
+#include "scoring.h"
+#include "storage.h"
+
+namespace mission {
+namespace {
+constexpr char kAllMissions[] = "BSP_Chk_Save";
+constexpr char kDifficulty[] = "__difficulty", kUnlockFrom[] = "__unlockFrom", kUnlockTo[] = "__unlockTo", kUnlockName[] = "__unlockName", kPlayTime[] = "__playTime";
+constexpr s32 kNothingUnlocked = -1;
+
+struct Checkpoints {
+    u32 unknown00;
+    ScriptValue saved;                                                    // the table of the script
+    u8 hasSaved, unknown19[3];
+
+    void refresh();
+    void load(const ScriptValue& to);
+    void clear();
+    void requestSave(const ScriptValue& table);
+    void save();
+    void writeAll();
+    void writeOthers();
+};
+AT(Checkpoints, hasSaved, 0x18);
+
+bool canWriteFiles() {
+    const u8* const permission = game::global<Ref<u8>>(calls::kCanSave).get();
+    return permission[0x120] != 0;
+}
+bool storageWorks() { return storage().result != Storage::kFailed; }
+
+// ---- from one table into another one, which may belong to another state. Functions and game objects cannot be saved
+void copyPair(ScriptValue& to, const ScriptValue& key, const ScriptValue& value) {
+    const ScriptKey name = key.key();
+    switch (value.type()) {
+    case ScriptValue::kYesNo: to.set(name, value.yesNo()); break;
+    case ScriptValue::kNumber: to.set(name, value.number()); break;
+    case ScriptValue::kText: to.set(name, value.text()); break;
+    case ScriptValue::kTable: {
+        to.setEmptyTable(name);
+        ScriptValue table(to, name);
+        value.forEach([&table](const ScriptValue& k, const ScriptValue& v) { copyPair(table, k, v); });
+        break;
+    }
+    default: break;
+    }
+}
+void copyPairs(ScriptValue& to, const ScriptValue& from) {
+    from.forEach([&to](const ScriptValue& key, const ScriptValue& value) { copyPair(to, key, value); });
+}
+
+// ---- into the file
+void writePair(const Archive& archive, const ScriptValue& key, const ScriptValue& value) {
+    const Archive::Key name = key.is(ScriptValue::kText) ? Archive::Key(key.text()) : Archive::Key(key.is(ScriptValue::kNumber) ? static_cast<s32>(key.number()) : 0);
+    switch (value.type()) {
+    case ScriptValue::kYesNo: archive.write(name, value.yesNo()); break;
+    case ScriptValue::kNumber: {
+        constexpr float kEndOfWhole = 2147483648.0f;
+        const float number = value.number();
+        if (std::floor(number) == number && std::fabs(number) < kEndOfWhole) archive.write(name, static_cast<s32>(number));
+        else archive.write(name, number);
+        break;
+    }
+    case ScriptValue::kText: archive.writeText(name, value.text()); break;
+    case ScriptValue::kTable: {
+        const ArchivePart part(archive, name);
+        value.forEach([&archive](const ScriptValue& k, const ScriptValue& v) { writePair(archive, k, v); });
+        break;
+    }
+    default: break;
+    }
+}
+void writePairs(const Archive& archive, const ScriptValue& from) {
+    from.forEach([&archive](const ScriptValue& key, const ScriptValue& value) { writePair(archive, key, value); });
+}
+void writeOtherMissions(const Archive& archive) {
+    const ScriptValue all(ScriptGlobals(), kAllMissions);
+    if (!all.is(ScriptValue::kTable)) return;
+    all.forEach([&archive](const ScriptValue& key, const ScriptValue& value) {
+        const bool isThisOne = value.is(ScriptValue::kTable) && key.is(ScriptValue::kText) && game::compareNames(key.text(), theGame().mission.text()) == 0;
+        if (!isThisOne) writePair(archive, key, value);
+    });
+}
+
+// ---- what the player unlocked: the list of classes has another class in one of its places
+struct UnitClasses {
+    u32 unknown00, unknown04;
+    s32 count;
+    u32 unknown0C;
+    s32 places[1];
+};
+struct UnitClassName { u8 unknown00[0x54]; Ref<char> nameKey; };
+void findUnlock(Checkpoint& checkpoint) {
+    const auto* classes = call<const UnitClasses*>(calls::kUnitClasses, 0);
+    s32 place = 0;
+    while (place < classes->count && classes->places[place] == place) ++place;
+    if (place >= classes->count) return;
+    checkpoint.unlockFrom = place;
+    checkpoint.unlockTo = classes->places[place];
+    const auto* unitClass = game::callRegisters<const UnitClassName*>(calls::kUnitClass, checkpoint.unlockTo, 1);
+
+    struct WideText { s32 length; Ref<u16> characters; } wide{};
+    const OwnedString key(unitClass ? unitClass->nameKey.get() : "globals.unknown");
+    call(calls::kTranslate, game::global<Ref<void>>(calls::kTranslator).get(), {&wide, &key});
+    std::string name;                                                     // the file has no letters above 255: the game keeps the lower half, too
+    for (s32 i = 0; i < wide.length; ++i) name += static_cast<char>(wide.characters.get()[i]);
+    checkpoint.unlockName.assign(name.c_str());
+    if (wide.characters) game::poolRelease(wide.characters.get(), static_cast<u32>(wide.length) * 2 + 2);
+}
+struct OwnedCheckpoint : Checkpoint {
+    OwnedCheckpoint() : Checkpoint{0, kNothingUnlocked, kNothingUnlocked, {}} {}
+    ~OwnedCheckpoint() { unlockName.destroy(); }
+    OwnedCheckpoint(const OwnedCheckpoint&) = delete;
+    OwnedCheckpoint& operator=(const OwnedCheckpoint&) = delete;
+};
+}  // namespace
+
+// reads the file of the player into the scripts and the list of the profile
+void Checkpoints::refresh() {
+    ScriptGlobals().setEmptyTable(ScriptKey(kAllMissions));
+    ScriptValue all(ScriptGlobals(), kAllMissions);
+    Profile& player = profile();
+    if (!player.hasSaveName() || !storage().hasFile(player.saveName, Storage::kCheckpoint)) return;
+    storage().forgetFile();
+    storage().read(player.saveName, Storage::kCheckpoint, calls::kNoContinuation);
+
+    const ScriptValue file(ScriptGlobals(storage().scripts), kAllMissions);
+    if (!file.is(ScriptValue::kTable)) return;
+    file.forEach([&](const ScriptValue& key, const ScriptValue& value) {
+        copyPair(all, key, value);
+        if (!value.is(ScriptValue::kTable)) return;
+        OwnedCheckpoint checkpoint;
+        checkpoint.difficulty = ScriptValue(value, kDifficulty).wholeOr(0);
+        checkpoint.unlockFrom = ScriptValue(value, kUnlockFrom).wholeOr(kNothingUnlocked);
+        checkpoint.unlockTo = ScriptValue(value, kUnlockTo).wholeOr(kNothingUnlocked);
+        checkpoint.unlockName.assign(ScriptValue(value, kUnlockName).textOr(""));
+        player.setCheckpoint(OwnedString(key.text()), checkpoint);
+    });
+}
+// answers the saved table of this mission to a script, or nil
+void Checkpoints::load(const ScriptValue& to) {
+    const ScriptValue all(ScriptGlobals(), kAllMissions);
+    const ScriptValue saved(all, theGame().mission.text());
+    if (!saved.is(ScriptValue::kTable)) {
+        call(calls::kPushNil, &to);
+        return;
+    }
+    scoring().playTime = ScriptValue(saved, kPlayTime).numberOr(0);
+    ScriptValue table;
+    call(calls::kNewTable, &to, {&table});
+    copyPairs(table, saved);
+}
+// forgets the checkpoint of this mission, also in the file
+void Checkpoints::clear() {
+    ScriptValue all(ScriptGlobals(), kAllMissions);
+    all.setNil(theGame().mission.text());
+    Profile& player = profile();
+    player.eraseCheckpoint(theGame().mission);
+    if (!player.hasSaveName() || storage().result != 0 || !storage().hasFile(player.saveName, Storage::kCheckpoint)) return;
+    storage().write(player.saveName, Storage::kCheckpoint, calls::kWriteOthers);
+}
+
+void Checkpoints::requestSave(const ScriptValue& table) {
+    saved.become(table);
+    hasSaved = 1;
+    if (canWriteFiles()) storage().write(profile().saveName, Storage::kCheckpoint, calls::kSaveNow);
+    else save();                                                          // for this run of the game only
+}
+void Checkpoints::save() {
+    const String& mission = theGame().mission;
+    OwnedCheckpoint checkpoint;
+    checkpoint.difficulty = profile().difficulty;
+    findUnlock(checkpoint);
+    const float playTime = scoring().playTime;
+    {
+        ScriptValue all(ScriptGlobals(), kAllMissions);
+        const ScriptKey name(mission.text());
+        all.setEmptyTable(name);
+        ScriptValue table(all, name);
+        table.set(ScriptKey(kDifficulty), static_cast<float>(checkpoint.difficulty));
+        table.set(ScriptKey(kUnlockFrom), static_cast<float>(checkpoint.unlockFrom));
+        table.set(ScriptKey(kUnlockTo), static_cast<float>(checkpoint.unlockTo));
+        table.set(ScriptKey(kUnlockName), checkpoint.unlockName.text());
+        table.set(ScriptKey(kPlayTime), playTime);
+        copyPairs(table, saved);
+    }
+    profile().setCheckpoint(mission, checkpoint);
+    if (!canWriteFiles() || !storageWorks()) return;
+
+    const FileWriter writer;
+    {
+        const Archive& archive = writer.archive();
+        const ArchivePart all(archive, kAllMissions);
+        {
+            const ArchivePart part(archive, mission);
+            archive.write(kDifficulty, checkpoint.difficulty);
+            archive.write(kUnlockFrom, checkpoint.unlockFrom);
+            archive.write(kUnlockTo, checkpoint.unlockTo);
+            archive.write(kUnlockName, checkpoint.unlockName);
+            archive.write(kPlayTime, playTime);
+            writePairs(archive, saved);
+        }
+        if (hasSaved) writeOtherMissions(archive);
+    }
+    Storage::afterwards(calls::kNoContinuation);
+}
+void Checkpoints::writeAll() {
+    if (!canWriteFiles() || !storageWorks()) return;
+    const FileWriter writer;
+    {
+        const ArchivePart part(writer.archive(), kAllMissions);
+        const ScriptValue all(ScriptGlobals(), kAllMissions);
+        if (all.is(ScriptValue::kTable)) writePairs(writer.archive(), all);
+    }
+    Storage::afterwards(calls::kNoContinuation);
+}
+void Checkpoints::writeOthers() {
+    if (!storageWorks()) return;
+    const FileWriter writer;
+    {
+        const ArchivePart part(writer.archive(), kAllMissions);
+        writeOtherMissions(writer.archive());
+    }
+    Storage::afterwards(calls::kNoContinuation);
+}
+
+namespace {
+Checkpoints* checkpoints() { return call<Checkpoints*>(calls::kCheckpoints, 0); }
+void saveNow() { checkpoints()->save(); }                                 // called by the storage
+void writeOthersNow() { checkpoints()->writeOthers(); }
+void copyPairFor(void*, ScriptValue* to, const ScriptValue* key, const ScriptValue* value) { copyPair(*to, *key, *value); }
+void writePairFor(void*, const Archive* archive, const ScriptValue* key, const ScriptValue* value) { writePair(*archive, *key, *value); }
+void load(Checkpoints* all, const ScriptValue* to) { all->load(*to); }
+void requestSave(Checkpoints* all, const ScriptValue* table) { all->requestSave(*table); }
+
+x32::Rep rows[] = {
+    {0x4374F0, "mission_checkpoint", "Checkpoints::refresh", GAME_METHOD(&Checkpoints::refresh)},
+    {0x4379C0, "mission_checkpoint", "Checkpoints::load", GAME_MEMBER(load)},
+    {0x437C70, "mission_checkpoint", "Checkpoints::clear", GAME_METHOD(&Checkpoints::clear)},
+    {0x438A00, "mission_checkpoint", "Checkpoints::requestSave", GAME_MEMBER(requestSave)},
+    {0x438020, "mission_checkpoint", "Checkpoints::save", GAME_METHOD(&Checkpoints::save)},
+    {0x435F40, "mission_checkpoint", "Checkpoints::writeAll", GAME_METHOD(&Checkpoints::writeAll)},
+    {0x437250, "mission_checkpoint", "Checkpoints::writeOthers", GAME_METHOD(&Checkpoints::writeOthers)},
+    {0x4389F0, "mission_checkpoint", "saveNow", GAME_STDCALL(saveNow)},
+    {0x437C60, "mission_checkpoint", "writeOthersNow", GAME_STDCALL(writeOthersNow)},
+    {0x436C50, "mission_checkpoint", "copyPair (file)", GAME_MEMBER(copyPairFor)},
+    {0x436730, "mission_checkpoint", "copyPair (script)", GAME_MEMBER(copyPairFor)},
+    {0x435D30, "mission_checkpoint", "writePair", GAME_MEMBER(writePairFor)},
+};
+const bool installed = game::install(rows);
+}  // namespace
+}  // namespace mission

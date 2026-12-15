@@ -1,0 +1,245 @@
+// slod_env.h - Env for the scene/LOD/visibility port (port_scene_lod_1211, 11/12/2026). CHUA THU trong game.
+//
+// Same model as MOD\migrate\guns\include\guns_env.h (B5), own namespace `slod` so it can be linked into bsp_ultra.dll
+// next to guns/camera/particles without sharing inline/template symbols (camshadow.cpp note, 08/12).
+// Every ported function is template<class E> over an Env that reads/writes exe memory by 32-bit ADDRESS (u32), never a
+// C++ pointer, so the SAME source runs:
+//   (a) in bsp_ultra.dll x86 (Game32Env: address = real pointer, unported children called through asm),
+//   (b) in the x64/x86 harness (HarnessEnv: flat regions handed in by Python + callback that logs child calls),
+//   (c) later in native64 on a Legacy32 image (MIGRATE_MAP section 11: no pointer crosses the 32/64 boundary).
+// Unported children: e.call(target, ecx, args, n, kind, edx, edi). args in MEMORY order (args[0] = [esp] at the call).
+// Differences from guns_env.h: call() also sets EDI (0xAE05E0 Aabb_ClassifyPlaneSet takes EDI), x87 copy helper.
+// Float rules: every x87 op is one rounded float op (PC24) or one double op (PC53, template R = double), written step
+// by step in exe order; build /fp:precise, x86 /arch:SSE2, no FMA.
+#pragma once
+#include "../../../core/argchk/bsp_argchk.h"
+#if defined(BSP_X86)
+#include "../../../core/x32common/include/dcall.h"   // claude2 direct_calls_1312
+#endif
+#include <cstdint>
+#include <cstring>
+#include <cmath>
+#include <initializer_list>
+
+namespace slod {
+
+using u8 = uint8_t;
+using u16 = uint16_t;
+using u32 = uint32_t;
+using i32 = int32_t;
+
+enum : int { RET_VOID = 0, RET_EAX = 1, RET_ST0 = 2 };
+
+struct CallRet {
+    u32 eax;
+    double st0;   // raw ST0 (PC53: 53-bit value left in the register)
+    u32 edx = 0;
+};
+
+// x87 precision of the calling thread: device thread CW 007F (PC24), workers CW 027F (PC53).
+enum : int { PC24 = 0, PC53 = 1 };
+inline int& pc_mode() { static thread_local int m = PC24; return m; }
+struct PcScope {
+    int old;
+    explicit PcScope(int m) : old(pc_mode()) { pc_mode() = m; }
+    ~PcScope() { pc_mode() = old; }
+};
+#if defined(BSP_X86)
+inline unsigned pc_bits_now() {
+    unsigned short cw = 0;
+    cw = x32::asm_cw();
+
+
+    return (cw >> 8) & 3u;
+}
+#endif
+
+inline float fbits(u32 b) { float f; std::memcpy(&f, &b, 4); return f; }
+inline u32 bitsf(float f) { u32 b; std::memcpy(&b, &f, 4); return b; }
+inline bool is_nan_bits(u32 b) { return (b & 0x7F800000u) == 0x7F800000u && (b & 0x007FFFFFu) != 0; }
+// FLD dword + FSTP dword copy: exact except a signalling NaN comes out quiet (x87 sets mantissa bit 22).
+inline u32 x87copy(u32 b) { return is_nan_bits(b) ? (b | 0x00400000u) : b; }
+
+// R = float (PC24: each x87 op rounds to 24 bits) or double (PC53). st(R) = FSTP dword of a register value.
+template <class R> inline float st(R v) { return (float)v; }
+
+// ------------------------------------------------------------------ HarnessEnv (x64 / x86, test)
+struct SlodRegion {
+    u32 base;
+    u32 size;
+    u8* ptr;
+};
+
+typedef u32 (*slod_hook_fn)(void* user, u32 target, u32 ecx, const u32* args, int nargs, int kind, double* st0);
+
+// Layout = GunsHarnessCtx + edi (harness/slodemu.py mirrors it).
+struct SlodHarnessCtx {
+    SlodRegion reg[6];
+    int nreg;
+    u32 local_base;
+    u32 local_size;
+    u32 local_next;
+    slod_hook_fn hook;
+    void* user;
+    u32 fault;
+    u32 fault_addr;
+    u32 edx;
+    u32 edi;
+};
+
+struct HarnessEnv {
+    SlodHarnessCtx* c;
+
+    u8* at(u32 a, u32 n) {
+        for (int i = 0; i < c->nreg; ++i) {
+            const SlodRegion& r = c->reg[i];
+            if (a >= r.base && (uint64_t)a + n <= (uint64_t)r.base + r.size) return r.ptr + (a - r.base);
+        }
+        if (!c->fault) { c->fault = 1; c->fault_addr = a; }
+        return nullptr;
+    }
+    u8 r8(u32 a) { u8* p = at(a, 1); return p ? *p : 0; }
+    u16 r16(u32 a) { u8* p = at(a, 2); u16 v = 0; if (p) std::memcpy(&v, p, 2); return v; }
+    u32 r32(u32 a) { u8* p = at(a, 4); u32 v = 0; if (p) std::memcpy(&v, p, 4); return v; }
+    float rf(u32 a) { return fbits(r32(a)); }
+    void w8(u32 a, u8 v) { u8* p = at(a, 1); if (p) *p = v; }
+    void w16(u32 a, u16 v) { u8* p = at(a, 2); if (p) std::memcpy(p, &v, 2); }
+    void w32(u32 a, u32 v) { u8* p = at(a, 4); if (p) std::memcpy(p, &v, 4); }
+    void wf(u32 a, float v) { w32(a, bitsf(v)); }
+
+    u32 local_mark() { return c->local_next; }
+    void local_release(u32 m) { c->local_next = m; }
+    u32 local(u32 n) {
+        u32 a = c->local_next;
+        c->local_next += (n + 15u) & ~15u;
+        if (c->local_next > c->local_base + c->local_size) { c->fault = 2; c->fault_addr = a; }
+        return a;
+    }
+
+    CallRet call(u32 target, u32 ecx, const u32* args, int n, int kind, u32 edx = 0, u32 edi = 0) {
+        CallRet r{0, 0.0};
+        double s = 0.0;
+        c->edx = edx;
+        c->edi = edi;
+        r.eax = c->hook ? c->hook(c->user, target, ecx, args, n, kind, &s) : 0;
+        r.st0 = s;
+        return r;
+    }
+};
+
+// ------------------------------------------------------------------ Game32Env (x86 only, inside the DLL)
+#if defined(BSP_X86)
+template <u32 kLocal>
+struct Game32EnvT {
+    u8 r8(u32 a) { return *reinterpret_cast<volatile u8*>(a); }
+    u16 r16(u32 a) { return *reinterpret_cast<volatile u16*>(a); }
+    u32 r32(u32 a) { return *reinterpret_cast<volatile u32*>(a); }
+    float rf(u32 a) { return *reinterpret_cast<volatile float*>(a); }
+    void w8(u32 a, u8 v) { *reinterpret_cast<volatile u8*>(a) = v; }
+    void w16(u32 a, u16 v) { *reinterpret_cast<volatile u16*>(a) = v; }
+    void w32(u32 a, u32 v) { *reinterpret_cast<volatile u32*>(a) = v; }
+    void wf(u32 a, float v) { *reinterpret_cast<volatile float*>(a) = v; }
+
+    // locals: buffer inside this Env object (the Env lives on the C++ stack of the entry -> re-entrant and per thread)
+    alignas(16) u8 buf[kLocal];
+    u32 next = 0;
+    u32 local_mark() { return next; }
+    void local_release(u32 m) { next = m; }
+    u32 local(u32 n) { u32 a = (u32)(uintptr_t)(buf + next); next += (n + 15u) & ~15u; return a; }
+
+    // Push args (reverse), set ECX/EDX/EDI, call, restore ESP (works for callee-pop and caller-pop), keep XMM0-7
+    // (guns_env.h FIX HARPOON 10/12: MSVC keeps live values in XMM across an __asm call).
+    CallRet call(u32 target, u32 ecx_, const u32* args, int n, int kind, u32 edx_ = 0, u32 edi_ = 0) {
+#if DCALL_ENABLE   // claude2 direct_calls_1312 (dcall.h), [direct_calls] default 0
+        if (dcall_on) {   // converted callee run directly (no exe address / E9 / bridge); same eax, edx, ST0 qword, popped bytes
+            dcall::Res d_;
+            if (dcall::Try(dcall::M_SCENE_LOD, target, ecx_, edx_, target, 0u, 0u, edi_, args, n, kind, 0u, edi_ ? 1 : 0, d_)) {
+                BSP_ARGCHK(target, ecx_, n, (int32_t)(4 * n) - (int32_t)d_.pop);
+                CallRet r{d_.eax, kind == RET_ST0 ? d_.st0 : 0.0, d_.edx};
+                return r;
+            }
+        }
+#endif
+        u32 eax_ = 0, edxr_ = 0;
+        double st0v = 0.0;
+        int32_t argleft_ = 0;   // bytes of arguments left on the stack (bsp_argchk.h)
+        x32::asm_call(target, ecx_, edx_, x32::Regs{target, 0, 0, edi_}, args, n, kind, eax_, edxr_, st0v, argleft_);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        BSP_ARGCHK(target, ecx_, n, argleft_);
+        CallRet r{eax_, st0v, edxr_};
+        return r;
+    }
+};
+using Game32Env = Game32EnvT<512>;
+using Game32EnvLua = Game32EnvT<0x600>;   // Lua bindings: LuaStateOwner local of 4C8h bytes
+#endif
+
+// ------------------------------------------------------------------ helpers
+template <class E>
+inline u32 call_v(E& e, u32 target, u32 ecx, std::initializer_list<u32> a) {
+    return e.call(target, ecx, a.begin(), (int)a.size(), RET_VOID).eax;
+}
+template <class E>
+inline u32 call_i(E& e, u32 target, u32 ecx, std::initializer_list<u32> a) {
+    return e.call(target, ecx, a.begin(), (int)a.size(), RET_EAX).eax;
+}
+template <class E>
+inline double call_d(E& e, u32 target, u32 ecx, std::initializer_list<u32> a) {
+    return e.call(target, ecx, a.begin(), (int)a.size(), RET_ST0).st0;
+}
+template <class E>
+inline u32 vfn(E& e, u32 obj, u32 off) { return e.r32(e.r32(obj) + off); }
+
+// _invalid_parameter_noinfo (checked iterators): never returns in the game; called through the exe like the original.
+constexpr u32 kInvalidParam = 0xBF6713;
+template <class E>
+inline void invalid_param(E& e) { call_v(e, kInvalidParam, 0, {}); }
+
+}  // namespace slod

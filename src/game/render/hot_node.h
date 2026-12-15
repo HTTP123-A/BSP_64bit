@@ -1,0 +1,103 @@
+// hot_node.h - matrices, spheres and the nodes of the game's scene tree. Row vectors: point * matrix, the place of a thing is row 3.
+#pragma once
+#include "../replace/hot.h"
+
+namespace hot {
+struct Matrix { float row[4][4]; };
+struct Sphere { Vec3 centre; float radius; };
+struct Plane { Vec3 normal; float distance, unknown10; };
+struct PlaneSet { Plane planes[16]; s32 count; };
+AT(PlaneSet, count, 0x140);
+
+enum NodeFlags : u32 { kWorldReady = 2, kInverseReady = 8 };
+struct Node {
+    u32 table;
+    u8 unknown04[4];
+    Sphere bounds;
+    u8 unknown18[0x18];
+    Ref<Node> parent, firstChild;
+    u32 unknown38;
+    Ref<Node> next;
+    u8 unknown40[8];
+    u32 views;                                                            // bit set of the views it is drawn in
+    float screenScale;                                                    // of a camera
+    float shadowDistance;
+    u8 unknown54[8];
+    u32 flags;
+    Matrix inverseWorld;                                                  // of a camera: the view
+    u32 sizeFromParent;
+    u8 unknownA4[8];
+    float opacity;
+    Matrix local, world;
+    u8 unknown130[8];
+    u32 boundsState;
+    Sphere worldBounds;
+    const Vec3& place() const { return *reinterpret_cast<const Vec3*>(world.row[3]); }
+};
+AT(Node, bounds, 0x08); AT(Node, parent, 0x30); AT(Node, next, 0x3C); AT(Node, views, 0x48); AT(Node, shadowDistance, 0x50); AT(Node, flags, 0x5C);
+AT(Node, sizeFromParent, 0xA0); AT(Node, opacity, 0xAC); AT(Node, world, 0xF0); AT(Node, boundsState, 0x138); AT(Node, worldBounds, 0x13C);
+
+// ---- matrices
+struct Rows { __m128 r[4]; };
+inline Rows load(const Matrix& m) { return {_mm_loadu_ps(m.row[0]), _mm_loadu_ps(m.row[1]), _mm_loadu_ps(m.row[2]), _mm_loadu_ps(m.row[3])}; }
+inline void store(Matrix& m, const Rows& from) { for (int i = 0; i < 4; ++i) _mm_storeu_ps(m.row[i], from.r[i]); }
+template <int LANE> __m128 lane(__m128 v) { return _mm_shuffle_ps(v, v, LANE * 0x55); }
+inline __m128 turn(__m128 v, const Rows& m) {
+    return _mm_add_ps(_mm_add_ps(_mm_mul_ps(lane<0>(v), m.r[0]), _mm_mul_ps(lane<1>(v), m.r[1])), _mm_mul_ps(lane<2>(v), m.r[2]));
+}
+inline __m128 firstThree(__m128 v) { return _mm_and_ps(v, _mm_castsi128_ps(_mm_setr_epi32(-1, -1, -1, 0))); }
+
+// for matrices whose last column is 0 0 0 1
+inline void composeAffine(Matrix& out, const Matrix& local, const Matrix& parent) {
+    const Rows a = load(local), b = load(parent);
+    Rows result;
+    for (int i = 0; i < 3; ++i) result.r[i] = firstThree(turn(a.r[i], b));
+    const __m128 place = firstThree(_mm_add_ps(turn(a.r[3], b), b.r[3]));
+    result.r[3] = _mm_or_ps(place, _mm_setr_ps(0.0f, 0.0f, 0.0f, 1.0f));
+    store(out, result);
+}
+inline float longestRowSquared(const Matrix& m) {
+    float longest = 0.0f;
+    for (int i = 0; i < 3; ++i) {
+        const __m128 row = _mm_loadu_ps(m.row[i]);
+        const float square = dot3(row, row);
+        if (square > longest) longest = square;
+    }
+    return longest;
+}
+inline __m128 transformPoint(const Vec3& point, const Matrix& m) {
+    const Rows rows = load(m);
+    return _mm_add_ps(turn(load3(&point), rows), rows.r[3]);
+}
+inline float depthOf(const Vec3& p, const Matrix& m) { return p.x * m.row[0][2] + p.y * m.row[1][2] + p.z * m.row[2][2] + m.row[3][2]; }
+inline Sphere transformSphere(const Sphere& from, const Matrix& m) {
+    Sphere out;
+    _mm_storeu_ps(&out.centre.x, transformPoint(from.centre, m));
+    out.radius = from.radius * std::sqrt(longestRowSquared(m));
+    return out;
+}
+
+// ---- nodes
+inline void refreshWorld(Node& node) {
+    if (node.flags & kWorldReady) return;
+    if (node.parent) {
+        refreshWorld(*node.parent.get());
+        composeAffine(node.world, node.local, node.parent->world);
+    } else {
+        store(node.world, load(node.local));
+    }
+    node.flags |= kWorldReady;
+}
+
+// ---- view volume
+constexpr u32 kOutside = 0xAAA;                                           // else two bits a plane: 1 = wholly on the inner side
+inline u32 classify(const PlaneSet& set, const Sphere& sphere, u32 sides = 0) {
+    const __m128 centre = load3(&sphere.centre);
+    for (s32 i = 0; i < set.count; ++i) {
+        const float distance = dot3(load3(&set.planes[i].normal), centre) - set.planes[i].distance;
+        if (distance < -sphere.radius) return kOutside;
+        if (distance > sphere.radius) sides |= 1u << ((2 * i) & 31);
+    }
+    return sides;
+}
+}  // namespace hot

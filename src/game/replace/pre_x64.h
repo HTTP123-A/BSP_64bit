@@ -1,0 +1,48 @@
+// pre_x64.h - first include of every ported module file: system headers with the true compiler macros, then the 32-bit branch of our own sources.
+#pragma once
+#define NOMINMAX
+#if defined(_WIN32)
+#include <intrin.h>
+#else
+#include <immintrin.h>
+#endif
+#include <algorithm>
+#include <array>
+#include <atomic>
+#include <cmath>
+#include <cstdarg>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <functional>
+#include <initializer_list>
+#include <map>
+#include <memory>
+#include <mutex>
+#include <string>
+#include <tuple>
+#include <type_traits>
+#include <unordered_map>
+#include <span>
+#include <utility>
+#include <vector>
+#include "entry.h"
+#include "guestfn.h"
+#undef A
+#undef AP
+#undef AF
+#undef RET32
+#undef RET64
+#undef IMP
+#undef REPLACE
+#undef ST
+#undef RET
+#undef LD_
+#undef SV_
+#undef REGS_
+#define BSP_X86 600      // port.py writes BSP_X86 for _M_IX86 in our sources: their 32-bit branch is the one we want, windows.h keeps its own
+// an asm block port.py could not translate: compiles, stops the program when reached (list: out_asm_open.json)
+#define X64_ASM_OPEN(w) (x32::gstop(x32::cur(), "asm without translation: " w))
+// __declspec(naked) does not exist in x64: an ordinary function that stops when reached; port.py still sees the word and gives it no adapter row
+#define naked noinline, deprecated("naked")

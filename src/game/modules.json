@@ -1,0 +1,1559 @@
+{
+ "app_core": {
+  "source": "src/game/core/app_core/src/appc_game32.cpp",
+  "tables": [
+   "appc32_sites"
+  ],
+  "include": [
+   "src/game/core/app_core/include",
+   "src/game/core/app_core/src",
+   "src/game/features",
+   "src/shared/ipc",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/shared/n3"
+  ]
+ },
+ "audio_port": {
+  "source": "src/game/core/audio_port/src/aup_game32.cpp",
+  "tables": [
+   "aup32_sites"
+  ],
+  "include": [
+   "src/game/core/audio_port/include",
+   "src/game/core/audio_port/src",
+   "src/game/features",
+   "src/shared/ipc",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/shared/n3"
+  ]
+ },
+ "game_world": {
+  "source": "src/game/world/game_world/src/gw_game32.cpp",
+  "tables": [
+   "gw32_sites"
+  ],
+  "extra": [
+   "src/game/world/fast_lists/src/fast_lists.cpp",
+   "src/game/world/game_world/src/gw_spatial_fast.cpp"
+  ],
+  "include": [
+   "src/game/world/game_world/include",
+   "src/game/world/game_world/src",
+   "src/game/features",
+   "src/shared/ipc",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/shared/n3"
+  ]
+ },
+ "mission_rules": {
+  "source": "src/game/mission/mission_rules/src/mr_game32.cpp",
+  "tables": [
+   "mr32_sites"
+  ],
+  "include": [
+   "src/game/mission/mission_rules/include",
+   "src/game/mission/mission_rules/src",
+   "src/game/features",
+   "src/shared/ipc",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/shared/n3"
+  ]
+ },
+ "platform_core": {
+  "source": "src/game/core/platform_core/src/pcore_game32.cpp",
+  "tables": [
+   "pcore32_sites"
+  ],
+  "include": [
+   "src/game/core/platform_core/include",
+   "src/game/core/platform_core/src",
+   "src/game/features",
+   "src/shared/ipc",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/shared/n3",
+   "src/game/core/app_core/src",
+   "src/game/core/app_core/include"
+  ]
+ },
+ "scene_data": {
+  "source": "src/game/world/scene_data/src/scd_game32.cpp",
+  "tables": [
+   "scd32_sites"
+  ],
+  "include": [
+   "src/game/world/scene_data/include",
+   "src/game/world/scene_data/src",
+   "src/game/features",
+   "src/shared/ipc",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/shared/n3"
+  ]
+ },
+ "scene_lod": {
+  "source": "src/game/render/scene_lod/src/slod_game32.cpp",
+  "tables": [
+   "slod32_sites"
+  ],
+  "extra": [
+   "src/shared/n3/n3_scene_cull.cpp"
+  ],
+  "include": [
+   "src/game/render/scene_lod/include",
+   "src/game/render/scene_lod/src",
+   "src/game/features",
+   "src/shared/ipc",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/shared/n3"
+  ]
+ },
+ "unit_entity": {
+  "source": "src/game/units/unit_entity/src/ue_game32.cpp",
+  "tables": [
+   "ue32_sites"
+  ],
+  "include": [
+   "src/game/units/unit_entity/include",
+   "src/game/units/unit_entity/src",
+   "src/game/features",
+   "src/shared/ipc",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/shared/n3"
+  ]
+ },
+ "vfs_asset": {
+  "source": "src/game/core/vfs_asset/src/vfsa_game32.cpp",
+  "tables": [
+   "vfsa32_sites"
+  ],
+  "include": [
+   "src/game/core/vfs_asset/include",
+   "src/game/core/vfs_asset/src",
+   "src/game/features",
+   "src/shared/ipc",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/shared/n3"
+  ]
+ },
+ "world_geo": {
+  "source": "src/game/world/world_geo/src/wgeo_game32.cpp",
+  "tables": [
+   "wgeo32_sites"
+  ],
+  "include": [
+   "src/game/world/world_geo/include",
+   "src/game/world/world_geo/src",
+   "src/game/features",
+   "src/shared/ipc",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/shared/n3"
+  ]
+ },
+ "weapon": {
+  "source": "src/game/weapons/weapon/src/weapon_game32.cpp",
+  "tables": [],
+  "row": "s.addr, s.entry, -1, s.name",
+  "extra": [
+   "src/game/features/weapon_install.cpp",
+   "src/game/features/lift_lab.cpp"
+  ],
+  "include": [
+   "src/game/weapons/weapon/include",
+   "src/game/weapons/weapon/src",
+   "src/game/weapons/guns/include",
+   "src/game/weapons/guns/src",
+   "src/game/weapons/guns/fast",
+   "src/game/features",
+   "src/shared/ipc",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/shared/n3"
+  ]
+ },
+ "guns": {
+  "source": "src/game/weapons/guns/src/guns_game32.cpp",
+  "tables": [],
+  "row": "s.addr, s.entry, -1, s.name",
+  "extra": [
+   "src/game/features/guns.cpp",
+   "src/game/features/fast_guns.cpp",
+   "src/game/features/settings.cpp",
+   "src/game/weapons/guns/fast/guns_fast_game32.cpp",
+   "src/game/weapons/guns/fast/guns_fast_kernels.cpp"
+  ],
+  "include": [
+   "src/game/weapons/guns/include",
+   "src/game/weapons/guns/src",
+   "src/game/weapons/guns/fast",
+   "src/game/weapons/weapon64",
+   "src/game/features",
+   "src/shared/ipc",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/shared/n3"
+  ]
+ },
+ "math_geom": {
+  "source": "src/game/math/math_geom/src/mg_game32.cpp",
+  "tables": [],
+  "extra": [
+   "src/game/features/mg_install.cpp"
+  ],
+  "include": [
+   "src/game/math/math_geom/include",
+   "src/game/math/math_geom/src",
+   "src/game/weapons/guns/include",
+   "src/game/weapons/guns/fast",
+   "src/game/features",
+   "src/shared/ipc",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/shared/n3"
+  ]
+ },
+ "physics_port": {
+  "source": "src/game/features/phy_game32.cpp",
+  "tables": [],
+  "extra": [
+   "src/game/physics/dyn_physics/src/triplet.cpp"
+  ],
+  "include": [
+   "src/game/physics/physics_port/include",
+   "src/game/physics/physics_port/src",
+   "src/game/features",
+   "src/shared",
+   "src/shared/ipc",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/shared/n3"
+  ]
+ },
+ "physics": {
+  "source": "src/game/physics/physics/hook/shipphys.cpp",
+  "tables": [],
+  "extra": [
+   "src/game/physics/physics/src/ship_hydro.cpp",
+   "src/game/physics/physics/src/ship_heel.cpp",
+   "src/game/physics/physics/src/ship_motion.cpp"
+  ],
+  "include": [
+   "src/game/physics/physics/include",
+   "src/game/features",
+   "src/shared",
+   "src/shared/ipc",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/shared/n3"
+  ]
+ },
+ "collide": {
+  "source": "src/game/weapons/collide/hook/dmgq.cpp",
+  "tables": [],
+  "include": [
+   "src/game/weapons/collide/damage",
+   "src/game/weapons/collide/hook",
+   "src/game/features",
+   "src/shared",
+   "src/shared/ipc",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/shared/n3"
+  ]
+ },
+ "ballistic": {
+  "source": "src/game/weapons/ballistic.cpp",
+  "tables": [],
+  "extra": [
+   "src/game/features/weapon64.cpp"
+  ],
+  "include": [
+   "src/game/weapons/ballistic/src",
+   "src/game/features",
+   "src/shared",
+   "src/shared/ipc",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/shared/n3"
+  ]
+ },
+ "ai_planner": {
+  "source": "src/game/ai/ai_planner.cpp",
+  "include": [
+   "src/game/ai/ai/planner",
+   "src/game/ai/ai/a3_tasks",
+   "src/game/ai/ai/a4_s2",
+   "src/game/features",
+   "src/shared/ipc"
+  ]
+ },
+ "ai_tasks": {
+  "source": "src/game/ai/ai_tasks.cpp",
+  "include": [
+   "src/game/ai/ai/planner",
+   "src/game/ai/ai/a3_tasks",
+   "src/game/ai/ai/a4_s2",
+   "src/game/features",
+   "src/shared/ipc"
+  ]
+ },
+ "gui_cpp": {
+  "source": "src/game/ui/gui_cpp.cpp",
+  "include": [
+   "src/game/ui/gui"
+  ]
+ },
+ "effect_cpp": {
+  "source": "src/game/effects/effect_cpp.cpp",
+  "include": [
+   "src/game/effects/effect/cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "anim_cpp": {
+  "source": "src/game/animation/anim_cpp.cpp",
+  "include": [
+   "src/game/animation/anim_cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "lua_cpp": {
+  "source": "src/game/script/lua_cpp.cpp",
+  "include": [
+   "src/game/script/lua_cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "weapon_cpp": {
+  "source": "src/game/weapons/weapon_cpp.cpp",
+  "include": [
+   "src/game/ui/gui"
+  ]
+ },
+ "gui_call": {
+  "source": "src/game/replace/gui_call.cpp",
+  "include": []
+ },
+ "b8_entry": {
+  "source": "src/game/core/b8/b8_entry.cpp",
+  "tables": [
+   "std::span(::b8::kEntryRows.rows, (size_t)::b8::kEntryRows.n)"
+  ],
+  "row": "s.va, s.entry, -1, s.name",
+  "module": "b8",
+  "include": [
+   "src/game/core/b8",
+   "src/game/features",
+   "src/shared/ipc",
+   "src/game/core/lift_lab",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk"
+  ]
+ },
+ "b8_entry2": {
+  "source": "src/game/core/b8/b8_entry2.cpp",
+  "tables": [
+   "std::span(::b8::kEntryRows2.rows, (size_t)::b8::kEntryRows2.n)"
+  ],
+  "row": "s.va, s.entry, -1, s.name",
+  "module": "b8",
+  "include": [
+   "src/game/core/b8",
+   "src/game/features",
+   "src/shared/ipc",
+   "src/game/core/lift_lab",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk"
+  ]
+ },
+ "b8_fixed": {
+  "source": "src/game/core/b8/b8_fixed.cpp",
+  "tables": [
+   "std::span(::b8::kFixedRows.rows, (size_t)::b8::kFixedRows.n)"
+  ],
+  "row": "s.va, s.entry, -1, s.name",
+  "module": "b8",
+  "include": [
+   "src/game/core/b8",
+   "src/game/features",
+   "src/shared/ipc",
+   "src/game/core/lift_lab",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk"
+  ]
+ },
+ "b8_jobs": {
+  "source": "src/game/core/b8/b8_jobs.cpp",
+  "tables": [
+   "std::span(::b8::kJobRows.rows, (size_t)::b8::kJobRows.n)"
+  ],
+  "row": "s.va, s.entry, -1, s.name",
+  "module": "b8",
+  "include": [
+   "src/game/core/b8",
+   "src/game/features",
+   "src/shared/ipc",
+   "src/game/core/lift_lab",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk"
+  ]
+ },
+ "b8_patched": {
+  "source": "src/game/core/b8/b8_patched.cpp",
+  "tables": [
+   "std::span(::b8::kPatchedRows.rows, (size_t)::b8::kPatchedRows.n)"
+  ],
+  "row": "s.va, s.entry, -1, s.name",
+  "module": "b8",
+  "include": [
+   "src/game/core/b8",
+   "src/game/features",
+   "src/shared/ipc",
+   "src/game/core/lift_lab",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk"
+  ]
+ },
+ "b8_ported": {
+  "source": "src/game/core/b8/b8_ported.cpp",
+  "tables": [
+   "std::span(::b8::kPortedRows.rows, (size_t)::b8::kPortedRows.n)"
+  ],
+  "row": "s.va, s.entry, -1, s.name",
+  "module": "b8",
+  "include": [
+   "src/game/core/b8",
+   "src/game/features",
+   "src/shared/ipc",
+   "src/game/core/lift_lab",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk"
+  ]
+ },
+ "gunbot": {
+  "source": "src/game/features/gunbot.cpp",
+  "tables": [],
+  "install": [
+   [
+    "ultra::gunbot::Install",
+    "ultra::IniInt(\"gunbot\", \"enabled\", 0)",
+    177
+   ]
+  ],
+  "extra": [
+   "src/shared/gunbot_core.cpp"
+  ],
+  "include": [
+   "src/game/features",
+   "src/shared",
+   "src/shared/ipc",
+   "src/game/core/lift_lab",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/game/units/sensor/include",
+   "src/game/ai/ai/src",
+   "src/game/ai/ai64/include",
+   "src/game/effects/ocean/include"
+  ]
+ },
+ "coord": {
+  "source": "src/game/features/coord.cpp",
+  "tables": [],
+  "install": [
+   [
+    "ultra::coord::Install",
+    "ultra::IniInt(\"coord\", \"enabled\", 0)",
+    176
+   ]
+  ],
+  "extra": [
+   "src/shared/coord_core.cpp"
+  ],
+  "include": [
+   "src/game/features",
+   "src/shared",
+   "src/shared/ipc",
+   "src/game/core/lift_lab",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/game/units/sensor/include",
+   "src/game/ai/ai/src",
+   "src/game/ai/ai64/include",
+   "src/game/effects/ocean/include"
+  ]
+ },
+ "actuator": {
+  "source": "src/game/features/actuator.cpp",
+  "tables": [],
+  "install": [
+   [
+    "ultra::actuator::Install",
+    "ultra::IniInt(\"actuator\", \"enabled\", 0)",
+    178
+   ]
+  ],
+  "extra": [
+   "src/shared/actuator_core.cpp"
+  ],
+  "include": [
+   "src/game/features",
+   "src/shared",
+   "src/shared/ipc",
+   "src/game/core/lift_lab",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/game/units/sensor/include",
+   "src/game/ai/ai/src",
+   "src/game/ai/ai64/include",
+   "src/game/effects/ocean/include"
+  ]
+ },
+ "subai": {
+  "source": "src/game/features/subai.cpp",
+  "tables": [],
+  "install": [
+   [
+    "ultra::subai::Install",
+    "ultra::IniInt(\"subai\", \"enabled\", 0)",
+    174
+   ]
+  ],
+  "extra": [
+   "src/shared/sub_core.cpp"
+  ],
+  "include": [
+   "src/game/features",
+   "src/shared",
+   "src/shared/ipc",
+   "src/game/core/lift_lab",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/game/units/sensor/include",
+   "src/game/ai/ai/src",
+   "src/game/ai/ai64/include",
+   "src/game/effects/ocean/include"
+  ]
+ },
+ "sensor": {
+  "source": "src/game/units/sensor/hook/sensorshadow.cpp",
+  "tables": [],
+  "install": [
+   [
+    "ultra::sensor::Install",
+    "ultra::IniInt(\"sensor\", \"enabled\", 0)",
+    179
+   ]
+  ],
+  "extra": [
+   "src/game/units/sensor/src/sensor_eval.cpp"
+  ],
+  "include": [
+   "src/game/features",
+   "src/shared",
+   "src/shared/ipc",
+   "src/game/core/lift_lab",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/game/units/sensor/include",
+   "src/game/ai/ai/src",
+   "src/game/ai/ai64/include",
+   "src/game/effects/ocean/include"
+  ]
+ },
+ "shipdrive": {
+  "source": "src/game/ai/ai/hook/shipdrive.cpp",
+  "tables": [],
+  "install": [
+   [
+    "ultra::shipdrive::Install",
+    "ultra::IniInt(\"shipdrive\", \"enabled\", 0)",
+    241
+   ]
+  ],
+  "extra": [
+   "src/game/ai/ai/src/ship_drive.cpp"
+  ],
+  "include": [
+   "src/game/features",
+   "src/shared",
+   "src/shared/ipc",
+   "src/game/core/lift_lab",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/game/units/sensor/include",
+   "src/game/ai/ai/src",
+   "src/game/ai/ai64/include",
+   "src/game/effects/ocean/include"
+  ]
+ },
+ "last3": {
+  "source": "src/game/features/last3.cpp",
+  "tables": [],
+  "install": [
+   [
+    "ultra::last3::Install",
+    "",
+    257
+   ]
+  ],
+  "include": [
+   "src/game/features",
+   "src/shared",
+   "src/shared/ipc",
+   "src/game/core/lift_lab",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/game/units/sensor/include",
+   "src/game/ai/ai/src",
+   "src/game/ai/ai64/include",
+   "src/game/effects/ocean/include"
+  ]
+ },
+ "last46": {
+  "source": "src/game/features/last46.cpp",
+  "tables": [],
+  "install": [
+   [
+    "ultra::last46::Install",
+    "",
+    256
+   ]
+  ],
+  "include": [
+   "src/game/features",
+   "src/shared",
+   "src/shared/ipc",
+   "src/game/core/lift_lab",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/game/units/sensor/include",
+   "src/game/ai/ai/src",
+   "src/game/ai/ai64/include",
+   "src/game/effects/ocean/include"
+  ]
+ },
+ "render_core": {
+  "source": "src/game/render/render_core.cpp",
+  "extra": [
+   "src/game/render/render_core/apply_state.cpp",
+   "src/game/render/render_core/bind_geometry.cpp",
+   "src/game/render/render_core/bind_geometry_runtime.cpp",
+   "src/game/render/render_misc/render_fields.cpp",
+   "src/shared/n3/n3_shadow_cascade.cpp"
+  ],
+  "include": [
+   "src/game/render/render_core"
+  ]
+ },
+ "camera_input": {
+  "source": "src/game/features/cam_game32.cpp",
+  "tables": [
+   "ultra::camport::sites"
+  ],
+  "row": "s.address, s.entry, -1, s.name",
+  "include": [
+   "src/game/camera/camera_input/hook",
+   "src/game/camera/camera_input/include",
+   "src/game/camera/camera_input/src",
+   "src/game/weapons/guns/include",
+   "src/game/features",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/shared/ipc"
+  ]
+ },
+ "camera64": {
+  "source": "src/game/camera/camera64.cpp",
+  "include": [
+   "src/game/camera/camera64",
+   "src/game/camera/camera_input/include",
+   "src/game/weapons/guns/include",
+   "src/game/features"
+  ]
+ },
+ "glue": {
+  "source": "src/game/replace/glue.cpp",
+  "include": [
+   "src/game/features"
+  ]
+ },
+ "vehicle_device": {
+  "source": "src/game/units/vehicle_device/replace/vdclass_replace.cpp",
+  "tables": [],
+  "extra": [
+   "src/game/units/vehicle_device/replace/vdr_exec.cpp"
+  ],
+  "include": [
+   "src/game/units/vehicle_device/replace",
+   "src/game/features",
+   "src/shared",
+   "src/shared/ipc",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/shared/n3"
+  ]
+ },
+ "ai_clean": {
+  "source": "src/game/features/ai_clean.cpp",
+  "tables": [],
+  "install": [
+   [
+    "ultra::aiclean::Install",
+    "",
+    262
+   ]
+  ],
+  "include": [
+   "src/game/features",
+   "src/shared",
+   "src/shared/ipc",
+   "src/game/core/lift_lab",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/game/units/sensor/include",
+   "src/game/ai/ai/src",
+   "src/game/ai/ai64/include",
+   "src/game/effects/ocean/include"
+  ]
+ },
+ "ai_clean_flight": {
+  "source": "src/game/features/ai_clean_flight.cpp",
+  "tables": [],
+  "include": [
+   "src/game/features",
+   "src/shared",
+   "src/shared/ipc",
+   "src/game/core/lift_lab",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/game/units/sensor/include",
+   "src/game/ai/ai/src",
+   "src/game/ai/ai64/include",
+   "src/game/effects/ocean/include"
+  ]
+ },
+ "motion": {
+  "source": "src/game/physics/motion.cpp",
+  "include": [
+   "src/game/features",
+   "src/shared",
+   "src/game/core/x32common/include",
+   "src/game/physics/physics/include",
+   "src/game/physics/dyn_gjk"
+  ]
+ },
+ "luabridge": {
+  "source": "src/game/features/luabridge.cpp",
+  "tables": [],
+  "extra": [
+   "src/game/features/luacall.cpp",
+   "src/game/features/msl_step.cpp"
+  ],
+  "include": [
+   "src/game/features",
+   "src/shared",
+   "src/shared/ipc",
+   "src/game/core/lift_lab",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/game/units/sensor/include",
+   "src/game/ai/ai/src",
+   "src/game/ai/ai64/include",
+   "src/game/effects/ocean/include",
+   "src/game/script/lua",
+   "src/game/script/lua",
+   "src/game/script/lua/include"
+  ]
+ },
+ "msl": {
+  "source": "src/game/features/msl.cpp",
+  "tables": [],
+  "install": [
+   [
+    "ultra::msl::Install",
+    "ultra::IniInt(\"msl\", \"enabled\", 0)",
+    154
+   ]
+  ],
+  "include": [
+   "src/game/features",
+   "src/shared",
+   "src/shared/ipc",
+   "src/game/core/lift_lab",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/game/units/sensor/include",
+   "src/game/ai/ai/src",
+   "src/game/ai/ai64/include",
+   "src/game/effects/ocean/include",
+   "src/game/script/lua",
+   "src/game/script/lua",
+   "src/game/script/lua/include"
+  ]
+ },
+ "luasys": {
+  "source": "src/game/script/lua/lua_sys_feature.cpp",
+  "tables": [],
+  "install": [
+   [
+    "ultra::luasys_exe::Install",
+    "ultra::IniInt(\"luasys\", \"enabled\", 0)",
+    153
+   ]
+  ],
+  "include": [
+   "src/game/features",
+   "src/shared",
+   "src/shared/ipc",
+   "src/game/core/lift_lab",
+   "src/game/core/x32common/include",
+   "src/game/core/argchk",
+   "src/game/units/sensor/include",
+   "src/game/ai/ai/src",
+   "src/game/ai/ai64/include",
+   "src/game/effects/ocean/include",
+   "src/game/script/lua",
+   "src/game/script/lua",
+   "src/game/script/lua/include"
+  ]
+ },
+ "no_online": {
+  "source": "src/game/core/no_online.cpp",
+  "include": []
+ },
+ "crt2008": {
+  "source": "src/runtime/crt2008/crt.cpp",
+  "include": []
+ },
+ "strip": {
+  "source": "src/game/core/strip_rep.cpp",
+  "include": []
+ },
+ "hot_sea": {
+  "source": "src/game/effects/hot_sea.cpp",
+  "extra": [
+   "src/game/effects/ocean/src/ocean_avx2.cpp",
+   "src/game/effects/ocean/src/ocean_sse2.cpp",
+   "src/game/effects/ocean/src/ocean_scalar.cpp"
+  ],
+  "include": [
+   "src/game/effects/ocean/include"
+  ]
+ },
+ "hot_flag": {
+  "source": "src/game/render/hot_flag.cpp",
+  "include": []
+ },
+ "hot_math": {
+  "source": "src/game/math/hot_math.cpp",
+  "include": []
+ },
+ "hot_scene": {
+  "source": "src/game/render/hot_scene.cpp",
+  "include": []
+ },
+ "lua64": {
+  "source": "src/game/script/lua64.cpp",
+  "include": []
+ },
+ "hot_draw": {
+  "source": "src/game/render/hot_draw.cpp",
+  "include": []
+ },
+ "hot_particle": {
+  "source": "src/game/effects/hot_particle.cpp",
+  "include": []
+ },
+ "shared_memory": {
+  "source": "src/game/shared/memory.cpp",
+  "include": []
+ },
+ "shared_strings": {
+  "source": "src/game/shared/strings.cpp",
+  "include": []
+ },
+ "ai_score_list": {
+  "source": "src/game/ai/score_list.cpp",
+  "include": []
+ },
+ "ai_group": {
+  "source": "src/game/ai/group.cpp",
+  "include": []
+ },
+ "ai_group_orders": {
+  "source": "src/game/ai/group_orders.cpp",
+  "include": []
+ },
+ "ai_commands": {
+  "source": "src/game/ai/commands.cpp",
+  "include": []
+ },
+ "ai_formation": {
+  "source": "src/game/ai/formation.cpp",
+  "include": []
+ },
+ "ai_command_ticks": {
+  "source": "src/game/ai/command_ticks.cpp",
+  "include": []
+ },
+ "ai_judgement": {
+  "source": "src/game/ai/judgement.cpp",
+  "include": []
+ },
+ "ai_party_brain": {
+  "source": "src/game/ai/party_brain.cpp",
+  "include": []
+ },
+ "ai_planners": {
+  "source": "src/game/ai/planners.cpp",
+  "include": []
+ },
+ "shared_trees": {
+  "source": "src/game/shared/library_trees.cpp",
+  "include": []
+ },
+ "shared_arrays": {
+  "source": "src/game/shared/library_arrays.cpp",
+  "include": []
+ },
+ "shared_objects": {
+  "source": "src/game/shared/library_objects.cpp",
+  "include": []
+ },
+ "physics_contacts": {
+  "source": "src/game/physics/contacts.cpp",
+  "include": []
+ },
+ "physics_groups": {
+  "source": "src/game/physics/groups.cpp",
+  "include": []
+ },
+ "physics_solver": {
+  "source": "src/game/physics/solver.cpp",
+  "include": []
+ },
+ "physics_broad_phase": {
+  "source": "src/game/physics/broad_phase.cpp",
+  "include": []
+ },
+ "physics_collide": {
+  "source": "src/game/physics/collide.cpp",
+  "include": []
+ },
+ "physics_world": {
+  "source": "src/game/physics/world.cpp",
+  "include": []
+ },
+ "physics_shapes": {
+  "source": "src/game/physics/shapes.cpp",
+  "include": []
+ },
+ "physics_touch_ball": {
+  "source": "src/game/physics/touch_ball.cpp",
+  "include": []
+ },
+ "physics_touch_brick": {
+  "source": "src/game/physics/touch_brick.cpp",
+  "include": []
+ },
+ "physics_convex": {
+  "source": "src/game/physics/convex.cpp",
+  "include": []
+ },
+ "physics_touch_convex": {
+  "source": "src/game/physics/touch_convex.cpp",
+  "include": []
+ },
+ "physics_touch_terrain": {
+  "source": "src/game/physics/touch_terrain.cpp",
+  "include": []
+ },
+ "physics_ray": {
+  "source": "src/game/physics/ray.cpp",
+  "include": []
+ },
+ "physics_creation": {
+  "source": "src/game/physics/creation.cpp",
+  "include": []
+ },
+ "physics_fragments": {
+  "source": "src/game/physics/fragments.cpp",
+  "include": []
+ },
+ "shared_geometry": {
+  "source": "src/game/shared/geometry.cpp",
+  "include": []
+ },
+ "physics_clip": {
+  "source": "src/game/physics/clip.cpp",
+  "include": []
+ },
+ "shared_observers": {
+  "source": "src/game/shared/observers.cpp",
+  "include": []
+ },
+ "shared_tick_order": {
+  "source": "src/game/shared/tick_order.cpp",
+  "include": []
+ },
+ "physics_trace": {
+  "source": "src/game/physics/trace.cpp",
+  "include": []
+ },
+ "weapon_director_queue": {
+  "source": "src/game/weapons/director/director_queue.cpp",
+  "include": []
+ },
+ "weapon_director_run": {
+  "source": "src/game/weapons/director/director_run.cpp",
+  "include": []
+ },
+ "weapon_director_settings": {
+  "source": "src/game/weapons/director/director_settings.cpp",
+  "include": []
+ },
+ "weapon_mounts": {
+  "source": "src/game/weapons/guns/mounts.cpp",
+  "include": []
+ },
+ "weapon_turrets": {
+  "source": "src/game/weapons/guns/turrets.cpp",
+  "include": []
+ },
+ "weapon_unit_guns": {
+  "source": "src/game/weapons/guns/unit_guns.cpp",
+  "include": []
+ },
+ "weapon_gun_state": {
+  "source": "src/game/weapons/guns/gun_state.cpp",
+  "include": []
+ },
+ "weapon_flight": {
+  "source": "src/game/weapons/shots/flight.cpp",
+  "include": []
+ },
+ "weapon_impact": {
+  "source": "src/game/weapons/shots/impact.cpp",
+  "include": []
+ },
+ "weapon_planes": {
+  "source": "src/game/weapons/shots/plane_weapons.cpp",
+  "include": []
+ },
+ "planes_squadron": {
+  "source": "src/game/planes/squadron.cpp",
+  "include": []
+ },
+ "planes_orders": {
+  "source": "src/game/planes/squadron_orders.cpp",
+  "include": []
+ },
+ "planes_state": {
+  "source": "src/game/planes/plane_state.cpp",
+  "include": []
+ },
+ "planes_control": {
+  "source": "src/game/planes/plane_control.cpp",
+  "include": []
+ },
+ "planes_flight": {
+  "source": "src/game/planes/flight_model.cpp",
+  "include": []
+ },
+ "planes_steering": {
+  "source": "src/game/planes/flight_controller.cpp",
+  "include": []
+ },
+ "planes_base": {
+  "source": "src/game/planes/air_base.cpp",
+  "include": []
+ },
+ "planes_traffic": {
+  "source": "src/game/planes/air_traffic.cpp",
+  "include": []
+ },
+ "weapon_accuracy": {
+  "source": "src/game/weapons/shots/hit_accuracy.cpp",
+  "include": []
+ },
+ "weapon_racks": {
+  "source": "src/game/weapons/racks/racks.cpp",
+  "include": []
+ },
+ "weapon_catapult": {
+  "source": "src/game/weapons/racks/catapult.cpp",
+  "include": []
+ },
+ "ai_unit_values": {
+  "source": "src/game/ai/unit_values.cpp",
+  "include": []
+ },
+ "ai_powerup_choice": {
+  "source": "src/game/ai/powerup_choice.cpp",
+  "include": []
+ },
+ "ai_spawn_choice": {
+  "source": "src/game/ai/spawn_choice.cpp",
+  "include": []
+ },
+ "script_orders": {
+  "source": "src/game/script/orders.cpp",
+  "include": [
+   "src/game/script/lua_cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "script_planes": {
+  "source": "src/game/script/planes.cpp",
+  "include": [
+   "src/game/script/lua_cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "script_ships": {
+  "source": "src/game/script/ships.cpp",
+  "include": [
+   "src/game/script/lua_cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "script_units": {
+  "source": "src/game/script/units.cpp",
+  "include": [
+   "src/game/script/lua_cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "script_bases": {
+  "source": "src/game/script/bases.cpp",
+  "include": [
+   "src/game/script/lua_cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "script_world": {
+  "source": "src/game/script/world.cpp",
+  "include": [
+   "src/game/script/lua_cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "script_placing": {
+  "source": "src/game/script/placing.cpp",
+  "include": [
+   "src/game/script/lua_cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "script_mission": {
+  "source": "src/game/script/mission.cpp",
+  "include": [
+   "src/game/script/lua_cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "script_camera": {
+  "source": "src/game/script/camera.cpp",
+  "include": [
+   "src/game/script/lua_cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "script_scoring": {
+  "source": "src/game/script/scoring.cpp",
+  "include": [
+   "src/game/script/lua_cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "mission_objectives": {
+  "source": "src/game/mission/objectives.cpp",
+  "include": []
+ },
+ "mission_score_record": {
+  "source": "src/game/mission/score_record.cpp",
+  "include": []
+ },
+ "mission_score_archive": {
+  "source": "src/game/mission/score_archive.cpp",
+  "include": []
+ },
+ "mission_score_points": {
+  "source": "src/game/mission/score_points.cpp",
+  "include": []
+ },
+ "mission_scoring": {
+  "source": "src/game/mission/scoring.cpp",
+  "include": []
+ },
+ "mission_progress": {
+  "source": "src/game/mission/mission_progress.cpp",
+  "include": []
+ },
+ "mission_profile": {
+  "source": "src/game/mission/profile.cpp",
+  "include": []
+ },
+ "mission_profile_archive": {
+  "source": "src/game/mission/profile_archive.cpp",
+  "include": []
+ },
+ "mission_settings": {
+  "source": "src/game/mission/settings.cpp",
+  "include": []
+ },
+ "mission_achievements": {
+  "source": "src/game/mission/achievements.cpp",
+  "include": []
+ },
+ "mission_checkpoint": {
+  "source": "src/game/mission/checkpoint.cpp",
+  "include": []
+ },
+ "mission_files": {
+  "source": "src/game/mission/files.cpp",
+  "include": []
+ },
+ "mission_storage": {
+  "source": "src/game/mission/storage.cpp",
+  "include": []
+ },
+ "mission_storage_files": {
+  "source": "src/game/mission/storage_files.cpp",
+  "include": []
+ },
+ "mission_archive_text": {
+  "source": "src/game/mission/archive_text.cpp",
+  "include": []
+ },
+ "mission_awards": {
+  "source": "src/game/mission/awards.cpp",
+  "include": []
+ },
+ "mission_script_state": {
+  "source": "src/game/mission/script_state.cpp",
+  "include": []
+ },
+ "scene_animation": {
+  "source": "src/game/scene/animation.cpp",
+  "include": []
+ },
+ "scene_node_file": {
+  "source": "src/game/scene/node_file.cpp",
+  "include": []
+ },
+ "scene_resources": {
+  "source": "src/game/scene/resources.cpp",
+  "include": []
+ },
+ "scene_resource_manager": {
+  "source": "src/game/scene/resource_manager.cpp",
+  "include": []
+ },
+ "scene_visibility": {
+  "source": "src/game/scene/visibility.cpp",
+  "include": []
+ },
+ "scene_simple": {
+  "source": "src/game/scene/simple_functions.cpp",
+  "include": []
+ },
+ "scene_pools": {
+  "source": "src/game/scene/pools.cpp",
+  "include": []
+ },
+ "scene_kinds": {
+  "source": "src/game/scene/kinds.cpp",
+  "include": []
+ },
+ "scene_nodes": {
+  "source": "src/game/scene/nodes.cpp",
+  "include": []
+ },
+ "mission_scoring_combat": {
+  "source": "src/game/mission/scoring_combat.cpp",
+  "include": []
+ },
+ "weapon_sight": {
+  "source": "src/game/weapons/sight/sight.cpp",
+  "include": []
+ },
+ "weapon_gun_setup": {
+  "source": "src/game/weapons/guns/gun_setup.cpp",
+  "include": []
+ },
+ "weapon_launch": {
+  "source": "src/game/weapons/racks/launch.cpp",
+  "include": []
+ },
+ "script_objectives": {
+  "source": "src/game/script/objectives.cpp",
+  "include": [
+   "src/game/script/lua_cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "script_devices": {
+  "source": "src/game/script/devices.cpp",
+  "include": [
+   "src/game/script/lua_cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "ai_path_nodes": {
+  "source": "src/game/ai/path_nodes.cpp",
+  "include": []
+ },
+ "ai_ship_steering": {
+  "source": "src/game/ai/ship_steering.cpp",
+  "include": []
+ },
+ "ai_ship_neighbours": {
+  "source": "src/game/ai/ship_neighbours.cpp",
+  "include": []
+ },
+ "physics_engine": {
+  "source": "src/game/physics/engine.cpp",
+  "include": []
+ },
+ "physics_convex_file": {
+  "source": "src/game/physics/convex_file.cpp",
+  "include": []
+ },
+ "physics_broken_part": {
+  "source": "src/game/physics/broken_part.cpp",
+  "include": []
+ },
+ "ai_submarine_attack": {
+  "source": "src/game/ai/submarine_attack.cpp",
+  "include": []
+ },
+ "ai_squadron_targets": {
+  "source": "src/game/ai/squadron_targets.cpp",
+  "include": []
+ },
+ "ocean_spectrum": {
+  "source": "src/game/ocean/spectrum.cpp",
+  "include": []
+ },
+ "ocean_settings": {
+  "source": "src/game/ocean/field_settings.cpp",
+  "include": []
+ },
+ "ocean_coverage": {
+  "source": "src/game/ocean/coverage.cpp",
+  "include": []
+ },
+ "ocean_field": {
+  "source": "src/game/ocean/field.cpp",
+  "include": []
+ },
+ "ocean_heights": {
+  "source": "src/game/ocean/heights.cpp",
+  "include": []
+ },
+ "ocean_under_water": {
+  "source": "src/game/ocean/under_water.cpp",
+  "include": []
+ },
+ "ocean_life": {
+  "source": "src/game/ocean/field_life.cpp",
+  "include": []
+ },
+ "ocean_environment": {
+  "source": "src/game/ocean/environment.cpp",
+  "include": []
+ },
+ "ocean_coast": {
+  "source": "src/game/ocean/coast.cpp",
+  "include": []
+ },
+ "ocean_sky": {
+  "source": "src/game/ocean/sky.cpp",
+  "include": []
+ },
+ "render_pools": {
+  "source": "src/game/render/pools.cpp",
+  "include": []
+ },
+ "render_lights": {
+  "source": "src/game/render/lights.cpp",
+  "include": []
+ },
+ "render_geometry": {
+  "source": "src/game/render/geometry.cpp",
+  "include": []
+ },
+ "render_materials": {
+  "source": "src/game/render/geometry.cpp",
+  "include": []
+ },
+ "render_targets": {
+  "source": "src/game/render/geometry.cpp",
+  "include": []
+ },
+ "render_batches": {
+  "source": "src/game/render/batches.cpp",
+  "include": []
+ },
+ "render_states": {
+  "source": "src/game/render/batches.cpp",
+  "include": []
+ },
+ "render_service": {
+  "source": "src/game/render/service.cpp",
+  "include": []
+ },
+ "render_queue": {
+  "source": "src/game/render/service.cpp",
+  "include": []
+ },
+ "render_layouts": {
+  "source": "src/game/render/service.cpp",
+  "include": []
+ },
+ "render_fields": {
+  "source": "src/game/render/service.cpp",
+  "include": []
+ },
+ "script_screens": {
+  "source": "src/game/script/screens.cpp",
+  "include": [
+   "src/game/script/lua_cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "script_setup": {
+  "source": "src/game/script/setup.cpp",
+  "include": [
+   "src/game/script/lua_cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "ship_repair": {
+  "source": "src/game/ships/repair.cpp",
+  "include": [
+   "src/game/script/lua_cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "ship_damage": {
+  "source": "src/game/ships/damage.cpp",
+  "include": [
+   "src/game/script/lua_cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "ship_leaks": {
+  "source": "src/game/ships/leaks.cpp",
+  "include": [
+   "src/game/script/lua_cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "ship_helm": {
+  "source": "src/game/ships/helm.cpp",
+  "include": [
+   "src/game/script/lua_cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "ship_failures": {
+  "source": "src/game/ships/failures.cpp",
+  "include": [
+   "src/game/script/lua_cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "ship_life": {
+  "source": "src/game/ships/ship_life.cpp",
+  "include": [
+   "src/game/script/lua_cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "ship_submarine": {
+  "source": "src/game/ships/submarine.cpp",
+  "include": [
+   "src/game/script/lua_cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "ship_families": {
+  "source": "src/game/ships/families.cpp",
+  "include": [
+   "src/game/script/lua_cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "ship_unit_basics": {
+  "source": "src/game/ships/unit_basics.cpp",
+  "include": [
+   "src/game/script/lua_cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "ship_turning": {
+  "source": "src/game/ships/turning.cpp",
+  "include": [
+   "src/game/script/lua_cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "ship_mother_ship": {
+  "source": "src/game/ships/mother_ship.cpp",
+  "include": [
+   "src/game/script/lua_cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "ship_landing": {
+  "source": "src/game/ships/landing_ship.cpp",
+  "include": [
+   "src/game/script/lua_cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "ship_buildings": {
+  "source": "src/game/ships/buildings.cpp",
+  "include": [
+   "src/game/script/lua_cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "ship_sight": {
+  "source": "src/game/ships/sight.cpp",
+  "include": [
+   "src/game/script/lua_cpp",
+   "src/game/ui/gui"
+  ]
+ },
+ "ai_captain_moves": {
+  "source": "src/game/ai/captain_moves.cpp",
+  "include": []
+ },
+ "ai_captain_landing": {
+  "source": "src/game/ai/captain_landing.cpp",
+  "include": []
+ },
+ "ai_captain_attacks": {
+  "source": "src/game/ai/captain_attacks.cpp",
+  "include": []
+ },
+ "ai_gun_ring": {
+  "source": "src/game/ai/gun_ring.cpp",
+  "include": []
+ },
+ "ai_captain_gun_fight": {
+  "source": "src/game/ai/captain_gun_fight.cpp",
+  "include": []
+ }
+}

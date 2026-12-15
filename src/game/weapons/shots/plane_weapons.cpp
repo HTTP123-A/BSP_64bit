@@ -1,0 +1,213 @@
+// plane_weapons.cpp - what planes carry, when they may drop it, and where it would fall.
+#include "shots_types.h"
+
+namespace weapons::shots {
+namespace {
+// ---- what hangs below the wings. Kinds of shot classes:
+enum OrdnanceKind : s32 { kBomb = 0x2A, kTorpedo = 0x2B, kDepthCharge = 0x2C, kPilotBomb = 0x2D, kParatrooper = 0x31, kRocket = 0x33 };
+constexpr s32 kRackKind = 0x25;
+const ShotClass* ordnanceOf(const Gun* rack, u32 which) { return callVirtual<const ShotClass*>(rack, 136, {which}); }                // which: ? loaded now, or ever
+bool holds(const Gun* rack, s32 kind) { return callVirtual<bool>(rack, 132, {kind, 0}); }
+void* firstOf(const Gun* rack, s32 kind) { return callVirtual<void*>(rack, 134, {kind}); }
+bool isKind(const ShotClass* cls, s32 kind) { return callVirtual<bool>(cls, 2, {kind}); }
+const ShotClass* classOf(const Gun* rack) { return reinterpret_cast<const ShotClass*>(rack->ammunition->shot.get()); }
+
+bool carriesBombs(const Plane* plane, u32 which) {                        // bombs proper, not what else falls
+    for (s32 i = 0; i < plane->rackCount; ++i) {
+        const ShotClass* cls = ordnanceOf(plane->racks[i].get(), which);
+        if (!cls || !isKind(cls, kBomb)) continue;
+        if (!isKind(cls, kDepthCharge) && !isKind(cls, kParatrooper) && !isKind(cls, kTorpedo) && !isKind(cls, kRocket) && !isKind(cls, kPilotBomb)) return true;
+    }
+    return false;
+}
+bool carriesDroppedRockets(const Plane* plane, u32 which) {               // rockets that fall before their motor starts
+    for (s32 i = 0; i < plane->rackCount; ++i) {
+        const ShotClass* cls = ordnanceOf(plane->racks[i].get(), which);
+        if (cls && isKind(cls, kRocket) && cls->valueE0 > 0.0f) return true;
+    }
+    return false;
+}
+void* firstBomb(const Plane* plane) {
+    for (s32 i = 0; i < plane->rackCount; ++i) if (void* bomb = firstOf(plane->racks[i].get(), kBomb)) return bomb;
+    return nullptr;
+}
+float leastTorpedoValue(const Plane* plane) {                             // ? field DC of the torpedo class
+    float least = kNever;
+    for (s32 i = 0; i < plane->rackCount; ++i) {
+        const ShotClass* cls = classOf(plane->racks[i].get());
+        if (cls->kind == kTorpedoShot) least = std::min(least, cls->acceleration);
+    }
+    return least;
+}
+// Height a rocket loses until its motor starts. The game takes seconds squared times g, twice what falling would give; kept, the pilots aim with it.
+float dropBeforeIgnition(const ShotClass* rocket) { return rocket->valueE0 * rocket->valueE0 * kGravity; }
+float rocketDropOf(const Plane* plane) {
+    for (s32 i = 0; i < plane->rackCount; ++i)
+        if (const ShotClass* cls = classOf(plane->racks[i].get()); cls->kind == kRocketShot) return dropBeforeIgnition(cls);
+    return 0.0f;
+}
+s32 rocketsLeft(const Plane* plane) {
+    s32 rockets = 0;
+    forParts(plane, kRackKind, [&](const Gun& rack) { rockets += callVirtual<s32>(&rack, 135, {kRocket}); });
+    return rockets;
+}
+void* rocketToAim(const Plane* plane, bool startsAtOnce, bool homing) {
+    for (Entity* part = plane->firstChild.get(); part; part = part->next.get()) {
+        if (!part->isKindOf(kRackKind)) continue;
+        const Gun* rack = static_cast<const Gun*>(part);
+        if (!holds(rack, kRocket)) continue;
+        const ShotClass* cls = ordnanceOf(rack, 0);
+        if (!cls || (cls->valueE0 <= 0.0f) != startsAtOnce) continue;
+        if (cls->isHoming() == homing || global<u8>(calls::kAnyHoming)) return firstOf(rack, kBomb);
+    }
+    return nullptr;
+}
+void reloadRacks(Plane* plane) { forParts(plane, kRackKind, [](const Gun& rack) { callVirtual(&rack, 128); }); }
+bool bayHoldsBomb(const Plane* plane) {                                   // the first rack inside the body counts
+    const Array<Counted<Mount>>& mounts = plane->cls->mounts;
+    for (Entity* part = plane->firstChild.get(); part; part = part->next.get()) {
+        if (!part->isKindOf(kRackKind)) continue;
+        const Gun* rack = static_cast<const Gun*>(part);
+        const Mount* mount = rack->mountIndex >= 0 && rack->mountIndex < mounts.count ? mounts[rack->mountIndex].get() : nullptr;
+        if (mount && mount->unknown0D) return holds(rack, kBomb);
+    }
+    return false;
+}
+
+// ---- may it drop now?
+bool canRelease(const Plane* plane) {
+    const u8* trigger = plane->controls.get() + 0x60;                     // ?
+    if (!trigger[0] || *reinterpret_cast<const float*>(trigger + 4) == 1.0f) return true;
+    return reinterpret_cast<const u8*>(plane)[0x9C3 + 8 * global<game::u16>(calls::kPictureParity)] == 0;
+}
+bool isLevelEnough(const Plane* plane, bool byHand) {
+    if (byHand && !canRelease(plane)) return false;
+    const float most = *reinterpret_cast<const float*>(call<const u8*>(calls::kTuning, 0) + 0x550);
+    return std::fabs(plane->roll) <= most && std::fabs(plane->pitch) <= most;
+}
+bool bombClearsPlane(const Plane* plane) {                                // the steeper it climbs or dives, the less it may lean over
+    constexpr float kSteepDive = -0.87266463f, kMostTogether = 1.39626348f;                                                          // 50 and 80 degrees
+    if (const auto* bomb = static_cast<const Entity*>(firstBomb(plane)); bomb && bomb->isKindOf(kRocket)) {
+        const auto* flight = reinterpret_cast<const Flight*>(reinterpret_cast<const u8*>(bomb) + 0x310);
+        if (flight->cls->valueE0 <= 0.0f) return true;                    // a rocket that starts at once
+    }
+    if (plane->pitch <= kSteepDive) return true;
+    return std::fabs(plane->roll) <= std::max(kMostTogether - std::fabs(plane->pitch), 0.0f);
+}
+
+// ---- where does it fall?
+float secondsToFall(const Plane* plane, float height) {
+    if (height <= 0.0f) return 0.0f;
+    const float down = plane->velocity().y - global<float>(calls::kReleaseSpeed);
+    return (std::sqrt(2.0f * height * kGravity + down * down) + down) / kGravity;
+}
+// For the bomb sight. The height of the ground below the impact is not known before the impact is, so it is found in some steps,
+// and the result follows slowly: over hills the mark would jump otherwise.
+Vec3* bombImpact(Plane* plane, Vec3* out) {
+    constexpr int kTries = 11;
+    constexpr float kGoodEnough = 5.0f, kOneStep = 0.05f;
+    const Vec3 from = positionOf(plane), velocity = plane->velocity();
+    const float highest = std::max(from.y - kGoodEnough, 0.0f);
+    float ground = 0.0f;
+    for (int i = 0; i < kTries; ++i) {
+        const float seconds = secondsToFall(plane, from.y - ground) + kOneStep;
+        *out = {from.x + velocity.x * seconds, ground, from.z + velocity.z * seconds};
+        const float found = std::min(std::max(callFloat(calls::kGroundHeight, global<u32>(calls::kGame), {out->x, out->z}), 0.0f), highest);
+        if (std::fabs(found - ground) < kGoodEnough) break;
+        ground = found;
+    }
+    const float now = global<float>(calls::kSeconds);
+    const float before = ramp(0.0f, 0.8f, 0.5f, 0.0f, now - plane->impactSeconds);                                                   // how much the last forecast still counts
+    if (before > 0.0f) out->y = ramp(0.0f, out->y, 1.0f, plane->impactHeight, before);
+    plane->impactHeight = out->y;
+    plane->impactSeconds = now;
+    return out;
+}
+s32 rocketDistanceIndex(const Entity* target) {                           // from how far away planes fire rockets: column of a settings table
+    enum { kShip = 6, kKind9 = 9, kKindA = 0xA, kKindB = 0xB, kKindD = 0xD };
+    if (!target || !target->isKindOf(kShip)) return 2;
+    if (target->isKindOf(kKind9) || target->isKindOf(kKindD)) return 0;
+    return target->isKindOf(kKindB) || target->isKindOf(kKindA) ? 1 : 2;
+}
+
+// ---- the list of planes that fire their guns in this moment
+struct FiringPlanes { u32 table; Ref<game::Lock> lock; };
+game::Lock* lockOfList() { return call<FiringPlanes*>(calls::kFiringPlanes, 0)->lock.get(); }
+Array<Ref<Plane>>& firingPlanes() { return global<Array<Ref<Plane>>>(calls::kFiringPlaneList); }
+void startFiring(Plane* plane) {
+    const game::Guard guard(lockOfList());
+    plane->isListedAsFiring = 1;
+    firingPlanes().append({addressOf(plane)});
+}
+void endFiring(Plane* plane) {
+    const game::Guard guard(lockOfList());
+    plane->isListedAsFiring = 0;
+    Array<Ref<Plane>>& planes = firingPlanes();
+    for (s32 i = 0; i < planes.count; ++i) if (planes[i].get() == plane) { planes.removeUnordered(i); return; }
+}
+struct Wander { u8 unknown00[0x2C]; float direction; };
+void shakeCockpit(const Plane* plane, u8* camera) {
+    const float strength = *reinterpret_cast<const float*>(call<const u8*>(calls::kTuning, 0) + 0x94);
+    *reinterpret_cast<float*>(camera + 0x3AC) = -(plane->shake * strength);
+    auto* wander = reinterpret_cast<Wander*>(camera + 0x428);
+    const float direction = plane->isFiring && plane->isCommitted ? 1.0f : -1.0f;
+    if (direction > 0.0f && wander->direction <= 0.0f) call(calls::kRetarget, wander);
+    wander->direction = direction;
+}
+
+// ---- the same questions to a whole squadron
+template <u32 QUESTION> bool anyPlane(const PlaneSquadron* squadron, u32 which) {
+    for (s32 i = 0; i < squadron->planeCount; ++i) if (call<bool>(QUESTION, squadron->planes[i].get(), {which})) return true;
+    return false;
+}
+s32 squadronAmmunition(const PlaneSquadron* squadron) {                   // the number the HUD and the mission scripts use
+    static constexpr std::pair<u32, s32> kOrder[] = {{calls::kCarriesTorpedo, 2}, {calls::kCarriesDepthCharge, 3}, {calls::kCarriesRocket, 4},
+                                                     {calls::kCarriesMen, 5}, {calls::kCarriesPilotBomb, 6}, {calls::kCarriesBombs, 1}};
+    for (s32 i = 0; i < squadron->planeCount; ++i)
+        for (const auto& [question, number] : kOrder) if (call<bool>(question, squadron->planes[i].get(), {1})) return number;
+    return 0;
+}
+void reloadSquadron(PlaneSquadron* squadron) {
+    for (s32 i = 0; i < squadron->planeCount; ++i) reloadRacks(squadron->planes[i].get());
+    squadron->racksAreFull = 1;
+}
+bool leaderWaitsForKamikaze(const PlaneSquadron* squadron) {
+    constexpr s32 kKamikaze = 0x17;
+    const Plane* leader = squadron->planes[0].get();
+    return leader && leader->isKindOf(kKamikaze) && !leader->isCommitted;
+}
+
+x32::Rep rows[] = {
+    {0x7B3C00, "weapon_planes", "rocketDistanceIndex", GAME_MEMBER(rocketDistanceIndex)},
+    {0x7B9320, "weapon_planes", "carriesBombs", GAME_MEMBER(carriesBombs)},
+    {0x7B9480, "weapon_planes", "carriesDroppedRockets", GAME_MEMBER(carriesDroppedRockets)},
+    {0x7B9510, "weapon_planes", "firstBomb", GAME_MEMBER(firstBomb)},
+    {0x7BB110, "weapon_planes", "canRelease", GAME_MEMBER(canRelease)},
+    {0x7BC7A0, "weapon_planes", "bombClearsPlane", GAME_MEMBER(bombClearsPlane)},
+    {0x7BCC80, "weapon_planes", "secondsToFall", GAME_MEMBER(secondsToFall)},
+    {0x7BCE20, "weapon_planes", "leastTorpedoValue", GAME_MEMBER(leastTorpedoValue)},
+    {0x7BD120, "weapon_planes", "rocketDropOf", GAME_MEMBER(rocketDropOf)},
+    {0x7C1D80, "weapon_planes", "reloadRacks", GAME_MEMBER(reloadRacks)},
+    {0x7C1DE0, "weapon_planes", "rocketsLeft", GAME_MEMBER(rocketsLeft)},
+    {0x7C1EB0, "weapon_planes", "rocketToAim", GAME_MEMBER(rocketToAim)},
+    {0x7C21D0, "weapon_planes", "bombImpact", GAME_MEMBER(bombImpact)},
+    {0x7C74A0, "weapon_planes", "startFiring", GAME_MEMBER(startFiring)},
+    {0x7C75A0, "weapon_planes", "endFiring", GAME_MEMBER(endFiring)},
+    {0x7C7750, "weapon_planes", "isLevelEnough", GAME_MEMBER(isLevelEnough)},
+    {0x7C7800, "weapon_planes", "shakeCockpit", GAME_MEMBER(shakeCockpit)},
+    {0x7CD9A0, "weapon_planes", "bayHoldsBomb", GAME_MEMBER(bayHoldsBomb)},
+    {0x7ED650, "weapon_planes", "reloadSquadron", GAME_MEMBER(reloadSquadron)},
+    {0x7ED7E0, "weapon_planes", "squadronHasBombs", GAME_MEMBER(anyPlane<calls::kCarriesBombs>)},
+    {0x7ED830, "weapon_planes", "squadronHasMen", GAME_MEMBER(anyPlane<calls::kCarriesMen>)},
+    {0x7ED880, "weapon_planes", "squadronHasPilotBombs", GAME_MEMBER(anyPlane<calls::kCarriesPilotBomb>)},
+    {0x7ED8D0, "weapon_planes", "squadronHasTorpedoes", GAME_MEMBER(anyPlane<calls::kCarriesTorpedo>)},
+    {0x7ED920, "weapon_planes", "squadronHasRockets", GAME_MEMBER(anyPlane<calls::kCarriesRocket>)},
+    {0x7ED970, "weapon_planes", "squadronHasDroppedRockets", GAME_MEMBER(anyPlane<calls::kCarriesDrivenRockets>)},
+    {0x7EDA10, "weapon_planes", "squadronHasDepthCharges", GAME_MEMBER(anyPlane<calls::kCarriesDepthCharge>)},
+    {0x7EDA90, "weapon_planes", "leaderWaitsForKamikaze", GAME_MEMBER(leaderWaitsForKamikaze)},
+    {0x7EDAD0, "weapon_planes", "squadronAmmunition", GAME_MEMBER(squadronAmmunition)},
+    {0x809DE0, "weapon_planes", "dropBeforeIgnition", GAME_MEMBER(dropBeforeIgnition)},
+};
+const bool installed = game::install(rows);
+}  // namespace
+}  // namespace weapons::shots

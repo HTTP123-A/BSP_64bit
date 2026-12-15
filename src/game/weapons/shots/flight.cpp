@@ -1,0 +1,279 @@
+// flight.cpp - the way of bullets, bombs, torpedoes and rockets: the fixed steps, the places between two steps, trails and motors.
+#include <cstring>
+#include "shots_types.h"
+
+namespace weapons::shots {
+namespace {
+struct StepPart { u32 table; };                                           // gets the fixed steps and the pictures; those functions are called with its address
+struct Model { u8 unknown00[0xC]; Ref<Node> node; };
+
+// ---- bullets: from the place of the last step along the speed, the gravity is added in between
+struct Bullet : Entity {
+    u8 unknown150[0x20];
+    Flight flight;
+    StepPart step;
+    u8 unknown248[0x280 - 0x248];
+    Ref<Model> model;
+};
+FIELD_AT(Bullet, flight, 0x170); FIELD_AT(Bullet, step, 0x244); FIELD_AT(Bullet, model, 0x280);
+Bullet* bulletOf(StepPart* step) { return reinterpret_cast<Bullet*>(reinterpret_cast<u8*>(step) - 0x244); }
+
+void placeBullet(Bullet* bullet, float seconds, bool falls) {
+    Entity* entity = bullet->flight.entity.get();
+    Vec3 place = bullet->flight.settledPlace + bullet->flight.velocity * seconds;
+    if (falls) place.y -= kGravity * seconds * seconds * 0.5f;
+    localOf(entity).place = place;
+    forgetWorld(entity);
+}
+void placeFallingBullet(Bullet* bullet, float seconds) { placeBullet(bullet, seconds, !bullet->flight.cls->fliesStraight); }
+void placeStraightBullet(Bullet* bullet, float seconds) { placeBullet(bullet, seconds, false); }
+void slowDown(Bullet* bullet, float seconds) { bullet->flight.velocity = bullet->flight.velocity - bullet->flight.velocity * seconds; }                        // in water
+float flightSpeed(const Flight* flight) { return lengthOf(flight->velocity); }
+float bulletSpeed(const Bullet* bullet) { return flightSpeed(&bullet->flight); }
+void settleBullet(StepPart* step) {                                       // the end of a fixed step
+    Flight& flight = bulletOf(step)->flight;
+    flight.placeBefore = flight.settledPlace;
+    flight.settledPlace = positionOf(flight.entity.get());
+}
+void showBullet(StepPart* step, float seconds) {                          // in every picture
+    Bullet* bullet = bulletOf(step);
+    callVirtual(bullet, bullet->flight.swims() ? 70 : 69, {seconds * bullet->flight.cls->timeScale});
+    if (const Model* model = bullet->model.get()) callVirtual(model->node.get(), 13, {&worldOf(bullet)});
+}
+
+// ---- bombs, depth charges, torpedoes, rockets
+struct Bomb : Entity {
+    u8 unknown150[0x310 - 0x150];
+    Flight flight;
+    StepPart step;
+    u8 unknown3E8[0x410 - 0x3E8];
+    float waitsInRack;                                                    // ? below 0: does not move yet
+    u32 unknown414;
+    Matrix settled;                                                       // at the end of the last fixed step
+    u8 hasLeftRack, isVisible, unknown45A[0xA];                           // ?
+    Ref<Model> model;
+};
+FIELD_AT(Bomb, flight, 0x310); FIELD_AT(Bomb, step, 0x3E4); FIELD_AT(Bomb, waitsInRack, 0x410); FIELD_AT(Bomb, settled, 0x418); FIELD_AT(Bomb, hasLeftRack, 0x458); FIELD_AT(Bomb, model, 0x464);
+Bomb* bombOf(StepPart* step) { return reinterpret_cast<Bomb*>(reinterpret_cast<u8*>(step) - 0x3E4); }
+
+void setVisible(Bomb* bomb, bool visible) {
+    bomb->isVisible = visible;
+    if (const Model* model = bomb->model.get()) call(calls::kShowNode, model->node.get(), {visible ? 1.0f : 0.0f, 0});
+}
+void settleBomb(StepPart* step) {
+    Bomb* bomb = bombOf(step);
+    bomb->flight.placeBefore = bomb->flight.settledPlace;
+    bomb->flight.settledPlace = bomb->settled.place;
+    bomb->settled = worldOf(bomb);
+}
+void placeBomb(Bomb* bomb, float seconds) {
+    localOf(bomb).place = bomb->settled.place + bomb->flight.velocity * seconds;
+    forgetWorld(bomb);
+}
+void fall(Bomb* bomb, float seconds) {                                    // in the air
+    Vec3& velocity = bomb->flight.velocity;
+    if (!bomb->flight.cls->fliesStraight) {
+        velocity.y -= kGravity * seconds;
+        velocity = velocity + bomb->flight.push * seconds;
+    }
+    const float speed = std::sqrt(dot(velocity, velocity));
+    Matrix& local = localOf(bomb);                                        // the nose follows the way slowly
+    local.forward.y = local.forward.y * 0.9f + (speed > 0.0f ? velocity.y / speed : 0.0f) * 0.1f;
+    call(calls::kMakeSquare, &local);
+}
+float bombSpeed(const Bomb* bomb) { return flightSpeed(&bomb->flight); }
+struct LaunchMessage { u8 unknown00[0xC]; s32 step; u8 unknown10[0x2C]; Vec3 velocity, push; };
+FIELD_AT(LaunchMessage, velocity, 0x3C);
+void launch(Bomb* bomb, const LaunchMessage* message) {                   // from another computer: runs the steps that passed on the way
+    Matrix start;
+    bomb->settled = *call<const Matrix*>(calls::kLaunchMatrix, message, {&start});
+    bomb->flight.velocity = message->velocity;
+    bomb->flight.push = message->push;
+    const s32 late = global<s32>(calls::kStep) - message->step;
+    if (late <= 0) return;
+    call(calls::kRunSteps, &bomb->step, {late});
+    callVirtual(&bomb->step, 1, {global<float>(calls::kStepSeconds)});
+}
+
+struct TrailNode { u8 unknown00[0x110]; Ref<Node> end; };
+void trailEnd(const TrailNode* trail, Vec3* out) { *out = positionOf(trail->end.get()); }
+void showTrails(Bomb* bomb) {
+    Flight& flight = bomb->flight;
+    if (flight.swims()) {
+        Effect* trail = flight.waterTrail.get();
+        if (!trail) return;
+        const Matrix& world = worldOf(flight.entity.get());
+        const Vec3 place = turned(flight.trailPlace, world) + world.place;
+        call(calls::kPlaceEffect, trail, {&place});
+        return;
+    }
+    Effect* trail = flight.airTrail.get();
+    if (!trail) return;
+    Vec3 end;
+    trailEnd(reinterpret_cast<const TrailNode*>(trail), &end);
+    Matrix m = worldOf(bomb);
+    const Vec3 place = m.place, way = place - end;
+    call(calls::kPlaceEffect, trail, {&place});
+    if (dot(way, way) <= 1e-4f) return;
+    m.forward = way;                                                      // the puffs lie along the way
+    call(calls::kMakeSquare, &m);
+    call(calls::kTurnEffect, trail, {&m});
+}
+void showBomb(StepPart* step, float seconds) {
+    Bomb* bomb = bombOf(step);
+    if (bomb->waitsInRack >= 0.0f) {
+        if (bomb->hasLeftRack) callVirtual(bomb, bomb->flight.swims() ? 102 : 101, {seconds * bomb->flight.cls->timeScale});
+        showTrails(bomb);
+    }
+    const Model* model = bomb->model.get();
+    if (!bomb->hasLeftRack || !model) return;
+    Matrix m = worldOf(bomb);
+    m.w0 = m.w1 = m.w2 = 0.0f;
+    m.w3 = 1.0f;
+    callVirtual(model->node.get(), 13, {&m});
+}
+
+// ---- trails and motors
+Entity* entityOf(Flight* flight) { return reinterpret_cast<Entity*>(reinterpret_cast<u8*>(flight) - 0x310); }
+void startEffect(Counted<Effect>& place, Effect* description, const Vec3& at) {
+    if (!description) return;
+    _InterlockedIncrement(reinterpret_cast<long*>(&description->users));                                                             // the game lets go of it
+    Counted<Effect> made{};
+    callRegisters(calls::kCreateEffect, &made, global<u32>(global<u32>(calls::kGame) + 0x19EC), {description, &at, 1, 0});
+    place.set(made.get());
+    made.set(nullptr);
+}
+void startMotor(Flight* flight) {
+    const ShotClass* cls = flight->cls.get();
+    if (!cls->airTrail && !cls->waterTrail) return;
+    const Vec3 place = worldOf(entityOf(flight)).place;
+    startEffect(flight->airTrail, cls->airTrail.get(), place);
+    startEffect(flight->waterTrail, cls->waterTrail.get(), place);
+    if (!cls->waterTrail || !flight->waterTrail) return;
+    const float seconds = cls->kind == kTorpedoShot ? 1.0f / callVirtualFloat(cls, 7) : 1.0f / 30.0f;
+    *reinterpret_cast<float*>(reinterpret_cast<u8*>(flight->waterTrail.get()) + 0x50) = seconds;                                     // ? time between two puffs
+}
+void leaveWater(Flight* flight, u32) {
+    if (!flight->isInWater) return;
+    flight->isInWater = 0;
+    if (flight->airTrail) call(calls::kStopEffect, flight->airTrail.get());
+    if (flight->waterTrail) call(calls::kStopEffectParts, flight->waterTrail.get());
+}
+void ageOwner(Flight* flight, float seconds) {                            // after a while a shot can hit the one who fired it
+    flight->ownerIsSafe -= seconds;
+    if (flight->ownerIsSafe < 0.0f) watch(&flight->owner, nullptr);
+}
+
+// ---- torpedoes
+constexpr float kPropellerTurns = 26.1799393f;                            // radians per second: 250 turns a minute
+struct Torpedo : Bomb {
+    u8 unknown468[0x4A0 - 0x468];
+    Ref<Entity> propeller;
+    Matrix propellerSettled;
+};
+FIELD_AT(Torpedo, propellerSettled, 0x4A4);
+void settleTorpedo(StepPart* step) {
+    settleBomb(step);
+    auto* torpedo = static_cast<Torpedo*>(bombOf(step));
+    if (torpedo->propeller) torpedo->propellerSettled = localOf(torpedo->propeller.get());
+}
+void placeTorpedo(Torpedo* torpedo, float seconds) {
+    placeBomb(torpedo, seconds);
+    if (!torpedo->propeller) return;
+    Matrix& local = localOf(torpedo->propeller.get());
+    local = torpedo->propellerSettled;
+    const Vec3 axis = torpedo->propellerSettled.forward;
+    const float angle = seconds * kPropellerTurns, c = std::cos(angle), s = std::sin(angle);
+    for (Vec3* side : {&local.right, &local.up, &local.forward}) {
+        const Vec3 along = axis * dot(*side, axis), across = *side - along;
+        if (dot(across, across) >= 1e-4f) *side = across * c + along + cross(axis, across) * s;
+    }
+}
+
+// ---- rockets
+// Seconds to a place that far away: faster and faster up to the top speed, then evenly
+float secondsToRange(const Bomb* rocket, float range) {
+    const float speed = rocket->parent ? callVirtualFloat(rocket->parent.get(), 14) : lengthOf(rocket->flight.velocity);
+    const ShotClass* cls = rocket->flight.cls.get();
+    const float top = cls->topSpeed, gain = cls->acceleration;
+    if (speed >= top) return range / speed;
+    const float untilTop = (top * top - speed * speed) / (2.0f * gain);
+    if (range > untilTop) return (top - speed) / gain + (range - untilTop) / top;
+    const float head = speed / gain;                                      // as if it had started from rest, that much earlier
+    return std::sqrt(2.0f * (range + speed * head * 0.5f) / gain) - head;
+}
+struct Homing { Watcher target; Vec3 place; float seconds; };
+FIELD_AT(Homing, place, 0x18);
+void setHomingTarget(Homing* homing, Entity* target, const Vec3* place, float seconds) {
+    constexpr s32 kUnitKind = 5;
+    if (target && target->isKindOf(kUnitKind)) {
+        watch(&homing->target, target);
+        homing->place = *place;
+        homing->seconds = seconds;
+    } else {
+        watch(&homing->target, nullptr);
+        homing->place = global<Vec3>(calls::kNowhere);
+        homing->seconds = 0.0f;
+    }
+}
+
+// ---- how far a shot gets: worked out once, when its class is loaded
+s32 deriveRange(ShotClass* cls) {
+    if (cls->rangeIsKnown) return 1;
+    cls->rangeIsKnown = 1;
+    const s32 kind = cls->kind;
+    if (kind >= 4 && kind <= 7) {                                         // shells: thrown at 45 degrees they get exactly that far
+        const float speed = std::sqrt(cls->givenRange * kGravity);
+        cls->range = cls->givenRange;
+        cls->timeScale = cls->speed / speed;
+        cls->speed = speed;
+    } else if (kind == 1 || kind == 2 || kind == 3 || kind == 0x10) {
+        if (cls->givenRange > 0.0f) cls->seconds = cls->givenRange / cls->speed;
+        cls->range = cls->seconds * cls->speed;
+    } else cls->range = kind == 11 ? 240.0f : 3000.0f;
+
+    if (kind == 1) cls->kind = cls->name && std::strstr(cls->name.get(), "AA") ? 3 : 2;                                              // machine guns: 3 = against aircraft, by the name
+    if (kind == 4) {                                                      // shells: light, medium, heavy, by what they do
+        const float damage = std::max(cls->damageMin, cls->armourMin);
+        cls->kind = damage < 75.0f ? 5 : damage < 150.0f ? 6 : 7;
+    }
+    return 1;
+}
+s32 deriveTorpedoRange(ShotClass* cls) {
+    deriveRange(cls);
+    cls->range = cls->swimSpeed * cls->seconds * 0.6f;                    // less than it could swim, to be sure
+    cls->entrySpeed = std::sqrt(2.0f * cls->valueE0 * kGravity);
+    return cls->entrySpeed > 0.0f;
+}
+s32 isShorterThan(const Vec3* v, float most) { return std::fabs(v->x) < most && std::fabs(v->y) < most && std::fabs(v->z) < most; }
+
+x32::Rep rows[] = {
+    {0x6E0B40, "weapon_flight", "setVisible", GAME_MEMBER(setVisible)},
+    {0x6E0CD0, "weapon_flight", "trailEnd", GAME_MEMBER(trailEnd)},
+    {0x6E1010, "weapon_flight", "settleBomb", GAME_MEMBER(settleBomb)},
+    {0x6E1060, "weapon_flight", "showBomb", GAME_MEMBER(showBomb)},
+    {0x6E1510, "weapon_flight", "fall", GAME_MEMBER(fall)},
+    {0x6E16D0, "weapon_flight", "launch", GAME_MEMBER(launch)},
+    {0x6E1CD0, "weapon_flight", "startMotor", GAME_MEMBER(startMotor)},
+    {0x6E2220, "weapon_flight", "placeBomb", GAME_MEMBER(placeBomb)},
+    {0x6E2490, "weapon_flight", "flightSpeed", GAME_MEMBER(flightSpeed)},
+    {0x6E2890, "weapon_flight", "bombSpeed", GAME_MEMBER(bombSpeed)},
+    {0x6E6410, "weapon_flight", "leaveWater", GAME_MEMBER(leaveWater)},
+    {0x6E65F0, "weapon_flight", "slowDown", GAME_MEMBER(slowDown)},
+    {0x6E6750, "weapon_flight", "showBullet", GAME_MEMBER(showBullet)},
+    {0x6E6900, "weapon_flight", "ageOwner", GAME_MEMBER(ageOwner)},
+    {0x6E7670, "weapon_flight", "placeFallingBullet", GAME_MEMBER(placeFallingBullet)},
+    {0x6E7760, "weapon_flight", "placeStraightBullet", GAME_MEMBER(placeStraightBullet)},
+    {0x6E7CD0, "weapon_flight", "bulletSpeed", GAME_MEMBER(bulletSpeed)},
+    {0x6E7D50, "weapon_flight", "settleBullet", GAME_MEMBER(settleBullet)},
+    {0x6E9890, "weapon_flight", "deriveRange", GAME_MEMBER(deriveRange)},
+    {0x809E10, "weapon_flight", "secondsToRange", GAME_MEMBER(secondsToRange)},
+    {0x80AA20, "weapon_flight", "setHomingTarget", GAME_MEMBER(setHomingTarget)},
+    {0x855A90, "weapon_flight", "deriveTorpedoRange", GAME_MEMBER(deriveTorpedoRange)},
+    {0x855B00, "weapon_flight", "settleTorpedo", GAME_MEMBER(settleTorpedo)},
+    {0x855B30, "weapon_flight", "placeTorpedo", GAME_MEMBER(placeTorpedo)},
+    {0x855C20, "weapon_flight", "isShorterThan", GAME_MEMBER(isShorterThan)},
+};
+const bool installed = game::install(rows);
+}  // namespace
+}  // namespace weapons::shots

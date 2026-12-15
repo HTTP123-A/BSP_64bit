@@ -1,0 +1,165 @@
+// lights.cpp - lights of a scene: their colours, which models a point light reaches, and the light that comes from everywhere.
+#include "render_calls.h"
+
+namespace game::render {
+namespace {
+constexpr u32 kSunType = 0x109019C, kSunName = 0x10901AC, kPointType = 0x10901B0, kPointName = 0x10901C0, kLightType = 0x109018C, kLightName = 0x1090198, kAmbientType = 0x1090110, kAmbientName = 0x1090118;
+constexpr u32 kAmbientNameOfRoom = 0x10903C8;
+
+struct Light {                                                            // also a Node
+    u32 table; u8 a[0x174 - 4]; Ref<void> shadows; u32 unknown178, unknown17C, unknown180;
+    Vec4 diffuse, specular, baseDiffuse;                                  // the first two: the base times the strength
+    u8 b[0x1C4 - 0x1B4]; Vec4 baseSpecular; float hardness, diffuseStrength, specularStrength;
+};
+AT(Light, shadows, 0x174); AT(Light, diffuse, 0x184); AT(Light, baseDiffuse, 0x1A4); AT(Light, baseSpecular, 0x1C4); AT(Light, specularStrength, 0x1DC);
+struct PointLight : Light { Array<Ref<Node>> reached; };
+AT(PointLight, reached, 0x1E0);
+struct LitNode { u8 a[0x3C]; Ref<LitNode> next; u8 b[0x164 - 0x40]; Array<Ref<PointLight>> lights; };
+AT(LitNode, lights, 0x164);
+struct LitScene;
+struct Ambient : CountedObject { Array<Ref<LitScene>> scenes; u32 unknown14; Vec4 colour, thirdColour, faces[6]; };
+AT(Ambient, colour, 0x18); AT(Ambient, faces, 0x38);
+struct LitScene { u8 a[0xC]; Ref<LitNode> firstNode; Counted<Ambient> ambient; u8 lights[1]; };
+AT(LitScene, lights, 0x14);
+
+Vec4 scaled(const Vec4& c, float by) { return {c.x * by, c.y * by, c.z * by, c.w * by}; }
+template <u32 PLACE> u32 wordAt() { return global<u32>(PLACE); }
+template <u32 FIRST, u32 END> bool isType(u32 type) {                     // the list of a type: itself and all it is made from
+    for (u32 at = FIRST; at != END; at += 4) if (global<u32>(at) == type) return true;
+    return false;
+}
+
+// ---- colours
+void setDiffuseStrength(Light* self, float strength) { self->diffuseStrength = strength; self->diffuse = scaled(self->baseDiffuse, strength); }
+void setSpecularStrength(Light* self, float strength) { self->specularStrength = strength; self->specular = scaled(self->baseSpecular, strength); }
+void setBaseDiffuse(Light* self, const Vec4* colour) { self->baseDiffuse = *colour; self->diffuse = scaled(*colour, self->diffuseStrength); }
+u32 shadowsOf(Light* self) { return self->shadows.address; }
+Vec3* directionFromAngles(Vec3* out, float height, float round) {
+    *out = {std::sin(round) * std::cos(height), std::sin(height), std::cos(round) * std::cos(height)};
+    return out;
+}
+Vec4* ambientColour(Ambient* self) { return &self->colour; }
+Vec4* ambientFace(Ambient* self, s32 face) { return &self->faces[face]; }
+void setAmbientColour(Ambient* self, const Vec4* colour) { self->colour = *colour; }
+void setThirdColour(Ambient* self, const Vec4* colour) { self->thirdColour = *colour; }
+void setAmbientFace(Ambient* self, const Vec4* colour, s32 face) { self->faces[face] = *colour; }
+
+// ---- who knows whom: light <-> models it reaches, ambient light <-> scenes
+template <class T> void add(Array<Ref<T>>& all, T* one) { all.append({addressOf(one)}); }
+template <class T> void forget(Array<Ref<T>>& all, const T* one) {
+    for (s32 i = 0; i < all.count; ++i) if (all[i].get() == one) { all.removeUnordered(i); return; }
+}
+void addReached(PointLight* self, Node* model) { add(self->reached, model); }
+void forgetReached(PointLight* self, Node* model) { forget(self->reached, model); }
+void addLight(LitNode* self, PointLight* light) {
+    add(self->lights, light);
+    addReached(light, reinterpret_cast<Node*>(self));
+}
+void forgetLight(LitNode* self, PointLight* light) { forget(self->lights, light); }
+void forgetAllReached(PointLight* self) {
+    for (const Ref<Node>& model : self->reached) forgetLight(reinterpret_cast<LitNode*>(model.get()), self);
+    self->reached.count = 0;
+}
+void reachNodes(LitScene* self, PointLight* light) {                      // every node near enough learns of the light
+    constexpr u32 kReach = 0xB6EF20;
+    for (LitNode* node = self->firstNode.get(); node; node = node->next.get()) call(kReach, node, {light});
+}
+void reachNodesOnce(PointLight* self, LitScene* scene) { if (self->reached.isEmpty()) reachNodes(scene, self); }
+void addScene(Ambient* self, LitScene* scene) { add(self->scenes, scene); }
+void forgetScene(Ambient* self, LitScene* scene) { forget(self->scenes, scene); }
+void setAmbient(LitScene* self, Ambient* light) {
+    if (self->ambient) forgetScene(self->ambient.get(), self);
+    self->ambient.set(light);
+    if (light) addScene(light, self);
+}
+template <u32 CHANGE> void changeLightList(LitScene* self, Node* node, bool hasResult) {
+    constexpr int kIsKind = 3;
+    if (!(callVirtual(node, kIsKind, {global<u32>(kLightType)}) & 0xFF)) return;
+    u32 result[2];
+    if (hasResult) call(CHANGE, self->lights, {result, &node}); else call(CHANGE, self->lights, {&node});
+}
+void enlistLight(LitScene* self, Node* node) { changeLightList<0xB83700>(self, node, true); }
+void delistLight(LitScene* self, Node* node) { changeLightList<0xB83E50>(self, node, false); }
+
+// ---- life
+void constructLight(Light* self, const String* name) {
+    constexpr u32 kStartNode = 0xB6F5A0, kTable = 0xD62F58;
+    const Vec4 white{1, 1, 1, 1};
+    call(kStartNode, self, {name});
+    self->table = kTable;
+    self->shadows.address = self->unknown178 = self->unknown17C = self->unknown180 = 0;
+    self->diffuse = self->baseDiffuse = white;
+    self->baseSpecular = {0, 0, 0, 1};
+    self->hardness = 64;
+    self->diffuseStrength = 1;
+}
+Light* constructSun(Light* self, const String* name) {
+    constructLight(self, name);
+    self->table = 0xD62FB0;
+    return self;
+}
+constexpr u32 kPointTable = 0xD63008;
+PointLight* constructPoint(PointLight* self, const String* name) {
+    constructLight(self, name);
+    self->table = kPointTable;
+    self->reached = {};
+    return self;
+}
+void destructPoint(PointLight* self) {
+    constexpr u32 kEndLight = 0xB7C5B0;
+    self->table = kPointTable;
+    forgetAllReached(self);
+    self->reached.destroy();
+    call(kEndLight, self);
+}
+void destructAmbient(Ambient* self) {
+    self->scenes.destroy();
+    self->table = 0xD5C104;
+    call(calls::kEndCounted, self);
+}
+
+x32::Rep rows[] = {
+    {0xB7AA00, "render_lights", "ambientType", GAME_STDCALL(wordAt<kAmbientType>)},
+    {0xB7AA10, "render_lights", "ambientName", GAME_STDCALL(wordAt<kAmbientName>)},
+    {0xB7AA70, "render_lights", "lightType", GAME_STDCALL(wordAt<kLightType>)},
+    {0xB7AAA0, "render_lights", "lightName", GAME_STDCALL(wordAt<kLightName>)},
+    {0xB7AAE0, "render_lights", "sunType", GAME_STDCALL(wordAt<kSunType>)},
+    {0xB7AB10, "render_lights", "sunName", GAME_STDCALL(wordAt<kSunName>)},
+    {0xB7AB40, "render_lights", "pointType", GAME_STDCALL(wordAt<kPointType>)},
+    {0xB7AB50, "render_lights", "pointName", GAME_STDCALL(wordAt<kPointName>)},
+    {0xB8F9C0, "render_lights", "roomName", GAME_STDCALL(wordAt<kAmbientNameOfRoom>)},
+    {0xB7C420, "render_lights", "isAmbient", GAME_STDCALL((isType<kAmbientType, kAmbientName>))},
+    {0xB7C580, "render_lights", "isLight", GAME_STDCALL((isType<kLightType, kLightName>))},
+    {0xB7C6D0, "render_lights", "isSun", GAME_STDCALL((isType<kSunType, kSunName>))},
+    {0xB7C740, "render_lights", "isPoint", GAME_STDCALL((isType<kPointType, kPointName>))},
+    {0xB7AF90, "render_lights", "setDiffuseStrength", GAME_MEMBER(setDiffuseStrength)},
+    {0xB7B010, "render_lights", "setSpecularStrength", GAME_MEMBER(setSpecularStrength)},
+    {0x4B62E0, "render_lights", "setBaseDiffuse", GAME_MEMBER(setBaseDiffuse)},
+    {0xB7AAB0, "render_lights", "shadowsOf", GAME_MEMBER(shadowsOf)},
+    {0x4B4D80, "render_lights", "directionFromAngles", GAME_MEMBER(directionFromAngles)},
+    {0xB7AA20, "render_lights", "ambientColour", GAME_MEMBER(ambientColour)},
+    {0xB7AA40, "render_lights", "ambientFace", GAME_MEMBER(ambientFace)},
+    {0xB7AF20, "render_lights", "setAmbientColour", GAME_MEMBER(setAmbientColour)},
+    {0xB7AF40, "render_lights", "setThirdColour", GAME_MEMBER(setThirdColour)},
+    {0xB7AF60, "render_lights", "setAmbientFace", GAME_MEMBER(setAmbientFace)},
+    {0xB7BE40, "render_lights", "addReached", GAME_MEMBER(addReached)},
+    {0xB7C1A0, "render_lights", "forgetReached", GAME_MEMBER(forgetReached)},
+    {0xB6EED0, "render_lights", "addLight", GAME_MEMBER(addLight)},
+    {0xB6F3C0, "render_lights", "forgetLight", GAME_MEMBER(forgetLight)},
+    {0xB7C160, "render_lights", "forgetAllReached", GAME_MEMBER(forgetAllReached)},
+    {0xB72140, "render_lights", "reachNodes", GAME_MEMBER(reachNodes)},
+    {0xB7B090, "render_lights", "reachNodesOnce", GAME_MEMBER(reachNodesOnce)},
+    {0xB7BF90, "render_lights", "addScene", GAME_MEMBER(addScene)},
+    {0xB7BD50, "render_lights", "forgetScene", GAME_MEMBER(forgetScene)},
+    {0xB825D0, "render_lights", "setAmbient", GAME_MEMBER(setAmbient)},
+    {0xB83D50, "render_lights", "enlistLight", GAME_MEMBER(enlistLight)},
+    {0xB83EC0, "render_lights", "delistLight", GAME_MEMBER(delistLight)},
+    {0xB7C4C0, "render_lights", "constructLight", GAME_MEMBER(constructLight)},
+    {0xB7C6B0, "render_lights", "constructSun", GAME_MEMBER(constructSun)},
+    {0xB7C710, "render_lights", "constructPoint", GAME_MEMBER(constructPoint)},
+    {0xB7C770, "render_lights", "destructPoint", GAME_MEMBER(destructPoint)},
+    {0xB7C450, "render_lights", "destructAmbient", GAME_MEMBER(destructAmbient)},
+};
+const bool installed = install(rows);
+}  // namespace
+}  // namespace game::render

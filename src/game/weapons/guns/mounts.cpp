@@ -1,0 +1,122 @@
+// mounts.cpp - where a gun may turn and fire: the ring of sectors of a mount. Unit files describe single sectors; here they cut the full circle into pieces.
+#include "guns_types.h"
+
+namespace weapons::guns {
+namespace {
+const Sector* firstSector(const Mount* mount, float yaw) {
+    for (const Sector& s : mount->sectors) if (s.holdsYaw(yaw)) return &s;
+    return nullptr;
+}
+void insertSector(Array<Sector>& sectors, s32 at, const Sector& sector) {
+    sectors.append(sector);
+    for (s32 i = sectors.count - 1; i > at; --i) sectors[i] = sectors[i - 1];
+    sectors[at] = sector;
+}
+bool holdsYaw(const Sector* sector, float yaw) { return sector->holdsYaw(yaw); }
+}  // namespace
+
+const Sector* sectorFor(const Mount* mount, float yaw, float pitch) {
+    for (const Sector& s : mount->sectors) if (s.holdsYaw(yaw) && s.holdsPitch(pitch) && s.allows & kMayTurn) return &s;
+    return nullptr;
+}
+bool mayFire(const Mount* mount, float yaw, float pitch) {
+    for (const Sector& s : mount->sectors) if (s.holdsYaw(yaw) && s.holdsPitch(pitch) && s.allows & kMayFire) return true;
+    return false;
+}
+
+// The wanted yaw if the mount may fire there, else the near edge of the next firing sector to the left or right, as far as the mount can turn without a break.
+float nearestFiringYaw(const Mount* mount, float yaw, float most) {
+    const Sector* at = firstSector(mount, yaw);
+    if (!at) return kNever;
+    if (at->allows & kMayFire) return yaw;
+    float best = kNever, way = kTwoPi;
+    const s32 count = mount->sectors.count, here = static_cast<s32>(at - mount->sectors.begin());
+    for (const s32 step : {count - 1, 1}) {                               // one back, one on, around the ring
+        for (s32 i = (here + step) % count; i != here && mount->sectors[i].allows & kMayTurn; i = (i + step) % count) {
+            const Sector& s = mount->sectors[i];
+            if (!(s.allows & kMayFire)) continue;
+            const float edge = gapBetween(yaw, s.yawMin) <= gapBetween(yaw, s.yawMax) ? s.yawMin : s.yawMax;
+            if (gapBetween(yaw, edge) < way) { best = edge; way = gapBetween(yaw, edge); }
+            break;
+        }
+    }
+    return way > most ? kNever : best;
+}
+
+namespace {
+// Cuts the new piece out of the sector that holds it; what is left to its sides keeps the old angles.
+void cutSector(Mount* mount, const Sector* piece) {
+    Array<Sector>& sectors = mount->sectors;
+    s32 at = -1;
+    for (s32 i = 0; i < sectors.count; ++i) if (sectors[i].holdsYaw(piece->yawMin) && sectors[i].holdsYaw(piece->yawMax)) at = i;
+    if (at < 0) return;                                                   // overlaps two sectors: the game wrote to address 0 here
+    const Sector old = sectors[at], added = *piece;
+    if (gapBetween(old.yawMin, added.yawMin) < kHalfDegree) sectors[at] = added;
+    else {
+        sectors[at].yawMax = added.yawMin;
+        insertSector(sectors, ++at, added);
+    }
+    if (gapBetween(old.yawMax, added.yawMax) < kHalfDegree) return;
+    Sector rest = old;
+    rest.yawMin = added.yawMax;
+    insertSector(sectors, at + 1, rest);
+}
+}  // namespace
+
+void addSector(Mount* mount, Sector* s) {
+    if (s->yawMin == 0.0f && s->yawMax == 0.0f && s->pitchMin == 0.0f && s->pitchMax == 0.0f) return;                            // an empty line of the unit file
+    constexpr float kTooNarrow = 0.01f;
+    if (std::fabs(s->yawMin - s->yawMax) < kTooNarrow) {
+        s->yawMin = wrapped(s->yawMin - kTooNarrow);
+        s->yawMax = wrapped(s->yawMax + kTooNarrow);
+    }
+    s->yawMin = std::clamp(s->yawMin, -kAlmostPi, kAlmostPi);
+    s->yawMax = std::clamp(s->yawMax, -kAlmostPi, kAlmostPi);
+    if (s->yawMax < s->yawMin) {                                          // goes over the seam of the ring: two pieces
+        const float end = s->yawMax;
+        s->yawMax = kAlmostPi;
+        cutSector(mount, s);
+        s->yawMin = -kAlmostPi;
+        s->yawMax = end;
+    }
+    cutSector(mount, s);
+}
+
+namespace {
+Mount* construct(Mount* mount) {
+    mount->table = calls::kMountTable;
+    mount->users = 1;
+    mount->unknown0C = mount->unknown0D = 0;
+    mount->unknown10.construct();
+    mount->unknown1C.construct();
+    mount->unknown28.construct();
+    mount->sectors = {};
+    mount->frame = {{1, 0, 0}, 0, {0, 1, 0}, 0, {0, 0, 1}, 0, {0, 0, 0}, 1};
+    mount->sectors.append({0, {}, -kAlmostPi, kAlmostPi, 0, 0});          // the full circle, nothing allowed
+    return mount;
+}
+void destruct(Mount* mount) {
+    mount->table = calls::kMountTable;
+    game::release(mount->unknown8C.get());
+    mount->unknown8C.address = 0;
+    mount->sectors.destroy();
+    mount->unknown28.destroy();
+    mount->unknown1C.destroy();
+    mount->unknown10.destroy();
+    call(calls::kEndCounted, mount);
+}
+void clearList(List<Counted<CountedObject>>* list) { list->clear(); }
+
+x32::Rep rows[] = {
+    {0x7F5960, "weapon_mounts", "holdsYaw", GAME_MEMBER(holdsYaw)},
+    {0x7F5A10, "weapon_mounts", "cutSector", GAME_MEMBER(cutSector)},
+    {0x7F6190, "weapon_mounts", "nearestFiringYaw", GAME_MEMBER(nearestFiringYaw)},
+    {0x7F6840, "weapon_mounts", "sectorFor", GAME_MEMBER(sectorFor)},
+    {0x7F6B10, "weapon_mounts", "addSector", GAME_MEMBER(addSector)},
+    {0x7F7070, "weapon_mounts", "clearList", GAME_MEMBER(clearList)},
+    {0x7F7110, "weapon_mounts", "construct", GAME_MEMBER(construct)},
+    {0x7F7300, "weapon_mounts", "destruct", GAME_MEMBER(destruct)},
+};
+const bool installed = game::install(rows);
+}  // namespace
+}  // namespace weapons::guns

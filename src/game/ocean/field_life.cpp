@@ -1,0 +1,177 @@
+// field_life.cpp - making and ending the sea: its grid of points, cameras and pictures; the copy of the heights in the graphics card.
+#include "ocean_types.h"
+
+namespace game::ocean {
+namespace {
+constexpr u32 kTable = 0xD63E10, kWatchedTable = 0xD63E08, kBaseTable = 0xD63B5C, kBaseWatchedTable = 0xD63B54;
+
+// ---- the grid: places 0 ... 1 of the screen, one strip that runs to and fro
+void writePoints(Vec2* point, Size size) {
+    const float stepX = 1 / static_cast<float>(size.width - 1), stepY = 1 / static_cast<float>(size.height - 1);
+    float y = 0;
+    for (u32 row = 0; row < size.height; ++row, y += stepY) {
+        float x = 0;
+        for (u32 column = 0; column < size.width; ++column, x += stepX) *point++ = {x, y};
+    }
+}
+u32 writeStrip(u16* index, Size size) {                                   // answers the number of points in it
+    const u16* const first = index;
+    const s32 width = static_cast<s32>(size.width);
+    s32 step = 1;
+    for (u32 row = 1; row < size.height; ++row, step = -step) {
+        const s32 upper = static_cast<s32>(row - 1) * width, lower = upper + width;
+        s32 column = step > 0 ? 0 : width - 1;
+        for (; column >= 0 && column < width; column += step) {
+            *index++ = static_cast<u16>(upper + column);
+            *index++ = static_cast<u16>(lower + column);
+        }
+        *index++ = static_cast<u16>(upper + column - step);               // once more, so that the strip turns without a visible triangle
+    }
+    return static_cast<u32>(index - first);
+}
+void build(WaveField* self) { buildGrid(self); }
+void setQuality(WaveField* self, s32 quality) {
+    constexpr int kResize = 3;
+    global<s32>(calls::kQuality) = quality;
+    self->gridSize = self->isSimple ? Size{32, 32} : Size{128, 256};
+    callVirtual(self->generator.get(), kResize, {self->gridSize.width, self->gridSize.height});
+    build(self);
+}
+
+// ---- the heights as a texture with four small floats per point: shift x, depth, shift z, depth
+void uploadHeights(WaveField* self) {
+    struct SmallFloats { u16 value[4]; };
+    Texture* texture = self->heights.get();
+    u32 width = texture->width(), height = texture->height();
+    for (u32 level = 0; level < texture->levels; ++level, width /= 2, height /= 2) {
+        const LockedPixels locked = texture->lock(level);
+        auto* out = reinterpret_cast<SmallFloats*>(locked.pixels.get());
+        const Cell* cell = self->levels[static_cast<s32>(level)].cells.get();
+        for (u32 i = 0; i < width * height; ++i, ++cell) {
+            const float values[4] = {cell->shiftX, cell->depth, cell->shiftZ, cell->depth};
+            SmallFloats small;
+            call(calls::kToSmallFloats, 0, {&small, values, 4});
+            out[i] = small;
+        }
+        texture->unlock(level);
+    }
+}
+void sampleSlopeOf(WaveField* self, Vec2* out, float x, float z) { *out = sampleSlope(*self, x, z); }
+s32 nothing(void*, u32, u32, u32) { return 0; }
+
+// ---- life
+void targetsFor(FrameTargets* targets, Texture* picture, Surface* depth) {
+    Surface* colour = picture->surface(0);
+    setTargets(targets, colour, depth);
+    letGo(colour);
+}
+void makeShadowCamera(WaveField* self) {
+    constexpr u32 kAll = 7;
+    adopt(self->shadow, renderer()->texture({1024, 1024}, 1, kColour8, kTarget));
+    setRef(self->shadowCamera, newCamera("OceanShadowRenderCamera"));
+    call(calls::kClearFlags, self->shadowCamera, {kAll});
+    call(calls::kClearColour, self->shadowCamera, {0});
+    Viewport* viewport = newViewport();
+    call(calls::kSetViewport, self->shadowCamera, {viewport});
+    const Size size{self->shadow->width(), self->shadow->height()};
+    call(calls::kViewportSize, viewport, {&size});
+    letGo(viewport);
+    Surface* depth = renderer()->depth(size, kDepth24);
+    self->shadowTargets.address = addressOf(newTargets());
+    targetsFor(self->shadowTargets.get(), self->shadow.get(), depth);
+    letGo(depth);
+}
+WaveField* construct(WaveField* self, Scene* scene, bool isSimple) {
+    constexpr u32 kCreatePictures = 0xB9DC20, kHasHalfFloats = 0xF8D398;
+    call(calls::kFieldBase, self, {scene});
+    self->isSimple = isSimple;
+    self->table = kTable;
+    self->watched.table = kWatchedTable;
+    const Size size{512, 512};
+    call(kCreatePictures, self, {global<u8>(kHasHalfFloats) != 0 ? kHalf4 : kColour8, &size});
+    call(calls::kFieldPictures, self);
+    makeShadowCamera(self);
+    targetsFor(self->reflectionTargets.get(), self->reflection.get(), self->depth.get());
+    targetsFor(self->refractionTargets.get(), self->refraction.get(), self->depth.get());
+    return self;
+}
+WaveField* create(Scene* scene, bool isSimple) { return construct(static_cast<WaveField*>(allocate(sizeof(WaveField))), scene, isSimple); }
+void destruct(WaveField* self) {
+    self->table = kBaseTable;
+    self->watched.table = kBaseWatchedTable;
+    self->unknown610.set(nullptr);
+    self->spectrum.set(nullptr);
+    releaseNodes(self->unknown600, self->ringModel, self->heightModel);
+    clearAll(self->unknown4E8, self->unknown4F0);
+    clearAll(self->reflectionTargets, self->refractionTargets, self->shadowTargets);
+    releaseNode(self->shadowCamera);
+    self->unknownF0.set(nullptr);
+    releaseNodes(self->grid, self->foamModel);
+    self->refractionScene.set(nullptr);
+    call(calls::kMaterialOwner, self->aboveMaterial, {0, 0});
+    call(calls::kMaterialOwner, self->underMaterial, {0, 0});
+    clearAll(self->aboveMaterial, self->underMaterial);
+    self->gridPoints.set(nullptr);
+    self->gridLayout.set(nullptr);
+    clearAll(self->heights, self->lastHeights);
+    releaseNodes(self->reflectionCamera, self->refractionCamera);
+    self->reflectionScene.set(nullptr);
+    self->underWaterFog.set(nullptr);
+    self->generator.set(nullptr);
+    self->depth.set(nullptr);
+    clearAll(self->shadow, self->reflection, self->refraction);
+    self->scene.set(nullptr);
+    self->coverage.destroy();
+    self->floating.destroy();
+    self->terrains.destroy();
+    self->rings.destroy();
+    self->levels.destroy();
+    self->unknown27C.destroy();
+    self->foam.secondTexture.destroy();
+    self->foam.texture.destroy();
+    call(calls::kEndLinked, &self->watched);
+}
+
+x32::Rep rows[] = {
+    {0xBA5240, "ocean_life", "buildGrid", GAME_MEMBER(build)},
+    {0xBA6BD0, "ocean_life", "setQuality", GAME_MEMBER(setQuality)},
+    {0xBA5030, "ocean_life", "uploadHeights", GAME_MEMBER(uploadHeights)},
+    {0xBA2B50, "ocean_life", "sampleSlope", GAME_MEMBER(sampleSlopeOf)},
+    {0xBA2470, "ocean_life", "nothing", GAME_MEMBER(nothing)},
+    {0xBA6C40, "ocean_life", "construct", GAME_MEMBER(construct)},
+    {0xBA6FB0, "ocean_life", "create", GAME_REGISTERS(create)},
+    {0xBA24B0, "ocean_life", "destruct", GAME_MEMBER(destruct)},
+};
+const bool installed = install(rows);
+}  // namespace
+
+void buildGrid(WaveField* self) {
+    Geometry* geometry = self->grid->geometry.get();
+    call(calls::kForgetSections, geometry);
+    call(calls::kSetIndexes, geometry, {0});
+    self->gridPoints.set(nullptr);
+    const Size size = self->gridSize;
+    const u32 count = size.width * size.height;
+    VertexLayout* format = renderer()->vertexFormat("projocean.mvfm");
+    adopt(self->gridPoints, renderer()->vertexStream(count, 1, format));
+    letGo(format);
+    writePoints(static_cast<Vec2*>(self->gridPoints->lock(count, 0, 0)), size);
+    self->gridPoints->unlock();
+    IndexStream* strip = renderer()->indexStream(2 * count, 1, kIndex16);
+    const u32 length = writeStrip(strip->lock(), size);
+    strip->unlock();
+    call(calls::kSetIndexes, geometry, {strip});
+    Section* section = newSection();
+    section->primitive = kTriangleStrip;
+    section->baseVertex = section->firstIndex = 0;
+    section->vertexCount = count;
+    section->primitiveCount = length - 2;
+    call(calls::kSetMaterial, section, {self->aboveMaterial});
+    call(calls::kAddStream, section, {self->gridPoints});
+    call(calls::kAddStream, section, {self->generator->streams[self->generator->shown]});
+    call(calls::kSetLayout, section, {self->gridLayout});
+    call(calls::kAddSection, geometry, {section});
+    letGo(section);
+    letGo(strip);
+}
+}  // namespace game::ocean

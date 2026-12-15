@@ -1,0 +1,111 @@
+{
+ "guest64": {
+  "repo": "C:/BSP/Battlestation Pacifics/MOD/agents/sub/guest64",
+  "ref": "master"
+ },
+ "source": {
+  "repo": "C:/BSP/BSP_Source",
+  "ref": "world_readers_x64",
+  "base": "05203d8"
+ },
+ "copy": {
+  "C:/BSP/Battlestation Pacifics/MOD/migrate/bsp_names.tsv": "tools/lifter/names/bsp_names.tsv",
+  "C:/BSP/Battlestation Pacifics/MOD/migrate/names_by_subsystem.tsv": "tools/lifter/names/names_by_subsystem.tsv",
+  "s/config/game/bsp_ultra.ini": "config/game/bsp_ultra.ini",
+  "s/docs/BEHAVIOUR_CHANGES.md": "docs/BEHAVIOUR_CHANGES.md",
+  "s/src/host_dx11/ffx/LICENSE_CAS.txt": "src/platform/render/host_dx11/ffx/LICENSE_CAS.txt",
+  "s/src/host_dx11/ffx/LICENSE_FSR1.txt": "src/platform/render/host_dx11/ffx/LICENSE_FSR1.txt"
+ },
+ "substitute": [
+  [
+   "g/lifter/gen_all.py",
+   "H+'/../eh/'",
+   "H+'/eh/'"
+  ],
+  [
+   "g/lifter/gen_all.py",
+   "H+'/../game_core/image.txt'",
+   "H+'/../../out/image.txt'"
+  ],
+  [
+   "g/lifter/gen_all.py",
+   "U.MOD+'/migrate/",
+   "U.NAMES_DIR+'/"
+  ],
+  [
+   "g/lifter/gen_fns.py",
+   "'/../game_core/gen/'",
+   "'/../../out/gen/'"
+  ],
+  [
+   "g/lifter/gen_more.py",
+   "'/../game_core/gen/'",
+   "'/../../out/gen/'"
+  ],
+  [
+   "g/lifter/flags_in.py",
+   "'/../game_core/gen/'",
+   "'/../../out/gen/'"
+  ],
+  [
+   "g/lifter/find_missed.py",
+   "H+'/..'",
+   "H+'/../..'"
+  ],
+  [
+   "g/lifter/find_missed.py",
+   "'obj/bsp_guest.exe'",
+   "'out/bsp_guest.exe'"
+  ],
+  [
+   "g/lifter/find_missed.py",
+   "'game_core/gen/",
+   "'out/gen/"
+  ],
+  [
+   "g/lifter/find_missed.py",
+   "'lifter/extra_vas.txt'",
+   "'tools/lifter/extra_vas.txt'"
+  ],
+  [
+   "g/lifter/uidis.py",
+   "MOD=r'C:/BSP/Battlestation Pacifics/MOD'",
+   "NAMES_DIR=MOD=HERE+'/names'   # what the functions of the game are called"
+  ],
+  [
+   "g/lifter/uidis.py",
+   "'/../obj/bsp_guest.exe'",
+   "'/../../out/bsp_guest.exe'"
+  ],
+  [
+   "g/lifter/uidis.py",
+   "MOD+'/migrate/",
+   "NAMES_DIR+'/"
+  ],
+  [
+   "g/eh/gen_resume.py",
+   "os.path.join(H,'../lifter')",
+   "os.path.join(H,'..')"
+  ],
+  [
+   "g/eh/gen_resume.py",
+   "U.MOD+'/migrate/",
+   "U.NAMES_DIR+'/"
+  ],
+  [
+   "g/patches/image.py",
+   "ROOT=os.path.dirname(H); SRC='C:/BSP/BSP_Source/'; EXE=SRC+'out/ref/bsp_hybrid.exe'; INI=SRC+'config/game/bsp_ultra.ini'",
+   "ROOT=os.path.normpath(H+'/../../..').replace('\\\\','/'); EXE=os.environ.get('BSP_GAME_EXE',ROOT+'/assets/ref/bsp_hybrid.exe'); INI=ROOT+'/config/game/bsp_ultra.ini'"
+  ],
+  [
+   "g/patches/image.py",
+   "ROOT+'/obj/",
+   "ROOT+'/out/"
+  ],
+  [
+   "g/clean/ultra_x64.cpp",
+   "return std::string(\"C:\\\\BSP\\\\BSP_Source\\\\config\\\\game\\\\bsp_ultra.ini\");",
+   "wchar_t exe[MAX_PATH] = {};                                                // beside the program: config\\game of the package or of a run\n        GetModuleFileNameW(nullptr, exe, MAX_PATH);\n        const std::wstring own = std::wstring(exe, std::wstring(exe).find_last_of(L'\\\\') + 1) + L\"config\\\\game\\\\bsp_ultra.ini\";\n        WideCharToMultiByte(CP_ACP, 0, own.c_str(), -1, b, sizeof b, nullptr, nullptr);\n        return std::string(b);"
+  ]
+ ]
+}

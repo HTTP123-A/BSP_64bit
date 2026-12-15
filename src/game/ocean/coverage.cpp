@@ -1,0 +1,169 @@
+// coverage.cpp - where the sea is calm: coasts bring a grey picture of how high the waves may be (meshes whose effect is called "oceanwavedamp"), and the grids the heights are kept in.
+#include "ocean_types.h"
+#include <vector>
+
+namespace game::ocean {
+namespace {
+// ---- how much of the wave height is left at a place, 0 ... 1
+float coverageAt(WaveField* self, float x, float z) {
+    for (const Coverage& c : self->coverage) {
+        if (x < c.low.x || z < c.low.y || x > c.high.x || z > c.high.y) continue;
+        const auto cell = [](float at, float size) { return static_cast<s32>(std::min(static_cast<u32>(static_cast<s32>(at * size)), static_cast<u32>(static_cast<s32>(size - 1)))); };
+        const s32 column = cell((x - c.low.x) * c.inverseSize.x, c.width);
+        const s32 row = cell(1 - (z - c.low.y) * c.inverseSize.y, c.height);     // the picture's first row lies in the north
+        return static_cast<float>(c.mask[row * static_cast<s32>(c.width) + column]) / 255;
+    }
+    return 1;
+}
+
+// ---- reading the picture: its first version that is at most 128 wide; only one colour counts
+bool readMask(Texture* texture, Coverage* coverage) {
+    constexpr u32 kLargest = 128;
+    constexpr int kMiddleColour = 2, kPixel = 4;
+    if (!texture) return false;
+    u32 level = 0, width = texture->width();
+    for (; width > kLargest; width /= 2) ++level;
+    if (width == 0 || level >= texture->levels) return false;
+    Surface* from = texture->surface(level);
+    const Size size{from->width(), from->height()};
+    Texture* readable = renderer()->texture(size, 1, kColour8, kDynamic);
+    Surface* pixels = readable->surface(0);
+    pixels->copyFrom(from);
+    coverage->mask.resize(static_cast<s32>(size.width * size.height));
+    const LockedPixels locked = pixels->lock(0);
+    for (u32 row = 0; row < size.height; ++row)
+        for (u32 column = 0; column < size.width; ++column)
+            coverage->mask[static_cast<s32>(row * size.width + column)] = locked.pixels.get()[static_cast<s32>(row) * locked.pitch + static_cast<s32>(column) * kPixel + kMiddleColour];
+    pixels->unlock();
+    coverage->width = static_cast<float>(size.width);
+    coverage->height = static_cast<float>(size.height);
+    letGo(pixels);
+    letGo(readable);
+    letGo(from);
+    return true;
+}
+
+bool dampsWaves(const Section& section) {
+    const String& path = *call<const String*>(calls::kEffectName, section.material->effect);
+    const std::string_view name = path.view().substr(path.view().rfind('/') + 1);
+    return name.find("oceanwavedamp") != name.npos;
+}
+Coverage areaOf(Node* owner, const Section& section) {
+    constexpr float kFar = 1.0e10f;
+    Coverage area{};
+    setRef(area.owner, owner);
+    area.low = {kFar, kFar};
+    area.high = {-kFar, -kFar};
+    VertexStream* points = section.streams[0].get();
+    points->lock(0, 0, 1);
+    for (u32 i = 0, count = points->count(); i < count; ++i) {
+        Vec3 at;
+        call(calls::kReadPosition, points, {&at, i});
+        area.low = {std::min(area.low.x, at.x), std::min(area.low.y, at.z)};
+        area.high = {std::max(area.high.x, at.x), std::max(area.high.y, at.z)};
+    }
+    points->unlock();
+    const Vec3 place = placeOf(owner);
+    area.low = {area.low.x + place.x, area.low.y + place.z};
+    area.high = {area.high.x + place.x, area.high.y + place.z};
+    area.inverseSize = {1 / (area.high.x - area.low.x), 1 / (area.high.y - area.low.y)};
+    return area;
+}
+void addMesh(WaveField* self, Node* owner, Model* model) {
+    Geometry* geometry = model->geometry.get();
+    std::vector<Counted<Section>> damping;                                // the sections that stay: the others are drawn with the land
+    for (u32 i = 0; i < geometry->sectionCount; ++i) {
+        Section* section = geometry->sections[i].get();
+        if (!dampsWaves(*section)) continue;
+        damping.push_back({});
+        damping.back().address = 0;
+        damping.back().set(section);
+    }
+    if (damping.empty()) return;
+    call(calls::kForgetSections, geometry);
+    setParent(model, nullptr);
+    setScene(model, self->generator->wavesScene.get());
+    self->floating.append({{addressOf(owner)}, {addressOf(model)}});
+    for (Counted<Section>& section : damping) {
+        Coverage area = areaOf(owner, *section.get());
+        const Material& material = *section->material.get();
+        if (readMask(material.textureCount > 0 ? material.firstTexture.get() : nullptr, &area)) self->coverage.append(area);
+        call(calls::kAddSection, geometry, {section});
+        section.set(nullptr);
+        Element<Coverage>::end(area);
+    }
+}
+void addNode(WaveField* self, Node* owner, Node* node) {
+    constexpr int kIsKind = 3;
+    const bool isModel = callVirtual<bool>(node, kIsKind, {call(calls::kModelType, 0)});
+    const u32 meshes = isModel ? call(calls::kGeometryCount, node) : 0;
+    for (u32 i = 0; i < meshes; ++i) addMesh(self, owner, node);
+    for (Node* child = node->firstChild.get(); child;) {
+        Node* next = child->next.get();                                   // the child may leave its parent
+        addNode(self, owner, child);
+        child = next;
+    }
+}
+void addTerrain(WaveField* self, Node* terrain) {
+    addNode(self, terrain, terrain);
+    self->terrains.append({addressOf(terrain)});
+}
+void removeTerrain(WaveField* self, Node* terrain) {
+    for (s32 i = 0; i < self->terrains.count; ++i)
+        if (self->terrains[i].get() == terrain) { self->terrains.removeUnordered(i); break; }
+    for (s32 i = 0; i < self->floating.count;) {
+        if (self->floating[i].owner.get() != terrain) { ++i; continue; }
+        Ref<Node>& node = self->floating[i].node;
+        setParent(node.get(), nullptr);
+        setScene(node.get(), nullptr);
+        releaseNode(node);
+        self->floating.removeUnordered(i);
+    }
+    for (s32 i = 0; i < self->coverage.count;) {
+        if (self->coverage[i].owner.get() == terrain) self->coverage.removeUnordered(i);
+        else ++i;
+    }
+}
+
+// ---- the arrays themselves
+template <class T> void reserve(Array<T>* self, s32 count) { self->reserve(count); }
+template <class T> void resize(Array<T>* self, s32 count) { self->resize(count); }
+void assignMask(Array<u8>* self, const Array<u8>* from) { if (self != from) copyBytes(*self, *from); }
+void destroyCoverage(Coverage* self) { self->mask.destroy(); }
+void copyCoverage(Coverage* self, const Coverage* from) { Element<Coverage>::copy(*self, *from); }
+void assignLevel(Level* self, const Level* from) { Element<Level>::assign(*self, *from); }
+void resizeLevelRow(Level* self, s32 width, s32 height) { resizeLevel(self, width, height); }
+
+x32::Rep rows[] = {
+    {0xB9CF50, "ocean_coverage", "coverageAt", GAME_MEMBER(coverageAt)},
+    {0xB9E170, "ocean_coverage", "readMask", GAME_STDCALL(readMask)},
+    {0xBA0C00, "ocean_coverage", "addNode", GAME_MEMBER(addNode)},
+    {0xBA1370, "ocean_coverage", "addTerrain", GAME_MEMBER(addTerrain)},
+    {0xB9FE00, "ocean_coverage", "removeTerrain", GAME_MEMBER(removeTerrain)},
+    {0xB9D2B0, "ocean_coverage", "reserveMask", GAME_MEMBER(reserve<u8>)},
+    {0xB9DF80, "ocean_coverage", "resizeMask", GAME_MEMBER(resize<u8>)},
+    {0xB9E5D0, "ocean_coverage", "assignMask", GAME_MEMBER(assignMask)},
+    {0xB9E6B0, "ocean_coverage", "destroyCoverage", GAME_MEMBER(destroyCoverage)},
+    {0xB9ED40, "ocean_coverage", "copyCoverage", GAME_MEMBER(copyCoverage)},
+    {0xB9EDA0, "ocean_coverage", "reserveCoverage", GAME_MEMBER(reserve<Coverage>)},
+    {0xB9EFA0, "ocean_coverage", "resizeCoverage", GAME_MEMBER(resize<Coverage>)},
+    {0xB9D490, "ocean_coverage", "resizeLevel", GAME_MEMBER(resizeLevelRow)},
+    {0xB9E0C0, "ocean_coverage", "assignLevel", GAME_MEMBER(assignLevel)},
+    {0xB9E7A0, "ocean_coverage", "reserveLevels", GAME_MEMBER(reserve<Level>)},
+    {0xB9EF20, "ocean_coverage", "resizeLevels", GAME_MEMBER(resize<Level>)},
+};
+const bool installed = install(rows);
+}  // namespace
+
+Level* resizeLevel(Level* self, s32 width, s32 height) {                  // keeps what fits; new cells are not set
+    Cell* cells = allocateArray<Cell>(width * height);
+    const s32 keptWidth = std::min(width, self->width), keptHeight = std::min(height, self->height);
+    for (s32 row = 0; row < keptHeight; ++row)
+        std::memcpy(cells + row * width, self->cells.get() + row * self->width, sizeof(Cell) * static_cast<size_t>(std::max(keptWidth, 0)));
+    release(self->cells.get());
+    self->width = width;
+    self->height = height;
+    setRef(self->cells, cells);
+    return self;
+}
+}  // namespace game::ocean

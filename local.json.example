@@ -1,0 +1,6 @@
+{
+ "game": "<THIS_FOLDER>\\out\\game",
+ "shaders": "<THIS_FOLDER>\\assets\\shaders",
+ "saves": "<THIS_FOLDER>\\out\\saves",
+ "jobs": 4
+}

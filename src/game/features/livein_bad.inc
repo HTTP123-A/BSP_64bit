@@ -1,0 +1,7 @@
+0x00766FC0, // game_world netcreate_construct_766fc0 <- bad call 0x0042D2E0 missing edx (modules/game_world/src/gw_world4.h:842)
+0x008C9460, // camera_input l_8c9460 <- bad call 0x008C9350 missing ebx (modules/camera_input/lift/src/fx_lifted.h:21677)
+0x008C9A10, // camera_input l_8c9a10 <- bad call 0x008C9350 missing ebx (modules/camera_input/lift/src/fx_lifted.h:20694)
+0x00941C20, // model_anim lua_spawn_clear_mask <- bad call 0x00941AA0 missing edx (modules/model_anim/src/ma_part_anim.cpp:634)
+0x00C40FF0, // ai dyn_taskmgr_destroy_c40ff0 <- bad call 0x00C37690 missing esi (modules/ai/planner/ports_ai_b17.h:482)
+0x00C4BD60, // dyn_physics_lift l_c4bd60 <- bad call 0x00C3FFE0 missing edi (modules/dyn_physics_lift/src/dp_lifted_g1.h:1645)
+0x00C4BE10, // dyn_physics_lift l_c4be10 <- bad call 0x00C3FFE0 missing edi (modules/dyn_physics_lift/src/dp_lifted_g1.h:877) | dyn_physics_lift l_c4be10 <- bad call 0x00C3FFE0 missing edi (modules/dyn_physics_lift/src/dp_lifted_g1.h:993)

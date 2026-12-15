@@ -1,0 +1,153 @@
+// memory.cpp - the pool of small blocks. Every string of the game takes its memory here, some 10,000 times a second.
+#include "memory.h"
+#include "game_calls.h"
+
+namespace game {
+using namespace calls;
+
+void* allocate(u32 bytes) { return call<void*>(kNew, 0, {bytes}); }
+void release(void* block) { if (block) call(kFree, 0, {block}); }
+
+void enter(Lock& lock) {
+    call(global<u32>(kEnterLock), 0, {&lock});
+    ++lock.depth;
+}
+void leave(Lock& lock) {
+    --lock.depth;
+    call(global<u32>(kLeaveLock), 0, {&lock});
+}
+Singletons& singletons() {
+    if (auto* made = global<Ref<Singletons>>(kSingletons).get()) return *made;
+    call(kGetSingletons, 0);
+    return *global<Ref<Singletons>>(kSingletons).get();
+}
+
+namespace {
+constexpr u32 kSizes = 150;                                               // blocks of 150 bytes and more come from the heap
+constexpr u32 kPlaces = 0x80000, kPlaceMask = kPlaces - 1;
+
+// The free blocks of all sizes share one ring of places. A size owns the places first .. last; when its part grows into the next one, that part moves
+// up by one place (its first block goes to its end), and so on.
+struct FreeRing {
+    Ref<void> places[kPlaces];
+    u32 first[kSizes], last[kSizes];                                      // last + 1 == first: none free
+    s32 count, most;
+
+    static u32 after(u32 place) { return (place + 1) & kPlaceMask; }
+    bool isEmpty(u32 size) const { return after(last[size]) == first[size]; }
+    void* take(u32 size) {
+        --count;
+        void* block = places[last[size]].get();
+        last[size] = (last[size] - 1) & kPlaceMask;
+        return block;
+    }
+    void put(void* block, u32 size) {
+        u32 carried = addressOf(block), part = size;
+        last[part] = after(last[part]);
+        for (u32 next = (size + 1) % kSizes; next != size && last[part] == first[next]; next = (next + 1) % kSizes) {
+            if (!isEmpty(next)) std::swap(carried, places[first[next]].address);
+            first[next] = after(first[next]);
+            last[next] = after(last[next]);
+            part = next;
+        }
+        places[last[part]].address = carried;
+        most = std::max(most, ++count);
+    }
+    void clear() {
+        for (u32 size = 0; size < kSizes; ++size) {
+            first[size] = size * (kPlaces / kSizes);
+            last[size] = (first[size] - 1) & (size == 0 ? kPlaceMask : ~0u);
+        }
+        count = most = 0;
+    }
+};
+AT(FreeRing, first, 0x200000); AT(FreeRing, last, 0x200258); AT(FreeRing, count, 0x2004B0);
+
+struct Pool {
+    u32 table, unknown04;
+    u8 storage[0x6ACFC0];                                                 // new blocks are cut off here
+    u32 used;
+    FreeRing free;
+    Lock lock;
+};
+AT(Pool, used, 0x6ACFC8); AT(Pool, free, 0x6ACFCC); AT(Pool, lock, 0x8AD484);
+static_assert(sizeof(Pool) == 0x8AD4A0);
+
+void* heapBlock(u32 bytes) { return call<void*>(kMalloc, 0, {bytes}); }
+Pool* construct(Pool* pool) {
+    pool->table = kPoolTable;
+    pool->free.clear();
+    call(global<u32>(kInitializeLock), 0, {&pool->lock});
+    pool->lock.depth = 0;
+    pool->used = 0;
+    return pool;
+}
+Pool* getPool() {
+    Ref<Pool>& pool = global<Ref<Pool>>(kPool);
+    if (pool) return pool.get();
+    Guard guard(singletons().lock.get());
+    if (!pool) {                                                          // another thread may have been faster
+        if (void* memory = allocate(sizeof(Pool))) setRef(pool, construct(static_cast<Pool*>(memory)));
+        call(kRegisterSingleton, &singletons(), {pool});
+    }
+    return pool.get();
+}
+void* take(Pool* pool, u32 bytes, u32) {
+    if (bytes >= kSizes) return heapBlock(bytes);
+    Guard guard(&pool->lock);
+    if (!pool->free.isEmpty(bytes)) return pool->free.take(bytes);
+    if (pool->used + bytes > sizeof pool->storage) return heapBlock(bytes);   // the game wrote past its 7 MB here. The block joins the ring later
+    void* block = pool->storage + pool->used;
+    pool->used += bytes;
+    return block;
+}
+void put(Pool* pool, void* block, u32 bytes, u32) {
+    if (bytes >= kSizes) call(kFree, 0, {block});
+    else if (!global<u8>(kPoolIsGone)) {                                  // strings of static objects die after the pool
+        Guard guard(&pool->lock);
+        pool->free.put(block, bytes);
+    }
+}
+void putSmall(FreeRing* ring, Ref<void>* block, u32 bytes) { ring->put(block->get(), bytes); }
+FreeRing* constructRing(FreeRing* ring) {
+    ring->clear();
+    return ring;
+}
+void destroy(Pool* pool) {
+    pool->table = kPoolTable;
+    global<u32>(kPoolIsGone) = 1;
+    while (pool->lock.depth > 0) leave(pool->lock);
+    call(global<u32>(kDeleteLock), 0, {&pool->lock});
+    global<u32>(kPool) = 0;
+    pool->table = kEmptyTable;
+}
+Pool* deleteObject(Pool* pool, u32 flags) {
+    destroy(pool);
+    if (flags & 1) call(kFree, 0, {pool});
+    return pool;
+}
+Lock* createLock() {
+    auto* lock = static_cast<Lock*>(allocate(sizeof(Lock)));
+    if (!lock) return nullptr;
+    call(global<u32>(kInitializeLock), 0, {lock});
+    lock->depth = 0;
+    return lock;
+}
+
+x32::Rep rows[] = {
+    {0x419CC0, "shared_memory", "getPool", GAME_STDCALL(getPool)},
+    {0xBD1120, "shared_memory", "take", GAME_MEMBER(take)},
+    {0xBD1510, "shared_memory", "put", GAME_MEMBER(put)},
+    {0xBD12A0, "shared_memory", "putSmall", GAME_MEMBER(putSmall)},
+    {0xBD0F50, "shared_memory", "constructRing", GAME_MEMBER(constructRing)},
+    {0xBD1480, "shared_memory", "construct", GAME_MEMBER(construct)},
+    {0xBD14C0, "shared_memory", "destroy", GAME_MEMBER(destroy)},
+    {0xBD1730, "shared_memory", "deleteObject", GAME_MEMBER(deleteObject)},
+    {0xBD1860, "shared_memory", "createLock", GAME_STDCALL(createLock)},
+};
+const bool installed = install(rows);
+}  // namespace
+
+void* poolAllocate(u32 bytes) { return take(getPool(), bytes, 1); }
+void poolRelease(void* block, u32 bytes) { if (block) put(getPool(), block, bytes, 1); }
+}  // namespace game

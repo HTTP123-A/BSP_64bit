@@ -1,0 +1,2 @@
+00BF7680 memcpy   runtime/hostfn.cpp
+00BF87E0 memmove  runtime/hostfn.cpp

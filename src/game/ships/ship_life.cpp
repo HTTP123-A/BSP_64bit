@@ -1,0 +1,189 @@
+// ship_life.cpp - what happens to a ship as a whole: it is placed, leaves the map, breaks apart, sinks, launches planes.
+#include "ship_calls.h"
+
+namespace ships {
+namespace {
+// ---- placing
+void syncAfterPlacing(Ship* ship) {
+    movePart(ship->body.get(), ship->matrix());
+    resetAfterMove(ship);
+}
+// A ship that follows goes to its station in the wake of the leader; only the leader's call (a place near the middle of the map) moves it
+void placeAt(Ship* ship, const Vec3* wanted) {
+    const bool decides = !isGuest();
+    const bool follows = followsInFormation(ship) && decides;
+    if (follows && dot(*wanted, *wanted) > 25.0f) return;
+    ship->wakePause = 1.25f;
+    Vec3 place = *wanted, direction{};
+    if (follows) {
+        const Formation& formation = *ship->formation.get();
+        const StationRow* const station = stationOf(&formation, ship);
+        float rest;
+        pointOnWake(static_cast<const Ship*>(formation.leader.get()), station->behind[formation.shape], &place, &direction, &rest);
+        const float aside = station->aside[formation.shape];
+        place = {place.x - aside * direction.z, 0.0f, place.z + aside * direction.x};
+    }
+    if (placesAreSent()) sendPlace(ship, place, ship->formation ? ship->formation->shape : 0);
+    moveTo(ship, place);
+    syncAfterPlacing(ship);
+    afterPlacing(ship);
+    if (follows) setHeading(ship, -headingOf(direction.x, direction.z));
+    else if (leadsFormation(ship) && decides)
+        for (s32 i = 0, count = ship->formation->memberCount; i < count; ++i)
+            if (Unit* const member = formationMember(ship->formation.get(), i); member != ship) {
+                setPlace(member, nowhere());
+                afterPlacing(member);
+            }
+}
+void placeLike(Ship* ship, const Matrix* matrix) {
+    moveTo(ship, *matrix);
+    syncAfterPlacing(ship);
+}
+
+// ---- the border of the map: a warning, then the ship leaves the mission
+void leaveMap(Ship* ship, const BorderExit* exit) {
+    const bool guest = isGuest();
+    const bool decides = !guest && (isSteeredByHand(ship) || !ship->formation || ship->formation->leader.get() == ship);
+    if (isLocalPlayer(ship) || decides) send(ship, Note<s32>(0x50, 0xD02CE0, exit->number), guest ? kToHost : kToAll);
+}
+void watchBorder(Ship* ship, float seconds) {
+    if (ship->isDead) return;
+    if (!isOutside(ship->place()) || !leavesOnItsOwn(ship)) {
+        ship->borderSeconds = settings().borderSeconds;
+        ship->borderState = kInside;
+        ship->warningSeconds = 0.0f;
+        return;
+    }
+    BorderState state = kWarned;
+    ship->borderSeconds -= seconds;
+    if (isFarOutside(ship->place(), settings().borderMargin) || ship->borderSeconds < 0.0f) {
+        state = kMustLeave;
+        ship->borderSeconds = -1.0f;
+    }
+    if (!followsInFormation(ship) || isLocalPlayer(ship)) {
+        if (isLocalPlayer(ship)) ship->warningSeconds -= seconds;
+        else ship->warningSeconds = 1.0f;
+        if (ship->borderState == kInside || ship->warningSeconds < 0.0f) {
+            reportBorder(ship);
+            ship->warningSeconds = settings().borderWarningPause;
+        }
+    }
+    ship->borderState = state;
+    if (ship->borderSeconds < 0.0f) thiscall<void, 0x811E80>(ship, exitAt(ship->place()));
+}
+void leaveMission(Ship* ship, s32 party) {                                   // the message of leaveMap() arrives
+    constexpr s32 kNoExit = 9;                                               // ? mode of the game
+    if (gameMode() == kNoExit) return;
+    if (events() && theGame() && thiscall<bool, 0x927C50>(ship, theGame()->localPlayer)) thiscall<void, 0x982120>(events(), ship, 1);
+    const game::Guard guard(unitsLock());
+    kill(ship, DeathWay{4});
+    clearHullShape(ship->body.get());
+    setInScript(ship, "ExitZoneParty", party);
+}
+void leaveInTime(Living* unit) {                                             // the mission has said when
+    if (unit->endTime > gameTime() || isGuest()) return;
+    countLeaving(unit);
+    kill(unit, DeathWay{3});
+}
+
+// ---- the end
+bool hasPieces(const BuildingClass* kind) { return kind->piecesAEnd - kind->piecesA >= 0x50 || kind->piecesBEnd - kind->piecesB >= 0x1C; }
+void breakUp(Ship* ship) {
+    if (hasPieces(ship->shipClass.get())) forgetPieces(ship);
+    breakInTwo(ship->body.get());
+}
+void fallApart(Ship* ship) {
+    detachAllParts(ship->body.get());
+    const BuildingClass& kind = *ship->shipClass.get();
+    if (kind.shallowLimitA <= 0.0f && kind.shallowLimitB <= 0.0f) return;
+    kill(ship, DeathWay{1});
+    clearHullShape(ship->body.get());
+}
+void sinkNow(Ship* ship, u32) {
+    if (ship->isDead || ship->invincible > 0.0f) return;
+    destroyUnit(ship, 1);
+    ship->wantedThrottle = ship->wantedRudder = 0.0f;
+    deleteObject<0x10>(ship->pilot);
+}
+// The health is at its end: small hulls die at once, big ones may break in two
+void healthHasChanged(Ship* ship) {
+    showDamage(ship);
+    if (ship->health > 0.0f) return;
+    if (ship->shipClass->mass < 100.0f) { send(ship, Message(0x9A, 0xD033D8), kToAll); return; }
+    const auto* const body = reinterpret_cast<const UnitParts*>(ship->body.get());
+    if (hasBreakPoints(body) && settings().breakUpChance > randomBetween(0.0f, 1.0f)) sendBreakUp(ship);
+}
+void dropPart(Ship* ship, s32 part) { detachPart(ship->body.get(), part, {0.0f, 0.0f, 0.0f}); }
+void destroyAndTell(Unit* unit, s32 way) {
+    if (deathsAreSent() && theGame()->sessionMode <= 1) {
+        struct DeathNote : Message { u8 unknown1C[4]; u8 way, unknown21[3]; u32 key; };
+        DeathNote note{Message(0x4E, 0xD02F38), {}, static_cast<u8>(way), {}, reinterpret_cast<const u32*>(unit)[0x70 / 4]};
+        sendToOthers(unit, note);
+        leaveGroup(unit);
+    }
+    removeUnit(unit, way);
+    reportDeath(unit);
+}
+
+// ---- planes it has launched
+void addLaunched(Ship* ship, Unit* plane) {
+    for (s32 i = 0; i < kLaunchSlots; ++i) {
+        if (ship->launched[i].target) continue;
+        watch(&ship->launched[i], plane);
+        ship->lastLaunched = i;
+        ship->isLaunching = 0;
+        break;
+    }
+    if (ship->catapultStock > 0) --ship->catapultStock;
+}
+void leaveShipyard(const Ship* ship) { send(ship, Note<s32>(0x7A, 0xD03310, 0), kUsual); }
+
+// ---- bases to land at
+Unit* landingPlaceOf(Ship* ship) {                                           // where its orders send it, else the nearest
+    constexpr u32 kOrderedTarget = 0x2C;
+    if (ship->director)
+        if (Unit* const base = vcall<Unit*, kOrderedTarget>(ship->director.get()); base && base->is(Kind::CommandBuilding)) return base;
+    return nearestLandingPlace(ship);
+}
+bool landAt(Ship* ship, Unit* base) {
+    constexpr u32 kCanLand = 0x2C;
+    if (!vcall<bool, kCanLand>(ship->shipClass.get()) || ship->landingPause > 0.0f) return false;
+    if (!base) base = nearestLandingPlace(ship);
+    return base && takeLandingPlace(base);
+}
+
+// ---- one step of every unit with weapons. part = its second base class
+void stepUnit(u8* part, float seconds) {
+    auto* const unit = reinterpret_cast<Ship*>(part - 0x310);
+    stepOneself(unit, seconds);
+    if (unit->lockedWeapons && !flagAt(unit, 0x61)) unit->lockedWeapons = 0;                          // ?
+    if (unit->artilleryPause > 0.0f) unit->artilleryPause -= seconds;
+    if (unit->torpedoPause > 0.0f) unit->torpedoPause -= seconds;
+    const s32 player = unit->roleOwner[0];
+    if (player != kPlayers && !computerHolds(unit, player)) unit->isHeldByPlayer = 0;
+    if (!unit->isHeldByPlayer) stepOutsideMap(unit, seconds);
+}
+
+x32::Rep rows[] = {
+    {0x8193A0, "ship_life", "placeAt", GAME_MEMBER(placeAt)},
+    {0x819840, "ship_life", "placeLike", GAME_MEMBER(placeLike)},
+    {0x811E80, "ship_life", "leaveMap", GAME_MEMBER(leaveMap)},
+    {0x826D70, "ship_life", "watchBorder", GAME_MEMBER(watchBorder)},
+    {0x81BEB0, "ship_life", "leaveMission", GAME_MEMBER(leaveMission)},
+    {0x77A650, "ship_life", "leaveInTime", GAME_MEMBER(leaveInTime)},
+    {0x80F9F0, "ship_life", "hasPieces", GAME_MEMBER(hasPieces)},
+    {0x814520, "ship_life", "breakUp", GAME_MEMBER(breakUp)},
+    {0x814560, "ship_life", "fallApart", GAME_MEMBER(fallApart)},
+    {0x8110F0, "ship_life", "sinkNow", GAME_MEMBER(sinkNow)},
+    {0x827A90, "ship_life", "healthHasChanged", GAME_MEMBER(healthHasChanged)},
+    {0x80E440, "ship_life", "dropPart", GAME_MEMBER(dropPart)},
+    {0x77D1A0, "ship_life", "destroyAndTell", GAME_MEMBER(destroyAndTell)},
+    {0x957450, "ship_life", "addLaunched", GAME_MEMBER(addLaunched)},
+    {0x813830, "ship_life", "leaveShipyard", GAME_MEMBER(leaveShipyard)},
+    {0x812960, "ship_life", "landingPlaceOf", GAME_MEMBER(landingPlaceOf)},
+    {0x8128E0, "ship_life", "landAt", GAME_MEMBER(landAt)},
+    {0x953CC0, "ship_life", "stepUnit", GAME_MEMBER(stepUnit)},
+};
+const bool installed = game::install(rows);
+}  // namespace
+}  // namespace ships

@@ -1,0 +1,3 @@
+extern "C" u32 __fastcall mr32_spawn_request_ctor_948cc0(u32 s, u32, u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5, u32 a6, u32 a7, u32 a8, u32 a9, u32 a10, u32 a11, u32 a12, u32 a13) { MR_ENTER(80); Game32Env e; const u32 a[14] = {a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13}; return spawn_request_ctor_948cc0(e, s, a); }
+extern "C" void __fastcall mr32_spawn_member_sort_9480b0(u32 first, u32 last, u32 ideal, u32 pred) { MR_ENTER(81); Game32Env e; spawn_member_sort_9480b0(e, first, last, ideal, pred); }
+extern "C" u32 __fastcall mr32_spawn_member_count_941350(u32 s, u32) { MR_ENTER(82); Game32Env e; return spawn_member_count_941350(e, s); }

@@ -1,0 +1,64 @@
+#include "clean.h"
+#include <cstdio>
+#include <map>
+#include <set>
+#include <string>
+#include <vector>
+#include <share.h>
+#define NOMINMAX
+#include <windows.h>
+#include "call_check.h"
+#include "argcheck.h"
+namespace x32 {
+void hooks_to_table();                                                    // ultra_x64.cpp: runs the Install() functions of dll\features and registers what they hook
+static Rep* g_rep;                                                        // newest first
+Rep::Rep(u32 v, const char* m, const char* n, Fn f) : va(v), module(m), name(n), fn(f), next(g_rep) { g_rep = this; }
+static std::vector<Rep*>& own() { static std::vector<Rep*> v; return v; }
+bool rep_own(Rep* r) { own().push_back(r); return true; }
+Rep* rep_list() { return g_rep; }
+bool rep_has(u32 va) { for (Rep* r = g_rep; r; r = r->next) if (r->va == va) return true; return false; }
+static const std::map<std::string, int>& switches() {
+    static const auto all = [] { std::map<std::string, int> sw; if (FILE* f = _fsopen("clean\\replace.ini", "r", 0x40)) { char l[200], k[100]; int v; while (fgets(l, sizeof l, f)) if (l[0] != ';' && sscanf_s(l, " %99[^= ] = %d", k, 100u, &v) == 2) sw[k] = v; fclose(f); } return sw; }(); return all;
+}
+bool rep_on(const char* module, u32 va) {
+    char h[16]; snprintf(h, sizeof h, "%08X", va); auto& sw = switches();
+    for (const char* k : {va ? (const char*)h : "", module, "all"}) if (auto i = sw.find(k); i != sw.end()) return i->second != 0;
+    return false;                                                         // no line, or no replace.ini at all: the translated function
+}
+// at a STOP: which of our functions are on the host stack, the innermost first. tests/boot/train.py reads this line and switches the first one off
+extern void (*g_stop_note)(void** pc, u32 n);
+static void stop_note(void** pc, u32 n) {
+    std::string s; char b[200];
+    for (u32 i = 0; i < n; ++i) {
+        DWORD64 base; auto* f = RtlLookupFunctionEntry((DWORD64)pc[i], &base, nullptr);
+        while (f) { auto* u = (const BYTE*)(base + f->UnwindData); if (!(u[0] >> 3 & UNW_FLAG_CHAININFO)) break; f = (RUNTIME_FUNCTION*)(u + 4 + 2 * ((u[2] + 1) & ~1)); }   // a part of a split function: its head
+        if (f) for (Rep* r = g_rep; r; r = r->next) if ((DWORD64)r->fn == base + f->BeginAddress && rep_on(r->module, r->va)) { snprintf(b, sizeof b, " %08X=%s/%s", r->va, r->module, r->name); s += b; break; }
+    }
+    glog("  clean:%s", s.empty() ? " none" : s.c_str());
+}
+void replace_install() {
+    g_stop_note = stop_note;
+    if (const auto i = switches().find("argcheck"); i != switches().end() && i->second) {      // its own line only, not all=1
+        argcheck::line = [](const char* s) { glog("%.*s", (int)strcspn(s, "\n"), s); };
+        call_check = argcheck::test;
+        glog("argcheck on");
+    }
+    hooks_to_table();
+    std::map<std::string, u32> per;                                       // module -> functions on
+    u32 on = 0, off = 0, older = 0, failed = 0; std::map<u32, int> seen;   // address -> 1 rows are off, 2 one is set
+    const auto take = [&](Rep* r) {
+        int& s = seen[r->va];
+        if (s == 2) { ++older; return; }
+        if (!rep_on(r->module, r->va)) { s = 1; return; }
+        if (!core_fn(r->va)) { s = 1; ++failed; glog("clean C++: %08X %s (%s): the translation has no function there", r->va, r->name, r->module); return; }
+        s = 2; set_fn(r->va, r->fn, r->name) ? ++on : ++failed; ++per[r->module];
+    };
+    std::set<Rep*> first(own().begin(), own().end());
+    for (Rep* r : own()) take(r);
+    for (Rep* r = g_rep; r; r = r->next) if (!first.count(r)) take(r);     // newest first
+    for (auto& [va, s] : seen) off += s == 1;
+    std::string l; for (auto& [m, k] : per) l += m + " " + std::to_string(k) + "  ";
+    if (on) glog("clean C++ on: %s", l.c_str());
+    glog("clean C++: %u functions on, %u off, %u refused, %u older versions not used", on, off, failed, older);
+}
+}

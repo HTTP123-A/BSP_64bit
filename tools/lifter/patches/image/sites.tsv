@@ -1,0 +1,43 @@
+# group	va	old bytes	kind	value	what
+# kind: bytes = these bytes | jmp / call = E9 / E8 to a function of stubs.cpp, rest of the old length filled with 90 | addr = address of a name in stubs.cpp | i32 = number from settings
+jetland	012519E0	9C51528B88	jmp	JetlandCap	AI landing speed limit also for fast planes without jet engines, at most cap_max
+scale_offset	0042C61D	740A	bytes	EB0A	binoculars do not move the camera forward
+scale_zoom	0051EC0D	6838CE00	addr	sc_thresh	binocular zoom: limit in the shared stepper
+scale_zoom	0051EC26	D8C9CE00	addr	sc_step	binocular zoom: step in the shared stepper
+scale_zoom	0051E800	6838CE00	addr	sc_min	binocular zoom: value at which they are lowered
+scale_zoom	00548602	6838CE00	addr	sc_min	binocular zoom: full zoom at once
+scale_zoom	0051EFDF	E8BCFAFFFF	call	BinocStep	binocular zoom: the binoculars' own call of the stepper
+drawlist	00BED20F	10270000	i32	DRAW_CAP+1	draw records per frame: 10,000 -> drawlist_cap (+ 1 spare place)
+drawlist	00B1BFC7	FF151C22CE00	call	DrawCount	append to the draw records: never beyond the limit
+drawlist	00B1E464	FF151C22CE00	call	DrawCount	same
+drawlist	00B2B4BB	FF151C22CE00	call	DrawCount	same
+drawlist	00B2BACE	FF151C22CE00	call	DrawCount	same
+drawlist	00B2C1A0	FF151C22CE00	call	DrawCount	same
+drawlist	00B4F342	FF151C22CE00	call	DrawCount	same
+drawlist	00B4F4B1	FF151C22CE00	call	DrawCount	same
+drawlist	00B73076	FF151C22CE00	call	DrawCount	same
+drawlist	00B730DE	FF151C22CE00	call	DrawCount	same
+drawlist	00B73189	FF151C22CE00	call	DrawCount	same
+drawlist	00B731ED	FF151C22CE00	call	DrawCount	same
+exitfix	008C6AE7	E844A20B00	call	RemoveListenerNoManager	Lua RemoveListener while the game closes
+listener	00980D9B	85ED7505E86F592700	jmp	RemoveListenerMissing	Lua RemoveListener of a listener that does not exist
+fade	005B9BA0	D9442408F30F10442404	jmp	FadeArm	a fade to black asked for again goes on instead of starting over
+fx_guard	0122FC05	E8961F64FF	call	AfterburnEffect	afterburner without its effect in this mission
+flame	0122F9C0	C7050C01230100000000	call	FlameStop	afterburner slots taken over by another screen: the old flames are released
+flame	007D03A0	6AFF682FCFC800	jmp	PlaneDestructor	the flames go with their plane
+flame	007B9590	568BF18B8EF40D0000	jmp	PlaneRemoved	same, plane removed by the event list
+engine_fx	0060AF2B	E8104AC200	call	BoostCall	flame by throttle, airspeed for the propeller, shake with boost
+engine_fx	007D30C2	E809DC0900	call	PreloadFlames	effects 900..903 are loaded with the plane classes
+engine_fx	0122FA30	80BFF809000000	flag	fx_flame	afterburner asks our flag instead of the boost byte
+engine_fx	0122FA48	80BFF809000000	flag	fx_flame	same
+engine_fx	007EB6D2	33FF397E0C	jmp	RotorTarget	propeller speed also by airspeed
+engine_fx	00BEC1F7	8B168B42208BCEFFD0	call	FrameCall	camera shake, once per frame on the main thread
+recoil	007309A4	518BCFE8D477FFFF	jmp	RecoilRecord	a gun without recoil records fires without recoil instead of ending the game
+safepos	00E0BB84	007B8A00	addr	GetPosition	Lua GetPosition of a freed unit = nil
+safepos	008A7C24	80BEC800000000	jmp	GetPositionUnit	same: the test before the first read
+sandbox	lua:execute	-	addr	LuaExecute	os.execute blocked
+sandbox	lua:exit	-	addr	LuaExit	os.exit blocked
+sandbox	lua:popen	-	addr	LuaPopen	io.popen blocked
+sandbox	lua:loadlib	-	addr	LuaLoadlib	package.loadlib blocked
+args	008F841F	6881CE00	addr	command_line	the real command line instead of "cachedload"
+args	00A40F5E	E8EDB20000	bytes	9090909090	no second process for the old Live service (AlterBSP did this)

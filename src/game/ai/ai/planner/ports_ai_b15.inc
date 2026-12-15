@@ -1,0 +1,8 @@
+// lượt 5 batch 15 (ports_ai_b15.h)
+AIP(0x9BAFC0, "bot_pullup_ctor_9BAFC0", RK_EAX, bot_pullup_ctor_9bafc0)
+AIP(0x9B9CA0, "bot_splits_tick_9B9CA0", RK_VOID, bot_splits_tick_9b9ca0)
+AIP(0x9BA2F0, "bot_gainalt_tick_9BA2F0", RK_VOID, bot_gainalt_tick_9ba2f0)
+AIP(0x9A71E0, "bot_dogfightrun_9A71E0", RK_VOID, bot_dogfightrun_9a71e0)
+AIP(0x9CADB0, "bot_strafeerun_9CADB0", RK_VOID, bot_strafeerun_9cadb0)
+AIP(0x9C8F40, "bot_approach_refresh_9C8F40", RK_VOID, bot_approach_refresh_9c8f40)
+AIP(0x99C3C0, "bot_leadpoint_99C3C0", RK_VOID, bot_leadpoint_99c3c0)

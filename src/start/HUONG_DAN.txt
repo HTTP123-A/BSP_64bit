@@ -1,0 +1,27 @@
+BATTLESTATIONS PACIFIC x64 (bản thử B2)
+
+MỞ GAME
+Nhấp đúp "Battlestations Pacific x64.exe".
+
+THOÁT
+Alt+F4 hoặc Quit trong menu. Nếu sau 10 giây game vẫn chưa tắt: mở Task Manager, tắt boot.exe, rồi báo lỗi như bên dưới.
+
+KHI GẶP LỖI, GỬI
+1. Cả thư mục logs (chép ngay: thư mục chỉ giữ lần chơi vừa rồi và lần trước đó).
+2. Tên nhiệm vụ, và lúc đó đang làm gì (ví dụ: IJN11, vừa bắn ngư lôi).
+3. Ảnh chụp màn hình nếu hình hoặc chữ bị sai.
+
+QUAY LẠI BẢN CŨ (B1.2)
+Tắt game này rồi mở C:\BSP\BSP_Source\out\game\BSP.exe như trước. Bản x64 không sửa gì trong thư mục đó, nên không phải cài lại.
+Không cần bản x64 nữa thì xóa cả thư mục này.
+
+FILE SAVE
+- Bản x64 dùng save riêng, chép từ bản sao lưu save của bạn: user\user_folders\csidl_5\Battlestations-Pacific
+- Chơi ở bản này không làm đổi save của bản cũ, và ngược lại.
+
+KHÁC
+- Dữ liệu game lấy từ thư mục ở dòng game= trong boot.ini, chỉ đọc.
+- Game tự lấy độ phân giải của màn hình mỗi lần mở.
+- Game không kết nối Internet.
+
+bink64.dll dùng mã của FFmpeg 8.1 (LGPL 2.1), giấy phép và nguồn gốc ở bin\imports\films\bink64.

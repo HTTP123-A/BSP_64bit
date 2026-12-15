@@ -1,0 +1,27 @@
+Lua 5.1.1 as one x64 block - design (not built; build after 60 s of play in IJN11). Switch: lua64 (default 0), all rows or none: checked once at start.
+
+1. Source. The exact 5.1.1 source with the vm64 changes (MOD\migrate\lua\vm64\src: numbers at 24 / 53 bits, MSVC text of numbers, sort, no dofile / random /
+   package, LUAI_MAXCSTACK 2048), compiled as C++ into clean\own\lua64.cpp. Replaces 0xA60870..0xA776A4 (665 functions).
+2. Where the state lives: in guest memory, byte for byte as in the exe. Every pointer field of lobject.h / lstate.h / lfunc.h / ltable.h becomes a 4-byte pointer type
+   (template P4<T>: u32 inside, T* outside), size_t and lua_Integer become 32 bits. TValue 16, Table 32, Node 32, TString 16, CallInfo 24, lua_State with global_State 0x178: static_assert on
+   the sizes and offsets read from the exe. Memory comes from the same l_alloc (0xA6A1D0 -> game pool 0xBD1780 / 0xBD17A0), in the same order and sizes.
+   This removes the four known differences of vm64 (order of pairs with pointer keys, moment of the garbage collection, tostring(table), collectgarbage("count")).
+3. Entries. set_fn on the 57 API functions the game calls (149 callers), the 5 luaopen_* (table 0xCF8350) and the library functions. Arguments as in the exe (__fastcall: L in
+   ecx, 2nd in edx, rest on the stack, callee pops; luaL_error / lua_pushfstring cdecl). Each entry sets the precision from c.cw. The other 600 functions have
+   no caller outside and drop out.
+4. Calls out. closure.f stays a guest address. luaD_precall: address of a library function -> the native body directly; anything else -> call(c, f) with ecx = L.
+5. Errors. The exe: luaD_throw 0xA69330 -> longjmp 0xC03570 -> RtlUnwind -> back in luaD_rawrunprotected 0xA68B80. The block: rawrunprotected remembers fs:[0] and
+   the guest registers (esp ebp ebx esi edi, x87 top, cw) in the host frame; luaD_throw first calls the guest RtlUnwind shim to the remembered fs:[0] (destructors of game frames run while their
+   stack is whole, as today), then throws one C++ type; the catch in rawrunprotected puts the registers back. Host frames of translated code and of our C++ in
+   between are unwound by the same throw (they are built with /EHsc, /EHs). A game exception (0xE06D7363) passes the block as it passes translated code: `resume_at` is another
+   type and is not caught. No longjmp in x64 code.
+6. Who reads Lua memory directly: nobody outside the block. The exe: none of the 149 callers does arithmetic with L->top. Our C++ (lua51.h, lua_bindhot,
+   lua_binding_install, lua_cpp, luabridge, msl, luasys) uses API addresses only; they run through set_fn, unchanged. LuaObject (0x888xxx..0x88Bxxx, lua_cpp) keeps lua_State* and stack
+   places, not TValues. Text and userdata pointers given out stay valid: same memory. So saved addresses, dumps and a debugger see the same bytes as before.
+7. Order of work: a) P4 headers + asserts, b) block alone in a test program against the translated Lua in the same process (two states, every byte of the heap
+   compared after each script: possible only because of 2), c) the 627 scripts: compile, dump, run at 24 and 53 bits, d) errors through translated frames with destructors,
+   coroutines, out of memory, e) boot run to the menu, then IJN11 60 s: engine log equal to lua64=0. Expected gain: 2.5 x in script code (469 -> 184 ms measured with the 64-bit layout; P4 costs nothing: zero extension).
+
+Built (own\lua64.cpp, folder own\lua64 made by own\lua64\make_p4.py). Proof against the translated Lua in one process, both starting with an empty pool at the same address: clean\tests\lua64.sh (jobs: lua64_jobs.py);
+after each chunk the results AND every live byte of the Lua memory are compared. Known differences, all on the side of the translation: ftol2 above 2^31 (exe 80000000h), a % b and atan2 with results below 2^-1022 or
+above 2^1024 in between (no 80-bit exponent), sign of NaN after x - NaN (xsub adds -b). Not native: io, os, debug library, print, loadfile, luaopen_*, luaL_Buffer functions as exports: they run translated on the same state.

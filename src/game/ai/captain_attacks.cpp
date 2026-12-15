@@ -1,0 +1,230 @@
+// captain_attacks.cpp - attacks in which the ship itself goes to the target: ramming, depth charges, and the choice between the ways to attack.
+#include "ship_navigation.h"
+
+namespace game::ai {
+namespace {
+// ---- ramming: first to the place where they meet, then straight at it
+struct RamState : CaptainState { u8 runsStraight; };
+void enterRam(RamState* state) {
+    constexpr float kUnknown = 1225.0f;                                      // ? of both plans
+    for (PathPlan& plan : state->task.brain->navigation.plans) plan.unknown10 = kUnknown;
+    state->runsStraight = 0;
+}
+Point meetingPoint(const Unit* target, const Point& way, float distance, const Ship* ship) {
+    constexpr float kLeastSpeed = 0.4f, kMostSeconds = 12.0f, kEarly = 2.0f;
+    const Point velocity = mapPoint(velocityOf(target)), direction = distance > 0.0f ? way * (1.0f / distance) : way;
+    const float closing = std::max(dot(mapPoint(velocityOf(ship)) - velocity, direction), kLeastSpeed);
+    return mapPoint(positionOf(target)) + velocity * std::clamp(distance / closing - kEarly, 0.0f, kMostSeconds);
+}
+void ram(RamState* state) {
+    constexpr float kStraightFrom = 250.0f, kStraightTo = 300.0f;            // metres
+    ShipBrain* brain = state->task.brain.get();
+    Navigation& navigation = brain->navigation;
+    const Unit* target = brain->target.get();
+    const Ship* ship = brain->ship.get();
+    const Point place = mapPoint(positionOf(ship)), way = mapPoint(positionOf(target)) - place;
+    const float distance = lengthOf(way);
+    if (distance > kStraightTo) state->runsStraight = 0;
+    const Point goal = meetingPoint(target, way, distance, ship);
+    navigation.avoids = ship->side;
+    navigation.avoidsShips = !state->runsStraight;
+    if (state->runsStraight) {
+        holdHeadingNow(brain, headingOf(goal - place));
+        brain->mostThrottle = 1.0f;
+        return;
+    }
+    setGoal(&navigation, &goal, false, 0);
+    if (isStillAtGoal(&navigation, &goal) && distance < kStraightFrom) state->runsStraight = 1;
+}
+void stepKamikaze(RamState* state, float) {
+    ShipBrain* brain = state->task.brain.get();
+    if (brain->target) return ram(state);
+    holdHeading(&state->task, headingOf(brain->ship.get()));
+    brain->mostThrottle = 1.0f;
+}
+void stepRam(RamState* state, float) {
+    if (state->task.brain->target) ram(state);
+    else holdHeadingAndStop(&state->task);
+}
+
+// ---- a submarine below: over the place, then in a circle while the depth charges fall
+struct CircleState : CaptainState { float turned; u8 circles, unknown0D[3]; float room; };                             // radians; room: in turn radii
+void enterCircle(CircleState* state) {
+    state->room = 2.5f;
+    state->circles = 1;
+    state->turned = 0.0f;
+}
+Point sinkingPoint(const Unit* target) {                                     // where it is when a depth charge has sunk so deep
+    constexpr float kSinks = 10.0f, kLeastSeconds = 3.0f;                    // metres per second
+    const Vec3& place = positionOf(target);
+    Point goal = mapPoint(place) + mapPoint(velocityOf(target)) * std::max(-place.y / kSinks, kLeastSeconds);
+    keepInWorld(&goal, 10.0f);
+    return goal;
+}
+void turnTo(CircleState* state, float heading) {                             // never asks for more than one radian at a time
+    ShipBrain* brain = state->task.brain.get();
+    const float now = headingOf(brain->ship.get()), error = angleBetween(heading, now);
+    holdHeading(&state->task, std::fabs(error) > 1.0f ? angleBetween(now + (error > 0.0f ? 1.0f : -1.0f), 0.0f) : heading);
+    brain->mostThrottle = state->circles ? ramp(std::fabs(error), kPi / 18.0f, 1.0f, kPi / 3.0f, 0.5f) : 1.0f;
+}
+void countCircle(CircleState* state, const Point& way, float seconds) {
+    const ShipBrain* brain = state->task.brain.get();
+    const Ship* ship = brain->ship.get();
+    const ShipClass* type = brain->type.get();
+    if (state->circles) {
+        state->turned += std::fabs(callFloat(0x82ECB0, type, {ship->unknown984, callVirtualFloat(ship, 14), 1.0f}) * seconds);                          // its turn rate
+        if (state->turned > 2.0f * kPi) state->circles = 0;                  // once round: go away and come back
+        return;
+    }
+    if (lengthOf(way) <= state->room * turnRadius(type)) return;
+    state->circles = 1;
+    state->room *= 1.5f;
+    state->turned = 0.0f;
+}
+void stepCircle(CircleState* state, float seconds) {
+    constexpr float kLeastNear = 300.0f, kNearAway = 200.0f, kAside = 1.5f;  // metres, metres, radians
+    ShipBrain* brain = state->task.brain.get();
+    if (!brain->target) return holdHeadingAndStop(&state->task);
+    const Ship* ship = brain->ship.get();
+    const Point goal = sinkingPoint(brain->target.get()), way = goal - mapPoint(positionOf(ship));
+    const float heading = std::atan2(way.x, way.y), error = std::fabs(angleBetween(heading, headingOf(ship)));
+    const float near = state->circles && error < kAside ? std::max(turnRadius(brain->type.get()) * 1.5f, kLeastNear) : kNearAway;
+    if (dot(way, way) > near * near || (error > kAside && !state->circles)) {
+        brain->navigation.steering.throttleMode = 1;
+        setGoal(&brain->navigation, &goal, false, 0);
+    } else turnTo(state, heading);
+    countCircle(state, way, seconds);
+}
+
+// ---- depth charges on a place that is only guessed
+struct SearchState : CaptainState { float distance, chargesLeft, elapsed; };                                           // metres at the start; seconds
+void dropDepthCharges(const CaptainState* state) {
+    constexpr s32 kGun = 0x24, kDepthCharge = 8;
+    struct Thrower : Unit { u8 unknown30C[0xE8]; Ref<s32> type; };
+    for (Unit* part = state->task.brain->ship->firstPart.get(); part; part = part->nextPart.get())
+        if (isKind(part, static_cast<UnitKind>(kGun)) && static_cast<const Thrower*>(part)->type.get()[0x20] == kDepthCharge) callVirtual(part, 124);
+}
+void enterSearch(SearchState* state) {
+    constexpr float kNear = 200.0f;
+    state->distance = distanceToGoal(state);
+    if (state->distance < kNear) call(0x9E2B60, state);
+    state->chargesLeft = ramp(state->distance, 500.0f, 1.0f, 1000.0f, 0.0f) * randomBetween(30.0f, 40.0f);
+    state->elapsed = 0.0f;
+}
+void leaveSearch(SearchState* state) { state->elapsed = 0.0f; }
+
+bool hasSearchedEnough(const SearchState* state, const Director* director) {
+    struct Settings { u8 unknown000[0x4D4]; float searchTime; };
+    const float most = call<const Settings*>(0x424C40, 0)->searchTime;
+    return state->elapsed > most && (director->stance == 2 || state->elapsed > most + 5.0f);
+}
+void stepSearch(SearchState* state, float seconds) {                         // in circles round the place
+    constexpr float kLeastCircle = 500.0f, kMostStep = 300.0f, kMostNear = 80000.0f, kOutside = 30.0f, kInside = 200.0f;  // metres; the third square metres
+    ShipBrain* brain = state->task.brain.get();
+    const Ship* ship = brain->ship.get();
+    state->elapsed += seconds;
+    if (!brain->target) return holdHeadingAndStop(&state->task);
+    if (Director* director = directorOf(ship); director && hasSearchedEnough(state, director)) endOrder(director, kAttackOrder);
+    const Point place = mapPoint(positionOf(ship));
+    const Circle circle{mapPoint(brain->goal), std::max(turnRadius(brain->type.get()), kLeastCircle) * randomBetween(1.2f, 1.5f)};
+    Point goal;
+    passingPoint(&goal, &circle, &place, std::min(circle.radius, kMostStep), true);
+    keepInWorld(&goal, 10.0f);
+    const Point way = goal - place;
+    const float near = ship->type->length * 1.5f, square = dot(way, way);
+    if (square > std::min(near * near, kMostNear)) {
+        brain->navigation.steering.throttleMode = 1;
+        setGoal(&brain->navigation, &goal, false, 0);
+        brain->mostThrottle = 1.0f;
+    } else {
+        holdHeading(&state->task, square > 1.0f ? std::atan2(way.x, way.y) : headingOf(ship));
+        brain->mostThrottle = 0.5f;
+    }
+    if (state->chargesLeft < 0.0f) return;
+    const float distance = distanceToGoal(state);
+    if (distance <= state->distance + kOutside && distance >= kInside) return;
+    state->chargesLeft -= seconds;
+    dropDepthCharges(state);
+}
+
+// ---- which of them
+struct StateMachine { u32 unknown00; Ref<CaptainState> current; };
+struct AttackState : CaptainState {
+    CaptainState shoot;                                                      // ? round the target at gun range
+    u8 unknown10[0x14B0];
+    RamState ram;
+    CircleState circle;
+    SearchState search;
+    u8 unknown14F4[8];
+    float period, left;                                                      // seconds between two choices
+    StateMachine states;
+};
+AT(AttackState, shoot, 8); AT(AttackState, ram, 0x14C0); AT(AttackState, circle, 0x14CC); AT(AttackState, search, 0x14E0); AT(AttackState, period, 0x14FC); AT(AttackState, states, 0x1504);
+void setState(AttackState* attack, CaptainState* state) { call(0x7B6EE0, &attack->states, {state}); }
+bool canRam(const AttackState* attack) {                                     // ? a ship with something for it, the goal near and not on land
+    constexpr float kNear = 2000.0f;
+    struct Loads { u8 unknown000[0x510]; float first, second; };
+    const ShipBrain* brain = attack->task.brain.get();
+    const Ship* ship = brain->ship.get();
+    if (!ship) return false;
+    const auto* loads = reinterpret_cast<const Loads*>(ship->type.get());
+    if (loads->first <= 0.0f && loads->second <= 0.0f) return false;
+    const Point goal = mapPoint(brain->goal);
+    return !zoneAt(deepZonesOf(ship->type.get()), goal) && squareOf(mapPoint(positionOf(ship)), goal) < kNear * kNear;
+}
+CaptainState* bestState(AttackState* attack, const Unit* target) {
+    const CaptainState* now = attack->states.current.get();
+    if (isKind(target, static_cast<UnitKind>(kSubmarine))) {
+        if (call<bool>(0x852860, target)) return attack->task.brain->knowsGoal ? static_cast<CaptainState*>(&attack->circle) : &attack->search;        // it is deep
+        return now == &attack->ram ? &attack->ram : &attack->shoot;
+    }
+    return now == &attack->ram && !isKind(target, kHeadquarters) ? &attack->ram : &attack->shoot;
+}
+void chooseAttack(AttackState* attack, float seconds) {
+    if (seconds < attack->left) {
+        attack->left -= seconds;
+        return;
+    }
+    attack->left += attack->period - seconds;
+    const Unit* target = attack->task.brain->target.get();
+    setState(attack, target ? bestState(attack, target) : &attack->shoot);
+    if (target && attack->states.current.get() == &attack->shoot && call<bool>(0x9E85B0, attack)) setState(attack, &attack->ram);
+}
+bool hasOtherCarrier(const Formation* formation, const Ship* self) {
+    for (s32 i = 0; formation && i < formation->count; ++i) {
+        const Unit* member = call<const Unit*>(0x70D060, formation, {i});
+        if (member && member != self && isKind(member, static_cast<UnitKind>(kMotherShip))) return true;
+    }
+    return false;
+}
+void stepAttack(AttackState* attack, float seconds) {
+    const Ship* ship = attack->task.brain->ship.get();
+    if (ship && isKind(ship, static_cast<UnitKind>(kMotherShip)) && !hasOtherCarrier(ship->formation.get(), ship)) return endOrder(directorOf(ship), kAttackOrder);              // ? the only carrier does not go near
+    call(0x9E86F0, attack, {seconds});
+    callVirtual(attack->states.current.get(), 3, {seconds});
+}
+void enterAttack(AttackState* attack) {
+    attack->left = 0.0f;
+    callVirtual(attack->states.current.get(), 1);
+}
+void leaveAttack(AttackState* attack) { callVirtual(attack->states.current.get(), 2); }
+
+x32::Rep rows[] = {
+    {0x9DB320, "ai_ships", "enterRam", GAME_MEMBER(enterRam)},
+    {0x9DB670, "ai_ships", "enterCircle", GAME_MEMBER(enterCircle)},
+    {0x9DB7D0, "ai_ships", "leaveSearch", GAME_MEMBER(leaveSearch)},
+    {0x9E2020, "ai_ships", "stepKamikaze", GAME_MEMBER(stepKamikaze)},
+    {0x9E23B0, "ai_ships", "stepRam", GAME_MEMBER(stepRam)},
+    {0x9E26C0, "ai_ships", "stepCircle", GAME_MEMBER(stepCircle)},
+    {0x9E2B60, "ai_ships", "dropDepthCharges", GAME_MEMBER(dropDepthCharges)},
+    {0x9E2BB0, "ai_ships", "enterSearch", GAME_MEMBER(enterSearch)},
+    {0x9E85B0, "ai_ships", "canRam", GAME_MEMBER(canRam)},
+    {0x9E86C0, "ai_ships", "enterAttack", GAME_MEMBER(enterAttack)},
+    {0x9E86E0, "ai_ships", "leaveAttack", GAME_MEMBER(leaveAttack)},
+    {0x9E86F0, "ai_ships", "chooseAttack", GAME_MEMBER(chooseAttack)},
+    {0x9F3670, "ai_ships", "stepSearch", GAME_MEMBER(stepSearch)},
+    {0x9E8820, "ai_ships", "stepAttack", GAME_MEMBER(stepAttack)},
+};
+const bool installed = install(rows);
+}  // namespace
+}  // namespace game::ai

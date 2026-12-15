@@ -1,0 +1,87 @@
+// bsp_r4lib_impl.inl - in-process API of the r4host renderer (lib\bsp_r4lib.h). Included at the end of bsp_r4host.cpp
+// when it is built with /DBSP_R4_LIB (lib\build.ps1). Uses the host's own init / record routing / exit (routeRec,
+// hostInitDevice, hostExit), so the lib and bsp_r4host.exe execute the same code for every record.
+#include "bsp_r4lib.h"
+
+static R4Header g_libHdr;   // stands in for the shared ring header: the renderer reads its present / MSAA settings and
+                            // writes its progress (framesConsumed, hostPresenting) here. Nothing else ever reads it.
+
+namespace bsp_r4 {
+static bool s_on, s_done;
+static uint64_t s_recs, s_bad;
+
+bool Init(const InitDesc& d) {
+    if (s_on) return true;
+    if (s_done) return false;   // static renderer state: one session per process
+    CoInitializeEx(nullptr, COINIT_MULTITHREADED);   // WIC (PNG captures); a caller that already chose STA keeps it (RPC_E_CHANGED_MODE is fine)
+    if (d.analysisDir && *d.analysisDir) g_analysis = d.analysisDir;
+    if (!g_logf) g_logf = _wfsopen(d.logPath && *d.logPath ? d.logPath : L"bsp_r4lib.log", L"ab", _SH_DENYNO);
+    Log("---- bsp_r4lib start (in process, no ring / IPC), api %u, analysis=%s", kApiVersion, g_analysis.string().c_str());
+    memset(&g_libHdr, 0, sizeof g_libHdr); H = &g_libHdr;
+    H->magic = kMagic; H->version = kVersion; H->headerBytes = kHeaderBytes; H->gamePid = GetCurrentProcessId();
+    H->msaaMax = std::max(1u, d.msaa); H->syncInterval = d.vsync ? 1 : 0;
+    H->presentMode = d.window ? 1 : 0; H->gameWindow = (uint32_t)(uintptr_t)d.window;   // USER handles: low 32 bits are the handle
+    g_benchMode = d.offscreen; g_benchVsync = d.vsync; if (d.offscreen) v5::syncReadback = true;
+    if (!hostInitDevice(d.vOptions ? d.vOptions : "", (ID3D11Device*)d.device)) return false;
+    g_presentMode = H->presentMode == 1; H->hostPresenting = 0; g_msaaMax = std::max(1u, (uint32_t)H->msaaMax);
+    if (g_v.msaa) { g_msaaMax = std::min(g_msaaMax, std::max(1u, g_v.msaa)); Log("V: MSAA capped at x%u", g_msaaMax); }
+    g_r7sDec.init(&g_r7sSink);
+    H->reserved[r7s::kHostCapsIndex] |= r7s::kHostCapR7s | r7s::kHostCapState | pt::kHostCapParticles;
+    fphost::tryOpen();   // frame packet "Local\bsp_fp_<own pid>": + fp::kHostCapFramePacket only if a caller made it
+    H->hostPid = GetCurrentProcessId(); H->hostReady = 1;
+    Log("bsp_r4lib: ready, %s, MSAA cap x%u", d.window ? "present into the caller's window (child window)" : d.offscreen ? "own window off screen" : "own window", g_msaaMax);
+    s_on = true; return true;
+}
+
+size_t Submit(const void* data, size_t bytes) {
+    if (!s_on || !data) return 0;
+    const uint8_t* p = (const uint8_t*)data; size_t o = 0;
+    while (o + sizeof(Rec) <= bytes) {
+        const Rec* r = (const Rec*)(p + o);
+        if (r->size < sizeof(Rec) || (r->size & 7) || r->op == 0 || r->size > bytes - o) {
+            s_bad++; Log("bsp_r4lib: malformed record at +%zu (op %u size %u): rest of the batch (%zu bytes) dropped", o, r->op, r->size, bytes - o);
+            break;
+        }
+        if (r->op != OP_WRAP) routeRec(r);
+        s_recs++; o += r->size;
+    }
+    return o;
+}
+
+void Note(const char* text) {
+    if (!s_on || !text) return;
+    const size_t n = strlen(text);
+    std::vector<uint64_t> b((AlignUp((uint32_t)(sizeof(Rec) + n + 1)) + 7) / 8, 0);
+    Rec* r = (Rec*)b.data(); r->op = OP_NOTE; r->flags = 0; r->size = AlignUp((uint32_t)(sizeof(Rec) + n + 1));
+    memcpy(r + 1, text, n + 1);
+    routeRec(r);
+}
+
+void Pump() {
+    if (!g_wnd) return;
+    MSG m; while (PeekMessageW(&m, g_wnd, 0, 0, PM_REMOVE)) { TranslateMessage(&m); DispatchMessageW(&m); }
+}
+
+uint32_t FramesDone() { return s_on ? H->framesConsumed : 0; }
+
+Stats GetStats() { Stats s; s.records = s_recs; s.badBatches = s_bad; s.frames = g_frame; s.draws = g_drawn; s.skipped = g_skipped; return s; }
+
+bool GetTargets(void** device, void** context, void** rtv, uint32_t* width, uint32_t* height) {
+    if (!s_on) return false;
+    Res* r = nullptr; ID3D11RenderTargetView* v = rtvOf(kIdBackBuffer, false, &r);
+    if (device) *device = dev.Get(); if (context) *context = ctx.Get(); if (rtv) *rtv = v;
+    if (width) *width = r ? r->w11 : 0; if (height) *height = r ? r->h11 : 0;
+    return v != nullptr;
+}
+
+bool SavePNG(const char* path) { if (!s_on || !path) return false; Res* bb = res(kIdBackBuffer); return bb && savePNG(bb, path); }
+
+void Shutdown() {
+    if (!s_on) return;
+    r4perfh::shutdown(); hostExit(); g_wnd = nullptr;
+    if (ctx) { ctx->ClearState(); ctx->Flush(); }
+    Log("bsp_r4lib: shutdown, %llu records, %llu malformed batches", (unsigned long long)s_recs, (unsigned long long)s_bad);
+    if (g_logf) fflush(g_logf);
+    s_on = false; s_done = true;
+}
+}  // namespace bsp_r4
