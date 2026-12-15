@@ -133,7 +133,7 @@ def p01_flow():
     a = [L('1  Unpack the BSP64 folder\n(e.g. C:\\Games\\BSP64)', '1  Giải nén thư mục BSP64\n(ví dụ C:\\Games\\BSP64)'),
          L('2  setup.cmd, choice 1 Player:\nchecks the PC, writes game=', '2  setup.cmd, chọn 1 Player:\nkiểm máy, tự ghi game='),
          L('3  Double-click\n"Battlestations Pacific x64.exe"', '3  Bấm đúp\n"Battlestations Pacific x64.exe"')]
-    b = [L('1  git clone + copy assets\\\n(your game data)', '1  git clone + chép assets\\\n(dữ liệu game của bạn)'),
+    b = [L('1  git clone + copy assets\\\n(game data + port data)', '1  git clone + chép assets\\\n(dữ liệu game + dữ liệu port)'),
          L('2  setup.cmd, choice 2 Builder:\ninstalls the tools', '2  setup.cmd, chọn 2 Builder:\ncài công cụ'),
          L('3  build_game.ps1\n(build, an hour or more)', '3  build_game.ps1\n(build, một giờ trở lên)'),
          L('4  Play out\\game\\\n"Battlestations Pacific x64.exe"', '4  Chơi out\\game\\\n"Battlestations Pacific x64.exe"')]
@@ -333,13 +333,13 @@ def p12_vs():
     d.rectangle((60, 372, 840, 406), outline=GREY); d.text((70, 389), 'C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools', font=font('consola.ttf', 17), fill=BLACK, anchor='lm')
     redbox(d, (56, 368, 844, 410), 3)
     d.rounded_rectangle((1180, 700, 1340, 740), 6, fill=BLUE); d.text((1260, 720), 'Install', font=FT['bb'], fill=WHITE, anchor='mm'); redbox(d, (1176, 696, 1344, 744), 4)
-    label(d, 60, 450, L('1  Tick the workload "Desktop development with C++"\n2  On the right keep MSVC v143 and Windows 11 SDK 10.0.26100 (or newer) ticked\n3  Keep the default folder (the build looks there)\n4  Install',
-                        '1  Tick workload "Desktop development with C++"\n2  Bên phải giữ tick MSVC v143 và Windows 11 SDK 10.0.26100 (hoặc mới hơn)\n3  Giữ thư mục mặc định (bước build tìm ở đó)\n4  Bấm Install'), f=FT['s'])
-    label(d, 60, 600, L('Community / Professional editions do not work yet:\nuse "Build Tools for Visual Studio 2022".', 'Bản Community / Professional chưa dùng được:\nhãy dùng "Build Tools for Visual Studio 2022".'), f=FT['s'])
+    label(d, 60, 450, L('1  Tick the workload "Desktop development with C++"\n2  On the right keep MSVC v143 and Windows 11 SDK 10.0.26100 (or newer) ticked\n3  Any folder is fine (setup finds every Visual Studio 2022)\n4  Install',
+                        '1  Tick workload "Desktop development with C++"\n2  Bên phải giữ tick MSVC v143 và Windows 11 SDK 10.0.26100 (hoặc mới hơn)\n3  Thư mục nào cũng được (setup tìm mọi Visual Studio 2022)\n4  Bấm Install'), f=FT['s'])
+    label(d, 60, 600, L('Any edition of Visual Studio 2022 (Build Tools, Community,\nProfessional, ...) works when it has these components.', 'Bản Visual Studio 2022 nào cũng được (Build Tools, Community,\nProfessional, ...) miễn có các thành phần này.'), f=FT['s'])
     save(im, '12_vs_build_tools.png')
 
 def p13_python():
-    im, d = canvas(1400, 640); title(d, L('Python 3.12 installer: tick "Add python.exe to PATH"', 'Bộ cài Python 3.12: tick "Add python.exe to PATH"'))
+    im, d = canvas(1400, 640); title(d, L('Python 3.12 to 3.15 installer (only when installing by hand)', 'Bộ cài Python 3.12 đến 3.15 (chỉ khi cài bằng tay)'))
     window(d, (180, 70, 1220, 620), 'Python 3.12 (64-bit) Setup', illus=True)
     d.text((230, 130), 'Install Python 3.12 (64-bit)', font=FT['t'], fill=BLACK)
     d.rounded_rectangle((230, 210, 760, 290), 8, fill=(235, 243, 252), outline=BLUE, width=2)
@@ -349,7 +349,7 @@ def p13_python():
         y = 430 + i * 50; d.rectangle((240, y, 264, y + 24), fill=BLUE if on else WHITE, outline=GREY)
         tick(d, 241, y + 1); d.text((280, y + 12), t, font=FT['b'], fill=BLACK, anchor='lm')
     redbox(d, (230, 472, 560, 512), 1); redbox(d, (226, 206, 764, 294), 2)
-    label(d, 800, 474, L('1  Tick this box first', '1  Tick ô này trước'), f=FT['s']); label(d, 800, 230, L('2  Then Install Now', '2  Rồi bấm Install Now'), f=FT['s'])
+    label(d, 800, 474, L('1  Optional: setup also finds\n    Python without PATH', '1  Tuỳ chọn: setup vẫn tìm thấy\n    Python khi không có PATH'), f=FT['s']); label(d, 800, 230, L('2  Then Install Now', '2  Rồi bấm Install Now'), f=FT['s'])
     save(im, '13_python_installer.png')
 
 def p14_source_tree():
@@ -358,8 +358,8 @@ def p14_source_tree():
     pos = tree(d, 70, 180, [(0, 'assets', 'd', True), (1, 'layout.tsv', 'f', False), (1, 'ref\\bsp_hybrid.exe', 'f', True), (1, 'models, sounds, terrains, ...', 'd', False),
                             (0, 'config', 'd', False), (0, 'docs', 'd', False), (0, 'src', 'd', False), (0, 'tools', 'd', False), (1, 'setup\\build_game.ps1', 'f', True),
                             (0, 'out', 'd', True), (1, 'bin', 'd', False), (1, 'game', 'd', True), (0, 'build.py', 'f', False), (0, 'local.json', 'f', True), (0, 'README.md', 'f', False)], step=38)
-    for name, n, t in [('assets', 1, L('Your game data, about 25 GB.\nNot in git: you copy it in', 'Dữ liệu game của bạn, ~25 GB.\nKhông có trong git: tự chép vào')),
-                       ('ref\\bsp_hybrid.exe', 2, L('The game program the build\ntranslates (only read)', 'Chương trình game mà bước build\ndịch (chỉ đọc)')),
+    for name, n, t in [('assets', 1, L('Game data + port data, ~25 GB.\nNot in git: you copy it in', 'Dữ liệu game + dữ liệu port, ~25 GB.\nKhông có trong git: tự chép vào')),
+                       ('ref\\bsp_hybrid.exe', 2, L('Port data: the patched game program\nthe build translates (only read)', 'Dữ liệu port: chương trình game đã vá\nmà bước build dịch (chỉ đọc)')),
                        ('setup\\build_game.ps1', 3, L('Checks, builds, makes out\\game', 'Kiểm tra, build, dựng out\\game')),
                        ('game', 4, L('The result: the game you play', 'Kết quả: bản game để chơi')),
                        ('local.json', 5, L('Written by setup for this PC', 'Do setup viết cho máy này'))]:
@@ -434,8 +434,47 @@ def p19_uninstall():
     label(d, 760, 280, L('2  Close the game, delete the BSP64 folder.\n    Nothing else was installed.', '2  Đóng game, xoá thư mục BSP64.\n    Không có gì khác được cài.'), 2, f=FT['s'])
     save(im, '19_uninstall.png')
 
+
+def p20_port_data():
+    im, d = canvas(1400, 820); title(d, L('Port data: the folder BSP_port_data (private, not on GitHub)', 'Dữ liệu port: thư mục BSP_port_data (riêng, không có trên GitHub)'))
+    explorer(d, (30, 70, 680, 640), '<USB drive>\\BSP_port_data', illus=False)
+    a = tree(d, 70, 180, [(0, 'HUONG_DAN.txt', 'f', False), (0, 'copy_vao_repo.cmd', 'x', True), (0, 'assets', 'd', True), (1, 'ref', 'd', False),
+                          (2, 'bsp_hybrid.exe', 'f', False), (2, 'bsp.exe', 'f', False), (1, 'shaders', 'd', False), (2, 'shaders_sm5', 'd', False),
+                          (2, 'shaders_bin', 'd', False), (2, 'shader_overlays', 'd', False), (2, 'shfx_report.csv', 'f', False)], step=37)
+    explorer(d, (760, 70, 1370, 640), '<source folder>', illus=False)
+    b = tree(d, 800, 180, [(0, 'assets', 'd', True), (1, 'layout.tsv', 'f', False), (1, 'ref', 'd', False), (1, 'shaders', 'd', False), (1, 'models, sounds, ...', 'd', False),
+                           (0, 'tools\\setup\\setup.cmd', 'x', False)], step=37)
+    badge(d, a['copy_vao_repo.cmd'][0], a['copy_vao_repo.cmd'][1], 1); badge(d, a['assets'][0], a['assets'][1], 2)
+    arrow(d, (a['assets'][2] + 6, (a['assets'][1] + a['assets'][3]) // 2), (b['assets'][0] - 6, (b['assets'][1] + b['assets'][3]) // 2))
+    d.text((560, 236), L('only missing files', 'chỉ file còn thiếu'), font=FT['bb'], fill=RED, anchor='mm')
+    illustration(d, 1370, 640)
+    label(d, 30, 660, L('1  Double-click copy_vao_repo.cmd (or copy by hand: assets\\ref and assets\\shaders into <source folder>\\assets\\)\n'
+                        '2  Port data: 1,628 .hlsl, 814 .pso/.vso, the shader cache, bsp_hybrid.exe. Not in the game install, not in git.\n'
+                        'PRIVATE: keep it for yourself, never upload or publish it.',
+                        '1  Bấm đúp copy_vao_repo.cmd (hoặc chép tay: assets\\ref và assets\\shaders vào <thư mục nguồn>\\assets\\)\n'
+                        '2  Dữ liệu port: 1.628 .hlsl, 814 .pso/.vso, cache shader, bsp_hybrid.exe. Không có trong game cài, không có trong git.\n'
+                        'RIÊNG TƯ: chỉ dùng cho mình, không bao giờ tải lên hay đăng công khai.'), f=FT['s'])
+    save(im, '20_port_data.png')
+
+def p21_copy_script():
+    im, d = canvas(1400, 620); title(d, L('copy_vao_repo.cmd: type the source folder', 'copy_vao_repo.cmd: gõ thư mục mã nguồn'))
+    lines = ['Thu muc ma nguon (vi du ...): <source folder>', '',
+             '   ROBOCOPY  ::  Robust File Copy for Windows', '   Source : ...\\BSP_port_data\\assets\\', '     Dest : <source folder>\\assets\\',
+             '   ...  (only files that are missing are copied; existing files are kept)', '',
+             'Xong. Chay lai "<source folder>\\tools\\setup\\setup.cmd" de kiem.', 'Press any key to continue . . .']
+    rows = cmdwin(d, (30, 70, 1370, 400), 'copy_vao_repo.cmd', lines)
+    redbox(d, rows[0], 1); redbox(d, rows[7], 2)
+    illustration(d, 1370, 400)
+    label(d, 30, 420, L('1  Type the folder of the source (the one with tools\\setup\\setup.cmd), then Enter.\n'
+                        '    Wrong folder: "Khong thay ...\\tools\\setup\\setup.cmd - sai thu muc ma nguon" and nothing is copied.\n'
+                        '2  "Done. Run setup.cmd again to check." Run it: the line "Game data (assets\\)" must be PASS.',
+                        '1  Gõ thư mục mã nguồn (thư mục có tools\\setup\\setup.cmd), rồi Enter.\n'
+                        '    Sai thư mục: "Khong thay ...\\tools\\setup\\setup.cmd - sai thu muc ma nguon" và không chép gì.\n'
+                        '2  "Xong. Chạy lại setup.cmd để kiểm." Chạy lại: dòng "Game data (assets\\)" phải là PASS.'), f=FT['s'])
+    save(im, '21_copy_script.png')
+
 ALL = [p01_flow, p02_setup_cmd, p02b_player_mode, p03_package, p04_place, p05_bootini, p06_first_start, p07_menu, p08_ingame, p09_pause, p10_userlogs, p11_update,
-       p12_vs, p13_python, p14_source_tree, p15_build, p16_replace, p17_crash, p18_models, p19_uninstall]
+       p12_vs, p13_python, p14_source_tree, p15_build, p16_replace, p17_crash, p18_models, p19_uninstall, p20_port_data, p21_copy_script]
 for LANG in ('en', 'vi'):
     for f in ALL: f()
 print('ok')
