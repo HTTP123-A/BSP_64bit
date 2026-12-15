@@ -1,0 +1,177 @@
+// widget_basics.cpp - what every widget has: place, size, flags, the area that answers to the pointer, fades; and the short functions of the GuiManager.
+#include "widget_parts.h"
+
+namespace menu {
+namespace {
+constexpr char kModule[] = "menu_widget_basics";
+constexpr u32 kResizeEntries = 0xAA77B0, kCreateEntry = 0xAD3A80;
+
+// ---- place and size
+Vec3* localPlace(Widget* w) { return &w->position; }
+Vec2* sizeOf(Widget* w) { return &w->size; }
+void setX(Widget* w, float x) { w->position.x = x; recompose(w); }
+void setY(Widget* w, float y) { w->position.y = y; recompose(w); }
+void setZ(Widget* w, float z) { w->position.z = z; recompose(w); }
+void moveTo(Widget* w, float x, float y) { w->position.x = x; w->position.y = y; recompose(w); refreshBounds(w); }
+void moveDepth(Widget* w, float z) { w->position.z = z; recompose(w); refreshBounds(w); }
+void setRotation(Widget* w, float angle) { w->rotation = angle; recompose(w); }
+void setPivot(Widget* w, const Vec2* pivot) { w->pivot = *pivot; recompose(w); }
+void setSize(Widget* w, const Vec2* size) { w->size = *size; recompose(w); }
+void setUniformScale(Widget* w, float scale) { setScale(w, {scale, scale}); }
+void setScaleOfTree(Widget* w, const Vec2* scale) {
+    callVirtual(w, 18, {scale});
+    for (const Ref<Widget>& child : w->children) setScaleOfTree(child.get(), scale);
+}
+void loaded(Widget* w) { widgetLoaded(w); }
+
+// ---- state
+void setVisibleFlag(Widget* w, u8 on) { w->visible75 = on; }
+void setActiveFlag(Widget* w, u8 on) { w->isActive = on; }
+void setNode(Widget* w, SceneNode* node) {
+    setRef(w->node, node);
+    if (node) field<u32>(node, 0x138) &= ~3u;
+}
+void setListener(Widget* w, u32 listener, u8 doubleClicks) { w->listener.address = listener; w->doubleClickMode = doubleClicks; }
+u32 nameOfNode(Widget* w) { return call(0xB6D800, w->node); }
+void nameNode(Widget* w, u32 name) { call(0xB6F960, w->node, {name}); }
+bool isBefore(const Ref<Widget>* a, const Ref<Widget>* b) {               // order by name
+    const auto* nameB = callVirtual<const String*>(b->get(), 10);
+    const auto* nameA = callVirtual<const String*>(a->get(), 10);
+    return compareNames(*nameA, *nameB) < 0;
+}
+
+// ---- the area in which a widget answers to the pointer
+void setHitArea(Widget* w, const float* limits, bool childrenToo) {
+    std::memcpy(w->hitClip, limits, sizeof w->hitClip);
+    if (childrenToo) for (const Ref<Widget>& child : w->children) setHitArea(child.get(), limits, true);
+}
+void setHitAreaFrom(Widget* w, const Widget* area, bool childrenToo) {
+    const Vec3 place = placeOf(area);
+    const float limits[4] = {place.x, area->size.x + place.x, place.y, place.y + area->size.y};
+    setHitArea(w, limits, childrenToo);
+}
+void refreshClip(Widget* w) {
+    if (w->node && call(kHasGeometry, w->node) && call(kElements, geometryOf(w))) call(0xAA9F10, w, {materialOf(w)});
+    for (const Ref<Widget>& child : w->children) callVirtual(child.get(), 28);
+}
+// tells the listener: 0 under the pointer, 1 button 0 went down, 2 button 1 went down; without a listener the parent is asked
+void pointerOver(Widget* w, u32) {
+    void* listener = w->listener.get();
+    if (!listener || w->doubleClickMode) {
+        if (w->parent) callVirtual(w->parent.get(), 26, {w});
+        return;
+    }
+    callVirtual(listener, 0, {w});
+    const auto* mouse = call<const u8*>(0x4BA6D0, object<void>(calls::kInputDevices), {1, 0});
+    if (!mouse) return;
+    for (u32 button = 0; button < 2; ++button)
+        if (mouse[0xC + button] && !mouse[0x10C + button]) callVirtual(w->listener.get(), static_cast<int>(1 + button), {w});
+}
+
+// ---- fades and moves
+Ref<void>* entryPlace(Widget* w, s32 index) {
+    if (index >= w->timedEntries.count) call(kResizeEntries, &w->timedEntries, {index + 1});
+    return &w->timedEntries[index];
+}
+void* entryOf(Widget* w, s32 index) {                                     // made when it is asked for the first time
+    if (!*entryPlace(w, index)) {
+        void* made = callRegisters<void*>(kCreateEntry, index, w);
+        setRef(*entryPlace(w, index), made);
+    }
+    return entryPlace(w, index)->get();
+}
+void deleteEntryOf(Widget* w, s32 index) {
+    if (w->timedEntries.count < index) return;
+    Ref<void>& place = *entryPlace(w, index);
+    if (place) callVirtual(place.get(), 0, {1});
+    place.address = 0;
+}
+struct Fade { u32 table; float left; Ref<Widget> owner; float target, perSecond; };
+bool fadeStep(Fade* f, float seconds) {                                   // false = there
+    alignas(16) Colour room;
+    const float from = callVirtual<const Colour*>(f->owner.get(), 21, {&room})->a, step = f->perSecond * seconds;
+    if (f->target == from) return false;
+    setAlpha(f->owner.get(), f->target > from ? std::min(from + step, f->target) : std::max(from - step, f->target));
+    return true;
+}
+void pauseFilms(Widget* w, u32 on) {                                      // all films below a widget
+    for (const Ref<Widget>& child : w->children) {
+        if (kindOf(child.get()) == kFilm) call(0xAAC8A0, child, {on});
+        pauseFilms(child.get(), on);
+    }
+}
+template <u32 PLACE> void storeGlobal(u32 value) { global<u32>(PLACE) = value; }
+
+// ---- GuiManager
+struct Manager { GAP(0, 14); Vector<Ref<Widget>> pages; GAP(24, 50); Ref<Widget> pointer, pointerNormal, pointerHeld; Vec2 pointerPlace; GAP(64, 74); Ref<Widget> highlights[2], safeZone[2]; u8 safeZoneShown; };
+AT_OFFSET(Manager, safeZoneShown, 0x84);
+void showPointer(Manager* m, u32 on) { callVirtual(m->pointer.get(), 13, {on}); }
+Widget* highlight(Manager* m, s32 number) { return number == 1 || number == 2 ? m->highlights[number - 1].get() : nullptr; }
+void choosePointer(Manager* m, bool first) { show(m->pointer, false); m->pointer = first ? m->pointerNormal : m->pointerHeld; }
+void pointerPicture(Manager* m, s32 picture) {
+    setFrame(m->pointer.get(), picture);
+    callRegisters(field<u32>(m, 4), m->pointer, 0);                       // a function tells what the pointer does now ?
+}
+void movePointer(Manager* m, float x, float y) { m->pointerPlace = {x, y}; moveTo(m->pointer.get(), x, y); }
+void showSafeZone(Manager* m, bool on) {                                  // two pictures: for normal and for wide screens
+    if (on == (m->safeZoneShown != 0)) return;
+    if (on) show(m->safeZone[field<u8>(object<void>(0x109CF04), 0xD) ? 1 : 0], true);
+    else { show(m->safeZone[1], false); show(m->safeZone[0], false); }
+    m->safeZoneShown = on;
+}
+void forgetPage(Manager* m, u32 page) {
+    for (Ref<Widget>* at = m->pages.begin(); at != m->pages.end(); ++at) {
+        if (at->address != page) continue;
+        std::memmove(static_cast<void*>(at), at + 1, static_cast<size_t>(m->pages.end() - at - 1) * sizeof *at);
+        m->pages.last.address -= sizeof *at;
+        return;
+    }
+}
+void languageChanged(Manager* m) { for (const Ref<Widget>& page : m->pages) call(0xAA40A0, m, {page}); }
+void resetDrawing(void*) { call(0xB1C4B0, call<void*>(0x4C11F0, 0)); }
+
+x32::Rep rows[] = {
+    MENU_ROW(0xAA67F0, localPlace),
+    MENU_ROW(0xAA6740, sizeOf),
+    MENU_ROW(0xAA78D0, setX),
+    MENU_ROW(0xAA78F0, setY),
+    MENU_ROW(0xAA7910, setZ),
+    MENU_ROW(0xAA7D00, moveTo),
+    MENU_ROW(0xAA7D40, moveDepth),
+    MENU_ROW(0xAA7930, setRotation),
+    MENU_ROW(0xA9E0B0, setPivot),
+    MENU_ROW(0xAA7970, setSize),
+    MENU_ROW(0x4FB9E0, setUniformScale),
+    MENU_ROW(0xAA86B0, setScaleOfTree),
+    MENU_ROW(0xAA7170, loaded),
+    MENU_ROW(0xAB6AA0, loaded),
+    MENU_ROW(0xAA6820, setVisibleFlag),
+    MENU_ROW(0xAA6A30, setActiveFlag),
+    MENU_ROW(0xAA6720, setNode),
+    MENU_ROW(0xAA6BC0, setListener),
+    MENU_ROW(0xAA6800, nameOfNode),
+    MENU_ROW(0xAA6810, nameNode),
+    MENU_STDCALL(0xAA2420, isBefore),
+    MENU_ROW(0xAA8EC0, setHitArea),
+    MENU_ROW(0xAA8F30, setHitAreaFrom),
+    MENU_ROW(0xAAA3E0, refreshClip),
+    MENU_ROW(0xAA7190, pointerOver),
+    MENU_ROW(0xAA8B00, entryOf),
+    MENU_ROW(0xAA8B80, deleteEntryOf),
+    MENU_ROW(0xAC2F40, fadeStep),
+    MENU_ROW(0xAA8E40, pauseFilms),
+    MENU_ROW(0xAA6BE0, storeGlobal<0xF8BC84>),
+    MENU_ROW(0xAAB5E0, storeGlobal<0xF8BCFC>),
+    MENU_ROW(0xAA0E50, showPointer),
+    MENU_ROW(0xAA0F50, highlight),
+    MENU_ROW(0xAA0E20, choosePointer),
+    MENU_ROW(0xAA0E60, pointerPicture),
+    MENU_ROW(0xAA1FA0, movePointer),
+    MENU_ROW(0xAA2110, showSafeZone),
+    MENU_ROW(0xAA30C0, forgetPage),
+    MENU_ROW(0xAA4650, languageChanged),
+    MENU_ROW(0xAA2B80, resetDrawing),
+};
+const bool installed = game::install(rows);
+}  // namespace
+}  // namespace menu

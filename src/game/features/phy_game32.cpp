@@ -264,7 +264,7 @@ void Install() {
         const int m = IniInt("physics", "phyc", 0);
         phy::g_phyc_mode = (m == 1 || m == 2) ? m : 0;
         phy::g_phyc_log = &PhycLog;
-        if (phy::g_phyc_mode) Log("physics_port: [physics] phyc=%d (%s) - 10 entries over phyc:: (phys_clean.h), CHUA THU", phy::g_phyc_mode, phy::g_phyc_mode == 1 ? "replace" : "compare, old result kept");
+        if (phy::g_phyc_mode) Log("physics_port: [physics] phyc=%d (%s) - 10 entries over phyc:: (phys_clean.h), untested", phy::g_phyc_mode, phy::g_phyc_mode == 1 ? "replace" : "compare, old result kept");
     }
     phy32_lift_checks = IniInt("hook", "lift_checks", 0) != 0 ? 1 : 0;   // step a: once, before any HookJmp
     if (!BuildHash()) { phy32_lift_checks = 1; Log("physics_port: index table check FAILED - lift_checks=1 path kept"); }   // step b
@@ -290,7 +290,7 @@ void Install() {
         if (HookFn(nm, h.va, h.pro, h.plen, GuestOf(k))) ++ok; else ++bad;
     }
     FlushInstructionCache(GetCurrentProcess(), stubs, kN * 16);
-    Log("physics_port: %d of %u functions REPLACED by the C++ port (%d skipped by ini, %d SEH off - seh=1, %d failed) - claude3 port_physics_1211, lift_checks=%d, CHUA THU", ok, unsigned(kN), off, sehOff, bad, (int)phy32_lift_checks);
+    Log("physics_port: %d of %u functions REPLACED by the C++ port (%d skipped by ini, %d SEH off - seh=1, %d failed) - claude3 port_physics_1211, lift_checks=%d, untested", ok, unsigned(kN), off, sehOff, bad, (int)phy32_lift_checks);
     if (ok) CompRegister("physport", "replace", &Comp);
 }
 }  // namespace ultra::physport

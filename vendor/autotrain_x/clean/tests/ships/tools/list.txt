@@ -1,0 +1,813 @@
+4039D0 146 DYN_ConvexHull_CopyInternal_004039D0
+4060E0 32 DYN_ConvexHull_AppendTriangle_004060E0
+4077F0 91 Mit_PoolAllocator_36_128_Allocate_004077F0
+407960 28 Mit_PoolAllocator_36_128_Free_00407960
+4084D0 18 Mit_PoolAllocator_36_128_PageConstruct_004084D0
+40C790 256 DYN_ConvexHull_StableSupportVertex_0040C790
+40EF40 289 DYN_ConvexHull_FilteredSupportVertex_0040EF40
+420750 28 
+42A9D0 5 ShipCamera_OnObservedReleased
+42C5A0 16 ShipCamera_FocusPoint
+42CB70 30 SubmarineCamera_SelectMode
+42DC20 28 ShipCamera_CopyState
+42EA40 32 ShipCamera_FocusEntity
+42EAC0 38 ShipCaptainCamera_CopyStateFromCamera
+42EB20 39 ShipyardCamera_Setup
+42EB90 39 SubmarineCamera_AdoptFrom
+42F5C0 31 ShipCamera_Reset
+42F6C0 36 SubmarineCamera_Setup
+43F080 12 UnitInstance_IsAliveAndVisible
+4654D0 58 EntityCommand_SetSubmarineDepth
+470510 48 HitRecord_HullDamage
+4705C0 74 HitRecord_PartDamage
+4706D0 36 HitRecord_WorstPart
+470740 31 HitRecord_MaxPartDamage
+474160 41 BuoyClass_CreateEntity
+474220 3 BuoyClassRegistry_ClearSingletonPointer
+475540 31 BuoyClassRegistry_Construct
+4755B0 39 BuoyClassRegistry_DestructBody
+475710 103 BuoyClass_GetOrCreate
+475860 61 BuoyClassRegistry_DeleteAllClasses
+47C090 14 
+47F0C0 35 Record18_Copy_0047f0c0
+484F10 37 
+488E30 23 
+489AF0 26 
+48AF00 162 LandingTroop_SpawnMissingMemberEntities
+48B120 1014 LandingTroop_TickMembers
+48C090 84 LandingTroop_KillAllMemberEntities
+48C190 48 LandingTroop_OnShipLeft
+48C230 306 LandingLane_RebuildPathOntoIsland
+48CA60 69 Manager21D0_CountEntryEvent
+48CB30 45 Manager21D0_ClearEntryActive
+490050 24 
+4900C0 24 
+4901D0 24 
+490320 24 
+490390 24 
+491860 86 ShipIdleActors_ReleaseMember
+491E70 74 LandingTroopManager_RemoveShip
+492E50 73 
+4942E0 57 
+499CA0 27 
+499CE0 18 
+49A1E0 26 
+49A410 108 LandingLane_Tick
+49C940 40 PointAnnouncement_Create_Provisional
+49CD60 37 
+49E3E0 23 
+4A0410 589 Unknown_VtCE66E0_Construct_004a0410
+4A0D20 2199 LandingTroop_DisembarkSoldiers
+4A2FC0 380 LandingTroopGroup_Tick
+4A3610 861 ShipIdleActors_Construct
+4A4520 277 LandingTroopManager_LaunchTroops
+4A48D0 87 
+4A5850 188 BuoyField_Construct
+4A5AA0 55 BreakupRegistry_DestroyUnitEntries
+4A6580 95 ShipIdleActors_Destruct
+4A66B0 67 LandingLane_Construct
+4A67C0 26 LandingLane_Destruct
+4AC870 15 ShipPart_Construct
+4AC910 26 ShipPartClass_Construct
+4AC990 51 ShipPartClass_Destruct
+4ACA30 37 ShipPartClass_CreateInstance
+4AD2A0 64 
+4ADA50 43 
+4AE990 31 ShipPartClassRegistry_Construct
+4AEA00 89 ShipPartClassRegistry_Destruct
+4AEC00 102 ShipPartClass_LoadFromGlobals
+4B11A0 31 SoldierRegistry_Construct_004B11A0
+4B1210 39 SoldierRegistry_Destroy_004B1210
+4B12A0 32 SoldierClass_Construct_004B12A0
+4C14C0 47 DiagnosticSink_GetOrCreate
+4C8CD0 29 
+4C94E0 40 
+4CF590 7 ReferencePointerRange_Release_Forward
+4CF5B0 24 
+4D1840 28 
+4D1CE0 7 
+4D3A70 26 
+4E5980 14 NavPoint_Construct
+4E9520 47 LandingPoint_ConstructBody
+4E95F0 2 SceneLandingPoint_GetClassName
+4E9600 2 
+4E9610 2 
+4E9620 13 LandingPoint_IsKindOf
+4E9670 9 LandingPoint_RegisterInWorldLists
+4E9690 20 LandingPoint_UnregisterFromWorldLists
+4E98F0 6 SceneMotherShip_RegisterStock
+4E9910 6 SceneShipyard_RegisterStock
+4E9D40 82 LandingPoint_CreateFromScene
+4F0BE0 71 Stationary_CreateFromScene
+4F1870 9 UnitOwnerEntity_RegisterInWorldLists
+4F1890 19 UnitOwnerEntity_UnregisterFromWorldLists
+519240 20 ShipCamera_Destruct
+519290 29 ShipCamera_ConstructBase
+519340 2 ShipCamera_GetTarget
+5468B0 105 HudShipCrosshairScreen_Register
+6440C0 35 Hud_UnitClassIconIndex
+64A270 8 RepairTask_SetRepairPriority
+64A2F0 28 HudShipScreen_CloseOrderMenu
+64A9F0 65 HudShipScreen45_UpdateThrottleIndicator
+64B370 151 HudShipScreen45_Activate
+64B650 17 ShipCaptainCamera_Construct
+64B6B0 10 ShipCaptainCamera_GetModeName
+64B860 2 HudShipStatusScreen_GetScreenId
+64BB90 318 HudShipStatusScreen_Register
+64C0F0 1636 HudShipStatusScreen_LoadLayout
+64D590 40 HudShipScreen45_SetUnit
+64D740 133 Unknown_VtCF5E30_Destruct_0064d740
+64D8D0 92 HudShipStatusScreen_Exit
+64DA00 23 HudShipStatusScreen_CollectChildren
+64DA40 184 HudShipView_BindUnitCamera
+650140 7 HudSubmarineScreen_Construct
+650160 2 HudSubmarineScreen_GetScreenId
+650170 12 HudSubmarineScreen_Register
+6501A0 35 HudSubmarineScreen_PulseAlpha
+650450 191 HudSubmarineScreen_Update
+650830 11 SubmarineCamera_Construct
+650910 24 HudSubmarineScreen_Destruct
+650B90 196 HudSubmarineScreen_LoadLayout
+651370 125 HudUnitView_EnsureSubmarineCamera
+662A00 24 
+665CC0 17 
+6680B0 44 
+669490 26 
+689FC0 12 InGameInterface_SetSubmarineInputContexts
+6AC370 84 LandingPoint_UpdatePaths
+6AC550 44 EntryList_UnregisterFromManager21D0
+6ACB40 100 LandingPoint_Destruct
+6ACDC0 227 LandingPoint_ReadPaths
+6BD520 50 LandingSlotMessage_Construct
+6BD5D0 11 LandingSlotMessage_AcceptsType
+6BD680 54 LandingSlotMessage_Write
+6BD710 54 LandingSlotMessage_Read
+6BD7A0 27 LandingSlotMessage_IsValid
+6CE260 6 MotherShipStepForwarder_006ce260
+6CFAF0 189 MotherShipSite_Construct
+6CFE10 7 mothership_site_air_ops_006cfe10
+6CFFC0 11 MotherShipSite_NoseNearLift
+6D01C0 82 MotherShipSite_TakeoffPermission
+6D02F0 57 MotherShipSite_PlatformBlocked
+6D0470 50 MotherShipSite_Destruct
+6D07B0 45 MotherShipSite_ReadState
+6D0850 54 MotherShipSite_WriteState
+6D0A10 29 MotherShipSite_Create
+6D0D40 1 UnitInstance_ReactToHealthChange
+6D1DF0 2 UnitInstance_ModelPointer360
+6D1E80 2 UnitGameObject_GetSceneHandle
+6D36A0 19 UnitGameObject_DetachFromWorldLists
+6DFC90 17 Battleship_Construct
+6DFD10 6 ShipUnit_VSlot30_Sub72C
+6DFD40 2 
+6DFD80 3 ShipUnit_GetNavigationLayer
+6DFD90 4 ShipUnit_GetNavigationGroup
+6DFF80 21 ShipUnit_RegisterInWorldLists
+6E1860 66 MDestroyer_ReleaseSubObjects
+6EA870 9 DummySubmarineClass_Construct
+6EA8A0 2 
+6EA8B0 13 DummySubmarineClass_IsKindOf
+6EB160 19 Cargo_Construct
+6EB290 40 VehicleClassCargo_CreateInstance
+6EB410 25 Cargo_RegisterInWorldLists
+6EB460 20 Cargo_DetachFromWorldLists
+6F1EE0 7 Object764_EnterCriticalSection
+6F1F00 5 Object764_LeaveCriticalSection
+6F22B0 19 Math_MinFloatInt
+6F22F0 19 Math_MaxFloatInt
+6F2A50 107 CommandBuilding_TakeLandingPad
+6F35E0 37 GarrisonEntry_CopyConstruct
+6F47F0 149 CommandBuilding_Repair
+6F57A0 5 LandFort_MasterOrSelf
+6F57C0 4 LandFort_HasNoMaster
+6F57F0 8 LandFort_MasterIsKindOf
+6F59B0 21 LandFort_RegisterInWorldLists
+6F59F0 33 LandFort_DetachFromWorldLists
+6F8E50 2 CommandClass_CloseToShip_Name
+6F9C20 7 ConvexHullArrays_Construct
+6F9C40 23 ConvexHullArrays_Destruct
+6F9C80 6 ConvexHullArrays2_Construct
+6F9CA0 17 ConvexHullArrays2_Destruct
+6FB300 17 Cruiser_Construct
+6FB430 40 Cruiser_Create
+6FB4C0 25 Cruiser_RegisterInWorldLists
+6FB510 20 Cruiser_DetachFromWorldLists
+6FBC20 25 OwnedPtrWithDefault_Assign_006fbc20
+6FBCE0 79 ElevatorPlatform_StartTravel
+6FBF00 69 ElevatorPlatform_ReadState
+6FC2A0 16 ElevatorPlatform_Construct
+6FC2E0 48 ElevatorPlatform_Destruct
+6FC380 81 ElevatorPlatform_Setup
+6FC640 33 ElevatorPlatform_SendEmptyDown
+6FC6B0 36 ElevatorPlatform_SendEmptyUp
+6FE460 17 UnitInstance_Construct
+6FE590 40 VehicleClassDestroyer_CreateInstance
+6FE620 25 UnitInstance_RegisterInWorldLists
+6FE670 19 UnitInstance_DetachFromWorldLists
+6FF6A0 15 DummySubmarineClass_VSlot28_Finalise
+6FF6D0 5 DummySubmarine_PlaceStepPose_006ff6d0
+6FF6E0 1 
+6FF730 49 DummySubmarine_InitAll
+6FF800 23 DummySubmarine_Construct
+6FF8E0 19 MDummySubmarine_IsKindOf
+6FF920 20 DummySubmarine_DestructBody
+6FF970 21 DummySubmarine_RegisterInWorldLists
+6FF9C0 33 DummySubmarine_DetachFromWorldLists
+6FFA40 244 DummySubmarine_FixedStepTick
+700250 3 DummyTargetVehicleClass_ReconMarkDirty
+70D400 133 ShipGroup_StationExtent_0070d400
+70D5D0 138 ShipGroup_StationExtent_0070d5d0
+70E450 41 ShipGroup_ControllerAreaKey
+70F720 25 UnitPartCollisionShape_TestSphere
+710AD0 60 UnitPartInstance_AttachSpatialNode
+710B80 11 UnitPartInstance_DetachSpatialNode
+711020 25 UnitPartCollisionShape_CopyConstruct
+712440 316 UnitPartCollisionNode_BuildShapes
+712C80 195 UnitPartInstance_Destroy
+713380 179 UnitPartInstance_BuildDamageGroups
+722CA0 217 UnitPartCollision_SegmentWalk
+723170 15 PartShape_CopyLocalBounds
+723840 63 UnitPartCollision_WalkAllSegments
+724510 16 UnitPartCollisionShape_TraceSegment
+72AB10 26 UnitInstance_LastDamageStateIndex
+742330 50 LandConvoy_OnMemberDamaged
+742400 338 LandConvoy_PlaceMembers
+743F50 22 LandFort_SupportsCommand
+7443D0 29 
+744A20 34 LandFort_SetMaster
+744B30 79 LandFort_MayFollowTarget
+744BE0 34 LandFort_HandleMessage
+745100 22 
+7453C0 19 SaveReader_ReadObserverRef_007453c0
+745940 58 LandFort_Construct
+745A60 2 
+745A70 2 
+745A80 2 
+745A90 2 
+745AA0 78 LandFort_Destruct
+745BE0 239 LandFort_FrameUpdate
+746320 210 LandFort_StartFire
+7465E0 162 LandFort_StartDeathFire
+747170 195 LandFort_OnDestroyed
+747400 71 LandFort_Die
+747890 24 
+747BA0 24 
+747CC0 89 
+7482B0 438 LandFort_InitSceneAndCreateStaticBody
+748A40 42 StationaryProp_Construct
+748B00 2 
+748B20 2 
+748B30 2 
+748B70 44 StationaryProp_Destruct
+748C40 37 LandFort_AllocateStationaryProp
+748CC0 117 LandFort_LoadSavedState
+748EC0 89 VehicleClassCFF790_Destruct
+748FE0 2 
+749000 2 MLandFort_GetTypeName
+749030 11 LandFortClass_IsKindOf
+749180 26 VehicleClass_ConstructLandFort
+749790 26 UnitInstance_CreateMotionControllerVariantD
+7497F0 9 LandingShip_OnDestroyed
+749810 7 LandingShip_VSlot240
+749B20 57 LandingShipUnit_UpdateMotion
+74A160 22 
+74A420 40 LandingShip_LowerRamp
+74A4C0 68 LandingShip_RequestLandingAtNearestBuilding
+74A5A0 31 LandingShip_ReplicateLandingState
+74A800 22 
+74A990 66 LandingShip_BeginLandingAtPad
+74AC30 26 LandingShip_PlaceStepPose
+74ACF0 23 
+74AD90 81 LandingShip_FinishLanding
+74AED0 28 
+74AF50 420 LandingShip_Update
+74B570 94 LandingShip_HandleMessage
+74B6C0 24 
+74BA20 91 
+74BB00 35 LandingShip_Construct
+74BBD0 16 LandingShip_VSlot244
+74BC10 2 LandingShip_GetLandingTime
+74BC20 2 
+74BC30 2 
+74BC40 2 
+74BC50 2 
+74BCA0 13 LandingShip_GetRampPoint
+74BCD0 25 LandingShip_RegisterInWorldLists
+74BD20 20 LandingShip_DetachFromWorldLists
+74BE00 40 LandingShip_Create
+74BEC0 252 LandingShip_InitAll
+74C280 235 LandingShip_LoadSavedState
+74CD30 27 UnitInstance_AddDamageParentAware
+74D190 49 PointsArray_ReserveCapacity
+74D450 27 PointsArray_PushBack_0074d450
+74E7F0 23 UnitSubObject10D4_Destruct
+74E830 21 LeakManager_ClearAllZones
+74E860 52 LeakManager_LoadZoneArray
+74E9C0 51 LeakManager_SumLeakZones
+74EB20 37 ship_sink_write_0074eb20
+74EB80 40 ship_sink_read_0074eb80
+74EDC0 114 LeakManager_ReadZones
+74F2E0 111 LeakManager_HeelTorque
+74F440 25 LeakManager_AddLeakAtPoint
+74F930 108 LeakManager_Update
+74FA80 15 LeakManager_FloodedFraction
+758140 1 ShipClass_DeriveTurnFieldsThunk_00758140
+758150 29 MotherShip_Destruct
+758200 2 mothership_air_ops_speed_00758200
+758210 6 MotherShip_InitPassC
+758230 3 mothership_air_ops_class_00758230
+758240 13 MotherShip_Update
+758270 20 MotherShipUnit_UpdateMotion
+7582B0 27 MotherShip_MayFollowTarget
+7582F0 30 MotherShip_SupportsCommand
+758340 17 Mothership_GetProperty
+758370 8 MotherShip_ResetCondition
+758390 1 ShipInstance_OnHealthChangedThunk_00758390
+7583A0 32 Mothership_SetFailureFromMessage
+7583F0 32 Mothership_ClearFailureFromMessage
+758550 36 MotherShip_Construct
+758630 44 MotherShip_VSlot228
+7586D0 39 MotherShip_StepElevatorFrame
+758750 91 MotherShip_ApplyFailureByName
+758890 91 MotherShip_ClearFailureByName
+7589D0 44 mothership_get_failure_007589d0
+758A50 91 mothership_failure_expired_00758a50
+758D30 40 MotherShip_Create
+758E80 15 MotherShip_ControllerRefresh
+758EB0 89 MotherShip_HandleMessage
+759090 1 instantiate_ship_message_thunk_00759090
+759120 103 MotherShipClass_BindModelData_Provisional
+759330 28 MotherShip_SendCreateMessage
+7593B0 12 read_mothership_create_007593b0
+7593D0 105 MotherShip_InitAll
+7619B0 27 ShipMessage_SetEngineJamFailure_Construct
+762220 24 UnitMessage_AddHullTorque_ConstructFromStream
+778890 10 UnitInstance_IsOccupantOwner
+779AD0 10 Unit_ContactAgeSeconds
+779BB0 56 Unit_GetPropertyReconLevel
+779D00 25 Unit_ReconRecordValue
+77A650 18 UnitInstance_ExpireAtScheduledTime
+77C470 55 UnitInstance_SendRoleTransfer
+77CC80 26 AttributionRef_Assign
+77D1A0 58 UnitInstance_DestroyAndBroadcast
+77D930 31 List_Clear_0077d930
+77E380 67 UnitOwnerEntity_Destruct
+77F0E0 114 UnitOwnerEntity_ActivateAndRegister
+77F360 49 UnitInstance_SetRoleAvailable
+78E830 10 ShipyardCamera_Construct
+793610 37 Recon_OwnContactIndexOf
+793670 37 Recon_EnemyContactIndexOf
+7936D0 37 Recon_NeutralContactIndexOf
+798D70 32 
+7AB230 65 MParatrooper_SetLandingPos
+7AB330 10 handle_message_007ab330
+7AB360 136 MParatrooper_UpdateChuteAndTarget
+7AB590 131 MParatrooper_LandAndSpawnSoldier
+7AB7D0 38 MParatrooper_SendCreateMessage
+7AB8A0 5 MParatrooper_SetLandingPosAdjust120
+7AB8C0 57 MParatrooper_Construct
+7AC000 175 MParatrooper_StepLanding
+7ECFE0 9 SensorCategory_Delegated
+8034E0 14 Recon_DestroyAllSlots
+803750 41 ReconTableScope_ConstructIndexed
+803860 5 ReconTableScope_Destruct
+803880 15 
+8039C0 3 ReconScanClassIds_ResetSingletonBase
+8039E0 23 ReconTables_InstallCategories
+803A40 76 ReconTables_Install
+803B50 23 ReconDetection_ClearForcedLevel
+803B80 3 Recon_ArmRefreshNow
+803BA0 15 Recon_MarkSlotDirty
+803CE0 30 Recon_RelationIfIdentified
+803DC0 15 Recon_DisplayNameForParty
+803E40 64 ReconSlot_SendDetectionLevelsToPeer
+8040E0 38 ReconList_SpliceNode
+804150 40 ReconList_SpliceAll
+804300 3 ReconDetectionRecord_Destruct
+804620 181 Unit_SensorsDetectPoint
+804E70 30 ReconEntry_Construct
+8050E0 81 Recon_ConstructSlot
+805230 2 
+805430 32 Recon_RetireCarryOverClass
+805A70 40 ReconDetection_Construct
+805AF0 89 Recon_AccumulateDetection
+805C60 63 ReconDetection_SetLevelAndDetector
+805CF0 54 ReconDetection_ForceLevel
+806400 36 ReconScanClassIds_Destruct
+8065B0 205 Recon_AddOrRefreshUnit
+8069A0 71 Recon_PublishGroupLevelFromMembers
+806A60 61 Recon_PublishGroupLevelStored
+807A50 7 Recon_ForceRefreshNow
+807B40 3 SensorClassRegistry_ResetSingletonBase
+807BD0 52 SensorEntryList_Reserve
+807C60 51 SensorGuiRangeList_Reserve
+807E60 42 SensorGuiRangeList_Resize
+808230 31 SensorTableRow_Destruct_00808230
+808C20 50 TMPL_RefPtrArray_Resize_00808C20
+808CB0 26 SensorClassTable_Construct
+808D20 24 SensorClassTable_Destruct_00808d20
+808E40 27 SensorClassRegistry_Destruct
+808EA0 53 SensorClassRegistry_GetSingleton
+809270 6 UnitOwnedRefSlot_Construct
+809290 16 CreateMessageStoreCarrierType
+809380 225 RepairZoneArea_ResolvePath
+809650 13 UnitOwnedRefSlot_Reset
+809740 65 RepairZoneArea_Construct
+809820 27 RepairZoneArea_Destruct
+809940 83 RepairZoneArea_UpdateFromOwnerPose
+809A80 74 RepairZoneArea_Contains
+809B80 19 
+809BC0 29 UnitRepairZoneSlot_Load
+809C50 39 RepairZoneArea_FindContaining
+80DA00 17 UnitOrderRing_SetRudderImmediate
+80DAD0 26 UnitInstance_PublishOrderRecord
+80DC10 14 ShipRepairSettingsMessage_ApplyToUnit
+80DEC0 26 UnitInstance_CreateMotionController
+80E0F0 2 UnitInstance_GetBodyAxisSpeed
+80E130 3 UnitInstance_GetRepairLevel
+80E170 5 UnitOrderRing_SetWriteSlotParamA
+80E240 28 ShipSyncState_GetOrCreate
+80E3D0 2 
+80E410 11 UnitInstance_ResetCondition
+80E440 13 UnitInstance_DetachPart
+80E490 2 UnitInstance_GetPartsObject
+80F9F0 32 VehicleClass_HasBreakupPieces
+80FC30 28 UnitInstance_GetReferenceSpeed
+80FEC0 26 UnitMessage_ShipRepairSettings_Construct
+810010 2 ship_motion_word_4f8_00810010
+810A90 156 UnitHelmEstimator_Update
+810CF0 33 UnitHelmEstimator_UpdateFromVector
+8110F0 23 UnitInstance_Sink
+811940 9 UnitInstance_GetCurrentCommandYawRate
+811E80 60 UnitInstance_RouteUnitExited
+8120E0 156 ShipUnit_PredictPosition
+812600 39 Unit_AaMountCount
+8128E0 47 
+812960 44 
+8129E0 33 
+812A70 34 UnitInstance_LowerRepairLevel
+812CD0 19 UnitInstance_CopyActiveTargetDescriptor
+812D40 96 UnitOrderRing_Construct
+813020 121 UnitOrderRing_Tick
+8131E0 36 ShipUnit_SetEngineOrSteeringValue
+813250 38 get_control_factor_00813250
+8132C0 178 ShipUnit_SetFailure
+8135C0 57 ShipUnit_GetFailure
+813660 92 ShipUnit_OnFailureRecordExpired
+8137B0 41 ShipInstance_ClearFailureFromMessage
+813830 30 UnitInstance_RouteShipyardLaunch
+8141A0 20 UnitInstance_BackfillHelmOrder
+814520 15 UnitInstance_OnBreakupMessage
+814560 20 UnitInstance_OnDeathMessage
+815600 28 UnitPoseHistoryRing_Construct
+8160B0 17 UnitInstance_TickRepairTask
+816410 152 Unit_ClampPointToHullBox
+816650 203 UnitInstance_PickBodyFrameAimPoint
+816990 35 ShipUnit_SendCreateMessageToPeer
+816A40 52 UnitInstance_IssueOrder
+818340 482 ShipUnit_DescribeState
+8193A0 209 UnitInstance_PlaceAtWorldPosition
+819840 17 
+8198A0 117 ShipInstance_SetFailureFromMessage
+819CC0 571 ShipUnit_SetDamagedGfxLevel
+81AD40 154 RepairCategory_IndexFromName
+81B7C0 213 UnitInstance_ApplyCamo
+81BEB0 84 UnitInstance_ExitMissionZone
+81C460 40 
+81C9C0 39 
+81CB80 24 
+81CC60 24 
+81CF20 24 
+8206F0 1556 TroopTransport_LaunchLandingCraft
+822460 93 
+822B70 36 UnitInstance_ResetNavigatorParams
+822C20 2069 UnitInstance_SEntityInit
+825450 85 ShipUnit_TickRepairZone
+825DE0 60 UnitInstance_ApplyPropellerTurnAssist
+825EC0 22 UnitInstance_GetForwardAcceleration
+825F20 946 UnitInstance_UpdateShipMotion
+826D70 107 ShipUnit_UpdateOutOfMapCountdown
+826F10 624 ShipEntity_ApplyHitRecord
+827960 62 UnitInstance_RaiseRepairLevel
+827A40 28 UnitInstance_SetRepairLevel
+827A90 68 ShipInstance_OnHealthChanged
+829180 52 ShipIndexedPointArray_ReserveCapacity
+829A90 39 
+829C90 22 
+82A1B0 31 
+82A2E0 22 
+82A920 120 ShipClass_SampleHullProfileY
+82AB30 31 
+82ADA0 9 ShipClass_NavigationGroupAtDepth
+82AED0 22 
+82AF10 23 
+82B220 28 
+82B7B0 24 
+82B820 24 
+82B890 24 
+82B900 24 
+82B970 24 
+82C560 76 
+82C790 18 
+82CDE0 27 
+82D040 469 ShipClass_BuildBuoyancyElements
+82D700 76 ShipClass_AppendModelType54Pointers_Provisional
+82DD80 37 
+82DDE0 23 
+82E1F0 40 ShipIdleRecord_Construct
+82E280 54 ShipIdleRecord_Destruct
+82E5A0 27 ShipIdleRecord_CopyConstruct
+82E850 16 ShipClass_GetTurnRadius
+82E890 57 ShipClass_ComputeRudderCurveDenominator
+82E990 87 
+82EC10 25 ShipTrafficRecord_CopyConstructAt
+82ECB0 25 ShipClass_ComputeYawRateFromRudder
+82F260 15 
+82F390 15 
+82F3C0 49 
+82F440 23 
+82F4E0 49 
+82F8E0 105 ShipClass_ResizeIdleRecords
+82FD20 100 ShipClass_ResizeTrafficRecords
+82FE30 1732 ShipClass_BindModelData_Provisional
+8346E0 196 ShipUnit_BindScrewAndRudderNodes
+843000 10 FormatToBuffer16
+843320 27 
+8433C0 52 Shipyard_RegisterStockFromProperties
+843460 33 
+8434D0 49 Shipyard_CountIdleSlots
+8436F0 69 Shipyard_ChangeSlotEquipment
+8437D0 71 Shipyard_ApplySpawnMessage
+844A10 204 Shipyard_PickLaunchSlotPose
+844D60 177 Shipyard_ChangeSlotClass
+844FC0 400 Shipyard_CreateLaunchedUnit
+8455A0 67 Shipyard_ClearObservedUnitRecords
+8457E0 47 Shipyard_ConsumeStock
+845870 27 Shipyard_GetLaunchPosition
+8459C0 23 
+845C10 563 Shipyard_DescribeState
+846320 224 Shipyard_TickAdvance
+846640 161 Shipyard_ReadStockProperties
+846970 48 ShipyardSlot_CopyConstruct
+846A80 34 Shipyard_Destruct
+846C00 19 MShipyard_IsKindOf
+846C40 9 
+846C60 19 
+846C90 19 
+846CC0 10 shipyard_display_text_00846cc0
+846CF0 21 Shipyard_RegisterInWorldLists
+846D30 33 Shipyard_UnlinkFromWorldLists
+846D90 180 Shipyard_LaunchSlot
+847030 39 Shipyard_HandleLaunchRequest
+8470C0 24 
+847130 24 
+8471A0 24 
+847340 47 
+847FE0 41 
+848080 40 Shipyard_Construct
+8481E0 23 
+848220 46 
+8482F0 38 
+848380 40 Shipyard_Allocate
+8484A0 63 
+848590 17 
+8485F0 59 ShipyardStockRecord_Construct
+848D00 32 ShipyardStockRecord_ConstructAt
+848DE0 71 
+848EA0 99 
+848FB0 68 
+849570 23 
+8495B0 31 
+849A30 318 Shipyard_SceneAttach
+849F70 919 Shipyard_LoadFromProperties
+84ACB0 82 Shipyard_AddStock
+84EB80 37 Stationary_CheckDestroyed
+84EC10 40 Stationary_ApplyStateMessage
+84F020 27 Stationary_ApplyHit
+84F7F0 74 
+850930 54 StationaryClassMap_DestroyAll
+8509F0 523 Stationary_SEntityInit
+851500 37 StationaryClass_CreateEntity
+851CB0 111 StationaryClass_GetOrCreate
+852210 50 UnitInstance_CreateMotionControllerVariantB
+852300 30 Unit_CountDevices25Ready
+852410 235 SubmarineUnit_PredictDepthAfter
+852740 27 SubmarineUnit_IsBelowBand1DepthForKind0E
+8527E0 22 Submarine_IsShallowEnoughToEngage
+8528B0 53 SubmarineUnit_SetDepthLevel
+852B90 65 SensorCategory_Submarine
+852C60 30 SubmarineUnit_HandleMessage
+852D30 139 SubmarineUnit_DescribeState
+852F10 27 SubmarineUnit_Construct
+852FC0 2 
+852FD0 4 SubmarineUnit_GetDepthNavigationLayer
+853010 2 
+853020 2 
+853030 2 
+853040 2 
+853050 21 MSubmarine_IsKindOf
+853090 25 SubmarineUnit_RegisterInWorldLists
+8530E0 19 SubmarineUnit_DetachFromWorldLists
+853110 33 SubmarineUnit_Destruct
+8531A0 40 VehicleClassSubmarine_CreateInstance
+853230 96 ship_select_launch_00853230
+853630 537 SubmarineUnit_SEntityInit
+853E10 284 SubmarineUnit_ActivateLoadState
+854650 737 SubmarineUnit_Update
+855420 313 SubmarineUnit_UpdateMotion
+857C20 26 UnitInstance_CreateMotionControllerVariantC
+85BCE0 45 ReconCategory_IndexFromName
+8761E0 28 UnitInstance_SetNumbering
+876CC0 14 LIBINST_copy_words_backward_00876cc0
+876D30 14 UnitHealthMessageD2_Construct
+876E20 65 
+877B90 86 UnitInstance_SetHealth
+877CD0 13 UnitInstance_SetHealthFromScale255
+878340 5 UnitInstance_RestoreFullHealth
+878790 51 DamageableSection_Assign
+878AC0 18 DamageableSection_DestroyRange
+878B40 37 DamageableSection_CopyConstruct
+879070 125 UnitInstance_ApplyDamage
+879390 18 DamageableSection_AssignFill
+8794F0 41 DamageableSection_UninitializedCopy
+8797B0 33 UnitInstance_ReleaseDamageStateInstance
+879810 6 UnitInstance_ApplyHealthDelta
+8798F0 42 DamageableSection_UninitializedFill
+87AD20 23 DamageableSection_UninitializedFillWrapper
+87BCC0 232 UnitInstance_InitHealthAndParts
+887120 69 result_sink_collect_00887120
+887370 94 result_sink_collect_range_00887370
+90C870 42 MissionScoring_GetSlotShipScore
+90F170 12 MissionScoring_SetSlotShipScore
+90F1A0 12 MissionScoring_AddSlotShipScore
+914100 108 MissionScoring_RecordRepairCompleted
+927C50 20 Unit_HasOpenOrRoleWord
+927D20 91 Unit_SetRoleAvailability
+927F30 11 UnitInstance_IsLocalPlayerRole
+92A6D0 142 HullSurfaceSpray
+92A8C0 148 HullSideSpray
+92BD30 19 UnitController_ClearHullShapeFields
+92BD70 76 UnitController_SetCollisionGroup
+92BEC0 18 Submarine_PeriscopeRepairComplete
+92CA60 21 
+92CBA0 22 
+92CD30 22 
+92CE70 11 UnitContactIsRecent
+92CED0 15 UnitMessage_PartDestroyed_Construct
+92CFD0 12 MotionProxyReleaseBody
+92D6A0 15 MotionProxyLinearVelocity
+92E250 185 transform_box_0092e250
+92E5B0 199 UnitController_ApplyNetworkCorrection
+92F180 23 
+92F2E0 20 UnitController_ApplyNetworkState
+92FF80 25 
+9300E0 24 
+9301C0 24 
+9302A0 24 
+930520 29 vector20_buy_00930520
+930780 257 
+930CE0 77 
+930F20 133 vector20_assign_00930f20
+931450 91 UnitController_PartNodeEntryVector_Resize
+931AF0 18 
+931CB0 66 uninit_swap_move_vectors_00931cb0
+9320D0 23 
+9321C0 29 
+9322F0 220 insert_n_nested_009322f0
+932840 118 UnitController_Destruct
+935C70 56 UnitParts_DetachAllLiveParts
+9373C0 31 UnitController_ClearShapeCollisionBits
+939CB0 85 UnitController_Construct
+939F20 9 UnitController_ConstructVariantC
+939F40 9 UnitController_ConstructVariantD
+939F90 3 RepairTask_SetFireSeconds
+939FD0 3 RepairTask_SetHullRepairEnabled
+939FE0 3 RepairTask_SetFailureRepairEnabled
+93A470 81 RepairTask_AddFireSeconds
+93A570 39 ShipSectionList_Contains
+93A8B0 44 named_row_find_0093a8b0
+93A9E0 12 named_row_find_iterator_0093a9e0
+93AA00 51 ShipGlobals_FindFailureRowByKind
+93AD30 37 named_row_copy_construct_0093ad30
+93AD90 40 named_row_fill_0093ad90
+93ADF0 46 named_row_copy_0093adf0
+93AEC0 47 named_row_copy_backward_0093aec0
+93B070 65 named_row_uninit_copy_0093b070
+93B150 24 
+93B1C0 31 
+93B210 66 named_row_uninit_fill_n_0093b210
+93B300 28 
+93B460 31 
+93B4F0 23 
+93B5C0 37 
+93B690 227 insert_n_named_row_0093b690
+93B920 116 RepairTask_Destruct
+93BA80 93 
+93BCC0 56 UnitSubObjectA20_Construct
+93C210 67 RepairTask_ApplyFireDamage
+93C520 176 RepairTask_RepairFailures
+93C770 64 RepairTask_RepairHull
+93C860 120 RepairTask_RepairSubObjects
+93CA20 73 RepairTask_Update
+94EDC0 102 String_SplitQuoted
+951FB0 2 UnitGameObject_OnKilledClearSceneHandle
+9539E0 46 ship_spectate_last_catapulted_009539e0
+953CC0 61 UnitGameObject_TickAdvance
+953DA0 11 Unit_SetInferiorFailureProperty
+953DC4 42 Unit_SetInferiorFailureProperty_SplitTail
+953E60 23 Unit_QueryInferiorFailure
+953EA0 11 Unit_ClearInferiorFailureProperty
+953EC4 42 Unit_ClearInferiorFailureProperty_SplitTail
+953F60 53 Unit_AssignRoleOwnerDeviceSet156
+9540D0 59 Unit_AssignRoleOwnerCollectionA
+954170 59 Unit_AssignRoleOwnerCollectionB
+955420 103 UnitInstance_InitializeSceneBindings
+957170 50 entity_set_world_position_00957170
+957450 43 UnitInstance_AddLaunchedChild
+9584D0 68 UnitInstance_SetHeading
+9585B0 34 UnitInstance_SetWorldMatrix
+959940 200 UnitGameObject_Destruct
+95CC90 126 UnitGameObject_Construct
+95FF50 8 VehicleClass_ConstructShipyard
+95FF90 2 
+95FFA0 11 ShipyardClass_IsKindOf
+9632C0 26 
+963310 1 thunk_STL_inst_009632c0
+963320 26 
+963370 1 thunk_STL_inst_00963320
+963380 106 ShipClass_ConstructBase
+9635D0 2 ShipClass_GetUnderwaterArmour
+9635E0 11 ShipClass_IsKindOf
+963600 387 ShipClass_DestructBase_00963600
+963B60 2 
+963BE0 2 CruiserClass_GetName_00963be0
+963BF0 13 CruiserClass_IsKindOf
+963C20 8 VehicleClass_ConstructLandingShip
+963C60 2 
+963C70 4 LandingShipClass_IsSlotC12Clear
+963C80 13 LandingShipClass_IsKindOf
+963CB0 8 VehicleClass_ConstructCargo
+963CF0 2 
+963D00 13 CargoClass_IsKindOf
+963D30 8 VehicleClass_ConstructBattleShip
+963DB0 9 VehicleClass_ConstructSubmarine
+963E00 2 SubmarineClass_GetClassName
+963E10 13 SubmarineClass_IsKindOf_00963e10
+963EC0 8 VehicleClass_ConstructMotherShip
+965790 11 
+968060 11 HitChannelShipKey_Construct
+968470 86 ReconSubscription_Matches
+96E790 51 ReconSubscription_Save
+972450 58 ReconSubscription_Load
+9729A0 34 RepairSubscription_Load
+972F80 27 ShipLandedSubscription_Load
+9741E0 223 ReconWarning_Construct
+977050 106 WarningManager_ReportSubmarineAirLow
+9771E0 106 WarningManager_ReportSubmarineAirCritical
+977370 106 WarningManager_ReportSubmarineDepthDamage
+977DA0 293 WarningManager_ReportCaptureShip
+97A220 82 ReconSubscription_Construct
+97A9D0 38 LeakSubscription_Construct
+97AA50 47 LeakSubscription_Destruct
+97AC10 51 RepairSubscription_Construct
+97ACC0 68 RepairSubscription_Destruct
+97B230 37 ShipLandedSubscription_Construct
+97B2B0 47 ShipLandedSubscription_Destruct
+97F7E0 122 ReconWarning_Activate
+983C10 261 WarningManager_DispatchRepairChannel
+986820 235 MissionEvents_ReportShipLanded
+98B450 77 spatial_any_ship_in_box_0098b450
+9B2C80 52 LandingApproach_Destroy
+9B3030 2 LandingApproach_RegistryScalarAdjustor
+9DFBE0 15 Recon_FindTargetInUnionList
+9E4C70 11 SubmarineUnit_SetDepthLevelFromFlag
+9EB4D1 93 
+9FE120 5 Entity_IsShip
+C31EA0 2 
+C31F20 10 
+C32050 13 
+C32510 198 DYN_ConvexHull_CompactVertices_00C32510
+C32D20 3 DYN_ConvexHull_VertexCount_00C32D20
+C357B0 11 
+C357D0 2 
+C35BF0 149 DYN_ConvexHull_SupportVertex_00C35BF0
+C35DE0 61 DYN_ConvexHull_AppendUniqueNeighbor_00C35DE0
+C36730 52 DYN_ConvexHull_FindNeighborSlot_00C36730
+C37450 21 DYN_ConvexHull_Destroy_00C37450
+C389C0 441 DYN_ConvexHull_BuildVertexAdjacency_00C389C0
+C40F50 36 DYN_ConvexHull_CopyHandle_00C40F50
+C47F60 13 
+C47F90 12 
+C47FC0 13 
+C47FF0 12 
+C48020 12 
+C48050 12 
+C482B0 47 DYN_ConvexHull_NormalizeVector_00C482B0
+C51480 196 DYN_ConvexHull_ExtrudeTriangle_00C51480
+C517D0 87 DYN_ConvexHull_OrthogonalVector_00C517D0
+C58920 409 DYN_ConvexHull_SelectSimplex_00C58920
+C5CAE0 721 DYN_ConvexHull_BuildTriangles_00C5CAE0
+C5D900 123 DYN_ConvexHull_CollectTriangles_00C5D900
+C5DAE0 260 DYN_ConvexHull_GenerateTriangles_00C5DAE0
+C5DDD0 66 DYN_ConvexHull_BuildInternal_00C5DDD0
+C5DEB0 48 DYN_ConvexHull_Replace_00C5DEB0

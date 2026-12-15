@@ -1,0 +1,96 @@
+// xships665cc0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xships665cc0e_calls.h"
+
+namespace game::xships665cc0e {
+namespace {
+// 665CC0
+void function_665CC0(s32 arg1, s32 arg2, s32 arg3) {
+    exe::STL_TagDispatch(arg1, arg2, arg3);
+}
+
+// 6680B0
+Object_2* function_6680B0(Object_1* self, Object_2* object, Object_1* object2, s32 arg3, Object_1* object3, s32 arg5) {
+    if (arg3 != arg5) {
+        const s32 tagDispatch = exe::STL_TagDispatch(arg5, self->field_8, arg3);
+        exe::STL_StringRange_Destroy_1C(tagDispatch, self->field_8, self, object);
+        self->field_8 = tagDispatch;
+    }
+    object->field_0.address = addressOf(object2);
+    object->field_4 = arg3;
+    return object;
+}
+
+// 669490
+void function_669490(Object_1* self) {
+    const s32 value_8 = self->field_8;
+    const s32 value_4 = self->field_4;
+    Object_2 local{};
+    exe::function_6680B0(self, &local, self, value_4, self, value_8);
+}
+
+// 689FA0
+void InGameInterface_SetShipInputContexts() {
+    exe::GameInputContexts_PushLevel(g_E188A8, 6, 4, 17, 18, 12, 11, 0);
+}
+
+// 689FC0
+void InGameInterface_SetSubmarineInputContexts() {
+    exe::GameInputContexts_PushLevel(g_E188A8, 7, 4, 17, 18, 12, 11, 0);
+}
+
+// 6AC370
+void LandingPoint_UpdatePaths(LandingPoint* self, Vector3f* position) {
+    auto* child_4 = self->field_1FC.field_4.get();
+    auto* child_0 = child_4->field_0.get();
+    auto* object = &self->field_1FC;
+    u32 local[3]{};
+    struct { Matrix part; u8 rest[60]; } matrix_{};
+    Matrix& matrix = matrix_.part;
+    u32 local2[16]{};
+    for (;;) {
+        auto* child_42 = object->field_4.get();
+        if (child_0 == child_42) return;
+        auto* object2 = (*child_0->field_8.get()).get();
+        Matrix* matrix2{};
+        if (object2->field_C8 == 0) {
+            auto* entityPose_3C = object2->entityPose_3C.get();
+            if (entityPose_3C) exe::EntityPose_RefreshWorld(entityPose_3C, child_4);
+            auto* entityPose_3C2 = object2->entityPose_3C.get();
+            Matrix* multiply4x4{};
+            if (!entityPose_3C2) {
+                multiply4x4 = &object2->field_74;
+            }
+            else {
+                multiply4x4 = exe::Matrix_Multiply4x4(&object2->field_74, local2, &entityPose_3C2->world);
+            }
+            matrix2 = &object2->field_CC;
+            exe::Matrix_Copy4x4X87(matrix2, multiply4x4);
+            object2->field_C8 = 1;
+            object2->field_10C = 0;
+        }
+        else {
+            matrix2 = &object2->field_CC;
+        }
+        exe::Matrix_BuildOrthogonalScaledAffineInverse(&matrix, matrix2);
+        Object_11* object3 = pointer<Object_11>(part<s32>(object2->items_1E4, 0));
+        auto* cameraPath = as<CameraPath>(object2->items_1E4);
+        const s32 transformAffinePoint = exe::Vector3f_TransformAffinePoint(position, local, &matrix);
+        call(u32(object3->field_4), cameraPath, {0, transformAffinePoint});
+        if (cameraPath->field_18 == 0) exe::CameraPath_DeriveKnots(cameraPath);
+        child_4 = exe::Manager21D0_CountEntryEvent(g_E188A8->manager21D0_21D0, child_0->field_8, 1);
+        child_0 = child_0->field_0.get();
+    }
+}
+
+x32::Rep rows[] = {
+    {0x665CC0, "auto_ships", "function_665CC0", GAME_CDECL(function_665CC0)},
+    {0x6680B0, "auto_ships", "function_6680B0", GAME_MEMBER(function_6680B0)},
+    {0x669490, "auto_ships", "function_669490", GAME_MEMBER(function_669490)},
+    {0x689FA0, "auto_ships", "InGameInterface_SetShipInputContexts", GAME_STDCALL(InGameInterface_SetShipInputContexts)},
+    {0x689FC0, "auto_ships", "InGameInterface_SetSubmarineInputContexts", GAME_STDCALL(InGameInterface_SetSubmarineInputContexts)},
+    {0x6AC370, "auto_ships", "LandingPoint_UpdatePaths", GAME_MEMBER(LandingPoint_UpdatePaths)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

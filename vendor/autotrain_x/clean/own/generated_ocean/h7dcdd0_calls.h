@@ -1,0 +1,25 @@
+#pragma once
+#include "h7dcdd0_types.h"
+
+namespace game::h7dcdd0 {
+inline Ref<Game>& g_E188A8 = global<Ref<Game>>(0xE188A8);
+inline float& g_liftHeight = global<float>(0xF873E0);           // above the water, as part of the plane's height
+inline float& g_mostLift = global<float>(0xF873E4);
+inline float& g_depthPower = global<float>(0xF873E8);
+inline float& g_tiltPower = global<float>(0xF873EC);
+namespace exe {
+inline s32 EntityPose_RefreshWorld(Word self) { return call<s32>(0x414DB0, self); }
+inline Vec3* Vector3f_TransformAffinePoint(Word self, Word a1, Word a2) { return call<Vec3*>(0x4142E0, self, {a1, a2}); }
+inline Vec3* Vector3f_TransformDirectionOptionalNormalize(Word result, Word direction, Word a1, Word a2) { return callWith<Vec3*>(0x42D0D0, {{&Cpu::ecx, result}, {&Cpu::edx, direction}}, {a1, a2}); }
+inline float GameWorld_SampleWaterHeight(Word self, float x, float z) { return callFloat(0x78CF20, self, {x, z}); }
+inline const Vec3* water_surface_normal(Word self, Word result, float x, float z) { return call<const Vec3*>(0x78D3D0, self, {result, x, z}); }
+inline float Vector2f_ReciprocalLength(Word self) { return callFloat(0x419260, self); }
+inline float Vector2f_LengthWithCutoff(Word self) { return callFloat(0x414C60, self); }
+inline float Vector3f_Length(Word self) { return callFloat(0x419440, self); }
+inline float Vector3_LengthFloatThreshold(Word self) { return callFloat(0x42B2F0, self); }
+inline float Math_SubtractWrappedAngle(Word a1, Word a2) { return callFloat(0x438B10, 0, {a1, a2}); }
+inline float Math_InterpolateClamped(Word a1, Word a2, Word a3, Word a4, Word a5) { return callFloat(0x419010, 0, {a1, a2, a3, a4, a5}); }
+inline s32 PlaneFlight_CoreLaw(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x7DB680, self, {a1, a2, a3, a4}); }
+inline s32 PlaneFlightController_ApplyForceAtPoint(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x7DAFD0, self, {a1, a2, a3, a4, a5}); }
+}
+}

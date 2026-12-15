@@ -1,0 +1,74 @@
+va	name	entry	kind	ret_n	stack_args	regs_in	result	keeps_besides_ebx_esi_edi_ebp	naked	clean_version	calls_per_s	in_flight	source
+00401FE0	Mit_Mat33_MulVec_00401FE0	dp32_l_401fe0	lift: no adapter, the translation is the same code	0		ecx,edx,eax	?	eax,ecx,edx,xmm			0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+004029B0	Mit_Mat33_RotateAroundAxis_004029B0	dp32_l_4029b0	lift: no adapter, the translation is the same code	4	float	ecx,eax,esi	?				0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00403CE0	DYN_Shape_UpdateWorldAabb_00403CE0	dp32_l_403ce0	lift: no adapter, the translation is the same code	?	u32	ecx,esi	?	xmm			0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00404250	DYN_SAPBroadPhaseManager_DestroyAxes_00404250	dp32_l_404250	lift: no adapter, the translation is the same code	0		esi	?				0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00404DC0	DYN_GeneralConvex_SimplexTriangleRegion_00404DC0	dp32_l_404dc0	lift: no adapter, the translation is the same code	4	u32	ecx,edx,eax,edi	?	xmm			0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00405D80	Dyn_TriangleShape_vslot3	dp32_l_405d80	lift: no adapter, the translation is the same code	12	u32,float,float	ecx	?	ecx,xmm			0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00406510	DYN_GeneralConvex_SimplexEdgeRegion_00406510	dp32_l_406510	lift: no adapter, the translation is the same code	0		ecx,edx,eax,edi	?	ecx,xmm			0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00407A50	DYN_EdgeHashMap_Find_00407A50	dp32_l_407a50	lift: no adapter, the translation is the same code	4	u32	ecx	-	eax,xmm			543	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00407AF0	DYN_EdgeHashMap_FindOrInsert_00407AF0	dp32_l_407af0	lift: no adapter, the translation is the same code	0		ebx,edi	-				271	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00408FD0	DYN_VectorOfVectors_Destroy_00408FD0	dp32_l_408fd0	lift: no adapter, the translation is the same code	0		esi	?				0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+004095D0	DYN_MotionPool_Allocate_004095D0	dp32_l_4095d0	lift: no adapter, the translation is the same code	0		esi	?				0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00409960	DYN_Vector24_Resize_00409960	dp32_l_409960	lift: no adapter, the translation is the same code	0		ebx,esi	?				0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00409FB0	DYN_Vector2_Assign_00409FB0	dp32_l_409fb0	lift: no adapter, the translation is the same code	0		esi,edi	?				0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+0040A560	DYN_Vector_FreeBuffer_0040A560	dp32_l_40a560	lift: no adapter, the translation is the same code	0		eax	?				0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+0040AFF0	DYN_Pool68_FreePages_0040AFF0	dp32_l_40aff0	lift: no adapter, the translation is the same code	0		eax	?				0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+0040B590	DYN_SAPEndpointPool_Destroy_0040B590	dp32_l_40b590	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+0040D760	DYN_Vector_FreeBuffer_0040D760	dp32_l_40d760	lift: no adapter, the translation is the same code	0		esi	?				0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+0040E000	DYN_Vector4_SetCapacity_0040E000	dp32_l_40e000	lift: no adapter, the translation is the same code	0		eax,esi	?				0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+0040E7D0	DYN_Vector4_PushBack_0040E7D0	dp32_l_40e7d0	lift: no adapter, the translation is the same code	0		esi	?				0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+0040FDE0	DYN_Vector4_PushBack_0040FDE0	dp32_l_40fde0	lift: no adapter, the translation is the same code	4	u32	esi	?				0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+0040FFC0	DYN_Vector4_PushBack_0040FFC0	dp32_l_40ffc0	lift: no adapter, the translation is the same code	0		esi	?				0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00410010	DYN_Vector4_PushBack_00410010	dp32_l_410010	lift: no adapter, the translation is the same code	0		esi	?				0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00410060	DYN_Vector4_PushBack_00410060	dp32_l_410060	lift: no adapter, the translation is the same code	0		esi	?				0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00413560	Mit_Mat44_Multiply_00413560	dp32_l_413560	lift: no adapter, the translation is the same code	4	float	ecx,edx	?	ecx,edx,xmm			0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+006F9EE0	BSP_ConvexObject_ComputeBounds	dp32_l_6f9ee0	lift: no adapter, the translation is the same code	8	u32,float	ecx	-	ecx			4	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00724510	BSP_UnitPartCollisionShape_TraceSegment	dp32_l_724510	lift: no adapter, the translation is the same code	12	u32,u32,u32	ecx	?				658	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+0087FF80	BSP_CollisionShape_TraceSegment_Subobject	dp32_l_87ff80	lift: no adapter, the translation is the same code	12	u32,u32,unused	ecx	?				4971	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C30D10	BSP_clip_y_at_least_00c30d10	dp32_l_c30d10	lift: no adapter, the translation is the same code	12	float,u32,float	ecx	?	ecx			0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C31C30	Dyn_LCPSolver_SizeConstraintRowBlock	dp32_l_c31c30	lift: no adapter, the translation is the same code	0		esi,edi	-				112	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C31FC0	Dyn_Body_GetMass	dp32_l_c31fc0	lift: no adapter, the translation is the same code	0		ecx	st0	edx,xmm			816	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C321B0	Dyn_Profiler_ResetCounterTree	dp32_l_c321b0	lift: no adapter, the translation is the same code	0		ecx	-	xmm			267	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C32B30	DYN_SAPBroadPhaseManager2_CountPairs_00C32B30	dp32_l_c32b30	lift: no adapter, the translation is the same code	0		ecx	?	ecx,edx,xmm			25	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C34CF0	BSP_expand_node_matrices_00c34cf0	dp32_l_c34cf0	lift: no adapter, the translation is the same code	8	u32,u32	ebx	?				0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C34F70	DYN_QueueBodyRelease_Provisional_00C34F70	dp32_l_c34f70	lift: no adapter, the translation is the same code	4	u32	ecx	-				142	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C35360	Dyn_Body_AddForce	dp32_l_c35360	lift: no adapter, the translation is the same code	4	u32	ecx	-	ecx,xmm			1989	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C35480	Dyn_Scene_DispatchContactEvents	dp32_l_c35480	lift: no adapter, the translation is the same code	4	u32		-				25	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C36AC0	Dyn_World_ResetGroupMarks	dp32_l_c36ac0	lift: no adapter, the translation is the same code	0		ecx	-	xmm			25	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C36B60	Dyn_ContactGroup_AppendManifold	dp32_l_c36b60	lift: no adapter, the translation is the same code	4	u32	esi	-				172	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C36F10	DYN_SAPBroadPhaseManager2_Construct_00C36F10	dp32_l_c36f10	lift: no adapter, the translation is the same code	4	u32		-				0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C37D30	DYN_Body_RemoveManifoldReference_00C37D30	dp32_l_c37d30	lift: no adapter, the translation is the same code	0		edx,esi	-				97	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C37F40	Dyn_Body_SetMass	dp32_l_c37f40	lift: no adapter, the translation is the same code	4	float	ecx	-	ecx,edx,xmm			2	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C39040	BSP_DynTriplet_CyclicEqual_00C39040	dyn_cyclic_equal_game32	hand	0		edx,eax	-	xmm			0	hooked	modules/dyn_physics/src/triplet.cpp
+00C3CC30	DYN_GeneralConvex_ReduceSimplex_00C3CC30	dp32_l_c3cc30	lift: no adapter, the translation is the same code	0		esi	-	xmm			8532	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C3F650	Dyn_Manifold_MatchContactPoint	dp32_l_c3f650	lift: no adapter, the translation is the same code	0		eax,edi	eax				1238	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C3FFE0	DYN_SAPBroadPhaseManager2_CreatePair_00C3FFE0	dp32_l_c3ffe0	lift: no adapter, the translation is the same code	8	u32,u32	edi	-				43	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C41230	BSP_DynRing_TestPrevious_00C41230	dp32_l_c41230	lift: no adapter, the translation is the same code	0		ecx	eax				0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C41550	Dyn_World_IntegrateVelocities	dp32_l_c41550	lift: no adapter, the translation is the same code	4	float	esi	-				25	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C41AD0	Dyn_World_Construct	dp32_l_c41ad0	lift: no adapter, the translation is the same code	8	u32,u32	ebx	eax				0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C42230	Dyn_LCPSolver_SolveFrictionRows	dp32_l_c42230	lift: no adapter, the translation is the same code	0		ecx	-	ecx			1137	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C42ED0	Dyn_LCPSolver2_SolveFrictionRows	dp32_l_c42ed0	lift: no adapter, the translation is the same code	0		ebx	-				0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C43C00	DYN_Body_ReleasePooledStorage_00C43C00	dp32_l_c43c00	lift: no adapter, the translation is the same code	4	u32		-				142	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C44000	Dyn_ProfileNode_Construct	dp32_l_c44000	lift: no adapter, the translation is the same code	8	u32,u32	edx	eax				0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C44780	Dyn_ConvexRayIntersection_vslot0	dp32_l_c44780	lift: no adapter, the translation is the same code	16	u32,u32,u32,u32	ecx	?				0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C48BE0	DYN_GeneralConvex_ProjectContact_00C48BE0	dp32_l_c48be0	lift: no adapter, the translation is the same code	0		esi	-				92	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C48FD0	BSP_DynGeneralConvexIntersect_ConstructGlobal	dp32_l_c48fd0	lift: no adapter, the translation is the same code	0		ecx	-				0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C49230	DYN_BoxBox_BuildFaceContacts_00C49230	dp32_l_c49230	lift: no adapter, the translation is the same code	4	u32	esi	-				273	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C49A30	Dyn_BoxBoxIntersect_vslot0	dp32_l_c49a30	lift: no adapter, the translation is the same code	20	u32,u32,u32,u32,u32		?				4261	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C4B550	Dyn_World_SleepContactGroups	dp32_l_c4b550	lift: no adapter, the translation is the same code	4	u32		-				25	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C4B610	Dyn_World_CreateContactGroups	dp32_l_c4b610	lift: no adapter, the translation is the same code	4	u32		-				25	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C4B9B0	Dyn_Manifold_RefreshAndPruneContacts	dp32_l_c4b9b0	lift: no adapter, the translation is the same code	0		edx	-	edx			171	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C4BD60	DYN_SAPBroadPhaseManager2_ApplyPairDecision_00C4BD60	dp32_l_c4bd60	lift: no adapter, the translation is the same code	8	u32,byte	ecx,edx,eax	-				2100	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C4BE10	DYN_SAPBroadPhaseManager2_MoveAxisEndpoints_00C4BE10	dp32_l_c4be10	lift: no adapter, the translation is the same code	12	u32,u32,u32		-				9648	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C4C320	DYN_SAPBroadPhaseManager2_Process_00C4C320	dp32_l_c4c320	lift: no adapter, the translation is the same code	0		ecx	?				25	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C4D5A0	BSP_DynRing_ConstructOwner_00C4D5A0	dp32_l_c4d5a0	lift: no adapter, the translation is the same code	8	u32,u32		?				0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C4DE40	Dyn_LCPSolver_BuildConstraintRows	dp32_l_c4de40	lift: no adapter, the translation is the same code	4	float	esi	-				114	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C4F140	Dyn_LCPSolver2_BuildConstraintRows	dp32_l_c4f140	lift: no adapter, the translation is the same code	8	u32,float	edi	-				0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C50DD0	Dyn_BoxRayIntersection_vslot0	dp32_l_c50dd0	lift: no adapter, the translation is the same code	16	u32,u32,u32,u32		?				0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C51EF0	DYN_GeneralConvex_SearchWitnesses_00C51EF0	dp32_l_c51ef0	lift: no adapter, the translation is the same code	0		ecx	eax				5196	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C549D0	Dyn_Scene_UpdateManifolds	dp32_l_c549d0	lift: no adapter, the translation is the same code	4	u32		-				25	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C55D30	Dyn_SAPRadixBroadPhaseManager_CreateObject_00C55D30	dp32_l_c55d30	lift: no adapter, the translation is the same code	12	u32,u32,byte	ecx	?				0	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C55FC0	Dyn_Body_RecomputeLocalAABB	dp32_l_c55fc0	lift: no adapter, the translation is the same code	0		esi,edi	-				289	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C5B1B0	Dyn_World_IntegratePositions	dp32_l_c5b1b0	lift: no adapter, the translation is the same code	4	float	ebx	-				25	hooked	modules/dyn_physics_lift/src/dp_game32.cpp
+00C5D580	Dyn_World_CreateBody	dp32_l_c5d580	lift: no adapter, the translation is the same code	4	u32	ecx	eax				142	hooked	modules/dyn_physics_lift/src/dp_game32.cpp

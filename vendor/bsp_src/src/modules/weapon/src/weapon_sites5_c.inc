@@ -1,0 +1,5 @@
+    {194, 0x9C62B0, (void*)weapon32_dive_flyabove_tick_9c62b0, "BotStateDiveBombFlyAbove_Tick"},
+    {195, 0x9C4F80, (void*)weapon32_dive_aim_heading_9c4f80, "BotDiveBomb_AimHeading"},
+    {196, 0x9C58D0, (void*)weapon32_dive_aimdive_tick_9c58d0, "BotStateDiveBombAimDive_Tick"},
+    {197, 0x9C7A80, (void*)weapon32_dive_approach_update_9c7a80, "BotTaskDiveBombApproach_Update"},
+    {198, 0x9C73A0, (void*)weapon32_dive_construct_appr_block_9c73a0, "BotTaskDiveBomb_ConstructApproachBlock (SEH nTry 0)"},

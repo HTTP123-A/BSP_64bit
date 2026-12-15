@@ -1,0 +1,63 @@
+// xnetwork429f20b_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xnetwork429f20b_calls.h"
+#include "../auto/plain_support.h"
+
+namespace game::xnetwork429f20b {
+namespace {
+// 429F20
+// to be polished: plain form, because: plain form asked for
+void enter_429F20(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi, &edi = c.edi;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word104 = memory<u32>(entry - 0x104), &word108 = memory<u32>(entry - 0x108), &word10C = memory<u32>(entry - 0x10C);
+    u32 &word110 = memory<u32>(entry - 0x110), &word114 = memory<u32>(entry - 0x114), &word118 = memory<u32>(entry - 0x118);
+    word108 = esi;
+    word10C = edi;
+    word110 = 8;
+    eax = entry - 0x101;
+    word114 = eax;
+    esi = ecx;
+    part<u8>(word104, 3) = u8(0);
+    enter(c, entry - 0x114, 0x428BB0u, 0x429F3Bu);  // BitCursor_ReadBits
+    edi = part<u8>(word104, 3);
+    ecx = edi * 8;
+    word110 = ecx;
+    edx = entry - 0x100;
+    word114 = edx;
+    ecx = esi;
+    enter(c, entry - 0x114, 0x428BB0u, 0x429F54u);  // BitCursor_ReadBits
+    eax = entry - 0x100;
+    memory<u8>(entry + edi - 0x100) = u8(0);
+    edx = eax + 1;
+at429F60:
+    setLow(ecx, memory<u8>(eax));
+    eax += 1;
+    if (u8(ecx) != 0) goto at429F60;
+    esi = arg1;
+    eax -= edx;
+    word110 = 0;
+    word114 = eax;
+    ecx = esi;
+    enter(c, entry - 0x114, 0x41DD40u, 0x429F7Cu);  // NativeString_Resize
+    eax = memory<u32>(esi + 4);
+    if (eax == 0) goto at429F94;
+    ecx = memory<u32>(esi);
+    word110 = ecx;
+    edx = entry - 0x100;
+    word114 = edx;
+    word118 = eax;
+    enter(c, entry - 0x118, 0xBF7680u, 0x429F91u);  // _memcpy
+at429F94:
+    edi = word10C;
+    esi = word108;
+    c.esp = entry + 8; return;
+}
+
+x32::Rep rows[] = {
+    {0x429F20, "auto_network", "BitCursor_ReadOwnedString", enter_429F20},
+};
+const bool installed = install(rows);
+}  // namespace
+}

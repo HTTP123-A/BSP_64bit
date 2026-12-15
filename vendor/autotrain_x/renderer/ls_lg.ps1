@@ -1,0 +1,2 @@
+Set-Location 'C:\BSP\Battlestation Pacifics\MOD\analysis\automation'; . .\bspauto.ps1; Set-BspTarget LG | Out-Null
+Invoke-Bsp "Get-ChildItem C:\BSP_test\render64 -Recurse -File | % { '{0} {1}' -f `$_.Length,`$_.FullName }; Get-Content C:\BSP_test\render64\results\out.txt; Get-ChildItem C:\BSP_test\render64 -Filter *.log | % { `$_.Name; Get-Content `$_.FullName -Tail 12 }; Get-ChildItem C:\BSP_test\render64 -Filter *.txt | % { `$_.Name; Get-Content `$_.FullName -Tail 6 }"

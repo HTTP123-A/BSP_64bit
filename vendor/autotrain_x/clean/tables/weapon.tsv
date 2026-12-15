@@ -1,0 +1,238 @@
+va	name	entry	kind	ret_n	stack_args	regs_in	result	keeps_besides_ebx_esi_edi_ebp	naked	clean_version	calls_per_s	in_flight	source
+0042FEE0	BSP_TorpedoViewCamera_SetTarget	weapon32_torp_cam_set_target_42fee0	hand	4	u32	ecx	-				0	hooked	modules/weapon/src/weapon_game32.cpp
+00430020	BSP_TorpedoViewCamera_Step	weapon32_torpedo_view_cam_step_430020	hand	4	float	ecx	?				0	hooked	modules/weapon/src/weapon_sites5_a.inc
+00430970	BSP_BombViewCamera_UpdateVelocity	weapon32_bomb_view_cam_velocity_430970	hand	4	unused	ecx	?				0	hooked	modules/weapon/src/weapon_sites5_a.inc
+00430DA0	BSP_BombViewCamera_Step	weapon32_bomb_view_cam_step_430da0	hand	4	float	ecx	?				0	hooked	modules/weapon/src/weapon_sites5_a.inc
+00435120	BSP_TorpedoViewCamera_Construct	weapon32_torp_cam_ctor_435120	hand	0		ecx	-				0	hooked	modules/weapon/src/weapon_game32.cpp
+00440180	BSP_DeviceClassRegistry_ResizeSlots	weapon32_devclass_resize_440180	hand	4	u32	ecx,ebx	-				0	hooked	modules/weapon/src/weapon_game32.cpp
+00442170	BSP_DeviceClassRegistry_Clear	weapon32_devclass_clear_442170	hand	0			-				0	hooked	modules/weapon/src/weapon_game32.cpp
+004423A0	BSP_DeviceClassRegistry_ClearLuaClassTables	weapon32_devclass_clear_lua_tables_4423a0	hand	0		ebx	-				0	hooked	modules/weapon/src/weapon_sites5_a.inc
+00465290	BSP_MovieAction_SetGunFireEnabled_Run	weapon32_set_gunfire_enabled_465290	hand	4	u32	ecx	?				0	hooked	modules/weapon/src/weapon_game32.cpp
+00465570	BSP_MovieAction_ForceAAFlak_Run	weapon32_force_aaflak_run_465570	hand	4	u32	ecx	?				0	hooked	modules/weapon/src/weapon_game32.cpp
+00465FF0	BSP_MovieAction_ForceAAFlak_Construct	weapon32_force_aaflak_ctor_465ff0	hand	4	float	ecx	eax				0	hooked	modules/weapon/src/weapon_game32.cpp
+004724D0	BSP_BulletVisualEntity_Construct	weapon32_bullet_visual_ctor_4724d0	hand	0		ecx	?				0	hooked	modules/weapon/src/weapon_game32.cpp
+00472FF0	BSP_BulletVisualClass_ConstructFromBulletClass	weapon32_bullet_visual_cls_ctor_472ff0	hand	4	u32	ecx	eax				0	hooked	modules/weapon/src/weapon_game32.cpp
+004C7DD0	BSP_GamePayloadLists_ClearActualStorage	weapon32_payload_lists_clear_4c7dd0	hand	0		ecx,ebx	-				0	hooked	modules/weapon/src/weapon_game32.cpp
+004D41A0	STL_GameStringPayloadTree_EraseRange_N28	weapon32_tree28_erase_range_4d41a0	hand	20	u32,u32,u32,u32,u32	ecx	-				0	hooked	modules/weapon/src/weapon_game32.cpp
+004E4000	BSP_Game_EnterFrontEndShell	weapon32_game_enter_frontend_4e4000	hand	0		ecx,esi	-				0	hooked	modules/weapon/src/weapon_sites5_a.inc
+00518F30	BSP_HudWeaponGroupState_IsEngaged	weapon32_hud_group_engaged_518f30	hand	0		ecx	al	ecx,edx,xmm			0	hooked	modules/weapon/src/weapon_game32.cpp
+005190A0	BSP_HudBomberScreenObserver_OnReleased	weapon32_bomber_observer_released_5190a0	hand	4	u32	ecx	?	ecx,edx,xmm			0	hooked	modules/weapon/src/weapon_game32.cpp
+005198F0	BSP_BomberView_EnsureCamera	weapon32_bomber_view_ensure_cam_5198f0	hand	0		ecx	-				0	hooked	modules/weapon/src/weapon_sites5_a.inc
+005452F0	BSP_HudWeaponGroupScreen_HideSlotWidgets	weapon32_hud_hide_slots_5452f0	hand	0		ecx,edi	-				53	hooked	modules/weapon/src/weapon_game32.cpp
+00545B30	BSP_HudWeaponGroupScreen_AnyUnitHasGroup	weapon32_hud_any_has_group_545b30	hand	4	u32	ecx	al				53	hooked	modules/weapon/src/weapon_game32.cpp
+00545BD0	BSP_HudWeaponGroupScreen_SetAllGroupRoles	weapon32_hud_set_roles_545bd0	hand	4	u32	ecx	-				0	hooked	modules/weapon/src/weapon_game32.cpp
+00546A20	BSP_HudWeaponGroupScreen_Layout	weapon32_hud_wg_layout_546a20	hand	0		ecx	?				0	hooked	modules/weapon/src/weapon_sites5_a.inc
+00547480	BSP_HudWeaponGroup_GunSightStatus	weapon32_hud_gun_sight_status_547480	hand	24	u32,u32,u32,u32,float,float	ecx	eax				510	hooked	modules/weapon/src/weapon_game32.cpp
+00547A20	BSP_HudWeaponGroup_LayoutSightsForKind	weapon32_hud_layout_sights_547a20	hand	4	u32	ecx	-				53	hooked	modules/weapon/src/weapon_game32.cpp
+00548300	BSP_HudWeaponGroupScreen_UpdateGroupSight	weapon32_hud_update_sight_548300	hand	0		ecx	-				53	hooked	modules/weapon/src/weapon_game32.cpp
+005484F0	BSP_HudWeaponGroupScreen_Update	weapon32_hud_wg_update_5484f0	hand	0		ecx	-				53	hooked	modules/weapon/src/weapon_sites5_a.inc
+005A1220	BSP_HudMapScreen_FindIconCarryingUnit	weapon32_map_find_icon_carry_5a1220	hand	4	unused	ecx	eax				0	hooked	modules/weapon/src/weapon_game32.cpp
+00653200	BSP_Hud_PayloadIconFrame	weapon32_hud_payload_icon_frame_653200	hand	4	u32		eax				61	hooked	modules/weapon/src/weapon_sites5_a.inc
+0065EFA0	BSP_HudSupportManagerScreen_SyncWeaponCursor	weapon32_hud_support_sync_cursor_65efa0	hand	0		ecx	-				0	hooked	modules/weapon/src/weapon_sites5_a.inc
+00689FE0	BSP_InGameInterface_SetTorpedoBoatInputContexts	weapon32_torpedo_boat_inputs_689fe0	hand	0			-				0	hooked	modules/weapon/src/weapon_game32.cpp
+006926F0	BSP_AwardTracker_UpdateWeaponHints	weapon32_award_weapon_hints_6926f0	hand	0		ecx	-				69	hooked	modules/weapon/src/weapon_sites5_a.inc
+006D1E50	BSP_WeaponKind_IsArtillery	weapon32_kind_is_artillery_6d1e50	hand	0		ecx	al	ecx,edx,xmm			0	hooked	modules/weapon/src/weapon_game32.cpp
+006DEE40	BSP_GunBot_AngleWithinTolerance	weapon32_angle_within_tol_6dee40	hand	12	float,float,float		al	ecx,edx,xmm			175	hooked	modules/weapon/src/weapon_game32.cpp
+006DEFF0	BSP_GunBot_RerollAimErrorEnvelope	weapon32_reroll_aim_err_6deff0	hand	0		ecx	-				5	hooked	modules/weapon/src/weapon_game32.cpp
+006E0F40	BSP_BombProjectile_WriteState	weapon32_bomb_write_state_6e0f40	hand	4	u32	ecx	-				0	hooked	modules/weapon/src/weapon_game32.cpp
+006E1640	BSP_BombProjectile_SendCreateMessage	weapon32_bomb_create_msg_6e1640	hand	4	u32	ecx	?				0	hooked	modules/weapon/src/weapon_game32.cpp
+006E1F00	BSP_BombRack_DropCone	weapon32_bombrack_drop_cone_6e1f00	hand	8	unused,unused	ecx	-				0	hooked	modules/weapon/src/weapon_sites5_f.inc
+006E2C00	BSP_BombClass_CreateProjectile	weapon32_bomb_cls_create_6e2c00	hand	28	u32,u32,unused,unused,unused,unused,unused	ecx	?				0	hooked	modules/weapon/src/weapon_game32.cpp
+006E2E10	BSP_BombProjectile_Activate	weapon32_bomb_proj_activate_6e2e10	hand	0		ecx	-				0	hooked	modules/weapon/src/weapon_sites5_f.inc
+006E3980	BSP_SessionMessage_GUN_FIRE_IsType	weapon32_gun_fire_is_type_6e3980	hand	4	u32		?	ecx,edx,xmm			4013	hooked	modules/weapon/src/weapon_game32.cpp
+006E3E70	BSP_MBombPlatform_AttachNextRound	weapon32_bomb_attach_next_6e3e70	hand	0		ecx	?				0	hooked	modules/weapon/src/weapon_game32.cpp
+006E3FE0	BSP_MBombPlatform_HasRoundOfKind	weapon32_has_round_6e3fe0	hand	8	u32,byte	ecx	al				847	hooked	modules/weapon/src/weapon_game32.cpp
+006E4060	BSP_MBombPlatform_LoadedOrdnance	weapon32_loaded_ordnance_6e4060	hand	4	byte	ecx	eax				924	hooked	modules/weapon/src/weapon_game32.cpp
+006E4D50	BSP_MBombPlatform_Drop	weapon32_mbomb_plat_drop_6e4d50	hand	12	unused,unused,unused	ecx	?				0	hooked	modules/weapon/src/weapon_sites5_f.inc
+006E56F0	BSP_MBombPlatform_Tick	weapon32_mbomb_plat_tick_6e56f0	hand	4	float	ecx	-				188	hooked	modules/weapon/src/weapon_sites5_f.inc
+006E5D70	BSP_MMultipleBombPlatform_GenerateRealAmmo	weapon32_mbomb_gen_ammo_6e5d70	hand	4	u32	ecx	?				0	hooked	modules/weapon/src/weapon_game32.cpp
+006E6940	BSP_Bullet_StopTrailEffect	weapon32_bullet_stop_trail_6e6940	hand	0		ecx	?				97	hooked	modules/weapon/src/weapon_game32.cpp
+006E6E80	BSP_BulletBase_WriteState	weapon32_bulletbase_write_state_6e6e80	hand	4	u32	ecx	-				0	hooked	modules/weapon/src/weapon_sites5_f.inc
+006E7250	BSP_bullet_update_effects_006e7250	weapon32_bullet_fx_6e7250	hand	4	unused	ecx	?				5889	hooked	modules/weapon/src/weapon_game32.cpp
+006E7850	BSP_BulletBase_ReadState	weapon32_bulletbase_read_state_6e7850	hand	4	u32	ecx	-				0	hooked	modules/weapon/src/weapon_sites5_f.inc
+006E7C40	BSP_Bullet_BulletBlock	weapon32_bullet_block_6e7c40	hand	0		ecx	?	ecx,edx,xmm			99	hooked	modules/weapon/src/weapon_game32.cpp
+006E7C90	BSP_bullet_weapon_scale_006e7c90	weapon32_bullet_weapon_scale_6e7c90	hand	0		ecx	?	eax,ecx,edx,xmm			50	hooked	modules/weapon/src/weapon_game32.cpp
+006E7DE0	BSP_Bullet_Destruct	weapon32_bullet_dtor_6e7de0	hand	0		ecx	?				97	hooked	modules/weapon/src/weapon_game32.cpp
+006E7E80	BSP_Bullet_Activate	weapon32_bullet_activate_6e7e80	hand	0		ecx	-				97	hooked	modules/weapon/src/weapon_game32.cpp
+006E8320	BSP_BulletClass_Construct	weapon32_bullet_class_ctor_6e8320	hand	0		ecx	-				0	hooked	modules/weapon/src/weapon_game32.cpp
+006E86F0	BSP_BulletClassCache_Resize	weapon32_bc_cache_resize_6e86f0	hand	4	u32	ecx,ebx	-				0	hooked	modules/weapon/src/weapon_game32.cpp
+006E8770	BSP_BulletClass_ReadLuaFields	weapon32_bullet_cls_read_lua_6e8770	hand	4	u32	ecx	-				0	hooked	modules/weapon/src/weapon_sites5_f.inc
+006E9E80	BSP_BulletClass_Destruct	weapon32_bullet_cls_destruct_6e9e80	hand	0		ecx	-				0	hooked	modules/weapon/src/weapon_sites5_f.inc
+006EAFE0	BSP_BulletClass_AcquireAndFinalise	weapon32_bulletclass_acquire_6eafe0	hand	0		ecx	eax				1	hooked	modules/weapon/src/weapon_game32.cpp
+006EB060	BSP_Weapon_HitProbabilityForRange	weapon32_hit_prob_range_6eb060	hand	8	float,float	ecx	st0				747	hooked	modules/weapon/src/weapon_game32.cpp
+006FAD70	BSP_ConvexObject_ReadPayload	weapon32_convex_read_payload_6fad70	hand	4	u32	ecx	-				4	hooked	modules/weapon/src/weapon_sites5_f.inc
+006FDED0	BSP_SingleTurningGun_Construct	weapon32_single_tg_ctor_6fded0	hand	4	u32	ecx	eax				8	hooked	modules/weapon/src/weapon_game32.cpp
+006FDFC0	BSP_DepthChargeLauncher_Construct	weapon32_dc_launcher_ctor_6fdfc0	hand	4	u32	ecx	eax				0	hooked	modules/weapon/src/weapon_game32.cpp
+006FE160	BSP_MSTGun_RingMuzzleOrigin	weapon32_mst_ring_muzzle_6fe160	hand	8	u32,u32	ecx	?				0	hooked	modules/weapon/src/weapon_sites5_f.inc
+00700BE0	BSP_DummyTargetBulletClass_CreateProjectile	weapon32_dummy_cls_create_700be0	hand	28	u32,u32,unused,unused,unused,unused,unused	ecx	?				0	hooked	modules/weapon/src/weapon_game32.cpp
+0070C0F0	BSP_FlakBullet_WriteState	weapon32_flak_write_state_70c0f0	hand	4	u32	ecx	?				0	hooked	modules/weapon/src/weapon_game32.cpp
+0070CEA0	BSP_FlakBullet_Activate	weapon32_flak_activate_70cea0	hand	0		ecx	?				1	hooked	modules/weapon/src/weapon_game32.cpp
+0071BE80	BSP_WeaponDirector_SetFireStance	weapon32_wd_fire_stance_71be80	hand	4	u32	ecx	-				0	hooked	modules/weapon/src/weapon_game32.cpp
+0071BFF0	BSP_WeaponDirector_CommandPathCursor	weapon32_path_cursor_71bff0	hand	4	u32	ecx	eax	ecx,edx,xmm			168	hooked	modules/weapon/src/weapon_game32.cpp
+0071DFD0	BSP_WeaponEnable_SendArtilleryMessage	weapon32_send_artillery_71dfd0	hand	4	byte	ecx	-				0	hooked	modules/weapon/src/weapon_game32.cpp
+0071E050	BSP_WeaponDirector_SendSubKind4Message	weapon32_wd_subkind4_71e050	hand	4	byte	ecx	-				0	hooked	modules/weapon/src/weapon_game32.cpp
+0071EDA0	BSP_WeaponDirector_ActiveTargetObject	weapon32_wd_active_target_71eda0	hand	0		ecx	?				89	hooked	modules/weapon/src/weapon_game32.cpp
+0071EDD0	BSP_WeaponDirector_TargetStillValid	weapon32_wd_target_still_valid_71edd0	hand	8	u32,unused	ecx	al				1	hooked	modules/weapon/src/weapon_sites5_h.inc
+0071F150	BSP_WeaponDirector_FireTarget	weapon32_wd_fire_target_71f150	hand	?			?				0	hooked	modules/weapon/src/weapon_game32.cpp
+00720850	BSP_WeaponDirector_InternalClearPrimaryCommand	weapon32_wd_internal_clear_primary_720850	hand	4	u32	ecx	-				0	hooked	modules/weapon/src/weapon_sites5_h.inc
+00720CA0	BSP_WeaponDirector_ClearAllCommandSlots	weapon32_wd_clear_all_slots_720ca0	hand	0		ecx	-				1	hooked	modules/weapon/src/weapon_game32.cpp
+00720E50	BSP_WeaponDirector_SetAvoidanceBytes	weapon32_wd_set_avoidance_720e50	hand	12	byte,byte,byte	ecx	?	ecx,xmm			0	hooked	modules/weapon/src/weapon_game32.cpp
+00721A40	BSP_WeaponDirector_ApplyGameUnitMessage	weapon32_wd_apply_game_unit_msg_721a40	hand	4	u32	ecx	-				3	hooked	modules/weapon/src/weapon_sites5_h.inc
+00727D30	BSP_Gun_AnyBarrelReadyWithin	weapon32_any_barrel_ready_727d30	hand	4	float	ecx	al	xmm			521	hooked	modules/weapon/src/weapon_game32.cpp
+00728000	BSP_Gun_ClearBotFireTarget	weapon32_clear_bot_target_728000	hand	0		ecx	-		naked		1150	hooked	modules/weapon/src/weapon_game32.cpp
+00728080	BSP_gun_apply_damage_if_enabled_00728080	weapon32_apply_damage_728080	hand	4	float	ecx	?				6	hooked	modules/weapon/src/weapon_game32.cpp
+007280A0	BSP_Gun_ApplyClearDestroyedFailure	weapon32_clear_destroyed_7280a0	hand	4	u32	ecx	?				0	hooked	modules/weapon/src/weapon_game32.cpp
+00728E10	BSP_SessionMessage_GUN_SET_FIRE_MODE_Read	weapon32_fire_mode_read_728e10	hand	4	u32	ecx	?	xmm			0	hooked	modules/weapon/src/weapon_game32.cpp
+007290D0	BSP_SessionMessage_S_T_GUN_FIRE_Construct	weapon32_st_gun_fire_msg_7290d0	hand	28	u32,u32,byte,float,float,byte,float	ecx	eax				0	hooked	modules/weapon/src/weapon_game32.cpp
+007297B0	BSP_Gun_ApplyWreckVisibility	weapon32_wreck_vis_7297b0	hand	0		ecx	-				521	hooked	modules/weapon/src/weapon_game32.cpp
+00729870	BSP_Gun_ShowOnlyMeshHolder	weapon32_show_mesh_holder_729870	hand	0		ecx,edi	-				328	hooked	modules/weapon/src/weapon_game32.cpp
+00729A80	BSP_Gun_CanFire	weapon32_gun_can_fire_729a80	hand	4	byte	ecx	al				268	hooked	modules/weapon/src/weapon_game32.cpp
+00729BC0	BSP_Gun_BotSlotAcceptsTarget	weapon32_bot_slot_accepts_729bc0	hand	4	u32	ecx	al				75	hooked	modules/weapon/src/weapon_game32.cpp
+00729F10	BSP_Gun_IsOperational	weapon32_is_operational_729f10	hand	0		ecx	al	ecx,edx,xmm			547	hooked	modules/weapon/src/weapon_game32.cpp
+00729FA0	BSP_Gun_OnActivated	weapon32_on_activated_729fa0	hand	0		ecx	?		naked		22	hooked	modules/weapon/src/weapon_game32.cpp
+0072ADC0	BSP_Gun_DebugDumpFields	weapon32_gun_debug_dump_72adc0	hand	4	u32	ecx	-				0	hooked	modules/weapon/src/weapon_sites5_g.inc
+0072B2D0	BSP_Gun_UpdateBarrelRecoil	weapon32_barrel_recoil_72b2d0	hand	4	unused	ecx	-				0	hooked	modules/weapon/src/weapon_game32.cpp
+0072BBD0	BSP_GunBot_ConstructBase	weapon32_gunbot_ctor_base_72bbd0	hand	4	u32	ecx	-				26	hooked	modules/weapon/src/weapon_game32.cpp
+0072BCB0	BSP_GunBot_DefaultSlot24_One	weapon32_default_slot24_72bcb0	hand	0			?	eax,ecx,edx,xmm			0	hooked	modules/weapon/src/weapon_game32.cpp
+0072BF10	BSP_Gun_CreateProjectile	weapon32_gun_create_proj_72bf10	hand	12	u32,u32,unused	ecx	-				97	hooked	modules/weapon/src/weapon_game32.cpp
+0072C170	BSP_Gun_ComputeAimForTarget	weapon32_gun_compute_aim_72c170	hand	20	float,float,float,float,unused	ecx,edx	-				0	hooked	modules/weapon/src/weapon_sites5_g.inc
+0072C970	BSP_Gun_TorpedoSwimDepth	weapon32_swim_depth_72c970	hand	0		ecx	st0				0	hooked	modules/weapon/src/weapon_game32.cpp
+0072CF00	BSP_Gun_SetBarrelReloadTimer	weapon32_barrel_reload_72cf00	hand	12	u32,float,byte	ecx	-				243	hooked	modules/weapon/src/weapon_game32.cpp
+0072D2C0	BSP_Gun_SetTriggerHeld	weapon32_trigger_held_72d2c0	hand	4	byte	ecx	-				3423	hooked	modules/weapon/src/weapon_game32.cpp
+0072D520	BSP_Gun_RearmBarrel	weapon32_rearm_barrel_72d520	hand	8	unused,unused	ecx	-				97	hooked	modules/weapon/src/weapon_game32.cpp
+0072D830	BSP_Gun_HandleNetworkMessage	weapon32_handle_net_msg_72d830	hand	4	u32	ecx	-				268	hooked	modules/weapon/src/weapon_game32.cpp
+0072D950	BSP_Gun_Destruct	weapon32_gun_destruct_72d950	hand	0		ecx	-				22	hooked	modules/weapon/src/weapon_sites5_g.inc
+0072DD20	BSP_Gun_PlatformMountFrame	weapon32_gun_mount_frame_72dd20	hand	4	u32	ecx	eax				43	hooked	modules/weapon/src/weapon_game32.cpp
+0072E6D0	BSP_Gun_SetupFromDescriptor_0072e6d0	weapon32_gun_setup_desc_72e6d0	hand	0		ecx	-				21	hooked	modules/weapon/src/weapon_sites5_g.inc
+0072F060	BSP_Gun_LoadSavedState	weapon32_gun_load_saved_72f060	hand	0		ecx	-				22	hooked	modules/weapon/src/weapon_sites5_g.inc
+0072F830	BSP_Gun_SpawnShotAndEffects	weapon32_spawn_shot_72f830	hand	16	unused,unused,unused,unused	ecx	-				97	hooked	modules/weapon/src/weapon_game32.cpp
+00730FB0	BSP_GunAimError_Write	weapon32_aim_error_write_730fb0	hand	4	u32	ecx	?				0	hooked	modules/weapon/src/weapon_game32.cpp
+007313E0	BSP_GunClass_ReadBulletLuaFields	weapon32_gunclass_read_bullet_7313e0	hand	4	float	ecx	-				0	hooked	modules/weapon/src/weapon_sites5_g.inc
+00731AE0	BSP_GunShotCommand_ReadAndCreate	weapon32_shot_cmd_read_731ae0	hand	0		ecx	eax				0	hooked	modules/weapon/src/weapon_game32.cpp
+00731C10	BSP_GunLoopedEffectTree_LowerBound	weapon32_looped_fx_find_731c10	hand	8	u32,u32	ecx	-	xmm			0	hooked	modules/weapon/src/weapon_game32.cpp
+00731EF0	BSP_Gun_StopLoopedEffect	weapon32_gun_stop_looped_fx_731ef0	hand	4	unused	ecx	-				0	hooked	modules/weapon/src/weapon_game32.cpp
+007325A0	BSP_GunClass_LoadFireNodeMuzzleOffsets	weapon32_gunclass_fire_muzzles_7325a0	hand	0		ecx	?				1	hooked	modules/weapon/src/weapon_sites5_g.inc
+007327B0	BSP_GunClass_ReadLuaFields	weapon32_gunclass_read_lua_7327b0	hand	4	u32	ecx	-				0	hooked	modules/weapon/src/weapon_sites5_g.inc
+00732F50	BSP_GunClassBase_Destruct	weapon32_gun_class_base_dtor_732f50	hand	0		ecx	?				1	hooked	modules/weapon/src/weapon_game32.cpp
+0075FFF0	BSP_SessionMessage_VEHICLE_GUN_CONTROL_Write	weapon32_vgc_write_75fff0	hand	4	u32	ecx	?				50	hooked	modules/weapon/src/weapon_game32.cpp
+007600D0	BSP_SessionMessage_VEHICLE_GUN_CONTROL_Read	weapon32_vgc_read_7600d0	hand	4	u32	ecx	?				50	hooked	modules/weapon/src/weapon_game32.cpp
+00760FD0	BSP_SessionMessage_SHIP_TORPEDOGENERATE_HACK_Construct	weapon32_msg_torpgen_ctor_760fd0	hand	0		ecx	eax	xmm			0	hooked	modules/weapon/src/weapon_game32.cpp
+00761060	BSP_SessionMessage_SHIP_TORPEDOGENERATE_HACK_Write	weapon32_msg_torpgen_write_761060	hand	4	u32	ecx	?				0	hooked	modules/weapon/src/weapon_game32.cpp
+00778820	BSP_EntityWeaponDirectorRef_Construct	weapon32_wd_ref_ctor_778820	hand	4	u32	ecx	-				3	hooked	modules/weapon/src/weapon_game32.cpp
+007B4980	BSP_BotStateRocketGoTowards_Tick_Provisional	weapon32_rocket_go_towards_tick_7b4980	hand	4	unused	ecx	?				0	hooked	modules/weapon/src/weapon_sites5_e.inc
+007B4F60	BSP_BotStateRocketAttackRun_Tick	weapon32_rocket_attack_run_tick_7b4f60	hand	4	unused	ecx	?				0	hooked	modules/weapon/src/weapon_sites5_e.inc
+007B5F10	BSP_BotStateRocketGoAway_Enter	weapon32_rocket_goaway_enter_7b5f10	hand	0		ecx	?				0	hooked	modules/weapon/src/weapon_sites5_e.inc
+007B6240	BSP_BotStateRocketGoAway_Tick	weapon32_rocket_goaway_tick_7b6240	hand	4	float	ecx	?				0	hooked	modules/weapon/src/weapon_sites5_e.inc
+007B6C00	BSP_BotStateRocketGoTowards_Ready	weapon32_rocket_go_ready_7b6c00	hand	0		ecx	al	edx,xmm			0	hooked	modules/weapon/src/weapon_game32.cpp
+007B6FB0	BSP_BotTaskRocket_EnterEngagedState	weapon32_rocket_enter_engaged_7b6fb0	hand	0		ecx	-				0	hooked	modules/weapon/src/weapon_game32.cpp
+007B7FD0	BSP_BotTask_MakeRocket	weapon32_make_rocket_7b7fd0	hand	0		ecx,edx	-				0	hooked	modules/weapon/src/weapon_game32.cpp
+007B91C0	BSP_WeaponController_HasOrdnanceOfKind	weapon32_wc_has_ordnance_7b91c0	hand	8	unused,u32	ecx	al				10979	hooked	modules/weapon/src/weapon_game32.cpp
+007B9410	BSP_WeaponController_FindReadyRocket	weapon32_find_ready_rocket_7b9410	hand	4	u32	ecx	al				0	hooked	modules/weapon/src/weapon_game32.cpp
+007B98A0	BSP_FiringGunRegistry_DestructUnwind	weapon32_firing_registry_unwind_7b98a0	hand	0		ecx	?	eax,ecx,edx,xmm			0	hooked	modules/weapon/src/weapon_game32.cpp
+007BC8C0	BSP_WeaponController_TotalBombRounds	weapon32_total_bomb_rounds_7bc8c0	hand	0		ecx	-				0	hooked	modules/weapon/src/weapon_game32.cpp
+007BCFA0	BSP_WeaponController_TorpedoRunValue	weapon32_torpedo_run_value_7bcfa0	hand	0		ecx	st0				0	hooked	modules/weapon/src/weapon_game32.cpp
+007C0F40	BSP_Plane_BombLoadFactor	weapon32_bomb_load_factor_7c0f40	hand	0		ecx	-				1582	hooked	modules/weapon/src/weapon_game32.cpp
+007CA5F0	BSP_Plane_SetGunFireEffects	weapon32_plane_gunfire_fxs_7ca5f0	hand	4	u32	ecx	?				722	hooked	modules/weapon/src/weapon_game32.cpp
+007D7850	BSP_MPlaneBomberClass_Create	weapon32_bomber_class_create_7d7850	hand	4	u32	ecx	?				0	hooked	modules/weapon/src/weapon_game32.cpp
+007F5FC0	BSP_GunPlatform_AnglesInTraverseWindow	weapon32_traverse_window_7f5fc0	hand	8	float,float	ecx	al			weapon64	0	hooked	modules/weapon/src/weapon_game32.cpp
+007F60A0	BSP_GunPlatform_AnglesInFireWindow	weapon32_fire_window_7f60a0	hand	8	float,float	ecx	al			weapon64	1181	hooked	modules/weapon/src/weapon_game32.cpp
+007F6530	BSP_GunPlatform_ArcRoutedStepDeltas	weapon32_arc_routed_step_7f6530	hand	24	float,float,float,float,u32,u32	ecx	-				810	hooked	modules/weapon/src/weapon_sites5_h.inc
+007F6E50	BSP_GunPlatform_ActivateDeviceClassesAndPruneArcs	weapon32_gunplat_activate_prune_7f6e50	hand	0		ecx	-				6	hooked	modules/weapon/src/weapon_game32.cpp
+00809F20	BSP_RocketProjectile_OnMotorIgnition	weapon32_motor_ignition_809f20	hand	0		ecx	?				0	hooked	modules/weapon/src/weapon_game32.cpp
+0080A000	BSP_Rocket_AirStep	weapon32_rocket_air_step_80a000	hand	4	float	ecx	?				0	hooked	modules/weapon/src/weapon_game32.cpp
+0080AB40	BSP_RocketProjectile_Construct	weapon32_rocket_proj_ctor_80ab40	hand	4	u32	ecx	eax				0	hooked	modules/weapon/src/weapon_game32.cpp
+0080ADE0	BSP_RocketClass_CreateProjectile	weapon32_rocket_cls_create_80ade0	hand	28	u32,u32,unused,unused,unused,unused,unused	ecx	?				0	hooked	modules/weapon/src/weapon_game32.cpp
+00810E90	BSP_Ship_CountLoadedTorpedoTubes	weapon32_loaded_tubes_810e90	hand	0		ecx	eax	xmm			57	hooked	modules/weapon/src/weapon_game32.cpp
+00814000	BSP_SessionMessage_SHIP_GUNS_SYNC_Write	weapon32_ship_guns_sync_write_814000	hand	4	u32	ecx	?				0	hooked	modules/weapon/src/weapon_game32.cpp
+00814390	BSP_UnitInstance_CountOwnTorpedoesThreatening	weapon32_own_torpedoes_814390	hand	4	u32	ecx	eax				0	hooked	modules/weapon/src/weapon_game32.cpp
+00815850	BSP_Unit_TorpedoStockTotal	weapon32_torpedo_stock_815850	hand	0		ecx	eax	xmm			56	hooked	modules/weapon/src/weapon_game32.cpp
+00815870	BSP_Ship_GetPropertyTorpedoStock	weapon32_prop_torpedo_stock_815870	hand	8	u32,u32	ecx	-				0	hooked	modules/weapon/src/weapon_game32.cpp
+008173E0	BSP_Ship_TorpedoThreatens	weapon32_torpedo_threatens_8173e0	hand	4	u32	ecx	?				0	hooked	modules/weapon/src/weapon_game32.cpp
+00835840	BSP_WeaponDirector_DetectedTarget	weapon32_wd_detected_target_835840	hand	?		ecx	?				160	hooked	modules/weapon/src/weapon_game32.cpp
+00835AC0	BSP_WeaponDirector_LatchCruiseFields	weapon32_wd_latch_cruise_835ac0	hand	12	float,float,float	ecx	-	ecx,edx			11	hooked	modules/weapon/src/weapon_game32.cpp
+00835F60	BSP_WeaponDirector_ReleaseInvalidFireTarget	weapon32_wd_release_invalid_835f60	hand	0		ecx	-				2346	hooked	modules/weapon/src/weapon_game32.cpp
+008360C0	BSP_WeaponDirector_VisitProperties	weapon32_wd_visit_props_8360c0	hand	4	u32	ecx	-				0	hooked	modules/weapon/src/weapon_game32.cpp
+00836F80	BSP_WeaponHitAccuracy_LoadFromLuaTable	weapon32_hit_accuracy_load_lua_836f80	hand	4	u32	ecx	-				0	hooked	modules/weapon/src/weapon_sites5_h.inc
+00838530	BSP_WeaponHitAccuracyProfile_Evaluate	weapon32_hit_profile_eval_838530	hand	8	float,float	ecx	st0				2	hooked	modules/weapon/src/weapon_game32.cpp
+0084C7E0	BSP_RapidTurningGun_HandleNetworkMessage	weapon32_rtg_handle_net_msg_84c7e0	hand	4	u32		?				119	hooked	modules/weapon/src/weapon_game32.cpp
+00852350	BSP_Unit_CountBombPlatformChildren	weapon32_count_bomb_plat_852350	hand	0		ecx	eax				0	hooked	modules/weapon/src/weapon_game32.cpp
+00852820	BSP_Entity_IsAboveDepthChargeDepth	weapon32_above_dc_depth_852820	hand	0		ecx	al	xmm			0	hooked	modules/weapon/src/weapon_game32.cpp
+00856BB0	BSP_TorpedoProjectile_Steer	weapon32_torpedo_steer_856bb0	hand	4	float	ecx	-				0	hooked	modules/weapon/src/weapon_game32.cpp
+00857780	BSP_TorpedoProjectile_Activate	weapon32_torpedo_proj_activate_857780	hand	0		ecx	?				0	hooked	modules/weapon/src/weapon_sites5_f.inc
+00857F40	BSP_TorpedoBoatClass_ReadLuaFields	weapon32_torpboat_cls_read_lua_857f40	hand	4	u32	ecx	?				0	hooked	modules/weapon/src/weapon_game32.cpp
+00859550	BSP_TurningGun_ApplyAnglesToNodes	weapon32_apply_angles_859550	hand	0		ecx	-				0	hooked	modules/weapon/src/weapon_game32.cpp
+00859920	BSP_TurningGun_CommitStepAngles	weapon32_commit_step_859920	hand	?		ecx	?	edx,xmm		weapon64	44221	hooked	modules/weapon/src/weapon_game32.cpp
+00859B10	BSP_TurningGun_WriteSnapshotFields	weapon32_tg_write_snapshot_859b10	hand	8	u32,u32	ecx	-				0	hooked	modules/weapon/src/weapon_game32.cpp
+00859CC0	BSP_SessionMessage_T_GUN_TURN_SYNC_WriteAngleDeltas	weapon32_tgun_sync_write_859cc0	hand	4	float	ecx	?				0	hooked	modules/weapon/src/weapon_sites5_h.inc
+00859FE0	BSP_SessionMessage_T_GUN_TURN_SYNC_ReadAngleDeltas	weapon32_tgun_sync_read_859fe0	hand	4	u32	ecx	?				0	hooked	modules/weapon/src/weapon_game32.cpp
+0085A830	BSP_TurningGun_CanFire	weapon32_can_fire_85a830	hand	4	u32	ecx	?			weapon64	148	hooked	modules/weapon/src/weapon_game32.cpp
+0085A8B0	BSP_TurningGun_CanReachAngles	weapon32_can_reach_85a8b0	hand	8	float,float	ecx	al			weapon64	680	hooked	modules/weapon/src/weapon_game32.cpp
+0085ABA0	BSP_TurningGun_SetTargetAngles	weapon32_set_target_85aba0	hand	8	float,float	ecx	al			weapon64	646	hooked	modules/weapon/src/weapon_game32.cpp
+0085B7D0	BSP_Gun_CanBearAtRange	weapon32_can_bear_at_range_85b7d0	hand	12	float,float,float	ecx	al				377	hooked	modules/weapon/src/weapon_game32.cpp
+00861DC0	BSP_UnitGunneryAi_SetDepthChargeGroupAllowed	weapon32_gunnery_dc_allowed_861dc0	hand	4	byte	ecx	-	ecx,xmm			1	hooked	modules/weapon/src/weapon_game32.cpp
+00862CD0	BSP_GunneryTargetRecord_Update	weapon32_gunnery_record_update_862cd0	hand	0		ecx	-				5	hooked	modules/weapon/src/weapon_sites5_h.inc
+008633D0	BSP_UnitGunneryAi_CategoryAcceptsTarget	weapon32_gunnery_cat_accepts_8633d0	hand	8	u32,u32	ecx	al				2826	hooked	modules/weapon/src/weapon_game32.cpp
+00864680	BSP_UnitGunneryVisibility_TraceLineOfSight	weapon32_gunnery_trace_los_864680	hand	12	unused,unused,unused	ecx	al				17	hooked	modules/weapon/src/weapon_game32.cpp
+00864FE0	BSP_UnitGunneryAi_Tick	weapon32_gunnery_ai_tick_864fe0	hand	4	float	ecx	?				2759	hooked	modules/weapon/src/weapon_game32.cpp
+008FBFC0	BSP_AAFlakBot_AcceptsTarget	weapon32_aaflak_accepts_8fbfc0	hand	4	u32	ecx	?				7	hooked	modules/weapon/src/weapon_game32.cpp
+008FC010	BSP_TorpedoBot_AcceptsTarget	weapon32_torpedo_bot_accepts_8fc010	hand	4	u32	ecx	?				0	hooked	modules/weapon/src/weapon_game32.cpp
+008FC080	BSP_GunBot_DepthChargeTick	weapon32_gunbot_depth_charge_tick_8fc080	hand	4	float	ecx	?			weapon64	1742	hooked	modules/weapon/src/weapon_sites5_e.inc
+008FD370	read_ArtilleryGunnerBot_parameters_008fd370	weapon32_artillery_bot_params_8fd370	hand	8	u32,u32	ecx,ebx	?				0	hooked	modules/weapon/src/weapon_game32.cpp
+008FEAC0	BSP_GunBot_ReadPropertiesTurretClass	weapon32_gunbot_read_props_turret_8feac0	hand	4	u32	ecx	?				0	hooked	modules/weapon/src/weapon_sites5_e.inc
+008FECF0	BSP_GunBot_WritePropertiesTurretClass	weapon32_gunbot_write_props_turret_8fecf0	hand	4	u32	ecx	?				0	hooked	modules/weapon/src/weapon_sites5_e.inc
+008FEFD0	BSP_GunBot_ConstructBallisticClass	weapon32_construct_ballistic_8fefd0	hand	0		ecx	-				5	hooked	modules/weapon/src/weapon_game32.cpp
+008FFA20	BSP_GunBot_TurretAimAndFireTick	weapon32_gunbot_turret_aim_fire_tick_8ffa20	hand	4	float	ecx	?			weapon64	374	hooked	modules/weapon/src/weapon_sites5_e.inc
+008FFF20	BSP_GunBot_HeadingAimTick	weapon32_gunbot_heading_aim_8fff20	hand	4	float	ecx	?			weapon64	2760	hooked	modules/weapon/src/weapon_game32.cpp
+00902290	BSP_GunBot_TurningShipLead_Provisional	weapon32_gunbot_turning_ship_lead_902290	hand	20	float,u32,u32,u32,u32	ecx,edx	-				9	hooked	modules/weapon/src/weapon_sites5_e.inc
+009030C0	BSP_GunBot_BallisticAimAndFireTick	weapon32_gunbot_ballistic_aim_fire_tick_9030c0	hand	4	float	ecx	?			weapon64	11010	hooked	modules/weapon/src/weapon_sites5_e.inc
+00903420	torpedo_bot_target_size_00903420	weapon32_torp_target_size_903420	hand	0		ecx	-				0	hooked	modules/weapon/src/weapon_game32.cpp
+00951FC0	BSP_Unit_FlipTorpedoSpreadOffset	weapon32_flip_spread_951fc0	hand	0		ecx	-	edx			0	hooked	modules/weapon/src/weapon_game32.cpp
+00954210	BSP_Unit_GunAimMessageAcceptsDevice	weapon32_aim_msg_accepts_954210	hand	8	u32,u32		al	edx,xmm			2050	hooked	modules/weapon/src/weapon_game32.cpp
+009542B0	BSP_Unit_HasWeaponGroup	weapon32_unit_has_weapon_group_9542b0	hand	4	u32	ecx	al				53	hooked	modules/weapon/src/weapon_sites5_h.inc
+00954A10	BSP_GunAimMessage79_Construct	weapon32_aim_msg79_954a10	hand	40	u32,float,float,float,float,float,float,byte,byte,u32	ecx	-				50	hooked	modules/weapon/src/weapon_game32.cpp
+00955630	BSP_Gun_SolveGravityArc	weapon32_gravity_arc_955630	hand	16	float,float,u32,float	ecx,edx	al			weapon64	1005	hooked	modules/weapon/src/weapon_game32.cpp
+00955EB0	BSP_GunCategoryList_Clear	weapon32_gun_catlist_clear_955eb0	hand	0		ecx	-				54	hooked	modules/weapon/src/weapon_game32.cpp
+00956450	BSP_PlaneTorpedoBomber_RegisterInWorldLists	weapon32_torp_bomber_register_956450	hand	0		ecx	?		naked		0	hooked	modules/weapon/src/weapon_game32.cpp
+00956BA0	unit_remove_gun_00956ba0	weapon32_unit_remove_gun_956ba0	hand	4	u32	ecx	-				22	hooked	modules/weapon/src/weapon_game32.cpp
+00956EE0	BSP_Plane_SetGunFireEffect	weapon32_plane_gunfire_fx_956ee0	hand	4	byte	ecx	-				717	hooked	modules/weapon/src/weapon_game32.cpp
+00959C20	BSP_Unit_ApplyGunAimMessage	weapon32_apply_gun_aim_msg_959c20	hand	4	u32	ecx	-				50	hooked	modules/weapon/src/weapon_game32.cpp
+0095CF80	ammo_record_assign_0095cf80	weapon32_ammo_record_assign_95cf80	hand	4	u32	ecx	-				0	hooked	modules/weapon/src/weapon_sites5_h.inc
+0095EB40	BSP_Unit_RateExpectedWeaponDamage	weapon32_rate_damage_95eb40	hand	4	u32	ecx	st0				192	hooked	modules/weapon/src/weapon_game32.cpp
+0097AEF0	BSP_AmmoTypeSubscription_Construct	weapon32_ammo_sub_ctor_97aef0	hand	0		ecx	-				0	hooked	modules/weapon/src/weapon_game32.cpp
+0097AFA0	BSP_AmmoTypeSubscription_Destruct	weapon32_ammo_sub_dtor_97afa0	hand	0		ecx	?				0	hooked	modules/weapon/src/weapon_game32.cpp
+00999610	BSP_PilotBot_GetAimBulletThrowMul	weapon32_pilot_throw_mul_999610	hand	0		ecx	?	edx,xmm			65	hooked	modules/weapon/src/weapon_game32.cpp
+0099EC40	BSP_PilotBot_AvoidGunfire	weapon32_pilot_avoid_gunfire_99ec40	hand	0		ecx	-				276	hooked	modules/weapon/src/weapon_sites5_b.inc
+009B4690	BSP_BotApproachLevelBomb_ConstructFromStream	weapon32_lb_ctor_stream_9b4690	hand	8	u32,unused	ecx	-				0	hooked	modules/weapon/src/weapon_sites5_b.inc
+009B4D00	BSP_BotStateLevelBombAttackRun_Tick	weapon32_lb_attackrun_tick_9b4d00	hand	4	float	ecx	?				0	hooked	modules/weapon/src/weapon_sites5_b.inc
+009B5760	BSP_BotStateLevelBombGoAway_Tick	weapon32_lb_goaway_tick_9b5760	hand	4	unused	ecx	?				0	hooked	modules/weapon/src/weapon_sites5_b.inc
+009B5C80	BSP_BotStateLevelBombAim_Tick	weapon32_lb_aim_tick_9b5c80	hand	4	unused	ecx	?				0	hooked	modules/weapon/src/weapon_sites5_b.inc
+009B6D20	BSP_BotStateLevelBombMoveTo_Tick	weapon32_lb_moveto_tick_9b6d20	hand	4	float	ecx	?				0	hooked	modules/weapon/src/weapon_sites5_b.inc
+009B75E0	BSP_BotApproachLevelBomb_Construct	weapon32_lb_approach_ctor_9b75e0	hand	8	float,float	ecx	-				0	hooked	modules/weapon/src/weapon_game32.cpp
+009B7C90	BSP_BotApproachLevelBomb_Update	weapon32_lb_approach_update_9b7c90	hand	4	float	ecx	-				0	hooked	modules/weapon/src/weapon_sites5_b.inc
+009B84E0	BSP_BotApproachLevelBomb_Save	weapon32_lb_approach_save_9b84e0	hand	4	u32	ecx	-				0	hooked	modules/weapon/src/weapon_sites5_b.inc
+009B8F80	BSP_BotTaskLevelBomb_Describe	weapon32_levelbomb_describe_9b8f80	hand	4	u32	ecx	?				0	hooked	modules/weapon/src/weapon_game32.cpp
+009BB9F0	BSP_BotTaskFlikFlak_GetName	weapon32_flikflak_name_9bb9f0	hand	0			?	ecx,edx,xmm			0	hooked	modules/weapon/src/weapon_game32.cpp
+009C3EA0	BSP_DiveBombApproach_Construct	weapon32_divebomb_approach_ctor_9c3ea0	hand	?	u32	ecx	-				0	hooked	modules/weapon/src/weapon_game32.cpp
+009C47D0	BSP_BotStateDiveBombGoAway_UpdateTurnHeading	weapon32_divebomb_goaway_turn_9c47d0	hand	0		ecx	-				0	hooked	modules/weapon/src/weapon_game32.cpp
+009C4F80	BSP_BotDiveBomb_AimHeading	weapon32_dive_aim_heading_9c4f80	hand	0		ecx	st0				0	hooked	modules/weapon/src/weapon_sites5_c.inc
+009C58D0	BSP_BotStateDiveBombAimDive_Tick	weapon32_dive_aimdive_tick_9c58d0	hand	4	float	ecx	?				0	hooked	modules/weapon/src/weapon_sites5_c.inc
+009C62B0	BSP_BotStateDiveBombFlyAbove_Tick	weapon32_dive_flyabove_tick_9c62b0	hand	4	unused	ecx	?				0	hooked	modules/weapon/src/weapon_sites5_c.inc
+009C70A0	BSP_BotTaskDiveBomb_DestructApproachBlock	weapon32_divebomb_destruct_appr_9c70a0	hand	0		ecx	-				0	hooked	modules/weapon/src/weapon_game32.cpp
+009C73A0	BSP_BotTaskDiveBomb_ConstructApproachBlock	weapon32_dive_construct_appr_block_9c73a0	hand	8	u32,u32	ecx	-				0	hooked	modules/weapon/src/weapon_sites5_c.inc
+009C7A80	BSP_BotTaskDiveBombApproach_Update	weapon32_dive_approach_update_9c7a80	hand	8	float,unused	ecx	-				46	hooked	modules/weapon/src/weapon_sites5_c.inc
+009C7FF0	BSP_BotTaskDiveBomb_DumpRemainingRounds	weapon32_dive_bomb_dump_9c7ff0	hand	0		ecx	?		naked		0	hooked	modules/weapon/src/weapon_game32.cpp
+009D07B0	BSP_BotStateTorpedoAttackRun_Tick	weapon32_torpedo_attackrun_tick_9d07b0	hand	4	float	ecx	?				7	hooked	modules/weapon/src/weapon_sites5_d.inc
+009D0F10	BSP_BotStateTorpedoGoAway_Tick	weapon32_torpedo_goaway_tick_9d0f10	hand	4	float	ecx	?				0	hooked	modules/weapon/src/weapon_sites5_d.inc
+009D15F0	BSP_BotStateTorpedoAim_Tick	weapon32_torpedo_aim_tick_9d15f0	hand	4	unused	ecx	?				4	hooked	modules/weapon/src/weapon_sites5_d.inc
+009D2DA0	BSP_BotTaskTorpedo_ConstructStates	weapon32_torpedo_construct_states_9d2da0	hand	8	float,float	ecx	-				0	hooked	modules/weapon/src/weapon_sites5_d.inc
+009D3420	BSP_BotApproachTorpedo_Update	weapon32_approach_torpedo_update_9d3420	hand	4	float	ecx	-				42	hooked	modules/weapon/src/weapon_sites5_d.inc
+009D3F60	BSP_BotTaskTorpedo_ChooseEntryState	weapon32_torpedo_choose_entry_9d3f60	hand	0		ecx	-				0	hooked	modules/weapon/src/weapon_game32.cpp
+009D4850	BSP_BotTaskTorpedo_TickArm	weapon32_torpedo_tick_arm_9d4850	hand	4	float	ecx	?				43	hooked	modules/weapon/src/weapon_game32.cpp
+009F5DA0	BSP_WeaponDirector_AutoTargetTick	weapon32_wd_autotarget_tick_9f5da0	hand	4	float	ecx	?				1740	hooked	modules/weapon/src/weapon_sites5_e.inc
+009F6A20	BSP_WeaponDirector_AutoTargetConstruct	weapon32_autotarget_ctor_9f6a20	hand	4	u32	ecx	-				1	hooked	modules/weapon/src/weapon_game32.cpp
+009F9FC0	BSP_BotTaskGun_SetAimSticks	weapon32_bottask_gun_set_aim_sticks_9f9fc0	hand	8	float,float	ecx	-	ecx			52	hooked	modules/weapon/src/weapon_sites5_e.inc
+009FAAD0	BSP_BotTaskGun_Construct	weapon32_bottask_gun_ctor_9faad0	hand	4	u32	ecx	-				2	hooked	modules/weapon/src/weapon_game32.cpp
+009FC7C0	BSP_BotTaskGun_Tick	weapon32_bottask_gun_tick_9fc7c0	hand	4	float	ecx	-				332	hooked	modules/weapon/src/weapon_sites5_e.inc
+009FE270	BSP_Ai_BulletTypeAccuracyForTarget	weapon32_ai_bullet_accuracy_9fe270	hand	4	u32	ecx,edx	st0				0	hooked	modules/weapon/src/weapon_sites5_b.inc
+00B6CF90	BSP_LuaGlobalVectors_ClearOwnedPayloads	weapon32_lua_gv_clear_b6cf90	hand	0			-				0	hooked	modules/weapon/src/weapon_game32.cpp
+00BDCFC0	BSP_NativeVfsMountRecord_ConstructFromPayload	weapon32_vfs_mount_ctor_bdcfc0	hand	8	u32,u32	ecx	-				0	hooked	modules/weapon/src/weapon_game32.cpp

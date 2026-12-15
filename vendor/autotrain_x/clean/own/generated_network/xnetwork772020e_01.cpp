@@ -1,0 +1,298 @@
+// xnetwork772020e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xnetwork772020e_calls.h"
+
+namespace game::xnetwork772020e {
+namespace {
+// 772020
+// to polish: 5 places without a name
+void Session_HostRelayChat(Session* self, SessionMessage* sessionMessage) {
+    const s32 entries = sessionMessage->entries;
+    bool yes{};
+    switch (entries) {
+    case 0: {
+        const s32 value_24 = sessionMessage->field_24;
+        auto* multiChatScreen_54 = g_E198B4->multiChatScreen_54.get();
+        auto* p = &sessionMessage->field_28;
+        auto* object = &sessionMessage->name;
+        exe::MultiChatScreen_AddMessageUnlessMuted(multiChatScreen_54, object, 0, value_24, p, &sessionMessage->field_30, sessionMessage->field_38, sessionMessage->field_3C);
+        return;
+    }
+    case 1: case 2: case 3: case 4: case 5: case 6: case 7: {
+        exe::Session_SendMessageToNonlocalPeer(self, at<s32>(g_E188A8, entries * 280 + 1944), sessionMessage);
+        return;
+    }
+    case 8: {
+        exe::Session_SendToUnmutedPlayers(self, sessionMessage, sessionMessage->field_38, sessionMessage->field_3C, 0);
+        const s32 value_242 = sessionMessage->field_24;
+        const s32 entries2 = sessionMessage->entries;
+        auto* p2 = &sessionMessage->field_28;
+        auto* multiChatScreen_542 = g_E198B4->multiChatScreen_54.get();
+        auto* object2 = &sessionMessage->name;
+        exe::MultiChatScreen_AddMessageUnlessMuted(multiChatScreen_542, object2, entries2, value_242, p2, &sessionMessage->field_30, sessionMessage->field_38, sessionMessage->field_3C);
+        return;
+    }
+    case 9: {
+        exe::Session_SendToTeamUnmuted(self, 0, sessionMessage, sessionMessage->field_38, sessionMessage->field_3C, 0);
+        auto* game2 = g_E188A8.get();
+        yes = at<s32>(pointer<u8>(at<s32>(game2, game2->localPlayer * 4 + 6348)), 40) != 0;
+        break;
+    }
+    case 10: {
+        exe::Session_SendToTeamUnmuted(self, 1, sessionMessage, sessionMessage->field_38, sessionMessage->field_3C, 0);
+        auto* game3 = g_E188A8.get();
+        yes = at<s32>(pointer<u8>(at<s32>(game3, game3->localPlayer * 4 + 6348)), 40) != 1;
+        break;
+    }
+    default: {
+        return;
+    }
+    }
+    if (yes) return;
+    const s32 value_243 = sessionMessage->field_24;
+    const s32 entries3 = sessionMessage->entries;
+    auto* p3 = &sessionMessage->field_28;
+    auto* multiChatScreen_543 = g_E198B4->multiChatScreen_54.get();
+    auto* object3 = &sessionMessage->name;
+    exe::MultiChatScreen_AddMessageUnlessMuted(multiChatScreen_543, object3, entries3, value_243, p3, &sessionMessage->field_30, sessionMessage->field_38, sessionMessage->field_3C);
+}
+
+// 772170
+// to polish: 2 places without a name
+void Session_SendChat(Session* self, Object_3* object, s32 arg2, s32 arg3, float* to, void* to2, s32 arg6, s32 arg7) {
+    struct { SessionMessage33 part; u8 rest[124]; } sessionMessage33_{};
+    SessionMessage33& sessionMessage33 = sessionMessage33_.part;
+    if (self->role == 1) {
+        exe::Session_HostRelayChat(self, exe::SessionMessage33_ConstructChat(&sessionMessage33, object, arg2, arg3, to, to2, arg6, arg7));
+        exe::SessionMessage33_Destroy(&sessionMessage33);
+        return;
+    }
+    exe::Session_SendMessageToSecondaryFirstPeer(self, exe::SessionMessage33_ConstructChat(advance(&sessionMessage33, 64), object, arg2, arg3, to, to2, arg6, arg7));
+    exe::SessionMessage33_Destroy(advance(&sessionMessage33, 64));
+    auto* menuManager = g_E198B4.get();
+    if (menuManager) {
+        exe::MultiChatScreen_AddMessageUnlessMuted(menuManager->multiChatScreen_54, object, arg2, arg3, to, to2, arg6, arg7);
+    }
+}
+
+// 7722E0
+void Session_ReceiveChat(Session* self, SessionMessage* sessionMessage, u32) {
+    if (self->role == 1) {
+        exe::Session_HostRelayChat(self, sessionMessage);
+        return;
+    }
+    auto* menuManager = g_E198B4.get();
+    if (!menuManager) return;
+    const s32 value_38 = sessionMessage->field_38;
+    auto* p = &sessionMessage->field_28;
+    const s32 value_24 = sessionMessage->field_24;
+    const s32 entries = sessionMessage->entries;
+    auto* object = &sessionMessage->name;
+    exe::MultiChatScreen_AddMessageUnlessMuted(menuManager->multiChatScreen_54, object, entries, value_24, p, &sessionMessage->field_30, value_38, sessionMessage->field_3C);
+}
+
+// 772330
+// to polish: 4 places without a name
+void Session_SendToPlayerSlot(Session* self, s32 extra, SessionMessage* sessionMessage) {
+    const s32 role = self->role;
+    if (role == 1 || role == 0) {
+        auto* game2 = g_E188A8.get();
+        const s32 direction = sessionMessage->direction;
+        if (direction == game2->localPlayer) {
+            exe::HudCounters_ApplyCounterRecord(g_E198C4->hudCounters_C8, extra, sessionMessage);
+        }
+        else {
+            Object_9* object = pointer<Object_9>(at<s32>(pointer<u8>(at<s32>(game2, direction * 4 + 6348)), 80));
+            if (object) exe::Session_SendMessageToNonlocalPeer(self, object, sessionMessage);
+        }
+    }
+}
+
+// 772390
+void Session_BroadcastSceneIndex(Session* self) {
+    auto* game2 = g_E188A8.get();
+    const s32 value = game2->mission + 2316;
+    struct { SessionMessage09 part; u8 rest[44]; } sessionMessage09_{};
+    SessionMessage09& sessionMessage09 = sessionMessage09_.part;
+    const s32 buildSceneIndex = exe::SessionMessage09_BuildSceneIndex(&sessionMessage09, game2->field_60C, value, game2->field_2060, game2->field_2064);
+    exe::SessionTransport_BroadcastExcept(self->transport, buildSceneIndex, 0);
+    exe::SessionMessage09_Destroy(&sessionMessage09);
+    auto* menuManager = g_E198B4.get();
+    if (menuManager && menuManager->multiGameLobby_48) exe::MultiGameLobby_OnLocalSlotChanged(menuManager->multiGameLobby_48);
+}
+
+// 772430
+void Session_BroadcastSubScene(Session* self, s32 arg1, s32 arg2) {
+    struct { SessionMessage18 part; u8 rest[32]; } sessionMessage18_{};
+    SessionMessage18& sessionMessage18 = sessionMessage18_.part;
+    const s32 buildSubScene = exe::SessionMessage18_BuildSubScene(&sessionMessage18, arg1, arg2);
+    exe::SessionTransport_BroadcastExcept(self->transport, buildSubScene, 0);
+    exe::SessionMessage24_Destroy(&sessionMessage18);
+}
+
+// 7724A0
+void Session_ReceiveSceneIndex(Session* self, s32 extra, Object_12* object, u32) {
+    auto* game2 = g_E188A8.get();
+    if (game2->mission != 0 && exe::NativeString_NotEqualCaseInsensitive(game2->mission + 2316, &object->field_18)) {
+        exe::Session_RequestPlayerReady(self, g_E188A8->localSlot, 0, 1);
+        if (g_E198AC) {
+            auto* menuManager = g_E198B4.get();
+            if (menuManager && exe::MenuManager_HasScreen(menuManager, 11, 0)) {
+                exe::TacticalLibraryScreen_Leave(g_E198AC->tacticalLibraryScreen_70, extra);
+            }
+        }
+    }
+    exe::Game_SelectSceneRecord(g_E188A8, object->field_20);
+    auto* game3 = g_E188A8.get();
+    if (game3->mission != 0) {
+        if (!exe::NativeString_EqualsInsensitive(game3->mission + 2316, &object->field_18)) {
+            auto* fallbackTransport = self->fallbackTransport.get();
+            if (fallbackTransport) fallbackTransport->field_C4 = 0;
+            SessionMessage sessionMessage{};
+            exe::SessionMessage_ConstructBase(&sessionMessage, 10);
+            sessionMessage.field_4 = 1;
+            sessionMessage.vtable = kTable_SessionMessage10;
+            exe::Session_SendMessageToSecondaryFirstPeer(self, &sessionMessage);
+            sessionMessage.vtable = kTable_SessionMessageRoot;
+        }
+        else {
+            auto* fallbackTransport2 = self->fallbackTransport.get();
+            if (fallbackTransport2) fallbackTransport2->field_C4 = 1;
+        }
+        auto* menuManager2 = g_E198B4.get();
+        if (menuManager2 && menuManager2->multiGameLobby_48) {
+            exe::MultiGameLobby_OnSceneIndexReceived(menuManager2->multiGameLobby_48, extra);
+        }
+    }
+    g_E188A8->field_2060 = object->field_28;
+    g_E188A8->field_2064 = object->field_2C;
+}
+
+// 772610
+void Session_BeginMissionReload(Session* self) {
+    auto* game2 = g_E188A8.get();
+    game2->field_1EE3 = game2->sessionMode != 0;
+    g_E188A8->field_1EE5 = 0;
+    auto* transport = self->transport.get();
+    if (transport->field_9C != 4) transport->field_9C = 4;
+    auto* transport2 = self->transport.get();
+    auto* child_4 = transport2->field_8.field_4.get();
+    auto* child_0 = child_4->field_0.get();
+    auto* object = &transport2->field_8;
+    SessionMessage sessionMessage{};
+    for (;;) {
+        child_0 = child_0->field_0.get();
+        if (child_0 == object->field_4.get()) break;
+        exe::SessionMessage_ConstructBase(&sessionMessage, 11);
+        sessionMessage.field_4 = 1;
+        sessionMessage.vtable = kTable_SessionMessage11;
+        sessionMessage.name.field_0 = 0;
+        exe::Session_SendMessageToNonlocalPeer(self, child_0->field_8, &sessionMessage);
+        sessionMessage.vtable = kTable_SessionMessageRoot;
+    }
+    auto* transport3 = self->transport.get();
+    if (!transport3) transport3 = self->fallbackTransport.get();
+    exe::SessionTransport_FlushPeerBuffers(transport3);
+}
+
+// 772710
+void Session_ClientCheckSceneLoad(Session* self, u32, u32) {
+    const s32 result = callVirtual<s32>(g_F8A2FC.get(), 90);
+    exe::Session_DismissLoadPrompt();
+    SessionMessage sessionMessage{};
+    exe::SessionMessage_ConstructBase(&sessionMessage, 13);
+    sessionMessage.field_4 = 1;
+    sessionMessage.vtable = kTable_Session;
+    part<u8>(sessionMessage.name.field_0, 0) = result == 0;
+    exe::Session_SendMessageToSecondaryFirstPeer(self, &sessionMessage);
+    self->serverTransport = 0;
+}
+
+// 7727A0
+void Session_BroadcastEndScene(Session* self, s32 arg1) {
+    auto* transport = self->transport.get();
+    self->field_290 = u8(arg1);
+    auto* object = &transport->field_8;
+    auto* child_0 = transport->field_8.field_4->field_0.get();
+    u32 value = 0x1000000u;
+    SessionMessage sessionMessage{};
+    while (child_0 != object->field_4.get()) {
+        auto* child_8 = child_0->field_8.get();
+        if (value >> 24 == 0u) {
+            exe::SessionMessage_ConstructBase(&sessionMessage, 18);
+            sessionMessage.field_4 = 1;
+            sessionMessage.vtable = kTable_Session_;
+            exe::Session_SendMessageToNonlocalPeer(self, child_8, &sessionMessage);
+            auto* child_D50 = child_8->field_D50.get();
+            sessionMessage.vtable = kTable_SessionMessageRoot;
+            if (child_D50) child_D50->field_1A = u8(arg1);
+        }
+        else {
+            auto* child_D502 = child_8->field_D50.get();
+            if (child_D502) child_D502->field_1A = u8(arg1);
+        }
+        child_0 = child_0->field_0.get();
+        value &= 0xFFFFFFu;
+    }
+    auto* transport2 = self->transport.get();
+    if (!transport2) transport2 = self->fallbackTransport.get();
+    exe::SessionTransport_FlushPeerBuffers(transport2);
+    g_E188A8->field_1EE4 = 1;
+}
+
+// 772990
+void Session_ReceiveEndScene(Session* self, u32, u32) {
+    self->field_274 = 1;
+    SessionMessage sessionMessage{};
+    exe::SessionMessage_ConstructBase(&sessionMessage, 18);
+    sessionMessage.field_4 = 1;
+    sessionMessage.vtable = kTable_Session_;
+    exe::Session_SendMessageToSecondaryFirstPeer(self, &sessionMessage);
+    auto* transport = self->transport.get();
+    sessionMessage.vtable = kTable_SessionMessageRoot;
+    if (!transport) transport = self->fallbackTransport.get();
+    exe::SessionTransport_FlushPeerBuffers(transport);
+    exe::Game_EndScene(g_E188A8, 0);
+    g_E188A8->field_1EE4 = 1;
+}
+
+// 772A40
+// to polish: 2 places without a name
+void Session_ClientSendLocalScore(Session* self) {
+    if (g_E188A8->sessionMode != 2) return;
+    struct { SessionMessage part; u8 rest[336]; } sessionMessage_{};
+    SessionMessage& sessionMessage = sessionMessage_.part;
+    exe::SessionMessage_ConstructBase(&sessionMessage, 21);
+    sessionMessage.field_4 = 1;
+    sessionMessage.vtable = kTable_LuaBinding;
+    sessionMessage.direction = -1;
+    auto* game2 = g_E188A8.get();
+    const s32 localPlayer = game2->localPlayer;
+    sessionMessage.name.field_0 = 1;
+    sessionMessage.direction = localPlayer;
+    const float x = at<float>(game2->scoring, game2->localPlayer * 644 + 24);
+    sessionMessage.field_28 = x;
+    exe::Session_SendMessageToSecondaryFirstPeer(self, &sessionMessage);
+}
+
+// ---- functions whose arguments come in registers
+void enter_772330(Cpu& c) { enterPrivate(c, 1, [&] { return Session_SendToPlayerSlot(incoming<Session*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<SessionMessage*>(c, 0)); }); }
+void enter_7724A0(Cpu& c) { enterPrivate(c, 2, [&] { return Session_ReceiveSceneIndex(incoming<Session*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<Object_12*>(c, 0), incomingArgument<u32>(c, 1)); }); }
+
+x32::Rep rows[] = {
+    {0x772020, "auto_network", "Session_HostRelayChat", GAME_MEMBER(Session_HostRelayChat)},
+    {0x772170, "auto_network", "Session_SendChat", GAME_MEMBER(Session_SendChat)},
+    {0x7722E0, "auto_network", "Session_ReceiveChat", GAME_MEMBER(Session_ReceiveChat)},
+    {0x772330, "auto_network", "Session_SendToPlayerSlot", enter_772330},
+    {0x772390, "auto_network", "Session_BroadcastSceneIndex", GAME_MEMBER(Session_BroadcastSceneIndex)},
+    {0x772430, "auto_network", "Session_BroadcastSubScene", GAME_MEMBER(Session_BroadcastSubScene)},
+    {0x7724A0, "auto_network", "Session_ReceiveSceneIndex", enter_7724A0},
+    {0x772610, "auto_network", "Session_BeginMissionReload", GAME_MEMBER(Session_BeginMissionReload)},
+    {0x772710, "auto_network", "Session_ClientCheckSceneLoad", GAME_MEMBER(Session_ClientCheckSceneLoad)},
+    {0x7727A0, "auto_network", "Session_BroadcastEndScene", GAME_MEMBER(Session_BroadcastEndScene)},
+    {0x772990, "auto_network", "Session_ReceiveEndScene", GAME_MEMBER(Session_ReceiveEndScene)},
+    {0x772A40, "auto_network", "Session_ClientSendLocalScore", GAME_MEMBER(Session_ClientSendLocalScore)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

@@ -23,7 +23,7 @@ static void logLine(bool force) {
 }
 static void onRecord(const Rec* r) {
     const uint8_t* p = (const uint8_t*)(r + 1); const uint32_t n = r->size - (uint32_t)sizeof(Rec);
-    if (!g_seen) { g_seen = true; g_frame0 = g_frame; g_lastLog = GetTickCount64(); Log("pt: first particle record (frame %u), CHUA THU", g_frame); }
+    if (!g_seen) { g_seen = true; g_frame0 = g_frame; g_lastLog = GetTickCount64(); Log("pt: first particle record (frame %u), untested", g_frame); }
     if (r->op == pt::OP_PT_DEF) {
         pt::DefRec d; if (n < sizeof d) { ++g_badRec; return; }
         memcpy(&d, p, sizeof d);

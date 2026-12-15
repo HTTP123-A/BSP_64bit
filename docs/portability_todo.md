@@ -25,7 +25,7 @@ Third-party URLs and `C:\Windows\system32` are not listed.
 | `tools/pull/sources.json:72` | `MOD=r'C:/BSP/Battlestation Pacifics/MOD'` (text substituted into pulled scripts) | substitute a path relative to the repo, or `os.environ['BSP_MOD']` |
 | `tools/pull/sources.json:97` | `SRC='C:/BSP/BSP_Source/'` (substitution) | `SRC=ROOT+'/'` |
 | `config/paths.json:4,15,16` (ignored) | `D:/Steam/...`, `D:/BSP_dumps/bsp_source` | already ignored; nothing in the build reads it; delete later |
-| `src/start/HUONG_DAN.txt:15` | text `C:\BSP\BSP_Source\out\game\BSP.exe` | say "the old game folder" instead of a path |
+| `src/start/README_x64.txt:15` (was `HUONG_DAN.txt`) | text `C:\BSP\BSP_Source\out\game\BSP.exe` | done on branch `english`: "BSP.exe from the original game folder" |
 | `src/start/start.cpp:25,41` | example `C:\Games` in a message | fine (only an example) |
 | `local.json:"locks"`, `"guard"`, `"owner_folders"`, `"playing"`, `"src32"` | owner's folders and Python | optional keys; leave them out on a new PC (setup does) |
 

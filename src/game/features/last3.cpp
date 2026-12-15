@@ -162,6 +162,6 @@ void Install() {
     if (g_installed) CompRegister("last3", "replace", &Report);
     char line[160]; int k = 0;
     for (int i = 0; i < kN; ++i) k += snprintf(line + k, sizeof line - k, "%s%s=%d", i ? " " : "", kRows[i].key, g_mode[i]);
-    Log("last3: %s, installed %d of %d rows - CHUA THU", kN ? line : "(no rows)", g_installed, kN);
+    Log("last3: %s, installed %d of %d rows - untested", kN ? line : "(no rows)", g_installed, kN);
 }
 }  // namespace ultra::last3

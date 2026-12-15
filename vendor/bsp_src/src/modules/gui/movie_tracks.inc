@@ -1,0 +1,8 @@
+GUI_ROW(0x44B5B0, "frontend_ui_lift", describeProperties, "PanelSequence_DescribeProperties", void)
+GUI_ROW(0x456DD0, "frontend_ui_lift", bindEntities, "MovieTrack_BindEntities", void)
+GUI_ROW(0x459020, "frontend_ui_lift", updateTrack, "MovieEntityTrack_Update", void)
+GUI_ROW(0x45B420, "frontend_ui_lift", addPoint, "MovieSpline_AddPoint", void)
+GUI_ROW(0x45D480, "frontend_ui_lift", constructActionType, "MovieActionType_Construct", eax)
+GUI_ROW(0x45DE50, "frontend_ui_lift", createAction, "MovieAction_Create", eax)
+GUI_ROW(0x504130, "frontend_ui_lift", loadClassTables, "TacticalLibraryScreen_LoadClassTables", void)
+GUI_ROW(0x50AF20, "frontend_ui_lift", destructLibraryScreen, "TacticalLibraryScreen_Destruct_0050af20", void)

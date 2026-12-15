@@ -1,0 +1,259 @@
+// particle_layers.cpp - the particles of a model, layer by layer: their places, their order from far to near, and what a model gives back at its end.
+#include "particle_model.h"
+#include "../scene/pools.h"
+
+namespace effects {
+constexpr u32 kEndParticle = 0xB04F00;                                    // (particle, at once): also its light
+
+// ---- the store of a layer
+void ParticleStore::construct(ParticleModel* owner, Layer* in, s32 most) {
+    std::memset(static_cast<void*>(this), 0, offsetof(ParticleStore, instances));
+    table = calls::kStoreBaseTable;
+    setRef(model, owner);
+    setRef(layer, in);
+    if (most <= 0) return;
+    rows.make(most);
+    for (s32 i = 0; i < most; ++i) rows[i].place = static_cast<u16>(i);
+    setRef(particles, allocateArray<Particle>(most));
+    std::memset(static_cast<void*>(particles.get()), 0, static_cast<size_t>(most) * sizeof(Particle));
+    room = most;
+}
+void ParticleStore::destroy() {
+    table = calls::kStoreBaseTable;
+    for (s32 i = 0; i < count; ++i) call(kEndParticle, &at(i), {1});
+    release(particles.get());
+    particles.address = 0;
+    room = 0;
+    rows.end();
+}
+void ParticleStore::stopSome() {
+    for (s32 i = 0; i < count;) {
+        if (!at(i).kind->stops) { ++i; continue; }
+        call(kEndParticle, &at(i), {0});
+        std::swap(rows[i], rows[--count]);
+    }
+}
+void ParticleStore::sort(const Matrix& view) {
+    for (s32 i = 0; i < count; ++i) {
+        const Vec3 place = at(i).place;
+        rows[i].depth = place.x * view.right.v.z + place.y * view.up.v.z + place.z * view.front.v.z + view.place.v.z;
+    }
+    ParticleRow* first = rows.items.get();
+    std::sort(first, first + count, [](const ParticleRow& a, const ParticleRow& b) { return a.depth > b.depth; });
+}
+void ParticleStore::draw(const Matrix& view, float scale) {
+    constexpr int kDraw = 10;
+    drawn = 0;
+    const LayerKind& kindOfLayer = *layer->kind.get();
+    if (room == 0 || !kindOfLayer.unknown2C) return;
+    if (kindOfLayer.isSorted) sort(view);
+    const Matrix space = model->space();
+    for (s32 i = 0; i < count; ++i) {
+        Particle& p = at(i);
+        drawn += callVirtual<s32>(p.kind.get(), kDraw, {&p, p.share(), 0, &space, scale});
+    }
+}
+
+// ---- a layer
+void Layer::construct(ParticleModel* owner, LayerKind* newKind) {
+    table = calls::kLayerGroupTable;
+    users = 1;
+    setRef(model, owner);
+    kind.address = 0;
+    static_cast<Counted<LayerKind>&>(kind).set(newKind);
+    store.address = 0;
+    std::memset(unknown14, 0, sizeof(unknown14));
+    living = 0;
+}
+void Layer::destroy() {
+    table = calls::kLayerGroupTable;
+    if (store) callVirtual(store.get(), 1, {1});
+    store.address = 0;
+    static_cast<Counted<LayerKind>&>(kind).set(nullptr);
+    call(calls::kEndCounted, this);
+}
+s32 Layer::draw(const Matrix& view, float distance, float scale) {
+    if (!store) return 0;
+    opacity = std::min(model->opacity, kind->visibleAt(distance));
+    if (opacity < kFaintest) return 0;
+    store->draw(view, scale);
+    return store->drawn;
+}
+
+// ---- a model
+void ParticleModel::destroy() {
+    table = calls::kModelTable;
+    if (emitters) {
+        emitters->destroy();
+        release(emitters.get());
+    }
+    for (Ref<Layer>& layer : layers) static_cast<Counted<Layer>&>(layer).set(nullptr);
+    static_cast<Counted<SystemKind>&>(kind).set(nullptr);
+    static_cast<Counted<CountedObject>&>(distortingMesh).set(nullptr);
+    static_cast<Counted<CountedObject>&>(spriteMesh).set(nullptr);
+    --global<s32>(calls::kModelCount);
+    call(calls::kForgetModel, global<u32>(calls::kParticleWorld), {this});
+    release(layers.items.get());
+    layers = {};
+    call(calls::kEndModel, this);
+}
+namespace {
+using ModelPool = Pool<PoolBlock<sizeof(ParticleModel), 32>>;
+void giveModel(ModelPool* pool, void* model) { pool->give(model); }
+void giveBackModel(void* model) { giveModel(&global<ModelPool>(calls::kModelPool), model); }
+void* newModelMemory() { return global<ModelPool>(calls::kModelPool).take(); }
+ParticleModel* deleteModel(ParticleModel* model, u32 flags) {
+    model->destroy();
+    if (flags & 1) global<ModelPool>(calls::kModelPool).give(model);
+    return model;
+}
+u32 typeOfModel() { return global<u32>(calls::kModelTypes); }
+u32 nameOfModelType() { return global<u32>(calls::kModelTypes + 0x10); }
+bool modelIsType(const ParticleModel*, u32 wanted) {                      // its own type and the three it comes from
+    const u32* types = &global<u32>(calls::kModelTypes);
+    return std::find(types, types + 4, wanted) != types + 4;
+}
+
+// ---- the world of particles: buffers and materials of all models
+struct ParticleWorld { u8 unknown00[0x1C]; Ref<SceneNode> camera; u8 unknown20[4]; Ref<CountedObject> floatingMesh; Ref<FloatingCorner> nextFloating; u32 unknown2C; Ref<Lock> lock; };
+FIELD_AT(ParticleWorld, floatingMesh, 0x24); FIELD_AT(ParticleWorld, lock, 0x30);
+struct VertexStreamLayout { u8 unknown00[0xCC]; u32 cornerBytes; };
+void goForward(ParticleWorld* world, s32 corners) {
+    constexpr int kLayout = 9;
+    if (!world->floatingMesh || !world->nextFloating) return;
+    void* geometry = call<void*>(calls::kGeometry, world->floatingMesh, {0});
+    const auto* layout = callVirtual<const VertexStreamLayout*>(call<void*>(calls::kVertexStream, geometry, {0}), kLayout);
+    world->nextFloating.address += layout->cornerBytes * static_cast<u32>(corners);
+}
+CountedObject* floatingMeshOf(const ParticleWorld* world) { return world->floatingMesh.get(); }
+
+// ---- one picture: all corners go into the buffers of the model
+constexpr s32 kMostSprites = 10000;                                       // places in a buffer
+constexpr int kLockStream = 4, kUnlockStream = 5;
+void* openBuffer(CountedObject* mesh, s32 sprites) { return callVirtual<void*>(call<void*>(calls::kVertexStream, mesh, {0}), kLockStream, {sprites * 4, 0, 0}); }
+void closeBuffer(CountedObject* mesh) { callVirtual(call<void*>(calls::kVertexStream, mesh, {0}), kUnlockStream); }
+struct MeshPart { u8 unknown00[0x10]; s32 corners; u32 unknown14; s32 triangles; };
+void setCount(CountedObject* mesh, s32 sprites) {
+    if (!mesh) return;
+    auto* part = call<MeshPart*>(calls::kPart, mesh, {0});
+    part->corners = sprites * 4;
+    part->triangles = sprites * 2;
+}
+void drawLayers(ParticleModel* model, const Matrix* view, float scale) {
+    for (Ref<Layer>& layer : model->layers) layer->draw(*view, model->distance, scale);
+}
+}  // namespace
+void ParticleModel::buildFrame(SceneNode* camera) {
+    auto& world = *global<Ref<ParticleWorld>>(calls::kParticleWorld).get();
+    opacity = callFloat(calls::kModelFade, this, {camera}) * intensity;
+    sprites = std::min(sprites, kMostSprites);
+    distorting = std::min(distorting, kMostSprites);
+    nextSprite.address = nextDistorting.address = 0;
+    if (sprites || distorting) {
+        const Guard guard(world.lock.get());
+        if (sprites) setRef(nextSprite, static_cast<SpriteCorner*>(openBuffer(spriteMesh.get(), sprites)));
+        if (distorting) {
+            setRef(nextDistorting, static_cast<SpriteCorner*>(openBuffer(distortingMesh.get(), distorting)));
+            call(calls::kShowDistortion, global<u32>(calls::kRenderService), {this, distortingMesh});
+        }
+    }
+    nextFloating.address = floating ? world.nextFloating.address : 0;
+    distortingLeft = distorting;
+    spritesLeft = sprites;
+    floatingLeft = floating;
+
+    const Matrix& cameraView = *call<const Matrix*>(calls::kViewOfCamera, camera);
+    const Matrix view = isLocal ? Matrix::of(this->world().pose().then(cameraView.pose())) : cameraView;
+    const float viewAngle = *reinterpret_cast<const float*>(reinterpret_cast<const u8*>(camera) + 0x1C4);                    // ?
+    drawLayers(this, &view, 1.0f / viewAngle);
+    geometryIsReady = 1;
+    if (sprites || distorting) {
+        const Guard guard(world.lock.get());
+        if (sprites) closeBuffer(spriteMesh.get());
+        if (distorting) closeBuffer(distortingMesh.get());
+    }
+    const s32 drawnSprites = sprites - spritesLeft, drawnDistorting = distorting - distortingLeft;
+    floating -= floatingLeft;
+    if (floating) goForward(&world, floating * 4);
+    setCount(spriteMesh.get(), drawnSprites);
+    setCount(distortingMesh.get(), drawnDistorting);
+}
+
+namespace {
+void buildFrameForView(ParticleModel* model) { model->buildFrame(global<Ref<ParticleWorld>>(calls::kParticleWorld)->camera.get()); }
+struct ShaderSet { u32 table; Ref<CountedObject> parts[11]; };
+CountedObject* materialFor(const ShaderSet* set, bool isSoft, bool isLit) { return set->parts[1 + 2 * isSoft + isLit].get(); }
+void destroyShaders(ShaderSet* set) {
+    set->table = calls::kShaderSetTable;
+    for (Ref<CountedObject>& part : set->parts) static_cast<Counted<CountedObject>&>(part).set(nullptr);
+    call(calls::kShaderSetEnd, set);
+}
+struct TraceCorner { float unknown[12]; };
+TraceCorner* copyTraceCorner(TraceCorner* to, const TraceCorner* from) { *to = *from; return to; }
+
+// ---- the game's functions
+ParticleStore* constructStoreBase(ParticleStore* store, ParticleModel* model, Layer* layer, s32 most) { store->construct(model, layer, most); return store; }
+ParticleStore* constructStore(ParticleStore* store, ParticleModel* model, Layer* layer, s32 most) {
+    store->construct(model, layer, most);
+    store->table = calls::kStoreTable;
+    store->instances.address = 0;
+    return store;
+}
+void destroyStoreBase(ParticleStore* store) { store->destroy(); }
+void destroyStore(ParticleStore* store) {
+    store->table = calls::kStoreTable;
+    static_cast<Counted<CountedObject>&>(store->instances).set(nullptr);
+    store->destroy();
+}
+struct OwnedParticles { Ref<Particle> items; s32 room; };
+void endParticles(OwnedParticles* particles) {
+    release(particles->items.get());
+    *particles = {};
+}
+ParticleRow* constructRow(ParticleRow* row) { row->place = 0; row->depth = 0.0f; return row; }
+void makeRows(CountedArray<ParticleRow>* rows, s32 wanted) { rows->make(wanted); }
+void endRows(CountedArray<ParticleRow>* rows) { rows->end(); }
+void stopSome(ParticleStore* store) { store->stopSome(); }
+void stopLayer(Layer* layer) { if (layer->store) layer->store->stopSome(); }
+void drawStore(ParticleStore* store, const Matrix* view, float scale) { store->draw(*view, scale); }
+Layer* constructLayer(Layer* layer, ParticleModel* model, LayerKind* kind) { layer->construct(model, kind); return layer; }
+void destroyLayer(Layer* layer) { layer->destroy(); }
+s32 drawLayer(Layer* layer, const Matrix* view, float distance, float scale) { return layer->draw(*view, distance, scale); }
+void destroyModel(ParticleModel* model) { model->destroy(); }
+void buildFrame(ParticleModel* model, SceneNode* camera) { model->buildFrame(camera); }
+
+x32::Rep rows[] = {
+    {0xAF0520, "particle_layers", "buildFrameForView", GAME_STDCALL(buildFrameForView)},
+    {0xAF0540, "particle_layers", "goForward", GAME_MEMBER(goForward)},
+    {0xAF10F0, "particle_layers", "materialFor", GAME_MEMBER(materialFor)},
+    {0xAF1130, "particle_layers", "floatingMeshOf", GAME_MEMBER(floatingMeshOf)},
+    {0xAF12A0, "particle_layers", "destroyShaders", GAME_MEMBER(destroyShaders)},
+    {0xAF1C20, "particle_layers", "copyTraceCorner", GAME_MEMBER(copyTraceCorner)},
+    {0xAF5AF0, "particle_layers", "typeOfModel", GAME_STDCALL(typeOfModel)},
+    {0xAF5B00, "particle_layers", "nameOfModelType", GAME_STDCALL(nameOfModelType)},
+    {0xAF5E90, "particle_layers", "drawLayers", GAME_MEMBER(drawLayers)},
+    {0xAF60B0, "particle_layers", "giveModel", GAME_MEMBER(giveModel)},
+    {0xAF62F0, "particle_layers", "giveBackModel", GAME_MEMBER(giveBackModel)},
+    {0xAF6B60, "particle_layers", "newModelMemory", GAME_STDCALL(newModelMemory)},
+    {0xAF63A0, "particle_layers", "buildFrame", GAME_MEMBER(buildFrame)},
+    {0xAF6C50, "particle_layers", "destroyModel", GAME_MEMBER(destroyModel)},
+    {0xAF6DA0, "particle_layers", "modelIsType", GAME_MEMBER(modelIsType)},
+    {0xAF7F40, "particle_layers", "deleteModel", GAME_MEMBER(deleteModel)},
+    {0xAFF570, "particle_layers", "stopLayer", GAME_MEMBER(stopLayer)},
+    {0xAFF5F0, "particle_layers", "constructLayer", GAME_MEMBER(constructLayer)},
+    {0xAFF7F0, "particle_layers", "drawLayer", GAME_MEMBER(drawLayer)},
+    {0xAFF8C0, "particle_layers", "destroyLayer", GAME_MEMBER(destroyLayer)},
+    {0xB04900, "particle_layers", "constructRow", GAME_MEMBER(constructRow)},
+    {0xB04A80, "particle_layers", "endParticles", GAME_MEMBER(endParticles)},
+    {0xB04B50, "particle_layers", "makeRows", GAME_MEMBER(makeRows)},
+    {0xB04C40, "particle_layers", "endRows", GAME_MEMBER(endRows)},
+    {0xB04E30, "particle_layers", "constructStoreBase", GAME_MEMBER(constructStoreBase)},
+    {0xB04FC0, "particle_layers", "destroyStoreBase", GAME_MEMBER(destroyStoreBase)},
+    {0xB05070, "particle_layers", "stopSome", GAME_MEMBER(stopSome)},
+    {0xB053D0, "particle_layers", "constructStore", GAME_MEMBER(constructStore)},
+    {0xB05550, "particle_layers", "drawStore", GAME_MEMBER(drawStore)},
+    {0xB05730, "particle_layers", "destroyStore", GAME_MEMBER(destroyStore)},
+};
+const bool installed = install(rows);
+}  // namespace
+}  // namespace effects

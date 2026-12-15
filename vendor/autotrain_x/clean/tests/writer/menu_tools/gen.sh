@@ -1,0 +1,1 @@
+cd "/c/BSP/Battlestation Pacifics/MOD/agents/sub/autocpp_menu"; J=3 timeout 3000 python autocpp/run.py menu > obj/auto/run.log 2>&1; echo "end $?" >> obj/auto/run.log; tail -12 obj/auto/run.log | cut -c1-500

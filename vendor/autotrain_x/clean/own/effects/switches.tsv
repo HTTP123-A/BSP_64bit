@@ -1,0 +1,18 @@
+particle_curves	on	28 functions, 27 equal to the exe
+00B003A0	off	trimPool: no test
+particle_text	on	4 functions, 3 equal to the exe
+00AF5850	off	loadText: no test
+particle_files	on	30 functions, equal to the exe
+particle_looks	on	43 functions, equal to the exe
+particle_states	on	20 functions, equal to the exe
+particle_draw	on	2 functions, equal to the exe
+particle_births	on	21 functions, equal to the exe
+particle_layers	on	30 functions, equal to the exe
+effect_list	on	20 functions, equal to the exe
+effect_part_kinds	on	36 functions, equal to the exe
+effect_running_parts	on	29 functions, equal to the exe
+particle_tracers	on	1 function, equal to the exe
+effect_library	on	13 functions, equal to the exe (Lua library of the exe, filled tables)
+weather_lightning	on	10 functions, equal to the exe
+weather_clouds	on	9 functions, equal to the exe
+weather_drops	on	16 functions, equal to the exe

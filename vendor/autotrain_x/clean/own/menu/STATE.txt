@@ -1,0 +1,17 @@
+MENU lane, state 14 Dec 23:15 (branch menu, worktree agents\sub\menu64; TRAIN3 merged in)
+
+DONE: 651 functions in 15 switches (menu_*). What may run is in switches.tsv (counted by branch sides), the rest is off by address.
+Never run in the game.
+
+OPEN, first things first:
+1. 15 Dec: judged again (rows with the verdict "equal" in fn_tools\out\t4\for_off.tsv of aa59 were added: 588 on). The first branch-count run compared words as floats with tolerance, so close pointers or whole numbers passed as equal. cov.py now allows tolerance only between
+   ordinary floats; planted mistakes in four constructors and one destructor were all found. mksw.py writes switches.tsv from that. Still off: see the list there (weak, untested, different, not judged).
+   The farm answers "exit code 1" for the slow ones (run1.sh: orabatch.py with one address), reason unknown.
+3. Read and understood, not written: 640D70 (box around the magazine, engine or fuel of the target), 68C1F0 (HUD input once a frame).
+   Not read: 651800, 5FB080 orders, 5C0F20 map, 527260/526A40 pick a unit, 692FD0, AC59A0, AAA710, ABB630, 599DB0, 798130, 795650, A4D1B0.
+4. 004F8830 (pump of the interface screens), measured by a0f46 on the third laptop, one run each, mean a frame: IJN01 0.37 ms (006435D0 marks 0.18, 005C0F20 map 0.05), USN15 0.05 ms.
+   At most 0.2 ms to win, in 006435D0: no hurry.
+5. Generator lane agents\sub\autocpp_menu: first run finished, result in obj\auto\menu_report.txt. Its judge had the same fault: NOTHING of it is proven. Wait for word from aaa7830f9b88e89b1, then git merge autocpp and gen.sh.
+   Plug-in: subjects\menu.py, menu_done.json = written by hand, menu_names.json = equal names. Output is not committed, not read, not handed over.
+
+TOOLS (tests\writer\menu_tools, paths point to the scratchpad of this lane): tt.sh "GROUPS" builds and runs the tests on Ubuntu and shows the first difference; cov.py + covsh.py = branch sides of the hand-written functions.

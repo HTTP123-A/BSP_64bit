@@ -1,0 +1,17 @@
+// by hand: fix_ai, 15.12.2026; the judge: proven
+#include "h43ee60_calls.h"
+
+namespace game::h43ee60 {
+namespace {
+// 43EE60
+void FormatString42(u32 to, u32 format) {
+    u32& values = argumentObject<u32>(3);                                 // the caller has put any number of values behind the format
+    exe::vsnprintf(to, 42, format, &values);
+}
+
+x32::Rep rows[] = {
+    {0x43EE60, "auto_script", "FormatString42", GAME_CDECL(FormatString42)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

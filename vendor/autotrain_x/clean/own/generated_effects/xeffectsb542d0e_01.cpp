@@ -1,0 +1,134 @@
+// xeffectsb542d0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xeffectsb542d0e_calls.h"
+
+namespace game::xeffectsb542d0e {
+namespace {
+// B542D0
+// to polish: 7 places without a name
+void ParticleBlendPass_Initialize(ParticleBlendPass* self, u32, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9) {
+    auto* allocate2 = as<PostEffect20h>(allocate(32u));
+    struct { String part; u8 rest[16]; } string_{};
+    String& string = string_.part;
+    string.length = addressOf(allocate2);
+    RenderChild* construct{};
+    u32 value{};
+    if (!allocate2) {
+        value = 0u;
+        construct = nullptr;
+    }
+    else {
+        exe::NativeString_Assign(advance(&string, 8), kText_blendparticles_mshd);
+        construct = exe::PostEffect20h_Construct(allocate2, advance(&string, 8), 3, 0);
+        value = 1u;
+    }
+    self->renderChild_8.address = addressOf(construct);
+    if (value & 1) advance(&string, 8)->destroy();
+    exe::Material_SetTextureSlot(exe::RenderChild_GetMaterial14(self->renderChild_8), 0, arg2);
+    exe::Material_SetTextureSlot(exe::RenderChild_GetMaterial14(self->renderChild_8), 1, arg3);
+    float x = float(arg4);
+    if (arg4 < 0) x += 4.2949673e+09f;
+    at<float>(&string, 8) = 0.5f / x;
+    float x2 = float(arg5);
+    if (arg5 < 0) x2 += 4.2949673e+09f;
+    auto* object = &self->field_10;
+    object->field_8 = 0.0f;
+    object->field_C = 0.0f;
+    string.length = 0;
+    string.characters.address = 0;
+    at<float>(&string, 12) = 0.5f / x2;
+    object->field_0 = at<float>(&string, 8);
+    object->field_4 = at<float>(&string, 12);
+    exe::NativeString_Resize(&string, 14, 1);
+    auto* characters = string.characters.get();
+    if (characters) std::memcpy(characters, pointer<void>(kText_cSampleOffsets), u32(string.length + 1));
+    exe::Material_RegisterFloat4ArrayParameter(exe::RenderChild_GetMaterial14(self->renderChild_8), &string, object, 1);
+    string.destroy();
+    auto* allocate3 = as<RenderTextureSurfaceOwner>(allocate(24u));
+    RenderTextureSurfaceOwner* result{};
+    if (!allocate3) {
+        result = nullptr;
+    }
+    else {
+        result = exe::RenderTextureSurfaceOwner_Construct_D61EB8(allocate3, arg4, arg5, arg6, arg7, arg8, arg9);
+    }
+    self->renderTextureSurfaceOwner_C.address = addressOf(result);
+    const s32 primarySurface = exe::RenderTextureSurfaceOwner_GetPrimarySurface(result);
+    exe::PostEffect_SetColor0Surface(self->renderChild_8, primarySurface);
+}
+
+// B84C40
+void SystemFogOwner_SetColor08(SystemFogOwner* self, Object_9* rgba) {
+    self->field_8 = rgba->field_0;
+    self->field_C = rgba->field_4;
+    self->field_10 = rgba->field_8;
+    self->field_14 = rgba->field_C;
+}
+
+// B84CA0
+float FogOwner_LoadScalar68_X87(FogOwner* self) {
+    return self->field_68;
+}
+
+// B84CB0
+float FogOwner_LoadScalar6C_X87(FogOwner* self) {
+    return self->field_6C;
+}
+
+// B84CC0
+float FogOwner_LoadScalar70_X87(FogOwner* self) {
+    return self->field_70;
+}
+
+// B84CD0
+float FogOwner_LoadScalar74_X87(FogOwner* self) {
+    return self->field_74;
+}
+
+// B84CE0
+float FogOwner_LoadScalar78_X87(FogOwner* self) {
+    return self->field_78;
+}
+
+// B84CF0
+float FogOwner_LoadScalar7C_X87(FogOwner* self) {
+    return self->field_7C;
+}
+
+// B84D00
+void SystemFogOwner_SetScalar68(SystemFogOwner* self, float value) {
+    self->field_68 = value;
+}
+
+// B84D10
+void SystemFogOwner_SetScalar6C(SystemFogOwner* self, float value) {
+    self->field_6C = value;
+}
+
+// B84D20
+void SystemFogOwner_SetScalar70(SystemFogOwner* self, float value) {
+    self->field_70 = value;
+}
+
+// B84D30
+void SystemFogOwner_SetScalar74(SystemFogOwner* self, float value) {
+    self->field_74 = value;
+}
+
+x32::Rep rows[] = {
+    {0xB542D0, "auto_effects", "ParticleBlendPass_Initialize", GAME_MEMBER(ParticleBlendPass_Initialize)},
+    {0xB84C40, "auto_effects", "SystemFogOwner_SetColor08", GAME_MEMBER(SystemFogOwner_SetColor08)},
+    {0xB84CA0, "auto_effects", "FogOwner_LoadScalar68_X87", GAME_MEMBER(FogOwner_LoadScalar68_X87)},
+    {0xB84CB0, "auto_effects", "FogOwner_LoadScalar6C_X87", GAME_MEMBER(FogOwner_LoadScalar6C_X87)},
+    {0xB84CC0, "auto_effects", "FogOwner_LoadScalar70_X87", GAME_MEMBER(FogOwner_LoadScalar70_X87)},
+    {0xB84CD0, "auto_effects", "FogOwner_LoadScalar74_X87", GAME_MEMBER(FogOwner_LoadScalar74_X87)},
+    {0xB84CE0, "auto_effects", "FogOwner_LoadScalar78_X87", GAME_MEMBER(FogOwner_LoadScalar78_X87)},
+    {0xB84CF0, "auto_effects", "FogOwner_LoadScalar7C_X87", GAME_MEMBER(FogOwner_LoadScalar7C_X87)},
+    {0xB84D00, "auto_effects", "SystemFogOwner_SetScalar68", GAME_MEMBER(SystemFogOwner_SetScalar68)},
+    {0xB84D10, "auto_effects", "SystemFogOwner_SetScalar6C", GAME_MEMBER(SystemFogOwner_SetScalar6C)},
+    {0xB84D20, "auto_effects", "SystemFogOwner_SetScalar70", GAME_MEMBER(SystemFogOwner_SetScalar70)},
+    {0xB84D30, "auto_effects", "SystemFogOwner_SetScalar74", GAME_MEMBER(SystemFogOwner_SetScalar74)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

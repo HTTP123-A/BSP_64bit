@@ -1,0 +1,23 @@
+// xsounda7d560e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xsounda7d560e_calls.h"
+
+namespace game::xsounda7d560e {
+namespace {
+// A7D560
+SoundChannel* SoundChannel_Construct(SoundChannel* self, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    exe::SoundInstance_Construct(self, arg1, arg2, arg3, arg4);
+    self->ended = 0;
+    self->handle = 0;
+    self->silent = 1;
+    self->wasSilent = 1;
+    self->vtable = kTable_SoundChannel;
+    return self;
+}
+
+x32::Rep rows[] = {
+    {0xA7D560, "auto_sound", "SoundChannel_Construct", GAME_MEMBER(SoundChannel_Construct)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

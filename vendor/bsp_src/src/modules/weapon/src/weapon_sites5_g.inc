@@ -1,0 +1,8 @@
+    {228, 0x72ADC0, (void*)weapon32_gun_debug_dump_72adc0, "Gun_DebugDumpFields"},
+    {229, 0x72E6D0, (void*)weapon32_gun_setup_desc_72e6d0, "Gun_SetupFromDescriptor"},
+    {230, 0x72D950, (void*)weapon32_gun_destruct_72d950, "Gun_Destruct"},
+    {231, 0x72F060, (void*)weapon32_gun_load_saved_72f060, "Gun_LoadSavedState"},
+    {232, 0x72C170, (void*)weapon32_gun_compute_aim_72c170, "Gun_ComputeAimForTarget"},
+    {233, 0x7327B0, (void*)weapon32_gunclass_read_lua_7327b0, "GunClass_ReadLuaFields"},
+    {234, 0x7325A0, (void*)weapon32_gunclass_fire_muzzles_7325a0, "GunClass_LoadFireNodeMuzzleOffsets"},
+    {235, 0x7313E0, (void*)weapon32_gunclass_read_bullet_7313e0, "GunClass_ReadBulletLuaFields"},

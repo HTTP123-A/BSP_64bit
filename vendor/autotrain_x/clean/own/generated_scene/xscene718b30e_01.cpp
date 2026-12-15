@@ -1,0 +1,268 @@
+// xscene718b30e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xscene718b30e_calls.h"
+#include "../auto/plain_support.h"
+
+namespace game::xscene718b30e {
+namespace {
+// 718B30
+void GameResourceInstance_Destroy(GameResourceInstance* self) {
+    self->field_0 = kTable_GameResourceInstance;
+    const s32 value_C = self->field_C;
+    if (value_C != 0 && g_E188DC == value_C) exe::ControlledListener_Publish(0);
+    const s32 value_80 = self->field_80;
+    if (value_80 != 0) exe::free(value_80);
+    self->field_80 = 0;
+    self->field_84 = 0;
+    self->field_88 = 0;
+    const s32 value_70 = self->field_70;
+    if (value_70 != 0) exe::free(value_70);
+    self->field_70 = 0;
+    self->field_74 = 0;
+    self->field_78 = 0;
+    const s32 value_60 = self->field_60;
+    if (value_60 != 0) exe::free(value_60);
+    self->field_60 = 0;
+    self->field_64 = 0;
+    self->field_68 = 0;
+    const s32 value_50 = self->field_50;
+    if (value_50 != 0) exe::free(value_50);
+    self->field_50 = 0;
+    self->field_54 = 0;
+    self->field_58 = 0;
+    const s32 value_40 = self->field_40;
+    if (value_40 != 0) exe::free(value_40);
+    self->field_40 = 0;
+    self->field_44 = 0;
+    self->field_48 = 0;
+    exe::ResourceInstance_Destroy(self);
+}
+
+// 718C70
+u8 ModelNoteNameEquals_Predicate(ModelNoteNameEquals* self, Ref<PartNamedRecord>* elementPair) {
+    Object_5 local{};
+    auto* copyLegacyName = exe::PartNamedRecord_CopyLegacyName(*elementPair, &local);
+    const s32 value_14 = self->field_14;
+    auto* object = self->field_18 < 16u ? &self->field_4 : self->field_4.field_0.get();
+    const bool yes = exe::STL_LegacySboString_CompareSubstring(copyLegacyName, 0, copyLegacyName->field_14, object, value_14) == 0;
+    if (local.field_18 >= 16u) exe::free(local.field_4);
+    return yes;
+}
+
+// 718D20
+void function_718D20() {
+    CharacterString characterString{};
+    characterString.field_18 = 15;
+    characterString.field_14 = 0;
+    characterString.field_4 = 0;
+    exe::CharacterString_AssignCounted(&characterString, kText_vector_T_too_long, 18);
+    struct { Logic_error_std part; u8 rest[36]; } logic_error_std_{};
+    Logic_error_std& logic_error_std = logic_error_std_.part;
+    exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
+    logic_error_std.field_0 = kTable_length_error_std;
+    exe::throwException(&logic_error_std, 0xd83f98);
+    return;
+}
+
+// 718D90
+void function_718D90() {
+    CharacterString characterString{};
+    characterString.field_18 = 15;
+    characterString.field_14 = 0;
+    characterString.field_4 = 0;
+    exe::CharacterString_AssignCounted(&characterString, kText_vector_T_too_long, 18);
+    struct { Logic_error_std part; u8 rest[36]; } logic_error_std_{};
+    Logic_error_std& logic_error_std = logic_error_std_.part;
+    exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
+    logic_error_std.field_0 = kTable_length_error_std;
+    exe::throwException(&logic_error_std, 0xd83f98);
+    return;
+}
+
+// 718E00
+void function_718E00() {
+    CharacterString characterString{};
+    characterString.field_18 = 15;
+    characterString.field_14 = 0;
+    characterString.field_4 = 0;
+    exe::CharacterString_AssignCounted(&characterString, kText_vector_T_too_long, 18);
+    struct { Logic_error_std part; u8 rest[36]; } logic_error_std_{};
+    Logic_error_std& logic_error_std = logic_error_std_.part;
+    exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
+    logic_error_std.field_0 = kTable_length_error_std;
+    exe::throwException(&logic_error_std, 0xd83f98);
+    return;
+}
+
+// 718E70
+void function_718E70() {
+    CharacterString characterString{};
+    characterString.field_18 = 15;
+    characterString.field_14 = 0;
+    characterString.field_4 = 0;
+    exe::CharacterString_AssignCounted(&characterString, kText_vector_T_too_long, 18);
+    struct { Logic_error_std part; u8 rest[36]; } logic_error_std_{};
+    Logic_error_std& logic_error_std = logic_error_std_.part;
+    exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
+    logic_error_std.field_0 = kTable_length_error_std;
+    exe::throwException(&logic_error_std, 0xd83f98);
+    return;
+}
+
+// 718EE0
+void function_718EE0() {
+    CharacterString characterString{};
+    characterString.field_18 = 15;
+    characterString.field_14 = 0;
+    characterString.field_4 = 0;
+    exe::CharacterString_AssignCounted(&characterString, kText_vector_T_too_long, 18);
+    struct { Logic_error_std part; u8 rest[36]; } logic_error_std_{};
+    Logic_error_std& logic_error_std = logic_error_std_.part;
+    exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
+    logic_error_std.field_0 = kTable_length_error_std;
+    exe::throwException(&logic_error_std, 0xd83f98);
+    return;
+}
+
+// 718F50
+// to be polished: plain form, because: plain form asked for
+void enter_718F50(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &esi = c.esi, &edi = c.edi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
+    u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
+    u32 &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28);
+    word4 = 0xFFFFFFFFu;
+    word8 = 0xC84D48u;
+    eax = memory<u32>(x32::g_fs);
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word18 = ebx;
+    word1C = edi;
+    eax = entry - 0x14;
+    word20 = eax;
+    edi = edx;
+    ebx = ecx;
+    enter(c, entry - 0x20, 0xBEA010u, 0x718F78u);  // StructuredNodeHandle_ReadString
+    eax = memory<u32>(eax + 4);
+    { const u32 result = u32(eax); zero = result == 0; }
+    word4 = 0;
+    edx = eax;
+    if (!zero) goto at718F8E;
+    edx = 0xE19B94u;
+at718F8E:
+    eax = edx;
+    word20 = esi;
+    esi = eax + 1;
+at718F94:
+    setLow(ecx, memory<u8>(eax));
+    eax += 1;
+    if (u8(ecx) != 0) goto at718F94;
+    eax -= esi;
+    word24 = eax;
+    word28 = edx;
+    ecx = edi;
+    enter(c, entry - 0x28, 0x408720u, 0x718FA8u);  // CharacterString_AssignCounted
+    eax = word10;
+    { const u32 result = u32(eax); zero = result == 0; }
+    word4 = 0xFFFFFFFFu;
+    esi = word20;
+    if (zero) goto at718FD0;
+    ecx = word14;
+    word20 = 1;
+    ecx += 1;
+    word24 = ecx;
+    word28 = eax;
+    enter(c, entry - 0x28, 0x419CC0u, 0x718FC9u);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x28, 0xBD1510u, 0x718FD0u);  // SizedStoragePool_ReturnBlock
+at718FD0:
+    ecx = wordC;
+    edi = word1C;
+    eax = ebx;
+    ebx = word18;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 4; return;
+}
+
+// 719240
+ResourceItem* ZoneDescResourceParser_CreateItem(s32 arg1) {
+    auto* allocate2 = as<ResourceItem>(allocate(64u));
+    if (!allocate2) {
+        allocate2 = nullptr;
+    }
+    else {
+        exe::ResourceItem_ConstructReferenceBase(allocate2);
+        allocate2->table = kTable_ResourceItemZoneDesc;
+        allocate2->field_30 = 15;
+        allocate2->field_2C = 0;
+        allocate2->field_1C = 0;
+    }
+    exe::ZoneDescResourceParser_ReadItem(allocate2, arg1);
+    return allocate2;
+}
+
+// 719E50
+void function_719E50() {
+    CharacterString characterString{};
+    characterString.field_18 = 15;
+    characterString.field_14 = 0;
+    characterString.field_4 = 0;
+    exe::CharacterString_AssignCounted(&characterString, kText_vector_T_too_long, 18);
+    struct { Logic_error_std part; u8 rest[36]; } logic_error_std_{};
+    Logic_error_std& logic_error_std = logic_error_std_.part;
+    exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
+    logic_error_std.field_0 = kTable_length_error_std;
+    exe::throwException(&logic_error_std, 0xd83f98);
+    return;
+}
+
+// 719EC0
+void function_719EC0() {
+    CharacterString characterString{};
+    characterString.field_18 = 15;
+    characterString.field_14 = 0;
+    characterString.field_4 = 0;
+    exe::CharacterString_AssignCounted(&characterString, kText_vector_T_too_long, 18);
+    struct { Logic_error_std part; u8 rest[36]; } logic_error_std_{};
+    Logic_error_std& logic_error_std = logic_error_std_.part;
+    exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
+    logic_error_std.field_0 = kTable_length_error_std;
+    exe::throwException(&logic_error_std, 0xd83f98);
+    return;
+}
+
+// 719F30
+void function_719F30() {
+    CharacterString characterString{};
+    characterString.field_18 = 15;
+    characterString.field_14 = 0;
+    characterString.field_4 = 0;
+    exe::CharacterString_AssignCounted(&characterString, kText_vector_T_too_long, 18);
+    struct { Logic_error_std part; u8 rest[36]; } logic_error_std_{};
+    Logic_error_std& logic_error_std = logic_error_std_.part;
+    exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
+    logic_error_std.field_0 = kTable_length_error_std;
+    exe::throwException(&logic_error_std, 0xd83f98);
+    return;
+}
+
+x32::Rep rows[] = {
+    {0x718B30, "auto_scene", "GameResourceInstance_Destroy", GAME_MEMBER(GameResourceInstance_Destroy)},
+    {0x718C70, "auto_scene", "ModelNoteNameEquals_Predicate", GAME_MEMBER(ModelNoteNameEquals_Predicate)},
+    {0x718D20, "auto_scene", "function_718D20", GAME_STDCALL(function_718D20)},
+    {0x718D90, "auto_scene", "function_718D90", GAME_STDCALL(function_718D90)},
+    {0x718E00, "auto_scene", "function_718E00", GAME_STDCALL(function_718E00)},
+    {0x718E70, "auto_scene", "function_718E70", GAME_STDCALL(function_718E70)},
+    {0x718EE0, "auto_scene", "function_718EE0", GAME_STDCALL(function_718EE0)},
+    {0x718F50, "auto_scene", "StructuredNode_ReadCharacterString", enter_718F50},
+    {0x719240, "auto_scene", "ZoneDescResourceParser_CreateItem", GAME_STDCALL(ZoneDescResourceParser_CreateItem)},
+    {0x719E50, "auto_scene", "function_719E50", GAME_STDCALL(function_719E50)},
+    {0x719EC0, "auto_scene", "function_719EC0", GAME_STDCALL(function_719EC0)},
+    {0x719F30, "auto_scene", "function_719F30", GAME_STDCALL(function_719F30)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

@@ -142,7 +142,7 @@ from what; `out\stamps\built` = the commit). At the end it runs `tools\build\ass
 ## Logs
 | Where | What |
 |---|---|
-| `out\game\logs\guest64.log` | the game's log of the last run (`*.truoc`: the run before) |
+| `out\game\logs\guest64.log` | the game's log of the last run (`*.previous`: the run before) |
 | `out\game\logs\out.txt`, `engine.log` | console output and engine messages |
 | `out\game\logs\start.txt` | what the launcher found wrong when `box=0` in `boot.ini` |
 | `out\game\bin\bsp_r4lib.log` | the Direct3D 11 renderer |

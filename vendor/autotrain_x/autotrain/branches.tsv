@@ -1,0 +1,19 @@
+# branch	what	order: from top to bottom. A line with "-" in front is never taken. Branches that are not named here are reported, not taken.
+# the hand-made train: its answers to conflicts come first
+train3	merged by a0f46
+jobs	several cores for draws (a0f46); brings render_thread with it; all keys off
+lane_physics_shared	shared types, physics
+ai_clean	AI
+script	script functions
+mission_clean	mission, save
+scene	scene tree
+weapons	weapons
+planes	planes
+ships	ships
+game_render	render, ocean
+render_thread	lean renderer (released by the coordinator 14.12 23:45); less_draws and the filter of unchanged sets off
+effects_camera	effects, camera
+-effects_clean	effects (older branch, all in train3)
+menu	menu
+-autocpp*	output of the generator: goes in when the coordinator says so
+autotrain	this tool

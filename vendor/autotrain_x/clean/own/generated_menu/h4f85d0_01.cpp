@@ -1,0 +1,24 @@
+// by hand: fix_menu, 15.12.2026; the judge: proven
+#include "h4f85d0_calls.h"
+
+namespace game::h4f85d0 {
+namespace {
+// 4F85D0
+void FrontEndScreens_SetLevel2Set(s32) {                                  // a list of screens, closed by 0
+    Vector<s32> screens{};
+    for (const s32* screen = &argumentObject<s32>(1); *screen != 0; ++screen) {
+        const s32 added = *screen;
+        exe::function_4F8480(&screens, &added);
+    }
+    g_E18CDC = 1;
+    exe::function_4F81D0(0xE18D08u, &screens);
+    exe::FrontEndScreens_RecomputeRequests();
+    if (screens.first) exe::free(screens.first);
+}
+
+x32::Rep rows[] = {
+    {0x4F85D0, "auto_menu", "FrontEndScreens_SetLevel2Set", GAME_CDECL(FrontEndScreens_SetLevel2Set)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

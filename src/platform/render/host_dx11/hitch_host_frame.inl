@@ -14,7 +14,7 @@ static void readIni(const std::string& ini) {
     g_hitchMs = (int)GetPrivateProfileIntA("hitch", "hitch_ms", 50, ini.c_str());
     g_maxLines = (int)GetPrivateProfileIntA("hitch", "host_lines", 400, ini.c_str());
     g_prewarmOn = (int)GetPrivateProfileIntA("hitch", "host_prewarm", 0, ini.c_str());
-    Log("hitch: host lines for frames >= %d ms (max %d), shader prewarm %s (CHUA THU)", g_hitchMs, g_maxLines, g_prewarmOn ? "on" : "off");
+    Log("hitch: host lines for frames >= %d ms (max %d), shader prewarm %s (untested)", g_hitchMs, g_maxLines, g_prewarmOn ? "on" : "off");
 }
 // goi tu ftime::tick() voi ms cua khung vua xong
 static void onFrame(float ms) {

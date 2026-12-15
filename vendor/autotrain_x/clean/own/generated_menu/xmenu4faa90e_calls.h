@@ -1,0 +1,21 @@
+// xmenu4faa90e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#pragma once
+#include "xmenu4faa90e_types.h"
+
+namespace game::xmenu4faa90e {
+inline s32& g_E188A8 = global<s32>(0xE188A8);
+inline Ref<Object_18>& g_E198AC = global<Ref<Object_18>>(0xE198AC);
+namespace exe {
+inline s32 function_A9CA00(Word self) { return call<s32>(0xA9CA00, self); }
+inline s32 GUI_SetStateTextureAndUV(Word self, Word a1, Word a2, Word a3) { return call<s32>(0xAB2690, self, {a1, a2, a3}); }
+inline s32 stricmp(Word a1, Word a2) { return call<s32>(0xBF7FBF, 0, {a1, a2}); }
+inline s32 function_BF8417(Word a1) { return call<s32>(0xBF8417, 0, {a1}); }
+inline s32 TacticalLibraryScreen_ResetOrderState(Word self) { return call<s32>(0x4F8FA0, self); }
+inline u32 function_4F92E0(Word self) { return call<u32>(0x4F92E0, self); }
+inline s32 Session_SendPlayerUnlockUnit(Word self, Word a1, Word a2) { return call<s32>(0x4FADC0, self, {a1, a2}); }
+inline Object_10* TacticalLibrary_FindEntryById(Word self, Word a1) { return call<Object_10*>(0x4FB090, self, {a1}); }
+inline Object_16* TacticalLibrary_FindEntryByName(Word self, Word a1) { return call<Object_16*>(0x4FBF70, self, {a1}); }
+inline bool Profile_IsUnlockSatisfied(Word self, Word a1) { return call<bool>(0x7FC4C0, self, {a1}); }
+}
+}

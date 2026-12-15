@@ -1,0 +1,4 @@
+#!/bin/bash
+# run3.sh ROUNDS "SINGLE ADDRESSES" : builds and runs the test of the script functions in three parts at the same time; results in lb.txt
+S=$(dirname "$0"); LIMIT=${LIMIT:-170} ERR=20 bash $S/lin.sh "orders planes ships units bases world placing mission camera scoring objectives devices screens setup spawning" "script_bindings_test" "find t -newer new -o -true | head -0; for p in 0 1 2; do PART=\$p/3 ROUNDS=$1 SEED=${SEED:-1} setarch -R timeout 80 ./t bindings > b\$p.txt 2>&1 & done; wait; cat b0.txt b1.txt b2.txt; for f in $2; do TRACE=$TRACE EACH=1 ONLY=\$f setarch -R timeout 20 ./t bindings | grep '^count\\|^NOC\|^DIFF\|^equal\|^KNOWN' | sed 's/^/ONE /'; done" > $S/lb.txt 2>&1
+if grep -q "BUILD FAILED" $S/lb.txt; then head -12 $S/lb.txt; else grep -v "^equal\|0 tests" $S/lb.txt | cut -c1-600; fi

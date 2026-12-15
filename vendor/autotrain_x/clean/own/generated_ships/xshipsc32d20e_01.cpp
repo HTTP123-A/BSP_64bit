@@ -1,0 +1,32 @@
+// xshipsc32d20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xshipsc32d20e_calls.h"
+
+namespace game::xshipsc32d20e {
+namespace {
+// C32D20
+s32 DYN_ConvexHull_VertexCount(DYN* self) {
+    return self->field_0->field_4;
+}
+
+// C357B0
+void function_C357B0(Object_3* self, Object_4* object) {
+    self->field_58 = object->field_0;
+    self->field_5C = object->field_4;
+    self->field_60 = object->field_8;
+    callVirtual(self, 0);
+}
+
+// C357D0
+s32 function_C357D0(s32 value) {
+    return value + 88;
+}
+
+x32::Rep rows[] = {
+    {0xC32D20, "auto_ships", "DYN_ConvexHull_VertexCount", GAME_MEMBER(DYN_ConvexHull_VertexCount)},
+    {0xC357B0, "auto_ships", "function_C357B0", GAME_MEMBER(function_C357B0)},
+    {0xC357D0, "auto_ships", "function_C357D0", GAME_MEMBER(function_C357D0)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

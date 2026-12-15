@@ -1,0 +1,5 @@
+# files in which every function named by void_eax2.py stays off, also without a certain reader (coordinator, 14.12): their writer has not looked at the list yet
+clean/own/effects/particle_states.cpp
+clean/own/effects/particle_text.cpp
+clean/own/effects/particle_tracers.cpp
+clean/own/effects/water_drops.cpp

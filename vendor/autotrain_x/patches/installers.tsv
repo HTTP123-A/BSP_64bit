@@ -1,0 +1,144 @@
+# every installer that dll/main.cpp calls (BSP_Source/src/dll/main.cpp). gen_patches.py --check fails when main.cpp calls one that is not here, or when one marked off is switched on.
+# installer	class	note
+leaves::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+allochook::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+luasys_exe::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+subai::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+coord::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+gunbot::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+actuator::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+sensor::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+a4s2rep::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+camshadow::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+vfshook::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+mmodload::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+fxshadow::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+fxcam64::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+luabindhot::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+luabinding::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+animdrive::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+anim64::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+ballistic::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+b8port::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+weaponport::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+slodport::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+camport::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+rendercore::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+vfsaport::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+aupport::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+appcport::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+wgeoport::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+aiplanner::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+physport::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+phylift::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+mgport::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+mrport::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+pcoreport::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+scdport::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+scdlift::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+ueport::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+effectport::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+modelanim::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+botaiport::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+dynphysport::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+netlift::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+renderrest::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+verified_lifts::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+restlift3::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+restlift::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+aclift::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+fulift::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+uimenu::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+lualiftport::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+a3tasks::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+missionreplace::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+vdclass::InstallReplace	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+dmgq::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+shipdrive::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+ocean::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+frame64::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+fast_scene::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+gwport::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+fast_lists::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+last46::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+last3::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+fastleaves::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+dcallinst::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+fastguns::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+framecost::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+planelaw::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+small_calls::Install	same	C++ version of exe functions with the same result (bit proof of its own module); the translated original runs
+dyn64::Install	speed	faster but not bit equal to the exe; the translated original is the reference
+flightfast::Install	speed	faster but not bit equal to the exe; the translated original is the reference
+entry::Attach	bridge	connection of the 32-bit game to BSP.exe; one program needs none
+entrypad::Install	bridge	connection of the 32-bit game to BSP.exe; one program needs none
+world::reader::AttachEarly	bridge	connection of the 32-bit game to BSP.exe; one program needs none
+world::Attach	bridge	connection of the 32-bit game to BSP.exe; one program needs none
+wshots::Attach	bridge	connection of the 32-bit game to BSP.exe; one program needs none
+wmotion::Attach	bridge	connection of the 32-bit game to BSP.exe; one program needs none
+ai64::Install	bridge	connection of the 32-bit game to BSP.exe; one program needs none
+entry::InstallDriven	bridge	connection of the 32-bit game to BSP.exe; one program needs none
+fpk::Install	bridge	connection of the 32-bit game to BSP.exe; one program needs none
+r4shadow::Install	bridge	connection of the 32-bit game to BSP.exe; one program needs none
+savefiles::Install	bridge	connection of the 32-bit game to BSP.exe; one program needs none
+r4null::InstallCrashLog	diag	only measures or logs
+liftlab::Load	diag	only measures or logs
+crtparam::Install	diag	only measures or logs
+ckpt::Install	diag	only measures or logs
+argchk::Install	diag	only measures or logs
+heapcheck::Install	diag	only measures or logs
+hitch::Install	diag	only measures or logs
+gw::spf::Install	diag	only measures or logs
+d3dcensus::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+sampler::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+wingsweep::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+speed::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+bspauto::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+shipstuck::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+subpd::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+loadcache::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+binkdiag::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+ailand::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+arrestor::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+dyncap::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+a4s2cap::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+vfs64::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+flight::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+b3::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+objtab::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+lockitprobe::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+rendermisc::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+loadprof::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+missionload::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+vdclass::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+remote64::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+frameshadow::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+framereplace::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+manyloops::InstallTickWalk	off	off in the shipped settings (config/game/bsp_ultra.ini)
+many_loops::InstallHudSupportWalk	off	off in the shipped settings (config/game/bsp_ultra.ini)
+viewcull::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+shiplaw::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+dyngjk::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+camera64::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+aiclean::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+geom2inst::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+guicpp::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+effectcpp::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+animcpp::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+luacpp::Install	off	off in the shipped settings (config/game/bsp_ultra.ini)
+listenerfix::Install	change	image:listener
+exitfix::Install	change	image:exitfix
+jetland::Install	change	image:jetland
+scalecb::Install	change	image:scale_offset,scale_zoom
+fadewatch::Install	change	image:fade
+fxguard::Install	change	image:fx_guard,flame,engine_fx
+safepos::Install	change	image:safepos
+guns::Install	change	image:recoil
+wpn::Install	change	file:WPNCYCLE6 + AAMAIM do the same in the exe file
+luab::Install	change	image:sandbox (the table Ultra: row of its own)
+msl::Install	change	row:ULTRA
+d3dxhandles::Install	change	row:D3DXHANDLES
+docspath::Install	change	row:DOCS
+luaunwind::Install	change	row:UNWIND
+mouseclip::Install	change	row:MOUSE
+shipphys::Install	change	row:HEEL2

@@ -1,0 +1,10 @@
+#pragma once
+#include "h6d4210_types.h"
+
+namespace game::h6d4210 {
+
+namespace exe {
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
+inline Object_2* VehicleClass_GetOrCreate(Word self, Word edx_, Word ebx_) { return callWith<Object_2*>(0x964790, {{&Cpu::ecx, self}, {&Cpu::edx, edx_}, {&Cpu::ebx, ebx_}}, {}); }
+}
+}

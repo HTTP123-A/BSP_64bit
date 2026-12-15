@@ -462,6 +462,6 @@ void Install() {
     ultra::CompRegister("coord", g_replace ? "replace" : "shadow", &Comp);
     Log("coord: AI coordinator shadow: %d/8 call sites hooked, tick %s (core coord_core)", n, tick ? "hooked" : "OFF");
     if (g_replace)
-        Log("coord: AI coordinator replace on (engage, attack order, party gate %d/4 sites), check_every %ld (CHUA THU)", ng, g_checkEvery);
+        Log("coord: AI coordinator replace on (engage, attack order, party gate %d/4 sites), check_every %ld (untested)", ng, g_checkEvery);
 }
 }  // namespace ultra::coord

@@ -1,0 +1,19 @@
+// xscript780d10e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xscript780d10e_calls.h"
+
+namespace game::xscript780d10e {
+namespace {
+// 780D10
+s32 TMPL_LuaVariantPair_CopyConstruct(s32 value, s32 arg1) {
+    exe::lua_key_copy(value, arg1);
+    exe::variant_copy_construct(value + 16, arg1 + 16);
+    return value;
+}
+
+x32::Rep rows[] = {
+    {0x780D10, "auto_script", "TMPL_LuaVariantPair_CopyConstruct", GAME_MEMBER(TMPL_LuaVariantPair_CopyConstruct)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

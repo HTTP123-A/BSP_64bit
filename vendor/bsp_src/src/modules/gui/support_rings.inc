@@ -1,0 +1,7 @@
+GUI_ROW(0x6605C0, "ui_menu", pruneSlots, "BSP_HudSupportManager_PruneLargeSlots", void)
+GUI_ROW(0x660B10, "ui_menu", beginCatalogTurn, "BSP_HudSupportManagerScreen_BeginScrollForward", void)
+GUI_ROW(0x661B50, "ui_menu", stepSlotRing, "BSP_HudSupportManager_StepSlotRingScroll", void)
+GUI_ROW(0x668D40, "ui_menu", stepCatalogRing, "BSP_HudSupportManager_StepCatalogRingScroll", void)
+GUI_ROW(0x66A130, "rest_lift2", buildEntries, "BSP_HudSupportManagerScreen_BuildEntries", eax)
+GUI_ROW(0x66A8A0, "rest_lift2", rebuildLists, "BSP_HudSupportManager_RebuildLists", void)
+GUI_ROW(0x66D020, "ui_menu", refreshSelection, "BSP_HudSupportManagerScreen_RefreshSelection", void)

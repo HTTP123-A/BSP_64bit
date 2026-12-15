@@ -1,0 +1,15 @@
+// xscript884ef0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#pragma once
+#include "xscript884ef0e_types.h"
+
+namespace game::xscript884ef0e {
+inline Ref<Object_8>& g_109CEEC = global<Ref<Object_8>>(0x109CEEC);
+namespace exe {
+inline s32 operator_new(Word a1) { return call<s32>(0xBF55BE, 0, {a1}); }
+inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 NativeString_FromInt(Word self, Word a1) { return call<s32>(0x4260B0, self, {a1}); }
+inline s32 LuaMachine_RunChunk(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<s32>(0x6B89F0, self, {a1, a2, a3, a4, a5, a6}); }
+}
+}

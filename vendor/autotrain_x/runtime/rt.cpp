@@ -1,0 +1,135 @@
+// rt.cpp - address table, calls, import registry, objects, log and stop.
+#include "guest.h"
+#include "quit.h"
+#define NOMINMAX
+#include <windows.h>
+#include <dbghelp.h>
+#include <cstdarg>
+#include <cstdio>
+#include <map>
+#include <mutex>
+#include <string>
+#include <vector>
+namespace x32 {
+__declspec(thread) u32 g_fs = 0;
+extern const Entry exe_table[], more_table[]; extern const u32 exe_table_n, more_table_n;   // game_core: all functions; the few a run asked for (lifter/gen_more.py)
+void (*g_ext)(Cpu&, u32) = nullptr;
+static const u32 T0 = 0x401000, T1 = 0xCE3000, STUBN = 0x10000;   // .text; guest function pointers of host code (no access: data reads fault)
+static std::map<u32, Fn> g_far;                                       // functions of .ultra / .ultra2 (our own patches)
+static u32 STUB0;                                                     // address range of the host function pointers, set by the first host_fn
+static Fn* g_dir;                                                    // [va - T0]: sparse
+static std::vector<std::pair<std::string, Fn>> g_host;               // [k] at STUB0 + 8 * k
+static std::map<std::string, u32> g_imp;                             // "dll!name" -> guest pointer
+static std::recursive_mutex g_mx;
+static FILE* g_log; static LARGE_INTEGER g_t0, g_tf;
+static void lower(std::string& s) { for (char& ch : s) ch = (char)tolower((u8)ch); if (s.size() > 4 && s.ends_with(".dll")) s.resize(s.size() - 4); }
+
+void glog(const char* fmt, ...) {
+    char b[4096]; va_list a; va_start(a, fmt); vsnprintf(b, sizeof b, fmt, a); va_end(a);
+    LARGE_INTEGER t; QueryPerformanceCounter(&t); std::lock_guard l(g_mx);
+    if (!g_log) { g_log = _fsopen("guest64.log", "w", 0x20); QueryPerformanceFrequency(&g_tf); g_t0 = t; }
+    for (FILE* f : {g_log, stdout}) if (f) { fprintf(f, "[%9.3f t%lu] %s\n", double(t.QuadPart - g_t0.QuadPart) / g_tf.QuadPart, GetCurrentThreadId(), b); fflush(f); }
+}
+void (*g_stop_note)(void** pc, u32 n) = nullptr;                          // clean/replace.cpp: names our own functions on the host stack
+static bool text(u32 v) { return v - T0 < 0x8E1000u; }
+static bool readable(u32 a) { MEMORY_BASIC_INFORMATION m; return VirtualQuery(gp(a), &m, sizeof m) && m.State == MEM_COMMIT && !(m.Protect & (PAGE_NOACCESS | PAGE_GUARD)); }
+[[noreturn]] void gstop(Cpu* c, const char* fmt, ...) {
+    char b[2048]; va_list a; va_start(a, fmt); vsnprintf(b, sizeof b, fmt, a); va_end(a); glog("STOP: %s", b);
+    if (c) {
+        glog("  eax %08X ecx %08X edx %08X ebx %08X esp %08X ebp %08X esi %08X edi %08X cw %04X", c->eax, c->ecx, c->edx, c->ebx, c->esp, c->ebp, c->esi, c->edi, c->cw);
+        std::string s; char n[16]; u32 k = 0;
+        for (u32 p = c->esp; k < 24 && p - c->esp < 0x2000; p += 4) { if (!(p & 0xFFF) || p == c->esp) if (!readable(p)) break; const u32 v = m32(p);
+            if (text(v) && (m8(v - 5) == 0xE8 || m8(v - 2) == 0xFF || m8(v - 3) == 0xFF || m8(v - 6) == 0xFF)) { snprintf(n, sizeof n, " %06X", v); s += n; ++k; } }
+        glog("  guest return addresses:%s", s.c_str());
+    }
+    void* st[40]; const u32 n = CaptureStackBackTrace(1, 40, st, nullptr); std::string s; char q[300];   // names need guest64.pdb next to the program
+    const HANDLE pr = GetCurrentProcess(); SymInitialize(pr, nullptr, TRUE);
+    for (u32 i = 0; i < n; ++i) { alignas(8) char sb[sizeof(SYMBOL_INFO) + 200] = {}; auto* y = (SYMBOL_INFO*)sb; y->SizeOfStruct = sizeof(SYMBOL_INFO); y->MaxNameLen = 199; DWORD64 d; if (SymFromAddr(pr, (DWORD64)st[i], &d, y)) { snprintf(q, sizeof q, " %s", y->Name); s += q; } }
+    glog("  host:%s", s.c_str()); if (g_stop_note) g_stop_note(st, n); quit_all(3, "STOP");
+}
+void trap(Cpu& c, u32 va) { gstop(&c, "instruction without translation at %08X", va); }
+
+u32 host_fn(const char* name, Fn fn) {
+    std::lock_guard l(g_mx); if (g_host.empty()) { g_host.reserve(STUBN / 8); STUB0 = gpages(STUBN, 0, false, PAGE_NOACCESS); }
+    if (g_host.size() >= STUBN / 8) gstop(cur(), "host function table full");
+    g_host.emplace_back(name, fn); return STUB0 + 8 * u32(g_host.size() - 1);
+}
+static const Entry* entry_of(u32 va) { for (u32 i = 0; i < more_table_n; ++i) if (more_table[i].va == va) return &more_table[i]; u32 lo = 0, hi = exe_table_n; while (lo < hi) { const u32 m = (lo + hi) / 2; if (exe_table[m].va < va) lo = m + 1; else hi = m; } return lo < exe_table_n && exe_table[lo].va == va ? &exe_table[lo] : nullptr; }
+Fn core_fn(u32 va) { const Entry* e = entry_of(va); return e ? e->fn : nullptr; }
+bool set_fn(u32 va, Fn fn, const char* who) {
+    static std::map<u32, std::string> own; std::lock_guard l(g_mx);
+    const Entry* e = entry_of(va); if (!e) gstop(nullptr, "set_fn %08X: no such function", va);
+    if (own.count(va)) { glog("set_fn %08X by %s refused: belongs to %s", va, who, own[va].c_str()); return false; }
+    own[va] = who; *e->slot = fn; if (va < T1) g_dir[va - T0] = fn; else g_far[va] = fn; return true;
+}
+Fn wrap_fn(u32 va, Fn fn) { const Entry* e = entry_of(va); if (!e) return nullptr; const Fn old = *e->slot; *e->slot = fn; if (va < T1) g_dir[va - T0] = fn; else g_far[va] = fn; return old; }   // for measuring (clean/time_calls.cpp): goes round whatever runs now
+Fn find(u32 va) { if (va - T0 < T1 - T0) return g_dir[va - T0]; if (va - T1 < 0x1261000u - T1) { auto i = g_far.find(va); return i == g_far.end() ? nullptr : i->second; } const u32 k = (va - STUB0) / 8; return va - STUB0 < STUBN && k < g_host.size() ? g_host[k].second : nullptr; }
+static const Landing* landing(u32 va);
+void call(Cpu& c, u32 va) {
+    if (va - T0 < T1 - T0) { if (Fn f = g_dir[va - T0]) { f(c); return; } }
+    else if (Fn f = find(va)) { f(c); return; }
+    if (landing(va)) resume_at(c, va);                               // CRT code jumping back into a function (longjmp, catch, __except)
+    gstop(&c, "call of %08X: no C++ there", va);
+}
+u32 gcall(Cpu& c, u32 va, std::initializer_list<u32> st, u32 ecx, u32 edx) {
+    const Cpu old = c; u32 sp = (c.esp - 4 * (u32)st.size() - 64) & ~15u; sp -= 4; u32 k = sp + 4; m32(sp) = 0x0000C0DEu; for (u32 v : st) { m32(k) = v; k += 4; }
+    c.esp = sp; c.ecx = ecx; c.edx = edx; call(c, va); const u32 r = c.eax, d = c.edx;
+    if (c.esp != sp + 4 && c.esp != sp + 4 + 4 * st.size()) gstop(&c, "callback %08X left esp %08X, expected %08X", va, c.esp, sp + 4);
+    const u16 cw = c.cw; c = old; c.cw = cw; c.edx = d; return r;
+}
+volatile u64 g_vtime;
+// ---- imports
+static Imp* g_list;
+Imp::Imp(const char* d, const char* n, void (*f)(Cpu&)) : dll(d), name(n), fn(f), next(g_list) { g_list = this; }
+static void imports_load() { for (Imp* i = g_list; i; i = i->next) { std::string k = std::string(i->dll) + "!" + i->name; lower(k); if (g_imp.count(k)) gstop(nullptr, "two shims for %s", k.c_str()); g_imp[k] = host_fn(_strdup(k.c_str()), i->fn); } }
+static std::string key(const char* dll, const char* name) { std::string d = dll; lower(d); if (size_t q = d.find_last_of("\\/"); q != d.npos) d.erase(0, q + 1); for (char& ch : d) if (ch == '.') ch = '_'; std::string k = d + "!" + name; lower(k); return k; }
+u32 import_address(const char* dll, const char* name) { std::lock_guard l(g_mx); auto i = g_imp.find(key(dll, name)); if (i != g_imp.end()) return i->second; glog("GetProcAddress %s!%s: not there", dll, name); return 0; }
+static void missing(Cpu& c);                                         // a called import nobody wrote
+static std::map<u32, std::string> g_missing;
+static void missing(Cpu& c) { gstop(&c, "import without shim, called from %08X (name: see the lines 'import open' and [iat])", m32(c.esp)); }
+template <u32 N> struct Miss { static std::string name; static void f(Cpu& c) { gstop(&c, "import without shim: %s, called from %08X", name.c_str(), m32(c.esp)); } };
+template <u32 N> std::string Miss<N>::name;
+template <u32... I> static u32 miss(u32 k, const std::string& s, std::integer_sequence<u32, I...>) { static Fn const t[] = {Miss<I>::f...}; static std::string* const q[] = {&Miss<I>::name...}; if (k >= sizeof...(I)) return host_fn("missing", missing); *q[k] = s; return host_fn(_strdup(s.c_str()), t[k]); }
+void bind_imports() {
+    imports_load(); const u32 h = 0x400000 + m32(0x40003C); u32 ok = 0, open = 0; std::string first;
+    for (u32 o = 0x400000 + m32(h + 24 + 104); m32(o + 12); o += 20) { const char* dll = gp<char>(0x400000 + m32(o + 12));
+        for (u32 k = 0;; ++k) { const u32 th = m32(0x400000 + (m32(o) ? m32(o) : m32(o + 16)) + 4 * k); if (!th) break;
+            const std::string n = th >> 31 ? "#" + std::to_string(th & 0xFFFF) : std::string(gp<char>(0x400002 + th)), q = key(dll, n.c_str()); auto i = g_imp.find(q);
+            m32(0x400000 + m32(o + 16) + 4 * k) = i != g_imp.end() ? (++ok, i->second) : miss(open++, q, std::make_integer_sequence<u32, 450>{}); } }
+    glog("imports: %u with a shim, %u open", ok, open);
+}
+// ---- 64-bit objects behind guest tokens
+struct Obj { std::string type; void* p; }; static std::vector<Obj> g_obj;
+u32 obj_new(const char* type, void* p) { std::lock_guard l(g_mx); for (u32 i = 0; i < g_obj.size(); ++i) if (!g_obj[i].p) { g_obj[i] = {type, p}; return 0xE0000000u + i; } g_obj.push_back({type, p}); return 0xE0000000u + (u32)g_obj.size() - 1; }
+void* obj_get(u32 t, const char* type) { std::lock_guard l(g_mx); const u32 i = t - 0xE0000000u; return i < g_obj.size() && g_obj[i].type == type ? g_obj[i].p : nullptr; }
+void obj_del(u32 t) { std::lock_guard l(g_mx); const u32 i = t - 0xE0000000u; if (i < g_obj.size()) g_obj[i] = {"", nullptr}; }
+void set_err(u32 e) { m32(g_fs + 0x34) = e; } u32 get_err() { return m32(g_fs + 0x34); }
+
+// ---- landing in the middle of a function
+static const Landing* landing(u32 va);
+[[noreturn]] void resume_at(Cpu& c, u32 va) { const Landing* l = landing(va); if (!l) gstop(&c, "%08X is no landing point", va); throw Resume{va, l->owner, l->by_ebp ? c.ebp : c.esp}; }
+static const Landing* landing(u32 va) { u32 lo = 0, hi = landing_table_n; while (lo < hi) { const u32 m = (lo + hi) / 2; if (landing_table[m].va < va) lo = m + 1; else hi = m; } return lo < landing_table_n && landing_table[lo].va == va ? &landing_table[lo] : nullptr; }
+void run_resume(Cpu& c, u32 owner, void (*body)(Cpu&, u32)) {
+    const u32 esp0 = c.esp; u32 va = 0;
+    for (;;) try { body(c, va); return; }
+        catch (const Resume& r) { if (r.owner != owner || r.frame > esp0) throw; va = r.va; }   // not ours or a frame further out
+}
+// ---- image
+}
+extern "C" x32::u8 guest_space;
+namespace x32 {
+void load_image(const char* path) {
+    const u64 lo = (u64)&guest_space; if (lo > 0x400000 || lo + 0xE80000 < 0x400000 + 0xE70000) gstop(nullptr, "space.asm lies at %llX, not around 0x400000", lo);
+    DWORD old; if (!VirtualProtect(gp(0x400000), 0xE70000, PAGE_READWRITE, &old)) gstop(nullptr, "guest image range: error %lu", GetLastError());
+    FILE* f = _fsopen(path, "rb", 0x40); if (!f) gstop(nullptr, "exe image %s?", path); std::vector<u8> pe; fseek(f, 0, SEEK_END); pe.resize(ftell(f)); rewind(f); fread(pe.data(), 1, pe.size(), f); fclose(f);
+    auto d = [&](u32 o) { return *(u32*)&pe[o]; }; const u32 h = d(60), ns = *(u16*)&pe[h + 6], opt = h + 24, tab = opt + *(u16*)&pe[h + 20];
+    if (d(opt + 28) != 0x400000 || d(opt + 56) > 0xE70000) gstop(nullptr, "unexpected image size %X", d(opt + 56));
+    memcpy(gp(0x400000), pe.data(), d(opt + 60));
+    for (u32 i = 0; i < ns; ++i) { const u32 vs = d(tab + i * 40 + 8), va = d(tab + i * 40 + 12), rs = d(tab + i * 40 + 16), ra = d(tab + i * 40 + 20); const u32 pages = (vs + 0xFFF) & ~0xFFFu; if (rs) memcpy(gp(0x400000 + va), &pe[ra], vs && pages < rs ? pages : rs); }
+    g_dir = (Fn*)VirtualAlloc(nullptr, (T1 - T0) * sizeof(Fn), MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE);
+    for (u32 i = 0; i < exe_table_n; ++i) if (exe_table[i].va < T1) g_dir[exe_table[i].va - T0] = exe_table[i].fn; else g_far[exe_table[i].va] = exe_table[i].fn;
+    for (u32 i = 0; i < more_table_n; ++i) if (more_table[i].va < T1) g_dir[more_table[i].va - T0] = more_table[i].fn; else g_far[more_table[i].va] = more_table[i].fn;
+    for (u32 i = 0; i < landing_table_n; ++i) if (landing_table[i].va < T1) g_dir[landing_table[i].va - T0] = nullptr;   // a landing is never called as a function of its own: call() resumes its owner
+    glog("image %s, entry %08X, %u translated functions", path, 0x400000 + d(opt + 16), exe_table_n);
+}
+}

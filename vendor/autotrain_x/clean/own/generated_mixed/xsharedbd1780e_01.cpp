@@ -1,0 +1,149 @@
+// xsharedbd1780e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xsharedbd1780e_calls.h"
+
+namespace game::xsharedbd1780e {
+namespace {
+// BD1780
+s32 GameAllocator_Allocate(GameAllocator* self, s32 size) {
+    return exe::GameAllocator_AllocateBlock(exe::GameAllocator_GetSingleton(self), size);
+}
+
+// BD17A0
+void GameAllocator_Release(GameAllocator* gameAllocator, s32 arg2) {
+    exe::GameAllocator_ReturnBlock(exe::GameAllocator_GetSingleton(gameAllocator), gameAllocator, arg2);
+}
+
+// BD17C0
+s32 Event_Wait(Event* self) {
+    return call<s32>(imported(kImport_WaitForSingleObject), 0, {self->actualCache, -1});
+}
+
+// BD1840
+Event* function_BD1840(Event* self, u32 arg1) {
+    self->actualBindings = kTable_Event;
+    if (arg1 & 1) exe::free(self);
+    return self;
+}
+
+// BD1910
+s32 Event_Signal(Event* self) {
+    return call<s32>(imported(kImport_SetEvent), 0, {self->actualCache});
+}
+
+// BD1920
+u8 Event_IsSignaled(Event* self) {
+    s32 result = call<s32>(imported(kImport_WaitForSingleObject), 0, {self->actualCache, 0});
+    if (u32(result) > 258u) {
+        if (result != -1) return u8(result);
+        call(imported(kImport_GetLastError), 0);
+    }
+    else if (result != 258) {
+        if (result == 0) return 1;
+        if (result != 128) return u8(result);
+    }
+    result = 0;
+    return u8(result);
+}
+
+// BD1960
+s32 Event_Reset(Event* self) {
+    return call<s32>(imported(kImport_ResetEvent), 0, {self->actualCache});
+}
+
+// BD19B0
+Event* Event_DeletingDestruct(Event* self, u32 arg1) {
+    self->actualBindings = kTable_Event_;
+    call(imported(kImport_CloseHandle), 0, {self->actualCache});
+    self->actualBindings = kTable_Event;
+    if (arg1 & 1) exe::free(self);
+    return self;
+}
+
+// BD2E00
+void RandomState_ConstructDefault(RandomState* self) {
+    self->index = 0;
+    self->guardAllowed = 1;
+    self->guardEnabled = 0;
+    exe::RandomState_Seed(self, 4357);
+}
+
+// BD2E20
+void RandomThreads_Initialize() {
+    g_1090AC0.address = addressOf(exe::CriticalSection_Create());
+    g_1090AC4 = 0;
+    g_1090AC8 = 0;
+    g_1090ACC = 0;
+    g_1090AD0 = 0;
+    g_1090AD4 = 0;
+    g_1090AD8 = 0;
+    g_1090ADC = 0;
+    g_1090AE0 = 0;
+    g_1090AE4 = 0;
+    g_1090AE8 = 0;
+}
+
+// BD2FC0
+s32 RandomThreads_NextU32(RandomThreads* self) {
+    return exe::RandomState_NextU32(exe::RandomThreads_GetState(self));
+}
+
+// BD3050
+void RandomThreads_UnregisterCurrent() {
+    auto* object_4 = g_1090AC0.get();
+    if (object_4) {
+        call(imported(kImport_EnterCriticalSection), 0, {object_4});
+        ++object_4->field_18;
+    }
+    const s32 result = call<s32>(imported(kImport_GetCurrentThreadId), 0);
+    s32 value = 0;
+    bool leave = false;
+    do {
+        if (result == table_1090AC4[value]) {
+            leave = true;
+            break;
+        }
+        ++value;
+    } while (value < 10);
+    if (!leave) {
+        if (!object_4) return;
+    }
+    else {
+        s32 global_1090AEC = g_1090AEC;
+        table_1090AC4[value] = 0;
+        if (value == global_1090AEC - 1 && global_1090AEC >= 1) {
+            Object_6* object = pointer<Object_6>(global_1090AEC * 4 + 0x1090ac0);
+            while (object->field_0 == 0) {
+                --global_1090AEC;
+                --object;
+                if (global_1090AEC < 1) break;
+            }
+            g_1090AEC = global_1090AEC;
+            if (!object_4) return;
+        }
+        else if (!object_4) return;
+    }
+    --object_4->field_18;
+    call(imported(kImport_LeaveCriticalSection), 0, {object_4});
+}
+
+// ---- functions whose arguments come in registers
+void enter_BD1780(Cpu& c) { enterPrivate(c, 0, [&] { return GameAllocator_Allocate(incoming<GameAllocator*>(c.ecx), incomingArgument<s32>(c, 0)); }); }
+
+x32::Rep rows[] = {
+    {0xBD1780, "auto_mixed", "GameAllocator_Allocate", enter_BD1780},
+    {0xBD17A0, "auto_mixed", "GameAllocator_Release", GAME_CDECL(GameAllocator_Release)},
+    {0xBD17C0, "auto_mixed", "Event_Wait", GAME_MEMBER(Event_Wait)},
+    {0xBD1840, "auto_mixed", "function_BD1840", GAME_MEMBER(function_BD1840)},
+    {0xBD1910, "auto_mixed", "Event_Signal", GAME_MEMBER(Event_Signal)},
+    {0xBD1920, "auto_mixed", "Event_IsSignaled", GAME_MEMBER(Event_IsSignaled)},
+    {0xBD1960, "auto_mixed", "Event_Reset", GAME_MEMBER(Event_Reset)},
+    {0xBD19B0, "auto_mixed", "Event_DeletingDestruct", GAME_MEMBER(Event_DeletingDestruct)},
+    {0xBD2E00, "auto_mixed", "RandomState_ConstructDefault", GAME_MEMBER(RandomState_ConstructDefault)},
+    {0xBD2E20, "auto_mixed", "RandomThreads_Initialize", GAME_STDCALL(RandomThreads_Initialize)},
+    {0xBD2FC0, "auto_mixed", "RandomThreads_NextU32", GAME_MEMBER(RandomThreads_NextU32)},
+    {0xBD3050, "auto_mixed", "RandomThreads_UnregisterCurrent", GAME_STDCALL(RandomThreads_UnregisterCurrent)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

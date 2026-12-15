@@ -1,5 +1,5 @@
 // start.cpp - "Battlestations Pacific x64.exe", the one file the player opens. Reads boot.ini, checks that everything is there, writes the settings of bin\boot.exe, starts it without a console, waits and says in
-// Vietnamese what is wrong when it does not work. Writes only inside its own folder.
+// English what is wrong when it does not work. Writes only inside its own folder.
 #define NOMINMAX
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -16,13 +16,13 @@ static bool ask_end(HANDLE h, DWORD ms) {   // never by force: a game ended in t
     const DWORD id = GetProcessId(h); const HANDLE e = OpenEventW(EVENT_MODIFY_STATE, FALSE, (L"Local\\BSP_x64_stop_" + std::to_wstring(id)).c_str()); if (e) { SetEvent(e); CloseHandle(e); } else EnumWindows(shut_, id); return WaitForSingleObject(h, ms) == WAIT_OBJECT_0;
 }
 static void note(const S& t) { CreateDirectoryW((root + L"logs").c_str(), nullptr); const HANDLE h = CreateFileW((root + L"logs\\start.txt").c_str(), GENERIC_WRITE, 1, nullptr, CREATE_ALWAYS, 0, nullptr); if (h == INVALID_HANDLE_VALUE) return; char b[8192]; const int n = WideCharToMultiByte(CP_UTF8, 0, t.c_str(), (int)std::min<size_t>(t.size(), 2000), b, sizeof b, nullptr, nullptr); DWORD w; WriteFile(h, b, n, &w, nullptr); CloseHandle(h); }
-[[noreturn]] static void fail(S t) { if (child && !ask_end(child, 10000)) t += L"\n\nGame vẫn chưa tự đóng hẳn. Hãy lưu việc đang làm rồi khởi động lại máy."; if (only) { CloseHandle(only); only = nullptr; } if (box) MessageBoxW(nullptr, t.c_str(), title().c_str(), MB_OK | MB_ICONERROR | MB_SETFOREGROUND); else note(t); ExitProcess(1); }
+[[noreturn]] static void fail(S t) { if (child && !ask_end(child, 10000)) t += L"\n\nThe game has not closed completely. Save your work and restart the PC."; if (only) { CloseHandle(only); only = nullptr; } if (box) MessageBoxW(nullptr, t.c_str(), title().c_str(), MB_OK | MB_ICONERROR | MB_SETFOREGROUND); else note(t); ExitProcess(1); }
 static bool file(const S& p) { const DWORD a = GetFileAttributesW(p.c_str()); return a != INVALID_FILE_ATTRIBUTES && !(a & FILE_ATTRIBUTE_DIRECTORY); }
 static bool dir(const S& p) { const DWORD a = GetFileAttributesW(p.c_str()); return a != INVALID_FILE_ATTRIBUTES && (a & FILE_ATTRIBUTE_DIRECTORY); }
 static std::string read(const S& p) { std::string r; const HANDLE h = CreateFileW(p.c_str(), GENERIC_READ, 7, nullptr, OPEN_EXISTING, 0, nullptr); if (h == INVALID_HANDLE_VALUE) return r; char b[65536]; DWORD n; while (ReadFile(h, b, sizeof b, &n, nullptr) && n) r.append(b, n); CloseHandle(h); return r; }
 static void write(const S& p, const std::string& t) {
     const HANDLE h = CreateFileW(p.c_str(), GENERIC_WRITE, 1, nullptr, CREATE_ALWAYS, 0, nullptr); DWORD n = 0; const bool ok = h != INVALID_HANDLE_VALUE && WriteFile(h, t.data(), (DWORD)t.size(), &n, nullptr); if (h != INVALID_HANDLE_VALUE) CloseHandle(h);
-    if (!ok) fail(L"Không ghi được tệp:\n" + p + L"\n\nHãy chép cả thư mục này sang chỗ ghi được (ví dụ C:\\Games), không để trong Program Files.");
+    if (!ok) fail(L"Cannot write the file:\n" + p + L"\n\nCopy this whole folder to a place where files can be written (for example C:\\Games), not into Program Files.");
 }
 static S wide(const std::string& s) { wchar_t b[4096]; const int n = MultiByteToWideChar(CP_UTF8, 0, s.data(), (int)std::min<size_t>(s.size(), 4000), b, 4096); return S(b, n); }
 static std::string plain(const S& s) { std::string r; for (wchar_t c : s) { if (c < 32 || c > 126) return ""; r += (char)c; } return r; }
@@ -37,15 +37,15 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
     SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
     wchar_t me[2048]; GetModuleFileNameW(nullptr, me, 2048); root = me; root.resize(root.rfind(L'\\') + 1);
     box = ini(read(root + L"boot.ini"))["box"] != "0"; DeleteFileW((root + L"logs\\start.txt").c_str());
-    only = CreateMutexW(nullptr, TRUE, L"Local\\BSP_x64_package"); if (GetLastError() == ERROR_ALREADY_EXISTS) fail(L"Game đang chạy rồi.");
-    if (plain(root).empty()) fail(L"Đường dẫn của thư mục này có chữ có dấu:\n" + root + L"\n\nHãy chuyển nó tới chỗ chỉ có chữ không dấu, ví dụ C:\\Games\\BSP64.");
+    only = CreateMutexW(nullptr, TRUE, L"Local\\BSP_x64_package"); if (GetLastError() == ERROR_ALREADY_EXISTS) fail(L"The game is already running.");
+    if (plain(root).empty()) fail(L"The path of this folder has accented or non-English characters:\n" + root + L"\n\nMove it to a path with plain letters only, for example C:\\Games\\BSP64.");
     const S need[] = {L"boot.ini", L"bin\\boot.exe", L"bin\\bsp_guest.exe", L"bin\\renderer\\bsp_r4.dll", L"bin\\imports\\films\\bink64\\bink64.dll", L"bin\\renderer\\analysis\\shfx_report.csv"};
-    for (const S& f : need) if (!file(root + f)) fail(L"Thiếu tệp:\n" + root + f + L"\n\nBộ game chưa chép đủ, hãy chép lại cả thư mục.");
-    if (!dir(root + L"bin\\renderer\\analysis\\shaders_sm5")) fail(L"Thiếu thư mục:\n" + root + L"bin\\renderer\\analysis\\shaders_sm5");
+    for (const S& f : need) if (!file(root + f)) fail(L"File missing:\n" + root + f + L"\n\nThe game was not copied completely; copy the whole folder again.");
+    if (!dir(root + L"bin\\renderer\\analysis\\shaders_sm5")) fail(L"Folder missing:\n" + root + L"bin\\renderer\\analysis\\shaders_sm5");
     auto k = ini(read(root + L"boot.ini")); const auto get = [&](const char* n, const char* d) { const auto i = k.find(n); return i == k.end() || i->second.empty() ? std::string(d) : i->second; };
     S game = wide(get("game", "")); while (!game.empty() && game.back() == L'\\') game.pop_back();
-    if (!dir(game) || !dir(game + L"\\movies") || !dir(game + L"\\sound")) fail(L"Không thấy thư mục game:\n" + (game.empty() ? S(L"(trống)") : game) + L"\n\nMở tệp boot.ini bằng Notepad, sửa dòng game= thành thư mục game (có các thư mục movies, sound, models).");
-    if (plain(game).empty()) fail(L"Đường dẫn thư mục game có chữ có dấu, game không đọc được:\n" + game);
+    if (!dir(game) || !dir(game + L"\\movies") || !dir(game + L"\\sound")) fail(L"Game folder not found:\n" + (game.empty() ? S(L"(empty)") : game) + L"\n\nOpen boot.ini with Notepad and set the line game= to the game folder (the one with the folders movies, sound, models).");
+    if (plain(game).empty()) fail(L"The game folder path has accented or non-English characters; the game cannot read it:\n" + game);
     for (const wchar_t* d : {L"logs", L"user", L"bin\\boot"}) CreateDirectoryW((root + d).c_str(), nullptr);
     // the desktop size goes into the game's own options
     const S docs = root + L"user\\user_folders\\csidl_5\\Battlestations-Pacific"; DEVMODEW m{}; m.dmSize = sizeof m;
@@ -59,17 +59,17 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int) {
     write(root + L"bin\\boot\\live.ini", live);
     std::string p = "exe=" + r + "bin\\bsp_guest.exe\r\nbase=" + g + "\r\noverlay=" + r + "user\r\nargs=" + get("args", "") + "\r\n"; for (const char* n : {"mission", "play", "end", "limit"}) if (k.count(n)) p += std::string(n) + "=" + k[n] + "\r\n"; write(root + L"bin\\boot\\paths.txt", p);
     write(root + L"bin\\boot\\d3d9.ini", "[d3d9]\r\nrenderer=" + get("renderer", "2") + "\r\nsync=" + get("sync", "1") + "\r\nmsaa=" + get("msaa", "4") + "\r\nrender_thread=" + get("render_thread", "1") + "\r\noverlay=" + get("overlay", "1") + "\r\n");
-    for (const wchar_t* n : {L"guest64.log", L"engine.log", L"out.txt"}) { const S f = root + L"logs\\" + n; MoveFileExW(f.c_str(), (f + L".truoc").c_str(), MOVEFILE_REPLACE_EXISTING); }   // the logs of the run before are kept once
+    for (const wchar_t* n : {L"guest64.log", L"engine.log", L"out.txt"}) { const S f = root + L"logs\\" + n; MoveFileExW(f.c_str(), (f + L".previous").c_str(), MOVEFILE_REPLACE_EXISTING); }   // the logs of the run before are kept once
     CreateDirectoryW((root + L"logs\\clean").c_str(), nullptr); CopyFileW((root + L"bin\\clean\\replace.ini").c_str(), (root + L"logs\\clean\\replace.ini").c_str(), FALSE);   // boot.exe looks for its module switches in its current folder
     SECURITY_ATTRIBUTES sa{sizeof sa, nullptr, TRUE}; const HANDLE out = CreateFileW((root + L"logs\\out.txt").c_str(), GENERIC_WRITE, 3, &sa, CREATE_ALWAYS, 0, nullptr);
     STARTUPINFOW si{sizeof si}; si.dwFlags = STARTF_USESTDHANDLES; si.hStdOutput = si.hStdError = out; PROCESS_INFORMATION pi{}; S cmd = L"\"" + root + L"bin\\boot.exe\" \"" + root + L"bin\\boot\\paths.txt\"";
     AllowSetForegroundWindow(ASFW_ANY);
-    if (!CreateProcessW((root + L"bin\\boot.exe").c_str(), cmd.data(), nullptr, nullptr, TRUE, CREATE_NO_WINDOW, nullptr, (root + L"logs").c_str(), &si, &pi)) fail(L"Không mở được bin\\boot.exe (lỗi " + std::to_wstring(GetLastError()) + L"). Có thể phần mềm diệt virus đang chặn.");
+    if (!CreateProcessW((root + L"bin\\boot.exe").c_str(), cmd.data(), nullptr, nullptr, TRUE, CREATE_NO_WINDOW, nullptr, (root + L"logs").c_str(), &si, &pi)) fail(L"Cannot start bin\\boot.exe (error " + std::to_wstring(GetLastError()) + L"). An antivirus program may be blocking it.");
     child = pi.hProcess; const S log = root + L"logs\\guest64.log"; DWORD t = 0;
     while (WaitForSingleObject(child, 1000) == WAIT_TIMEOUT) if (++t < 90) {   // a renderer that does not start would only be a black screen
-        const std::string l = read(log); if (l.find("the renderer did not start") != l.npos || l.find("ring: cannot load") != l.npos) fail(L"Không mở được bộ vẽ hình (Direct3D 11).\nHãy cập nhật driver card màn hình rồi thử lại.\n\nChi tiết: bin\\bsp_r4lib.log");
+        const std::string l = read(log); if (l.find("the renderer did not start") != l.npos || l.find("ring: cannot load") != l.npos) fail(L"Cannot start the renderer (Direct3D 11).\nUpdate the graphics card driver and try again.\n\nDetails: bin\\bsp_r4lib.log");
     }
     DWORD code = 0; GetExitCodeProcess(child, &code); child = nullptr; if (!code) return 0; if (code == 98) return 98;   // 98: asked to end from outside (stop event), no error
     const S why = last_stop(read(log)); wchar_t hex[40]; swprintf_s(hex, L"0x%X", code);
-    fail(L"Game dừng vì lỗi (mã " + S(hex) + L").\n" + (why.empty() ? S() : L"\n" + why + L"\n") + L"\nHãy gửi thư mục logs:\n" + root + L"logs");
+    fail(L"The game stopped because of an error (code " + S(hex) + L").\n" + (why.empty() ? S() : L"\n" + why + L"\n") + L"\nPlease send the logs folder:\n" + root + L"logs");
 }

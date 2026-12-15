@@ -1,0 +1,7 @@
+GUI_ROW(0x54E6B0, "ui_menu", updateHintsScreen, "HudHintsScreen_Update", void)
+GUI_ROW(0x57AF20, "ui_menu", onSessionWidgetPressed, "MultiSessionBrowserScreen_HandleGuiEvent", void)
+GUI_ROW(0x57C560, "ui_menu", bindLoadingElements, "LoadingScreen_BindElements", void)
+GUI_ROW(0x57CB60, "ui_menu", beginLoadingScreen, "LoadingScreen_Begin", void)
+GUI_ROW(0x584AE0, "ui_menu", buildTopLevelPage, "MainMenu_BuildTopLevelPage", void)
+GUI_ROW(0x584F50, "ui_menu", buildSinglePlayerPage, "MainMenu_BuildSinglePlayerPage", void)
+GUI_ROW(0x5886F0, "ui_menu", buildTacticalLibraryPage, "MainMenu_BuildTacticalLibraryPage", void)

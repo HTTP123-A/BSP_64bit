@@ -1,0 +1,25 @@
+# functions that stay in the exact translation (read by fast.py; NOEXACT=1 ignores this list, for the oracle)
+0043A0F0 differs at 53 bit precision (2 of 300 cases)
+0047BA40 differs at 53 bit precision (20 of 289): sign of a value next to zero
+006057E0 differs at 53 bit precision (2 of 300)
+0085D020 differs at 53 bit precision (2 of 300)
+00638C60 only the first-use memory of the C library's atan2 is missing (no difference in its results)
+00A616D0 4 of 4 cases in one run, no usable case in another
+00B03B60 differs at 24 and 53 bit precision (4 of 300), last digits
+00ADA900 last digit at 53 bit (14 of 300); also hands on a float of an unknown callee
+0087FA50 equal in 300 cases; hands on a float its callee may not give (x87 depth check)
+00401CD0 (seed 7) 20 of 46: precision 24, not explained
+0064A9F0 (seed 7) 15 of 300: precision 53, last digits or a value near zero
+0070DB60 (seed 7) 1 of 300: precision 53, not explained
+00791C90 (seed 7) 18 of 300: precision 53, not explained
+007EE290 (seed 7) 1 of 300: precision 24, last digits or a value near zero
+0085C3F0 (seed 7) 20 of 202: precision 53, not explained
+009AC190 (seed 7) 1 of 154: precision 53, not explained
+009B94E0 (seed 7) 3 of 300: precision 53, last digits or a value near zero
+00ADEB40 (seed 7) 2 of 300: precision 24, last digits or a value near zero
+00ADA810 (seed 7) 12 of 300: precision 24, last digits or a value near zero
+00AFFCB0 (seed 7) 1 of 300: precision 24, last digits or a value near zero
+00B0EB10 (seed 7) 1 of 300: precision 24, last digits or a value near zero
+00B63F10 (seed 7) 13 of 300: precision 53, last digits or a value near zero
+00B94E90 (seed 7) 20 of 170: precision 53, last digits or a value near zero
+00BB11A0 (seed 7) 1 of 300: precision 53, last digits or a value near zero

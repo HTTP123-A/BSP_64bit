@@ -1,0 +1,322 @@
+// racks.cpp - what hangs below a plane or lies on the rails of a ship: how many rounds, when the next one comes, who lets it fall.
+// A rack for several rounds holds up to 40 as objects; the rest of its ammunition is only a number.
+#include "racks_types.h"
+
+namespace weapons::racks {
+namespace {
+// ---- every rack
+bool hasOrdnance(const Gun* rack) { return callVirtual<bool>(rack, 132, {kAnyOrdnance, 0}); }
+s32 looseRounds(const Gun* rack) { return callVirtual<s32>(rack, 135, {kAnyOrdnance}); }
+Entity* firstOfKind(const Gun* rack, s32 kind) {
+    for (Entity* part = rack->firstChild.get(); part; part = part->next.get()) if (part->isKindOf(kind)) return part;
+    return nullptr;
+}
+s32 countOfKind(const Gun* rack, s32 kind) {
+    s32 count = 0;
+    for (Entity* part = rack->firstChild.get(); part; part = part->next.get()) count += part->isKindOf(kind);
+    return count;
+}
+s32 roundsLeft(Gun* rack) { return looseRounds(rack) + stateOf(rack).ammo; }
+bool isEmpty(Gun* rack) { return roundsLeft(rack) == 0; }
+float fractionLeft(Gun* rack) { const s32 full = stateOf(rack).fullAmmo; return full == 0 ? 0.0f : static_cast<float>(roundsLeft(rack)) / static_cast<float>(full); }
+float secondsToEmpty(Gun* rack) { return static_cast<float>(std::max(roundsLeft(rack) - 1, 0)) * classOf(rack)->reloadSeconds; }
+s32 setAmmo(Gun* rack, s32 rounds) { return stateOf(rack).ammo = stateOf(rack).fullAmmo = rounds; }
+void setReloadTime(Gun* rack, float seconds) { stateOf(rack).reloadTime = stateOf(rack).reloadLeft = std::max(seconds, 1.0f); }
+float reloadLeft(Gun* rack) { return stateOf(rack).reloadLeft; }
+bool dropsNow(Gun* rack) { return stateOf(rack).drops; }
+void drop(Gun* rack, float delay) { stateOf(rack).drops = 1; stateOf(rack).untilNextDrop += delay; }
+const Vec3* aimAt(Gun* rack, const Vec3* target, const Vec3* target2) {
+    RackState& s = stateOf(rack);
+    s.hasTarget = 1;
+    s.target = *target;
+    s.target2 = *target2;
+    return target2;
+}
+bool canFire(Gun* rack, u32 barrel) { return call<bool>(calls::kGunCanFire, rack, {barrel}) && hasOrdnance(rack); }
+const Shot* loadedClass(const Gun* rack) {
+    const Ammunition* ammunition = rack->ammunition.get();
+    const Shot* shot = ammunition ? ammunition->shot.get() : nullptr;
+    return shot && callVirtual<bool>(shot, 2, {kAnyOrdnance}) ? shot : nullptr;
+}
+void loadNext(Gun* rack) { callVirtual(rack, 137); }
+void rearm(Gun* rack) {
+    RackState& s = stateOf(rack);
+    s.reloadLeft = s.reloadTime;
+    const bool hangs = hasOrdnance(rack);
+    s.ammo = hangs ? s.fullAmmo - 1 : s.fullAmmo;
+    if (!hangs) loadNext(rack);
+}
+
+// the loadout that was chosen for a plane says how many rounds of which class hang there
+struct LoadoutItem { u32 unknown00; s32 gunClass, rounds; float reloadSeconds; };
+struct LoadoutNode { u32 unknown00; Ref<LoadoutNode> next; Ref<LoadoutItem> item; };
+struct Loadout { u32 unknown00; Ref<LoadoutNode> first; };
+struct ArmedPlane : Unit { s32 loadout() const { return *reinterpret_cast<const s32*>(reinterpret_cast<const u8*>(this) + 0xC54); } };
+void init(Gun* rack) {
+    constexpr s32 kPlaneKind = 0xF;
+    call(calls::kInitGun, rack);
+    const auto* plane = static_cast<const ArmedPlane*>(rack->unit.get());
+    if (plane && plane->isKindOf(kPlaneKind) && plane->loadout() > 0) {
+        const Loadout* loadout = call<const Loadout*>(calls::kLoadoutOf, plane->cls.get(), {plane->loadout()});
+        for (const LoadoutNode* node = loadout->first.get(); node; node = node->next.get()) {
+            const LoadoutItem& item = *node->item.get();
+            if (item.rounds <= 0 || item.gunClass != classOf(rack)->id) continue;
+            callVirtual(rack, 111, {item.rounds});
+            callVirtual(rack, 112, {item.reloadSeconds});
+        }
+    }
+    constexpr s32 kFromSavedGame = 3;
+    const auto* origin = global<Ref<SavedState>>(addressOf(rack) + 0xC0).get();
+    if (!origin || origin->kind != kFromSavedGame) loadNext(rack);
+}
+
+// ---- orders. They go through the session to all computers; alone they come back at once
+enum MessageKind : u8 { kFireGun = 0xAD, kBombFalls = 0xB1, kRoundIsReady = 0xB2, kMakeRound = 0xB3 };
+u32 makeMessage(Message& m, MessageKind kind, u32 table) {
+    call(calls::kBaseMessage, &m, {kind});
+    m.words[0] = table;
+    m.words[1] = 1;
+    m.words[6] &= 0xFF000000;                                             // a short and a byte
+    return addressOf(&m);
+}
+void orderRound(Gun* rack, s32 place, Receiver receiver) {
+    Message m;
+    makeMessage(m, kMakeRound, calls::kMakeRoundTable);
+    m.words[7] = static_cast<u32>(place);
+    route(rack, addressOf(&m), receiver);
+}
+void reload(Gun* rack, float seconds) {
+    if (!callVirtual<bool>(rack, 131)) return;                            // not empty yet
+    RackState& s = stateOf(rack);
+    s.reloadLeft -= seconds * global<float>(calls::kReloadSpeed);
+    if (s.reloadLeft >= 0.0f) return;
+    if (!decidesHere()) { s.reloadLeft = 0.0f; return; }                  // a guest waits for the message
+    Message m;
+    route(rack, call(calls::kReloadMessage, &m, {-1}), kEverybody);
+    s.reloadLeft = s.reloadTime;
+}
+bool handleMessage(Gun* rack, const u8* message) {
+    switch (message[0x10]) {
+    case kBombFalls: callVirtual(rack, 138, {message}); break;
+    case kRoundIsReady: callVirtual(rack, 128); break;
+    default: call(calls::kGunHandlesMessage, rack, {message});
+    }
+    return true;
+}
+bool fireIfReady(Gun* rack) {
+    if (!call<bool>(calls::kGunFires, rack)) return false;
+    if (!decidesHere()) return true;
+    RackState& s = stateOf(rack);
+    Message m;
+    call(calls::kBroadcast, rack, {call(calls::kFireMessage, &m, {rack, s.bomb, &s.start, &s.velocity, &s.push}), 0});
+    callVirtual(rack, 125, {s.player});
+    return true;
+}
+
+// ---- racks for several rounds
+s32 firstRound(const RackState& s) {
+    for (s32 i = 0; i < kPlaces; ++i) if (s.rounds[i]) return i;
+    return -1;
+}
+void removeRound(RackState& s, s32 i) {
+    call(calls::kKill, s.rounds[i].get(), {0});
+    s.rounds[i].address = 0;
+    --s.hanging;
+}
+s32 setRackAmmo(Gun* rack, s32 rounds) { return stateOf(rack).rackAmmo = setAmmo(rack, rounds); }
+bool isReloading(Gun* rack) {
+    const RackState& s = stateOf(rack);
+    return std::any_of(s.reloads, s.reloads + kPlaces, [](float seconds) { return seconds >= 0.0f; });
+}
+float nextReload(Gun* rack) {                                             // 0: nothing is loading
+    float least = kNever;
+    for (float seconds : stateOf(rack).reloads) if (seconds > 0.0f) least = std::min(least, seconds);
+    return least == kNever ? 0.0f : least;
+}
+float rackFraction(Gun* rack) { const s32 full = stateOf(rack).fullAmmo; return full == 0 ? 0.0f : static_cast<float>(looseRounds(rack)) / static_cast<float>(full); }
+s32 rackCountOfKind(Gun* rack, s32 kind) {
+    const s32 loose = countOfKind(rack, kind), hanging = stateOf(rack).hanging;
+    return hanging > 0 && (loose > 0 || callVirtual<bool>(rack, 132, {kind, 0})) ? loose + hanging : loose;
+}
+const ShotClass* classOfRound(const Entity* round) { return callRegisters<const ShotClass*>(calls::kBombClass, global<u32>(addressOf(round) + 0x188), 0); }
+bool rackHasRound(Gun* rack, s32 kind, u32 which) {
+    if (call<bool>(calls::kHasRound, rack, {kind, which})) return true;
+    const s32 i = firstRound(stateOf(rack));
+    return i >= 0 && callVirtual<bool>(classOfRound(stateOf(rack).rounds[i].get()), 2, {kind});
+}
+const ShotClass* rackLoadedClass(Gun* rack, u32 which) {
+    if (const auto* cls = call<const ShotClass*>(calls::kLoadedClass, rack, {which})) return cls;
+    const s32 i = firstRound(stateOf(rack));
+    return i >= 0 ? classOfRound(stateOf(rack).rounds[i].get()) : nullptr;
+}
+void takeRound(Gun* rack, s32 place) {                                    // place below 0: any
+    RackState& s = stateOf(rack);
+    if (s.hanging <= 0) return;
+    if (place < 0) place = firstRound(s);
+    if (place >= 0 && s.rounds[place]) removeRound(s, place);
+}
+void startReload(Gun* rack, s32 place) {
+    RackState& s = stateOf(rack);
+    for (s32 i = 0; place < 0 && i < kPlaces; ++i) if (s.reloads[i] < 0.0f) place = i;
+    if (place < 0) return;
+    s.isOrdered[place] = 0;
+    s.reloads[place] = s.reloadTime;
+}
+void forgetRound(u8* observer, const Entity* round) {                     // the round ended by itself
+    RackState& s = stateOf(reinterpret_cast<Gun*>(observer - 0x10));
+    for (Ref<Entity>& r : s.rounds) if (r.get() == round) { r.address = 0; --s.hanging; }
+}
+void askForRounds(Gun* rack) {                                            // a guest asks the host for what he does not see
+    const RackState& s = stateOf(rack);
+    for (s32 i = 0; i < std::min(s.fullAmmo, kPlaces); ++i) if (!s.isOrdered[i] && !s.rounds[i]) orderRound(rack, i, kTheHost);
+}
+void reloadRack(Gun* rack, float seconds) {
+    RackState& s = stateOf(rack);
+    seconds *= global<float>(calls::kReloadSpeed);
+    for (s32 i = 0; i < kPlaces; ++i) {
+        if (s.reloads[i] < 0.0f) continue;
+        s.reloads[i] -= seconds;
+        if (s.reloads[i] >= 0.0f) continue;
+        constexpr float kNotLoading = -99.0f;
+        s.reloads[i] = kNotLoading;
+        ++s.rackAmmo;
+        if (!decidesHere()) { s.isOrdered[i] = 1; continue; }
+        Message m;
+        makeMessage(m, kRoundIsReady, calls::kReloadRoundTable);
+        m.words[7] = 0;
+        m.words[8] = static_cast<u32>(i);
+        route(rack, addressOf(&m), kEverybody);
+        return;                                                           // one round per step
+    }
+}
+// Not more objects than ammunition; and as many places marked as ordered as there are rounds, so that the free ones are not filled twice.
+void matchRounds(Gun* rack) {
+    RackState& s = stateOf(rack);
+    const s32 loose = countOfKind(rack, kAnyOrdnance), keep = std::max(s.rackAmmo - loose, 0);
+    while (s.hanging > keep) {
+        const s32 i = firstRound(s);
+        if (i < 0) break;
+        removeRound(s, i);
+    }
+    const s32 rounds = s.hanging + loose;
+    for (s32 i = 0, used = 0; i < kPlaces; ++i) {
+        if (!s.rounds[i] && !s.isOrdered[i] && s.reloads[i] <= 0.0f) s.isOrdered[i] = 1;
+        used += s.rounds[i] || s.isOrdered[i];
+        if (used >= rounds) break;
+    }
+}
+void stepRack(void* step, float seconds) {
+    constexpr float kNoOrder = 100.0f, kNothingHangs = 999.0f;
+    Gun* rack = gunOfStep(step);
+    RackState& s = stateOf(rack);
+    call(calls::kStepGun, step, {seconds});
+    if (sessionMode() == kGuest) matchRounds(rack);
+    else if (s.untilOrder < kNoOrder) {
+        s.untilOrder -= seconds;
+        if (s.untilOrder < 0.0f) {
+            const s32 i = firstRound(s);
+            if (i >= 0) orderRound(rack, i, kEverybody);
+            else { s.hanging = 0; s.untilOrder = kNothingHangs; }
+        }
+    }
+    s.untilNextDrop = -1.0f;                                              // all at once, not one after the other
+    const bool drops = s.drops && seconds > 0.0f;
+    call(calls::kStepRack, step, {seconds});
+    if (drops) s.drops = 0;
+}
+bool rackHandlesMessage(Gun* rack, const u8* message) {
+    RackState& s = stateOf(rack);
+    const auto number = [message](u32 offset) { return *reinterpret_cast<const s32*>(message + offset); };
+    switch (message[0x10]) {
+    case kFireGun:
+        if (s.hanging > 0 && countOfKind(rack, kAnyOrdnance) <= 3) s.untilOrder = -1.0f;
+        return handleMessage(rack, message);
+    case kBombFalls: {
+        if (s.hanging > 0) { --s.rackAmmo; matchRounds(rack); }
+        const u32 bomb = callRegisters(calls::kEntityOfHandle, number(0x20) & 0xFFFF, 0);
+        callVirtual(rack, 125, {bomb ? global<s32>(bomb + 0x460) : -1});
+        return handleMessage(rack, message);
+    }
+    case kRoundIsReady: call(calls::kMakeRounds, rack, {number(0x20)}); return true;
+    case kMakeRound: call(calls::kMakeRounds, rack, {number(0x1C)}); return true;
+    default: return call<bool>(calls::kGunHandlesMessage, rack, {message});
+    }
+}
+s32 isRackOfKind(const Gun* rack, s32 kind) {
+    for (s32 mine : {0x26, 0x25, 0x20, 0x1E, 4, 2, 1, 0}) if (kind == mine) return 1;
+    return kind == global<s32>(addressOf(rack) + 0xC4);
+}
+void setUpRack(Gun* rack) {                                               // depth charge rails: the rounds fall towards the axis of the ship
+    call(guns::calls::kSetUpGun, rack);
+    const Mount* mount = rack->mount();
+    if (!mount) return;
+    Matrix& local = localOf(rack);
+    local = mount->frame;
+    const Vec3 place = local.place;
+    local.forward = Vec3{0.0f, 0.0f, global<float>(addressOf(mount) + 0x48)} - place;
+    callRegisters(calls::kNormalize, &local.forward, 0);
+    call(calls::kMakeSquare, &local);
+    local.place = place;
+    forgetWorld(rack);
+    if (rack->muzzleNode) callVirtual(rack->muzzleNode.get(), 14, {&local});
+}
+
+// ---- the lists of the world in which bombs stand
+struct BombNode { u32 unknown00; Ref<BombNode> next; Ref<Entity> bomb; };
+struct BombList { u32 unknown00; Ref<BombNode> first; };
+BombList& listOfWorld(const Entity* bomb, u32 offset) { return global<BombList>(addressOf(bomb->descriptor.get()) + offset); }
+void enterWorld(Entity* bomb) {
+    call(calls::kEnterWorld, bomb);
+    for (u32 list : {0x30u, 0x210u}) call(calls::kAppendToList, &listOfWorld(bomb, list), {bomb});
+}
+void leaveWorld(Entity* bomb) {
+    call(calls::kLeaveWorld, bomb);
+    for (u32 offset : {0x30u, 0x210u}) {
+        BombList& list = listOfWorld(bomb, offset);
+        for (BombNode* node = list.first.get(); node; node = node->next.get()) if (node->bomb.get() == bomb) { call(calls::kEraseFromList, &list, {node}); break; }
+    }
+}
+
+x32::Rep rows[] = {
+    {0x6E2990, "weapon_racks", "enterWorld", GAME_MEMBER(enterWorld)},
+    {0x6E29C0, "weapon_racks", "leaveWorld", GAME_MEMBER(leaveWorld)},
+    {0x6E3350, "weapon_racks", "init", GAME_MEMBER(init)},
+    {0x6E3410, "weapon_racks", "rearm", GAME_MEMBER(rearm)},
+    {0x6E3460, "weapon_racks", "canFire", GAME_MEMBER(canFire)},
+    {0x6E3490, "weapon_racks", "firstOfKind", GAME_MEMBER(firstOfKind)},
+    {0x6E34D0, "weapon_racks", "countOfKind", GAME_MEMBER(countOfKind)},
+    {0x6E3500, "weapon_racks", "roundsLeft", GAME_MEMBER(roundsLeft)},
+    {0x6E3530, "weapon_racks", "setAmmo", GAME_MEMBER(setAmmo)},
+    {0x6E3550, "weapon_racks", "drop", GAME_MEMBER(drop)},
+    {0x6E3570, "weapon_racks", "isEmpty", GAME_MEMBER(isEmpty)},
+    {0x6E3590, "weapon_racks", "reloadLeft", GAME_MEMBER(reloadLeft)},
+    {0x6E35C0, "weapon_racks", "isReloading", GAME_MEMBER(isReloading)},
+    {0x6E35F0, "weapon_racks", "nextReload", GAME_MEMBER(nextReload)},
+    {0x6E3700, "weapon_racks", "rackFraction", GAME_MEMBER(rackFraction)},
+    {0x6E3730, "weapon_racks", "rackCountOfKind", GAME_MEMBER(rackCountOfKind)},
+    {0x6E3770, "weapon_racks", "setRackAmmo", GAME_MEMBER(setRackAmmo)},
+    {0x6E3790, "weapon_racks", "takeRound", GAME_MEMBER(takeRound)},
+    {0x6E37F0, "weapon_racks", "startReload", GAME_MEMBER(startReload)},
+    {0x6E3840, "weapon_racks", "forgetRound", GAME_MEMBER(forgetRound)},
+    {0x6E3A20, "weapon_racks", "setReloadTime", GAME_MEMBER(setReloadTime)},
+    {0x6E3CD0, "weapon_racks", "dropsNow", GAME_MEMBER(dropsNow)},
+    {0x6E3F90, "weapon_racks", "aimAt", GAME_MEMBER(aimAt)},
+    {0x6E40F0, "weapon_racks", "loadedClass", GAME_MEMBER(loadedClass)},
+    {0x6E4130, "weapon_racks", "fractionLeft", GAME_MEMBER(fractionLeft)},
+    {0x6E4170, "weapon_racks", "secondsToEmpty", GAME_MEMBER(secondsToEmpty)},
+    {0x6E41C0, "weapon_racks", "reload", GAME_MEMBER(reload)},
+    {0x6E4290, "weapon_racks", "handleMessage", GAME_MEMBER(handleMessage)},
+    {0x6E43B0, "weapon_racks", "isRackOfKind", GAME_MEMBER(isRackOfKind)},
+    {0x6E4410, "weapon_racks", "askForRounds", GAME_MEMBER(askForRounds)},
+    {0x6E44C0, "weapon_racks", "reloadRack", GAME_MEMBER(reloadRack)},
+    {0x6E45E0, "weapon_racks", "rackHasRound", GAME_MEMBER(rackHasRound)},
+    {0x6E4640, "weapon_racks", "rackLoadedClass", GAME_MEMBER(rackLoadedClass)},
+    {0x6E4690, "weapon_racks", "matchRounds", GAME_MEMBER(matchRounds)},
+    {0x6E4C10, "weapon_racks", "fireIfReady", GAME_MEMBER(fireIfReady)},
+    {0x6E5900, "weapon_racks", "stepRack", GAME_MEMBER(stepRack)},
+    {0x6E5F10, "weapon_racks", "rackHandlesMessage", GAME_MEMBER(rackHandlesMessage)},
+    {0x803330, "weapon_racks", "setUpRack", GAME_MEMBER(setUpRack)},
+};
+const bool installed = game::install(rows);
+}  // namespace
+}  // namespace weapons::racks

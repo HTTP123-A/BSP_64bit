@@ -1,0 +1,129 @@
+// xshared47b3c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xshared47b3c0e_calls.h"
+
+namespace game::xshared47b3c0e {
+namespace {
+// 47B3C0
+// to polish: 6 places without a name
+Object_4* VehicleVisualClass_GetOrCreate(VehicleVisualClass* self) {
+    Object_2 local{};
+    local.vehicleVisualClass_0.address = addressOf(self);
+    auto* index = exe::VehicleVisualClassRegistry_Index(exe::VehicleVisualClassRegistry_GetSingleton(self) + 4, &local);
+    auto* index2 = (*index).get();
+    if (index2) return index2;
+    auto* allocate2 = as<VehicleVisualClass>(allocate(44u));
+    local.vehicleVisualClass_4.address = addressOf(allocate2);
+    Object_4* result{};
+    if (!allocate2) {
+        result = nullptr;
+    }
+    else {
+        result = exe::VehicleVisualClass_ConstructFromVehicleClass(allocate2, self);
+    }
+    (*exe::VehicleVisualClassRegistry_Index(exe::VehicleVisualClassRegistry_GetSingleton(0) + 4, &local)).address = addressOf(result);
+    struct { LuaObject part; u8 rest[56]; } luaObject_{};
+    LuaObject& luaObject = luaObject_.part;
+    exe::LuaStateOwner_GetGlobals(g_E188A8 + 6668, advance(&luaObject, 40));
+    exe::LuaObject_GetByName(advance(&luaObject, 40), advance(&luaObject, 20), kText_VehicleClass);
+    exe::LuaObject_ArgumentAt(advance(&luaObject, 20), &luaObject, self->field_70);
+    exe::LuaObject_Destruct(advance(&luaObject, 40), exe::LuaObject_Destruct(advance(&luaObject, 20), exe::LuaObject_Destruct(&luaObject, callVirtual<s32>(result, 1, {&luaObject}))));
+    return result;
+}
+
+// 47B780
+s32 function_47B780() {
+    return kText_GamePath;
+}
+
+// 47B790
+s32 path_class_kind() {
+    return 18;
+}
+
+// 47B960
+s32 opaque_word_at_08(BSP* self) {
+    return self->field_8;
+}
+
+// 47B9D0
+s32 function_47B9D0(Object_6* self, s32 arg1) {
+    self->field_174 = arg1;
+    return arg1;
+}
+
+// 47C120
+void SoldierGlobals_ClearSingletonPointer(SoldierGlobals* self) {
+    g_F87544 = 0;
+    self->shadowClipDistance = kText_A;
+}
+
+// 480BE0
+void scene_disable_if_byte5c_clear(BSP* self) {
+    if (self->field_5C == 0) exe::SceneNode_Enable(self, 0);
+}
+
+// 483E90
+void function_483E90(s32 arg1, Object_8* child_02, s32 arg3, Object_8* object, s32* to) {
+    for (;;) {
+        if (child_02 == object) return;
+        ++*to;
+        child_02 = child_02->field_0.get();
+    }
+}
+
+// 488B80
+Object_9* function_488B80(Object_9* self, Object_10* object) {
+    self->field_0 = 0;
+    self->field_4 = object->field_4;
+    self->field_8 = object->field_8;
+    self->field_0 = object->field_0;
+    return self;
+}
+
+// 489C40
+s32 function_489C40(World* self, s32 arg1) {
+    Object_12 local{};
+    local.field_0.address = 0;
+    local.field_4.address = 0;
+    exe::World_BorderZoneAtPoint(self, arg1, &local);
+    auto* child_4 = local.field_4.get();
+    if (child_4 != local.field_0->field_4.get()) return child_4->field_8;
+    return local.field_4->field_8;
+}
+
+// 489E60
+NamedClassBase* NamedClassBase_Construct(NamedClassBase* self) {
+    self->field_0 = kTable_NamedClassBase;
+    self->field_4 = 0;
+    self->field_8 = 0;
+    self->field_C = 0;
+    self->field_10 = 0;
+    self->field_14 = 0;
+    return self;
+}
+
+// 48CE70
+Object_16* function_48CE70(Object_16* self) {
+    self->field_4 = exe::function_485410();
+    self->field_8 = 0;
+    return self;
+}
+
+x32::Rep rows[] = {
+    {0x47B3C0, "auto_mixed", "VehicleVisualClass_GetOrCreate", GAME_MEMBER(VehicleVisualClass_GetOrCreate)},
+    {0x47B780, "auto_mixed", "function_47B780", GAME_STDCALL(function_47B780)},
+    {0x47B790, "auto_mixed", "path_class_kind", GAME_STDCALL(path_class_kind)},
+    {0x47B960, "auto_mixed", "opaque_word_at_08", GAME_MEMBER(opaque_word_at_08)},
+    {0x47B9D0, "auto_mixed", "function_47B9D0", GAME_MEMBER(function_47B9D0)},
+    {0x47C120, "auto_mixed", "SoldierGlobals_ClearSingletonPointer", GAME_MEMBER(SoldierGlobals_ClearSingletonPointer)},
+    {0x480BE0, "auto_mixed", "scene_disable_if_byte5c_clear", GAME_MEMBER(scene_disable_if_byte5c_clear)},
+    {0x483E90, "auto_mixed", "function_483E90", GAME_CDECL(function_483E90)},
+    {0x488B80, "auto_mixed", "function_488B80", GAME_MEMBER(function_488B80)},
+    {0x489C40, "auto_mixed", "function_489C40", GAME_MEMBER(function_489C40)},
+    {0x489E60, "auto_mixed", "NamedClassBase_Construct", GAME_MEMBER(NamedClassBase_Construct)},
+    {0x48CE70, "auto_mixed", "function_48CE70", GAME_MEMBER(function_48CE70)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

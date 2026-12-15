@@ -1,0 +1,422 @@
+// particle_looks.cpp - the kinds of particles that are seen, as the particle files describe them: what all have in common, then sprites, streaks (axial), floating ones, models, tracers.
+#include "particle_kinds.h"
+#include "../shared/geometry.h"
+#include <cstdio>
+
+namespace effects {
+namespace {
+constexpr float kDegree = 0.017453289f;
+constexpr CurveName<ParticleKind> kCurves[] = {
+    {"Lifetime", &ParticleKind::life}, {"Speed", &ParticleKind::speed}, {"VerticalSpeed", &ParticleKind::verticalSpeed}, {"InheritedSpeed", &ParticleKind::inheritedSpeed},
+    {"WindSensitivity", &ParticleKind::wind}, {"Alpha", &ParticleKind::opacity}, {"Color_R", &ParticleKind::red}, {"Color_G", &ParticleKind::green},
+    {"Color_B", &ParticleKind::blue}, {"AnimPlaySpeed", &ParticleKind::pictureSpeed}};
+struct SwitchName { const char* name; u8 ParticleKind::* place; };
+constexpr SwitchName kSwitches[] = {
+    {"Stops", &ParticleKind::stops}, {"RandomRotationDirection", &ParticleKind::turnsEitherWay}, {"EmitLight", &ParticleKind::hasLight}, {"Distort", &ParticleKind::distorts},
+    {"AnimOnOff", &ParticleKind::isAnimated}, {"AnimRndStartFrame", &ParticleKind::startsAnywhere}, {"AnimRandomPlay", &ParticleKind::randomPictures},
+    {"AnimLoop", &ParticleKind::picturesRepeat}, {"AnimFade", &ParticleKind::picturesFade}};
+constexpr CurveName<SpriteKind> kSpriteCurves[] = {{"InitialRotation", &SpriteKind::angle}, {"RotationSpeed", &SpriteKind::turning}};
+constexpr CurveName<FloatingKind> kFloatingCurves[] = {{"InitialRotation", &FloatingKind::angle}, {"RotationSpeed", &FloatingKind::turning}, {"Size", &FloatingKind::size}};
+constexpr CurveName<AxialKind> kAxialCurves[] = {{"Length", &AxialKind::length}, {"Width", &AxialKind::width}};
+constexpr CurveName<ObjectKind> kObjectCurves[] = {{"RotationSpeed", &ObjectKind::turning}};
+constexpr CurveName<TracerKind> kTracerCurves[] = {{"BulletRadius", &TracerKind::bulletRadius}, {"BulletFadeBegin", &TracerKind::bulletFade}, {"Width", &TracerKind::width},
+    {"TileLength", &TracerKind::tileLength}, {"WidthSpeed", &TracerKind::widthSpeed}, {"WidthSpeedEnd", &TracerKind::widthSpeedAtEnd}};
+struct ColourName { const char* name; Ref<Curve> (TracerKind::* colour)[3]; int part; };
+constexpr ColourName kTracerColours[] = {
+    {"OuterColor_R", &TracerKind::outer, 0}, {"OuterColor_G", &TracerKind::outer, 1}, {"OuterColor_B", &TracerKind::outer, 2},
+    {"Glow_R", &TracerKind::glow, 0}, {"Glow_G", &TracerKind::glow, 1}, {"Glow_B", &TracerKind::glow, 2},
+    {"Tail_R", &TracerKind::tail, 0}, {"Tail_G", &TracerKind::tail, 1}, {"Tail_B", &TracerKind::tail, 2}};
+
+u16 halfOf(float number) {                                                // 16-bit float, rounded to the nearest
+    const u32 bits = std::bit_cast<u32>(number), sign = bits >> 16 & 0x8000;
+    u32 size = bits & 0x7FFFFFFF;
+    if (size > 0x47FFEFFF) return static_cast<u16>(sign | 0x7FFF);
+    if (size < 0x38800000) {
+        const u32 shift = 113 - (size >> 23);
+        size = shift < 24 ? (0x800000 | (size & 0x7FFFFF)) >> shift : 0;
+    } else size += 0xC8000000;
+    return static_cast<u16>(sign | ((size + 0xFFF + (size >> 13 & 1)) >> 13 & 0x7FFF));
+}
+Picture pictureOf(const Picture::Corner& from, const Picture::Corner& to) {
+    return {from, to, {halfOf(from.u), halfOf(from.v), halfOf(to.u), halfOf(to.v)}, {}};
+}
+}  // namespace
+
+// ---- pictures
+void* findPicture(const char* name) { return call<void*>(calls::kFindPicture, global<Ref<void>>(calls::kAtlas), {name}); }
+PictureSeries::PictureSeries(const char* texture) : prefix(Words(texture)[0]), extension(prefix), isSeries(false) {
+    // names with spaces are not cut
+    std::snprintf(prefix.text, sizeof(prefix.text), "%s", texture ? texture : "");
+    char* dot = std::strrchr(prefix.text, '.');
+    std::snprintf(extension.text, sizeof(extension.text), "%s", dot && dot != prefix.text ? dot : prefix.text);
+    if (dot) *dot = 0;
+    const size_t length = std::strlen(prefix.text);
+    isSeries = length > 3 && std::strcmp(prefix.text + length - 3, "000") == 0;
+    int zeros = 0;                                                        // cut at the third zero from the end, wherever it stands
+    for (size_t i = length; i-- > 1;)
+        if (prefix.text[i] == '0' && ++zeros == 3) { prefix.text[i] = 0; break; }
+}
+Word PictureSeries::operator[](int number) const {
+    Word name;
+    std::snprintf(name.text, sizeof(name.text), "%s%03d%s", prefix.text, number, extension.text);
+    return name;
+}
+int PictureSeries::count() const {
+    if (!isSeries) return 0;
+    int number = 0;
+    for (Word name;; ++number) {
+        std::snprintf(name.text, sizeof(name.text), "%s%03d", prefix.text, number);
+        if (!findPicture(name.text)) return number;
+    }
+}
+
+// ---- what all kinds have in common
+void ParticleKind::construct(const String& newName, SystemKind* owner, EmitterKind* from) {
+    table = calls::kParticleTable;
+    users = 1;
+    name.construct(newName.view());
+    setRef(system, owner);
+    setRef(emitter, from);
+    pictures = {};
+    share = 1.0f;
+    longestLife = 1000.0f;
+    unknown58 = 0.0f;
+    unknown78 = 1;
+    for (const CurveName<ParticleKind>& c : kCurves) (this->*c.place).address = 0;
+    for (const SwitchName& s : kSwitches) this->*s.place = 0;
+    picturesRepeat = 1;
+    layer = firstPicture = lastPicture = 0;
+    hasLight = 0;
+    addPicture({0.0f, 0.0f}, {0.98f, 0.98f});
+}
+void ParticleKind::destroy() {
+    table = calls::kParticleTable;
+    endCurves(this, kCurves);
+    release(pictures.items.get());
+    pictures = {};
+    name.destroy();
+    call(calls::kEndCounted, this);
+}
+void ParticleKind::addPicture(const Picture::Corner& from, const Picture::Corner& to) { pictures.append(pictureOf(from, to)); }
+void ParticleKind::limitPictures() {
+    lastPicture = std::min(lastPicture, pictures.count - 1);
+    firstPicture = std::min(firstPicture, lastPicture);
+}
+bool ParticleKind::loadPictures(const char* texture) {
+    if (!texture || texture[0] == 0) return false;
+    pictures.count = 0;
+    if (const void* picture = findPicture(texture)) addPicture(cornersOf(picture)[0], cornersOf(picture)[1]);
+    else {                                                                // a texture of its own; loaded now so that it is there later
+        const OwnedString file(texture);
+        auto* loaded = callVirtual<CountedObject*>(global<Ref<void>>(calls::kRenderer).get(), 25, {&file, 0});
+        addPicture({0.0f, 0.0f}, {1.0f, 1.0f});
+        if (loaded && _InterlockedDecrement(reinterpret_cast<long*>(&loaded->users)) == 0) callVirtual(loaded, 0);
+    }
+    const PictureSeries series(texture);
+    const int count = series.count();
+    for (int i = 1; i < count; ++i) {
+        const void* picture = findPicture(series[i].text);
+        if (!picture) break;
+        addPicture(cornersOf(picture)[0], cornersOf(picture)[1]);
+    }
+    limitPictures();
+    return true;
+}
+s32 ParticleKind::pictureNumber(s32 wanted) const {
+    const s32 count = lastPicture - firstPicture + 1;
+    if (picturesRepeat) return count > 0 ? ((wanted - firstPicture) % count + count) % count + firstPicture : firstPicture;                                          // also before the first one
+    return wanted < firstPicture ? firstPicture : std::min(wanted, lastPicture);
+}
+void ParticleKind::setShader(const char* shader) { isAdditive = compareNames(shader ? shader : "", "Additive") == 0; }
+void ParticleKind::nameMaterial(const char* file) {
+    if (layer >= 0 && layer < system->layerCount) system->layers[layer]->material.assign(file);                                                                      // the game did not look whether there is a layer
+}
+bool ParticleKind::readSwitch(const char* text) {
+    const Words words(text);
+    const Word switchName = words[0], value = words[1];
+    if (switchName.is("Texture")) loadPictures(value.text);
+    else if (switchName.is("Layer")) layer = system->findLayer(value.text);
+    else if (switchName.is("Shader")) callVirtual(this, 4, {value.text}); // setShader; models and tracers have none
+    else {
+        for (const SwitchName& s : kSwitches)
+            if (switchName.is(s.name)) { this->*s.place = value.isOn(); return true; }
+        return false;
+    }
+    return true;
+}
+bool ParticleKind::readCurve(const char* param, CurveKeys& keys, float spread) {
+    const auto is = [param](const char* other) { return compareNames(param, other) == 0; };
+    if (is("BornRatio")) share = keys.first();
+    else if (is("TerminateAfter")) longestLife = keys.first();
+    else if (is("AnimStartFrame")) firstPicture = static_cast<s32>(keys.first());
+    else if (is("AnimEndFrame")) lastPicture = static_cast<s32>(keys.first());
+    else return takeCurve(this, kCurves, param, keys, spread);
+    return true;
+}
+
+// ---- the kinds one by one
+void SpriteKind::setSize(Curve* curve) {
+    if (size.get() != curve) endCurve(size);
+    setRef(size, curve);
+    largestSize = curve ? curve->highest() : 0.0f;
+}
+void ObjectKind::setSize(Curve* curve) {
+    if (size.get() != curve) endCurve(size);
+    setRef(size, curve);
+    sizeAtStart = curve ? curve->at(0.0f) : 0.0f;
+}
+void AxialKind::findAxis() { axis = turnFromAngles(1.5707964f - elevation * kDegree, heading * kDegree, 0.0f).up; }
+void AxialKind::setAlignment(const char* name) {
+    constexpr const char* kNames[] = {"Center", "Bottom", "Top", "Left", "Right"};
+    alignment = kCentre;
+    for (s32 i = 0; i < 5; ++i)
+        if (compareNames(name ? name : "", kNames[i]) == 0) alignment = static_cast<Alignment>(i);
+}
+// NAME.mdl, or NAME01.mdl: then all numbers from there on
+void ObjectKind::loadModels(const char* file) {
+    models.resize(0);
+    void* files = global<Ref<void>>(calls::kFileSystem).get();
+    OwnedString resolved(file ? file : "");
+    call(calls::kResolveName, files, {&resolved});
+    const std::string path(resolved.view());
+    const size_t dot = path.rfind('.');
+    const std::string stem = path.substr(0, dot), extension = dot == std::string::npos ? std::string() : path.substr(dot);
+    const auto load = [&](const std::string& name) {
+        OwnedString wanted(name);
+        if (!call<bool>(calls::kResolveName, files, {&wanted})) return false;
+        const u32 manager = call(calls::kResources, 0), kind = global<u32>(calls::kResourceKind);
+        Counted<CountedObject> model;                                     // ours already: the manager counted it
+        model.address = kind ? call(calls::kLoadResource, manager, {&wanted, kind}) : call(calls::kLoadDefaultResource, manager, {&wanted});
+        models.reserve(models.count + 1);
+        models.items[models.count++] = model;
+        return true;
+    };
+    size_t digits = 0;
+    while (digits + 1 < stem.size() && stem[stem.size() - 1 - digits] >= '0' && stem[stem.size() - 1 - digits] <= '9') ++digits;
+    if (digits == 0) { load(stem + extension); return; }
+    const std::string front = stem.substr(0, stem.size() - digits);
+    char number[32];
+    for (long n = std::strtol(stem.c_str() + stem.size() - digits, nullptr, 10);; ++n) {
+        std::snprintf(number, sizeof(number), "%0*ld", static_cast<int>(std::min<size_t>(digits, 20)), n);
+        if (!load(front + number + extension)) return;
+    }
+}
+void TracerKind::addPicture(void* picture) {
+    if (pictureCount == pictureRoom) {
+        pictureRoom = pictureRoom * 2 + 2;
+        auto* larger = allocateArray<Ref<void>>(static_cast<s32>(pictureRoom));
+        if (pictureCount) std::memcpy(larger, pictureList.get(), pictureCount * sizeof(Ref<void>));
+        release(pictureList.get());
+        setRef(pictureList, larger);
+    }
+    setRef(pictureList.get()[pictureCount++], picture);
+}
+void TracerKind::loadTracerPictures(const char* texture) {
+    pictureCount = 0;
+    const PictureSeries series(texture);
+    const int count = series.count();
+    if (count == 0) {
+        if (void* picture = findPicture(texture)) addPicture(picture);
+        return;
+    }
+    for (int i = 0; i < count; ++i) {
+        void* picture = findPicture(series[i].text);
+        if (!picture) return;
+        addPicture(picture);
+    }
+}
+
+// ---- reading: the lines that only one kind knows
+namespace {
+bool readOwnLine(ParticleKind*, const Param&) { return false; }           // a line without a curve
+bool readOwnLine(AxialKind* kind, const Param& param) {
+    if (param.is("FollowDirection")) kind->followsWay = param.value().isOn();
+    else if (param.is("AxialScaleType")) kind->setAlignment(param.value().text);
+    else return false;
+    return true;
+}
+bool readOwnLine(ObjectKind* kind, const Param& param) {
+    if (!param.is("Model")) return false;
+    callVirtual(kind, 8, {param.value().text});                           // loadModels
+    return true;
+}
+bool readOwnLine(TracerKind* kind, const Param& param) {
+    if (param.is("ShowBullet")) kind->showsBullet = param.value().isOn();
+    else if (param.is("BulletHeadTexture")) setRef(kind->headPicture, findPicture(param.value().text));
+    else if (param.is("BulletTailTexture")) setRef(kind->tailPicture, findPicture(param.value().text));
+    else if (param.is("TracerTexture")) kind->loadTracerPictures(param.value().text);
+    else return false;
+    return true;
+}
+void readOwnCurve(SpriteKind* kind, const Param& param, CurveParam& curve) {
+    if (param.is("Size")) kind->setSize(makeCurve(curve.keys, curve.spread));
+    else takeCurve(kind, kSpriteCurves, param.name.text, curve.keys, curve.spread);
+}
+void readOwnCurve(FloatingKind* kind, const Param& param, CurveParam& curve) { takeCurve(kind, kFloatingCurves, param.name.text, curve.keys, curve.spread); }
+void readOwnCurve(AxialKind* kind, const Param& param, CurveParam& curve) {
+    if (param.is("AngleElevation")) kind->elevation = curve.first();
+    else if (param.is("AngleHeading")) kind->heading = curve.first();
+    else { takeCurve(kind, kAxialCurves, param.name.text, curve.keys, curve.spread); return; }
+    kind->findAxis();
+}
+void readOwnCurve(ObjectKind* kind, const Param& param, CurveParam& curve) {
+    if (param.is("Size")) kind->setSize(makeCurve(curve.keys, curve.spread));
+    else takeCurve(kind, kObjectCurves, param.name.text, curve.keys, curve.spread);
+}
+void readOwnCurve(TracerKind* kind, const Param& param, CurveParam& curve) {
+    if (param.is("MaxSegmentNum")) kind->mostPieces = curve.first();
+    else if (param.is("MinSegmentLength")) kind->shortestPiece = curve.first();
+    else if (param.is("SegmentLifeTime")) kind->pieceLife = curve.first();
+    else if (param.is("BulletLifeTime")) kind->bulletLife = curve.first();
+    else if (param.is("BulletTailLength")) kind->tailLength = curve.first();
+    else if (param.is("TileLength")) takeCurve(kind, kTracerCurves, param.name.text, curve.keys, 0.0f);                                                              // no chance part; the game left it to chance
+    else if (!takeCurve(kind, kTracerCurves, param.name.text, curve.keys, curve.spread))
+        for (const ColourName& c : kTracerColours) {
+            if (!param.is(c.name)) continue;
+            Ref<Curve>& place = (kind->*c.colour)[c.part];
+            endCurve(place);
+            setRef(place, makeCurve(curve.keys, curve.spread));
+        }
+}
+template <class KIND> bool readKind(KIND* kind, TextFile* file) {
+    if constexpr (!std::is_same_v<KIND, FloatingKind> && !std::is_same_v<KIND, AxialKind>) kind->hasLight = 0;
+    file->readBlock([&](const Words& words) {
+        if (!words[0].is("Param")) return;
+        const Param param(words);
+        if (kind->readSwitch(param.text()) || readOwnLine(kind, param)) return;
+        CurveParam curve(words);
+        if (!kind->readCurve(param.name.text, curve.keys, curve.spread)) readOwnCurve(kind, param, curve);
+    });
+    return true;
+}
+
+// ---- beginning and end. TABLE: of the kind that is used; the game has a second one for an empty base class of three kinds
+template <class KIND, u32 TABLE, ParticleKind::Shape SHAPE> KIND* constructKind(KIND* kind, const String* name, SystemKind* system, EmitterKind* emitter) {
+    std::memset(static_cast<void*>(reinterpret_cast<u8*>(kind) + sizeof(ParticleKind)), 0, sizeof(KIND) - sizeof(ParticleKind));
+    kind->construct(*name, system, emitter);
+    kind->table = TABLE;
+    kind->shape = SHAPE;
+    return kind;
+}
+void destroySprite(SpriteKind* kind) {
+    kind->table = calls::kSpriteBaseTable;
+    endCurves(kind, kSpriteCurves);
+    endCurve(kind->size);
+    kind->destroy();
+}
+void destroyFloating(FloatingKind* kind) {
+    kind->table = calls::kFloatingBaseTable;
+    endCurves(kind, kFloatingCurves);
+    kind->destroy();
+}
+void destroyAxial(AxialKind* kind) {
+    kind->table = calls::kAxialBaseTable;
+    endCurves(kind, kAxialCurves);
+    kind->destroy();
+}
+void destroyObject(ObjectKind* kind) {
+    kind->table = calls::kObjectTable;
+    endCurves(kind, kObjectCurves);
+    endCurve(kind->size);
+    kind->models.destroy();
+    kind->destroy();
+}
+void destroyTracer(TracerKind* kind) {
+    kind->table = calls::kTracerTable;
+    endCurves(kind, kTracerCurves);
+    for (const ColourName& c : kTracerColours) endCurve((kind->*c.colour)[c.part]);
+    release(kind->pictureList.get());
+    kind->destroy();
+}
+template <class KIND, u32 TABLE, ParticleKind::Shape SHAPE> ParticleKind* makeKind(const String& name, EmitterKind* emitter) {
+    return constructKind<KIND, TABLE, SHAPE>(static_cast<KIND*>(allocate(sizeof(KIND))), &name, emitter->system.get(), emitter);
+}
+}  // namespace
+
+ParticleKind* createParticle(const String& name, const String& type, EmitterKind* emitter, TextFile& file) {
+    ParticleKind* kind = sameName(type, "SpriteParticle") ? makeKind<SpriteKind, calls::kSpriteTable, ParticleKind::kSprite>(name, emitter)
+        : sameName(type, "AxialParticle") ? makeKind<AxialKind, calls::kAxialTable, ParticleKind::kSprite>(name, emitter)
+        : sameName(type, "FloatingParticle") ? makeKind<FloatingKind, calls::kFloatingTable, ParticleKind::kFloating>(name, emitter)
+        : sameName(type, "ObjectParticle") ? makeKind<ObjectKind, calls::kObjectTable, ParticleKind::kObject>(name, emitter)
+        : sameName(type, "TracerParticle") ? makeKind<TracerKind, calls::kTracerTable, ParticleKind::kTracer>(name, emitter) : nullptr;
+    if (!kind) { file.skipBlock(); return nullptr; }                      // the game crashed
+    callVirtual(kind, 2, {&file});
+    return kind;
+}
+
+// ---- the functions of the game
+namespace {
+ParticleKind* constructParticle(ParticleKind* kind, const String* name, SystemKind* system, EmitterKind* emitter) { kind->construct(*name, system, emitter); return kind; }
+void destroyParticle(ParticleKind* kind) { kind->destroy(); }
+bool readParticleSwitch(ParticleKind* kind, const Ref<const char>* line) { return kind->readSwitch(line->get()); }
+bool readParticleCurve(ParticleKind* kind, const Ref<const char>* name, CurveKeys* keys, float percent) { return kind->readCurve(name->get(), *keys, percent * 0.01f); }
+bool loadPictures(ParticleKind* kind, const char* texture) { return kind->loadPictures(texture); }
+void limitPictures(ParticleKind* kind) { kind->limitPictures(); }
+s32 pictureNumber(const ParticleKind* kind, s32 wanted) { return kind->pictureNumber(wanted); }
+void setShader(ParticleKind* kind, const char* shader) { kind->setShader(shader); }
+void nameSpriteMaterial(ParticleKind* kind) { kind->nameMaterial("ParticleSprite.mvfm"); }
+void nameAxialMaterial(ParticleKind* kind) { kind->nameMaterial("ParticleAxial.mvfm"); }
+void nameFloatingMaterial(ParticleKind* kind) { kind->nameMaterial("ParticleFloating.mvfm"); }
+void findAxis(AxialKind* kind) { kind->findAxis(); }
+void setAlignment(AxialKind* kind, const char* name) { kind->setAlignment(name); }
+void setSpriteSize(SpriteKind* kind, Curve* curve) { kind->setSize(curve); }
+void setObjectSize(ObjectKind* kind, Curve* curve) { kind->setSize(curve); }
+void forgetModels(ObjectKind* kind) { kind->models.resize(0); }
+void loadModels(ObjectKind* kind, const char* file) { kind->loadModels(file); }
+void loadTracerPictures(TracerKind* kind, const char* texture) { kind->loadTracerPictures(texture); }
+ParticleKind* createKind(const String* type, const String* name, EmitterKind* emitter, TextFile* file) { return createParticle(*name, *type, emitter, *file); }
+Picture* constructPicture(Picture* picture, const Picture::Corner* from, const Picture::Corner* to) { *picture = pictureOf(*from, *to); return picture; }
+void appendPicture(Array<Picture>* pictures, const Picture* picture) { pictures->append(*picture); }
+void destroyPictures(Array<Picture>* pictures) { pictures->count = 0; release(pictures->items.get()); }
+void clearPictures(Array<Picture>* pictures) { pictures->count = 0; }
+int countPictures(const char* texture) { return PictureSeries(texture).count(); }
+String* nameOfPicture(String* to, const char* texture, s32 number) { to->construct(PictureSeries(texture)[number].text); return to; }
+
+x32::Rep rows[] = {
+    {0xAF3A20, "particle_looks", "countPictures", GAME_MEMBER(countPictures)},
+    {0xAF3B50, "particle_looks", "nameOfPicture", GAME_REGISTERS(nameOfPicture)},
+    {0xAF80F0, "particle_looks", "setObjectSize", GAME_MEMBER(setObjectSize)},
+    {0xAF8940, "particle_looks", "forgetModels", GAME_MEMBER(forgetModels)},
+    {0xAF89E0, "particle_looks", "constructObject", GAME_MEMBER((constructKind<ObjectKind, calls::kObjectTable, ParticleKind::kObject>))},
+    {0xAF8A40, "particle_looks", "destroyObject", GAME_MEMBER(destroyObject)},
+    {0xAF8BD0, "particle_looks", "readObject", GAME_MEMBER(readKind<ObjectKind>)},
+    {0xAF9660, "particle_looks", "loadModels", GAME_MEMBER(loadModels)},
+    {0xB00770, "particle_looks", "constructFloating", GAME_MEMBER((constructKind<FloatingKind, calls::kFloatingTable, ParticleKind::kFloating>))},
+    {0xB00880, "particle_looks", "constructPicture", GAME_MEMBER(constructPicture)},
+    {0xB00920, "particle_looks", "limitPictures", GAME_MEMBER(limitPictures)},
+    {0xB00980, "particle_looks", "readParticleCurve", GAME_MEMBER(readParticleCurve)},
+    {0xB00CE0, "particle_looks", "createParticle", GAME_REGISTERS(createKind)},
+    {0xB00EE0, "particle_looks", "appendPicture", GAME_MEMBER(appendPicture)},
+    {0xB00F30, "particle_looks", "clearPictures", GAME_MEMBER(clearPictures)},
+    {0xB00F70, "particle_looks", "destroyPictures", GAME_MEMBER(destroyPictures)},
+    {0xB00FB0, "particle_looks", "destroyParticle", GAME_MEMBER(destroyParticle)},
+    {0xB01150, "particle_looks", "constructParticle", GAME_MEMBER(constructParticle)},
+    {0xB01350, "particle_looks", "loadPictures", GAME_MEMBER(loadPictures)},
+    {0xB015C0, "particle_looks", "readParticleSwitch", GAME_MEMBER(readParticleSwitch)},
+    {0xB058E0, "particle_looks", "constructAxial", GAME_MEMBER((constructKind<AxialKind, calls::kAxialBaseTable, ParticleKind::kSprite>))},
+    {0xB05940, "particle_looks", "destroyAxial", GAME_MEMBER(destroyAxial)},
+    {0xB05D00, "particle_looks", "findAxis", GAME_MEMBER(findAxis)},
+    {0xB06210, "particle_looks", "setAxialShader", GAME_MEMBER(setShader)},
+    {0xB062F0, "particle_looks", "setAlignment", GAME_MEMBER(setAlignment)},
+    {0xB064A0, "particle_looks", "readAxial", GAME_MEMBER(readKind<AxialKind>)},
+    {0xB06A90, "particle_looks", "pictureNumber", GAME_MEMBER(pictureNumber)},
+    {0xB07660, "particle_looks", "nameAxialMaterial", GAME_MEMBER(nameAxialMaterial)},
+    {0xB076F0, "particle_looks", "constructFloatingBase", GAME_MEMBER((constructKind<FloatingKind, calls::kFloatingBaseTable, ParticleKind::kFloating>))},
+    {0xB07730, "particle_looks", "destroyFloating", GAME_MEMBER(destroyFloating)},
+    {0xB07C80, "particle_looks", "setFloatingShader", GAME_MEMBER(setShader)},
+    {0xB07D60, "particle_looks", "readFloating", GAME_MEMBER(readKind<FloatingKind>)},
+    {0xB087B0, "particle_looks", "nameFloatingMaterial", GAME_MEMBER(nameFloatingMaterial)},
+    {0xB08830, "particle_looks", "constructSprite", GAME_MEMBER((constructKind<SpriteKind, calls::kSpriteBaseTable, ParticleKind::kSprite>))},
+    {0xB08870, "particle_looks", "setSpriteSize", GAME_MEMBER(setSpriteSize)},
+    {0xB088B0, "particle_looks", "destroySprite", GAME_MEMBER(destroySprite)},
+    {0xB089E0, "particle_looks", "setSpriteShader", GAME_MEMBER(setShader)},
+    {0xB08AC0, "particle_looks", "readSprite", GAME_MEMBER(readKind<SpriteKind>)},
+    {0xB0A000, "particle_looks", "nameSpriteMaterial", GAME_MEMBER(nameSpriteMaterial)},
+    {0xB0A0B0, "particle_looks", "constructTracer", GAME_MEMBER((constructKind<TracerKind, calls::kTracerTable, ParticleKind::kTracer>))},
+    {0xB0A4E0, "particle_looks", "destroyTracer", GAME_MEMBER(destroyTracer)},
+    {0xB0A920, "particle_looks", "loadTracerPictures", GAME_MEMBER(loadTracerPictures)},
+    {0xB0AD50, "particle_looks", "readTracer", GAME_MEMBER(readKind<TracerKind>)},
+};
+const bool installed = install(rows);
+}  // namespace
+}  // namespace effects

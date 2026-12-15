@@ -60,7 +60,7 @@ void Install() {
     ultra::AddFlush(&Flush);
     const bool lifted = *reinterpret_cast<const volatile u8*>(0x875BB0) == 0xE9;
     const bool ported = *reinterpret_cast<const volatile u8*>(0x903670) == 0xE9;
-    ultra::Log("FASTLISTS: [fast_lists] tick=%ld%s world=%ld%s (CHUA THU)", tick_on,
+    ultra::Log("FASTLISTS: [fast_lists] tick=%ld%s world=%ld%s (untested)", tick_on,
                tick_on && !lifted ? " (no effect: 0x875BB0 is the exe's own)" : "", world_on,
                world_on && !ported ? " (no effect: 0x903670 is the exe's own)" : "");
 }

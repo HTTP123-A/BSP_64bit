@@ -1,0 +1,29 @@
+// xships9b3030e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xships9b3030e_calls.h"
+
+namespace game::xships9b3030e {
+namespace {
+// 9B3030
+s32 LandingApproach_RegistryScalarAdjustor(BotApproachLand* self, s32 arg1) {
+    return exe::CG_scalar_deleting_dtor(advance(self, -184), arg1);
+}
+
+// 9DFBE0
+Object_4* Recon_FindTargetInUnionList(Recon* self, s32 arg1) {
+    auto* child_E0C = self->field_E0C.get();
+    while (child_E0C) {
+        auto* child_8 = child_E0C->field_8.get();
+        if (child_8->field_4 == arg1) return child_8;
+        child_E0C = child_E0C->field_4.get();
+    }
+    return nullptr;
+}
+
+x32::Rep rows[] = {
+    {0x9B3030, "auto_ships", "LandingApproach_RegistryScalarAdjustor", GAME_MEMBER(LandingApproach_RegistryScalarAdjustor)},
+    {0x9DFBE0, "auto_ships", "Recon_FindTargetInUnionList", GAME_MEMBER(Recon_FindTargetInUnionList)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

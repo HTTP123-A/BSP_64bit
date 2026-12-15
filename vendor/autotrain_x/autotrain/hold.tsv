@@ -1,0 +1,19 @@
+# kept off by order of the merge man, the lead or the coordinator; same form as clean/own/<subject>/switches.tsv; off always wins. Take the line out when the author clears it
+# 00A1EEF0, 00A25B90: cleared by abff1080ad58b7008 on 14.12 23:27, the test was wrong, not the code
+mission_storage	off	writes saves: off until the save test of the automatic train passes in the real program (coordinator, 14.12)
+mission_storage_files	off	writes saves: off until the save test of the automatic train passes in the real program (coordinator, 14.12)
+mission_profile_archive	off	writes saves: off until the save test of the automatic train passes in the real program (coordinator, 14.12)
+mission_checkpoint	off	writes saves: off until the save test of the automatic train passes in the real program (coordinator, 14.12)
+mission_archive_text	off	writes saves: off until the save test of the automatic train passes in the real program (coordinator, 14.12)
+mission_settings_load	off	writes saves: off until the save test of the automatic train passes in the real program (coordinator, 14.12)
+mission_flow	off	stays off (coordinator, 14.12); its writer: try it alone first
+0072D7E0	off	on in B4, differs from the exe in made-up states (weapons, acd549, 14.12); line of his switches.tsv, which comes with T5
+00864880	off	on in B4, differs from the exe in made-up states (weapons, acd549, 14.12); line of his switches.tsv, which comes with T5
+frame_jobs	off	comes with the branch jobs, all its keys stay off (coordinator, 14.12)
+00735100	off	crash in updateNarrative 00735100 -> ShowText, IJN15 (T4, 14.12 23:49); until its writer has looked
+# 004C62A0 004C63E0 00BA3A60 00BA43B0 (ocean_under_water, on since B4): switched off alone the program stops at the start of every mission in initializeBeams (15.12 00:24); they stay on until the ocean lane repairs them
+frame_packet	on	series of a2a50 on the third laptop, 24 runs (coordinator, 15.12)
+less_draws	on	series of a2a50 on the third laptop, 24 runs (coordinator, 15.12)
+00BAA0F0	off	makeProfile: rest 1 too small in every case (aa59dfd7825b6ea29, 15.12 01:50)
+00745BE0	off	updateFort: a fort without a fire may start to burn (aa59dfd7825b6ea29, 15.12 02:12)
+008738B0	off	updateLight: a light of 0 s gets no number as radius (aa59dfd7825b6ea29, 15.12 02:28)

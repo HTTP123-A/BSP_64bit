@@ -10,6 +10,7 @@ local.json
 /assets/*
 !/assets/layout.tsv
 /locks/
+# owner's run/farm tools from the 32-bit tree: not used by the build, holds private host lists and a bundled Python (331 MB)
 /tools/mod/
 
 # ---- added for the first local commit (see docs/git_scan.md) ----
@@ -22,21 +23,14 @@ local.json
 *.bak_*
 *.__pre_*
 *.pre_*
-# build outputs, debugger and editor files
+# build outputs live in out/; these are only stray compiler/debugger leftovers. Prebuilt libraries and small tools that the build
+# needs (.lib, .dll, .exe) are NOT ignored: they must be in git (owner's rule: a clone plus the assets USB must build)
 *.obj
 *.pdb
 *.ilk
-*.exp
-*.lib
-*.exe
-*.dll
-*.map
-*.pch
 *.idb
-*.rsp
+*.pch
 .vs/
-.vscode/
-*.pkl
 # game data, films, sound, archives, dumps (copyrighted or large; they live in assets/, not in git)
 *.dds
 *.tga

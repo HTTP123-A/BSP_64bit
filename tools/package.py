@@ -1,5 +1,5 @@
 # package.py [--to FOLDER] [--compare FOLDER] - the folder for the player: out/package/BSP64. Build first (python -B build.py).
-#   Start: "Battlestations Pacific x64.exe" in it, settings: boot.ini, help: HUONG_DAN.txt. The saves in user\ are a copy of the newest backup ("saves" in local.json), read only there. A second call keeps user\ and boot.ini.
+#   Start: "Battlestations Pacific x64.exe" in it, settings: boot.ini, help: README_x64.txt. The saves in user\ are a copy of the newest backup ("saves" in local.json), read only there. A second call keeps user\ and boot.ini.
 #   --compare: says which files differ from another package. --to: copies it there; user\ and boot.ini that exist there are kept. Not while somebody plays.
 import filecmp, glob, os, re, shutil, subprocess, sys, zipfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\', '/'); os.chdir(ROOT); sys.path.insert(0, 'tools/build')
@@ -27,7 +27,7 @@ def make():
     subprocess.run([sys.executable, '-B', 'tools/build/assets.py', 'check'], creationflags=0x08000000)   # game data in assets/ and the game are the same files
     starter(); shutil.rmtree(P + '/bin', ignore_errors=True)                  # user\ (saves, options) and boot.ini of an older package stay
     put('out/bin/start.exe', 'Battlestations Pacific x64.exe')
-    for n in ('boot.ini', 'HUONG_DAN.txt'):
+    for n in ('boot.ini', 'README_x64.txt'):
         if n == 'boot.ini' and os.path.exists(P + '/' + n): continue
         open(P + '/' + n, 'wb').write(b'\xef\xbb\xbf' + open('src/start/' + n, encoding='utf-8-sig').read().replace('\r', '').replace('\n', '\r\n').encode())
     for a, b in {'bsp64.exe': 'boot.exe', 'bsp64.pdb': 'boot.pdb', 'bsp_guest.exe': 'bsp_guest.exe', 'renderer/bsp_r4.dll': 'renderer/bsp_r4.dll'}.items(): put('out/bin/' + a, 'bin/' + b)
@@ -43,6 +43,7 @@ def compare(other):
 def install(to):
     if playing(): sys.exit('somebody plays: not installed')
     shutil.rmtree(to + '/bin', ignore_errors=True); os.makedirs(to, exist_ok=True)
+    if os.path.exists(to + '/HUONG_DAN.txt'): os.remove(to + '/HUONG_DAN.txt')   # the help file of older packages, now README_x64.txt
     for n in os.listdir(P):
         if n in ('user', 'boot.ini') and os.path.exists(to + '/' + n): print('kept', n); continue
         (shutil.copytree if os.path.isdir(P + '/' + n) else shutil.copy2)(P + '/' + n, to + '/' + n)

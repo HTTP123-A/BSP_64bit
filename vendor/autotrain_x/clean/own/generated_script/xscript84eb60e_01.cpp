@@ -1,0 +1,17 @@
+// xscript84eb60e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xscript84eb60e_calls.h"
+
+namespace game::xscript84eb60e {
+namespace {
+// 84EB60
+void Stationary_ResetLuaClassTable() {
+    exe::LuaMachine_RunString(g_E188A8->field_1A08->luaMachine_4, kText_StationaryClass_nil, 0, 0, 2);
+}
+
+x32::Rep rows[] = {
+    {0x84EB60, "auto_script", "Stationary_ResetLuaClassTable", GAME_STDCALL(Stationary_ResetLuaClassTable)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

@@ -1,0 +1,327 @@
+// flight_controller.cpp - the flight model of one plane: what the stick does at its speed, stall, wrecks that tumble, speeds against a carrier.
+#include "planes_types.h"
+
+namespace game::planes {
+namespace {
+float tuned(u32 address) { return global<float>(address); }
+float tuning(u32 offset) { return at<float>(call<void*>(calls::kTuning, 0), offset); }
+float between(u32 x0, float y0, u32 x1, float y1, float x) { return interpolateClamped(tuned(x0), y0, tuned(x1), y1, x); }
+
+// ---- speeds in the world and along the axes of the plane
+void updateSpeed(FlightController* f) {
+    f->speed = length(f->velocity);
+    const float share = f->speed > 0.0f ? 1.0f / f->speed : 0.0f;            // the game divided by 0
+    f->sideShare = f->localVelocity.x * share;
+    f->upShare = f->localVelocity.y * share;
+    f->rollRate = f->localSpin.z;
+    f->pitchRate = f->localSpin.x;
+    f->turnRate = -f->localSpin.y;
+}
+void updateForward(FlightController* f, float seconds) {                     // 0: a new start
+    const float before = f->forwardBefore;
+    f->forwardBefore = f->localVelocity.z;
+    if (seconds != 0.0f) { f->forwardAcceleration = (f->localVelocity.z - before) / seconds; return; }
+    f->forwardAcceleration = 0.0f;
+    f->acceleration = f->localAcceleration = kNoVector;
+}
+void refreshLocal(FlightController* f) {
+    f->toLocal = inverseOf(localPose(f->plane.get()));
+    const Turn turn = f->toLocal.turn();
+    f->localVelocity = turn.apply(f->velocity);
+    f->localSpin = turn.apply(f->spin);
+    updateSpeed(f);
+}
+void toWorldVelocity(FlightController* f) {
+    const Turn turn = localPose(f->plane.get()).turn();
+    f->velocity = turn.apply(f->localVelocity);
+    f->spin = turn.apply(f->localSpin);
+    updateSpeed(f);
+}
+void setForwardSpeed(FlightController* f, float speed) {
+    f->localVelocity = {0.0f, 0.0f, speed};
+    f->localSpin = kNoVector;
+    call(calls::kToWorldVelocity, f);
+    f->velocityBefore = f->velocity;
+}
+void setWorldVelocity(FlightController* f, const Vec3* velocity) {
+    if (!f->cls) f->cls = f->plane->cls;
+    f->velocity = f->velocityBefore = *velocity;
+    f->spin = kNoVector;
+    call(calls::kRefreshLocal, f);
+    call(calls::kUpdateForward, f, {0.0f});
+}
+void changeParent(FlightController* f, Unit* to) {                           // from the air onto a moving deck and back: the speed is against the parent
+    Unit* from = parentOf(f->plane.get());
+    if (from == to) return;
+    if (from) {
+        const Turn turn = worldPose(from).turn();
+        f->velocity = turn.apply(f->velocity) + velocityOf(from);
+        f->spin = turn.apply(f->spin);
+    }
+    if (to) {
+        const Vec3 left = f->velocity - velocityOf(to);
+        const Turn turn = worldInverse(to).turn();
+        f->velocity = turn.apply(left);
+        f->spin = turn.apply(f->spin);
+    }
+    f->velocityBefore = f->velocity;
+}
+float forwardSpeed(const FlightController* f) {                              // through the air: a deck that moves ahead helps a little
+    const Plane* plane = f->plane.get();
+    const Unit* parent = parentOf(plane);
+    if (!parent) return f->localVelocity.z;
+    const float wind = worldInverse(plane).turn().apply(velocityOf(parent)).z;
+    return f->localVelocity.z + wind * (wind < 0.0f ? 0.8f : 0.1f);
+}
+void showAhead(const FlightController* f, float seconds) {                   // the picture between two steps
+    if (seconds == 0.0f) return;
+    Plane* plane = f->plane.get();
+    Matrix pose = plane->pose;
+    pose.place.v += (plane->drift + f->velocity) * seconds;
+    at<Matrix>(plane, 0x74) = pose;
+}
+void reset(FlightController* f) {
+    if (!f->isReset) {
+        f->localVelocity = f->localSpin = f->acceleration = f->localAcceleration = kNoVector;
+        f->speed = f->forwardAcceleration = f->forwardBefore = 0.0f;
+        f->fallsDown = 0;
+        f->toLocal = Matrix{};
+        f->wire = f->rollRate = f->pitchRate = 0.0f;
+        call(calls::kToWorldVelocity, f);
+        f->velocityBefore = f->velocity;
+        f->isReset = 1;
+    }
+    if (f->dynamics && f->plane && f->plane->cls) f->dynamics->catapultSpeed = callFloat(calls::kLevelSpeed, f->plane->cls.get()) * 1.05f;
+}
+
+// ---- for a saved game and for another machine
+FlightRecord* writeRecord(const FlightController* f, FlightRecord* r) {
+    const Dynamics& d = *f->dynamics.get();
+    *r = {f->velocity, f->localVelocity, f->spin, f->brakes, f->turbo, 0, r->unknown27, f->wire, d.heldSeconds, d.heldDirection};
+    return r;
+}
+void applyRecord(FlightController* f, const FlightRecord* r) {
+    f->velocity = f->velocityBefore = r->velocityIsLocal ? localPose(f->plane.get()).turn().apply(r->localVelocity) : r->velocity;
+    f->spin = r->spin;
+    call(calls::kRefreshLocal, f);
+    call(calls::kUpdateForward, f, {0.0f});
+    f->turbo = r->turbo;
+    f->brakes = r->brakes;
+    f->wire = r->wire;
+    f->dynamics->heldDirection = r->heldDirection;
+    f->dynamics->heldSeconds = r->heldSeconds;
+}
+
+// ---- small timers and switches
+void tearDown(FlightController* f, u32 always) {                             // from now on it falls. A guest waits for the host
+    if ((always & 0xFF) != 0 || (theGame() && (theGame()->sessionMode == 0 || theGame()->sessionMode == 1))) f->fallsDown = 1;
+}
+void stepTimers(FlightController* f, float seconds) {
+    Dynamics* d = f->dynamics.get();
+    if (!d) return;
+    if (theGame()->sessionMode == 2) d->heldSeconds = 0.0f;
+    if (d->catapultSeconds <= 0.0f) return;
+    d->catapultSeconds -= seconds;
+    if (!f->plane->isFlying()) d->catapultSeconds = -1.0f;
+}
+const float* setWire(FlightController* f, float pulledOut) {
+    const auto& longest = at<float>(call<void*>(calls::kTuning, 0), 0x51C);
+    f->wire = std::min(pulledOut, longest);
+    return &longest;
+}
+float turnRateOfLeader(const FlightController* f) {                          // radians per second, from his stick and his roll
+    const Plane* plane = f->plane.get();
+    if (!plane) return 0.0f;
+    const PlaneClass& c = *f->cls.get();
+    const float sine = std::sin(plane->roll), cosine = std::cos(plane->roll), level = std::cos(plane->pitch);
+    const float pull = plane->input.pitch * c.pitchRate + c.yawRate * c.yawByRoll * cosine * level + level * c.turnByRoll;
+    return plane->input.yaw * cosine * c.yawRate + pull * sine;
+}
+
+// ---- what the stick does
+float authority(const FlightController* f) {                                 // 0 .. 1, by speed and load
+    const Plane* plane = f->plane.get();
+    const float least = interpolateClamped(3.0f, 0.0f, 6.0f, 0.25f, plane->stateSeconds);
+    const float bySpeed = between(calls::kAuthorityFrom, 0.0f, calls::kAuthorityTo, 1.0f, callFloat(calls::kForwardSpeed, f) / f->cls->stallSpeed);
+    const float held = f->dynamics->heldSeconds * 0.6f + bySpeed;
+    const float share = held < least ? least : std::min(held, 1.0f);
+    return callFloat(calls::kBombLoad, plane) * share * share;
+}
+float taxiYaw(const FlightController* f) {                                   // the tail wheel: sharp turns only while it is slow
+    constexpr float kTurnAtRest = 0.87266463f, kKmh = 3.6f;                  // radians per second
+    const Plane* plane = f->plane.get();
+    const float yawRate = f->cls->yawRate, power = plane->input.power;
+    float atRest = std::max(kTurnAtRest / yawRate, yawRate * tuned(calls::kTaxiTurn));
+    if (call<bool>(calls::kIsParkBomber, plane) && plane->isLanding) atRest *= 0.5f;
+    const float bySpeed = between(calls::kTaxiFrom, atRest, calls::kTaxiTo, 1.0f, f->speed);
+    const float slow = interpolateClamped(0.001f, 6.0f, 0.1f, 1.0f, power) / kKmh, rolling = interpolateClamped(0.01f, 15.0f, 0.1f, 6.0f, power) / kKmh;
+    return bySpeed * interpolateClamped(slow, 0.0f, rolling, 1.0f, f->speed);
+}
+float waterYaw(const FlightController* f) {                                  // ? a flying boat on the water steers badly in between
+    if (f->speed >= tuned(calls::kWaterFast)) return 1.0f;
+    const float slow = tuned(calls::kWaterSlow), worst = tuned(calls::kWaterYawShare);
+    if (f->plane->input.power <= 0.0f) return interpolateClamped(0.0f, 0.0f, slow * 0.8f, 1.0f, f->speed);
+    if (f->speed > slow) return interpolateClamped(slow * 1.25f, worst, tuned(calls::kWaterFast), 1.0f, f->speed);
+    return interpolateClamped(0.0f, 0.0f, slow * 0.8f, worst, f->speed);
+}
+struct Factors { float pitchAndRoll, yaw; bool inAir; };
+Factors factorsOf(const FlightController* f) {
+    const float share = callFloat(calls::kAuthority, f);
+    switch (f->mode) {
+    case FlightMode::kInAir: return {share, share, true};
+    case FlightMode::kOnGround: return {share, f->speed < tuned(calls::kTaxiTo) ? taxiYaw(f) : 1.0f, false};
+    case FlightMode::kOnWater: {
+        const float upright = f->plane ? between(calls::kWaterUpFrom, 1.0f, calls::kWaterUpTo, 0.0f, worldPose(f->plane.get()).up.v.y) : 1.0f;
+        return {upright * share, (f->plane ? waterYaw(f) : 1.0f) * tuned(calls::kWaterYaw), false};
+    }
+    default: return {0.01f, 0.01f, false};
+    }
+}
+void factorsEntry(const FlightController* f, float* pitchAndRoll, float* yaw, u8* inAir) {
+    const Factors factors = factorsOf(f);
+    *pitchAndRoll = factors.pitchAndRoll;
+    *yaw = factors.yaw;
+    *inAir = factors.inAir;
+}
+
+// the turn rate runs after the wanted one: fast for a large gap, never slower than atLeast
+float approach(float now, float wanted, float gain, float atLeast, float seconds) {
+    const float gap = std::fabs(wanted - now);
+    const float speed = (gap * tuned(calls::kGainLinear) + gap * gap * tuned(calls::kGainSquare) + tuned(calls::kGainConstant)) * std::fabs(gain);
+    return stepTowards(now, wanted, std::max(speed, atLeast) * seconds);
+}
+float wreckRoll(const FlightController* f, float roll) {                     // a wreck loses the stick and begins to spin to one side
+    const Plane* plane = f->plane.get();
+    roll *= interpolateClamped(0.0f, 1.0f, tuned(calls::kWreckRollEnd), tuned(calls::kWreckRollLeft), plane->deadSeconds);
+    if (!plane->spinsDown) return roll;
+    const float spin = std::min(plane->deadSeconds * 4.0f, 1.0f) * tuned(calls::kWreckSpin) * std::max(0.35f, f->cls->rollRate);
+    return plane->spinsRight ? roll + spin : roll - spin;
+}
+void recoverYaw(Plane* plane, float seconds) {
+    if (seconds > 0.0f) plane->kept.yawShare = stepTowards(plane->kept.yawShare, 1.0f, seconds * 0.5f);
+}
+void steer(FlightController* f, float seconds) {                             // stick -> turn rates
+    float pitchAndRoll, yawFactor;
+    u8 inAir;
+    call(calls::kModeFactors, f, {&pitchAndRoll, &yawFactor, &inAir});
+    Plane* plane = f->plane.get();
+    const PlaneClass& c = *f->cls.get();
+    float roll = (plane->rollTrim + plane->kept.roll) * c.rollRate * pitchAndRoll;
+    if (plane->state == kUnderPlayer) roll *= interpolateClamped(0.0f, 1.0f, 0.10471976f, -0.1f, std::fabs(plane->roll));
+    if (plane->dead) roll = wreckRoll(f, roll);
+    if (f->mode == FlightMode::kOnGround) roll = 0.0f;
+    const float pitch = plane->kept.pitch * c.pitchRate * pitchAndRoll * (plane->kept.pitch < 0.0f ? c.pushShare : 1.0f);
+    const float turn = plane->kept.yaw * c.yawRate * plane->kept.yawShare;
+    float yaw = turn * yawFactor;
+    recoverYaw(plane, seconds);
+    if (inAir) {                                                             // rolled to one side it turns there, and the rudder rolls it
+        yaw -= c.yawByRoll * c.yawRate * std::sin(plane->roll) * std::cos(plane->pitch);
+        roll += c.rollByYaw * pitchAndRoll * turn;
+    }
+    const float stalled = between(calls::kStallFrom, 1.0f, calls::kStallTo, 0.0f, callFloat(calls::kForwardSpeed, f) / c.stallSpeed)
+                        * between(calls::kSteepFrom, 1.0f, calls::kSteepTo, 0.0f, plane->pitch);
+    constexpr float kLeastOnGround = 0.6f;
+    const auto least = [&](float now, float wanted, float times) {           // in a stall a turn that shall end ends at once
+        if (!inAir) return kLeastOnGround;
+        const float gap = wanted - now;
+        return (gap >= 0.0f && now <= 0.0f) || (gap <= 0.0f && now >= 0.0f) ? std::fabs(now) * times * stalled : 0.0f;
+    };
+    Vec3& spin = f->localSpin;
+    spin.x = approach(spin.x, pitch, c.pitchGain * pitchAndRoll, least(spin.x, pitch, 1.5f), seconds);
+    spin.y = approach(spin.y, -yaw, yawFactor * c.yawGain, least(spin.y, -yaw, 1.0f), seconds);
+    spin.z = approach(spin.z, roll, pitchAndRoll * c.rollGain, inAir ? 0.0f : kLeastOnGround, seconds);
+}
+
+// ---- turning by a force: at = where it acts (from the middle of the plane, its own axes), force in the world; never faster than most * strength
+void pushAt(FlightController* f, const Vec3* where, const Vec3* force, float strength, float seconds, float most) {
+    const Plane* plane = f->plane.get();
+    Vec3 axis = cross(*force, worldPose(plane).turn().apply(*where));
+    if (length(axis) < 0.001f) axis = plane->pose.right.v;
+    axis = unit(axis) * strength;
+    for (int i = 0; i < 3; ++i) {
+        const float push = axisOf(axis, i);
+        float& spin = axisOf(f->spin, i);
+        if (push < 0.0f ? push * most < spin : spin < push * most) spin += push * seconds;
+    }
+}
+void pushNoseDown(FlightController* f, float strength, float seconds, float most) {
+    Vec3 nose{0.0f, 0.0f, 1.0f}, down{0.0f, -1.0f, 0.0f};
+    call(calls::kPushAt, f, {&nose, &down, strength, seconds, most});
+}
+bool isSpinning(const Plane* p) { return p->spinsDown || p->spinsRight || p->spinsFlat; }
+float stallOf(const FlightController* f, float speedShare) {                 // 0 .. 1: how much the nose falls
+    const Plane* plane = f->plane.get();
+    float stall = between(calls::kStallFrom, 1.0f, calls::kStallTo, 0.0f, speedShare), steep;
+    if (!plane->dead) steep = between(calls::kSteepTo, 1.0f, calls::kSteepFrom, 0.0f, plane->pitch);
+    else if (isSpinning(plane)) {
+        stall = std::max(stall, interpolateClamped(0.0f, 0.0f, tuned(calls::kWreckStallSecondsA), tuned(calls::kWreckStallA), plane->deadSeconds));
+        steep = between(calls::kWreckSteepFromA, 1.0f, calls::kWreckSteepToA, 0.0f, plane->pitch);
+    } else {
+        stall = std::max(stall, interpolateClamped(0.0f, 0.0f, tuned(calls::kWreckStallSecondsB), tuned(calls::kWreckStallB), plane->deadSeconds));
+        steep = between(calls::kWreckSteepFromB, 1.0f, calls::kWreckSteepToB, 0.0f, plane->pitch);
+    }
+    return steep * stall * std::clamp(plane->stateSeconds - 1.0f, 0.0f, 1.0f);
+}
+void freeFlight(FlightController* f, float seconds) {
+    const Plane* plane = f->plane.get();
+    f->mode = FlightMode::kInAir;
+    f->turbo = plane->input.turbo;
+    f->brakes = plane->input.brakes;
+    call(calls::kCoreLaw, f, {seconds, 0, 0, 0});
+    const float share = callFloat(calls::kForwardSpeed, f) / f->cls->stallSpeed;
+    if (share < tuned(calls::kStallTo) || plane->dead) {
+        const float stall = stallOf(f, share);
+        if (stall > 0.0f) pushNoseDown(f, stall * f->cls->stallTurn, seconds, 1.5f);
+        if (plane->dead) f->spin += f->tumble * seconds;
+    }
+    if (f->fallsDown) {                                                      // the faster and the more level, the harder the nose goes down
+        Vec3 over = velocityOf(plane);
+        over.y = 0.0f;
+        const float level = std::max(1.0f - std::fabs(plane->pitch), 0.0f), onWing = std::min(std::fabs(plane->roll) * 0.8f + 0.6f, 1.0f);
+        const float strength = onWing * level * interpolateClamped(0.0f, 4.0f, 69.444443f, 20.0f, length(over));
+        pushNoseDown(f, strength, seconds, 1000.0f);
+    }
+    f->groundSeconds = 0.0f;
+}
+bool rollOnGround(FlightController* f, float seconds, u32 braked) {          // false: it was in the air
+    const Plane* plane = f->plane.get();
+    if (!plane->isOnSite && plane->state != kBraking) {
+        call(calls::kFreeFlight, f, {seconds});
+        return false;
+    }
+    f->mode = FlightMode::kOnGround;
+    f->turbo = f->brakes = 0;
+    call(calls::kCoreLaw, f, {seconds, (braked & 0xFF) != 0 ? 0.0f : 1.0f, 0, 0});
+    const float pitch = f->cls->standingPitch;
+    f->groundUp = {0.0f, std::cos(pitch), std::sin(pitch)};
+    f->groundSeconds = tuned(calls::kGroundPush);
+    return true;
+}
+
+x32::Rep rows[] = {
+    {0x7D7DA0, "planes_steering", "turnRateOfLeader", GAME_MEMBER(turnRateOfLeader)},
+    {0x7D8020, "planes_steering", "updateSpeed", GAME_MEMBER(updateSpeed)},
+    {0x7D80C0, "planes_steering", "updateForward", GAME_MEMBER(updateForward)},
+    {0x7D8180, "planes_steering", "tearDown", GAME_MEMBER(tearDown)},
+    {0x7D81B0, "planes_steering", "stepTimers", GAME_MEMBER(stepTimers)},
+    {0x7D8230, "planes_steering", "showAhead", GAME_MEMBER(showAhead)},
+    {0x7D8330, "planes_steering", "writeRecord", GAME_MEMBER(writeRecord)},
+    {0x7D99C0, "planes_steering", "forwardSpeed", GAME_MEMBER(forwardSpeed)},
+    {0x7D9A70, "planes_steering", "authority", GAME_MEMBER(authority)},
+    {0x7D9C10, "planes_steering", "refreshLocal", GAME_MEMBER(refreshLocal)},
+    {0x7D9C80, "planes_steering", "toWorldVelocity", GAME_MEMBER(toWorldVelocity)},
+    {0x7D9CE0, "planes_steering", "changeParent", GAME_MEMBER(changeParent)},
+    {0x7D9E80, "planes_steering", "setForwardSpeed", GAME_MEMBER(setForwardSpeed)},
+    {0x7D9EE0, "planes_steering", "setWorldVelocity", GAME_MEMBER(setWorldVelocity)},
+    {0x7DA380, "planes_steering", "factors", GAME_MEMBER(factorsEntry)},
+    {0x7DA710, "planes_steering", "steer", GAME_MEMBER(steer)},
+    {0x7DAFD0, "planes_steering", "pushAt", GAME_MEMBER(pushAt)},
+    {0x7DB1F0, "planes_steering", "applyRecord", GAME_MEMBER(applyRecord)},
+    {0x7DB2C0, "planes_steering", "reset", GAME_MEMBER(reset)},
+    {0x7DB630, "planes_steering", "setWire", GAME_MEMBER(setWire)},
+    {0x7DC830, "planes_steering", "freeFlight", GAME_MEMBER(freeFlight)},
+    {0x7DCCF0, "planes_steering", "rollOnGround", GAME_MEMBER(rollOnGround)},
+};
+const bool installed = game::install(rows);
+}  // namespace
+}  // namespace game::planes

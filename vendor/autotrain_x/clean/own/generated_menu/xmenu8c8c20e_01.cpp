@@ -1,0 +1,252 @@
+// xmenu8c8c20e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xmenu8c8c20e_calls.h"
+
+namespace game::xmenu8c8c20e {
+namespace {
+// 8C8C20
+// to polish: block left with break
+GuiWidget* GuiManager_FindWidgetByDottedPath(GuiManager* self) {
+    String string3{};
+    string3.length = 0;
+    string3.characters.address = 0;
+    exe::NativeString_Resize(&string3, 1, 1);
+    auto* characters = string3.characters.get();
+    const s32 length2 = string3.length;
+    if (characters) std::memcpy(characters, pointer<void>(0xCE3A70u), u32(length2 + 1));
+    String string{};
+    exe::NativeString_Concat(self, &string, &string3);
+    if (characters) {
+        auto* singleton = exe::SizedStoragePool_GetSingleton(0);
+        exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, length2 + 1, 1);
+    }
+    s32 strcspn{};
+    do {
+        auto* characters2 = string.characters.get();
+        if (characters2 && string.length != 0) {
+            strcspn = exe::strcspn(characters2, 0xce3a70);
+            if (strcspn != string.length) break;
+        }
+        strcspn = -1;
+    } while (false);
+    String string2{};
+    String string4{};
+    do {
+        exe::NativeString_Substring(&string, &string2, 0, strcspn);
+        auto* pageByName = exe::GuiManager_FindPageByName(exe::GuiManager_GetOrCreate(0), &string2);
+        char* characters3{};
+        if (!pageByName) {
+            characters3 = string2.characters.get();
+            if (!characters3) break;
+        }
+        else {
+            auto* substring = exe::NativeString_Substring(&string, &string3, strcspn + 1, 0x7fffffff);
+            string.assign(*substring);
+            string3.destroy();
+            bool leave{};
+            s32 length3{};
+            bool leave2{};
+            do {
+                length3 = string.length;
+                leave2 = false;
+                leave = false;
+                char* characters4{};
+                if (length3 == 0) {
+                    characters4 = string2.characters.get();
+                    if (!characters4) break;
+                }
+                else {
+                    bool leave3 = false;
+                    char* characters5{};
+                    s32 strcspn2{};
+                    do {
+                        do {
+                            characters5 = string.characters.get();
+                            if (characters5 && length3 != 0) {
+                                strcspn2 = exe::strcspn(characters5, 0xce3a70);
+                                if (strcspn2 != string.length) break;
+                            }
+                            strcspn2 = -1;
+                        } while (false);
+                        auto* substring2 = exe::NativeString_Substring(&string, &string3, 0, strcspn2);
+                        string2.assign(*substring2);
+                        string3.destroy();
+                        pageByName = exe::GuiWidget_FindChildByName(pageByName, &string2, 0);
+                        if (!pageByName) {
+                            leave3 = true;
+                            break;
+                        }
+                        auto* substring3 = exe::NativeString_Substring(&string, &string4, strcspn2 + 1, 0x7fffffff);
+                        string.assign(*substring3);
+                        string4.destroy();
+                        length3 = string.length;
+                    } while (length3 != 0);
+                    if (leave3) {
+                        characters3 = string2.characters.get();
+                        if (!characters3) {
+                            leave2 = true;
+                            break;
+                        }
+                        leave = true;
+                        break;
+                    }
+                    characters4 = string2.characters.get();
+                    if (!characters4) break;
+                }
+                const s32 value = string2.length + 1;
+                auto* singleton2 = exe::SizedStoragePool_GetSingleton(characters4);
+                exe::SizedStoragePool_ReturnBlock(singleton2, singleton2, characters4, value, 1);
+                length3 = string.length;
+            } while (false);
+            if (!leave) {
+                if (leave2) break;
+                auto* characters6 = string.characters.get();
+                if (characters6) {
+                    auto* singleton3 = exe::SizedStoragePool_GetSingleton(characters6);
+                    exe::SizedStoragePool_ReturnBlock(singleton3, singleton3, characters6, length3 + 1, 1);
+                }
+                return pageByName;
+            }
+        }
+        const s32 value2 = string2.length + 1;
+        auto* singleton4 = exe::SizedStoragePool_GetSingleton(characters3);
+        exe::SizedStoragePool_ReturnBlock(singleton4, singleton4, characters3, value2, 1);
+    } while (false);
+    string.destroy();
+    return nullptr;
+}
+
+// 8D41C0
+void Settings_ResetGameDefaults(Settings* self) {
+    self->field_8 = 1;
+    self->hasSubtitles = 0;
+    self->hints = 2;
+    self->field_10 = 1;
+    self->showsTargetIndicator = 1;
+    self->hasCockpit = 1;
+    self->hasWaterDrops = 1;
+    self->markerAlpha = 0.0f;
+}
+
+// 8D4210
+bool Settings_VideoModeDiffers(Settings* self, Object_5* other) {
+    if (other->field_88 == self->field_88) return other->field_8C != self->field_8C;
+    return true;
+}
+
+// 8D4260
+s32 Settings_GetUnitLabelKey(Settings* self) {
+    if (self->field_8 != 0) return kText_FE_opt_game_imperial;
+    return kText_FE_opt_game_metric;
+}
+
+// 8D4390
+bool TextScanner_AcceptKeyword(TextScanner* self, s32 arg1) {
+    if (exe::CString_CompareInsensitive(exe::TextScanner_PeekToken(self), arg1) != 0) return false;
+    exe::TextScanner_AcceptToken(self);
+    return true;
+}
+
+// 8D4520
+void Settings_ResetVideoDefaults(Settings* self, s32 a, s32 b) {
+    if (u8(a) != 0) {
+        self->field_78 = 0;
+        self->fastSpecial = 640;
+        self->field_18 = 480;
+    }
+    self->field_5C = 0;
+    self->field_58 = 0;
+    self->field_60 = 1;
+    self->gamma = 0.0f;
+    self->field_68 = 2;
+    self->field_1D = 0;
+    self->field_1C = 0;
+    self->field_54 = 2;
+    self->hasReflection = 1;
+    self->field_85 = 0;
+    self->field_6C = 1;
+    self->field_70 = 0;
+    self->field_74 = 1;
+    self->hasWaterDrops = 1;
+    self->field_8C = 1;
+    self->hasMotionBlur = 1;
+    self->oldFilmEffect = 1;
+    if (u8(b) == 0) self->field_1E = 1;
+    self->field_34 = 0.69813174f;
+    self->field_86 = 1;
+    self->field_88 = 1;
+}
+
+// 8D45C0
+s32 function_8D45C0() {
+    return g_F88978;
+}
+
+// 8D4820
+void Settings_ResetControlDefaults(Settings* self) {
+    self->invertsCamera = 0;
+    self->invertsPlane = 0;
+    self->swapsSticks = 1;
+    self->hasNoRumble = 0;
+    self->swapsMapSticks = 1;
+    auto* triv = g_F8ABE8.get();
+    if (triv && exe::TRIV_body(triv) == 2 && exe::XenonSystemManager_HasSelectedUser(g_F8ABE8)) {
+        exe::Settings_RestoreSelectedUserControls(self);
+    }
+}
+
+// 8D4890
+// to polish: 2 places without a name
+s32 GameSettings_GetLanguageFontPath(GameSettings* self) {
+    auto* object_10 = g_F88974.get();
+    const s32 value = self->width * 32;
+    auto* object = as<Object_11>(advance(object_10, value + 24));
+    if (at<s32>(object_10, value + 24) == 0) return 0xce3a0c;
+    const s32 value_4 = object->field_4;
+    if (value_4 != 0) return value_4;
+    return 0xf88a3c;
+}
+
+// 8D48C0
+// to polish: 2 places without a name
+s32 Settings_GetLanguageLockitId(Settings* self) {
+    const s32 value = at<s32>(g_F88974, self->groups * 32 + 12);
+    if (value != 0) return value;
+    return 0xf88a3c;
+}
+
+// 8D5340
+// to polish: 2 places without a name
+StringBuilder* StringBuilder_CopyConstruct(StringBuilder* self, String* string) {
+    self->field_0 = 0;
+    self->field_4 = 0;
+    as<String>(self)->assign(*string);
+    auto* string2 = &self->field_8;
+    auto* string3 = advance(string, 8);
+    string2->length = 0;
+    string2->characters.address = 0;
+    string2->assign(*string3);
+    auto* string4 = &self->field_10;
+    auto* string5 = advance(string, 16);
+    string4->length = 0;
+    string4->characters.address = 0;
+    string4->assign(*string5);
+    return self;
+}
+
+x32::Rep rows[] = {
+    {0x8C8C20, "auto_menu", "GuiManager_FindWidgetByDottedPath", GAME_MEMBER(GuiManager_FindWidgetByDottedPath)},
+    {0x8D41C0, "auto_menu", "Settings_ResetGameDefaults", GAME_MEMBER(Settings_ResetGameDefaults)},
+    {0x8D4210, "auto_menu", "Settings_VideoModeDiffers", GAME_MEMBER(Settings_VideoModeDiffers)},
+    {0x8D4260, "auto_menu", "Settings_GetUnitLabelKey", GAME_MEMBER(Settings_GetUnitLabelKey)},
+    {0x8D4390, "auto_menu", "TextScanner_AcceptKeyword", GAME_MEMBER(TextScanner_AcceptKeyword)},
+    {0x8D4520, "auto_menu", "Settings_ResetVideoDefaults", GAME_MEMBER(Settings_ResetVideoDefaults)},
+    {0x8D45C0, "auto_menu", "function_8D45C0", GAME_STDCALL(function_8D45C0)},
+    {0x8D4820, "auto_menu", "Settings_ResetControlDefaults", GAME_MEMBER(Settings_ResetControlDefaults)},
+    {0x8D4890, "auto_menu", "GameSettings_GetLanguageFontPath", GAME_MEMBER(GameSettings_GetLanguageFontPath)},
+    {0x8D48C0, "auto_menu", "Settings_GetLanguageLockitId", GAME_MEMBER(Settings_GetLanguageLockitId)},
+    {0x8D5340, "auto_menu", "StringBuilder_CopyConstruct", GAME_MEMBER(StringBuilder_CopyConstruct)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

@@ -1,0 +1,59 @@
+# address	sort	reason. sort: intended = differs on purpose; recording = only because the test lacks something (Direct3D buffers, threads, locals never set); open = not yet explained, printed but not counted as new
+0053C510	intended	statistics removed
+00BE34D0	intended	statistics removed
+00BE3640	intended	statistics removed
+00BE3660	intended	statistics removed
+00649860	intended	one flag byte of the HUD holds rubbish in the exe, too
+009329C0	intended	heel law HEEL2: turning moment only
+00936DC0	intended	heel law HEEL2: turning moment only
+00937440	intended	heel law HEEL2: turning moment only
+00937630	intended	heel law HEEL2: turning moment only
+00A7AF10	intended	sound channel: other order of the queries
+00867680	intended	freed object is emptied
+004E6480	intended	unused fields set
+0078FD70	intended	caller's unused words
+007D9C80	intended	NaN of the exe replaced by 0
+00B04990	intended	rotation in place
+00B66FA0	intended	rubbish half of a script value
+00B9D7B0	recording	compressed picture, buffers of Direct3D made up by the test
+00B9DC20	recording	buffers of Direct3D made up by the test
+00BA5030	recording	address of a local given to Direct3D
+00BE3150	recording	starts a thread
+00C53010	intended	caller's frame gets less written
+0071EBF0	intended	static object at another place
+009D9150	recording	copies a local that was never set
+00A823F0	recording	sound calls: stack words of the stand-in unknown
+00A83450	recording	sound calls: stack words of the stand-in unknown
+00B007F0	intended	counter of living particles that nobody reads is left out
+00B51DF0	intended	order of entries with equal keys is defined in ours
+00B1DCE0	intended	order of entries with equal keys is defined in ours
+00B4B5D0	intended	pointers of the object being destroyed are cleared, the exe leaves them
+00B73C10	intended	pointers of the object being destroyed are cleared, the exe leaves them
+00867320	intended	array grows by another rule (1, 2, 4 .. / 2, 4 ..)
+006BF720	intended	array grows by another rule (2n + 2)
+0084BF00	intended	counter of traces nobody reads
+00B721F0	intended	exe leaves its argument in eax; a function without result
+00B67700	open	result register differs (eax after the last call); callers that read it not searched
+00B96C80	intended	normals of the height levels (cell +0C, +10, +14), filled from unset stack words in the exe; nobody reads them
+00B95D30	intended	normals of the height levels (cell +0C, +10, +14); nobody reads them
+0070AA70	open	flag wave: 4e-4 of the value, grows out of rounding?
+004142E0	open	small rest after subtracting large numbers differs (ship_surface)
+004F9B30	open	small rest after subtracting large numbers differs (ship_surface)
+0042B260	open	in the flag wave: 4e-4 of the value
+00911E80	intended	same badges, entries made in another order (aa59)
+00912A60	intended	asks for two limits before the loop: one empty award entry more, meaning "never" (aa59, read, not measured)
+00866C60	open	effect jobs: ours runs them at once, the exe queues them for threads the test does not have
+008663B0	open	effect jobs, as 00866C60
+00BE2FA0	open	effect jobs, as 00866C60
+00469840	recording	rubbish behind the end of a text differs; the text is the same
+004260B0	recording	rubbish behind the end of a text differs; the text is the same
+00BD1A60	recording	rubbish behind the end of a text differs; the text is the same
+007D9C10	open	2.5e-4 of the value: just above the limit for rounding
+006BCC90	open	an angle after subtracting large numbers: 1.7e-4
+00B0DB00	open	values around 1e-12
+008B0C10	open	Lua: ours makes one function object (18h bytes) more, above the top of the Lua stack; looks harmless, not proven
+00B864C0	open	real, told aa59: the same material set again with a count of 0 deletes it (Counted::set must compare first)
+00AF6C50	intended	pointers of the object being destroyed are cleared, the exe leaves them
+00AF7F40	intended	pointers of the object being destroyed are cleared, the exe leaves them
+00AF6DD0	open	value 4e-4 near 0, last bits
+0077B0C0	open	answer of 00805BE0 differs, no caller of the exe reads it directly

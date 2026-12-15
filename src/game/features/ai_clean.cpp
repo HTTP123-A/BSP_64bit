@@ -220,6 +220,6 @@ void Install() {
     int count = 0;
     forEachRow([&count](const Row& r) { if (r.group->on) count += replaceOlderCopy(r.va, r.name, r.function, r.stackBytes, r.calls); });
     CompRegister("ai_clean", "own", &report);
-    Log("ai_clean: avoid=%d pilot=%d formation=%d clocks=%d, %d functions on - CHUA THU", g_avoid.on, g_pilot.on, g_formation.on, g_clocks.on, count);
+    Log("ai_clean: avoid=%d pilot=%d formation=%d clocks=%d, %d functions on - untested", g_avoid.on, g_pilot.on, g_formation.on, g_clocks.on, count);
 }
 }  // namespace ultra::aiclean

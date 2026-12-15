@@ -1,0 +1,227 @@
+// xcamera_and_input428800e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xcamera_and_input428800e_calls.h"
+
+namespace game::xcamera_and_input428800e {
+namespace {
+// 428800
+void Explosion_NotifyBlastSites(Explosion* self, float x1, u32) {
+    Object_17* object = pointer<Object_17>(g_E188A8->field_21D0 + 40);
+    if (object->field_8 != 0) {
+        auto* child_0 = object->field_4->field_0.get();
+        const float x = x1 * x1;
+        Object_15 local{};
+        local.field_4.address = addressOf(child_0);
+        local.field_0.address = addressOf(object);
+        u32 local2[16]{};
+        Object_19* child_8{};
+        SceneEntity* sceneEntity_C{};
+        Matrix* multiply4x4{};
+        Object_20* object3{};
+        Object_22* child_4{};
+        s32 result{};
+        Object_19* child_82{};
+        s32 value_4{};
+        Object_20* object4{};
+        s32 value{};
+        EntityPose* entityPose_3C{};
+        s32 value2{};
+        float x_C{};
+        u32 value3{};
+        float x_8{};
+        Object_22* child_02{};
+        float x_10{};
+        EntityPose* entityPose_3C2{};
+        s32 value4{};
+        for (;;) {
+            auto* child_42 = object->field_4.get();
+            if (child_0 == child_42) break;
+            auto* sceneEntity_10 = child_0->sceneEntity_10.get();
+            if (x > exe::Aabb_PointDistanceSquared(self, &sceneEntity_10->field_74.field_28, &sceneEntity_10->field_74.field_34)) {
+                auto* object2 = as<Object_21>(advance(sceneEntity_10, 180));
+                s32 value5 = 3;
+                for (;;) {
+                    child_02 = object2->field_4->field_0.get();
+                    for (;;) {
+                        child_4 = object2->field_4.get();
+                        if (child_02 == child_4) break;
+                        sceneEntity_C = child_02->sceneEntity_C.get();
+                        result = callVirtual<s32>(sceneEntity_C, 23, {58});
+                        if (u8(result) != 0 && child_02->field_34 != 3) {
+                            if (sceneEntity_C->field_C8 == 0) {
+                                entityPose_3C = sceneEntity_C->entityPose_3C.get();
+                                if (entityPose_3C) exe::EntityPose_RefreshWorld(entityPose_3C, result);
+                                entityPose_3C2 = sceneEntity_C->entityPose_3C.get();
+                                if (!entityPose_3C2) {
+                                    multiply4x4 = &sceneEntity_C->field_74;
+                                }
+                                else {
+                                    multiply4x4 = exe::Matrix_Multiply4x4(&sceneEntity_C->field_74, local2, &entityPose_3C2->world);
+                                }
+                                sceneEntity_C->field_CC = multiply4x4->row;
+                                sceneEntity_C->field_D0 = multiply4x4->field_4;
+                                sceneEntity_C->field_D4 = multiply4x4->field_8;
+                                sceneEntity_C->field_D8 = multiply4x4->w0;
+                                sceneEntity_C->field_DC = multiply4x4->up;
+                                sceneEntity_C->field_E0 = multiply4x4->field_14;
+                                sceneEntity_C->field_E4 = multiply4x4->field_18;
+                                sceneEntity_C->field_E8 = multiply4x4->w1;
+                                sceneEntity_C->field_EC = multiply4x4->forward;
+                                sceneEntity_C->field_F0 = multiply4x4->field_24;
+                                sceneEntity_C->field_F4 = multiply4x4->field_28;
+                                sceneEntity_C->field_F8 = multiply4x4->w2;
+                                sceneEntity_C->field_FC = multiply4x4->place;
+                                sceneEntity_C->field_100 = multiply4x4->field_34;
+                                sceneEntity_C->field_104 = multiply4x4->field_38;
+                                sceneEntity_C->field_108 = multiply4x4->one;
+                                sceneEntity_C->field_C8 = 1;
+                                sceneEntity_C->field_10C = 0;
+                            }
+                            local.field_8 = sceneEntity_C->field_FC - self->field_0;
+                            local.field_C = sceneEntity_C->field_100 - self->field_4;
+                            local.field_10 = sceneEntity_C->field_104 - self->ignoreFalloff;
+                            x_C = local.field_C;
+                            x_8 = local.field_8;
+                            x_10 = local.field_10;
+                            if (x > x_C * x_C + x_8 * x_8 + x_10 * x_10) {
+                                child_02->field_34 = 3;
+                                child_02->field_38 = 2e+01f;
+                                exe::SceneEntity_StopBlastEffect(child_02->sceneEntity_C);
+                                child_82 = child_02->field_8.get();
+                                value_4 = child_82->field_5C.field_4;
+                                object4 = &child_82->field_5C;
+                                value3 = value_4 != 0 ? u32(object4->field_8 - value_4 >> 3) : 0u;
+                                value4 = exe::RandomThreads_NextU32(0) % value3;
+                                child_8 = child_02->field_8.get();
+                                object3 = &child_8->field_5C;
+                                value2 = object3->field_4 + value4 * 8;
+                                exe::Soldier_StartAnimation(child_02->sceneEntity_C, value2, 0, 0);
+                                if (child_02->field_8->field_39 == 0) exe::SceneEntity_ForwardBlastNotify(sceneEntity_10, child_02->field_8->field_1C);
+                            }
+                        }
+                        child_02 = child_02->field_0.get();
+                    }
+                    object2 = advance(object2, 12);
+                    value = value5 - 1;
+                    if (value5 == 1) break;
+                    value5 = value;
+                }
+            }
+            exe::function_427FE0(&local);
+            child_0 = local.field_4.get();
+        }
+    }
+}
+
+// B7DE00
+CameraParser* CG_scalar_deleting_dtor(CameraParser* self, u32 arg1) {
+    auto* p = !self ? nullptr : &self->field_4;
+    g_10902A0 = 0;
+    *p = kText_A;
+    self->field_0 = kTable_CG;
+    if (arg1 & 1) exe::free(self);
+    return self;
+}
+
+// B8A1C0
+s32 CameraBindingItem_GetTypeDescriptor() {
+    return g_1090288;
+}
+
+// B8A1F0
+s32 function_B8A1F0() {
+    return g_1090294.field_0;
+}
+
+// B8A200
+s32 CameraPool_CreateCamera(s32 arg1) {
+    auto* allocateStaticRawSlot = exe::CameraPool_AllocateStaticRawSlot();
+    if (!allocateStaticRawSlot) return 0;
+    return exe::Camera_Construct(allocateStaticRawSlot, arg1);
+}
+
+// B8AA30
+bool CameraItem_MatchesType(s32 arg1) {
+    auto* object = pointer<Object_2>(0x1090288);
+    for (;;) {
+        if (object->field_0 == arg1) return true;
+        object = advance(object, 4);
+        if (object == pointer<Object_2>(0x1090294)) return false;
+    }
+}
+
+// B8AA60
+void DestroyNativeCameraItem(DestroyNativeCameraItem_2* self) {
+    self->field_10.destroy();
+    exe::ResourceItem_DestroyReferenceBase(self);
+}
+
+// B8B210
+String* CameraParser_GetTypeName(String* string) {
+    exe::NativeString_Assign(string, kText_Camera);
+    return string;
+}
+
+// B8B240
+ResourceItem* ParseNativeCameraItem(s32 arg1) {
+    auto* allocate2 = as<ResourceItem>(allocate(24u));
+    if (!allocate2) {
+        allocate2 = nullptr;
+    }
+    else {
+        exe::ResourceItem_ConstructReferenceBase(allocate2);
+        allocate2->table = kTable_ResourceItem;
+        allocate2->field_10 = 0;
+        allocate2->field_14 = 0;
+    }
+    exe::ReadNativeCameraItem(allocate2, arg1);
+    return allocate2;
+}
+
+// BECA40
+void Platform_ResetMouseFocus_Provisional() {
+    auto* inputBackend = g_F8BBF4.get();
+    if (!inputBackend) return;
+    auto* child_4 = inputBackend->pointers.field_4.get();
+    auto* object = &inputBackend->pointers;
+    s32 value{};
+    if (child_4 && object->field_8 - s32(addressOf(child_4)) >> 2 != 0) {
+        if (object->field_8 - s32(addressOf(child_4)) >> 2 == 0) inputBackend = g_F8BBF4.get();
+        value = *object->field_4.get();
+    }
+    else {
+        value = 0;
+    }
+    exe::InputBackend_RemoveActiveDevice_Provisional(inputBackend, value);
+    exe::InputBackend_DeleteDeviceClass_Provisional(g_F8BBF4, 1);
+    callVirtual(g_F8BBF4.get(), 3 /* EnumerateNoop */);
+    exe::InputBackend_ActivateDeviceSlot_Provisional(g_F8BBF4, 1, 0);
+    auto* inputBackend2 = g_F8BBF4.get();
+    auto* child_42 = inputBackend2->pointers.field_4.get();
+    auto* object2 = &inputBackend2->pointers;
+    if (child_42) {
+        InputManager* inputManager = pointer<InputManager>(object2->field_8 - s32(addressOf(child_42)) >> 2);
+        if (inputManager) {
+            const s32 value2 = *object2->field_4.get();
+            exe::InputActions_RetargetMouseBindings_Provisional(exe::InputManager_GetSingleton(inputManager), value2);
+            return;
+        }
+    }
+    exe::InputActions_RetargetMouseBindings_Provisional(exe::InputManager_GetSingleton(0), 0);
+}
+
+x32::Rep rows[] = {
+    {0x428800, "auto_camera_and_input", "Explosion_NotifyBlastSites", GAME_MEMBER(Explosion_NotifyBlastSites)},
+    {0xB7DE00, "auto_camera_and_input", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
+    {0xB8A1C0, "auto_camera_and_input", "CameraBindingItem_GetTypeDescriptor", GAME_STDCALL(CameraBindingItem_GetTypeDescriptor)},
+    {0xB8A1F0, "auto_camera_and_input", "function_B8A1F0", GAME_STDCALL(function_B8A1F0)},
+    {0xB8A200, "auto_camera_and_input", "CameraPool_CreateCamera", GAME_STDCALL(CameraPool_CreateCamera)},
+    {0xB8AA30, "auto_camera_and_input", "CameraItem_MatchesType", GAME_STDCALL(CameraItem_MatchesType)},
+    {0xB8AA60, "auto_camera_and_input", "DestroyNativeCameraItem", GAME_MEMBER(DestroyNativeCameraItem)},
+    {0xB8B210, "auto_camera_and_input", "CameraParser_GetTypeName", GAME_STDCALL(CameraParser_GetTypeName)},
+    {0xB8B240, "auto_camera_and_input", "ParseNativeCameraItem", GAME_STDCALL(ParseNativeCameraItem)},
+    {0xBECA40, "auto_camera_and_input", "Platform_ResetMouseFocus_Provisional", GAME_STDCALL(Platform_ResetMouseFocus_Provisional)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

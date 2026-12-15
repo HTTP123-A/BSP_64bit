@@ -1,0 +1,1 @@
+007F6190	weapon64	bugfix	nearest yaw where a mount may fire: the exe loops for ever if the mount may turn everywhere but fire nowhere, ours answers none; no known mount is like that	src/modules/weapon64/weapon_gunners.h:88	[world_shots] weapon_aim=0 (owner: off)	in_clean

@@ -1,0 +1,34 @@
+0071BFC0	weapon_director	safe	pathOfSlot: slot number outside of 0..9 gives no path, the game read the memory behind	own/weapons/director	weapon_director	closed
+0071E4C0	weapon_director	safe	place of the current order: an order "move on path" without a path has no place, the game read address 10h	own/weapons/director	weapon_director	closed
+0071F5D0	weapon_director	safe	clear the points of the last path: nothing happens without a path, the game used a wild pointer	own/weapons/director	weapon_director	closed
+0071C1B0	weapon_director	safe	mode of the last path: the same	own/weapons/director	weapon_director	closed
+007207C0	weapon_director	safe	add a point: an eleventh path is not made, the game used the flags of the director as its address	own/weapons/director	weapon_director	closed
+00836920	weapon_director	safe	step: an order "move on path" without a path ends at once; without mission events "finished" is not reported	own/weapons/director	weapon_director	closed
+0071DC80	weapon_director	safe	asks for a new path: a target that is gone counts as "no", the game read address 170h	own/weapons/director	weapon_director	closed
+007F5A10	weapon_mounts	safe	a sector of the unit file that lies in no single sector of the mount is left out, the game wrote to address 0	own/weapons/guns	weapon_mounts	closed
+0085A3D0	weapon_turrets	safe	a mount where the gun may fire nowhere: rest angles 0, the game used the memory behind the sectors	own/weapons/guns	weapon_turrets	closed
+0085B0F0	weapon_turrets	safe	a gun whose mount number the class does not have: nothing happens, the game read address 3Ch (also 85A9A0, 85AB50, 85AD00)	own/weapons/guns	weapon_turrets	closed
+0081DCB0	weapon_unit_guns	safe	take a torpedo out of a tube when none is loaded: nothing, the game ended with a library error	own/weapons/guns	weapon_unit_guns	closed
+0081F8B0	weapon_unit_guns	safe	torpedo stock: stops when no tube gets emptier, the game could go round for ever	own/weapons/guns	weapon_unit_guns	closed
+00956C20	weapon_unit_guns	safe	a gun class with a category outside of 0..11 goes into no list, the game wrote into other fields	own/weapons/guns	weapon_unit_guns	closed
+007298D0	weapon_gun_state	safe	next ready barrel of a gun without barrels or of a negative number: the number itself, the game divided by 0	own/weapons/guns	weapon_gun_state	closed
+00729700	weapon_gun_state	safe	a gun without a model is left alone	own/weapons/guns	weapon_gun_state	closed
+007F6190	weapon_mounts	safe	nearest yaw to fire from a mount that may turn but fire nowhere: none; the game searched for ever (seen in the test)	own/weapons/guns	weapon_mounts	closed
+00428090	weapon_impact	safe	a shot that did not move passes near a soldier only when it is inside the two metres; the game divided by zero and said yes everywhere	own/weapons/shots	weapon_impact	closed
+0084BF00	weapon_impact	safe	a step without a shot changes nothing, the game read address 0	own/weapons/shots	weapon_impact	closed
+0084BC60	weapon_impact	safe	a hit on nothing known counts as a hit on a unit without one, the game read address 0	own/weapons/shots	weapon_impact	closed
+007C1EB0	weapon_planes	safe	a rack that tells no rocket class is passed over	own/weapons/shots	weapon_planes	closed
+006E4690	weapon_racks	safe	fewer rounds on the rack than the counter says: the search ends, the game went on for ever	own/weapons/racks	weapon_racks	closed
+006E3790	weapon_racks	safe	taking any round from a rack without one does nothing, the game read before the list	own/weapons/racks	weapon_racks	closed
+006E37F0	weapon_racks	safe	starting any reload while all 40 places are loading does nothing, the game wrote before the list	own/weapons/racks	weapon_racks	closed
+006E3700	weapon_racks	safe	share of ammunition of a rack for no rounds is 0, the game divided by 0	own/weapons/racks	weapon_racks	closed
+00803330	weapon_racks	safe	a rack whose mount number the class does not have stays where it is, the game read address 0	own/weapons/racks	weapon_racks	closed
+006EC8E0	weapon_catapult	safe	if the plane cannot be created nothing is launched and no stock is used, the game read address 0	own/weapons/racks	weapon_catapult	closed
+00729D30	weapon_gun_setup	safe	a gun whose place in its group is larger than the group gets no firing pattern, the game read behind the table	own/weapons/guns	weapon_gun_setup	closed
+006FEC00	weapon_launch	safe	if the plane of a flying bomb cannot be created nothing is linked to it, the game read address 0	own/weapons/racks	weapon_launch	closed
+00819A20	weapon_launch	safe	a kamikaze ship without an explosion effect bursts without one, the game read address 0	own/weapons/racks	weapon_launch	closed
+00856420	weapon_launch	safe	no shot when the memory is used up, the game read address 0 for flak and flying bombs	own/weapons/racks	weapon_launch	closed
+00548410	weapon_groups	safe	stepping to the next weapon group with no unit does nothing, the game read the first unit of an empty list	own/weapons/parts	weapon_groups	closed
+00464910	weapon_movie	safe	a cut scene order to fire reaches the first five planes of a squadron, the game wrote to address 0 from the sixth on	own/weapons/parts	weapon_movie	closed
+0042D610	weapon_turning	safe	a turn of length 0 leaves the matrix as it is, the game divided by 0	own/weapons/parts	weapon_turning	closed
+00910500	weapon_devices	safe	a score level outside the table counts 0, the game read behind the table	own/weapons/parts	weapon_devices	closed

@@ -1,0 +1,26 @@
+// by hand: like, 15.12.2026; the judge: proven
+#include "hb38490_calls.h"
+
+namespace game::hb38490 {
+namespace {
+// B38490
+void NativeSystemConstants_ResizeRecords_Provisional(Object_1* self, s32 arg1) {
+    if (arg1 > self->field_8) exe::NativeSystemConstants_ReserveRecords_Provisional(self, arg1);
+    for (s32 i = self->field_4; i < arg1; ++i) {
+        const s32 value = i * 32 + self->field_0;
+        if (value != 0) exe::NativeShaderConstantRecord_DefaultConstruct_Provisional(value);
+    }
+    while (arg1 < self->field_4) {
+        --self->field_4;
+        String* string = pointer<String>(self->field_4 * 32 + self->field_0 + 20);
+        string->destroy();
+    }
+    self->field_4 = arg1;
+}
+
+x32::Rep rows[] = {
+    {0xB38490, "auto_render", "NativeSystemConstants_ResizeRecords_Provisional", GAME_MEMBER(NativeSystemConstants_ResizeRecords_Provisional)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

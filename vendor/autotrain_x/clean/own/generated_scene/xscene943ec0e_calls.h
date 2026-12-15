@@ -1,0 +1,47 @@
+// xscene943ec0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#pragma once
+#include "xscene943ec0e_types.h"
+
+namespace game::xscene943ec0e {
+constexpr u32 kTable_SceneTextChunkList = 0xD19B74;   // table of functions
+constexpr u32 kTable_ZMemoryPooledObject_iostdnet = 0xD24F84;   // table of functions
+constexpr u32 kTable___TRedBlackTree_V__TOrderedMapElement_PBDVZString_iostdnet = 0xD2505C;   // table of functions
+constexpr u32 kTable_length_error_std = 0xD69260;   // table of functions
+constexpr u32 kText_OwnerPlayer = 0xCF882C;   // "OwnerPlayer"
+constexpr u32 kText_ResourceUsage = 0xCFACAC;   // "ResourceUsage"
+constexpr u32 kText_item = 0xD19B80;   // "item"
+constexpr u32 kText_path = 0xD099C0;   // "path"
+constexpr u32 kText_properties = 0xCE568C;   // "properties"
+constexpr u32 kText_vector_T_too_long = 0xCE37E0;   // "vector<T> too long"
+inline Ref<Object_25>& g_E188A8 = global<Ref<Object_25>>(0xE188A8);
+inline Ref<Object_5>& g_F89B3C = global<Ref<Object_5>>(0xF89B3C);
+namespace exe {
+inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
+inline s32 throwException(Word a1, Word a2) { return call<s32>(0xBF6885, 0, {a1, a2}); }
+inline s32 CharacterString_AssignCounted(Word self, Word a1, Word a2) { return call<s32>(0x408720, self, {a1, a2}); }
+inline s32 NativeLegacyLogicError_Construct(Word self, Word a1) { return call<s32>(0x411700, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 CString_CompareInsensitive(Word self, Word edx_) { return callRegisters<s32>(0x438E10, self, edx_); }
+inline bool ScenePropertyBag_Contains(Word self, Word ebx_, Word a1) { return callWith<bool>(0x48E9F0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1}); }
+inline s32 TrafficRecord_ApplyProperties(Word self, Word a1) { return call<s32>(0x49CF80, self, {a1}); }
+inline s32 TrafficRecord_Construct(Word self) { return call<s32>(0x49F9B0, self); }
+inline TrafficRecord* Entity_PathInterfaceForKind(Word self) { return call<TrafficRecord*>(0x7AC9D0, self); }
+inline CString* SceneTokenizer_PeekToken(Word self) { return call<CString*>(0x8D8A70, self); }
+inline bool SceneTokenizer_ExpectToken(Word self, Word a1) { return call<bool>(0x8D9930, self, {a1}); }
+inline u8* SceneTokenizer_ReadToken(Word self) { return call<u8*>(0x8D9980, self); }
+inline Object_10* ScenePropertyBag_Find(Word self, Word a1) { return call<Object_10*>(0x8F2260, self, {a1}); }
+inline s32 ScenePropertyBag_Construct(Word self, Word a1) { return call<s32>(0x8F41A0, self, {a1}); }
+inline s32 ScenePropertyBag_DestroyOwnedRecords(Word self) { return call<s32>(0x8F5410, self); }
+inline s32 ScenePropertyBag_Parse(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x8F5A00, self, {a1, a2, a3}); }
+inline Entity* EntityRegistry_FindEntityByName(Word self, Word a1) { return call<Entity*>(0x925A90, self, {a1}); }
+inline s32 function_9439B0(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x9439B0, self, {a1, a2, a3}); }
+inline Object_6* function_943B90() { return call<Object_6*>(0x943B90, 0); }
+inline s32 function_9442A0(Word self) { return call<s32>(0x9442A0, self); }
+inline float members_resource_usage(Word self) { return callFloat(0x9467B0, self); }
+inline s32 spawn_request_destroy(Word self) { return call<s32>(0x948BB0, self); }
+inline s32 ordered_map_delete_subtree(Word self, Word a1) { return call<s32>(0x94CA10, self, {a1}); }
+inline s32 function_950FC0(Word self, Word a1) { return call<s32>(0x950FC0, self, {a1}); }
+inline TrafficRecord* TrafficRecordVector_CreateRecord(Word self, Word a1, Word a2) { return call<TrafficRecord*>(0x951220, self, {a1, a2}); }
+}
+}

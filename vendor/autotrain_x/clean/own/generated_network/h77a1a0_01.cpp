@@ -1,0 +1,21 @@
+// by hand: fix_network, 15.12.2026; the judge: proven
+#include "h77a1a0_calls.h"
+
+namespace game::h77a1a0 {
+namespace {
+// 77A1A0
+void SessionMessage_FORMATION_SET_Write(SessionMessage* self, BitCursor* bitCursor) {
+    exe::SessionMessage_WriteExtendedHeader(self, bitCursor);
+    exe::BitCursor_WriteBoolean(bitCursor, self->direction);
+    exe::BitCursor_WriteUnsignedDwordBits(bitCursor, self->entries, 3);
+    exe::BitCursor_WriteUnsignedDwordBits(bitCursor, self->field_24, 8);
+    exe::BitCursor_WriteNumericFloatArray(bitCursor, self->field_28, self->field_24 * 4, 0, 1, 0x7f7fffff, 32);
+    exe::BitCursor_WriteNumericFloatArray(bitCursor, self->position, self->field_24 * 4, 0, 1, 0x7f7fffff, 32);
+}
+
+x32::Rep rows[] = {
+    {0x77A1A0, "auto_network", "SessionMessage_FORMATION_SET_Write", GAME_MEMBER(SessionMessage_FORMATION_SET_Write)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

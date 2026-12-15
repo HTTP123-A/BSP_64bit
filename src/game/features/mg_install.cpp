@@ -71,7 +71,7 @@ void Install() {
         if (HookJmpCounted(nm, s.addr, s.prolog, s.n, s.entry, &mg32_calls[k])) ++ok; else ++bad;
     }
     g_ok = ok;
-    Log("math_geom port: %d of %d sites REPLACED by the C++ port (%d not hookable, %d trivial leaves off - leaves=1, %d refused/failed: shared with an earlier port, %d left to the exe by skip=) - claude3 port_math_geom_1211, lift_checks=%d, CHUA THU",
+    Log("math_geom port: %d of %d sites REPLACED by the C++ port (%d not hookable, %d trivial leaves off - leaves=1, %d refused/failed: shared with an earlier port, %d left to the exe by skip=) - claude3 port_math_geom_1211, lift_checks=%d, untested",
         ok, mg32_nsites, out, leafOff, bad, skipped, (int)mg32_lift_checks);
     if (ok) CompRegister("mathport", "replace", &Comp);
 }

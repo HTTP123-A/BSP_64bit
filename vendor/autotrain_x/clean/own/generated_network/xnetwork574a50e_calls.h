@@ -1,0 +1,90 @@
+// xnetwork574a50e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#pragma once
+#include "xnetwork574a50e_types.h"
+
+namespace game::xnetwork574a50e {
+constexpr u32 kTable_MultiLobbyOptionRegistry = 0xCEF164;   // table of functions
+constexpr u32 kText_Connection_Group = 0xCEF170;   // "Connection_Group"
+constexpr u32 kText_FE_unknown_mapname = 0xCEF1D8;   // "FE.unknown_mapname"
+constexpr u32 kText_mode_Text = 0xCEF194;   // "mode_Text"
+constexpr u32 kText_players_Text = 0xCEF184;   // "players_Text"
+constexpr u32 kText_server_Text = 0xCEF1A0;   // "server_Text"
+constexpr u32 kText_x = 0xCEF1AC;   // " %"
+inline s32& g_E086C0 = global<s32>(0xE086C0);
+inline Ref<Object_33>& g_E188A8 = global<Ref<Object_33>>(0xE188A8);
+inline float& g_E19484 = global<float>(0xE19484);
+inline float& g_E19488 = global<float>(0xE19488);
+inline float& g_E1948C = global<float>(0xE1948C);
+inline float& g_E19490 = global<float>(0xE19490);
+inline u8& g_E19494 = global<u8>(0xE19494);
+inline float& g_E19498 = global<float>(0xE19498);
+inline float& g_E1949C = global<float>(0xE1949C);
+inline float& g_E194A0 = global<float>(0xE194A0);
+inline float& g_E194A4 = global<float>(0xE194A4);
+inline u8& g_E194A8 = global<u8>(0xE194A8);
+inline Ref<Object_45>& g_E198AC = global<Ref<Object_45>>(0xE198AC);
+inline Ref<Object_53>& g_F8A2FC = global<Ref<Object_53>>(0xF8A2FC);
+namespace exe {
+inline s32 GuiListbox_GetSelectedIndex(Word self) { return call<s32>(0xA9C920, self); }
+inline s32 GuiWidget_FindChildByName(Word self, Word a1, Word a2) { return call<s32>(0xAA7E00, self, {a1, a2}); }
+inline s32 GuiText_SetLocalisedSource(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(0xABAED0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
+inline s32 GuiText_SetEllipsizedSource(Word self, Word ebx_, Word a1, Word a2, Word a3) { return callWith<s32>(0xABB000, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2, a3}); }
+inline s32 GuiText_SetLocalisedCString(Word self, Word ebx_, Word a1, Word a2) { return callWith<s32>(0xABBE50, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {a1, a2}); }
+inline s32 SizedStoragePool_ReturnBlock(Word self, Word eax_, Word a1, Word a2, Word a3) { return callWith<s32>(0xBD1510, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {a1, a2, a3}); }
+inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
+inline s32 function_BF8417(Word a1) { return call<s32>(0xBF8417, 0, {a1}); }
+inline SizedStoragePool* SizedStoragePool_GetSingleton(Word self) { return call<SizedStoragePool*>(0x419CC0, self); }
+inline s32 NativeString_Resize(Word self, Word a1, Word a2) { return call<s32>(0x41DD40, self, {a1, a2}); }
+inline s32 NativeString_AssignCString(Word self, Word a1) { return call<s32>(0x41E350, self, {a1}); }
+inline s32 NativeString_Assign(Word self, Word a1) { return call<s32>(0x41E870, self, {a1}); }
+inline s32 NativeString_AssignHeader(Word self, Word a1) { return call<s32>(0x425F40, self, {a1}); }
+inline Object_46* NativeString_CopyConstruct(Word self, Word a1) { return call<Object_46*>(0x426060, self, {a1}); }
+inline String* NativeString_FromInt(Word self, Word a1) { return call<String*>(0x4260B0, self, {a1}); }
+inline String* NativeString_Concat(Word self, Word a1, Word a2) { return call<String*>(0x4261A0, self, {a1, a2}); }
+inline String* NativeString_ConcatInt(Word self, Word a1, Word a2) { return call<String*>(0x4263B0, self, {a1, a2}); }
+inline s32 NativeString_ConstructFromWideLowBytes(Word self, Word a1) { return call<s32>(0x436630, self, {a1}); }
+inline s32 function_4F02E0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x4F02E0, self, {a1, a2, a3, a4, a5}); }
+inline s32 function_566370(Word self, Word a1) { return call<s32>(0x566370, self, {a1}); }
+inline SessionRecord* function_5663B0(Word self, Word a1) { return call<SessionRecord*>(0x5663B0, self, {a1}); }
+inline s32 GuiColour_StaticRed() { return call<s32>(0x568220, 0); }
+inline s32 GuiIcon_SetUvRect(Word self, Word a1) { return call<s32>(0x568290, self, {a1}); }
+inline bool SessionRecord_HasRequiredContent(Word self) { return call<bool>(0x568490, self); }
+inline bool function_568F00(Word self, Word a1) { return call<bool>(0x568F00, self, {a1}); }
+inline Object_47* function_569FF0(Word self) { return call<Object_47*>(0x569FF0, self); }
+inline Object_7* function_56A2F0() { return call<Object_7*>(0x56A2F0, 0); }
+inline Object_11* function_56A5A0() { return call<Object_11*>(0x56A5A0, 0); }
+inline Object_27* function_56A620() { return call<Object_27*>(0x56A620, 0); }
+inline Object_28* function_56A670() { return call<Object_28*>(0x56A670, 0); }
+inline Object_29* function_56A6C0() { return call<Object_29*>(0x56A6C0, 0); }
+inline Object_30* function_56A710() { return call<Object_30*>(0x56A710, 0); }
+inline s32 function_56AB80(Word self, Word a1) { return call<s32>(0x56AB80, self, {a1}); }
+inline s32 function_56AC70(Word self, Word a1) { return call<s32>(0x56AC70, self, {a1}); }
+inline s32 function_56ACA0(Word self, Word a1) { return call<s32>(0x56ACA0, self, {a1}); }
+inline Object_42* function_56B8C0(Word self, Word a1, Word a2) { return call<Object_42*>(0x56B8C0, self, {a1, a2}); }
+inline Object_43* function_56B930(Word self, Word a1, Word a2) { return call<Object_43*>(0x56B930, self, {a1, a2}); }
+inline s32 SessionRecord_Construct(Word self) { return call<s32>(0x571E50, self); }
+inline s32 SessionBrowserRow_Create(Word a1, Word a2) { return call<s32>(0x571EA0, 0, {a1, a2}); }
+inline s32 function_572270(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x572270, self, {a1, a2, a3, a4, a5}); }
+inline s32 function_572400(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x572400, self, {a1, a2, a3, a4, a5}); }
+inline s32 TMPL_SessionRecordHeap_MakeHeap(Word self, Word edx_, Word a1, Word a2, Word a3) { return callRegisters<s32>(0x5730E0, self, edx_, {a1, a2, a3}); }
+inline s32 SessionRecordVector_Erase(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x573220, self, {a1, a2, a3}); }
+inline s32* function_5732C0(Word self, Word a1) { return call<s32*>(0x5732C0, self, {a1}); }
+inline s32 function_573340(Word self, Word a1) { return call<s32>(0x573340, self, {a1}); }
+inline s32 function_573410(Word self, Word a1) { return call<s32>(0x573410, self, {a1}); }
+inline s32 function_5735B0(Word self, Word a1) { return call<s32>(0x5735B0, self, {a1}); }
+inline s32 TMPL_SessionRecord_UnguardedPartition(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x5736A0, self, edx_, {a1, a2}); }
+inline s32 TMPL_SessionRecord_InsertionSort(Word self, Word edx_, Word a1) { return callRegisters<s32>(0x5738C0, self, edx_, {a1}); }
+inline s32 TMPL_SessionRecordHeap_SortHeap(Word self, Word edx_, Word a1) { return callRegisters<s32>(0x573FD0, self, edx_, {a1}); }
+inline s32 SessionRecordVector_InsertN(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x574550, self, {a1, a2, a3, a4}); }
+inline s32 TMPL_SessionRecord_IntroSortLoop(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x574A50, self, edx_, {a1, a2}); }
+inline String* function_574BA0(Word self, Word a1, Word a2, Word a3, Word a4) { return call<String*>(0x574BA0, self, {a1, a2, a3, a4}); }
+inline s32 function_575940(Word self, Word a1) { return call<s32>(0x575940, self, {a1}); }
+inline s32 function_5759B0(Word self, Word a1) { return call<s32>(0x5759B0, self, {a1}); }
+inline Object_16* function_575A60(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_16*>(0x575A60, self, {a1, a2, a3, a4}); }
+inline Object_20* function_575C20(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_20*>(0x575C20, self, {a1, a2, a3, a4}); }
+inline Object_5* function_575E80(Word self, Word a1) { return call<Object_5*>(0x575E80, self, {a1}); }
+inline Object_19* function_575FD0(Word self, Word a1) { return call<Object_19*>(0x575FD0, self, {a1}); }
+inline Object_32* MultiLobbyOptionRegistry_GetSingleton(Word self) { return call<Object_32*>(0x576B10, self); }
+}
+}

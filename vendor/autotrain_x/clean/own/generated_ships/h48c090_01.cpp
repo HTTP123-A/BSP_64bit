@@ -1,0 +1,28 @@
+// by hand: fix_rest, 15.12.2026; the judge: proven
+#include "h48c090_calls.h"
+
+namespace game::h48c090 {
+namespace {
+// 48C090
+void LandingTroop_KillAllMemberEntities(LandingTroop* self) {
+    for (MemberList& list : self->members) {
+        for (MemberNode* node = list.head->next.get(); node != list.head.get(); node = node->next.get()) {
+            if (!node->missionEntity_C) continue;
+            if (node->field_8->field_38 != 0) {
+                const s32 owner = *self->field_D8.get();
+                const u32 ownPart = owner == 0 ? 0 : owner + 0x1E4;
+                if (node->field_18.address != ownPart && node->field_18) callVirtual(node->field_18.get(), 0, {1});
+            }
+            callVirtual(node->missionEntity_C.get(), 69, {0});
+            exe::MissionEntity_Kill(node->missionEntity_C, 2);
+            node->missionEntity_C.address = 0;
+        }
+    }
+}
+
+x32::Rep rows[] = {
+    {0x48C090, "auto_ships", "LandingTroop_KillAllMemberEntities", GAME_MEMBER(LandingTroop_KillAllMemberEntities)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

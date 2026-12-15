@@ -1,0 +1,237 @@
+weapon	on	as in the last train
+weapon_cpp	on	as in the last train
+weapon_director	on	as in the last train
+weapon_mounts	on	as in the last train
+weapon_turrets	on	as in the last train
+weapon_unit_guns	on	as in the last train
+weapon_gun_state	on	as in the last train
+weapon_flight	on	as in the last train
+weapon_impact	on	as in the last train
+weapon_planes	on	as in the last train
+weapon_accuracy	on	as in the last train
+weapon_racks	on	as in the last train
+weapon_catapult	on	as in the last train
+weapon_sight	on	as in the last train
+weapon_gun_setup	on	as in the last train
+weapon_launch	on	as in the last train
+weapon_lists	on	9 functions equal to the exe in the writer tests, 9 off below
+weapon_groups	on	0 functions equal to the exe in the writer tests, 27 off below
+weapon_turning	on	0 functions equal to the exe in the writer tests, 6 off below
+weapon_values	on	0 functions equal to the exe in the writer tests, 36 off below
+weapon_permissions	on	0 functions equal to the exe in the writer tests, 15 off below
+weapon_movie	on	0 functions equal to the exe in the writer tests, 17 off below
+weapon_messages	on	25 functions equal to the exe in the writer tests, 0 off below
+weapon_kinds	on	0 functions equal to the exe in the writer tests, 68 off below
+weapon_devices	on	0 functions equal to the exe in the writer tests, 23 off below
+weapon_births	on	51 functions equal to the exe in the writer tests, 0 off below
+008FFF20	on	torpedo crew: 722 runs equal, all 765 instructions, 8 of 8 planted faults found
+00902920	on	bullet crew: 1,574 runs equal, 542 of 552 instructions, 7 of 7 planted faults found
+009030C0	off	shell crew: 2 of 1,528 runs differ, one with plain numbers
+008FC080	off	depth charge crew: 2 of 816 runs differ, only where the game has no number (nan)
+008FFA20	off	spotter: 6 of 800 runs differ, only where the game has no number (nan)
+0071DB50	on	copyTarget: equal in the writer test
+00835610	on	applySettingToo: equal in the writer test
+00835740	on	makeFireTargetMessage: equal in the writer test
+0072D7E0	off	init of a gun: 351 of 3,000 made-up states differ (first fire mode is not chosen), was on before
+00864880	off	start of aiming: 38 of 3,000 made-up states differ, was on before
+0042D610	off	turnBy: differs in made-up states, not explained or only by rounding
+00440790	off	isDevice: only tested with the generator judge, which is not valid (15/12)
+004407B0	off	gunBaseClassIs: too few branch sides reached
+00442C20	off	kindOfGun: only tested with the generator judge, which is not valid (15/12)
+00442C70	off	bombRackClassIs: too few branch sides reached
+00442CA0	off	kindOfBombRack: only tested with the generator judge, which is not valid (15/12)
+00442CB0	off	MBombPlatform: only tested with the generator judge, which is not valid (15/12)
+00442D30	off	kindOfMultipleBombRack: only tested with the generator judge, which is not valid (15/12)
+00442D40	off	MMultipleBombPlatform: only tested with the generator judge, which is not valid (15/12)
+00442DB0	off	fixedGunClassIs: too few branch sides reached
+00442DE0	off	kindOfFixedGun: only tested with the generator judge, which is not valid (15/12)
+00442DF0	off	MRFSGun: only tested with the generator judge, which is not valid (15/12)
+00442E50	off	rapidTurningGunClassIs: too few branch sides reached
+00442E80	off	kindOfRapidTurningGun: only tested with the generator judge, which is not valid (15/12)
+00442E90	off	MRTGun: only tested with the generator judge, which is not valid (15/12)
+00442EE0	off	singleTurningGunClassIs: too few branch sides reached
+00442F10	off	kindOfSingleTurningGun: only tested with the generator judge, which is not valid (15/12)
+00442F20	off	MSTGun: only tested with the generator judge, which is not valid (15/12)
+00442F70	off	kindOfDepthChargeRack: only tested with the generator judge, which is not valid (15/12)
+00442F80	off	MDepthChargeLauncher: only tested with the generator judge, which is not valid (15/12)
+00443010	off	catapultClassIs: too few branch sides reached
+00464910	off	planesFire: only tested with the generator judge, which is not valid (15/12)
+00464E50	off	launchPlane: only tested with the generator judge, which is not valid (15/12)
+00465180	off	dropDepthCharges: too few branch sides reached
+00465210	off	launchTorpedoes: too few branch sides reached
+00465350	off	holdFire: too few branch sides reached
+00465410	off	fireAtTargetOnly: only tested with the generator judge, which is not valid (15/12)
+00465450	off	turnGuns: too few branch sides reached
+00465DE0	off	newDropDepthCharges: only tested with the generator judge, which is not valid (15/12)
+00465E10	off	newPlanesFire: only tested with the generator judge, which is not valid (15/12)
+00465E70	off	newArtilleryAngle: only tested with the generator judge, which is not valid (15/12)
+00465EA0	off	newArtilleryTarget: only tested with the generator judge, which is not valid (15/12)
+00465ED0	off	newLaunchTorpedoes: only tested with the generator judge, which is not valid (15/12)
+00465F00	off	newAllowFire: only tested with the generator judge, which is not valid (15/12)
+00465F30	off	newHoldFire: only tested with the generator judge, which is not valid (15/12)
+00465F60	off	newFireAtTargetOnly: only tested with the generator judge, which is not valid (15/12)
+00465F90	off	newTurnGuns: only tested with the generator judge, which is not valid (15/12)
+00466340	off	newLaunchPlane: only tested with the generator judge, which is not valid (15/12)
+00470350	off	setShot: too few branch sides reached
+004704E0	off	shooterOf: too few branch sides reached
+00472520	off	idOfClass: only tested with the generator judge, which is not valid (15/12)
+0047B850	off	isBomberOnDeck: only tested with the generator judge, which is not valid (15/12)
+00519120	off	enterBomber: not tested: no usable case
+00519160	off	leaveBomber: not tested: no usable case
+005193D0	off	endBomberScreen: only tested with the generator judge, which is not valid (15/12)
+00519830	off	beginBomberScreen: not tested: no usable case
+00519B00	off	bindBomber: not tested: no usable case
+00519D40	off	collectPages: only tested with the generator judge, which is not valid (15/12)
+00545270	off	resetCamera: test program ended
+005452B0	off	turnCamera: test program ended
+00545360	off	suspend: only tested with the generator judge, which is not valid (15/12)
+00545370	off	iServe: too few branch sides reached
+00545550	off	endCamera: too few branch sides reached
+00545600	off	endUnit: too few branch sides reached
+00545750	off	red: too few branch sides reached
+005459E0	off	isTorpedoTube: only tested with the generator judge, which is not valid (15/12)
+00545AC0	off	resume: too few branch sides reached
+00545B80	off	iServeAny: only tested with the generator judge, which is not valid (15/12)
+00545F50	off	copyPlain: too few branch sides reached
+005460A0	off	beginPlain: too few branch sides reached
+00546310	off	beginUnit: only tested with the generator judge, which is not valid (15/12)
+00546370	off	reserve: too few branch sides reached
+00546730	off	append: test program ended
+005467B0	off	resize: too few branch sides reached
+005470C0	off	release: too few branch sides reached
+00548410	off	step: differs in made-up states, not explained or only by rounding
+005484B0	off	select: too few branch sides reached
+00549200	off	onEvent: too few branch sides reached
+00549260	off	bind: not tested: no usable case
+00549430	off	rebind: too few branch sides reached
+00605630	off	gapOf: differs in made-up states, not explained or only by rounding
+006E05F0	off	startAt: only tested with the generator judge, which is not valid (15/12)
+006E0A70	off	bombLeaves: differs in made-up states, not explained or only by rounding
+006E0B80	off	showIfVisible: only tested with the generator judge, which is not valid (15/12)
+006E0BC0	off	hide: only tested with the generator judge, which is not valid (15/12)
+006E2470	off	velocityOf: only tested with the generator judge, which is not valid (15/12)
+006E24E0	off	rollOf: only tested with the generator judge, which is not valid (15/12)
+006E2510	off	splashOf: only tested with the generator judge, which is not valid (15/12)
+006E2520	off	secondSplashOf: only tested with the generator judge, which is not valid (15/12)
+006E2530	off	thirdSplashOf: only tested with the generator judge, which is not valid (15/12)
+006E2540	off	damageFactor: only tested with the generator judge, which is not valid (15/12)
+006E2550	off	setDamageFactor: only tested with the generator judge, which is not valid (15/12)
+006E2580	off	hasFlag: only tested with the generator judge, which is not valid (15/12)
+006E2790	off	bombIs: only tested with the generator judge, which is not valid (15/12)
+006E27D0	off	bombStep: too few branch sides reached
+006E2820	off	bombRoll: only tested with the generator judge, which is not valid (15/12)
+006E2850	off	bombFactor: only tested with the generator judge, which is not valid (15/12)
+006E2860	off	bombVelocity: only tested with the generator judge, which is not valid (15/12)
+006E2910	off	chargeFlag: only tested with the generator judge, which is not valid (15/12)
+006E7C30	off	bulletStep: too few branch sides reached
+006E7C60	off	bulletRoll: only tested with the generator judge, which is not valid (15/12)
+006E7CA0	off	bulletVelocity: only tested with the generator judge, which is not valid (15/12)
+006E8250	off	shotKindNamed: too few branch sides reached
+006E8410	off	MBullet: only tested with the generator judge, which is not valid (15/12)
+006E8420	off	one: only tested with the generator judge, which is not valid (15/12)
+006EA1E0	off	MArtilleryBullet: only tested with the generator judge, which is not valid (15/12)
+006EA220	off	MKamikazePlane: only tested with the generator judge, which is not valid (15/12)
+006EA230	off	noShot: only tested with the generator judge, which is not valid (15/12)
+006EA290	off	MBomb: only tested with the generator judge, which is not valid (15/12)
+006EA360	off	MRocket: only tested with the generator judge, which is not valid (15/12)
+006EA370	off	rocketClassIs: too few branch sides reached
+006EA3D0	off	MDepthCharge: only tested with the generator judge, which is not valid (15/12)
+006EA3E0	off	depthChargeClassIs: too few branch sides reached
+006EA4A0	off	MFlakBullet: only tested with the generator judge, which is not valid (15/12)
+006EA520	off	MTorpedo: only tested with the generator judge, which is not valid (15/12)
+006EA530	off	torpedoReach: only tested with the generator judge, which is not valid (15/12)
+006EA550	off	torpedoClassIs: too few branch sides reached
+006EA820	off	MDummyKamikazePlane: only tested with the generator judge, which is not valid (15/12)
+006EA830	off	dummyKamikazeClassIs: too few branch sides reached
+006EB660	off	setPlanes: only tested with the generator judge, which is not valid (15/12)
+006ECBE0	off	initCatapult: not tested: no usable case
+006F81F0	off	artillery: only tested with the generator judge, which is not valid (15/12)
+006F8290	off	torpedo: only tested with the generator judge, which is not valid (15/12)
+006F8330	off	divebomb: only tested with the generator judge, which is not valid (15/12)
+006F83D0	off	levelbomb: only tested with the generator judge, which is not valid (15/12)
+006F8470	off	dropkamikaze: only tested with the generator judge, which is not valid (15/12)
+006F8510	off	depthcharge: only tested with the generator judge, which is not valid (15/12)
+006F85B0	off	rocket: only tested with the generator judge, which is not valid (15/12)
+006F86F0	off	kamikaze: only tested with the generator judge, which is not valid (15/12)
+006FC9D0	off	hitAgain: only tested with the generator judge, which is not valid (15/12)
+006FCA80	off	depthChargeIs: only tested with the generator judge, which is not valid (15/12)
+006FD190	off	depthChargeEnters: only tested with the generator judge, which is not valid (15/12)
+006FDC50	off	pullTrigger: only tested with the generator judge, which is not valid (15/12)
+006FDC90	off	holdTrigger: too few branch sides reached
+006FDCD0	off	holdTriggerOfSingle: only tested with the generator judge, which is not valid (15/12)
+006FDD00	off	transpose: only tested with the generator judge, which is not valid (15/12)
+006FDF60	off	shootNow: only tested with the generator judge, which is not valid (15/12)
+006FE050	off	depthChargeRackIs: too few branch sides reached
+006FEA30	off	dummyKamikazeIs: too few branch sides reached
+006FEB30	off	dummyKamikazeEnters: only tested with the generator judge, which is not valid (15/12)
+0070C0B0	off	flakRange: too few branch sides reached
+0070CB80	off	flakShellIs: too few branch sides reached
+0071BDB0	off	pathCursorOf: only tested with the generator judge, which is not valid (15/12)
+0071C0B0	off	setPathPoint: only tested with the generator judge, which is not valid (15/12)
+0071C470	off	moveStepPart: not tested: no usable case
+0071C480	off	isNone: only tested with the generator judge, which is not valid (15/12)
+0071C4A0	off	retire: only tested with the generator judge, which is not valid (15/12)
+0071D550	off	activeTarget: only tested with the generator judge, which is not valid (15/12)
+007214C0	off	tell: only tested with the generator judge, which is not valid (15/12)
+00721980	off	hear: only tested with the generator judge, which is not valid (15/12)
+00727BD0	off	rankTargets: only tested with the generator judge, which is not valid (15/12)
+00730A20	off	worthAShot: only tested with the generator judge, which is not valid (15/12)
+00732210	off	startSteadyEffect: test gave no answer
+0074A8D0	off	isRocketPlane: only tested with the generator judge, which is not valid (15/12)
+007B6CE0	off	taskOfRockets: only tested with the generator judge, which is not valid (15/12)
+007B6D00	off	rocketHits: only tested with the generator judge, which is not valid (15/12)
+007B7270	off	rocketWaits: too few branch sides reached
+007D7790	off	roleOfLevelBomber: only tested with the generator judge, which is not valid (15/12)
+007D78E0	off	levelBomberEnters: only tested with the generator judge, which is not valid (15/12)
+007F6CA0	off	hasNoFiringSector: only tested with the generator judge, which is not valid (15/12)
+00809F50	off	rocketLeaves: only tested with the generator judge, which is not valid (15/12)
+0080ACB0	off	rocketIs: only tested with the generator judge, which is not valid (15/12)
+0080AD40	off	rocketEnters: only tested with the generator judge, which is not valid (15/12)
+0080E1B0	off	currentOrder: only tested with the generator judge, which is not valid (15/12)
+0080F750	off	isDepthChargeGun: only tested with the generator judge, which is not valid (15/12)
+00810D80	off	maySpend: only tested with the generator judge, which is not valid (15/12)
+00810DA0	off	spend: only tested with the generator judge, which is not valid (15/12)
+008356B0	off	cruiseSteerOrHeading: only tested with the generator judge, which is not valid (15/12)
+008356C0	off	cruiseIsHeading: only tested with the generator judge, which is not valid (15/12)
+008356F0	off	cruiseThrust: only tested with the generator judge, which is not valid (15/12)
+00835700	off	movesByOrderOnly: only tested with the generator judge, which is not valid (15/12)
+00835710	off	setFreedom: only tested with the generator judge, which is not valid (15/12)
+0084C500	off	selectSecondMode: only tested with the generator judge, which is not valid (15/12)
+0084C6E0	off	applyAimMessage: not tested: no usable case
+00855B90	off	showAlways: only tested with the generator judge, which is not valid (15/12)
+008561C0	off	isWatched: only tested with the generator judge, which is not valid (15/12)
+008561D0	off	Torpedo: only tested with the generator judge, which is not valid (15/12)
+00856260	off	torpedoIs: only tested with the generator judge, which is not valid (15/12)
+00856360	off	torpedoEnters: only tested with the generator judge, which is not valid (15/12)
+008571F0	off	updateWake: too few branch sides reached
+00857C80	off	initTorpedoBoat: not tested: no usable case
+00857DC0	off	torpedoBoatIs: only tested with the generator judge, which is not valid (15/12)
+00857EB0	off	torpedoBoatEnters: only tested with the generator judge, which is not valid (15/12)
+008598B0	off	recentShot: too few branch sides reached
+0085E880	off	turnInPlace: only tested with the generator judge, which is not valid (15/12)
+0085E8C0	off	turnAround: differs in made-up states, not explained or only by rounding
+00864BA0	off	seesPlace: only tested with the generator judge, which is not valid (15/12)
+00904400	off	hitsOnLine: too few branch sides reached
+00910500	off	pointsLeft: not tested: no usable case
+00951C10	off	MPlaneDiveBomber: only tested with the generator judge, which is not valid (15/12)
+00951CF0	off	MPlaneTorpedoBomber: only tested with the generator judge, which is not valid (15/12)
+00951DB0	off	kindOfKamikaze: only tested with the generator judge, which is not valid (15/12)
+00951DD0	off	MPlaneKamikaze: only tested with the generator judge, which is not valid (15/12)
+00951E20	off	MPlaneBomber: only tested with the generator judge, which is not valid (15/12)
+00953470	off	levelBomberClassIs: too few branch sides reached
+009534A0	off	kamikazeIs: only tested with the generator judge, which is not valid (15/12)
+00953500	off	kamikazeClassIs: too few branch sides reached
+00953530	off	diveBomberIs: only tested with the generator judge, which is not valid (15/12)
+00953590	off	diveBomberClassIs: too few branch sides reached
+009535C0	off	torpedoBomberIs: only tested with the generator judge, which is not valid (15/12)
+00953620	off	torpedoBomberClassIs: too few branch sides reached
+00953A60	off	lastLaunched: only tested with the generator judge, which is not valid (15/12)
+00953A80	off	replaceFlyingBomb: too few branch sides reached
+009561B0	off	kamikazeEnters: only tested with the generator judge, which is not valid (15/12)
+00956300	off	diveBomberEnters: only tested with the generator judge, which is not valid (15/12)
+00956450	off	torpedoBomberEnters: only tested with the generator judge, which is not valid (15/12)
+00963E80	off	MTorpedoBoat: only tested with the generator judge, which is not valid (15/12)
+00963E90	off	torpedoBoatClassIs: only tested with the generator judge, which is not valid (15/12)
+0098A710	off	boxOf: only tested with the generator judge, which is not valid (15/12)
+009ABA30	off	kamikazeAim: only tested with the generator judge, which is not valid (15/12)
+009ADDB0	off	dropResult: only tested with the generator judge, which is not valid (15/12)

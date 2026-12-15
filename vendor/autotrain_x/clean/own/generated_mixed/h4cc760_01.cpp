@@ -1,0 +1,26 @@
+// by hand: fix_network, 15.12.2026; the judge: proven
+#include "h4cc760_calls.h"
+
+namespace game::h4cc760 {
+namespace {
+// 4CC760
+void ReferencePointerRange_Release(ReferencePointerRange* self, ReferencePointerRange* referencePointerRange, u32, u32) {
+    if (self != referencePointerRange) {
+        const s32 global_CE2220 = g_CE2220;
+        do {
+            auto* child_0 = self->field_0.get();
+            if (child_0) {
+                if (call<s32>(u32(global_CE2220), 0, {advance(child_0, 4)}) == 0) callVirtual(child_0, 0);
+                self->field_0.address = 0;
+            }
+            self = advance(self, 4);
+        } while (self != referencePointerRange);
+    }
+}
+
+x32::Rep rows[] = {
+    {0x4CC760, "auto_mixed", "ReferencePointerRange_Release", GAME_REGISTERS(ReferencePointerRange_Release)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

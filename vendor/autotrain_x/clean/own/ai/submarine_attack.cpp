@@ -1,0 +1,361 @@
+// submarine_attack.cpp - how the computer attacks with a submarine: go near, then pass to and fro in front of the target and shoot from bow and stern.
+#include "ship_navigation.h"
+
+namespace game::ai {
+// what this file needs to know about a torpedo tube
+struct TorpedoClass { u8 unknown00[0xE4]; float speed; };
+struct TubeAmmo { u8 unknown00[0x34]; Ref<TorpedoClass> type; };
+struct GunClass { u8 unknown00[0x80]; s32 kind; };
+struct Joint { u8 unknown00[0x5C]; u8 flags; u8 unknown5D[0xB3]; Vec3 direction; };
+struct Gun : Unit { u8 unknown30C[0x90]; Ref<void> torpedo; u8 unknown3A0[0x2C]; Ref<Joint> joint; u8 unknown3D0[0x24]; Ref<GunClass> type; Ref<TubeAmmo> ammo; };
+AT(TorpedoClass, speed, 0xE4); AT(TubeAmmo, type, 0x34); AT(GunClass, kind, 0x80); AT(Joint, flags, 0x5C); AT(Joint, direction, 0x110);
+AT(Gun, torpedo, 0x39C); AT(Gun, joint, 0x3CC); AT(Gun, type, 0x3F4); AT(Gun, ammo, 0x3F8);
+
+namespace {
+constexpr s32 kGun = 0x24, kTorpedoTube = 7;
+bool isReadyWithin(const Gun* gun, float seconds) { return call<bool>(0x727D30, gun, {seconds}); }
+bool isWorking(const Gun* gun) { return call<bool>(0x729F10, gun); }
+float secondsToReady(const Gun* gun) { return callFloat(0x729920, gun); }
+
+// ---- the tubes
+const Vec3& directionOf(const Gun* gun) {
+    Joint* joint = gun->joint.get();
+    if (!(joint->flags & 2)) call(0xB6DB70, joint);
+    return joint->direction;
+}
+bool pointsAhead(const Ship* ship, const Gun* gun) {
+    const Vec3 direction = directionOf(gun), nose = noseOf(ship);
+    return direction.x * nose.x + direction.y * nose.y + direction.z * nose.z > 0.0f;
+}
+void findTubes(ShipBrain* brain) {
+    if (brain->knowsTubes) return;
+    const Ship* ship = brain->ship.get();
+    float slowest = 3.40282347e+38f;
+    for (Unit* part = ship->firstPart.get(); part; part = part->nextPart.get()) {
+        if (!isKind(part, static_cast<UnitKind>(kGun))) continue;
+        Gun* gun = static_cast<Gun*>(part);
+        if (gun->type->kind != kTorpedoTube) continue;
+        slowest = std::min(slowest, gun->ammo->type->speed);
+        (pointsAhead(ship, gun) ? brain->bowTubes : brain->sternTubes).append(Ref<Gun>{addressOf(gun)});
+    }
+    brain->slowestTorpedo = slowest;
+    brain->knowsTubes = 1;
+}
+s32 countReady(const Vector<Ref<Gun>>& tubes, float seconds) {
+    s32 count = 0;
+    for (const Ref<Gun>& tube : tubes) count += isReadyWithin(tube.get(), seconds) && isWorking(tube.get());
+    return count;
+}
+float secondsToFirst(const Vector<Ref<Gun>>& tubes) {
+    float least = 3600.0f;
+    for (const Ref<Gun>& tube : tubes) if (isWorking(tube.get())) least = std::min(least, secondsToReady(tube.get()));
+    return least;
+}
+s32 countReadyBow(ShipBrain* brain, float seconds) { findTubes(brain); return countReady(brain->bowTubes, seconds); }
+s32 countReadyStern(ShipBrain* brain, float seconds) { findTubes(brain); return countReady(brain->sternTubes, seconds); }
+float secondsToFirstBow(ShipBrain* brain) { findTubes(brain); return secondsToFirst(brain->bowTubes); }
+float secondsToFirstStern(ShipBrain* brain) { findTubes(brain); return secondsToFirst(brain->sternTubes); }
+Gun* firstTube(ShipBrain* brain) {
+    findTubes(brain);
+    const Vector<Ref<Gun>>& tubes = brain->bowTubes.isEmpty() ? brain->sternTubes : brain->bowTubes;
+    return tubes.isEmpty() ? nullptr : tubes[0].get();
+}
+
+// ---- what both states of the attack begin with
+struct WatchedTube { u8 unknown00[0x14]; Ref<Gun> tube; };                   // tells us when the tube goes
+struct AttackState { u32 table; ShipTask task; WatchedTube watched; };
+AT(AttackState, watched, 8); static_assert(sizeof(AttackState) == 0x20);
+const ShipClass* shipClassOf(const Unit* unit) { return static_cast<const Ship*>(unit)->type.get(); }
+
+float rangeToTarget(const AttackState* state) {                              // from hull to hull
+    const ShipBrain* brain = state->task.brain.get();
+    const Unit* target = brain->target.get();
+    if (!target) return 0.0f;
+    float range = lengthOf(mapPoint(positionOf(target)) - mapPoint(positionOf(brain->submarine.get()))) - brain->type->length * 0.5f;
+    if (isKind(target, kShip)) range -= shipClassOf(target)->length * 0.5f;
+    return std::max(range, 0.0f);
+}
+float torpedoRange(AttackState* state) {
+    constexpr float kUnknown = 500.0f, kUsualLength = 100.0f;
+    WatchedTube& watched = state->watched;
+    if (!watched.tube) {
+        if (Gun* tube = firstTube(state->task.brain.get())) {
+            setRef(watched.tube, tube);
+            watch(tube, &watched);
+        }
+    }
+    if (!watched.tube || !watched.tube->torpedo) return kUnknown;
+    const Unit* target = state->task.brain->target.get();
+    return callFloat(0x901BA0, watched.tube->torpedo, {target && isKind(target, kShip) ? shipClassOf(target)->length : kUsualLength, 1});
+}
+
+// ---- depth and periscope
+void setPeriscope(Submarine* submarine, Periscope wanted) { if (submarine->periscope != kScopeLocked) submarine->periscope = wanted; }
+bool isAtPeriscopeDepth(const AttackState* state) {
+    constexpr float kTolerance = 2.0f, kDeep = -4.0f;                        // metres
+    const Submarine* submarine = state->task.brain->submarine.get();
+    if (submarine->depthLevel != 1 && submarine->wantedHeight <= kDeep) return false;
+    return positionOf(submarine).y > submarine->scopeHeight - kTolerance;
+}
+void raisePeriscope(AttackState* state, bool wanted) {                       // not against another submarine
+    const ShipBrain* brain = state->task.brain.get();
+    const bool helps = wanted && isAtPeriscopeDepth(state) && brain->target && !isKind(brain->target.get(), static_cast<UnitKind>(kSubmarine));
+    setPeriscope(brain->submarine.get(), helps ? kScopeUp : kScopeDown);
+}
+void comeUpToShoot(AttackState* state) {
+    const ShipBrain* brain = state->task.brain.get();
+    Submarine* submarine = brain->submarine.get();
+    const bool needsScope = submarine->periscope != kScopeLocked && submarine->unknown1214 != 0;
+    setDepthLevel(submarine, needsScope || (brain->target && isKind(brain->target.get(), static_cast<UnitKind>(kSubmarine))) ? 1 : 0);
+}
+void hide(const ShipBrain* brain) { setDepthLevel(brain->submarine.get(), brain->skill->divesDeep ? 3 : 2); }
+// Before every step: the periscope of a submarine that stays just below the surface. Units of a player keep theirs
+void preparePeriscope(const Ref<Submarine>* self, u32) {
+    constexpr float kTolerance = 2.5f;
+    Submarine* submarine = self->get();
+    const float height = positionOf(submarine).y;
+    if (submarine->depthLevel != 1 || height > submarine->scopeHeight + kTolerance || height < submarine->scopeHeight - kTolerance) return setPeriscope(submarine, kScopeDown);
+    if (submarine->leadingParty != 8 && !call<bool>(0x927F10, 0, {submarine->leadingParty})) return;
+    const void* bot = submarine->bridge->bot.get();
+    if (bot && callVirtual<bool>(bot, 8)) setPeriscope(submarine, kScopeUp);                                          // it watches a target ?
+    else if (call<bool>(0x521E70, submarine, {0})) setPeriscope(submarine, kScopeDown);
+}
+
+// ---- first state: go near, at depth 2
+struct ApproachState : AttackState { float range; };
+void stepApproach(ApproachState* state, float) {
+    ShipBrain* brain = state->task.brain.get();
+    setDepthLevel(brain->submarine.get(), 2);
+    if (!brain->target) return holdHeadingAndStop(&state->task);
+    state->range = rangeToTarget(state);
+    const Point goal = mapPoint(positionOf(brain->target.get()));
+    setGoal(&brain->navigation, &goal, false, 1);
+}
+
+// ---- second state: pass to and fro. Distances in metres, times in seconds
+struct FireState : AttackState {
+    s32 readyTubes;
+    float sinceShot, secondsToBow, secondsToStern;
+    u8 showsBow, unknown31[3];                                               // the bow looks at the target, else the stern
+    float sinceTurn;
+    u8 comesNearer, unknown39[3];                                            // else it draws away
+    float sinceChange, isTooClose, tooCloseFor;                              // isTooClose: 0 or 1
+    u8 unknown48, unknown49[3];
+    s32 readyBow, readyStern;
+    float nearest, farthest;                                                 // the band in which it passes
+    float readyWithin, turnPeriod, reversesFor, lastThrottle;
+    s32 stepsToReverse;
+};
+AT(FireState, readyTubes, 0x20); AT(FireState, showsBow, 0x30); AT(FireState, isTooClose, 0x40); AT(FireState, readyBow, 0x4C); AT(FireState, nearest, 0x54); AT(FireState, stepsToReverse, 0x6C);
+
+void countTubes(FireState* state) {
+    ShipBrain* brain = state->task.brain.get();
+    state->readyBow = countReadyBow(brain, state->readyWithin);
+    state->readyStern = countReadyStern(brain, state->readyWithin);
+    state->secondsToBow = secondsToFirstBow(brain);
+    state->secondsToStern = secondsToFirstStern(brain);
+    const s32 ready = state->readyBow + state->readyStern;
+    if (ready < state->readyTubes) state->sinceShot = 0.0f;
+    state->readyTubes = ready;
+}
+void chooseBand(FireState* state) {
+    const float share = randomBetween(0.8f, 1.0f);
+    state->farthest = torpedoRange(state) * share;
+    state->nearest = randomBetween(0.3f, 0.5f) * state->farthest;
+}
+void enterFire(FireState* state) {
+    state->readyWithin = 10.0f;
+    countTubes(state);
+    state->turnPeriod = randomBetween(30.0f, 50.0f);
+    state->sinceShot = 100.0f;
+    state->sinceChange = 10.0f;
+    state->showsBow = state->comesNearer = state->unknown48 = 1;
+    state->isTooClose = state->tooCloseFor = state->lastThrottle = 0.0f;
+    state->reversesFor = -1.0f;
+    state->stepsToReverse = 0;
+    chooseBand(state);
+}
+void noticeCloseness(FireState* state, float range, float seconds) {
+    constexpr float kIn = 50.0f, kOut = 80.0f;
+    const bool wasClose = state->isTooClose != 0.0f;
+    if (wasClose ? range > kOut : range < kIn) {
+        state->isTooClose = wasClose ? 0.0f : 1.0f;
+        state->unknown48 = wasClose;
+        state->tooCloseFor = 0.0f;
+    } else if (wasClose) state->tooCloseFor += seconds;
+}
+// the angle between the heading and the way to the target; below 0 when they are on one place
+float angleToTarget(const ShipBrain* brain, float heading) {
+    const Point way = mapPoint(positionOf(brain->target.get())) - mapPoint(positionOf(brain->submarine.get()));
+    return dot(way, way) > 1.0f ? std::fabs(angleBetween(heading, headingOf(way))) : -1.0f;
+}
+bool wantsOtherEnd(const FireState* state) {
+    constexpr float kLongSince = 3.0f;
+    const ShipBrain* brain = state->task.brain.get();
+    const float heading = headingOf(brain->submarine.get());
+    if (state->isTooClose != 0.0f) return state->sinceTurn > state->turnPeriod * 0.6f && angleToTarget(brain, state->showsBow ? heading : angleBetween(heading + kPi, 0.0f)) > 0.75f * kPi;
+    const bool waits = state->sinceShot > kLongSince;
+    if (state->showsBow) return (state->readyBow == 0 && waits && state->secondsToBow > state->secondsToStern) || (state->readyStern != 0 && angleToTarget(brain, heading) > kPi * 2.0f / 3.0f);
+    if (state->readyStern == 0 && waits && state->secondsToStern > state->secondsToBow) return true;
+    const float angle = state->readyBow != 0 ? angleToTarget(brain, heading) : -1.0f;
+    return angle >= 0.0f && angle < kPi / 3.0f;
+}
+void chooseEnd(FireState* state, float range, float seconds) {
+    constexpr float kLeastBetween = 5.0f, kLeastChange = 3.0f, kJustShot = 5.0f;
+    bool changesWay = false;
+    state->sinceTurn += seconds;
+    if (state->sinceTurn > kLeastBetween && wantsOtherEnd(state)) {
+        state->sinceTurn = 0.0f;
+        changesWay = state->sinceShot < kJustShot && !state->showsBow == !state->comesNearer;
+        state->showsBow = !state->showsBow;
+    }
+    state->sinceChange += seconds;                                           // ? never set back while the state runs
+    if (state->sinceChange <= kLeastChange && !changesWay) return;
+    if (!changesWay && !(state->comesNearer ? range < state->nearest : range > state->farthest)) return;
+    state->comesNearer = !state->comesNearer;
+    chooseBand(state);
+}
+Point aimPoint(ShipBrain* brain, float range) {                              // where the target is when the torpedo arrives
+    constexpr float kFree = 50.0f, kMostSeconds = 12.0f;
+    const Unit* target = brain->target.get();
+    const Point place = mapPoint(positionOf(target));
+    if (range <= kFree) return place;
+    const Point velocity = mapPoint(velocityOf(target));
+    findTubes(brain);
+    return place + velocity * std::min((range - kFree) / brain->slowestTorpedo, kMostSeconds);
+}
+
+struct Helm { float bearing, error, throttle; };                             // error: from the bearing to the heading
+Helm helmFor(const FireState* state, const Point& direction, float range) {
+    constexpr float kMostLead = 2.0f;                                        // parts of the top speed
+    const ShipBrain* brain = state->task.brain.get();
+    const bool showsBow = state->showsBow != 0;
+    Helm helm;
+    helm.bearing = showsBow ? headingOf(direction) : angleBetween(headingOf(direction), kPi);
+    helm.error = angleBetween(headingOf(brain->submarine.get()), helm.bearing);
+    helm.throttle = state->comesNearer ? ramp(range, state->nearest, 0.25f, state->farthest, 3.0f) : ramp(range, state->farthest, -0.25f, state->nearest, -3.0f);
+    const float topSpeed = brain->type->topSpeed, comes = topSpeed > 0.0f ? -dot(mapPoint(velocityOf(brain->target.get())), direction) / topSpeed : 0.0f;
+    helm.throttle -= std::clamp(comes, -kMostLead, kMostLead);
+    if (!showsBow) helm.throttle = -helm.throttle;
+    if (helm.throttle < 0.0f) {                                              // astern: the other end leads
+        helm.throttle = std::clamp(helm.throttle, -0.5f, -0.25f);
+        helm.bearing = angleBetween(helm.bearing, kPi);
+    } else helm.throttle = std::clamp(helm.throttle, 0.25f, 1.0f);
+    return helm;
+}
+// a turn of more than a quarter circle begins with three seconds the other way
+bool startsReversing(const FireState* state, const Helm& helm, float share) {
+    constexpr float kMuch = 1.6f;
+    if (std::fabs(helm.error) <= kMuch) return false;
+    const float throttle = helm.throttle;
+    if (state->showsBow) return throttle > 0.0f ? share > 0.8f - throttle : share < 0.1f - throttle;
+    return throttle > 0.0f ? share < throttle + 0.1f : share > throttle + 0.8f;
+}
+void steer(FireState* state, Helm helm, float share, float seconds) {
+    const float most = ramp(std::fabs(helm.error), 0.436332315f, 1.0f, kPi / 3.0f, 0.5f);                              // slower in sharp turns
+    state->reversesFor = startsReversing(state, helm, share) ? 3.0f : state->reversesFor - seconds;
+    if (state->reversesFor > 0.0f) {
+        helm.throttle = helm.throttle > 0.0f ? -0.5f : 0.5f;
+        helm.bearing = angleBetween(helm.bearing, kPi);
+    }
+    helm.throttle = std::clamp(helm.throttle, -most, most);
+    holdHeading(&state->task, helm.bearing);
+    float throttle = helm.throttle;                                          // the engines change their direction only in the third step that asks for it
+    if (state->lastThrottle * throttle < 0.0f) {
+        if (--state->stepsToReverse > 0) throttle = state->lastThrottle;
+    } else state->stepsToReverse = 3;
+    setThrottle(&state->task, throttle);
+    state->lastThrottle = throttle;
+}
+void chooseDepth(FireState* state, float error) {
+    constexpr float kShootsWithin = 1.2f;                                    // radians
+    const ShipBrain* brain = state->task.brain.get();
+    Submarine* submarine = brain->submarine.get();
+    if (state->isTooClose == 0.0f) {
+        if ((state->showsBow ? state->readyBow : state->readyStern) <= 0 || std::fabs(error) >= kShootsWithin) return setDepthLevel(submarine, 2);
+        comeUpToShoot(state);
+        return raisePeriscope(state, true);
+    }
+    const Unit* target = brain->target.get();
+    if (isKind(target, static_cast<UnitKind>(kSubmarine)) && positionOf(target).y <= positionOf(submarine).y) comeUpToShoot(state);
+    else hide(brain);
+    setPeriscope(submarine, kScopeDown);
+}
+void stepFire(FireState* state, float seconds) {
+    ShipBrain* brain = state->task.brain.get();
+    if (!brain->target) return;
+    countTubes(state);
+    state->sinceShot += seconds;
+    const float range = rangeToTarget(state), share = ramp(range, state->nearest, 0.0f, state->farthest, 1.0f);
+    noticeCloseness(state, range, seconds);
+    chooseEnd(state, range, seconds);
+    const Point way = aimPoint(brain, range) - mapPoint(positionOf(brain->submarine.get()));
+    const float length = lengthOf(way);
+    const Helm helm = helmFor(state, length > 0.0f ? way * (1.0f / length) : way, range);
+    steer(state, helm, share, seconds);
+    chooseDepth(state, helm.error);
+}
+
+// ---- the two states together
+bool isNearEnough(AttackState* state) {
+    if (!state->task.brain->target) return false;
+    const float range = rangeToTarget(state);
+    return range < torpedoRange(state) + 150.0f;
+}
+bool isTooFar(AttackState* state) {
+    if (!state->task.brain->target) return true;
+    const float range = rangeToTarget(state);
+    return range > torpedoRange(state) + 400.0f;
+}
+struct StateMachine { u32 unknown00; Ref<AttackState> current; };
+struct SubmarineAttack {
+    u32 table;
+    ShipTask task;
+    u8 unknown08[0x2C];
+    ApproachState approach;
+    FireState fire;
+    float period, left;                                                      // seconds between two looks at the distance
+    StateMachine states;
+};
+AT(SubmarineAttack, approach, 0x34); AT(SubmarineAttack, fire, 0x58); AT(SubmarineAttack, period, 0xC8); AT(SubmarineAttack, states, 0xD0);
+void chooseState(SubmarineAttack* attack, float seconds) {
+    if (seconds < attack->left) {
+        attack->left -= seconds;
+        return;
+    }
+    attack->left += attack->period - seconds;
+    const bool goesNear = attack->states.current.get() == &attack->approach;
+    if (goesNear ? isNearEnough(&attack->approach) : isTooFar(&attack->fire)) call(0x7B6EE0, &attack->states, {goesNear ? static_cast<AttackState*>(&attack->fire) : &attack->approach});
+}
+void stepAttack(SubmarineAttack* attack, float seconds) {
+    if (!attack->task.brain->target) return;
+    chooseState(attack, seconds);
+    callVirtual(attack->states.current.get(), 3, {seconds});
+}
+
+x32::Rep rows[] = {
+    {0x9DB8F0, "ai_ships", "preparePeriscope", GAME_MEMBER(preparePeriscope)},
+    {0x9E4A60, "ai_ships", "rangeToTarget", GAME_MEMBER(rangeToTarget)},
+    {0x9E4B90, "ai_ships", "stepApproach", GAME_MEMBER(stepApproach)},
+    {0x9E4D00, "ai_ships", "isAtPeriscopeDepth", GAME_MEMBER(isAtPeriscopeDepth)},
+    {0x9E4D90, "ai_ships", "raisePeriscope", GAME_MEMBER(raisePeriscope)},
+    {0x9E4EE0, "ai_ships", "comeUpToShoot", GAME_MEMBER(comeUpToShoot)},
+    {0x9E97B0, "ai_ships", "findTubes", GAME_MEMBER(findTubes)},
+    {0x9E9910, "ai_ships", "countReadyBow", GAME_MEMBER(countReadyBow)},
+    {0x9E99A0, "ai_ships", "secondsToFirstBow", GAME_MEMBER(secondsToFirstBow)},
+    {0x9E9A50, "ai_ships", "countReadyStern", GAME_MEMBER(countReadyStern)},
+    {0x9E9AE0, "ai_ships", "secondsToFirstStern", GAME_MEMBER(secondsToFirstStern)},
+    {0x9E9BC0, "ai_ships", "firstTube", GAME_MEMBER(firstTube)},
+    {0x9E9CE0, "ai_ships", "torpedoRange", GAME_MEMBER(torpedoRange)},
+    {0x9E9D90, "ai_ships", "isNearEnough", GAME_MEMBER(isNearEnough)},
+    {0x9E9DE0, "ai_ships", "countTubes", GAME_MEMBER(countTubes)},
+    {0x9E9E50, "ai_ships", "chooseBand", GAME_MEMBER(chooseBand)},
+    {0x9E9EB0, "ai_ships", "stepFire", GAME_MEMBER(stepFire)},
+    {0x9EA9C0, "ai_ships", "isTooFar", GAME_MEMBER(isTooFar)},
+    {0x9EAA10, "ai_ships", "chooseState", GAME_MEMBER(chooseState)},
+    {0x9EAA90, "ai_ships", "stepAttack", GAME_MEMBER(stepAttack)},
+    {0x9EABE0, "ai_ships", "enterFire", GAME_MEMBER(enterFire)},
+};
+const bool installed = install(rows);
+}  // namespace
+}  // namespace game::ai

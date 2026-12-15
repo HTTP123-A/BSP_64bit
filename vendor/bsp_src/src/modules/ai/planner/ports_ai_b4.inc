@@ -1,0 +1,6 @@
+// batch 4 (ports_ai_b4.h)
+AIP(0x7EE8F0, "unit_atkapplies_7EE8F0", RK_AL, unit_atkapplies_7ee8f0)
+AIP(0xA26210, "aip_escort_A26210", RK_VOID, aip_escort_a26210)
+AIP(0xA31DB0, "ai_forcedweight_A31DB0", RK_AL, ai_forcedweight_a31db0)
+AIP(0x9FDF30, "ai_classweight_9FDF30", RK_ST0, ai_classweight_9fdf30)
+AIP(0xA03510, "ai_capweight_A03510", RK_ST0, ai_capweight_a03510)

@@ -1,0 +1,110 @@
+// xscript6b8190e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xscript6b8190e_calls.h"
+
+namespace game::xscript6b8190e {
+namespace {
+// 6B8190
+void LuaInstance_PushGlobalTableIfNil(LuaInstance* self, s32 arg1) {
+    exe::function_A67A50(self->field_4, arg1);
+    exe::function_A67C20(self->field_4, -10002);
+    const s32 result = exe::function_A675A0(self->field_4, -1);
+    if (result != 0) return;
+    exe::function_A673E0(self->field_4, result - 2, result);
+    exe::function_A67A50(self->field_4, arg1);
+    exe::function_A67D10(self->field_4, 0, 0);
+    exe::function_A67E10(self->field_4, -10002);
+    exe::function_A67A50(self->field_4, arg1);
+    exe::function_A67C20(self->field_4, -10002);
+}
+
+// 6B8210
+void LuaInstance_PopTable(LuaInstance* self) {
+    auto* child_4 = self->field_4.get();
+    child_4->field_8 -= 16;
+}
+
+// 6B8260
+void LuaTable_SetStringNumber(LuaTable* self, s32 arg1, float x2) {
+    exe::function_A67A50(self->field_4, arg1);
+    exe::function_A679D0(self->field_4, lowWord(x2), highWord(x2));
+    exe::function_A67E10(self->field_4, -3);
+}
+
+// 6B82A0
+void LuaTable_SetNumberNumber(LuaTable* self, float key, float value) {
+    exe::function_A679D0(self->field_4, lowWord(key), highWord(key));
+    exe::function_A679D0(self->field_4, lowWord(value), highWord(value));
+    exe::function_A67E10(self->field_4, -3);
+}
+
+// 6B8320
+void LuaTable_SetNumberString(LuaTable* self, float x1, s32 arg2) {
+    exe::function_A679D0(self->field_4, lowWord(x1), highWord(x1));
+    exe::function_A67A50(self->field_4, arg2);
+    exe::function_A67E10(self->field_4, -3);
+}
+
+// 6B8360
+void LuaTable_SetStringString(LuaTable* self, s32 arg1, s32 arg2) {
+    exe::function_A67A50(self->field_4, arg1);
+    exe::function_A67A50(self->field_4, arg2);
+    exe::function_A67E10(self->field_4, -3);
+}
+
+// 6B8390
+void LuaInstance_SetFieldNil(LuaInstance* self, s32 arg1) {
+    exe::function_A67A50(self->field_4, arg1);
+    exe::function_A679C0(self->field_4);
+    exe::function_A67E10(self->field_4, -3);
+}
+
+// 6B8460
+void LuaMachine_GetGlobal(LuaMachine* self, s32 arg1) {
+    auto* state = self->state.get();
+    const s32 index2adr = exe::index2adr(state, -10002);
+    Object_5 local{};
+    local.field_0 = exe::function_A6FD10(state, arg1, s32(std::strlen(as<char>(pointer<void>(arg1)))));
+    const s32 value_8 = state->field_8;
+    local.field_8 = 4;
+    exe::luaV_gettable(state, index2adr, &local, value_8);
+    state->field_8 += 16;
+}
+
+// 6B84B0
+void LuaMachine_CreateTable(LuaMachine* self) {
+    exe::function_A67D10(self->state, 0, 0);
+}
+
+// 6B84D0
+void LuaInstance_SetTable(LuaInstance* self, s32 arg1) {
+    exe::function_A67E10(self->field_4, arg1);
+}
+
+// 6B8530
+void LuaMachine_ProtectedCall(LuaMachine* self, s32 arg1, s32 arg2, s32 arg3) {
+    exe::function_A680E0(self->state, arg1, arg2, arg3);
+}
+
+// 6B85B0
+s32 LuaStack_Next(LuaStack* self, s32 index) {
+    return exe::lua_next(self->field_4, index);
+}
+
+x32::Rep rows[] = {
+    {0x6B8190, "auto_script", "LuaInstance_PushGlobalTableIfNil", GAME_MEMBER(LuaInstance_PushGlobalTableIfNil)},
+    {0x6B8210, "auto_script", "LuaInstance_PopTable", GAME_MEMBER(LuaInstance_PopTable)},
+    {0x6B8260, "auto_script", "LuaTable_SetStringNumber", GAME_MEMBER(LuaTable_SetStringNumber)},
+    {0x6B82A0, "auto_script", "LuaTable_SetNumberNumber", GAME_MEMBER(LuaTable_SetNumberNumber)},
+    {0x6B8320, "auto_script", "LuaTable_SetNumberString", GAME_MEMBER(LuaTable_SetNumberString)},
+    {0x6B8360, "auto_script", "LuaTable_SetStringString", GAME_MEMBER(LuaTable_SetStringString)},
+    {0x6B8390, "auto_script", "LuaInstance_SetFieldNil", GAME_MEMBER(LuaInstance_SetFieldNil)},
+    {0x6B8460, "auto_script", "LuaMachine_GetGlobal", GAME_MEMBER(LuaMachine_GetGlobal)},
+    {0x6B84B0, "auto_script", "LuaMachine_CreateTable", GAME_MEMBER(LuaMachine_CreateTable)},
+    {0x6B84D0, "auto_script", "LuaInstance_SetTable", GAME_MEMBER(LuaInstance_SetTable)},
+    {0x6B8530, "auto_script", "LuaMachine_ProtectedCall", GAME_MEMBER(LuaMachine_ProtectedCall)},
+    {0x6B85B0, "auto_script", "LuaStack_Next", GAME_MEMBER(LuaStack_Next)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

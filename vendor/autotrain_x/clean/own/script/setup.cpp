@@ -1,0 +1,187 @@
+// setup.cpp - script functions that prepare a mission: loading, classes of units, light, sky, rain, things in the water, message maps, powerups, kept scores.
+#include "call.h"
+#include "calls_setup.h"
+
+namespace script {
+namespace {
+constexpr float kRadians = 3.14159274f / 180.0f;
+
+// ---- loading screen
+bool isRunning() { return theGame()->isLoaded > 0; }
+void loadingStart(Call&) {
+    if (isRunning()) return;
+    clearWaitingMessages();
+    takeControl(true);
+    placeListener();
+    updateEffects(0.0f, theGame()->sceneCamera.get());
+    showWait(waitScreen());
+}
+void loadingFinish(Call&) {
+    if (isRunning()) return;
+    hideWait(waitScreen());
+    takeControl(false);
+}
+void addLockitPath(Call& call) { registerTexts(Text(call, 0)); }
+void loadSelectedPaths(Call&) { reloadTexts(); }
+void mpak(Call& call) { enterFileBlock(Text(call, 0)); }
+void showSafeZoneOf(Call&) { showSafeZone(); }
+void regionOf(Call& call) { call.pushText(region()); }
+
+// ---- classes of units
+// PrepareClass(numbers ...): loads them now. The voices of a side are needed too: side 1 for the nations 1 and 4, side 0 for the others
+void prepareClass(Call& call) {
+    LuaValue globals, classes;
+    lua_cpp::getGlobals(reinterpret_cast<lua_cpp::LuaStateOwner*>(&theGame()->missionLua), &globals);
+    lua_cpp::getByName(&globals, &classes, "VehicleClass");
+    const bool isKnown = thiscall<bool, 0xB661B0>(&classes);
+    for (int32_t k = 0; k < call.count(); ++k) {
+        const int32_t number = call.integer(k);
+        LuaValue entry, nation;
+        if (isKnown && thiscall<bool, 0xB661B0>(lua_cpp::getByIndex(&classes, &entry, number)) && thiscall<bool, 0xB66A60>(lua_cpp::getByName(&entry, &nation, "Race"))) {
+            const int32_t race = lua_cpp::toInteger(&nation);
+            needClassFor(number, race == 1 || race == 4 ? 1 : 0);
+        }
+        vehicleClass(number);
+    }
+}
+void unloadClass(Call& call) {
+    for (int32_t k = 0; k < call.count(); ++k) {
+        ClassList* const list = classList();
+        const int32_t place = list->placeOf[call.integer(k)];
+        if (place >= list->count) growClassList(list, place + 1);
+        list->loaded.get()[place].set(nullptr);
+    }
+}
+void isClassChanged(Call& call) {
+    const int32_t number = call.integer(0);
+    call.push(classList()->usedInstead[number] != number);
+}
+
+// ---- light, sky, water. SetLight({Ambient = {r, g, b}, Diffuse = {r, g, b}, HorizontalAngle, VerticalAngle}): colours 0 .. 255, degrees
+Colour colourOf(const LuaObject* table, const char* name) {
+    LuaValue colour, part[3];
+    lua_cpp::getByName(table, &colour, name);
+    const auto share = [&](int32_t i) { return lua_cpp::toFloat(lua_cpp::getByIndex(&colour, &part[i], i + 1)) / 255.0f; };
+    const float red = share(0), green = share(1), blue = share(2);
+    return {red, green, blue, 1.0f};
+}
+void setLight(Call& call) {
+    SceneLight& light = *theGame()->light.get();
+    call.read(0, [&](const LuaObject* table) {
+        light.ambient = colourOf(table, "Ambient");
+        light.diffuse = colourOf(table, "Diffuse");
+        LuaValue horizontal, vertical;
+        light.horizontal = thiscall<float, 0xB66330>(lua_cpp::getByName(table, &horizontal, "HorizontalAngle"), 0.0f) * kRadians;
+        light.vertical = thiscall<float, 0xB66330>(lua_cpp::getByName(table, &vertical, "VerticalAngle"), 0.0f) * kRadians;
+    });
+    ensureLight();
+}
+void setSkyOf(Call& call) { setSky(Text(call, 0)); }
+void setShallowWaterOf(Call& call) {
+    if (void* const water = world()->waters->shallow.get()) setShallowWater(water, Text(call, 0));
+}
+void setRainDropPercent(Call& call) {
+    const float share = call.number(0) / 100.0f;
+    setRainDrops(share);
+    field<float>(sound()->rain.get(), 0x70) = share;                         // how loud the rain is
+}
+// SetOldCloudAlpha(alpha): the clouds, the clouds in them, and everything in these
+void setOldCloudAlpha(Call& call) {
+    const float alpha = call.number(0);
+    const auto fade = [&](CloudNode* node) { if (node->isOf(cloudKind())) setCloudAlpha(node, alpha); };
+    for (CloudNode* outer = theGame()->clouds->first.get(); outer != nullptr; outer = outer->next.get()) {
+        fade(outer);
+        for (CloudNode* inner = outer->firstChild.get(); inner != nullptr; inner = inner->next.get()) {
+            fade(inner);
+            for (CloudNode* node = inner->firstChild.get(); node != nullptr; node = node->next.get()) setAlphaOfAll(node, alpha);
+        }
+    }
+}
+void insertFishSchool(Call& call) { addFish(call.integer(0), call.vector(1)); }
+void tempAddFloatsam(Call& call) { call.read(0, [](const LuaObject* o) { addFloatsam(*o); }); }
+void tempAddAnim(Call& call) { call.read(0, [](const LuaObject* o) { addTraffic(*o); }); }
+void removeTempAdded(Call& call) { removeAdded(Text(call, 0)); }
+
+// ---- message maps. LoadMessageMap(name, number): the host tells the other machines
+template <void (*change)(const String&, int32_t), bool unload> void messageMap(Call& call) {
+    constexpr int32_t kHost = 1;
+    const Text name(call, 0);
+    const int32_t number = call.integer(1);
+    change(name, number);
+    if (theGame()->sessionMode == kHost) sendToAll(MapMessage(name, number, unload));
+}
+
+// ---- rules
+void disableBoatFormations(Call& call) { theGame()->noBoatFormations = call.boolean(0); }
+void columnsNearIslands(Call& call) { theGame()->columnsNearIslands = call.boolean(0); }
+void avoidAllShips(Call& call) { field<uint8_t>(cdecl_<void*, 0x424C40>(), 4) = call.boolean(0); }
+
+// ---- kept scores and powerups
+void ignoreOwnLosses(Call&) { theGame()->scoring->ignoresOwnLosses = 1; }
+void addPartyLoss(Call& call) { addSideLoss(call.integer(0), Text(call, 1), call.integer(2, 1)); }
+void grantUnlock(Call& call) { unlock(Text(call, 0)); }
+// ScoringGetUnitTypeShotDown(by this player ?, kind of unit) -> number
+void getShotDown(Call& call) {
+    const uint32_t lists = game::addressOf(commit()), byPlayer = 0x1EC, byAll = 0x1F8;
+    call.push(ptr<const NameCounts>(lists + (call.boolean(0) ? byPlayer : byAll))->at(Text(call, 1)));
+}
+void clearAllMissionsScore(Call&) {
+    ScoreSet& set = *theGame()->missionScores.get();
+    ScoreNode* const end = set.end.get();
+    eraseAll(&set, end->root.get());
+    end->root.address = end->left.address = end->right.address = game::addressOf(end);
+    set.count = 0;
+    resetRecords(theGame()->scoring.get());
+}
+void preparePowerupOf(Call& call) { if (call.count() == 1) call.read(0, [](const LuaObject* o) { preparePowerup(o); }); }
+void getAvailablePowerups(Call& call) { pushPowerupNames(call.integer(0, theGame()->localPlayer), &call.frame); }
+// AddPowerup([player,] table)
+void addPowerup(Call& call) {
+    const bool named = call.count() != 1;
+    const int32_t player = named ? call.integer(0) : theGame()->localPlayer;
+    call.read(named ? 1 : 0, [&](const LuaObject* o) { grantPowerup(player, o); });
+}
+void nothing(Call&) {}                                                       // the publisher took the body out
+
+const Row kRows[] = {
+    ROW(0x8CC850, "Loading_Start", loadingStart),
+    ROW(0x8C77F0, "Loading_Finish", loadingFinish),
+    ROW(0x8C76C0, "Loading_Progress", nothing),
+    ROW(0x8C5040, "AddLockitPathToSelection", addLockitPath),
+    ROW(0x8C5230, "LoadSelectedPaths", loadSelectedPaths),
+    ROW(0x8C5820, "Mpak", mpak),
+    ROW(0x8C59D0, "ShowSafeZone", showSafeZoneOf),
+    ROW(0x8C7D20, "Region", regionOf),
+    ROW(0x8C8F70, "PrepareClass", prepareClass),
+    ROW(0x8CC630, "UnloadClass", unloadClass),
+    ROW(0x8CC4B0, "IsClassChanged", isClassChanged),
+    ROW(0x8C44B0, "SetLight", setLight),
+    ROW(0x8C49A0, "SetSky", setSkyOf),
+    ROW(0x8C4B50, "SetShallowWater", setShallowWaterOf),
+    ROW(0x8C7F50, "SetRainDropNumPercent", setRainDropPercent),
+    ROW(0x8C8090, "SetOldCloudAlpha", setOldCloudAlpha),
+    ROW(0x8C2970, "InsertFishSchool", insertFishSchool),
+    ROW(0x8C5B80, "TempAddFloatsam", tempAddFloatsam),
+    ROW(0x8C5CD0, "TempAddAnim", tempAddAnim),
+    ROW(0x8C5E20, "RemoveTempAddedStuff", removeTempAdded),
+    ROW(0x8C61C0, "LoadMessageMap", (messageMap<loadMessageMap, false>)),
+    ROW(0x8C6490, "UnloadMessageMap", (messageMap<unloadMessageMap, true>)),
+    ROW(0x8BE010, "Hack_DisableBoatFormations", disableBoatFormations),
+    ROW(0x8BE180, "Hack_ForceColumnFormationNearIslands", columnsNearIslands),
+    ROW(0x8D0740, "NavigatorSetAvoidAllShipCollision", avoidAllShips),
+    ROW(0x8C3EA0, "Scoring_IgnorePlayersPartyLosses", ignoreOwnLosses),
+    ROW(0x8C3FE0, "Scoring_AddPartyLoss", addPartyLoss),
+    ROW(0x8CB920, "ScoringGrantUnlock", grantUnlock),
+    ROW(0x8D0140, "ScoringGetUnitTypeShotDown", getShotDown),
+    ROW(0x8D2D60, "ScoringClearAllMissionsScore", clearAllMissionsScore),
+    ROW(0x8EA610, "PreparePowerup", preparePowerupOf),
+    ROW(0x8EB350, "GetAvailablePowerups", getAvailablePowerups),
+    ROW(0x8EE410, "AddPowerup", addPowerup),
+    ROW(0x8C5360, "TompiAction", nothing),
+    ROW(0x8C5490, "TSetCamMode", nothing),
+    ROW(0x8C55C0, "TAddCamPos", nothing),
+    ROW(0x8C56F0, "TAddLookatPos", nothing),
+};
+}  // namespace
+SCRIPT_MODULE(script_setup, kRows)
+}  // namespace script

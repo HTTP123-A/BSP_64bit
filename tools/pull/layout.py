@@ -31,7 +31,7 @@ RULES = [  # (old start, new start)
     ('g/imports/films/films32', ''), ('g/imports/films/', 'src/platform/films/'), ('g/imports/audio/', 'src/platform/audio/'), ('g/imports/IMPORTS.tsv', 'src/platform/windows/IMPORTS.tsv'), ('g/imports/', 'src/platform/windows/'),
     ('g/d3d9/', 'src/platform/render/d3d9/'), ('g/renderer/r4', 'src/platform/render/r4'), 
     ('g/renderer/src/host_dx11/CMakeLists.txt', ''), ('g/renderer/src/host_dx11/', 'src/platform/render/host_dx11/'), ('g/renderer/src/shared/', 'src/shared/'), ('g/renderer/', ''),
-    ('g/package/start.cpp', 'src/start/start.cpp'), ('g/package/boot.ini', 'src/start/boot.ini'), ('g/package/HUONG_DAN.txt', 'src/start/HUONG_DAN.txt'),
+    ('g/package/start.cpp', 'src/start/start.cpp'), ('g/package/boot.ini', 'src/start/boot.ini'), ('g/package/HUONG_DAN.txt', 'src/start/README_x64.txt'),
     ('g/lifter/', 'tools/lifter/'), ('g/patches/gen_patches.py', ''), ('g/patches/image_test.py', ''), ('g/patches/lift_check.py', ''), ('g/patches/check.cpp', 'src/runtime/patches/check.cpp'), ('g/patches/image_id.h', 'src/runtime/patches/image_id.h'),
     ('g/patches/image_sites.inc', 'src/runtime/patches/image_sites.inc'), ('g/patches/', 'tools/lifter/patches/'),
     ('g/clean/own/crt', 'src/runtime/crt2008/crt'), ('g/clean/modules.json', ''), ('g/clean/replace.ini', 'config/replace_all_off.ini'), ('g/clean/MOD_CHANGES.tsv', ''), ('g/clean/asm_manual.txt', ''), ('g/clean/.gitignore', ''),

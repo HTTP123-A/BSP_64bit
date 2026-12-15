@@ -76,7 +76,7 @@ void Install() {
         char nm[96]; snprintf(nm, sizeof nm, "weapon %s", s.name);
         if (HookJmpCounted(nm, s.addr, p->bytes, p->plen, s.entry, &(s.fn < 64 ? weapon32_calls : s.fn < 128 ? weapon32_calls_hi : s.fn < 192 ? weapon32_calls_hi2 : weapon32_calls_hi3)[s.fn & 63])) ++ok; else ++bad;
     }
-    Log("weapon port: replace_mask %llX hi %llX hi2 %llX -> %d sites REPLACED by the C++ port (%d not hookable, %d SEH off - seh=1, %d failed) - claude3 port_weapon_1211, CHUA THU", mask, maskHi, maskHi2, ok, nopro, sehOff, bad);
+    Log("weapon port: replace_mask %llX hi %llX hi2 %llX -> %d sites REPLACED by the C++ port (%d not hookable, %d SEH off - seh=1, %d failed) - claude3 port_weapon_1211, untested", mask, maskHi, maskHi2, ok, nopro, sehOff, bad);
     if (ok) CompRegister("weaponport", "replace", &Comp);
 }
 }  // namespace ultra::weaponport

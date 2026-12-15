@@ -1,0 +1,165 @@
+// gun_setup.cpp - a gun before its first shot: its barrels, its first ammunition, the order in which guns of a group fire, what kinds of guns a plane has.
+#include <vector>
+#include "guns_types.h"
+
+namespace weapons::guns {
+namespace {
+namespace setup {
+constexpr u32 kPlaceDevice = 0x4426C0, kResizeModes = 0x72B6D0, kSelectMode = 0x72D5B0, kBaseMessage = 0x75B430, kBroadcast = 0x77C7B0, kModeMessageTable = 0xCFDE3C;
+constexpr u32 kLoadModel = 0x879590, kNeedModel = 0x43EBD0, kShotClass = 0x6EAFE0, kResetHit = 0x470470, kPredicateTable = 0xCFDC04, kHasOrdnance = 0x7B91C0;
+}  // namespace setup
+struct FireMode { u32 unknown00, unknown04; s32 barrels; Ref<u32> unknown0C, pattern; };                                             // one per ammunition
+static_assert(sizeof(FireMode) == 0x14);
+struct ModeGun : Gun {                                                    // fields of Gun under other names
+    template <class T> T& field(u32 offset) { return *reinterpret_cast<T*>(reinterpret_cast<u8*>(this) + offset); }
+    Array<FireMode>& modes() { return field<Array<FireMode>>(0x3A8); }
+    Ref<FireMode>& mode() { return field<Ref<FireMode>>(0x3B4); }
+    s32& modeIndex() { return field<s32>(0x3FC); }
+};
+s32 setGroup(Gun* gun, s32 size, s32 place) { gun->groupPlace = place; return gun->groupSize = size; }
+
+void selectMode(ModeGun* gun, s32 index, bool isFirst) {                  // another ammunition: every barrel must be loaded anew
+    if ((index == 0 && gun->modes().count == 0) || gun->modeIndex() == index) return;
+    const GunClass* cls = gun->cls.get();
+    setRef(gun->mode(), &gun->modes()[index]);
+    gun->modeIndex() = index;
+    setRef(gun->ammunition, cls->ammunition.get() + index);
+    for (s32 barrel = 0; !isFirst && barrel < gun->barrelCount; ++barrel) {
+        if (callVirtual<bool>(gun->unit.get(), 125, {cls})) callVirtual(gun->unit.get(), 126, {cls});                                // a round from the store of the unit ?
+        else call(calls::kSetReload, gun, {barrel, kNever, 0});
+    }
+    constexpr s32 kModeMessage = 0xAC;
+    u32 message[16] = {};
+    call(setup::kBaseMessage, message, {kModeMessage});
+    message[0] = setup::kModeMessageTable;
+    message[1] = 1;
+    message[6] = 0;
+    message[7] = 0;
+    message[8] = static_cast<u32>(index);
+    call(setup::kBroadcast, gun, {message, 0});
+}
+void init(ModeGun* gun) {
+    call(setup::kPlaceDevice, gun);
+    if (const s32 modes = gun->cls->ammunitionCount; modes > 0) {
+        call(setup::kResizeModes, &gun->modes(), {modes});
+        call(setup::kSelectMode, gun, {0, 1});
+    }
+    gun->unit.address = gun->parent.address;
+}
+
+// Guns of a group share their targets and barrels: rows = guns, columns = all barrels of the group. 3 = the first barrel of each gun, 1 = this gun
+// takes the turn, 0 = another one does. Every gun keeps its own row.
+void makePatterns(ModeGun* gun) {
+    const s32 guns = gun->groupSize;
+    if (gun->groupPlace < 0 || gun->groupPlace >= guns) return;
+    for (FireMode& mode : gun->modes()) {
+        game::release(mode.unknown0C.get());
+        mode.unknown0C.address = 0;
+        const s32 own = mode.barrels, all = own * guns;
+        std::vector<u32> table(static_cast<size_t>(all) * static_cast<size_t>(guns));
+        const auto at = [&](s32 row, s32 column) -> u32& { return table[static_cast<size_t>(row) * static_cast<size_t>(all) + static_cast<size_t>(column)]; };
+        for (s32 i = 0; i < guns && all > 0; ++i) at(i, i * own) = 3;
+        for (s32 column = 0; column < all; ++column) {
+            if (column % own == 0) continue;
+            const s32 salvo = column / guns * guns;                       // the group of columns in which every gun has one turn
+            for (s32 row = 0; row < guns; ++row) {
+                const u32* first = &at(row, salvo);
+                if (std::any_of(first, first + guns, [](u32 turn) { return turn != 0; })) continue;
+                at(row, column) = 1;
+                break;
+            }
+        }
+        setRef(mode.pattern, game::allocateArray<u32>(all));              // what was there before is left alone, as in the game
+        if (all > 0) std::copy_n(&at(gun->groupPlace, 0), all, mode.pattern.get());
+    }
+}
+
+// ---- its class
+bool loadClass(GunClass* cls) {
+    if (cls->unknown38) call(setup::kLoadModel, cls, {0});
+    return true;
+}
+void loadShots(GunClass* cls, u32 how) {                                  // the model and the classes of all its shots
+    if (global<u8>(addressOf(cls) + 0x44)) return;                        // not wanted
+    call(setup::kNeedModel, cls, {how});
+    for (s32 i = 0; i < cls->ammunitionCount; ++i) {
+        const Shot* shot = cls->ammunition.get()[i].shot.get();
+        if (!shot) continue;
+        Counted<CountedObject> held{};
+        callRegisters(setup::kShotClass, &held, global<u32>(addressOf(shot) + 0xC));
+        held.set(nullptr);
+    }
+}
+const Ammunition* firstAmmunition(const GunClass* cls) { return cls->ammunitionCount ? cls->ammunition.get() : nullptr; }
+const Shot* firstShot(const GunClass* cls) { return cls->ammunitionCount ? cls->ammunition->shot.get() : nullptr; }
+float rangeOf(const GunClass* cls) { return cls->ammunitionCount ? cls->ammunition->shot->range : 1.0f; }
+float leastRangeAgainstPlanes(const Gun* gun) {                           // ? guns for two purposes have a second ammunition for it
+    const Ammunition* ammunition = gun->cls->ammunition.get();
+    if (gun->cls->category == kDualPurpose) ++ammunition;
+    return global<float>(addressOf(ammunition->shot.get()) + 0x58);
+}
+
+// ---- small guns ask whether the line of fire is free (own/weapons/sight)
+bool isSmall(const Gun* gun) { const s32 category = gun->cls->category; return category == kMachineGun || category == kFlak || category == kDualPurpose; }
+struct LinePredicate { u32 table; u8 hit[0x54]; Ref<Entity> owner; };
+static_assert(sizeof(LinePredicate) == 0x5C);
+struct LineOfFire { u32 table; Ref<Gun> gun; Ref<LinePredicate> predicate; };
+void installLineOfFire(LineOfFire* line) {
+    if (!isSmall(line->gun.get())) return;
+    auto* predicate = static_cast<LinePredicate*>(game::allocate(sizeof(LinePredicate)));
+    std::memset(static_cast<void*>(predicate), 0, sizeof(LinePredicate));
+    predicate->table = setup::kPredicateTable;
+    call(setup::kResetHit, predicate->hit);
+    predicate->owner = line->gun->parent;
+    setRef(line->predicate, predicate);
+}
+
+// ---- planes
+struct ArmedPlane : Unit { template <class T> T& field(u32 offset) { return *reinterpret_cast<T*>(reinterpret_cast<u8*>(this) + offset); } };
+Gun* rackOf(ArmedPlane* plane, s32 i) { return plane->field<Ref<Gun>>(0x974 + 4 * static_cast<u32>(i)).get(); }
+s32 rackCount(ArmedPlane* plane) { return plane->field<s32>(0x994); }
+void* firstOrdnance(ArmedPlane* plane) { return rackCount(plane) > 0 ? callVirtual<void*>(rackOf(plane, 0), 136, {1}) : nullptr; }
+bool hasEmptyRack(ArmedPlane* plane) {
+    for (s32 i = 0; i < rackCount(plane); ++i) if (callVirtual<bool>(rackOf(plane, i), 131)) return true;
+    return false;
+}
+enum OrdnanceKind : s32 { kTorpedo = 0x2B, kDepthCharge = 0x2C, kPilotedBomb = 0x2F, kParatrooper = 0x31, kRocket = 0x33 };
+template <s32 KIND> bool carries(const ArmedPlane* plane, u32 which) { return call<bool>(setup::kHasOrdnance, plane, {KIND, which}); }
+s32 gunsAreBlocked(ArmedPlane* plane) { return plane->field<u8>(0xC3A) || plane->isDead; }
+bool hasGunners(const ArmedPlane* plane) {
+    bool found = false;
+    forParts(plane, kGunKind, [&](const Gun& gun) { found |= isSmall(&gun); });
+    return found;
+}
+// the sounds and lights that run with a gun: how strong
+struct EffectMix { u8 unknown00[0xC]; Array<Ref<void>> first, second; };
+void setMix(EffectMix* mix, float strength) {
+    for (Array<Ref<void>>* list : {&mix->first, &mix->second}) for (const Ref<void>& effect : *list) if (effect) callVirtual(effect.get(), 8, {strength});
+}
+
+x32::Rep rows[] = {
+    {0x727E10, "weapon_gun_setup", "setGroup", GAME_MEMBER(setGroup)},
+    {0x729560, "weapon_gun_setup", "installLineOfFire", GAME_MEMBER(installLineOfFire)},
+    {0x729B90, "weapon_gun_setup", "leastRangeAgainstPlanes", GAME_MEMBER(leastRangeAgainstPlanes)},
+    {0x729D30, "weapon_gun_setup", "makePatterns", GAME_MEMBER(makePatterns)},
+    {0x72AA10, "weapon_gun_setup", "setMix", GAME_MEMBER(setMix)},
+    {0x72D5B0, "weapon_gun_setup", "selectMode", GAME_MEMBER(selectMode)},
+    {0x72D7E0, "weapon_gun_setup", "init", GAME_MEMBER(init)},
+    {0x730CB0, "weapon_gun_setup", "loadClass", GAME_MEMBER(loadClass)},
+    {0x731020, "weapon_gun_setup", "rangeOf", GAME_MEMBER(rangeOf)},
+    {0x731040, "weapon_gun_setup", "firstShot", GAME_MEMBER(firstShot)},
+    {0x731050, "weapon_gun_setup", "firstAmmunition", GAME_MEMBER(firstAmmunition)},
+    {0x731A50, "weapon_gun_setup", "loadShots", GAME_MEMBER(loadShots)},
+    {0x7B9230, "weapon_gun_setup", "firstOrdnance", GAME_MEMBER(firstOrdnance)},
+    {0x7B92E0, "weapon_gun_setup", "hasEmptyRack", GAME_MEMBER(hasEmptyRack)},
+    {0x7B93E0, "weapon_gun_setup", "carriesPilotedBomb", GAME_MEMBER(carries<kPilotedBomb>)},
+    {0x7B93F0, "weapon_gun_setup", "carriesTorpedo", GAME_MEMBER(carries<kTorpedo>)},
+    {0x7B9400, "weapon_gun_setup", "carriesRocket", GAME_MEMBER(carries<kRocket>)},
+    {0x7B94F0, "weapon_gun_setup", "carriesDepthCharge", GAME_MEMBER(carries<kDepthCharge>)},
+    {0x7B9500, "weapon_gun_setup", "carriesMen", GAME_MEMBER(carries<kParatrooper>)},
+    {0x7BA760, "weapon_gun_setup", "gunsAreBlocked", GAME_MEMBER(gunsAreBlocked)},
+    {0x7BD1F0, "weapon_gun_setup", "hasGunners", GAME_MEMBER(hasGunners)},
+};
+const bool installed = game::install(rows);
+}  // namespace
+}  // namespace weapons::guns

@@ -251,7 +251,7 @@ void __cdecl vdr_EntryC(Regs* r) {
     if (ex != vdr::EX_OK) {   // stopped half way (the exe would have failed at the same place): no fallback possible
         _InterlockedIncrement(&g_execErr);
         _InterlockedExchange(&g_on, 0);
-        Log("vdclass: EXEC ERROR %u id %d - replace OFF for the rest of the session (CHUA THU)", unsigned(ex), int(id));
+        Log("vdclass: EXEC ERROR %u id %d - replace OFF for the rest of the session (untested)", unsigned(ex), int(id));
     }
     if (result) _InterlockedIncrement(&g_replaced);
     else _InterlockedIncrement(&g_null);
@@ -327,7 +327,7 @@ void InstallReplace() {
     ::ultra::vdc64::Init();
     ultra::CompRegister("vdclass", ::ultra::vdc64::On() ? "remote64" : "replace", &Comp);
     CloseHandle(CreateThread(nullptr, 0, &ReportThread, nullptr, 0, nullptr));
-    Log("vdclass: replace on (443090 -> C++ plan + exe helpers), verify_every %d (CHUA THU)", g_verifyEvery);
+    Log("vdclass: replace on (443090 -> C++ plan + exe helpers), verify_every %d (untested)", g_verifyEvery);
 }
 
 }  // namespace ultra::vdclass

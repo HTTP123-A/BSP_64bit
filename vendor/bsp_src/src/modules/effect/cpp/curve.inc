@@ -1,0 +1,5 @@
+GUI_ROW(0xAFFA70, "effect", straightAt, "ParticleCurve_EvaluateLinear", st0)
+GUI_ROW(0xAFFAE0, "effect", cubicAt, "ParticleCurve_EvaluateCubic", st0)
+GUI_ROW(0xAFFD20, "effect", straightArea, "ParticleParameter_IntegrateLinear", st0)
+GUI_ROW(0xAFFCB0, "effect", cubicArea, "ParticleParameter_IntegrateHermite", st0)
+GUI_ROW(0xB0C8B0, "effect", advancePicture, "ParticleState_AdvanceTextureFrame", st0)

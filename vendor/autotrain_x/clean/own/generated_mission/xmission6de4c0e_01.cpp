@@ -1,0 +1,130 @@
+// xmission6de4c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xmission6de4c0e_calls.h"
+#include "../auto/plain_support.h"
+
+namespace game::xmission6de4c0e {
+namespace {
+// 6DE4C0
+void MarkerManager_ClearPositionMarker(MarkerManager* self, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    Object_2& local = argumentObject<Object_2>(2);
+    auto* result = exe::function_6DBD40(exe::function_6DE150(&self->positionMarkerGroups, &local), arg1);
+    auto* result2 = (*result).get();
+    if (result2) {
+        callVirtual(result2, 0, {1});
+        (*result).address = 0;
+    }
+}
+
+// 6E0E00
+ObserverMember9348* ObserverMember9348_Construct(ObserverMember9348* self, Observer* observer) {
+    self->field_4 = 0;
+    self->field_8 = 0;
+    self->field_C = 0;
+    self->field_0 = kTable_ObserverMember9348;
+    self->observer_14.address = addressOf(observer);
+    self->field_10 = 1;
+    if (observer) exe::Observer_RegisterPair(observer, self);
+    return self;
+}
+
+// 6E1B90
+AttackerHandle* AttackerHandle_Repoint(AttackerHandle* self, Observer* observer) {
+    auto* observer_14 = self->observer_14.get();
+    if (observer_14 != observer) {
+        if (observer_14) exe::Observer_UnregisterPair(observer_14, self);
+        self->observer_14.address = addressOf(observer);
+        if (!observer) {
+            self->field_18 = 0;
+            return self;
+        }
+        exe::Observer_RegisterPair(observer, self);
+    }
+    if (!observer) {
+        self->field_18 = 0;
+        return self;
+    }
+    self->field_18 = observer->field_174;
+    return self;
+}
+
+// 6F7B30
+s32 CommandClass_CompareFourthConstant(CommandClass* self, Object_8* object) {
+    const s32 result = callVirtual<s32>(self, 4);
+    return result - callVirtual<s32>(object, 4);
+}
+
+// 6F7F30
+s32 CommandClass_BaseName() {
+    return kText_undefined_command_name;
+}
+
+// 6F7F90
+CommandClass* CommandClass_BaseScalarDeletingDestructor(CommandClass* self, u32 arg1) {
+    self->table = kTable_CommandClass;
+    auto* object_9 = g_E19A70.get();
+    if (!object_9) {
+        if (!(arg1 & 1)) return self;
+    }
+    else {
+        bool leave = false;
+        do {
+            if (object_9->commandClass_8.get() == self) {
+                leave = true;
+                break;
+            }
+            object_9 = object_9->field_4.get();
+        } while (object_9);
+        if (!leave) {
+            if (!(arg1 & 1)) return self;
+        }
+        else {
+            exe::TMPL_DList_EraseNode(0xE19A6Cu, object_9);
+            if (!(arg1 & 1)) return self;
+        }
+    }
+    exe::free(self);
+    return self;
+}
+
+// 6F8010
+s32 CommandClass_SetTarget_Name() {
+    return kText_settarget;
+}
+
+// 6F80B0
+s32 CommandClass_ClearTarget_Name() {
+    return kText_cleartarget;
+}
+
+// 6F8150
+s32 CommandClass_ClearOrders_Name() {
+    return kText_clearorders;
+}
+
+// 6F8650
+s32 CommandClass_Strafe_Name() {
+    return kText_strafe;
+}
+
+// 6F8790
+s32 CommandClass_Dogfight_Name() {
+    return kText_dogfight;
+}
+
+x32::Rep rows[] = {
+    {0x6DE4C0, "auto_mission", "MarkerManager_ClearPositionMarker", GAME_MEMBER(MarkerManager_ClearPositionMarker)},
+    {0x6E0E00, "auto_mission", "ObserverMember9348_Construct", GAME_MEMBER(ObserverMember9348_Construct)},
+    {0x6E1B90, "auto_mission", "AttackerHandle_Repoint", GAME_MEMBER(AttackerHandle_Repoint)},
+    {0x6F7B30, "auto_mission", "CommandClass_CompareFourthConstant", GAME_REGISTERS(CommandClass_CompareFourthConstant)},
+    {0x6F7F30, "auto_mission", "CommandClass_BaseName", GAME_STDCALL(CommandClass_BaseName)},
+    {0x6F7F90, "auto_mission", "CommandClass_BaseScalarDeletingDestructor", GAME_MEMBER(CommandClass_BaseScalarDeletingDestructor)},
+    {0x6F8010, "auto_mission", "CommandClass_SetTarget_Name", GAME_STDCALL(CommandClass_SetTarget_Name)},
+    {0x6F80B0, "auto_mission", "CommandClass_ClearTarget_Name", GAME_STDCALL(CommandClass_ClearTarget_Name)},
+    {0x6F8150, "auto_mission", "CommandClass_ClearOrders_Name", GAME_STDCALL(CommandClass_ClearOrders_Name)},
+    {0x6F8650, "auto_mission", "CommandClass_Strafe_Name", GAME_STDCALL(CommandClass_Strafe_Name)},
+    {0x6F8790, "auto_mission", "CommandClass_Dogfight_Name", GAME_STDCALL(CommandClass_Dogfight_Name)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

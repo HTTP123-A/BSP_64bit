@@ -1,0 +1,28 @@
+// by hand: fix_menu, 15.12.2026; the judge: proven
+#include "ha3f100_calls.h"
+
+namespace game::ha3f100 {
+namespace {
+// A3F100
+void OnlineSignin_BeginUser(OnlineSignin* self, s32 user) {
+    exe::function_4254B0(kText_SignInUser_d_S_d, user, exe::function_A4D572(user));
+    self->field_3B4 = user;
+    s32 state = 1;
+    if (at<s32>(self, user * 4 + 140) != 0) {                             // already signed in
+        if (self->field_24 != 0) call(u32(self->field_24), user);
+        state = 4;
+    }
+    else if (self->field_3E9 == 0) {
+        self->field_3E9 = 1;
+        state = 3;
+    }
+    self->field_3B0 = state;
+    exe::function_4254B0(kText_XenonSystemManager_ChangeState_To_d, state);
+}
+
+x32::Rep rows[] = {
+    {0xA3F100, "auto_menu", "OnlineSignin_BeginUser", GAME_MEMBER(OnlineSignin_BeginUser)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

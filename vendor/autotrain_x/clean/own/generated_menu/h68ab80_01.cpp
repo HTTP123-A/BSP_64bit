@@ -1,0 +1,28 @@
+// by hand: fix_menu, 15.12.2026; the judge: proven
+#include "h68ab80_calls.h"
+
+namespace game::h68ab80 {
+namespace {
+// 68AB80
+void InGameInterface_CollapseOverlays(InGameInterface* self, s32 clearLevel2, s32 runExtraHook) {
+    const s32 global_E18D1C = g_E18D1C;
+    if (global_E18D1C != 0 && g_E18D20 - global_E18D1C >> 2 != 0) {
+        if (g_E198C4->field_BC->field_30 != 0) self->field_BC->field_A = 1;
+        exe::FrontEndScreens_SetLevel3Set(0);
+        exe::GameInputContexts_PushLevel(g_E188A8, 0);
+        exe::InGameInterface_RequestSceneForUnit(self, exe::Game_GetControlledVehicle());
+    }
+    if (u8(runExtraHook) != 0) exe::HudBinoculars_Reset(self->hudBinoculars_4C);
+    if (u8(clearLevel2) != 0 && self->field_54->field_4 != 0) {
+        exe::FrontEndScreens_SetLevel2Set(0);
+        exe::GameInputContexts_PushLevel_4D8AE0(g_E188A8, 0);
+        exe::InGameInterface_RequestSceneForUnit(self, exe::Game_GetControlledVehicle());
+    }
+}
+
+x32::Rep rows[] = {
+    {0x68AB80, "auto_menu", "InGameInterface_CollapseOverlays", GAME_MEMBER(InGameInterface_CollapseOverlays)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

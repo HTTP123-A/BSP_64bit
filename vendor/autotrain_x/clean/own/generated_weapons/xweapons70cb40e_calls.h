@@ -1,0 +1,16 @@
+// xweapons70cb40e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#pragma once
+#include "xweapons70cb40e_types.h"
+
+namespace game::xweapons70cb40e {
+constexpr u32 kTable_FlakProjectile = 0xCFD5D0;   // table of functions
+constexpr u32 kTable_FlakProjectile_ = 0xCFD5B8;   // table of functions
+constexpr u32 kTable_FlakProjectile__ = 0xCFD5B0;   // table of functions
+constexpr u32 kTable_FlakProjectile___ = 0xCFD570;   // table of functions
+constexpr u32 kTable_FlakProjectile____ = 0xCFD554;   // table of functions
+namespace exe {
+inline s32 free(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
+inline s32 Bullet_Destruct(Word self, Word ebx_) { return callWith<s32>(0x6E7DE0, {{&Cpu::ecx, self}, {&Cpu::ebx, ebx_}}, {}); }
+}
+}

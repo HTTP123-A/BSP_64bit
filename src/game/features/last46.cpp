@@ -200,7 +200,7 @@ void Install() {
         if (HookLast46(nm, r.va, r.orig, r.len, target, (r.flags & l46::F_EAXKEEP) != 0, (r.flags & l46::F_INNERKEEP) != 0)) { ++g_installed; ++g_on[r.group]; }
     }
     if (g_installed) CompRegister("last46", "replace", &Report);
-    Log("last46: g1=%d g2=%d g3=%d g4=%d g5=%d, installed %d/%d/%d/%d/%d of %d rows, %d patched inside - CHUA THU", g_mode[1], g_mode[2], g_mode[3], g_mode[4], g_mode[5],
+    Log("last46: g1=%d g2=%d g3=%d g4=%d g5=%d, installed %d/%d/%d/%d/%d of %d rows, %d patched inside - untested", g_mode[1], g_mode[2], g_mode[3], g_mode[4], g_mode[5],
         g_on[1], g_on[2], g_on[3], g_on[4], g_on[5], kN, g_patched);
 }
 }  // namespace ultra::last46

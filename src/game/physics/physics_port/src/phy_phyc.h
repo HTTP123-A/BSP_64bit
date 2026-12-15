@@ -259,7 +259,7 @@ int phyc_entry(E& e, u32 fn, u32 self, const u32* a, int n, u32* eax, float* st0
                 for (u32 k = 0; k < sp[s].words; ++k) phyc_ad::cat(line, sizeof line, &at, k ? ",%08X" : "=%08X", wn[s][k]);
             }
         }
-        phyc_ad::cat(line, sizeof line, &at, " (CHUA THU)", 0);
+        phyc_ad::cat(line, sizeof line, &at, " (untested)", 0);
         phyc_ad::log_line(slot, line);
     }
     *eax = eo;

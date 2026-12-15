@@ -9,7 +9,7 @@ import os, sys, json
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 A = os.path.join(ROOT, 'assets'); MAP = os.path.join(A, 'layout.tsv')
 SKIP_TOP = {'user', 'logs', '_ultra_tools', 'web links'}
-SKIP_ROOT = {'boot.ini', 'killcount.json', 'unlocked.json', 'battlestations pacific x64.exe', 'huong_dan.txt'}
+SKIP_ROOT = {'boot.ini', 'killcount.json', 'unlocked.json', 'battlestations pacific x64.exe', 'huong_dan.txt', 'readme_x64.txt'}   # huong_dan.txt: help file of older packages
 TEX = {'.dds', '.tga', '.pdn'}
 
 def game_dir(a):

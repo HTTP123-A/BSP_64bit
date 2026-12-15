@@ -55,7 +55,7 @@ void Install() {
         bsp_fast_nodes = nodes;
         if (gunHooks) bsp_fast_guns = want;
     }
-    Log("fast_guns: enabled=%d (asked %d, gun hooks %d) nodes=%d (asked %d, node hooks %d, group code %s) skip_valid=%d - CHUA THU", bsp_fast_guns, want,
+    Log("fast_guns: enabled=%d (asked %d, gun hooks %d) nodes=%d (asked %d, node hooks %d, group code %s) skip_valid=%d - untested", bsp_fast_guns, want,
         gunHooks, bsp_fast_nodes, nodes, nodeHooks, plain ? "original" : "CHANGED", fg::g.skipValid);
     if (bsp_fast_guns || bsp_fast_nodes) CompRegister("fastguns", "replace", &Comp);
 }

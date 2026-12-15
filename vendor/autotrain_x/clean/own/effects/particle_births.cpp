@@ -1,0 +1,159 @@
+// particle_births.cpp - where and how fast new particles and emitters begin (cone, sphere, area), and the pool of a model's flying emitters.
+#include "particle_model.h"
+
+namespace effects {
+// ---- a flying emitter
+const Matrix& FlyingEmitter::space() const {
+    if (kind->parent) return matrix;
+    return model->isLocal ? model->local : model->world();
+}
+void FlyingEmitter::begin(ParticleModel* owner, EmitterKind* newKind, float time, Vec3 inheritedFrom) {
+    setRef(model, owner);
+    setRef(kind, newKind);
+    born = time;
+    age = 0.0f;
+    unknown40 = unknown44 = 0;
+    velocity = {0, 0, 0};
+    inheritedVelocity = inheritedFrom;
+    speedShare = verticalShare = windShare = opacity = 1.0f;
+    std::memset(particlesLeft, 0, sizeof(particlesLeft));
+    std::memset(emittersLeft, 0, sizeof(emittersLeft));
+}
+namespace {
+Vec3 turned(const FlyingEmitter& from, Vec3 local) { return from.space().turn().apply(local); }
+
+// ---- the three ways
+Vec3* startFromCone(ConeKind* kind, const FlyingEmitter* from, Vec3* place, Vec3* velocity) {
+    const float share = from->share(), widest = kind->angle->at(share) * kDegree;
+    const float around = randomFraction() * kFullTurn, away = widest == 0.0f ? 0.0f : randomFraction() * widest;
+    const Vec3 way = turned(*from, {std::sin(around) * std::sin(away), std::cos(away), std::cos(around) * std::sin(away)});
+    const float outer = widest == 0.0f ? 0.0f : away / widest, inner = 1.0f - outer;
+    *place = from->place + way * (kind->innerRadius->at(share) * inner + kind->outerRadius->at(share) * outer);
+    *velocity = way * (kind->innerSpeed->at(share) * inner + kind->outerSpeed->at(share) * outer);
+    return velocity;
+}
+Vec3* startFromSphere(SphereKind* kind, const FlyingEmitter* from, Vec3* place, Vec3* velocity) {
+    const float share = from->share();
+    const float height = 2.0f * randomFraction() - 1.0f, around = randomFraction() * kFullTurn - 0.5f * kFullTurn, flat = std::sqrt(1.0f - height * height);
+    const Vec3 way{std::cos(around) * flat, height, std::sin(around) * flat};
+    const float inner = kind->innerRadius->at(share), outer = kind->outerRadius->at(share);
+    *place = from->place + way * (inner == outer ? inner : inner + randomFraction() * (outer - inner));
+    *velocity = way * kind->newSpeed->at(share);
+    return velocity;
+}
+Vec3* startFromArea(AreaKind* kind, const FlyingEmitter* from, Vec3* place, Vec3* velocity) {
+    const float share = from->share(), part = randomFraction(), around = randomFraction() * kFullTurn;
+    const float away = kind->angleOverRadius->at(part * 100.0f) * kDegree;
+    const Vec3 outwards{std::cos(around), 0.0f, std::sin(around)};
+    const Vec3 way = turned(*from, {std::sin(away) * outwards.x, std::cos(away), std::sin(away) * outwards.z});
+    *place = from->place + outwards * (std::sqrt(part) * kind->radius->at(share));
+    *velocity = way * (kind->speedOverRadius->at(part * 100.0f) * kind->newSpeed->at(share));
+    return velocity;
+}
+
+// ---- the first emitter of a kind
+FlyingEmitter* constructEmitter(FlyingEmitter* emitter, ParticleModel* model, EmitterKind* kind, float time) {
+    emitter->begin(model, kind, time, emitter->inheritedVelocity);
+    return emitter;
+}
+FlyingEmitter* newEmitter(EmitterKind* kind, ParticleModel* model, float time) {
+    auto* emitter = static_cast<FlyingEmitter*>(allocate(sizeof(FlyingEmitter)));
+    std::memset(static_cast<void*>(emitter), 0, sizeof(*emitter));
+    return constructEmitter(emitter, model, kind, time);
+}
+
+// ---- one that is set free by another
+// the place between the last step and this one: part = 1 at the end of the step
+void startFrom(const FlyingEmitter* from, Vec3* place, Vec3* velocity, Matrix* matrix, s32 /*number*/, float part) {
+    constexpr int kStart = 4;
+    callVirtual(from->kind.get(), kStart, {from, place, velocity, matrix});
+    *place += (from->place - from->before) * (part - 1.0f);
+}
+void begin(FlyingEmitter* emitter, ParticleModel* model, EmitterKind* kind, float time, const Vec3* inherited) { emitter->begin(model, kind, time, *inherited); }
+const Matrix* spaceOf(const FlyingEmitter* emitter) { return &emitter->space(); }
+FlyingEmitter* constructEmpty(FlyingEmitter* emitter) {
+    emitter->kind.address = emitter->model.address = 0;
+    emitter->opacity = 1.0f;
+    return emitter;
+}
+FlyingEmitter* copyEmitter(FlyingEmitter* to, const FlyingEmitter* from) { return static_cast<FlyingEmitter*>(std::memcpy(static_cast<void*>(to), from, sizeof(*to))); }
+Vec3* placeOfModel(const ParticleModel* model, Vec3* out) {
+    *out = model->isLocal ? model->local.place.v : model->world().place.v;
+    return out;
+}
+}  // namespace
+
+// ---- the pool
+void EmitterPool::construct(ParticleModel* owner, s32 most) {
+    setRef(model, owner);
+    order = {};
+    places = {};
+    order.make(most);
+    places.make(most);
+    for (s32 i = 0; i < most; ++i) {
+        order[i] = static_cast<u8>(i);
+        constructEmpty(&places[i]);
+    }
+    count = 0;
+}
+void EmitterPool::append(const FlyingEmitter& emitter) {
+    if (room() <= 0) return;
+    copyEmitter(&next(), &emitter);
+    ++count;
+}
+s32 EmitterPool::setFree(ParticleModel* owner, EmitterKind* kind, const FlyingEmitter* from, float wanted, float time) {
+    const s32 number = std::min(static_cast<s32>(std::floor(wanted)), room());
+    for (s32 i = 0; i < number; ++i) {
+        FlyingEmitter& e = next();
+        e.begin(owner, kind, time, owner->velocity);
+        e.life = randomValue(kind->life.get());
+        e.sharePerSecond = 100.0f / e.life;
+        startFrom(from, &e.start, &e.ownVelocity, &e.matrix, i, static_cast<float>(i) / static_cast<float>(number));
+        e.place = e.before = e.start;
+        e.speedShare = randomFactor(kind->speed.get());
+        e.verticalShare = randomFactor(kind->verticalSpeed.get());
+        e.windShare = randomFactor(kind->wind.get());
+        ++count;
+    }
+    return std::max(number, 0);
+}
+
+namespace {
+EmitterPool* constructPool(EmitterPool* pool, ParticleModel* model, s32 most) { pool->construct(model, most); return pool; }
+void destroyPool(EmitterPool* pool) { pool->destroy(); }
+void append(EmitterPool* pool, const FlyingEmitter* emitter) { pool->append(*emitter); }
+s32 setFree(EmitterPool* pool, ParticleModel* model, EmitterKind* kind, const FlyingEmitter* from, float wanted, float time, u32) { return pool->setFree(model, kind, from, wanted, time); }
+void makeOrder(CountedArray<u8>* order, s32 wanted) { order->make(wanted); }
+void endOrder(CountedArray<u8>* order) { order->end(); }
+void makePlaces(CountedArray<FlyingEmitter>* places, s32 wanted) {
+    places->make(wanted);
+    for (s32 i = 0; i < wanted; ++i) constructEmpty(&(*places)[i]);
+}
+void endPlaces(CountedArray<FlyingEmitter>* places) { places->end(); }
+
+x32::Rep rows[] = {
+    {0xAFCF50, "particle_births", "copyEmitter", GAME_MEMBER(copyEmitter)},
+    {0xAFD0F0, "particle_births", "endOrder", GAME_MEMBER(endOrder)},
+    {0xAFD130, "particle_births", "makeOrder", GAME_MEMBER(makeOrder)},
+    {0xAFD1E0, "particle_births", "endPlaces", GAME_MEMBER(endPlaces)},
+    {0xAFD220, "particle_births", "makePlaces", GAME_MEMBER(makePlaces)},
+    {0xAFD2E0, "particle_births", "constructPool", GAME_MEMBER(constructPool)},
+    {0xAFD370, "particle_births", "destroyPool", GAME_MEMBER(destroyPool)},
+    {0xAFD410, "particle_births", "append", GAME_MEMBER(append)},
+    {0xAFD440, "particle_births", "setFree", GAME_MEMBER(setFree)},
+    {0xAFDA80, "particle_births", "spaceOf", GAME_MEMBER(spaceOf)},
+    {0xAFDAC0, "particle_births", "constructEmpty", GAME_MEMBER(constructEmpty)},
+    {0xAFDBF0, "particle_births", "startFrom", GAME_MEMBER(startFrom)},
+    {0xAFE030, "particle_births", "placeOfModel", GAME_MEMBER(placeOfModel)},
+    {0xAFE0A0, "particle_births", "constructEmitter", GAME_MEMBER(constructEmitter)},
+    {0xAFE1A0, "particle_births", "begin", GAME_MEMBER(begin)},
+    {0xB01CE0, "particle_births", "newAreaEmitter", GAME_MEMBER(newEmitter)},
+    {0xB01EC0, "particle_births", "startFromArea", GAME_MEMBER(startFromArea)},
+    {0xB02BC0, "particle_births", "newSphereEmitter", GAME_MEMBER(newEmitter)},
+    {0xB02CE0, "particle_births", "startFromSphere", GAME_MEMBER(startFromSphere)},
+    {0xB03970, "particle_births", "newConeEmitter", GAME_MEMBER(newEmitter)},
+    {0xB03B60, "particle_births", "startFromCone", GAME_MEMBER(startFromCone)},
+};
+const bool installed = install(rows);
+}  // namespace
+}  // namespace effects

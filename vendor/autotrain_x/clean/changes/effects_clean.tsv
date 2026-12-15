@@ -1,0 +1,31 @@
+00AFC470	particle_curves	safe	a curve line of an unknown kind gives a constant curve, the game left the kind as it was	own/effects/curves	particle_curves	closed
+00B001A0	particle_curves	fix	highest value of a piece is right for flat and quadratic pieces too, the game divided by 0	own/effects/curves	particle_curves	closed
+00AF9D00	particle_files	fix	a curve named twice in one block frees the first one, the game lost it	own/effects/particle_files	particle_files	closed
+00AF9FB0	particle_files	safe	an emitter or particle of an unknown type: its block is skipped, the game read address 0	own/effects/particle_files	particle_files	closed
+00AF4BA0	particle_files	safe	more than 4 emitters, 5 particles or 8 layers are left out, the game wrote over the fields behind	own/effects/particle_files	particle_files	closed
+00AF5850	particle_text	safe	a particle file that is not there gives an empty text, the game read address 0	own/effects/particle_text	particle_text	closed
+00AF5740	particle_text	safe	a line keeps 1020 characters and a word 251, the game had no limit	own/effects/particle_text	particle_text	closed
+00B0AD50	particle_looks	fix	TileLength has no random part, the game used what was left in memory	own/effects/particle_looks	particle_looks	closed
+00B06A90	particle_looks	fix	a picture number before the first picture of the series gives a picture of the series	own/effects/particle_looks	particle_looks	closed
+00AFBF60	particle_curves	fix	fields of new kinds start at 0, the game left some as they were in memory	own/effects/curves	particle_curves	closed
+00B08210	particle_draw	safe	a picture on the water is not drawn when the buffer is full, the game wrote behind it	own/effects/particle_draw	particle_draw	closed
+00AFE0A0	particle_births	fix	all fields of a new flying emitter start at 0, the game left some as they were in memory	own/effects/particle_births	particle_births	closed
+00B0A840	particle_states	safe	a tracer without its trace ends without reading address 0	own/effects/particle_states	particle_states	closed
+00AF90A0	particle_states	safe	an object particle whose model cannot be made is not shown, the game read address 0	own/effects/particle_states	particle_states	closed
+00B007A0	particle_states	fix	counters of living particles that nobody reads are gone	own/effects/particle_states	particle_states	closed
+008679D0	effect_list	safe	stopping an empty place does nothing, the game read address 0	own/effects/live_effects	effect_list	closed
+00866CD0	effect_list	safe	a part number outside the list of running parts gives no part	own/effects/live_effects	effect_list	closed
+008740E0	effect_running_parts	safe	a light without memory is left out, the game wrote to address 0	own/effects/effect_running_parts	effect_running_parts	closed
+008685E0	effect_list	safe	no effect is made without a kind, the game read address 0	own/effects/live_effects	effect_list	closed
+00871480	effect_library	safe	files that are still there are dropped, the game called a pure virtual function	own/effects/effect_library	effect_library	closed
+008714E0	effect_library	fix	a file is found also when its name has backslashes or blanks at its ends, the game kept a dead entry	own/effects/effect_library	effect_library	closed
+008700E0	effect_library	safe	an effect without a name gets an empty one, the game read address 0	own/effects/effect_library	effect_library	closed
+00870D00	effect_library	safe	an effect that is not in the list is no error	own/effects/effect_library	effect_library	closed
+00B0B6A0	particle_tracers	safe	colours stop at white, the game's numbers ran over; a full pool of lines gives a tracer without a line	own/effects/particle_tracers	particle_tracers	closed
+00BC84A0	weather_lightning	fix	when several flashes end in one step the right ones go, the game dropped living ones and kept dead ones	own/effects/lightning	weather_lightning	closed
+00BC9160	weather_lightning	fix	the same for bolts	own/effects/lightning	weather_lightning	closed
+00BC0510	weather_lightning	safe	a storm goes on without a light when the pool of lights is empty	own/effects/lightning	weather_lightning	closed
+00BC3430	weather_clouds	fix	puffs are sorted exactly, the game took puffs less than 1 m apart as equally far	own/effects/clouds	weather_clouds	closed
+00BC3930	weather_clouds	safe	a cloud without puffs gets the light 0 instead of not-a-number	own/effects/clouds	weather_clouds	closed
+00BBE8B0	weather_clouds	faster	the node is told once how much of it is seen, not twice	own/effects/clouds	weather_clouds	closed
+008700E0	effect_library	safe	a number nobody kept, after the game has removed the table Effects: no effect and a line in the log, the game stopped with a Lua error	own/effects/effect_library	effect_library	closed

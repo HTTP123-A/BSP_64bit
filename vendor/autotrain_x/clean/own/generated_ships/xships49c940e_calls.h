@@ -1,0 +1,14 @@
+// xships49c940e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#pragma once
+#include "xships49c940e_types.h"
+
+namespace game::xships49c940e {
+
+namespace exe {
+inline s32 function_4914A0(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x4914A0, self, edx_, {a1, a2}); }
+inline s32 function_499CA0(Word a1, Word a2, Word a3) { return call<s32>(0x499CA0, 0, {a1, a2, a3}); }
+inline s32 STL_Construct_VectorCopy(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(0x49A060, self, edx_, {a1, a2, a3, a4}); }
+inline s32 PointAnnouncement_Construct_Provisional(Word self, Word a1, Word a2, Word a3, Word a4) { return call<s32>(0x49C000, self, {a1, a2, a3, a4}); }
+}
+}

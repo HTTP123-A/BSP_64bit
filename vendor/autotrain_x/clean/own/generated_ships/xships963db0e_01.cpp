@@ -1,0 +1,21 @@
+// xships963db0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xships963db0e_calls.h"
+
+namespace game::xships963db0e {
+namespace {
+// 963DB0
+VehicleClass* VehicleClass_ConstructSubmarine(VehicleClass* self) {
+    exe::ShipClass_ConstructBase(self);
+    self->vtable = kTable_VehicleClass;
+    self->field_6C = kTable_VehicleClass_;
+    self->field_80C = 0;
+    return self;
+}
+
+x32::Rep rows[] = {
+    {0x963DB0, "auto_ships", "VehicleClass_ConstructSubmarine", GAME_MEMBER(VehicleClass_ConstructSubmarine)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

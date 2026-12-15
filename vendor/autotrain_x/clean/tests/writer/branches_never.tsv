@@ -1,0 +1,54 @@
+B4A9B0	0t 1t 2f 3f 3t 5t 6f 7f 7t	the fields were set to 0 just before, so there is no old user to let go; a missing declaration is read before this
+B4C250	3t 4t 5t 6t	the counter of a pointer made one line before: only without memory, and then the game ends itself
+B4C370	3t 4t 5t 6t	the same
+B60790	3t 4t 5t 6t	the same
+B156C0	12t 14t 15t 16t 21t 23t 24t 25t 32t 34t 35t 36t	names "SCNE", "DRSH", "POST" as strings of the game: never empty, never their own copy
+B156C0	1f 2f 3f 4f 6f 7f 58f 59f 60f 61f	the size of a picture as a number without sign: only from 2^31 points on
+B51CB0	2t	the place in the list just made sure of
+B555E0	0t 4t	the lock of the batches is made with them
+B555E0	3t	the place in the list just made sure of
+B48A00	0t 2t 5t	a missing declaration is read before this
+B215D0	1t	only without memory, and then the game ends itself
+B27C20	1t 4t	only without memory, and then the game ends itself
+B295C0	2t 6t	the place in the list just made sure of
+B2A9A0	5t 12t	only without memory
+B2A9A0	7f 8f 9f	sizes without sign, over 2^31
+B238D0	0t 9t	without a card nothing calls this
+B238D0	2t 3t 4t 10t 11t 12t	a surface made just now, only without memory
+533FA0	0t	only without memory
+B865A0	3t	the function called just before empties the layout
+B6EED0	2t	the place in the list just made sure of
+B7BE40	2t	the same
+B7BF90	2t	the same
+B41BD0	0f	a room below 0 does not exist
+B41F40	0f	the same
+B41CA0	0f	the same
+B420C0	0f	the same
+B42140	0f	the same
+B421C0	0f	the same
+B41C10	0f 4f 5f 5t 6t	the room for all was made before the loop
+B41CE0	0f 4f 5f 5t 6t	the same
+B41E80	1f 2f 2t 3t	the same
+B5EE00	4f 5t 6t	the list only becomes shorter here
+B5EFF0	4f 5t 6t	the same
+B5F510	10f 13f 16f	a room below 0 does not exist
+B44690	4f 5f 5t	the fields were set to 0 just before
+B44CF0	0t	only without memory
+B85D30	1t 4t 7t	only without memory
+475F80	0f 1f 2f	nine bits are never below 0
+B1DCE0	1t 5f 5t 6f 6t	the exe's way out (heap sort) when its own steps go too deep; ours is another sort
+B488E0	1f 2f 2t	it counts a list it has just emptied
+B27E80	0f 1f 1t	the fields were set to 0 just before
+B238D0	7f 15f	the surface was stored just before, so it has two users
+B238D0	16t	what the card gave was already asked for above
+B44B10	0t 1t	the name of the bindings as a string of the game: never empty
+B5F720	0t 1t 2t	only without memory
+B5E750	1t	its shader was read already above
+7100A0	1t	a kind of numbers the exe does not know: it then answers with what lay on its stack (CHANGES.md)
+B44690	0t 3t	its own name given to itself; nothing given and nothing there
+85FB70	0t	an arrow of no length: ours draws only the line (CHANGES.md)
+B952D0	4t 5t 10t 12f 13f 13t	loops over 64 values with fixed steps
+B960C0	4f 5f 5t 6t 7f 8f 8t 9t	a number of 0 to 63 plus one, kept below 64
+B96F80	1f	more entries than memory has
+B97030	1f	more entries than memory has
+B97100	0t 1f	a fixed number of entries

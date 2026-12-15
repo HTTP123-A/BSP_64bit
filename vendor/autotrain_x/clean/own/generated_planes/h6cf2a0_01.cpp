@@ -1,0 +1,32 @@
+// by hand: fix_rest, 15.12.2026; the judge: proven
+#include "h6cf2a0_calls.h"
+
+namespace game::h6cf2a0 {
+namespace {
+// 6CF2A0
+constexpr s32 kSlotBegin = 1, kSlotEnd = 2, kSlotValue = 3;
+
+// the copy must not move, other observers point at it; who gets it also ends it
+void writeReadyPlane(AirOpsSite* self, SaveWriter* writer) {
+    OnGameStack<FollowObserverMember, sizeof(FollowObserverMember)> copy;
+    exe::FollowObserverMember_CopyConstruct(copy.get(), &self->field_4);
+    copy.get()->table = kTable_MotherShipSite;
+    exe::SaveWriter_WriteObserverRef_placed(writer, 0, kText_readyPlane, copy.get());
+}
+
+// 6CF2A0
+void AirOpsSite_WriteState(AirOpsSite* self, SaveWriter* writer) {
+    writeReadyPlane(self, writer);
+    callVirtual(writer, kSlotValue, {0, kText_lastLandingTime, 2, self->field_40});
+    callVirtual(writer, kSlotBegin, {0, kText_planes});
+    const u32* planes = pointer<u32>(self->field_34.address);
+    for (s32 i = 0; planes + i != pointer<u32>(self->field_34.address) + self->field_38; ++i) callVirtual(writer, kSlotValue, {1, i, 4, planes[i]});
+    callVirtual(writer, kSlotEnd);
+}
+
+x32::Rep rows[] = {
+    {0x6CF2A0, "auto_planes", "AirOpsSite_WriteState", GAME_MEMBER(AirOpsSite_WriteState)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

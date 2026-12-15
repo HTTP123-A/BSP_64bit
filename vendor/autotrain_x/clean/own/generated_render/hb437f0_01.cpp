@@ -1,0 +1,38 @@
+// by hand: fix_scene, 15.12.2026; the judge: proven
+#include "hb437f0_calls.h"
+
+namespace game::hb437f0 {
+namespace {
+// B437F0
+// {number, name}: the name goes to its place in the list
+void ShaderDescriptor_ReadCombinerEntry(String* names, LuaObject* entry) {
+    LuaObject key{}, value{};
+    exe::LuaObject_Construct(&key);
+    exe::LuaObject_Construct(&value);
+    {
+        OwnedString name;
+        s32 number = 0;                                                   // the exe leaves it unset
+        exe::LuaObject_IterateFirst(entry, &key, &value);
+        for (s32 i = 0; !exe::LuaObject_IsUnbound(&value); ++i) {
+            if (exe::LuaObject_IsInteger(&key)) {
+                if (i == 0) number = exe::LuaReference_GetIntegerOrDefault(&value, 13);
+                else if (i == 1) {
+                    OwnedString read;
+                    const String* text = exe::LuaObject_ConstructStringOrDefault(&value, &read, 0xCE3A0C /* "" */);
+                    if (text != &name) name.assign(*text);
+                }
+            }
+            exe::LuaObject_IterateNext(entry, &key, &value);
+        }
+        if (&names[number] != &name) names[number].assign(name);
+    }
+    exe::LuaObject_Destruct(&value);
+    exe::LuaObject_Destruct(&key);
+}
+
+x32::Rep rows[] = {
+    {0xB437F0, "auto_render", "ShaderDescriptor_ReadCombinerEntry", GAME_STDCALL(ShaderDescriptor_ReadCombinerEntry)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

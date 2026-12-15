@@ -1,0 +1,35 @@
+// by hand: fix_menu, 15.12.2026; the judge: proven
+#include "h8d45d0_calls.h"
+
+namespace game::h8d45d0 {
+namespace {
+// 8D45D0
+void Settings_RestoreSelectedUserControls(Settings* self) {
+    Object_2 local{};
+    local.field_4 = 0x10040015;
+    local.field_8 = 0x10040024;
+    local.field_C = 0x10040002;
+    local.field_10 = 0x10040003;
+    local.field_0 = 0;
+    exe::XUserReadProfileSettings(0, 0, 4, &local.field_4, &local, 0, 0);
+    auto* new_ = exe::operator_new(local.field_0);
+    if (exe::XUserReadProfileSettings(0, exe::XenonSystemManager_GetActiveUserSlot(g_F8ABE8), 4, &local.field_4, &local, new_, 0) != 0) {
+        return;
+    }
+    s32 value_20 = new_->field_4->field_20;
+    if (value_20 != 2) value_20 = value_20 != 1;
+    g_E188A8->field_6AC = value_20;
+    self->swapsSticks = new_->field_4->field_48 == 0;
+    const bool yes = new_->field_4->field_70 != 0;
+    self->invertsPlane = yes;
+    self->invertsCamera = yes;
+    self->hasNoRumble = new_->field_4->field_98 == 0;
+    exe::free(new_);
+}
+
+x32::Rep rows[] = {
+    {0x8D45D0, "auto_menu", "Settings_RestoreSelectedUserControls", GAME_MEMBER(Settings_RestoreSelectedUserControls)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

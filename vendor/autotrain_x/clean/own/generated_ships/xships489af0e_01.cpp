@@ -1,0 +1,193 @@
+// xships489af0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xships489af0e_calls.h"
+
+namespace game::xships489af0e {
+namespace {
+// 489AF0
+void function_489AF0(Object_1* self) {
+    const s32 value_8 = self->field_8;
+    const s32 value_4 = self->field_4;
+    u32 local[2]{};
+    exe::STL_EraseDwordRange(self, local, self, value_4, self, value_8);
+}
+
+// 48AF00
+void LandingTroop_SpawnMissingMemberEntities(LandingTroop* self) {
+    auto* object = &self->field_B8;
+    s32 value = 3;
+    Object_4 local{};
+    Soldier* result{};
+    s32 value2{};
+    Object_6* object2{};
+    PathObject* pathObject{};
+    Object_8* entity{};
+    PathObject* pathObject2{};
+    Soldier* soldier_C{};
+    s32 value_30{};
+    Object_9* child_02{};
+    Object_10* child_8{};
+    Object_8* entity2{};
+    s32 value_4{};
+    s32* p{};
+    for (;;) {
+        auto* child_0 = object->field_0->field_0.get();
+        for (;;) {
+            child_02 = object->field_0.get();
+            if (child_0 == child_02) break;
+            if (!child_0->soldier_C) {
+                if (child_0->field_8->field_38 == 0) {
+                    result = callVirtual<Soldier*>(child_0->field_8->field_4.get(), 2);
+                }
+                else {
+                    result = callVirtual<Soldier*>(child_0->field_8->field_4.get(), 2);
+                }
+                child_0->soldier_C.address = addressOf(result);
+                value2 = *self->field_D8.get();
+                pathObject2 = value2 == 0 ? nullptr : pointer<PathObject>(value2 + 484);
+                pathObject = value2 == 0 ? nullptr : pointer<PathObject>(value2 + 484);
+                soldier_C = child_0->soldier_C.get();
+                local.field_0 = 1.0f;
+                local.field_4 = 0.0f;
+                local.field_8 = 0.0f;
+                local.field_C = 0.0f;
+                local.field_10 = 0.0f;
+                local.field_14 = 1.0f;
+                local.field_18 = 0.0f;
+                local.field_1C = 0.0f;
+                local.field_20 = 0.0f;
+                local.field_24 = 0.0f;
+                local.field_28 = 1.0f;
+                local.field_2C = 0.0f;
+                local.field_30 = 0.0f;
+                local.field_34 = 0.0f;
+                local.field_38 = 0.0f;
+                local.field_3C = 1.0f;
+                p = pointer<s32>(soldier_C->table + 152);
+                entity = exe::PathObject_GetEntity(pathObject2);
+                value_30 = entity->field_30;
+                entity2 = exe::PathObject_GetEntity(pathObject);
+                call(u32(*p), soldier_C, {entity2->field_3C, value_30, &local});
+                callVirtual(child_0->soldier_C.get(), 69, {self});
+                callVirtual(child_0->soldier_C.get(), 40);
+                if (child_0->field_8->field_38 != 0) {
+                    child_8 = child_0->field_8.get();
+                    object2 = &child_8->field_3C;
+                    value_4 = object2->field_4;
+                    exe::Soldier_StartAnimation(child_0->soldier_C, value_4, 1, 1);
+                }
+            }
+            child_0 = child_0->field_0.get();
+        }
+        object = advance(object, 12);
+        const s32 value3 = value - 1;
+        if (value == 1) return;
+        value = value3;
+    }
+}
+
+// 48C190
+void LandingTroop_OnShipLeft(LandingTroop* self) {
+    self->field_DC = 0;
+    auto* object = &self->field_B8;
+    s32 value = 3;
+    Object_9* child_0{};
+    for (;;) {
+        auto* child_02 = object->field_0->field_0.get();
+        for (;;) {
+            child_0 = object->field_0.get();
+            if (child_02 == child_0) break;
+            child_02->field_44 = 0.98f;
+            child_02->field_38 = exe::Random_UniformFloatRange(0, 3.0f, 1e+01f);
+            child_02 = child_02->field_0.get();
+        }
+        object = advance(object, 12);
+        const s32 value2 = value - 1;
+        if (value == 1) return;
+        value = value2;
+    }
+}
+
+// 48CA60
+// to polish: block left with break
+void Manager21D0_CountEntryEvent(Manager21D0* self, Object_13* record, s32 flag) {
+    Object_15& local2 = argumentObject<Object_15>(1);
+    do {
+        auto* child_4 = self->field_4.get();
+        call(imported(kImport_EnterCriticalSection), 0, {child_4});
+        ++child_4->field_18;
+        auto* child_0 = local2.field_0.get();
+        s32 value_0 = child_0->field_0;
+        if (value_0 == 0) {
+            value_0 = child_0->field_8;
+            if (value_0 == 0) {
+                local2.field_0.address = 0;
+                break;
+            }
+        }
+        local2.field_0.address = value_0 + 484;
+    } while (false);
+    auto* object = &self->field_28;
+    Object_14 local{};
+    exe::STL_Tree_Find(object, &local, &local2);
+    auto* child_42 = object->field_4.get();
+    auto* child_43 = local.field_4.get();
+    if (child_43 != child_42) {
+        if (local2.field_4 == 0) {
+            auto* child_D8 = child_43->field_10->field_D8.get();
+            ++child_D8->field_14;
+        }
+        else {
+            auto* child_D82 = child_43->field_10->field_D8.get();
+            ++child_D82->field_10;
+        }
+    }
+    auto* child_44 = self->field_4.get();
+    --child_44->field_18;
+    call(imported(kImport_LeaveCriticalSection), 0, {child_44});
+}
+
+// 48CB30
+void Manager21D0_ClearEntryActive(Manager21D0* self, s32 arg1) {
+    s32 local2{};
+    local2 = arg1;
+    auto* child_4 = self->field_4.get();
+    call(imported(kImport_EnterCriticalSection), 0, {child_4});
+    ++child_4->field_18;
+    auto* object = &self->field_28;
+    Object_20 local{};
+    exe::STL_Tree_Find(object, &local, &local2);
+    auto* child_42 = object->field_4.get();
+    auto* child_43 = local.field_4.get();
+    if (child_43 != child_42) child_43->field_10->field_DC = 0;
+    auto* child_44 = self->field_4.get();
+    --child_44->field_18;
+    call(imported(kImport_LeaveCriticalSection), 0, {child_44});
+}
+
+// 490050
+void function_490050() {
+    CharacterString characterString{};
+    characterString.field_18 = 15;
+    characterString.field_14 = 0;
+    characterString.field_4 = 0;
+    exe::CharacterString_AssignCounted(&characterString, kText_vector_T_too_long, 18);
+    struct { Logic_error_std part; u8 rest[36]; } logic_error_std_{};
+    Logic_error_std& logic_error_std = logic_error_std_.part;
+    exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
+    logic_error_std.field_0 = kTable_length_error_std;
+    exe::throwException(&logic_error_std, 0xd83f98);
+    return;
+}
+
+x32::Rep rows[] = {
+    {0x489AF0, "auto_ships", "function_489AF0", GAME_MEMBER(function_489AF0)},
+    {0x48AF00, "auto_ships", "LandingTroop_SpawnMissingMemberEntities", GAME_MEMBER(LandingTroop_SpawnMissingMemberEntities)},
+    {0x48C190, "auto_ships", "LandingTroop_OnShipLeft", GAME_MEMBER(LandingTroop_OnShipLeft)},
+    {0x48CA60, "auto_ships", "Manager21D0_CountEntryEvent", GAME_MEMBER(Manager21D0_CountEntryEvent)},
+    {0x48CB30, "auto_ships", "Manager21D0_ClearEntryActive", GAME_MEMBER(Manager21D0_ClearEntryActive)},
+    {0x490050, "auto_ships", "function_490050", GAME_STDCALL(function_490050)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

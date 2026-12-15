@@ -1,0 +1,302 @@
+// texture_objects.cpp - the objects around the Direct3D textures and surfaces: making, describing, locking, letting go.
+#include "textures.h"
+#include "game_calls.h"
+
+namespace game {
+namespace scene {
+u32 usageOf(u32 flags) {
+    constexpr u32 kRenderTarget = 1, kDepth = 2, kPoints = 0x40, kRtPatches = 0x80, kNPatches = 0x100, kDynamic = 0x200, kMakeLevels = 0x400, kDisplacement = 0x4000;
+    u32 usage = flags & TextureFlags::kRenderTarget ? kRenderTarget : 0;
+    switch (flags & 0xF00) {
+        case 0x100: usage |= kDepth; break;
+        case 0x200: usage |= kDisplacement; break;
+        case 0x300: usage |= kPoints; break;
+        case 0x400: usage |= kNPatches; break;
+        case 0x500: usage |= kRtPatches; break;
+    }
+    if ((flags & 0xF000) == 0x1000) usage |= kDynamic;
+    if ((flags & 0xFF000000) == 0x01000000) usage |= kMakeLevels;
+    return usage;
+}
+}  // namespace scene
+
+namespace {
+using namespace scene;
+using D = Direct3d;
+constexpr u32 kTableFlat = 0xD61948, kTableCube = 0xD61870, kTableVolume = 0xD618B0, kTableSurface = 0xD619A0;
+constexpr u32 kTableBase = 0xD5F1F4, kTableFlatBase = 0xD5F228, kTableCubeBase = 0xD5F280, kTableVolumeBase = 0xD5F2C0;
+constexpr u32 kTexturesMade = 0x108D6E8, kTargetTextures = 0x108DAF8, kTargetSurfaces = 0x108DAFC;                             // counters
+constexpr u32 kUnregisterTexture = 0xB27D40, kUnregisterSurface = 0xB27D60, kTakeSurface = 0xB3ED40, kMakeSurface = 0xB3F630, kDescribeSurface = 0xB3CC80;
+constexpr u32 kSaveTexture = 0xC2DFFE, kSaveSurface = 0xC2DFF8;                                                                // D3DX
+
+// ---- base
+void begin(Texture* self, u32 table, std::string_view name, Ref<void> handle, u32 flags) {
+    self->users = 1;
+    self->table = table;
+    self->name.construct(name);
+    self->device = handle;
+    self->levels = 0;
+    self->format = 0;
+    self->flags = flags;
+    self->number = global<u32>(kTexturesMade)++;
+}
+template <u32 TABLE> Texture* constructNamed(Texture* self, const String* name, Ref<void> handle, u32 flags) { begin(self, TABLE, name->view(), handle, flags); return self; }
+template <u32 TABLE> Texture* constructUnnamed(Texture* self, Ref<void> handle, u32 flags) { begin(self, TABLE, {}, handle, flags); return self; }
+void endBase(Texture* self) {
+    self->table = kTableBase;
+    self->name.destroy();
+    call(kEndCounted, self);
+}
+String* nameOf(Texture* self) { return &self->name; }
+
+// ---- what the texture is, as Direct3D made it
+void describe(Texture* self, s32& width, s32& height) {
+    SurfaceDescription d{};
+    if (!self->device) return;
+    self->levels = device<s32>(self->device, D::kLevelCount);
+    device(self->device, D::kLevelDescription, {0, &d});
+    self->format = d.format;
+    width = d.width;
+    height = d.height;
+}
+void describe(VolumeTexture* self) {
+    VolumeDescription d{};
+    if (!self->device) return;
+    self->levels = device<s32>(self->device, D::kLevelCount);
+    device(self->device, D::kLevelDescription, {0, &d});
+    self->format = d.format;
+    self->width = d.width;
+    self->height = d.height;
+    self->depth = d.depth;
+}
+
+// ---- flat textures
+void beginFlat(FlatTexture* self, s32 fileWidth, s32 fileHeight, u32 flags) {
+    self->bytes = self->unused = 0;
+    self->levelsWanted = 0;
+    self->surfaces = {};
+    self->file.address = 0;
+    self->width = self->height = 0;
+    describe(self, self->width, self->height);
+    self->fileWidth = fileWidth;
+    self->fileHeight = fileHeight;
+    if (flags & TextureFlags::kRenderTarget) ++global<s32>(kTargetTextures);
+}
+FlatTexture* constructMade(FlatTexture* self, Ref<void> handle, s32 width, s32 height, u32 flags) {                           // keeps a use of the handle
+    begin(self, kTableFlat, {}, handle, flags);
+    addDeviceUser(handle);
+    beginFlat(self, width, height, flags);
+    return self;
+}
+FlatTexture* constructLoaded(FlatTexture* self, const String* name, Ref<void> handle, s32 width, s32 height, u32 flags) {     // takes over the caller's use of the handle
+    begin(self, kTableFlat, name->view(), handle, flags);
+    beginFlat(self, width, height, flags);
+    return self;
+}
+void letSurfacesGo(FlatTexture* self) { for (LevelSurface& s : self->surfaces) { letGo(s.surface.get()); s.surface.address = 0; } }
+void endFlat(FlatTexture* self) {
+    self->table = kTableFlat;
+    letGo(self->file.get());
+    self->file.address = 0;
+    forgetName(self);
+    call(kUnregisterTexture, renderer(), {self});
+    releaseDevice(self->device);
+    letSurfacesGo(self);
+    if (self->flags & TextureFlags::kRenderTarget) --global<s32>(kTargetTextures);
+    self->surfaces.destroy();
+    endBase(self);
+}
+// the device is about to be reset: nothing that lies in its memory may stay
+void beforeReset(FlatTexture* self) {
+    constexpr int kSurfaceBeforeReset = 15;
+    for (LevelSurface& s : self->surfaces) callVirtual(s.surface.get(), kSurfaceBeforeReset);
+    releaseDevice(self->device);
+}
+// Safe where the exe was not: when the device cannot make the texture again it stays empty
+void afterReset(FlatTexture* self, Ref<void> device3d) {
+    constexpr int kSurfaceUse = 5;
+    Ref<void> made{0};
+    device(device3d, D::kCreateTexture, {self->width, self->height, self->levels, usageOf(self->flags), self->format, poolOf(self->flags), &made, 0});
+    releaseDevice(self->device);
+    self->device = made;
+    if (!made) return;
+    for (LevelSurface& s : self->surfaces) {
+        Ref<void> level{0};
+        device(made, D::kLevelSurface, {s.level, &level});
+        if (!level) continue;
+        callVirtual(s.surface.get(), kSurfaceUse, {level});
+        device(level, D::kRelease);
+    }
+}
+Surface* makeSurface(Ref<void> handle, u32 flags, bool isDepth) {
+    auto* memory = call<Surface*>(kTakeSurface, 0x108DB00);
+    return memory ? call<Surface*>(kMakeSurface, memory, {handle, flags, isDepth}) : nullptr;
+}
+// one level to draw into, with one use for the caller. Textures that survive a lost device get a new object each time
+Surface* levelSurface(FlatTexture* self, s32 level, u32) {
+    for (LevelSurface& s : self->surfaces)
+        if (s.level == level && s.surface) {
+            _InterlockedIncrement(reinterpret_cast<long*>(&s.surface->users));
+            return s.surface.get();
+        }
+    Ref<void> handle{0};
+    if (self->device) device(self->device, D::kLevelSurface, {level, &handle});
+    if (!handle) return nullptr;
+    Surface* surface = makeSurface(handle, self->flags, (self->flags & TextureFlags::kDepthSurface) != 0);
+    device(handle, D::kRelease);
+    if (surface && !(self->flags & TextureFlags::kNotKept)) {
+        _InterlockedIncrement(reinterpret_cast<long*>(&surface->users));
+        self->surfaces.append({level, {addressOf(surface)}});
+    }
+    return surface;
+}
+bool lockLevel(Texture* self, s32 level, void* locked, const void* area, u32 flags) { device(self->device, D::kLock, {level, locked, area, flags}); return true; }
+void unlockLevel(Texture* self, s32 level) { device(self->device, D::kUnlock, {level}); }
+void saveTexture(Texture* self, const String* path, u32 fileFormat) { call(kSaveTexture, 0, {path->text(), fileFormat, self->device, 0}); }
+
+// ---- cube textures
+CubeTexture* constructCube(CubeTexture* self, const String* name, Ref<void> handle, u32 flags) {
+    begin(self, kTableCube, name->view(), handle, flags);
+    self->width = self->height = 0;
+    self->file.address = 0;
+    describe(self, self->width, self->height);
+    return self;
+}
+CubeTexture* constructMadeCube(CubeTexture* self, Ref<void> handle, u32 flags) { const String none{}; return constructCube(self, &none, handle, flags); }
+void endCube(CubeTexture* self) {
+    self->table = kTableCube;
+    letGo(self->file.get());
+    self->file.address = 0;
+    forgetName(self);
+    releaseDevice(self->device);
+    endBase(self);
+}
+Surface* faceSurface(CubeTexture* self, s32 level, u32 face) {
+    Ref<void> handle{0};
+    if (self->device) device(self->device, D::kLevelSurface, {face, level, &handle});
+    if (!handle) return nullptr;
+    Surface* surface = makeSurface(handle, self->flags, false);
+    device(handle, D::kRelease);
+    return surface;
+}
+
+// ---- volume textures
+VolumeTexture* constructVolume(VolumeTexture* self, const String* name, Ref<void> handle, u32 flags) {
+    begin(self, kTableVolume, name->view(), handle, flags);
+    self->width = self->height = self->depth = 0;
+    self->file.address = 0;
+    describe(self);
+    return self;
+}
+VolumeTexture* constructMadeVolume(VolumeTexture* self, Ref<void> handle, u32 flags) { const String none{}; return constructVolume(self, &none, handle, flags); }
+void endVolume(VolumeTexture* self) {
+    self->table = kTableVolume;
+    forgetName(self);
+    letGo(self->file.get());
+    self->file.address = 0;
+    releaseDevice(self->device);
+    endBase(self);
+}
+u32 lockBox(VolumeTexture* self, s32 level, void* locked, const void* box, u32 flags) { return lockLevel(self, level, locked, box, flags); }
+void dropHandle(Texture* self) { releaseDevice(self->device); }
+
+// ---- surfaces
+Surface* constructSurfaceEmpty(Surface* self) {
+    *self = {};
+    self->users = 1;
+    self->scaleX = self->scaleY = 1.0f;
+    self->table = kTableSurface;
+    return self;
+}
+bool isTarget(const Surface* self) { return (self->flags & (TextureFlags::kRenderTarget | TextureFlags::kDepthSurface)) != 0; }
+Surface* constructSurface(Surface* self, Ref<void> handle, u32 flags, bool isDepth) {
+    constructSurfaceEmpty(self);
+    self->isDepth = isDepth;
+    self->flags = flags;
+    call(kDescribeSurface, self, {handle});
+    if (isTarget(self)) ++global<s32>(kTargetSurfaces);
+    return self;
+}
+void endSurface(Surface* self) {
+    self->table = kTableSurface;
+    call(kUnregisterSurface, renderer(), {self});
+    releaseDevice(self->device);
+    if (isTarget(self)) --global<s32>(kTargetSurfaces);
+    self->name.destroy();
+    call(kEndCounted, self);
+}
+void dropSurface(Surface* self) { releaseDevice(self->device); }
+void remakeSurface(Surface* self, Ref<void> device3d) {
+    constexpr int kCreateDepth = 29;
+    device(device3d, self->isDepth ? kCreateDepth : D::kCreateRenderTarget, {self->width, self->height, self->format, self->multisample, 0, self->isDepth, &self->device, 0});
+}
+void saveSurface(Surface* self, const String* path, u32 fileFormat) { call(kSaveSurface, 0, {path->text(), fileFormat, self->device, 0, 0}); }
+
+// ---- small answers
+template <int AT> u32 numberAt(const u8* self) { return *reinterpret_cast<const u32*>(self + AT); }
+template <u32 VALUE> u32 constantValue() { return VALUE; }
+bool isMadeWithLevels(const Texture* self) { return (self->flags >> 25 & 1) != 0; }
+
+#define ROW(VA, NAME, ENTRY) {VA, "scene_textures", NAME, ENTRY},
+x32::Rep rows[] = {
+    ROW(0xB34120, "constructNamed", GAME_MEMBER(constructNamed<kTableBase>))
+    ROW(0xB34230, "constructNamed", GAME_MEMBER(constructNamed<kTableFlatBase>))
+    ROW(0xB34280, "constructNamed", GAME_MEMBER(constructNamed<kTableCubeBase>))
+    ROW(0xB342D0, "constructNamed", GAME_MEMBER(constructNamed<kTableVolumeBase>))
+    ROW(0xB33FC0, "constructUnnamed", GAME_MEMBER(constructUnnamed<kTableFlatBase>))
+    ROW(0xB34020, "constructUnnamed", GAME_MEMBER(constructUnnamed<kTableCubeBase>))
+    ROW(0xB340A0, "constructUnnamed", GAME_MEMBER(constructUnnamed<kTableVolumeBase>))
+    ROW(0xB33F50, "endBase", GAME_MEMBER(endBase))
+    ROW(0xB33E40, "nameOf", GAME_MEMBER(nameOf))
+    ROW(0xB33E90, "isMadeWithLevels", GAME_MEMBER(isMadeWithLevels))
+    ROW(0xB3F7B0, "constructMade", GAME_MEMBER(constructMade))
+    ROW(0xB3F930, "constructLoaded", GAME_MEMBER(constructLoaded))
+    ROW(0xB3F2E0, "endFlat", GAME_MEMBER(endFlat))
+    ROW(0xB3DD30, "beforeReset", GAME_MEMBER(beforeReset))
+    ROW(0xB3DD90, "afterReset", GAME_MEMBER(afterReset))
+    ROW(0xB3FD80, "levelSurface", GAME_MEMBER(levelSurface))
+    ROW(0xB3D590, "lockLevel", GAME_MEMBER(lockLevel))
+    ROW(0xB3D5C0, "unlockLevel", GAME_MEMBER(unlockLevel))
+    ROW(0xB3DF10, "saveTexture", GAME_MEMBER(saveTexture))
+    ROW(0xB3CED0, "constructCube", GAME_MEMBER(constructCube))
+    ROW(0xB3D650, "constructMadeCube", GAME_MEMBER(constructMadeCube))
+    ROW(0xB3EAD0, "endCube", GAME_MEMBER(endCube))
+    ROW(0xB3FE90, "faceSurface", GAME_MEMBER(faceSurface))
+    ROW(0xB3D7C0, "dropHandle", GAME_MEMBER(dropHandle))
+    ROW(0xB3E050, "saveTexture", GAME_MEMBER(saveTexture))
+    ROW(0xB3CFA0, "constructVolume", GAME_MEMBER(constructVolume))
+    ROW(0xB3D720, "constructMadeVolume", GAME_MEMBER(constructMadeVolume))
+    ROW(0xB3EB70, "endVolume", GAME_MEMBER(endVolume))
+    ROW(0xB3D030, "lockBox", GAME_MEMBER(lockBox))
+    ROW(0xB3D060, "unlockLevel", GAME_MEMBER(unlockLevel))
+    ROW(0xB3D800, "dropHandle", GAME_MEMBER(dropHandle))
+    ROW(0xB3F450, "constructSurfaceEmpty", GAME_MEMBER(constructSurfaceEmpty))
+    ROW(0xB3F630, "constructSurface", GAME_MEMBER(constructSurface))
+    ROW(0xB3F4E0, "endSurface", GAME_MEMBER(endSurface))
+    ROW(0xB3D510, "dropSurface", GAME_MEMBER(dropSurface))
+    ROW(0xB3D550, "remakeSurface", GAME_MEMBER(remakeSurface))
+    ROW(0xB3DD00, "saveSurface", GAME_MEMBER(saveSurface))
+    // size, height, handle ... of each kind
+    ROW(0xB3CE30, "bytes", GAME_MEMBER(numberAt<0x24>))
+    ROW(0xB3CE50, "width", GAME_MEMBER(numberAt<0x28>))
+    ROW(0xB3CE60, "height", GAME_MEMBER(numberAt<0x2C>))
+    ROW(0xB3CE80, "fileHeight", GAME_MEMBER(numberAt<0x38>))
+    ROW(0xB3CE90, "unused", GAME_MEMBER(numberAt<0x30>))
+    ROW(0xB3CEA0, "handle", GAME_MEMBER(numberAt<0x10>))
+    ROW(0xB3CF70, "cubeWidth", GAME_MEMBER(numberAt<0x24>))
+    ROW(0xB3CF80, "cubeHeight", GAME_MEMBER(numberAt<0x28>))
+    ROW(0xB3CF90, "cubeHandle", GAME_MEMBER(numberAt<0x10>))
+    ROW(0xB3D090, "volumeWidth", GAME_MEMBER(numberAt<0x24>))
+    ROW(0xB3D0A0, "volumeHeight", GAME_MEMBER(numberAt<0x28>))
+    ROW(0xB3D0B0, "volumeDepth", GAME_MEMBER(numberAt<0x2C>))
+    ROW(0xB3D0C0, "volumeHandle", GAME_MEMBER(numberAt<0x10>))
+    ROW(0xB33E50, "levels", GAME_MEMBER(numberAt<0x14>))
+    ROW(0xB33E60, "format", GAME_MEMBER(numberAt<0x18>))
+    ROW(0xB33E70, "flags", GAME_MEMBER(numberAt<0x1C>))
+    ROW(0xB3CE40, "flatKind", GAME_STDCALL(constantValue<0>))
+    ROW(0xB3CF60, "cubeKind", GAME_STDCALL(constantValue<1>))
+    ROW(0xB3D080, "volumeKind", GAME_STDCALL(constantValue<2>))
+};
+const bool installed = install(rows);
+}  // namespace
+}  // namespace game

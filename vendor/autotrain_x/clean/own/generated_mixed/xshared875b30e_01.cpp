@@ -1,0 +1,141 @@
+// xshared875b30e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xshared875b30e_calls.h"
+#include "../auto/plain_support.h"
+
+namespace game::xshared875b30e {
+namespace {
+// 875B30
+void TickSubnode_BaseCleanup(TickSubnode* self) {
+    self->field_0 = kTable_CommandControllerBase;
+    if (self->field_8 != 0 || self->field_C != 0) {
+        const s32 value_4 = self->field_4;
+        auto* get = exe::PendingRegistry_Get(self);
+        auto* child_4 = get->field_4.get();
+        if (child_4) {
+            call(imported(kImport_EnterCriticalSection), 0, {child_4});
+            ++child_4->field_18;
+        }
+        exe::TickSubList_UnlinkNode(value_4 + 28, self);
+        self->field_4 = 0;
+        if (child_4) {
+            --child_4->field_18;
+            call(imported(kImport_LeaveCriticalSection), 0, {child_4});
+        }
+    }
+}
+
+// 876710
+s32 function_876710(Object_4* self, Object_5* object) {
+    return self->field_4 - object->field_4 >> 2;
+}
+
+// 8774C0
+Object_6* function_8774C0(Object_6* self, s32 arg1) {
+    const s32 value = arg1 * 16;
+    self->field_4 += value;
+    return self;
+}
+
+// 877620
+// to be polished: plain form, because: jump at the end, arguments unknown
+void enter_877620(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4);
+    ecx = arg1;
+    eax = memory<u32>(ecx);
+    edx = memory<u32>(eax);
+    arg1 = 0;
+    { leaveTo(c, entry, edx); return; }
+}
+
+// 877640
+s32* LIBINST_opaque_type_copy_word(s32* to, s32* to2) {
+    if (to) *to = *to2;
+    return to;
+}
+
+// 878EF0
+void DamageableSection_Destroy(DamageableSection* self) {
+    self->vptr = kTable_DamageableSection;
+    auto* child_24 = self->field_24.get();
+    if (child_24) {
+        letGo(child_24);
+        self->field_24.address = 0;
+    }
+}
+
+// 878F30
+DamageableSection* function_878F30(DamageableSection* self, u32 arg1) {
+    self->vptr = kTable_DamageableSection;
+    auto* child_24 = self->field_24.get();
+    if (child_24) {
+        letGo(child_24);
+        self->field_24.address = 0;
+    }
+    if (arg1 & 1) exe::free(self);
+    return self;
+}
+
+// 8849D0
+MissionLua* variant_construct_number(MissionLua* self, float value) {
+    self->vptr = kTable_MissionLua;
+    self->tag = 0;
+    self->cleanup.length = 0;
+    self->cleanup.characters.address = 0;
+    self->numVal = value;
+    return self;
+}
+
+// 884A00
+MissionLua* variant_construct_int(MissionLua* self, s32 value) {
+    self->vptr = kTable_MissionLua;
+    self->tag = 0;
+    self->cleanup.length = 0;
+    self->cleanup.characters.address = 0;
+    self->numVal = float(value);
+    return self;
+}
+
+// 884A90
+MissionLua* variant_construct_entity(MissionLua* self, Object_11* object) {
+    self->vptr = kTable_MissionLua;
+    self->tag = 3;
+    self->cleanup.length = 0;
+    self->cleanup.characters.address = 0;
+    const s32 value = !object ? 0 : object->field_174;
+    part<u16>(self->numVal, 0) = u16(value);
+    return self;
+}
+
+// 884AF0
+void variant_destruct(MissionLua* self) {
+    self->vptr = kTable_MissionLua;
+    exe::variant_clear(self);
+    self->cleanup.destroy();
+}
+
+// 888FB0
+void owner_clear_byte_290(BSP* self) {
+    self->field_290 = 0;
+}
+
+x32::Rep rows[] = {
+    {0x875B30, "auto_mixed", "TickSubnode_BaseCleanup", GAME_MEMBER(TickSubnode_BaseCleanup)},
+    {0x876710, "auto_mixed", "function_876710", GAME_MEMBER(function_876710)},
+    {0x8774C0, "auto_mixed", "function_8774C0", GAME_MEMBER(function_8774C0)},
+    {0x877620, "auto_mixed", "LIBINST_opaque_type_destroy", enter_877620},
+    {0x877640, "auto_mixed", "LIBINST_opaque_type_copy_word", GAME_STDCALL(LIBINST_opaque_type_copy_word)},
+    {0x878EF0, "auto_mixed", "DamageableSection_Destroy", GAME_MEMBER(DamageableSection_Destroy)},
+    {0x878F30, "auto_mixed", "function_878F30", GAME_MEMBER(function_878F30)},
+    {0x8849D0, "auto_mixed", "variant_construct_number", GAME_MEMBER(variant_construct_number)},
+    {0x884A00, "auto_mixed", "variant_construct_int", GAME_MEMBER(variant_construct_int)},
+    {0x884A90, "auto_mixed", "variant_construct_entity", GAME_MEMBER(variant_construct_entity)},
+    {0x884AF0, "auto_mixed", "variant_destruct", GAME_MEMBER(variant_destruct)},
+    {0x888FB0, "auto_mixed", "owner_clear_byte_290", GAME_MEMBER(owner_clear_byte_290)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

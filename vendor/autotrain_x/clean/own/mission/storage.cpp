@@ -1,0 +1,208 @@
+// storage.cpp - requests to the storage and the text of a file on its way to and from the disk.
+// A file is a row of packed blocks: 4 bytes length and zlib data of at most 64 KB text; the first 6 bytes of each block are changed by a mask.
+// A file that starts with Opti, Play, BSP_ or Save is plain text: players may write such files by hand.
+#include "storage.h"
+#include "files.h"
+
+namespace mission {
+namespace {
+constexpr u8 kMask[] = {0xC7, 0x04, 0x0F, 0x48, 0xFE, 0x4C};
+constexpr u32 kLengthSize = 4;
+void mask(u8* block) { for (size_t i = 0; i < sizeof kMask; ++i) block[i] ^= kMask[i]; }
+bool isPlainText(const files::Content& file) {
+    const std::string start(static_cast<const char*>(file.data), 4);
+    for (const char* known : {"Opti", "Play", "BSP_", "Save"}) if (game::compareNames(start.c_str(), known) == 0) return true;
+    return false;
+}
+// the text of a packed file; nothing when it is damaged
+files::Content unpack(const files::Content& file) {
+    u8* const data = static_cast<u8*>(file.data);
+    u32 count = 0;
+    for (u32 at = 0; at < file.size; ++count) {
+        if (file.size - at < sizeof kMask) return {};
+        mask(data + at);
+        const u32 length = *reinterpret_cast<u32*>(data + at);
+        if (length > file.size - at - kLengthSize) return {};             // the game reads on behind the end
+        at += kLengthSize + length;
+    }
+    files::Content text{game::allocate(count * Storage::kBlockSize), 0};
+    for (u32 at = 0; at < file.size;) {
+        const u32 length = *reinterpret_cast<u32*>(data + at);
+        at += kLengthSize;
+        u32 size = Storage::kBlockSize;
+        if (game::callRegisters(calls::kUnpack, static_cast<u8*>(text.data) + text.size, &size, {data + at, length}) != 0) {
+            game::release(text.data);
+            return {};
+        }
+        text.size += size;
+        at += length;
+    }
+    return text;
+}
+}  // namespace
+
+// ---- requests
+void Storage::requestRead(const String& name, s32 kind) {
+    readName.assign(name.view());
+    readKind = kind;
+    hasFailed = 0;
+    request = kRead;
+}
+void Storage::requestWrite(const String& name, s32 kind) {
+    writeName.assign(name.view());
+    writeKind = kind;
+    hasFailed = 0;
+    request = kWriteOne;
+}
+void Storage::requestWriteAll(const String& name) {
+    writeName.assign(name.view());
+    hasFailed = 0;
+    request = kWriteAll;
+}
+void Storage::readNow(const String& name, s32 kind) {
+    readName.assign(name.view());
+    readKind = kind;
+    loadFile();
+    result = hasFailed ? kFailed : kReady;
+}
+void Storage::forgetFile() {
+    if (fileText) game::release(fileText.get());
+    fileText = {};
+    call(calls::kCloseScripts, scripts);
+}
+void Storage::ask(const String& text, bool hasYes, bool hasNo, bool hasOk) {
+    hasPrompt = 1;
+    isPromptShown = 0;
+    prompt.assign(text.view());
+    promptHasYes = hasYes;
+    promptHasNo = hasNo;
+    promptHasOk = hasOk;
+    answer = 0;
+}
+void Storage::setAnswer(s32 to) {
+    answer = to;
+    hasPrompt = isPromptShown = 0;
+}
+
+// ---- writing
+void Storage::openBlock() {
+    setRef(block, static_cast<u8*>(game::allocate(kBlockSize)));
+    blockUsed = 0;
+    writeState = 1;
+}
+void Storage::append(std::string_view text) {
+    while (blockUsed + static_cast<s32>(text.size()) >= kBlockSize) {     // more than one new block: the game had no room for that
+        const s32 room = kBlockSize - blockUsed;
+        std::memcpy(block.get() + blockUsed, text.data(), static_cast<size_t>(room));
+        blockUsed = kBlockSize;
+        packBlock();
+        text.remove_prefix(static_cast<size_t>(room));
+    }
+    std::memcpy(block.get() + blockUsed, text.data(), text.size());
+    blockUsed += static_cast<s32>(text.size());
+}
+void Storage::packBlock() {
+    const s32 most = blockUsed + blockUsed / 1000 + 12;                   // what zlib may need
+    u32 size = static_cast<u32>(most);
+    auto* packed = static_cast<u8*>(game::allocate(size));
+    game::callRegisters(calls::kPack, packed, &size, {block.get(), blockUsed});
+    Block item{{}, size};
+    setRef(item.data, packed);
+    blocks.append(item);
+    blockUsed = 0;
+}
+void Storage::finishFile() {
+    if (blockUsed > 0) packBlock();
+    game::release(block.get());
+    u32 size = 0;
+    for (const Block& item : blocks) size += kLengthSize + item.size;
+    u8* at = static_cast<u8*>(game::allocate(size));
+    setRef(block, at);
+    blockUsed = static_cast<s32>(size);
+    for (const Block& item : blocks) {
+        std::memcpy(at, &item.size, kLengthSize);
+        std::memcpy(at + kLengthSize, item.data.get(), item.size);
+        mask(at);
+        at += kLengthSize + item.size;
+        game::release(item.data.get());
+    }
+    blocks.clear();
+    writeState = 2;
+}
+void Storage::dropBlock() {
+    game::release(block.get());
+    block = {};
+    writeState = 0;
+}
+
+// ---- reading
+void Storage::loadFile() {
+    hasFailed = 0;
+    files::Content file = files::read(pathOf(readName, readKind == kSettings ? "quick" : readKind == kProfile ? "player" : "game"));
+    fileText = {};
+    if (!file.data || file.size < sizeof kMask) {
+        game::release(file.data);
+        hasFailed = 1;
+        return;
+    }
+    if (!isPlainText(file)) {
+        const files::Content text = unpack(file);
+        game::release(file.data);
+        file = text;
+    }
+    if (!file.data) {
+        hasFailed = 1;
+        return;
+    }
+    setRef(fileText, static_cast<char*>(file.data));
+    fileTextSize = file.size;
+    runFile();
+}
+void Storage::runFile() {
+    constexpr s32 kAllLibraries = 1;                                      // ?
+    call(calls::kOpenScripts, scripts, {kAllLibraries});
+    if (call(calls::kRunText, scripts, {fileText.get(), fileTextSize}) == 0) return;
+    hasFailed = 1;
+    forgetFile();
+}
+
+namespace {
+void checkAgain(Storage* storage) {
+    storage->canWrite = 1;                                                // on a PC there is always a place
+    storage->result = storage->hasFailed ? Storage::kFailed : Storage::kReady;
+}
+void appendText(Storage* storage, const String* text) { storage->append(text->view()); }
+void copyPrompt(const Storage* storage, String* text, u8* hasYes, u8* hasNo, u8* hasOk) {
+    if (text != &storage->prompt) text->assign(storage->prompt.view());
+    *hasYes = storage->promptHasYes;
+    *hasNo = storage->promptHasNo;
+    *hasOk = storage->promptHasOk;
+}
+void ask(Storage* storage, const String* text, u32 hasYes, u32 hasNo, u32 hasOk) { storage->ask(*text, hasYes & 0xFF, hasNo & 0xFF, hasOk & 0xFF); }
+bool isIdle(const Storage* storage) { return storage->result == Storage::kReady || storage->result == Storage::kFailed; }
+bool hasNewPrompt(const Storage* storage) { return storage->hasPrompt && !storage->isPromptShown; }
+void endRequest(Storage* storage) { storage->request = Storage::kNoRequest; }
+
+x32::Rep rows[] = {
+    {0xBD3450, "mission_storage", "checkAgain", GAME_MEMBER(checkAgain)},
+    {0xBD3D70, "mission_storage", "Storage::requestRead", GAME_METHOD(&Storage::requestRead)},
+    {0xBD3E10, "mission_storage", "Storage::requestWrite", GAME_METHOD(&Storage::requestWrite)},
+    {0xBD3DC0, "mission_storage", "Storage::requestWriteAll", GAME_METHOD(&Storage::requestWriteAll)},
+    {0xBD4380, "mission_storage", "Storage::readNow", GAME_METHOD(&Storage::readNow)},
+    {0xBD4140, "mission_storage", "ask", GAME_MEMBER(ask)},
+    {0xBD41A0, "mission_storage", "copyPrompt", GAME_MEMBER(copyPrompt)},
+    {0xBD3550, "mission_storage", "Storage::setAnswer", GAME_METHOD(&Storage::setAnswer)},
+    {0x6AD120, "mission_storage", "isIdle", GAME_MEMBER(isIdle)},
+    {0x6AD150, "mission_storage", "hasNewPrompt", GAME_MEMBER(hasNewPrompt)},
+    {0xBD3590, "mission_storage", "endRequest", GAME_MEMBER(endRequest)},
+    {0xBD34C0, "mission_storage", "Storage::openBlock", GAME_METHOD(&Storage::openBlock)},
+    {0xBD3500, "mission_storage", "Storage::dropBlock", GAME_METHOD(&Storage::dropBlock)},
+    {0xBD49B0, "mission_storage", "appendText", GAME_MEMBER(appendText)},
+    {0xBD48F0, "mission_storage", "Storage::packBlock", GAME_METHOD(&Storage::packBlock)},
+    {0xBD4A70, "mission_storage", "Storage::finishFile", GAME_METHOD(&Storage::finishFile)},
+    {0xBD3EC0, "mission_storage", "Storage::loadFile", GAME_METHOD(&Storage::loadFile)},
+    {0xBD3470, "mission_storage", "Storage::runFile", GAME_METHOD(&Storage::runFile)},
+};
+const bool installed = game::install(rows);
+}  // namespace
+}  // namespace mission

@@ -1,0 +1,1 @@
+cd "$(dirname "$0")/../.."; python -B clean/port.py build lua64 || exit 1; for k in 1 2 3 4 5 6 7 8 9; do python -B clean/tests/run_lua64.py | tail -8 | tee clean/obj/t/lua_link.txt; grep -q ^linked clean/obj/t/lua_link.txt && exit 0; sleep 8; done; exit 1

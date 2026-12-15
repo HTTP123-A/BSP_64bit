@@ -1,0 +1,95 @@
+va	name	entry	kind	ret_n	stack_args	regs_in	result	keeps_besides_ebx_esi_edi_ebp	naked	clean_version	calls_per_s	in_flight	source
+00401170	BSP_Math_AbsFloat	mg32_abs_401170	hand	4	float		st0	eax,ecx,edx,xmm			0	hooked	modules/math_geom/src/mg_game32.cpp
+004011D0	BSP_Math_SqrtFloat	mg32_sqrt_4011d0	hand	4	float		st0				2745	hooked	modules/math_geom/src/mg_game32.cpp
+00411FF0	BSP_Float_Equals	mg32_float_equals_411ff0	hand	4	float	ecx	?	ecx,edx,xmm			0	hooked	modules/math_geom/src/mg_game32.cpp
+00412E20	BSP_Math_TangentX87Float	mg32_tan_412e20	hand	4	float		st0	eax,edx,xmm			0	hooked	modules/math_geom/src/mg_game32.cpp
+004134F0	BSP_Matrix_Copy4x4X87	mg32_m4_copy_4134f0	hand	4	u32	ecx	eax	edx,xmm			195445	hooked	modules/math_geom/src/mg_game32.cpp
+004142E0	BSP_Vector3f_TransformAffinePoint	mg32_xform_point_4142e0	hand	8	u32,u32	ecx	eax	edx,xmm			47652	hooked	modules/math_geom/src/mg_game32.cpp
+00414DB0	BSP_EntityPose_RefreshWorld	mg32_pose_refresh_414db0	hand	0		ecx	-	xmm			0	hooked	modules/math_geom/src/mg_game32.cpp
+00414EB0	BSP_Geometry_HeadingAngle	mg32_heading_angle_414eb0	hand	0		ecx	st0				105	hooked	modules/math_geom/src/mg_game32.cpp
+00414F50	BSP_Geometry_ContainsPoint	mg32_rect_contains_414f50	hand	4	float	ecx	al	ecx,xmm			4329	hooked	modules/math_geom/src/mg_game32.cpp
+004155B0	BSP_Float_ClampByPointer	mg32_clamp_ptr_4155b0	hand	4	float	ecx,edx	st0	ecx,edx,xmm			2190	hooked	modules/math_geom/src/mg_game32.cpp
+00419010	BSP_Math_InterpolateClamped	mg32_interp_419010	hand	20	float,float,float,float,float	eax	st0	eax,ecx,edx			28099	hooked	modules/math_geom/src/mg_game32.cpp
+00419260	BSP_Vector2f_ReciprocalLength	mg32_v2_rcp_length_419260	hand	0		ecx	st0				83371	hooked	modules/math_geom/src/mg_game32.cpp
+004193E0	BSP_Vector3f_LengthSquared	mg32_vec3_length_sq_4193e0	hand	0		ecx	st0	eax,ecx,edx,xmm			0	hooked	modules/math_geom/src/mg_game32.cpp
+00419440	BSP_Vector3f_Length	mg32_vec3_length_419440	hand	0		ecx	st0				99506	hooked	modules/math_geom/src/mg_game32.cpp
+00419510	BSP_Vector3f_Normalize	mg32_vec3_normalize_419510	hand	0		ecx,edx	eax				5415	hooked	modules/math_geom/src/mg_game32.cpp
+00427C90	BSP_Vector3f_SubtractTo	mg32_vec3_sub_427c90	hand	8	u32,u32	ecx	eax	ecx,xmm			75	hooked	modules/math_geom/src/mg_game32.cpp
+00427D10	BSP_Aabb3_IncludePoint	mg32_aabb_include_427d10	hand	4	float	ecx	-	ecx			29221	hooked	modules/math_geom/src/mg_game32.cpp
+00427E30	BSP_Vector3f_LengthSquared_00427e30	mg32_vec3_length_sq2_427e30	hand	0		ecx	st0	eax,edx,xmm			3731	hooked	modules/math_geom/src/mg_game32.cpp
+00427EB0	BSP_EntityPose_GetWorldPositionRefreshed	mg32_pose_world_pos_427eb0	hand	0		ecx	eax	xmm			7921	hooked	modules/math_geom/src/mg_game32.cpp
+0042AC60	BSP_Math_StepTowards	mg32_step_towards_42ac60	hand	8	float,float	ecx	-	edx			20279	hooked	modules/math_geom/src/mg_game32.cpp
+0042AEB0	BSP_Vector3f_AddInPlace	mg32_vec3_add_42aeb0	hand	4	u32	ecx	-	edx,xmm			0	hooked	modules/math_geom/src/mg_game32.cpp
+0042AFF0	BSP_Transform_GetWorldMatrix	mg32_get_world_42aff0	hand	0		ecx	?				0	hooked	modules/math_geom/src/mg_game32.cpp
+0042B260	BSP_Geometry_NormalizeVectorWithFloor	mg32_normalize_floor_42b260	hand	0		ecx	-				93181	hooked	modules/math_geom/src/mg_game32.cpp
+0042B2F0	BSP_Vector3_LengthFloatThreshold	mg32_length_thr_42b2f0	hand	0		ecx	st0				14832	hooked	modules/math_geom/src/mg_game32.cpp
+0042B6E0	BSP_Matrix_PremultiplyYawThenPitch	mg32_premul_yaw_pitch_42b6e0	hand	8	float,float	ecx	-				52	hooked	modules/math_geom/src/mg_game32.cpp
+0042CF10	BSP_Geometry_AsinClamped	mg32_asin_clamped_42cf10	hand	4	float		st0				274	hooked	modules/math_geom/src/mg_game32.cpp
+0042D7E0	BSP_EntityPose_GetWorldMatrix	mg32_pose_world_42d7e0	hand	0		ecx	eax	xmm			5549	hooked	modules/math_geom/src/mg_game32.cpp
+00438AA0	BSP_Math_AddWrappedAngle	mg32_add_wrapped_438aa0	hand	8	float,float		st0	eax,ecx,edx,xmm			6955	hooked	modules/math_geom/src/mg_game32.cpp
+00439820	BSP_Vector3f_TransformProjectPoint	mg32_xform_project_439820	hand	8	float,u32	ecx,edx	eax	edx			22359	hooked	modules/math_geom/src/mg_game32.cpp
+00453F40	BSP_Vector3_ExactEquals	mg32_vec3_equals_453f40	hand	4	u32	ecx	al	ecx,xmm			0	hooked	modules/math_geom/src/mg_game32.cpp
+00467050	BSP_Matrix_SetRotationFromEuler	mg32_rot_from_euler_467050	hand	12	float,float,float	ecx	-	ecx,edx			13611	hooked	modules/math_geom/src/mg_game32.cpp
+0046FDD0	BSP_Vector3_ProjectOntoAxis	mg32_project_axis_46fdd0	hand	4	float	ecx,edx	?				0	hooked	modules/math_geom/src/mg_game32.cpp
+00475DF0	BSP_Vector4_ExactEquals	mg32_vec4_equals_475df0	hand	4	u32	ecx	al	ecx,xmm			1573	hooked	modules/math_geom/src/mg_game32.cpp
+0047C2A0	BSP_Matrix_BuildFromEulerYXZ	mg32_from_euler_yxz_47c2a0	hand	0		ecx,edx	eax				272	hooked	modules/math_geom/src/mg_game32.cpp
+00481D40	BSP_Vector3_ComponentMax	mg32_vec3_max_481d40	hand	4	float	edx	-	edx			0	hooked	modules/math_geom/src/mg_game32.cpp
+004E5D20	BSP_Color_ScaleRgbaByScalar	mg32_color_scale_4e5d20	hand	4	float	ecx	-	ecx,edx,xmm			0	hooked	modules/math_geom/src/mg_game32.cpp
+004F2FD0	BSP_Circle2f_ContainsPoint	mg32_circle_contains_4f2fd0	hand	4	float	ecx	?	ecx,edx,xmm			0	hooked	modules/math_geom/src/mg_game32.cpp
+004F3090	BSP_Rect2f_SeparationDistance	mg32_rect_separation_4f3090	hand	4	float	ecx	?				0	hooked	modules/math_geom/src/mg_game32.cpp
+004F3730	BSP_Math_SegmentCrossing2D	mg32_segment_crossing_4f3730	hand	12	float,float,u32	ecx,edx	al				22797	hooked	modules/math_geom/src/mg_game32.cpp
+004F4430	BSP_Circle2D_TangentPoints	mg32_circle_tangents_4f4430	hand	12	u32,u32,u32		-				36	hooked	modules/math_geom/src/mg_game32.cpp
+004F9B30	BSP_Vector3f_Cross	mg32_cross_4f9b30	hand	4	float	ecx,edx	eax	edx,xmm			27402	hooked	modules/math_geom/src/mg_game32.cpp
+004F9D80	BSP_Color_StaticGrey	mg32_color_grey_4f9d80	hand	0			eax	ecx,edx			0	hooked	modules/math_geom/src/mg_game32.cpp
+004FA230	BSP_Vector3f_AssignCross	mg32_assign_cross_4fa230	hand	4	u32	ecx	eax	edx,xmm			0	hooked	modules/math_geom/src/mg_game32.cpp
+004FB850	BSP_Color_ConvertFloatRgbaToArgb	mg32_color_argb_4fb850	hand	4	u32	ecx	eax	xmm			446	hooked	modules/math_geom/src/mg_game32.cpp
+00521370	BSP_Direction_ToPitchYaw	mg32_pitch_yaw_521370	hand	4	u32	ecx,edx	-				1286	hooked	modules/math_geom/src/mg_game32.cpp
+00569E40	BSP_Math_RemapLinear_00569e40	mg32_remap_569e40	hand	12	u32,float,u32	ecx,edx	?	xmm			0	hooked	modules/math_geom/src/mg_game32.cpp
+005803E0	BSP_Float3_LerpRounded	mg32_lerp3_5803e0	hand	8	float,u32	ecx,edx	eax	edx,xmm			0	hooked	modules/math_geom/src/mg_game32.cpp
+0059ADC0	BSP_Color_StaticWhite_0059adc0	mg32_color_white_59adc0	hand	0			eax	ecx,edx			0	hooked	modules/math_geom/src/mg_game32.cpp
+00605070	BSP_Math_WrapAngleInPlace_Provisional	mg32_wrap_angle_605070	hand	0		ecx	-	edx,xmm			8870	hooked	modules/math_geom/src/mg_game32.cpp
+006BC0C0	BSP_Geometry_HeadingToDirection	mg32_heading_dir_6bc0c0	hand	4	float	ecx	eax	edx			117	hooked	modules/math_geom/src/mg_game32.cpp
+006E47A0	BSP_Matrix_GetAngleVector	mg32_angle_vector_6e47a0	hand	0		edx	-				0	hooked	modules/math_geom/src/mg_game32.cpp
+00709AC0	BSP_Vector3f_Sub_00709ac0	mg32_vec3_sub2_709ac0	hand	4	u32	ecx,edx	?	ecx,edx,xmm			0	hooked	modules/math_geom/src/mg_game32.cpp
+00722B20	BSP_Vector3f_MinMax	mg32_minmax_722b20	hand	8	float,float	ecx,edx	-	eax,ecx,edx			6379	hooked	modules/math_geom/src/mg_game32.cpp
+00722C20	BSP_Vector3f_AccumulateAbsScaled	mg32_accum_abs_722c20	hand	16	float,float,float,float	ecx	-	ecx			15	hooked	modules/math_geom/src/mg_game32.cpp
+007B8F20	BSP_Aabb_Center	mg32_aabb_center_7b8f20	hand	4	u32	ecx	eax	ecx,edx,xmm			0	hooked	modules/math_geom/src/mg_game32.cpp
+007BA2E0	BSP_Math_HeadingToDirectionXZ	mg32_heading_dir_xz_7ba2e0	hand	4	float	ecx	-	edx			0	hooked	modules/math_geom/src/mg_game32.cpp
+007BB620	BSP_Matrix_GetMaximumBasisLengthSquared	mg32_max_basis_len2_7bb620	hand	0		ecx	-	eax,ecx,edx			0	hooked	modules/math_geom/src/mg_game32.cpp
+007C1180	BSP_Sphere_TransformAffine	mg32_sphere_xform_7c1180	hand	8	u32,float	ecx	eax				122221	hooked	modules/math_geom/src/mg_game32.cpp
+0085BF90	BSP_Aabb_PointDistanceSquared	mg32_aabb_dist2_85bf90	hand	4	float	ecx,edx	-	eax,ecx,edx			15	hooked	modules/math_geom/src/mg_game32.cpp
+0085D020	BSP_Geometry_SegmentIntersectTriangle	mg32_seg_tri_85d020	hand	16	float,float,float,u32	ecx,edx	al	edx			8362	hooked	modules/math_geom/src/mg_game32.cpp
+0085D3D0	BSP_Matrix_OrthonormalizeFromRowX	mg32_ortho_from_x_85d3d0	hand	0		ecx	-				1847	hooked	modules/math_geom/src/mg_game32.cpp
+0085DAD0	BSP_Matrix_OrthonormalizeFromRowYThenZ	mg32_ortho_from_yz_85dad0	hand	0		ecx	-				117	hooked	modules/math_geom/src/mg_game32.cpp
+0085DC80	BSP_Matrix_OrthonormalizeBasisRows	mg32_ortho_basis_85dc80	hand	0		ecx	-				809	hooked	modules/math_geom/src/mg_game32.cpp
+0093EFC0	BSP_Matrix44_NotEqual	mg32_m4_not_equal_93efc0	hand	4	u32	ecx	al	ecx,xmm			0	hooked	modules/math_geom/src/mg_game32.cpp
+00952340	BSP_Vector3f_RotateAboutPoint	mg32_rotate_about_point_952340	hand	12	u32,u32,float	ecx,edx	-				152	hooked	modules/math_geom/src/mg_game32.cpp
+00952950	matrix_scale_00952950	mg32_m4_scale_952950	hand	12	float,float,float	ecx	?	edx			0	hooked	modules/math_geom/src/mg_game32.cpp
+009FF3A0	BSP_Math_MinFloatToInt	mg32_min_float_int_9ff3a0	hand	4	float	ecx	eax	edx			0	hooked	modules/math_geom/src/mg_game32.cpp
+00ADEB40	BSP_Vector3f_TripleProduct	mg32_triple_adeb40	hand	36	float,float,float,unused,unused,unused,unused,unused,unused		st0	xmm			0	hooked	modules/math_geom/src/mg_game32.cpp
+00B0D720	BSP_Vector3f_TransformProjective	mg32_xform_projective_b0d720	hand	0		ecx,edx	?	edx			0	hooked	modules/math_geom/src/mg_game32.cpp
+00B4CEA0	BSP_GaussianDistribution	mg32_gaussian_b4cea0	hand	12	float,float,float		st0				139	hooked	modules/math_geom/src/mg_game32.cpp
+00B50020	BSP_vector4_add_00b50020	mg32_vec4_add_b50020	hand	8	u32,u32	ecx	?	ecx,xmm			0	hooked	modules/math_geom/src/mg_game32.cpp
+00B62A10	BSP_Matrix_OrthoOffCenterLH	mg32_ortho_lh_b62a10	hand	24	float,float,float,float,float,float	ecx	eax	ecx,edx			77	hooked	modules/math_geom/src/mg_game32.cpp
+00B62F20	BSP_Matrix_OrthonormalizeRows	mg32_ortho_rows_b62f20	hand	0		ecx	?				0	hooked	modules/math_geom/src/mg_game32.cpp
+00B63B30	BSP_Matrix_InvertOrthogonalScaledAffine	mg32_invert_ortho_scaled_b63b30	hand	0		ecx,edx	eax	edx			7956	hooked	modules/math_geom/src/mg_game32.cpp
+00B64640	BSP_Matrix_BuildRotationX	mg32_rot_x_b64640	hand	0		ecx,edx	eax	ecx,edx			52	hooked	modules/math_geom/src/mg_game32.cpp
+00B646E0	BSP_Matrix_BuildRotationY	mg32_rot_y_b646e0	hand	0		ecx,edx	eax	ecx,edx			1890	hooked	modules/math_geom/src/mg_game32.cpp
+00B64780	BSP_Matrix_BuildRotationZ	mg32_rot_z_b64780	hand	0		ecx,edx	eax	ecx,edx			33200	hooked	modules/math_geom/src/mg_game32.cpp
+00B6D4D0	BSP_Matrix_ComposeAffine	mg32_compose_affine_b6d4d0	hand	4	u32	ecx,edx	-	ecx,edx			0	hooked	modules/math_geom/src/mg_game32.cpp
+00B6D630	BSP_matrix_add_00b6d630	mg32_m4_add_b6d630	hand	8	u32,u32	ecx	eax	ecx,xmm			0	hooked	modules/math_geom/src/mg_game32.cpp
+00B6DA30	BSP_Transform_InvalidateValidDescendants	mg32_invalidate_desc_b6da30	hand	0		ecx	-	edx,xmm			0	hooked	modules/math_geom/src/mg_game32.cpp
+00B6DAE0	BSP_Transform_SetWorldPosition	mg32_set_world_pos_b6dae0	hand	?	u32	ecx	-	ecx,xmm	naked		0	hooked	modules/math_geom/src/mg_game32.cpp
+00B6DB10	BSP_Transform_SetLocalMatrix	mg32_set_local_b6db10	hand	4	u32	ecx	-				64436	hooked	modules/math_geom/src/mg_game32.cpp
+00B6DB70	BSP_Transform_RefreshWorldMatrix	mg32_refresh_world_b6db70	hand	0		ecx	-				117037	hooked	modules/math_geom/src/mg_game32.cpp
+00B6DBC0	BSP_Transform_InvalidateBoundsAndNotifyGroup	mg32_invalidate_bounds_b6dbc0	hand	0		ecx	?	xmm	naked		0	hooked	modules/math_geom/src/mg_game32.cpp
+00B6DBE0	BSP_Transform_NotifyWorldChanged	mg32_notify_world_b6dbe0	hand	0		ecx	?	xmm	naked		0	hooked	modules/math_geom/src/mg_game32.cpp
+00B6E7E0	BSP_Transform_DeriveLocalFromWorld	mg32_derive_local_b6e7e0	hand	0		ecx	-				0	hooked	modules/math_geom/src/mg_game32.cpp
+00B6E870	BSP_Transform_SetWorldMatrix	mg32_set_world_b6e870	hand	4	u32	ecx	-				91636	hooked	modules/math_geom/src/mg_game32.cpp
+00BA2C20	BSP_RandomState_NextU32	mg32_rng_next_ba2c20	hand	0		ecx	eax	xmm			102853	hooked	modules/math_geom/src/mg_game32.cpp
+00BD2E60	BSP_RandomState_UniformFloatRange	mg32_rng_uniform_bd2e60	hand	8	float,float	ecx	-	xmm			0	hooked	modules/math_geom/src/mg_game32.cpp
+00BD2ED0	BSP_RandomThreads_GetState	mg32_rng_get_state_bd2ed0	hand	0		ecx	eax	xmm			101485	hooked	modules/math_geom/src/mg_game32.cpp
+00BD2F10	BSP_Random_UniformFloatRange	mg32_rng_uniform_tls_bd2f10	hand	8	float,float		st0	xmm			16605	hooked	modules/math_geom/src/mg_game32.cpp
+00BD2FE0	BSP_RandomThreads_RegisterCurrent	mg32_rng_register_bd2fe0	hand	0			-	xmm			0	hooked	modules/math_geom/src/mg_game32.cpp
+00BF0D20	BSP_RandomState_Refill	mg32_rng_refill_bf0d20	hand	0		ecx	-	ecx,xmm			0	hooked	modules/math_geom/src/mg_game32.cpp
+00BF0DF0	BSP_RandomState_NormalFloat_00bf0df0	mg32_rng_normal_bf0df0	hand	8	float,float	ecx	st0				649	hooked	modules/math_geom/src/mg_game32.cpp

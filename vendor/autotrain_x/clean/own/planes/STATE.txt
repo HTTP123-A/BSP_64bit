@@ -1,0 +1,19 @@
+STATE of the lane "planes" (branch planes, worktree MOD\agents\sub\planes64)
+Handed over: 7f4e905, then the commit "return the place they work out". 398 functions, 382 on, 16 off (tests/writer/planes_edges.h bends the made-up world for single functions).
+Test: from clean "bash tests/planes/linux.sh > obj/lin.txt", then "python tests/planes/switches.py" writes switches.tsv from the result. MSVC only for changed files.
+The 16 that are off (6C58A0 and 6CA5D0 only because coverage_.py now counts fewer sides; 6C0D20 is on again for the same reason):
+  7C71E0 attachToSite: NOT EQUAL in 17 of 900 cases since the test reaches more of it: setWire gets another length (exe 8, ours 27). Cause not found yet: look at the place that kFromTouchdown is asked with.
+  7D8020 updateSpeed: at speed 0 ours gives 0, the game divides by 0 (on purpose, row in changes/planes.tsv).
+  Sides that look unreachable, not proved: 7D92B0, 6C6540, 6C4B30, 6C7210, 6CD350, 6FC720, 6FC810.
+  Sides not tested: 6C23D0 (object deleted), 6CE910 (list grows), 6CF730 + 6CFE90 (distance 0), 6D2FC0 (text without letters: ours gives our own empty text).
+Not done: a run in the game, the Windows locks (the test has none that do anything).
+Generated drafts (agent af9c96b5165f266d8), not read yet: MOD\agents\sub\autocpp_ships\clean\own\auto_planes, report ..\obj\auto\planes_report.txt - the counts in that report are NOT VALID
+  (aaa7830f9b88e89b1: its judge compared whole numbers and pointers with a float tolerance). Take nothing from there before the repaired judge has run.
+Our own test compares whole numbers and pointers exactly: it has reported 0 against 1, 1 against 2 and 0 against a pointer as different. Its gap: two different pointers outside the made-up world are both
+  called "elsewhere" and count as equal.
+Next, in this order:
+ 1 air base: 6D3C10 + 6D5220 (an airfield reads its properties), 7580xx 7584B0, 844CE0-848410
+ 2 planes: 7CD5E0, 7D0820, 7D0B80, 7D3E60, 7D5D20, 7D7EA0, 7D7FF0, 7EABC0, 7EB380, 7EC5A0, 7E2A20 (tuning: a table of names)
+ 3 squadron: 7F1FE0 7F4BA0 7F0B30 7F0F80 7F1DE0 7F1E70 7F2C60, 84D810-84DDA0, 954650, 9F8690, 9F89F0, classes 74E0F0 8091D0 84C920 951AA0 9536B0 95F1C0
+ 4 cameras and HUD of planes 42A7E0-42F760 431480 43A290 519520 604000-60DFFF 65853x 65CA50 662210 666DC0; 4A7B50-4A9960 4BFED0 4F0AD0 805490 8EABB0-8EAC80; scoring 90C8E0-90F6C0; tasks 99xxxx 9Bxxxx 9CFxxx (9CF710 take-off, 9B3EB0 landing); 85D770-85E4D0
+Left out: 7C2680 7C2880 7CCA50 7D1360 7C95A0 6D44F0 (online), 7C0D90 (code of the mod itself), 6C2400 (debug), 6D1C20 6D3110 6D3B10 6D4370 6D1B60 6D2E30 6CFA80 (constructors, library).

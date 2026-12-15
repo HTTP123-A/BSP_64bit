@@ -1,0 +1,279 @@
+// plane_step.cpp - one step of the simulation for a plane, 25 times a second: the pilot's input, flight or rolling, what it runs into, what others must know.
+#include "air_base.h"
+
+namespace game::planes {
+namespace {
+constexpr s32 kSinglePlayer = 0, kGuest = 2;                                 // theGame()->sessionMode; 1 = host
+constexpr s32 kLevelBomber = 0x10, kFlyingBoat = 0x16, kWeapon = 0x20, kOrdnanceRack = 0x25, kTorpedoRack = 0x2B, kRocketRack = 0x2C, kAnyLoad = 0x2A;            // ? the last four
+enum Cause : u8 { kPowerLost = 1, kExplosion = 2 };                          // of C01: the plane dies in this step
+enum Hit : s32 { kNothing = 0, kLand = 1, kWater = 2, kShipHit = 4 };        // ? answers of sweep
+struct StepParts {                                                           // fields only this file needs
+    Plane* p;
+    float& unknown914() const { return at<float>(p, 0x914); }                // ? counts down
+    Vec3& placeBefore() const { return at<Vec3>(p, 0x918); }
+    Vec3& velocity() const { return at<Vec3>(p, 0x648); }
+    Vec3& acceleration() const { return at<Vec3>(p, 0x654); }
+    Vec3& velocityBefore() const { return at<Vec3>(p, 0x6BC); }
+    float& height() const { return at<float>(p, 0x9B4); }                    // above the ground the computer pilots see
+    float& heightGained() const { return at<float>(p, 0x9B8); }              // in this step
+    float& dragOfLoad() const { return at<float>(p, 0xB48); }
+    signed char& cause() const { return at<signed char>(p, 0xC01); }
+    s32& roundsToRelease() const { return at<s32>(p, 0xC20); }
+    u8& hasReleased() const { return at<u8>(p, 0xC25); }
+    float& releaseSeconds() const { return at<float>(p, 0xC28); }            // until the next round goes
+    Ref<void>& repairZone() const { return at<Ref<void>>(p, 0xC30); }
+    float& turboLeft() const { return at<float>(p, 0xE84); }                 // 0 .. 1
+    u8& turboIsEmpty() const { return at<u8>(p, 0xE88); }
+    bool isShadow() const { return at<u8>(p, 0x9E0) != 0; }                  // ? another machine decides
+    bool isMissile() const { return p->unknown520 != 0; }                    // ? the base class moves it alone
+    float classNumber(u32 offset) const { return at<float>(p->cls.get(), offset); }
+};
+s32 sessionMode() { return theGame()->sessionMode; }
+
+// ---- wrecks
+void sinkWreck(const StepParts& s) {                                         // in the water: the wreck brakes, parts that went down disappear
+    Plane* p = s.p;
+    if (!p->dead || !(placeOf(p).y < 15.0f)) return;
+    if (!p->flight.fallsDown) {
+        const Pose pose = worldPose(p).pose();
+        const auto& points = at<Vector<Vec3>>(p->cls.get(), 0x5B8);
+        if (std::any_of(points.begin(), points.end(), [&](Vec3 one) { return pose.toWorld(one).y < -1.0f; })) call(calls::kTearDown, &p->flight, {0});
+    }
+    for (s32 i = 0; i < p->rackCount; ++i)
+        for (Unit *part = firstPartOf(p->racks[i].get()), *next; part; part = next) {
+            next = nextPartOf(part);
+            if (placeOf(part).y < 0.0f) kill(part, 1);
+        }
+}
+void repairOnWater(const StepParts& s) {                                     // a flying boat that comes into a repair zone
+    Plane* p = s.p;
+    if (p->cls->hookOrWheels != 0.0f || p->state != kUnderPlayer) return;
+    const Vec3 place = placeOf(p);
+    const bool wasInside = static_cast<bool>(s.repairZone());
+    setRef(s.repairZone(), callRegisters<void*>(calls::kZoneAt, p, p->side, {&place}));
+    if (wasInside || !s.repairZone()) return;
+    callVirtual(p, 110);                                                     // all damage is repaired
+    call(calls::kReloadRacks, p);
+}
+float sizeOfModel(const Plane* p) {                                          // radius of the ball around it
+    const auto at160 = [p] { const void* model = at<Ref<void>>(p, 0x360).get(); return model ? at<Ref<void>>(model, 0x160).get() : nullptr; };
+    const void* shape = at160();
+    const void* body = shape ? at<Ref<void>>(shape, 0xC).get() : nullptr;
+    return body ? at<float>(callVirtual<void*>(body, 18), 0xC) : 30.0f;
+}
+void checkGround(const StepParts& s) {
+    Plane* p = s.p;
+    if (isSteeredFromElsewhere(p)) return;
+    const Vec3 place = placeOf(p);
+    if (place.y < -sizeOfModel(p)) { kill(p, 1); return; }                   // below the sea
+    if (!p->isFlying() || !(s.height() < 30.0f)) return;
+    const float flat[2] = {place.x, place.z};
+    const auto& lands = at<ai::UnitChain>(at<Ref<void>>(theGame(), 0x19CC).get(), 0x348);
+    for (const ai::UnitNode* n = lands.last.get(); n; n = n->previous.get())
+        if (place.y < callFloat(calls::kHeightOfLand, n->unit.get(), {flat})) { s.cause() = kExplosion; return; }
+}
+void weighLoad(const StepParts& s) {                                         // what hangs outside slows the plane down
+    const Plane* p = s.p;
+    s.dragOfLoad() = 1.0f;
+    for (s32 i = 0; i < p->rackCount; ++i) {
+        const Unit* load = callVirtual<const Unit*>(p->racks[i].get(), 134, {kAnyLoad});
+        if (!load) continue;
+        const bool isLarge = isKind(p, kLevelBomber) || isKind(p, kFlyingBoat);
+        s.dragOfLoad() = tuningNumber(isLarge ? 0x344 : isKind(load, kTorpedoRack) ? 0x33C : isKind(load, kRocketRack) ? 0x340 : 0x338);
+        return;
+    }
+}
+
+// ---- what has been decided since the last step
+void fillRacks(const StepParts& s, float seconds) {                          // at a guest: after another loadout was chosen
+    Plane* p = s.p;
+    if (!p->wasReEquipped || !(seconds > 0.0f) || !p->cls) return;
+    p->wasReEquipped = 0;
+    if (static_cast<s32>(p->loadout) <= 0) return;
+    struct Load { u32 unknown00; s32 weapon, rounds; };
+    struct Node { u32 unknown00; Ref<Node> next; Ref<Load> load; };
+    struct Loadout { u32 unknown00; Ref<Node> first; };
+    for (const Node* n = call<const Loadout*>(calls::kLoadoutOf, p->cls.get(), {p->loadout})->first.get(); n; n = n->next.get()) {
+        if (n->load->rounds <= 1) continue;                                  // one hangs there already
+        for (Unit* part = firstPartOf(p); part; part = nextPartOf(part))
+            if (isKind(part, kOrdnanceRack) && at<s32>(at<Ref<void>>(part, 0x3F4).get(), 0x6C) == n->load->weapon) callVirtual(part, 111, {n->load->rounds - 1});
+    }
+}
+void endLandingFlag(Plane* p) {
+    if (!p->isLanding) return;
+    if (p->state == kFlying || p->state == kUnderPlayer) p->isLanding = 0;
+    else if (p->state == kTakingOffOrLanding && p->index != 0 && p->squadron && !p->squadron->isLanding) call(calls::kEndLandingMode, p);
+}
+void leaveHangar(const StepParts& s) {
+    Plane* p = s.p;
+    if (!p->isInHangar) return;
+    const AirBase* base = p->site ? p->site->base.get() : nullptr;
+    Message m(0xC7, calls::kLeaveHangarTable);
+    m.words[0] = at<u16>(base->owner.get(), 0x174);
+    route(p, m, kOthers);
+    p->isInHangar = 0;
+}
+void dieOfCause(const StepParts& s) {
+    if (s.cause() <= 0) return;
+    const OwnedString cause(s.cause() == kPowerLost ? "powerlost" : "explosion");
+    callVirtual(s.p, 101, {&cause, 0});
+    s.cause() = 0;
+}
+
+// ---- the plane moves
+void measureHeight(const StepParts& s) {
+    const Plane* p = s.p;
+    if (!p->squadron) return;
+    const void* ground = at<Ref<void>>(p->squadron.get(), 0x34C).get();
+    const Vec3 now = placeOf(p), before = now - velocityOf(p);
+    s.height() = now.y - callFloat(calls::kGroundForPilots, ground, {now.x, now.z});
+    s.heightGained() = s.height() - (before.y - callFloat(calls::kGroundForPilots, ground, {before.x, before.z}));
+}
+void fireGuns(const StepParts& s) {
+    Plane* p = s.p;
+    const u32 fires = p->kept.fires;
+    callVirtual(p, 127, {fires});
+    at<u8>(p, 0xC35) = static_cast<u8>(fires);
+    auto& places = at<Array<Ref<u8>>>(p->cls.get(), 0x94);                   // of weapons, from the class
+    for (Unit* part = firstPartOf(p); part; part = nextPartOf(part)) {
+        if (!isKind(part, kWeapon)) continue;
+        const s32 number = at<s32>(part, 0x38C);
+        if (number >= places.count) call(calls::kEnlargeList, &places, {number + 1});
+        if (places[number].get()[0xC] != 0) callVirtual(part, 122, {fires});  // ? a gun that fires forward
+    }
+}
+void releaseRounds(const StepParts& s, float seconds) {                      // bombs one after the other
+    const Plane* p = s.p;
+    if (sessionMode() == kGuest || s.isShadow() || p->hidesHits || p->dead || !isOutside(p->state)) return;
+    s.releaseSeconds() -= seconds;
+    if (!(s.releaseSeconds() < 0.0f)) return;
+    if (s.roundsToRelease() > 0) {
+        --s.roundsToRelease();
+        call(calls::kReleaseNext, p);
+        s.releaseSeconds() = callFloat(calls::kRandom, 1, {0.9f, 1.1f}) * s.classNumber(0x1F4);
+    } else if (s.hasReleased() && s.releaseSeconds() < -1.2f) {              // the doors stay open as long as a rack still works
+        s.releaseSeconds() = -0.5f;
+        for (s32 i = 0; i < p->rackCount; ++i) if (callVirtual<bool>(p->racks[i].get(), 127)) return;
+        s.hasReleased() = 0;
+        at<float>(p, 0xC2C) = 0.0f;
+    }
+}
+float turboBonus(const Plane* p) {
+    const void* modifiers = global<u8>(calls::kHasModifiers) ? global<Ref<void>>(calls::kModifiers).get() : nullptr;
+    constexpr s32 kTurboRecharge = 9;                                        // ?
+    return modifiers && at<u32>(modifiers, 0xF4) != 0 ? callFloat(calls::kModifierFor, modifiers, {kTurboRecharge, p}) : 1.0f;
+}
+void stepTurbo(const StepParts& s, float seconds) {
+    const Plane* p = s.p;
+    const float lasts = s.classNumber(0x5FC);
+    if (!(lasts > 0.0f)) return;
+    float& left = s.turboLeft();
+    if (p->kept.brakes) {                                                    // ? the key for the turbo
+        left -= seconds / lasts;
+        if (left <= 0.0f) { left = 0.0f; s.turboIsEmpty() = 1; }
+    } else if (!isKind(p, kKamikaze) || p->isCommitted) left = std::min(left + seconds / s.classNumber(0x600) * turboBonus(p), 1.0f);
+}
+void move(const StepParts& s, float seconds) {
+    Plane* p = s.p;
+    if (p->isFlying()) {
+        if (!s.isShadow()) p->stateSeconds += seconds;
+        call(calls::kFlyStep, p, {seconds});
+    } else if (p->state == kTakingOffOrLanding || p->state == kBraking) call(calls::kRollStep, p, {seconds});
+    else if (p->state == kUnderPlayer) call(calls::kSwimStep, p, {seconds});
+    else return;
+    call(calls::kSquareToFront, &p->pose);
+}
+void stepBody(const StepParts& s, float seconds) {
+    Plane* p = s.p;
+    measureHeight(s);
+    call(calls::kKeepInput, p);
+    fireGuns(s);
+    releaseRounds(s, seconds);
+    stepTurbo(s, seconds);
+    move(s, seconds);
+    if (!s.isShadow() && !p->removed && p->state != kStowed && p->state != kInside) call(calls::kStepEffects, &p->engines, {seconds});
+}
+void measureMotion(const StepParts& s, float seconds) {                      // from the places, not from the flight model
+    if (!(seconds > 0.0f)) return;
+    const float perSecond = 1.0f / seconds;
+    s.velocityBefore() = s.velocity();
+    s.velocity() = (placeOf(s.p) - s.placeBefore()) * perSecond;
+    s.acceleration() = (s.velocity() - s.velocityBefore()) * perSecond;
+}
+
+// ---- collisions
+void forgetLead(Plane* p) {                                                  // ? the target of the guns, and the scripts are told
+    if (Ref<void>& target = at<Ref<void>>(p, 0x2C4)) { unwatch(target.get(), &at<u8>(p, 0x2B0)); target.address = 0; }
+    at<u16>(p, 0x2C8) = 0;
+    at<s32>(p, 0x2D8) = -1;
+    const Guard guard(at<Ref<void>>(call<void*>(calls::kScriptLock, 0), 4).get());
+    const OwnedString name("Collided");
+    u32 room[8];
+    call(calls::kSetLuaTruth, call<void*>(calls::kLuaTableOf, p, {room}), {&name, 1});
+    call(calls::kEndLuaTable, room);
+}
+void collide(const StepParts& s, float seconds) {
+    Plane* p = s.p;
+    if (sessionMode() > 1 || !p->inWorld || !call<bool>(calls::kIsDown, p) || !(seconds > 0.0f) || s.isMissile()) return;
+    if (!p->dead && at<s32>(at<Ref<void>>(theGame(), 0x5FC).get(), 0x908) == p->side) return;            // ? the side that cannot lose planes
+    Vec3 velocity = p->flight.velocity;
+    const s32 hit = call<s32>(calls::kSweep, p, {1, 0, &velocity, seconds});
+    if (!call<bool>(calls::kIsAliveAndSeen, p)) forgetLead(p);
+    if (hit == kNothing || (s.isShadow() && (hit == kLand || hit == kShipHit))) return;
+    if (hit != kWater || !p->flight.fallsDown) {
+        u32 room[16];
+        const Vec3 place = placeOf(p);
+        call(calls::kRouteMessage, p, {call<void*>(calls::kHitMessage, room, {hit, place.x, place.y, place.z, &velocity}), kOthers, 0});
+    }
+    call(calls::kScoreHit, at<Ref<void>>(theGame(), 0x21A0).get(), {p, hit});
+    if (hit == kLand) at<u8>(p, 0xC41) = 1;
+}
+void placePhysicsBody(const Plane* p) {
+    void* body = at<Ref<void>>(p, 0x804).get();
+    if (!body) return;
+    u32 room[16];
+    call(calls::kMakePhysicsPose, room, {&worldPose(p)});
+    call(calls::kSetPhysicsPose, body, {room});
+}
+
+void fixedStep(u8* part, float seconds) {                                    // part = the second base of the object
+    Plane* p = reinterpret_cast<Plane*>(part - 0x310);
+    const StepParts s{p};
+    if (s.unknown914() >= 0.0f) s.unknown914() -= seconds;
+    call(calls::kStepAsUnit, part, {seconds});
+    p->launchDelay -= seconds;
+    if (!s.isMissile()) {
+        if (sessionMode() == kSinglePlayer) call(calls::kStepWanderer, &p->drift, {seconds});
+        sinkWreck(s);
+        if (sessionMode() != kGuest) { repairOnWater(s); checkGround(s); }
+        weighLoad(s);
+    }
+    if (sessionMode() == kGuest) fillRacks(s, seconds);
+    else {
+        if (!isOutside(p->state) && p->dead) s.cause() = kExplosion;
+        endLandingFlag(p);
+    }
+    if (!s.isShadow() && !s.isMissile()) {
+        leaveHangar(s);
+        if (const float pace = at<float>(p, 0x340); pace > 0.0f) seconds *= pace;
+        dieOfCause(s);
+    }
+    callVirtual(p, 119, {seconds});
+    if (!p->removed) {
+        call(calls::kUseCommand, p);
+        if (!s.isMissile()) stepBody(s, seconds);
+        measureMotion(s, seconds);
+        call(calls::kForgetPose, p);
+        call(calls::kUpdateAngles, p, {seconds});
+        collide(s, seconds);
+    }
+    call(calls::kPublishStep, p);
+    placePhysicsBody(p);
+}
+
+x32::Rep rows[] = {
+    {0x7CE040, "planes_fixed", "fixedStep", GAME_MEMBER(fixedStep)},
+};
+const bool installed = game::install(rows);
+}  // namespace
+}  // namespace game::planes

@@ -1,0 +1,31 @@
+// by hand: fix_scene, 15.12.2026; the judge: proven
+#include "hae6840_calls.h"
+
+namespace game::hae6840 {
+namespace {
+// AE6840
+FoliageTypeRecord* FoliageTypeRecord_Assign(FoliageTypeRecord* self, Object_3* object) {
+    self->field_0 = object->field_0;
+    self->field_4 = object->field_4;
+    auto* string = &object->field_C;
+    auto* string2 = &self->field_C;
+    self->field_8 = object->field_8;
+    string2->assign(*string);
+    auto* string3 = &object->field_14;
+    auto* string4 = &self->field_14;
+    string4->assign(*string3);
+    auto* string5 = &object->field_1C;
+    auto* string6 = &self->field_1C;
+    string6->assign(*string5);
+    self->field_24 = object->field_24;
+    self->field_28 = object->field_28;
+    self->field_2C = object->field_2C;
+    return self;
+}
+
+x32::Rep rows[] = {
+    {0xAE6840, "auto_scene", "FoliageTypeRecord_Assign", GAME_MEMBER(FoliageTypeRecord_Assign)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

@@ -1,0 +1,1155 @@
+// xmenu531fc0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xmenu531fc0e_calls.h"
+#include "../auto/plain_support.h"
+
+namespace game::xmenu531fc0e {
+namespace {
+// 531FC0
+Object_1* function_531FC0(s32 arg1, s32 arg2, s32 arg3) {
+    auto* allocate2 = as<Object_1>(allocate(80u));
+    if (allocate2) allocate2->field_0 = arg1;
+    auto* p = &allocate2->field_4;
+    if (p) *p = arg2;
+    auto* menuPromptRecord = &allocate2->field_8;
+    if (menuPromptRecord) exe::MenuPromptRecord_CopyConstruct(menuPromptRecord, arg3);
+    return allocate2;
+}
+
+// 532360
+// to be polished: plain form, because: address of the frame
+void enter_532360(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    x32::Xmm &x0 = c.x[0];
+    const Fpu fpu{c};
+    bool carry = false, zero = false, less = false;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
+    u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
+    u32 &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C), &word30 = memory<u32>(entry - 0x30);
+    u32 &word34 = memory<u32>(entry - 0x34), &word38 = memory<u32>(entry - 0x38), &word3C = memory<u32>(entry - 0x3C), &word40 = memory<u32>(entry - 0x40);
+    u32 &word44 = memory<u32>(entry - 0x44), &word48 = memory<u32>(entry - 0x48), &word4C = memory<u32>(entry - 0x4C);
+    goto at532360;
+at530A60:
+    x0 = {};
+    fpu.push(memory<double>(0xCEC380u));
+    word10 = esi;
+    esi = ecx;
+    { const u8 left = memory<u8>(esi + 0x25D), right = 0, result = u8(left - right); zero = result == 0; }
+    eax = 1;
+    wordC = x0.u[0];
+    word8 = eax;
+    if (zero) goto at530AAC;
+    ecx = memory<u32>(esi + 0x28);
+    fpu.push(memory<float>(ecx + 0x114));
+    fpu[0] = fpu.div(fpu[0], fpu[1]);
+    part<float>(word8, 0) = float(fpu.pop());
+    fpu.push(part<float>(word8, 0));
+    fpu[0] = fpu.add(fpu[0], memory<double>(0xD7A258u));
+    word8 = 2;
+    part<float>(wordC, 0) = float(fpu.pop());
+at530AAC:
+    if (memory<u8>(esi + 0x25F) == 0) goto at530AD4;
+    edx = memory<u32>(esi + 0x30);
+    fpu.push(memory<float>(edx + 0x114));
+    word8 += eax;
+    fpu[0] = fpu.div(fpu[0], fpu[1]);
+    part<float>(word4, 0) = float(fpu.pop());
+    fpu.push(part<float>(word4, 0));
+    fpu[0] = fpu.add(fpu[0], part<float>(wordC, 0));
+    part<float>(wordC, 0) = float(fpu.pop());
+at530AD4:
+    if (memory<u8>(esi + 0x260) == 0) goto at530AFC;
+    ecx = memory<u32>(esi + 0x34);
+    fpu.push(memory<float>(ecx + 0x114));
+    word8 += eax;
+    fpu[0] = fpu.div(fpu[0], fpu[1]);
+    part<float>(word4, 0) = float(fpu.pop());
+    fpu.push(part<float>(word4, 0));
+    fpu[0] = fpu.add(fpu[0], part<float>(wordC, 0));
+    part<float>(wordC, 0) = float(fpu.pop());
+at530AFC:
+    if (memory<u8>(esi + 0x25E) == 0) goto at530B24;
+    edx = memory<u32>(esi + 0x2C);
+    fpu[0] = fpu.div(memory<float>(edx + 0x114), fpu[0]);
+    word8 += eax;
+    part<float>(word4, 0) = float(fpu.pop());
+    fpu.push(part<float>(word4, 0));
+    fpu[0] = fpu.add(fpu[0], part<float>(wordC, 0));
+    part<float>(wordC, 0) = float(fpu.pop());
+    goto at530B26;
+at530B24:
+     fpu.drop();
+at530B26:
+    ecx = memory<u32>(esi + 0x38);
+    enter(c, entry - 0x10, 0xAA6740u, 0x530B2Eu);  // GuiWidget_GetSize
+    fpu.push(memory<float>(eax));
+    { const u8 left = memory<u8>(esi + 0x25D), right = 0, result = u8(left - right); zero = result == 0; }
+    fpu[0] = fpu.sub(fpu[0], part<float>(wordC, 0));
+    fpu[0] = fpu.div(fpu[0], part<s32>(word8, 0));
+    part<float>(wordC, 0) = float(fpu.pop());
+    fpu.push(part<float>(wordC, 0));
+    part<float>(word8, 0) = float(fpu[0]);
+    if (zero) goto at530B80;
+    word14 = ecx;
+    ecx = memory<u32>(esi + 0x28);
+    part<float>(word14, 0) = float(fpu.pop());
+    enter(c, entry - 0x14, 0xAA78D0u, 0x530B59u);  // GuiWidget_SetLocalX
+    eax = memory<u32>(esi + 0x28);
+    fpu.push(memory<float>(eax + 0x114));
+    fpu[0] = fpu.div(fpu[0], memory<double>(0xCEC380u));
+    part<float>(word4, 0) = float(fpu.pop());
+    fpu.push(part<float>(word4, 0));
+    fpu.push(part<float>(wordC, 0));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.add(fpu[2], fpu[0]); fpu.drop();
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    part<float>(word8, 0) = float(fpu.pop());
+    goto at530B82;
+at530B80:
+     fpu.drop();
+at530B82:
+    if (memory<u8>(esi + 0x25F) == 0) goto at530BBE;
+    fpu.push(part<float>(word8, 0));
+    word14 = ecx;
+    ecx = memory<u32>(esi + 0x30);
+    part<float>(word14, 0) = float(fpu.pop());
+    enter(c, entry - 0x14, 0xAA78D0u, 0x530B9Bu);  // GuiWidget_SetLocalX
+    ecx = memory<u32>(esi + 0x30);
+    fpu.push(memory<float>(ecx + 0x114));
+    fpu[0] = fpu.div(fpu[0], memory<double>(0xCEC380u));
+    part<float>(word4, 0) = float(fpu.pop());
+    fpu.push(part<float>(word4, 0));
+    fpu[0] = fpu.add(fpu[0], part<float>(wordC, 0));
+    fpu[0] = fpu.add(fpu[0], part<float>(word8, 0));
+    part<float>(word8, 0) = float(fpu.pop());
+at530BBE:
+    if (memory<u8>(esi + 0x260) == 0) goto at530BFA;
+    fpu.push(part<float>(word8, 0));
+    word14 = ecx;
+    ecx = memory<u32>(esi + 0x34);
+    part<float>(word14, 0) = float(fpu.pop());
+    enter(c, entry - 0x14, 0xAA78D0u, 0x530BD7u);  // GuiWidget_SetLocalX
+    edx = memory<u32>(esi + 0x34);
+    fpu.push(memory<float>(edx + 0x114));
+    fpu[0] = fpu.div(fpu[0], memory<double>(0xCEC380u));
+    part<float>(word4, 0) = float(fpu.pop());
+    fpu.push(part<float>(word4, 0));
+    fpu[0] = fpu.add(fpu[0], part<float>(wordC, 0));
+    fpu[0] = fpu.add(fpu[0], part<float>(word8, 0));
+    part<float>(word8, 0) = float(fpu.pop());
+at530BFA:
+    if (memory<u8>(esi + 0x25E) == 0) goto at530C13;
+    fpu.push(part<float>(word8, 0));
+    word14 = ecx;
+    ecx = memory<u32>(esi + 0x2C);
+    part<float>(word14, 0) = float(fpu.pop());
+    enter(c, entry - 0x14, 0xAA78D0u, 0x530C13u);  // GuiWidget_SetLocalX
+at530C13:
+    esi = word10;
+    c.esp = entry + 4; return;
+at532360:
+    word14 = ebx;
+    word18 = ebp;
+    word1C = esi;
+    esi = ecx;
+    setLow(eax, memory<u8>(esi + 5));
+    { const u8 result = u8(u8(eax)); zero = result == 0; }
+    word20 = edi;
+    if (zero) goto at532386;
+    ecx = memory<u32>(esi + 0x24);
+    word24 = 0;
+    enter(c, entry - 0x24, 0xA9AC40u, 0x53237Au);  // GuiListbox_SetListener
+    ecx = memory<u32>(esi + 0x24);
+    eax = memory<u32>(ecx);
+    edx = memory<u32>(eax + 0x60);
+    word24 = 0;
+    enter(c, entry - 0x24, edx, 0x532386u);
+at532386:
+    if (memory<u8>(esi + 0x25C) != 0) goto at5323A0;
+    eax = memory<u32>(0xE188A8u);
+    setLow(eax, memory<u8>(eax + 0x634));
+    memory<u8>(esi + 0x261) = u8(u8(eax));
+at5323A0:
+    ebp = 6;
+    memory<u32>(esi + 0x258) = ebp;
+    goto at5323B0;
+at5323B0:
+    eax = memory<u32>(esi + 0x258);
+    ecx = eax + eax * 8;
+    if (memory<u32>(esi + ecx * 8 + 0x68) != 0) goto at5323CD;
+    eax += 0xFFFFFFFFu;
+    { const u32 result = u32(eax); less = s32(result) < 0; }
+    memory<u32>(esi + 0x258) = eax;
+    if (!less) goto at5323B0;
+at5323CD:
+    ecx = 0;
+    { const u32 left = memory<u32>(esi + 0x258), right = ecx, result = u32(left - right); less = int64_t(s32(left)) - s32(right) < 0; }
+    memory<u8>(esi + 0x25C) = u8(0);
+    if (less) goto at53240F;
+    edx = esi + 0x68;
+at5323E1:
+    eax = memory<u32>(edx);
+    if (eax == 1) goto at5323F6;
+    if (eax == 2) goto at5323F6;
+    if (eax == 4) goto at5323F6;
+    eax = 0;
+    goto at5323FB;
+at5323F6:
+    eax = 1;
+at5323FB:
+    memory<u8>(esi + 0x25C) = u8(memory<u8>(esi + 0x25C) | u8(eax));
+    ecx += 1;
+    edx += 0x48u;
+    if (s32(ecx) <= s32(memory<u32>(esi + 0x258))) goto at5323E1;
+at53240F:
+    ecx = memory<u32>(0xE188A8u);
+    if (memory<u32>(ecx + 0x1FE4) != 0) goto at532478;
+    if (memory<u32>(0xE198C4u) == 0) goto at532478;
+    if (memory<u8>(esi + 0x25C) == 0) goto at53245D;
+    setLow(ebx, memory<u8>(esi + 0x261));
+    word24 = 1;
+    word28 = 0;
+    memory<u8>(esi + 0x25C) = u8(0);
+    ecx = memory<u32>(0xE188A8u);
+    word2C = 1;
+    enter(c, entry - 0x2C, 0x4CD0F0u, 0x53244Eu);  // Game_SetCinematicMode
+    memory<u8>(esi + 0x25C) = u8(1);
+    memory<u8>(esi + 0x261) = u8(u8(ebx));
+    goto at532478;
+at53245D:
+    eax = memory<u8>(esi + 0x261);
+    setLow(edx, memory<u8>(ecx + 0x634));
+    if (u8(eax) == u8(edx)) goto at532478;
+    word24 = 1;
+    word28 = 0;
+    word2C = eax;
+    enter(c, entry - 0x2C, 0x4CD0F0u, 0x532478u);  // Game_SetCinematicMode
+at532478:
+    if (memory<u32>(esi + 0x258) != 0xFFFFFFFFu) goto at53256A;
+    if (memory<u32>(esi + 0x280) <= 0) goto at532535;
+    eax = memory<u32>(esi + 0x27C);
+    edi = memory<u32>(eax);
+    { const u32 left = edi, right = eax, result = u32(left - right); zero = result == 0; }
+    ebx = esi + 0x278;
+    if (!zero) goto at5324A9;
+    enter(c, entry - 0x20, 0xBF6713u, 0x5324A9u);  // LIBCRT_unmatched_00bf6713
+at5324A9:
+    edx = memory<u8>(edi + 0x48);
+    edi += 8;
+    word24 = edx;
+    ebp = (entry - 0x2C);
+    eax = edi + 0x38;
+    { const u32 left = ebp, right = eax, result = u32(left - right); zero = result == 0; }
+    word10 = (entry - 0x2C);
+    word2C = 0;
+    word28 = 0;
+    if (zero) goto at5324F5;
+    eax = memory<u32>(eax);
+    word30 = 1;
+    word34 = eax;
+    ecx = ebp;
+    enter(c, entry - 0x34, 0x41DD40u, 0x5324DBu);  // NativeString_Resize
+    if (memory<u32>(edi + 0x38) == 0) goto at5324F5;
+    ecx = word2C;
+    edx = memory<u32>(edi + 0x3C);
+    eax = word28;
+    word30 = ecx;
+    word34 = edx;
+    word38 = eax;
+    enter(c, entry - 0x38, 0xBF7680u, 0x5324F2u);  // _memcpy
+at5324F5:
+    ecx = memory<u32>(edi + 0x34);
+    fpu.push(memory<float>(edi + 0x30));
+    eax = memory<u32>(edi + 0xC);
+    word30 = ecx;
+    word34 = ecx;
+    ecx = memory<u32>(edi + 8);
+    part<float>(word34, 0) = float(fpu.pop());
+    edx = edi + 0x10;
+    word38 = edx;
+    edx = memory<u32>(edi + 0x44);
+    word3C = 0;
+    word40 = eax;
+    word44 = ecx;
+    word48 = edi;
+    word4C = edx;
+    ecx = esi;
+    enter(c, entry - 0x4C, 0x531B00u, 0x53251Au);  // MenuPromptScreen_Raise
+    eax = memory<u32>(ebx + 4);
+    eax = memory<u32>(eax);
+    word24 = eax;
+    word28 = ebx;
+    ecx = entry - 0x10;
+    word2C = ecx;
+    ecx = ebx;
+    enter(c, entry - 0x2C, 0x531F10u, 0x53252Du);
+    edi = word20;
+    esi = word1C;
+    ebp = word18;
+    ebx = word14;
+    c.esp = entry + 4; return;
+at532535:
+    word24 = 0;
+    word28 = 0x1Cu;
+    enter(c, entry - 0x28, 0x4BEC00u, 0x53253Eu);  // InputManager_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x28, 0xA933F0u, 0x532545u);  // InputManager_SetContextLevel
+    if (memory<u8>(esi + 5) == 0) goto at532554;
+    edx = memory<u32>(esi);
+    eax = memory<u32>(edx + 0x1C);
+    ecx = esi;
+    enter(c, entry - 0x20, eax, 0x532554u);
+at532554:
+    memory<u8>(esi + 4) = u8(0);
+    memory<u8>(esi + 5) = u8(0);
+    ecx = esi;
+    edi = word20;
+    esi = word1C;
+    ebp = word18;
+    ebx = word14;
+    { leaveTo(c, entry, 0x4F83B0u); return; }  // FrontEndScreen_CommitVisibility
+at53256A:
+    word24 = 5;
+    word28 = 0x1Cu;
+    enter(c, entry - 0x28, 0x4BEC00u, 0x532573u);  // InputManager_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x28, 0xA933F0u, 0x53257Au);  // InputManager_SetContextLevel
+    ecx = esi;
+    memory<u8>(esi + 4) = u8(1);
+    memory<u8>(esi + 5) = u8(1);
+    enter(c, entry - 0x20, 0x4F83B0u, 0x532589u);  // FrontEndScreen_CommitVisibility
+    edx = memory<u32>(esi);
+    eax = memory<u32>(edx + 0x18);
+    ecx = esi;
+    enter(c, entry - 0x20, eax, 0x532592u);
+    eax = memory<u32>(esi + 0x258);
+    ecx = eax + eax * 8;
+    edi = esi + ecx * 8 + 0x60;
+    ecx = memory<u32>(0x1090AB0u);
+    edx = memory<u32>(ecx);
+    edx = memory<u32>(edx + 0x20);
+    eax = entry - 0x10;
+    word24 = eax;
+    enter(c, entry - 0x24, edx, 0x5325B1u);
+    ecx = memory<u32>(eax);
+    memory<u32>(edi + 0x20) = ecx;
+    edx = memory<u32>(eax + 4);
+    memory<u32>(edi + 0x24) = edx;
+    ecx = memory<u32>(eax + 8);
+    memory<u32>(edi + 0x28) = ecx;
+    edx = memory<u32>(eax + 0xC);
+    word24 = 1;
+    eax = edi + 0x10;
+    memory<u32>(edi + 0x2C) = edx;
+    ecx = memory<u32>(esi + 0x1C);
+    word28 = eax;
+    enter(c, entry - 0x28, 0xABAED0u, 0x5325D6u);  // GuiText_SetLocalisedSource
+    ecx = memory<u32>(esi + 0x20);
+    word24 = 1;
+    word28 = edi;
+    enter(c, entry - 0x28, 0xABAED0u, 0x5325E1u);  // GuiText_SetLocalisedSource
+    if (memory<u32>(0xE198C4u) != 0) goto at5325F9;
+    ecx = memory<u32>(esi + 0x38);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x84);
+    word24 = 0;
+    enter(c, entry - 0x24, eax, 0x5325F9u);
+at5325F9:
+    eax = memory<u32>(edi + 8);
+    if (eax != 1) goto at53260A;
+    memory<u8>(esi + 0x260) = u8(0);
+    goto at532655;
+at53260A:
+    if (eax != 2) goto at53262D;
+    memory<u8>(esi + 0x25D) = u8(0);
+    memory<u8>(esi + 0x25E) = u8(0);
+    memory<u8>(esi + 0x25F) = u8(1);
+    memory<u8>(esi + 0x260) = u8(0);
+    goto at53266A;
+at53262D:
+    if (eax != 3) goto at532649;
+    memory<u8>(esi + 0x25D) = u8(0);
+    memory<u8>(esi + 0x25E) = u8(0);
+    memory<u8>(esi + 0x260) = u8(0);
+    goto at532663;
+at532649:
+    if (eax != 4) goto at53266A;
+    memory<u8>(esi + 0x260) = u8(1);
+at532655:
+    memory<u8>(esi + 0x25E) = u8(1);
+    memory<u8>(esi + 0x25D) = u8(1);
+at532663:
+    memory<u8>(esi + 0x25F) = u8(0);
+at53266A:
+    ecx = memory<u32>(esi + 0x28);
+    enter(c, entry - 0x20, 0xAB80C0u, 0x532672u);  // TextContext_ClearGlyphChildren
+    ecx = memory<u32>(esi + 0x28);
+    word24 = 1;
+    word28 = 0xCE3A0Cu;
+    enter(c, entry - 0x28, 0xABBE50u, 0x532681u);  // GuiText_SetLocalisedCString
+    ecx = memory<u32>(esi + 0x2C);
+    enter(c, entry - 0x20, 0xAB80C0u, 0x532689u);  // TextContext_ClearGlyphChildren
+    ecx = memory<u32>(esi + 0x2C);
+    word24 = 1;
+    word28 = 0xCE3A0Cu;
+    enter(c, entry - 0x28, 0xABBE50u, 0x532698u);  // GuiText_SetLocalisedCString
+    ecx = memory<u32>(esi + 0x30);
+    enter(c, entry - 0x20, 0xAB80C0u, 0x5326A0u);  // TextContext_ClearGlyphChildren
+    ecx = memory<u32>(esi + 0x30);
+    word24 = 1;
+    word28 = 0xCE3A0Cu;
+    enter(c, entry - 0x28, 0xABBE50u, 0x5326AFu);  // GuiText_SetLocalisedCString
+    ecx = memory<u32>(esi + 0x34);
+    enter(c, entry - 0x20, 0xAB80C0u, 0x5326B7u);  // TextContext_ClearGlyphChildren
+    ecx = memory<u32>(esi + 0x34);
+    word24 = 1;
+    word28 = 0xCE3A0Cu;
+    enter(c, entry - 0x28, 0xABBE50u, 0x5326C6u);  // GuiText_SetLocalisedCString
+    if (memory<u32>(esi + 0x258) != ebp) goto at532739;
+    edi = memory<u32>(esi + 0x264);
+    edi += 4;
+    edi = edi << 4;
+    ecx = memory<u32>(edi + esi + 4);
+    edi += esi;
+    if (ecx == 0) goto at5326F1;
+    eax = memory<u32>(edi + 8);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 3);
+    if (eax > 5) goto at5326F6;
+at5326F1:
+    enter(c, entry - 0x20, 0xBF6713u, 0x5326F6u);  // LIBCRT_unmatched_00bf6713
+at5326F6:
+    ecx = memory<u32>(edi + 4);
+    ecx += 0x28u;
+    word24 = 1;
+    word28 = ecx;
+    ecx = memory<u32>(esi + 0x28);
+    enter(c, entry - 0x28, 0xABAED0u, 0x532707u);  // GuiText_SetLocalisedSource
+    edi = memory<u32>(esi + 0x264);
+    edi += 4;
+    edi = edi << 4;
+    ecx = memory<u32>(edi + esi + 4);
+    edi += esi;
+    if (ecx == 0) goto at532729;
+    eax = memory<u32>(edi + 8);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 3);
+    if (eax > ebp) goto at53272E;
+at532729:
+    enter(c, entry - 0x20, 0xBF6713u, 0x53272Eu);  // LIBCRT_unmatched_00bf6713
+at53272E:
+    edx = memory<u32>(edi + 4);
+    word24 = 1;
+    edx += 0x30u;
+    word28 = edx;
+    goto at5327AC;
+at532739:
+    ebp = memory<u32>(esi + 0x264);
+    ebp += 4;
+    ebp = ebp << 4;
+    eax = memory<u32>(ebp + esi + 4);
+    ebp += esi;
+    if (eax == 0) goto at532759;
+    ecx = memory<u32>(ebp + 8);
+    ecx -= eax;
+    { const u32 old = u32(s32(ecx)); const u32 result = u32(u32(s32(ecx) >> 3)); ecx = result; zero = result == 0; }
+    if (!zero) goto at53275E;
+at532759:
+    enter(c, entry - 0x20, 0xBF6713u, 0x53275Eu);  // LIBCRT_unmatched_00bf6713
+at53275E:
+    edx = memory<u32>(ebp + 4);
+    ecx = memory<u32>(esi + 0x28);
+    word24 = 1;
+    word28 = edx;
+    enter(c, entry - 0x28, 0xABAED0u, 0x53276Cu);  // GuiText_SetLocalisedSource
+    edi = memory<u32>(edi + 8);
+    ebp = memory<u32>(esi + 0x264);
+    edi -= 4;
+    { const u32 old = edi, result = u32(0 - old); edi = result; carry = old != 0; }
+    edi = carry ? 0xFFFFFFFFu : 0;
+    ebp += 4;
+    ebp = ebp << 4;
+    eax = memory<u32>(ebp + esi + 4);
+    ebp += esi;
+    edi &= 0xFFFFFFFDu;
+    edi += 4;
+    if (eax == 0) goto at53279E;
+    ecx = memory<u32>(ebp + 8);
+    ecx -= eax;
+    ecx = u32(s32(ecx) >> 3);
+    if (edi < ecx) goto at5327A3;
+at53279E:
+    enter(c, entry - 0x20, 0xBF6713u, 0x5327A3u);  // LIBCRT_unmatched_00bf6713
+at5327A3:
+    eax = memory<u32>(ebp + 4);
+    word24 = 1;
+    ecx = eax + edi * 8;
+    word28 = ecx;
+at5327AC:
+    ecx = memory<u32>(esi + 0x2C);
+    enter(c, entry - 0x28, 0xABAED0u, 0x5327B4u);  // GuiText_SetLocalisedSource
+    edi = memory<u32>(esi + 0x264);
+    edi += 4;
+    edi = edi << 4;
+    ecx = memory<u32>(edi + esi + 4);
+    edi += esi;
+    if (ecx == 0) goto at5327D7;
+    eax = memory<u32>(edi + 8);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 3);
+    if (eax > 2) goto at5327DC;
+at5327D7:
+    enter(c, entry - 0x20, 0xBF6713u, 0x5327DCu);  // LIBCRT_unmatched_00bf6713
+at5327DC:
+    edx = memory<u32>(edi + 4);
+    ecx = memory<u32>(esi + 0x30);
+    word24 = 1;
+    edx += 0x10u;
+    word28 = edx;
+    enter(c, entry - 0x28, 0xABAED0u, 0x5327EDu);  // GuiText_SetLocalisedSource
+    edi = memory<u32>(esi + 0x264);
+    edi += 4;
+    edi = edi << 4;
+    ecx = memory<u32>(edi + esi + 4);
+    edi += esi;
+    if (ecx == 0) goto at532810;
+    eax = memory<u32>(edi + 8);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 3);
+    if (eax > 3) goto at532815;
+at532810:
+    enter(c, entry - 0x20, 0xBF6713u, 0x532815u);  // LIBCRT_unmatched_00bf6713
+at532815:
+    eax = memory<u32>(edi + 4);
+    ecx = memory<u32>(esi + 0x34);
+    word24 = 1;
+    eax += 0x18u;
+    word28 = eax;
+    enter(c, entry - 0x28, 0xABAED0u, 0x532826u);  // GuiText_SetLocalisedSource
+    ecx = memory<u32>(esi + 0x28);
+    eax = memory<u8>(esi + 0x25D);
+    edx = memory<u32>(ecx);
+    edx = memory<u32>(edx + 0x34);
+    word24 = eax;
+    enter(c, entry - 0x24, edx, 0x532838u);
+    ecx = memory<u32>(esi + 0x2C);
+    edx = memory<u8>(esi + 0x25E);
+    eax = memory<u32>(ecx);
+    eax = memory<u32>(eax + 0x34);
+    word24 = edx;
+    enter(c, entry - 0x24, eax, 0x53284Au);
+    ecx = memory<u32>(esi + 0x30);
+    eax = memory<u8>(esi + 0x25F);
+    edx = memory<u32>(ecx);
+    edx = memory<u32>(edx + 0x34);
+    word24 = eax;
+    enter(c, entry - 0x24, edx, 0x53285Cu);
+    ecx = memory<u32>(esi + 0x34);
+    edx = memory<u8>(esi + 0x260);
+    eax = memory<u32>(ecx);
+    eax = memory<u32>(eax + 0x34);
+    word24 = edx;
+    enter(c, entry - 0x24, eax, 0x53286Eu);
+    if (memory<u32>(esi + 0x264) != 0) goto at5329AC;
+    ecx = memory<u32>(esi + 0x24);
+    word24 = 0;
+    enter(c, entry - 0x24, 0xA9AC40u, 0x532885u);  // GuiListbox_SetListener
+    ecx = memory<u32>(esi + 0x24);
+    enter(c, entry - 0x20, 0xA9BF90u, 0x53288Du);  // GuiListbox_ClearItems
+    if (memory<u8>(esi + 0x25D) == 0) goto at5328B1;
+    ecx = memory<u32>(esi + 0x28);
+    word24 = ecx;
+    ecx = esi;
+    enter(c, entry - 0x24, 0x532110u, 0x5328A1u);  // MenuPromptScreen_PrepareButton
+    edx = memory<u32>(esi + 0x28);
+    ecx = memory<u32>(esi + 0x24);
+    word24 = 0;
+    word28 = 0;
+    word2C = edx;
+    enter(c, entry - 0x2C, 0xA9D750u, 0x5328B1u);  // GuiListbox_InsertRow
+at5328B1:
+    if (memory<u8>(esi + 0x25F) == 0) goto at5328D5;
+    eax = memory<u32>(esi + 0x30);
+    word24 = eax;
+    ecx = esi;
+    enter(c, entry - 0x24, 0x532110u, 0x5328C5u);  // MenuPromptScreen_PrepareButton
+    ecx = memory<u32>(esi + 0x30);
+    word24 = 0;
+    word28 = 0;
+    word2C = ecx;
+    ecx = memory<u32>(esi + 0x24);
+    enter(c, entry - 0x2C, 0xA9D750u, 0x5328D5u);  // GuiListbox_InsertRow
+at5328D5:
+    if (memory<u8>(esi + 0x260) == 0) goto at5328F9;
+    edx = memory<u32>(esi + 0x34);
+    word24 = edx;
+    ecx = esi;
+    enter(c, entry - 0x24, 0x532110u, 0x5328E9u);  // MenuPromptScreen_PrepareButton
+    eax = memory<u32>(esi + 0x34);
+    ecx = memory<u32>(esi + 0x24);
+    word24 = 0;
+    word28 = 0;
+    word2C = eax;
+    enter(c, entry - 0x2C, 0xA9D750u, 0x5328F9u);  // GuiListbox_InsertRow
+at5328F9:
+    if (memory<u8>(esi + 0x25E) == 0) goto at53291D;
+    ecx = memory<u32>(esi + 0x2C);
+    word24 = ecx;
+    ecx = esi;
+    enter(c, entry - 0x24, 0x532110u, 0x53290Du);  // MenuPromptScreen_PrepareButton
+    edx = memory<u32>(esi + 0x2C);
+    ecx = memory<u32>(esi + 0x24);
+    word24 = 0;
+    word28 = 0;
+    word2C = edx;
+    enter(c, entry - 0x2C, 0xA9D750u, 0x53291Du);  // GuiListbox_InsertRow
+at53291D:
+    ebp = memory<u32>(esi + 0x270);
+    { const u32 left = memory<u32>(esi + 0x26C), right = ebp, result = u32(left - right); carry = left < right; zero = result == 0; }
+    edi = esi + 0x268;
+    if (carry || zero) goto at532936;
+    enter(c, entry - 0x20, 0xBF6713u, 0x532936u);  // LIBCRT_unmatched_00bf6713
+at532936:
+    ebx = memory<u32>(edi + 4);
+    if (ebx <= memory<u32>(edi + 8)) goto at532943;
+    enter(c, entry - 0x20, 0xBF6713u, 0x532943u);  // LIBCRT_unmatched_00bf6713
+at532943:
+    word24 = ebp;
+    word28 = edi;
+    word2C = ebx;
+    word30 = edi;
+    eax = entry - 0x10;
+    word34 = eax;
+    ecx = edi;
+    enter(c, entry - 0x34, 0x4954F0u, 0x532953u);  // STL_CheckedNativeStringVector_EraseRange_004954f0
+    eax = memory<u32>(esi + 0x284);
+    { const u32 left = eax, right = 0xFFFFFFFFu, result = u32(left - right); zero = result == 0; }
+    ecx = memory<u32>(esi + 0x24);
+    if (zero) goto at532973;
+    word24 = eax;
+    enter(c, entry - 0x24, 0xA9C7C0u, 0x532967u);  // GuiListbox_SelectIndex
+    memory<u32>(esi + 0x284) = 0xFFFFFFFFu;
+    goto at532987;
+at532973:
+    enter(c, entry - 0x20, 0xA9AC50u, 0x532978u);
+    ecx = memory<u32>(eax + 8);
+    ecx -= 1;
+    word24 = ecx;
+    ecx = memory<u32>(esi + 0x24);
+    enter(c, entry - 0x24, 0xA9C7C0u, 0x532987u);  // GuiListbox_SelectIndex
+at532987:
+    ecx = memory<u32>(esi + 0x24);
+    word24 = 0x6964B0u;
+    enter(c, entry - 0x24, 0xA9AC70u, 0x532994u);  // GuiListbox_SetInputFilter
+    ecx = memory<u32>(esi + 0x24);
+    edx = esi + 8;
+    word24 = edx;
+    enter(c, entry - 0x24, 0xA9AC40u, 0x5329A0u);  // GuiListbox_SetListener
+    ecx = memory<u32>(esi + 0x24);
+    eax = memory<u32>(ecx);
+    edx = memory<u32>(eax + 0x60);
+    word24 = 1;
+    enter(c, entry - 0x24, edx, 0x5329ACu);
+at5329AC:
+    edi = word20;
+    ecx = esi;
+    esi = word1C;
+    ebp = word18;
+    ebx = word14;
+    goto at530A60;
+}
+
+// 532CB0
+// to polish: 4 places without a name
+u8* MenuPromptScreen_WidgetEvent(MenuPromptScreen* self, Object_5* object) {
+    auto* result = callVirtual<u8*>(object, 23);
+    if (result != pointer<u8>(0x3)) return result;
+    callVirtual(object, 19, {1.0f});
+    auto* child_F0 = object->field_F0.get();
+    if (!child_F0) child_F0 = pointer<u8>(0xE18E74);
+    if (*child_F0 == 167) {
+        if (self->field_250 == 0) return child_F0;
+        return exe::MenuPromptScreen_Complete(advance(self, -16), 3);
+    }
+    auto* child_F02 = object->field_F0.get();
+    if (!child_F02) child_F02 = pointer<u8>(0xE18E74);
+    if (*child_F02 == 162) {
+        if (self->field_24F != 0) return exe::MenuPromptScreen_Complete(advance(self, -16), 2);
+        if (self->field_24D != 0) return exe::MenuPromptScreen_Complete(advance(self, -16), 1);
+    }
+    else {
+        auto* child_F03 = object->field_F0.get();
+        if (!child_F03) child_F03 = pointer<u8>(0xE18E74);
+        if (*child_F03 == 163) {
+            auto* complete = exe::MenuPromptScreen_Complete(advance(self, -16), 0);
+            return complete;
+        }
+    }
+    return child_F02;
+}
+
+// 533120
+MenuPromptScreen* MenuPromptScreen_Construct(MenuPromptScreen* self) {
+    exe::FrontEndScreen_Construct(self);
+    self->widgetListenerVtable = kTable_BriefingScreen;
+    self->listListenerVtable = kTable_MenuPromptScreen;
+    self->listener = kTable_BriefingScreen_;
+    void* p = &self->stringVectors;
+    self->vtable = kTable_MenuPromptScreen_;
+    self->widgetListenerVtable = kText__0_S;
+    self->listListenerVtable = kText_S;
+    self->listener = kTable_MenuPromptScreen__;
+    self->wanted = 1;
+    exe::function_BF7CD1(p, 16, 2, kFunction_4322C0, kFunction_NativeStringVector_DestroyStorage);
+    exe::function_BF7CD1(&self->slots, 72, 7, kFunction_MenuPromptRecord_Construct, kFunction_MenuPromptRecord_Destroy);
+    self->field_26C = 0;
+    self->field_270 = 0;
+    self->field_274 = 0;
+    auto* object = &self->queue;
+    object->field_4 = exe::function_530E30();
+    object->field_8 = 0;
+    String string{};
+    string.construct(pointer<char>(kText_globals_yes));
+    auto* characters = string.characters.get();
+    exe::STL_CheckedNativeStringVector_Append(p, &string);
+    if (characters) {
+        const s32 value = string.length + 1;
+        auto* singleton = exe::SizedStoragePool_GetSingleton(0);
+        exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, value, 1);
+    }
+    string.construct(pointer<char>(kText_globals_no));
+    auto* characters2 = string.characters.get();
+    exe::STL_CheckedNativeStringVector_Append(p, &string);
+    if (characters2) {
+        const s32 value2 = string.length + 1;
+        auto* singleton2 = exe::SizedStoragePool_GetSingleton(0);
+        exe::SizedStoragePool_ReturnBlock(singleton2, singleton2, characters2, value2, 1);
+    }
+    string.construct(pointer<char>(kText_globals_accept));
+    auto* characters3 = string.characters.get();
+    exe::STL_CheckedNativeStringVector_Append(p, &string);
+    if (characters3) {
+        const s32 value3 = string.length + 1;
+        auto* singleton3 = exe::SizedStoragePool_GetSingleton(0);
+        exe::SizedStoragePool_ReturnBlock(singleton3, singleton3, characters3, value3, 1);
+    }
+    string.construct(pointer<char>(kText_globals_restartmission));
+    auto* characters4 = string.characters.get();
+    exe::STL_CheckedNativeStringVector_Append(p, &string);
+    if (characters4) {
+        const s32 value4 = string.length + 1;
+        auto* singleton4 = exe::SizedStoragePool_GetSingleton(0);
+        exe::SizedStoragePool_ReturnBlock(singleton4, singleton4, characters4, value4, 1);
+    }
+    string.construct(pointer<char>(kText_globals_exittomenu));
+    auto* characters5 = string.characters.get();
+    exe::STL_CheckedNativeStringVector_Append(p, &string);
+    if (characters5) {
+        const s32 value5 = string.length + 1;
+        auto* singleton5 = exe::SizedStoragePool_GetSingleton(0);
+        exe::SizedStoragePool_ReturnBlock(singleton5, singleton5, characters5, value5, 1);
+    }
+    string.construct(pointer<char>(kText_globals_exitgame));
+    auto* characters6 = string.characters.get();
+    exe::STL_CheckedNativeStringVector_Append(p, &string);
+    if (characters6) {
+        const s32 value6 = string.length + 1;
+        auto* singleton6 = exe::SizedStoragePool_GetSingleton(0);
+        exe::SizedStoragePool_ReturnBlock(singleton6, singleton6, characters6, value6, 1);
+    }
+    string.construct(pointer<char>(kText_globals_back));
+    auto* characters7 = string.characters.get();
+    exe::STL_CheckedNativeStringVector_Append(p, &string);
+    if (characters7) {
+        const s32 value7 = string.length + 1;
+        auto* singleton7 = exe::SizedStoragePool_GetSingleton(0);
+        exe::SizedStoragePool_ReturnBlock(singleton7, singleton7, characters7, value7, 1);
+    }
+    string.construct(pointer<char>(kText_globals_dialog_yes));
+    auto* characters8 = string.characters.get();
+    void* p2 = &self->field_50;
+    exe::STL_CheckedNativeStringVector_Append(p2, &string);
+    if (characters8) {
+        const s32 value8 = string.length + 1;
+        auto* singleton8 = exe::SizedStoragePool_GetSingleton(0);
+        exe::SizedStoragePool_ReturnBlock(singleton8, singleton8, characters8, value8, 1);
+    }
+    string.construct(pointer<char>(kText_globals_dialog_no));
+    auto* characters9 = string.characters.get();
+    exe::STL_CheckedNativeStringVector_Append(p2, &string);
+    if (characters9) {
+        const s32 value9 = string.length + 1;
+        auto* singleton9 = exe::SizedStoragePool_GetSingleton(0);
+        exe::SizedStoragePool_ReturnBlock(singleton9, singleton9, characters9, value9, 1);
+    }
+    string.construct(pointer<char>(kText_globals_dialog_accept));
+    auto* characters10 = string.characters.get();
+    exe::STL_CheckedNativeStringVector_Append(p2, &string);
+    if (characters10) {
+        const s32 value10 = string.length + 1;
+        auto* singleton10 = exe::SizedStoragePool_GetSingleton(0);
+        exe::SizedStoragePool_ReturnBlock(singleton10, singleton10, characters10, value10, 1);
+    }
+    string.construct(pointer<char>(kText_globals_dialog_restartmission));
+    auto* characters11 = string.characters.get();
+    exe::STL_CheckedNativeStringVector_Append(p2, &string);
+    if (characters11) {
+        const s32 value11 = string.length + 1;
+        auto* singleton11 = exe::SizedStoragePool_GetSingleton(0);
+        exe::SizedStoragePool_ReturnBlock(singleton11, singleton11, characters11, value11, 1);
+    }
+    string.construct(pointer<char>(kText_globals_dialog_exittomenu));
+    auto* characters12 = string.characters.get();
+    exe::STL_CheckedNativeStringVector_Append(p2, &string);
+    if (characters12) {
+        const s32 value12 = string.length + 1;
+        auto* singleton12 = exe::SizedStoragePool_GetSingleton(0);
+        exe::SizedStoragePool_ReturnBlock(singleton12, singleton12, characters12, value12, 1);
+    }
+    string.construct(pointer<char>(kText_globals_dialog_exitgame));
+    auto* characters13 = string.characters.get();
+    exe::STL_CheckedNativeStringVector_Append(p2, &string);
+    if (characters13) {
+        const s32 value13 = string.length + 1;
+        auto* singleton13 = exe::SizedStoragePool_GetSingleton(0);
+        exe::SizedStoragePool_ReturnBlock(singleton13, singleton13, characters13, value13, 1);
+    }
+    string.construct(pointer<char>(kText_globals_dialog_back));
+    auto* characters14 = string.characters.get();
+    exe::STL_CheckedNativeStringVector_Append(p2, &string);
+    if (characters14) {
+        const s32 value14 = string.length + 1;
+        auto* singleton14 = exe::SizedStoragePool_GetSingleton(0);
+        exe::SizedStoragePool_ReturnBlock(singleton14, singleton14, characters14, value14, 1);
+    }
+    self->field_284 = -1;
+    self->field_288 = 0;
+    return self;
+}
+
+// 53C740
+void FrameStatsScreen_Register(FrameStatsScreen* self, s32 extra) {
+    exe::FrontEndScreen_Register(self);
+    String string{};
+    string.construct(pointer<char>(kText_Fps));
+    self->minFps18.address = addressOf(exe::GuiManager_LoadPage(exe::GuiManager_GetOrCreate(0), extra, &string, 1, 0));
+    string.destroy();
+    string.construct(pointer<char>(kText_PG_1p_Text));
+    self->guiText_20.address = addressOf(exe::GuiWidget_FindChildByName(self->minFps18, &string, 1));
+    string.destroy();
+    string.construct(pointer<char>(kText_PG_1_Text));
+    self->guiText_24.address = addressOf(exe::GuiWidget_FindChildByName(self->minFps18, &string, 1));
+    string.destroy();
+    string.construct(pointer<char>(kText_PG_1s_Text));
+    self->guiText_28.address = addressOf(exe::GuiWidget_FindChildByName(self->minFps18, &string, 1));
+    string.destroy();
+    string.construct(pointer<char>(kText_PG_2p_Text));
+    self->guiText_2C.address = addressOf(exe::GuiWidget_FindChildByName(self->minFps18, &string, 1));
+    string.destroy();
+    string.construct(pointer<char>(kText_PG_2_Text));
+    self->guiText_30.address = addressOf(exe::GuiWidget_FindChildByName(self->minFps18, &string, 1));
+    string.destroy();
+    string.construct(pointer<char>(kText_PG_2s_Text));
+    self->guiText_34.address = addressOf(exe::GuiWidget_FindChildByName(self->minFps18, &string, 1));
+    string.destroy();
+    string.construct(pointer<char>(kText_PG_3p_Text));
+    self->guiText_38.address = addressOf(exe::GuiWidget_FindChildByName(self->minFps18, &string, 1));
+    string.destroy();
+    string.construct(pointer<char>(kText_PG_3_Text));
+    self->guiText_3C.address = addressOf(exe::GuiWidget_FindChildByName(self->minFps18, &string, 1));
+    string.destroy();
+    string.construct(pointer<char>(kText_PG_3s_Text));
+    self->guiText_40.address = addressOf(exe::GuiWidget_FindChildByName(self->minFps18, &string, 1));
+    string.destroy();
+    string.construct(pointer<char>(kText_PG_4p_Text));
+    self->guiText_44.address = addressOf(exe::GuiWidget_FindChildByName(self->minFps18, &string, 1));
+    string.destroy();
+    string.construct(pointer<char>(kText_PG_4_Text));
+    self->guiText_48.address = addressOf(exe::GuiWidget_FindChildByName(self->minFps18, &string, 1));
+    string.destroy();
+    string.construct(pointer<char>(kText_PG_4s_Text));
+    self->guiText_4C.address = addressOf(exe::GuiWidget_FindChildByName(self->minFps18, &string, 1));
+    string.destroy();
+    string.construct(pointer<char>(kText_PG_5p_Text));
+    self->guiText_50.address = addressOf(exe::GuiWidget_FindChildByName(self->minFps18, &string, 1));
+    string.destroy();
+    string.construct(pointer<char>(kText_PG_5_Text));
+    self->guiText_54.address = addressOf(exe::GuiWidget_FindChildByName(self->minFps18, &string, 1));
+    string.destroy();
+    string.construct(pointer<char>(kText_PG_5s_Text));
+    self->guiText_58.address = addressOf(exe::GuiWidget_FindChildByName(self->minFps18, &string, 1));
+    string.destroy();
+    string.construct(pointer<char>(kText_PG_6p_Text));
+    self->guiText_5C.address = addressOf(exe::GuiWidget_FindChildByName(self->minFps18, &string, 1));
+    string.destroy();
+    string.construct(pointer<char>(kText_PG_6_Text));
+    self->guiText_60.address = addressOf(exe::GuiWidget_FindChildByName(self->minFps18, &string, 1));
+    string.destroy();
+    string.construct(pointer<char>(kText_PG_6s_Text));
+    self->guiText_64.address = addressOf(exe::GuiWidget_FindChildByName(self->minFps18, &string, 1));
+    string.destroy();
+    string.construct(pointer<char>(kText_Fps_Text));
+    self->maxFps1c.address = addressOf(exe::GuiWidget_FindChildByName(self->minFps18, &string, 1));
+    string.destroy();
+    string.construct(pointer<char>(kText_MinFps_Text));
+    self->guiText_18.address = addressOf(exe::GuiWidget_FindChildByName(self->minFps18, &string, 1));
+    string.destroy();
+    string.construct(pointer<char>(kText_MaxFps_Text));
+    self->guiText_1C.address = addressOf(exe::GuiWidget_FindChildByName(self->minFps18, &string, 1));
+    string.destroy();
+    string.construct(pointer<char>(kText_Warning_Text));
+    self->groups20.address = addressOf(exe::GuiWidget_FindChildByName(self->minFps18, &string, 1));
+    string.destroy();
+    String string2{};
+    string2.construct(pointer<char>(kText_Fingerprint_Text));
+    const s32 data = exe::FingerprintPayload_GetData(exe::FingerprintPayload_GetSingleton(0));
+    exe::GuiText_SetLocalisedCString(exe::GuiWidget_FindChildByName(self->minFps18, &string2, 1), -1, data, 1);
+    string2.destroy();
+}
+
+// 53D290
+void function_53D290(Object_13* self, s32 arg1) {
+    self->field_28 = arg1;
+}
+
+// 53D5B0
+s32 function_53D5B0(Bad_alloc_std* self) {
+    if (!self) {
+        self = nullptr;
+    }
+    else if (0xFFFFFFFFu / addressOf(self) < 48u) {
+        s32 local{};
+        local = 0;
+        struct { Exception_std part; u8 rest[8]; } exception_std_{};
+        Exception_std& exception_std = exception_std_.part;
+        exe::exception(&exception_std, &local);
+        exception_std.field_0 = kTable_bad_alloc_std;
+        exe::throwException(&exception_std, 0xe03cc0);
+        return {};
+    }
+    return addressOf(allocate(u32(s32(addressOf(self)) * 48)));
+}
+
+// 53DD90
+// to be polished: plain form, because: plain form asked for
+void enter_53DD90(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &esi = c.esi, &edi = c.edi;
+    x32::Xmm &x0 = c.x[0], &x1 = c.x[1];
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
+    u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18), &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20);
+    u32 &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28), &word2C = memory<u32>(entry - 0x2C), &word30 = memory<u32>(entry - 0x30);
+    u32 &word34 = memory<u32>(entry - 0x34), &word38 = memory<u32>(entry - 0x38), &word3C = memory<u32>(entry - 0x3C), &word40 = memory<u32>(entry - 0x40);
+    u32 &word44 = memory<u32>(entry - 0x44), &word48 = memory<u32>(entry - 0x48), &word4C = memory<u32>(entry - 0x4C), &word50 = memory<u32>(entry - 0x50);
+    u32 &word54 = memory<u32>(entry - 0x54), &word58 = memory<u32>(entry - 0x58), &word5C = memory<u32>(entry - 0x5C), &word60 = memory<u32>(entry - 0x60);
+    u32 &word64 = memory<u32>(entry - 0x64), &word68 = memory<u32>(entry - 0x68), &word6C = memory<u32>(entry - 0x6C);
+    eax = memory<u32>(x32::g_fs);
+    word4 = 0xFFFFFFFFu;
+    word8 = 0xC6C7C8u;
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word54 = ebx;
+    word58 = esi;
+    esi = ecx;
+    ebx = 0;
+    { const u32 left = memory<u32>(esi + 0x24), right = ebx, result = u32(left - right); zero = result == 0; }
+    word5C = edi;
+    if (!zero) goto at53DE85;
+    word60 = 0x384u;
+    enter(c, entry - 0x60, 0xBF55BEu, 0x53DDC2u);  // operator_new
+    word64 = 0x384u;
+    edi = eax;
+    word68 = ebx;
+    word6C = edi;
+    enter(c, entry - 0x6C, 0xBF79F0u, 0x53DDD0u);  // _memset
+    word50 = edi;
+    { const u32 left = edi, right = ebx, result = u32(left - right); zero = result == 0; }
+    word4 = ebx;
+    if (zero) goto at53DDE8;
+    ecx = edi;
+    enter(c, entry - 0x5C, 0x432750u, 0x53DDE6u);  // CameraMover_ConstructBase
+    goto at53DDEA;
+at53DDE8:
+    eax = 0;
+at53DDEA:
+    x0 = {};
+    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    memory<u32>(esi + 0x24) = eax;
+    edx = memory<u32>(0xE188A8u);
+    ecx = entry - 0x4C;
+    word60 = ecx;
+    word4C = x1.u[0];
+    word48 = x0.u[0];
+    word44 = x0.u[0];
+    word40 = x0.u[0];
+    word3C = x0.u[0];
+    word38 = x1.u[0];
+    word34 = x0.u[0];
+    word30 = x0.u[0];
+    word2C = x0.u[0];
+    word28 = x0.u[0];
+    word24 = x1.u[0];
+    word20 = x0.u[0];
+    word1C = x0.u[0];
+    word18 = x0.u[0];
+    word14 = x0.u[0];
+    word10 = x1.u[0];
+    ecx = memory<u32>(edx + 0x19CC);
+    word64 = ecx;
+    word68 = ebx;
+    ecx = eax;
+    word4 = 0xFFFFFFFFu;
+    enter(c, entry - 0x68, 0x923870u, 0x53DE7Au);  // EntityPlaceAndCommit
+    ecx = memory<u32>(esi + 0x24);
+    edx = esi + 8;
+    enter(c, entry - 0x5C, 0x694A60u, 0x53DE85u);  // Observer_RegisterPair
+at53DE85:
+    if (memory<u8>(0xE192A9u) == u8(ebx)) goto at53DE9A;
+    memory<u8>(0xE192A9u) = u8(u8(ebx));
+    word60 = 0xE192B0u;
+    goto at53DEBA;
+at53DE9A:
+    edx = memory<u32>(0xE188A8u);
+    edi = memory<u32>(edx + 0x19FC);
+    if ((memory<u8>(edi + 0x5C) & 2) != 0) goto at53DEB3;
+    ecx = edi;
+    enter(c, entry - 0x5C, 0xB6DB70u, 0x53DEB3u);  // Transform_RefreshWorldMatrix
+at53DEB3:
+    edi += 0xF0u;
+    word60 = edi;
+at53DEBA:
+    ecx = memory<u32>(esi + 0x24);
+    ecx += 0x74u;
+    enter(c, entry - 0x60, 0x4134F0u, 0x53DEC5u);  // Matrix_Copy4x4X87
+    eax = esi + 0x5C;
+    word60 = eax;
+    ecx = esi + 0x58;
+    word64 = ecx;
+    ecx = memory<u32>(esi + 0x24);
+    edx = esi + 0x54;
+    ecx += 0x74u;
+    enter(c, entry - 0x64, 0x42D2E0u, 0x53DEDBu);  // Matrix_ExtractNormalizedBasisAngles
+    eax = memory<u32>(esi + 0x24);
+    edi = memory<u32>(eax + 0x48);
+    { const u32 left = edi, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u8>(eax + 0xC8) = u8(u8(ebx));
+    memory<u8>(eax + 0x10C) = u8(u8(ebx));
+    if (zero) goto at53DEFF;
+at53DEF1:
+    ecx = edi;
+    enter(c, entry - 0x5C, 0x42ED50u, 0x53DEF8u);  // SceneNode_InvalidateSubtreePose
+    edi = memory<u32>(edi + 0x44);
+    if (edi != ebx) goto at53DEF1;
+at53DEFF:
+    edx = memory<u32>(esi + 0x24);
+    ecx = memory<u32>(0xE188A8u);
+    word60 = edx;
+    enter(c, entry - 0x60, 0x4BC410u, 0x53DF0Eu);  // Game_SetCameraMover
+    x0 = {};
+    ecx = wordC;
+    edi = word5C;
+    memory<u32>(esi + 0x38) = x0.u[0];
+    memory<u32>(esi + 0x3C) = x0.u[0];
+    memory<u32>(esi + 0x40) = x0.u[0];
+    memory<u32>(esi + 0x44) = x0.u[0];
+    memory<u32>(esi + 0x48) = x0.u[0];
+    esi = word58;
+    ebx = word54;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 4; return;
+}
+
+// 53E300
+Object_16* TMPL_Rec30_CopyConstruct(Object_16* self, Object_17* object) {
+    auto* string = as<String>(advance(self, 28));
+    self->field_0 = object->field_0;
+    auto* string2 = &object->field_1C;
+    self->field_4 = object->field_4;
+    self->field_8 = object->field_8;
+    self->field_C = object->field_C;
+    self->field_10 = object->field_10;
+    self->field_14 = object->field_14;
+    self->field_18 = object->field_18;
+    string->length = 0;
+    string->characters.address = 0;
+    string->assign(*string2);
+    const s32 global_CE221C = g_CE221C;
+    self->field_24 = 0;
+    const s32 value_24 = object->field_24;
+    if (value_24 != 0) {
+        self->field_24 = value_24;
+        call(u32(global_CE221C), 0, {value_24 + 4});
+    }
+    self->field_28 = 0;
+    const s32 value_28 = object->field_28;
+    if (value_28 != 0) {
+        self->field_28 = value_28;
+        call(u32(global_CE221C), 0, {value_28 + 4});
+    }
+    self->field_2C = 0;
+    const s32 value_2C = object->field_2C;
+    if (value_2C != 0) {
+        self->field_2C = value_2C;
+        call(u32(global_CE221C), 0, {value_2C + 4});
+    }
+    return self;
+}
+
+// 53E6F0
+s32 TMPL_CopyBackward_N30(s32 arg1, s32 arg2, s32 arg3) {
+    const s32 value = (arg2 - arg1) / 48;
+    const s32 value2 = arg3 - value * 48;
+    if (arg1 != arg2) {
+        const s32 value3 = arg3 - arg2;
+        do {
+            arg2 -= 48;
+            exe::TMPL_Rec30_Assign(arg2 + value3, arg2);
+        } while (arg2 != arg1);
+    }
+    return value2;
+}
+
+// 53E7E0
+void function_53E7E0() {
+    CharacterString characterString{};
+    characterString.field_18 = 15;
+    characterString.field_14 = 0;
+    characterString.field_4 = 0;
+    exe::CharacterString_AssignCounted(&characterString, kText_vector_T_too_long, 18);
+    struct { Logic_error_std part; u8 rest[36]; } logic_error_std_{};
+    Logic_error_std& logic_error_std = logic_error_std_.part;
+    exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
+    logic_error_std.field_0 = kTable_length_error_std;
+    exe::throwException(&logic_error_std, 0xd83f98);
+    return;
+}
+
+// 53E9D0
+void function_53E9D0(s32 i, s32 arg2, s32 arg3) {
+    for (; i != arg2; i += 48) exe::TMPL_Rec30_Assign(i, arg3);
+}
+
+// ---- functions whose arguments come in registers
+void enter_53C740(Cpu& c) { enterPrivate(c, 0, [&] { return FrameStatsScreen_Register(incoming<FrameStatsScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
+
+x32::Rep rows[] = {
+    {0x531FC0, "auto_menu", "function_531FC0", GAME_STDCALL(function_531FC0)},
+    {0x532360, "auto_menu", "MenuPromptScreen_Refresh", enter_532360},
+    {0x532CB0, "auto_menu", "MenuPromptScreen_WidgetEvent", GAME_MEMBER(MenuPromptScreen_WidgetEvent)},
+    {0x533120, "auto_menu", "MenuPromptScreen_Construct", GAME_MEMBER(MenuPromptScreen_Construct)},
+    {0x53C740, "auto_menu", "FrameStatsScreen_Register", enter_53C740},
+    {0x53D290, "auto_menu", "function_53D290", GAME_MEMBER(function_53D290)},
+    {0x53D5B0, "auto_menu", "function_53D5B0", GAME_MEMBER(function_53D5B0)},
+    {0x53DD90, "auto_menu", "HudFreeCameraScreen_Enter", enter_53DD90},
+    {0x53E300, "auto_menu", "TMPL_Rec30_CopyConstruct", GAME_MEMBER(TMPL_Rec30_CopyConstruct)},
+    {0x53E6F0, "auto_menu", "TMPL_CopyBackward_N30", GAME_CDECL(TMPL_CopyBackward_N30)},
+    {0x53E7E0, "auto_menu", "function_53E7E0", GAME_STDCALL(function_53E7E0)},
+    {0x53E9D0, "auto_menu", "function_53E9D0", GAME_CDECL(function_53E9D0)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

@@ -1,0 +1,39 @@
+// xships64b650e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xships64b650e_calls.h"
+
+namespace game::xships64b650e {
+namespace {
+// 64B650
+ShipCaptainCamera* ShipCaptainCamera_Construct(ShipCaptainCamera* self) {
+    exe::ShipCamera_ConstructBase(self);
+    self->field_3EC = -0.5235988f;
+    self->field_3F4 = 0;
+    self->field_400 = 0;
+    self->hasTarget = 0xcf5ce8;
+    self->yaw384 = kTable_ShipCaptainCamera;
+    self->field_24 = kTable_ShipCaptainCamera_;
+    self->field_170 = kTable_ShipCaptainCamera__;
+    self->field_3F0 = 1.553343f;
+    return self;
+}
+
+// 64B6B0
+s32 ShipCaptainCamera_GetModeName(ShipCaptainCamera* self) {
+    if (callVirtual<bool>(self->ship.get(), 23, {14})) return kText_PTBoat;
+    return kText_ShipCaptain;
+}
+
+// 64B860
+s32 HudShipStatusScreen_GetScreenId() {
+    return 69;
+}
+
+x32::Rep rows[] = {
+    {0x64B650, "auto_ships", "ShipCaptainCamera_Construct", GAME_MEMBER(ShipCaptainCamera_Construct)},
+    {0x64B6B0, "auto_ships", "ShipCaptainCamera_GetModeName", GAME_MEMBER(ShipCaptainCamera_GetModeName)},
+    {0x64B860, "auto_ships", "HudShipStatusScreen_GetScreenId", GAME_STDCALL(HudShipStatusScreen_GetScreenId)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

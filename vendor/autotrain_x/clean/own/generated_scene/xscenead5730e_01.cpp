@@ -1,0 +1,228 @@
+// xscenead5730e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xscenead5730e_calls.h"
+
+namespace game::xscenead5730e {
+namespace {
+// AD5730
+void FoliageSystem_SetBushNormalAllowed(FoliageSystem* self, s32 arg1) {
+    self->field_11 = u8(arg1);
+}
+
+// AD5740
+u8 Foliage_GetByte11(Foliage* self) {
+    return self->field_11;
+}
+
+// AD5750
+void FoliageOwner_SetRawByte(FoliageOwner* self, s32 arg1) {
+    self->field_10 = u8(arg1);
+}
+
+// AD7030
+Object_8* FoliageSystem_FindOrCreateTreeGroupType(FoliageSystem* self, Object_7* model) {
+    for (s32 i = 0; i < self->field_48.count; ++i) {
+        const s32 value_0 = model->field_0;
+        auto* object = self->field_48.block.get()[i].get();
+        const s32 value_02 = object->field_38.field_0;
+        auto* object2 = &object->field_38;
+        if (value_02 == value_0) {
+            s32 stricmp{};
+            if (value_02 == 0) {
+                stricmp = value_0 != 0 ? -1 : 0;
+            }
+            else if (value_0 == 0) {
+                stricmp = value_0 + 1;
+            }
+            else {
+                stricmp = exe::stricmp(object2->field_4, model->field_4);
+            }
+            if (stricmp == 0) return self->field_48.block.get()[i].get();
+        }
+    }
+    auto* allocate2 = as<TreeGroupType>(allocate(72u));
+    Object_8* construct{};
+    if (!allocate2) {
+        construct = nullptr;
+    }
+    else {
+        construct = exe::TreeGroupType_Construct(allocate2, model);
+    }
+    const s32 value_50 = self->field_50;
+    auto* pointerArray = &self->field_48;
+    if (self->field_48.count == value_50) {
+        s32 value = value_50 * 2;
+        if (value <= 1) value = 1;
+        exe::PointerArray_SetCapacity(pointerArray, value);
+    }
+    auto* p = pointerArray->block.get() + pointerArray->count;
+    if (p) (*p).address = addressOf(construct);
+    ++pointerArray->count;
+    return construct;
+}
+
+// AD71C0
+void FoliageSystem_SetEnabled(FoliageSystem* self, s32 arg1) {
+    auto* object = &self->field_54;
+    g_F8C20C = u8(arg1);
+    auto* child_4 = object->field_4.get();
+    for (;;) {
+        auto* child_8 = object->field_8.get();
+        if (child_4 == child_8) break;
+        exe::TerrainRenderObject_SetFlag40(child_4->terrainRenderObject_0, g_F8C20C);
+        child_4 = advance(child_4, 4);
+    }
+    auto* child_42 = self->field_64.field_4.get();
+    auto* object2 = &self->field_64;
+    for (;;) {
+        auto* child_82 = object2->field_8.get();
+        if (child_42 == child_82) return;
+        exe::TerrainRenderObject_SetFlag38(child_42->treeGroupInstance_0[0], g_F8C20C);
+        child_42 = advance(child_42, 4);
+    }
+}
+
+// AD77E0
+void FoliageTypeRecord_Destroy(FoliageTypeRecord* self) {
+    self->field_1C.destroy();
+    self->field_14.destroy();
+    self->field_C.destroy();
+}
+
+// AD7880
+// to polish: 3 places without a name
+void FoliageRefObject_Destroy_Provisional(FoliageRefObject* self) {
+    auto* child_4 = self->field_4.get();
+    const s32 global_CE2220 = g_CE2220;
+    if (child_4) {
+        if (call<s32>(u32(global_CE2220), 0, {advance(child_4, 4)}) == 0) callVirtual(child_4, 0);
+        self->field_4.address = 0;
+    }
+    auto* child_0 = self->field_0.get();
+    if (child_0) {
+        if (call<s32>(u32(global_CE2220), 0, {advance(child_0, 4)}) == 0) callVirtual(child_0, 0);
+        self->field_0.address = 0;
+    }
+    auto* child_40 = self->field_40.get();
+    if (child_40) {
+        if (call<s32>(u32(global_CE2220), 0, {advance(child_40, 4)}) == 0) callVirtual(child_40, 0);
+        self->field_40.address = 0;
+    }
+    self->field_38.destroy();
+    self->field_30.destroy();
+    self->field_28.destroy();
+}
+
+// AD83D0
+void function_AD83D0() {
+    CharacterString characterString{};
+    characterString.field_18 = 15;
+    characterString.field_14 = 0;
+    characterString.field_4 = 0;
+    exe::CharacterString_AssignCounted(&characterString, kText_vector_T_too_long, 18);
+    struct { Logic_error_std part; u8 rest[36]; } logic_error_std_{};
+    Logic_error_std& logic_error_std = logic_error_std_.part;
+    exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
+    logic_error_std.field_0 = kTable_length_error_std;
+    exe::throwException(&logic_error_std, 0xd83f98);
+    return;
+}
+
+// AD8440
+void function_AD8440() {
+    CharacterString characterString{};
+    characterString.field_18 = 15;
+    characterString.field_14 = 0;
+    characterString.field_4 = 0;
+    exe::CharacterString_AssignCounted(&characterString, kText_vector_T_too_long, 18);
+    struct { Logic_error_std part; u8 rest[36]; } logic_error_std_{};
+    Logic_error_std& logic_error_std = logic_error_std_.part;
+    exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
+    logic_error_std.field_0 = kTable_length_error_std;
+    exe::throwException(&logic_error_std, 0xd83f98);
+    return;
+}
+
+// AD84B0
+void function_AD84B0() {
+    CharacterString characterString{};
+    characterString.field_18 = 15;
+    characterString.field_14 = 0;
+    characterString.field_4 = 0;
+    exe::CharacterString_AssignCounted(&characterString, kText_vector_T_too_long, 18);
+    struct { Logic_error_std part; u8 rest[36]; } logic_error_std_{};
+    Logic_error_std& logic_error_std = logic_error_std_.part;
+    exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
+    logic_error_std.field_0 = kTable_length_error_std;
+    exe::throwException(&logic_error_std, 0xd83f98);
+    return;
+}
+
+// AD8C30
+void FoliageTypeRecord_DestroyRange(FoliageTypeRecord* foliageTypeRecord, FoliageTypeRecord* foliageTypeRecord2) {
+    for (; foliageTypeRecord != foliageTypeRecord2; foliageTypeRecord = advance(foliageTypeRecord, 48)) {
+        exe::FoliageTypeRecord_Destroy(foliageTypeRecord);
+    }
+}
+
+// AD8C60
+// to polish: 5 places without a name
+TreeGroupInstance* FoliageSystem_FindOrCreateTreeGroup(FoliageSystem* self, s32 arg1, TreeGroupInstance* treeGroupInstance, s32 arg3) {
+    Object_22& local2 = argumentObject<Object_22>(2);
+    auto* treeGroupInstance_0 = local2.treeGroupInstance_0.get();
+    Ref<FoliageSystem> local[2]{};
+    (*local).address = addressOf(self);
+    auto* object = &self->field_64;
+    u32 value = 0u;
+    for (;;) {
+        auto* child_4 = object->field_4.get();
+        if (!child_4 || value >= u32(s32(object->field_8.address - addressOf(child_4)) >> 2)) break;
+        auto* child_42 = object->field_4.get();
+        if (at<s32>(pointer<u8>(at<s32>(child_42, s32(value) * 4)), 0) == arg1) {
+            auto* child_43 = object->field_4.get();
+            if (at<s32>(pointer<u8>(at<s32>(child_43, s32(value) * 4)), 4) == s32(addressOf(treeGroupInstance_0))) {
+                return pointer<TreeGroupInstance>(at<s32>(object->field_4, s32(value) * 4));
+            }
+        }
+        ++value;
+    }
+    auto* allocate2 = as<TreeGroupInstance>(allocate(60u));
+    local2.treeGroupInstance_0.address = addressOf(allocate2);
+    TreeGroupInstance* construct{};
+    if (!allocate2) {
+        construct = nullptr;
+    }
+    else {
+        construct = exe::TreeGroupInstance_Construct(allocate2, arg1, treeGroupInstance_0, (*local)->field_3C, local2.field_4);
+    }
+    auto* child_44 = object->field_4.get();
+    local2.treeGroupInstance_0.address = addressOf(construct);
+    const u32 value2 = child_44 ? u32(s32(object->field_8.address - addressOf(child_44)) >> 2) : 0u;
+    if (!child_44 || value2 >= u32(object->field_C - s32(addressOf(child_44)) >> 2)) {
+        auto* child_8 = object->field_8.get();
+        exe::STL_TreeGroupVector_InsertAt(object, local, object, child_8, &local2);
+        return construct;
+    }
+    auto* child_82 = object->field_8.get();
+    child_82->treeGroupInstance_0[0].address = addressOf(construct);
+    object->field_8.address = addressOf(&child_82->field_4);
+    return construct;
+}
+
+x32::Rep rows[] = {
+    {0xAD5730, "auto_scene", "FoliageSystem_SetBushNormalAllowed", GAME_MEMBER(FoliageSystem_SetBushNormalAllowed)},
+    {0xAD5740, "auto_scene", "Foliage_GetByte11", GAME_MEMBER(Foliage_GetByte11)},
+    {0xAD5750, "auto_scene", "FoliageOwner_SetRawByte", GAME_MEMBER(FoliageOwner_SetRawByte)},
+    {0xAD7030, "auto_scene", "FoliageSystem_FindOrCreateTreeGroupType", GAME_MEMBER(FoliageSystem_FindOrCreateTreeGroupType)},
+    {0xAD71C0, "auto_scene", "FoliageSystem_SetEnabled", GAME_MEMBER(FoliageSystem_SetEnabled)},
+    {0xAD77E0, "auto_scene", "FoliageTypeRecord_Destroy", GAME_MEMBER(FoliageTypeRecord_Destroy)},
+    {0xAD7880, "auto_scene", "FoliageRefObject_Destroy_Provisional", GAME_MEMBER(FoliageRefObject_Destroy_Provisional)},
+    {0xAD83D0, "auto_scene", "function_AD83D0", GAME_STDCALL(function_AD83D0)},
+    {0xAD8440, "auto_scene", "function_AD8440", GAME_STDCALL(function_AD8440)},
+    {0xAD84B0, "auto_scene", "function_AD84B0", GAME_STDCALL(function_AD84B0)},
+    {0xAD8C30, "auto_scene", "FoliageTypeRecord_DestroyRange", GAME_STDCALL(FoliageTypeRecord_DestroyRange)},
+    {0xAD8C60, "auto_scene", "FoliageSystem_FindOrCreateTreeGroup", GAME_MEMBER(FoliageSystem_FindOrCreateTreeGroup)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

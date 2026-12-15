@@ -1,0 +1,74 @@
+// xships8455a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xships8455a0e_calls.h"
+
+namespace game::xships8455a0e {
+namespace {
+// 8455A0
+void Shipyard_ClearObservedUnitRecords(Shipyard* self, s32 arg1) {
+    auto* child_4 = self->field_770.field_4.get();
+    auto* object = &self->field_770;
+    bool leave = false;
+    for (;;) {
+        auto* child_8 = object->field_8.get();
+        if (child_4 == child_8) {
+            leave = true;
+            break;
+        }
+        if (child_4->field_C == arg1) break;
+        child_4 = advance(child_4, 16);
+    }
+    Object_3* object2{};
+    Object_5* child_42{};
+    if (!leave) {
+        child_4->field_C = 0;
+        child_42 = self->field_780.field_4.get();
+        object2 = &self->field_780;
+    }
+    else {
+        child_42 = self->field_780.field_4.get();
+        object2 = &self->field_780;
+    }
+    for (;;) {
+        auto* child_82 = object2->field_8.get();
+        if (child_42 == child_82) return;
+        if (child_42->field_30 == arg1) break;
+        child_42 = advance(child_42, 76);
+    }
+    child_42->field_4 = 0;
+    child_42->field_8 = 0;
+    child_42->field_30 = 0;
+}
+
+// 8457E0
+void Shipyard_ConsumeStock(Shipyard* self, s32 arg1, s32 arg2) {
+    auto* child_4 = self->field_770.field_4.get();
+    auto* object = &self->field_770;
+    for (;;) {
+        auto* child_8 = object->field_8.get();
+        if (child_4 == child_8) return;
+        if (child_4->field_4->field_70 == arg1) break;
+        child_4 = advance(child_4, 32);
+    }
+    const s32 value_8 = child_4->field_8;
+    if (value_8 > arg2) {
+        child_4->field_8 = value_8 - arg2;
+        return;
+    }
+    child_4->field_8 = 0;
+}
+
+// 8459C0
+s32 function_8459C0(u32 value, s32 arg1, s32 arg2, s32 arg3) {
+    exe::STL_UninitializedFillNShipyardHangars(arg1, arg2, arg3, value, arg3, value & 0xFFFFFF00u);
+    return arg2 * 16 + arg1;
+}
+
+x32::Rep rows[] = {
+    {0x8455A0, "auto_ships", "Shipyard_ClearObservedUnitRecords", GAME_MEMBER(Shipyard_ClearObservedUnitRecords)},
+    {0x8457E0, "auto_ships", "Shipyard_ConsumeStock", GAME_MEMBER(Shipyard_ConsumeStock)},
+    {0x8459C0, "auto_ships", "function_8459C0", GAME_MEMBER(function_8459C0)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

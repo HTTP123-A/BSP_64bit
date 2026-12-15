@@ -76,7 +76,7 @@ static void tryOpen() {
     if (g_vsRegs.empty()) loadVsRegs();   // cWorldMat registers (vs_regs.tsv); missing file = every material world-unknown
     H->reserved[r7s::kHostCapsIndex] |= fp::kHostCapFramePacket;   // after Header::hostOpen = 1 (Attach)
     const fp::Header& h = *g_s.pv.hdr();
-    Log("fp: frame packet %s open (%zu bytes, generation %u, DLL mode %u, check frames %u, %zu vs_regs): caps bit %u set (CHUA THU)",
+    Log("fp: frame packet %s open (%zu bytes, generation %u, DLL mode %u, check frames %u, %zu vs_regs): caps bit %u set (untested)",
         nm, bytes, h.generation, h.mode, h.checkFrames, g_vsRegs.size(), fp::kHostCapFramePacket);
 }
 

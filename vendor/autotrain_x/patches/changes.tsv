@@ -1,0 +1,12 @@
+# changes that are not bytes of the image. id	va	state	level	what	note
+# state: open | clean:MODULE (our C++, switch MODULE in clean/replace.ini; the start check says when it is off) | shim (done in our import / D3D layer) | none (nothing to do, reason in note). level: must = the game is wrong or dies without it, later = comfort, looks, speed
+HEEL2	009329C0	clean:motion_ships	later	heel of a turning ship: model HEEL2 ([heel] model=1) and wave roll that fades when a submarine dives	clean/own/motion.cpp (all four ship kinds), or module shipphys (surface ships). Switched off, the older HEEL + WAVEROLL of the exe file run
+WAVEROLL_RACE	009329C0	clean:motion_ships	later	our own WAVEROLL code (00CE19C0) keeps scratch words that all job threads share: now and then one ship gets another one's wave for a step	the C++ has no shared scratch words. Switched off, it is as in the 32-bit game
+ULTRA	00A6AA00	open	later	Lua table Ultra (MslGuide, SamStep, AamStep, TorpStep, CIWSControl, SubControl ...)	scripts ask "if Ultra.x" and use their own Lua version without it: same rules, slower, not bit equal. Needs a clean luaL_register + modules msl, luasys
+DOCS	00CE22F0	shim	must	Documents folder with letters outside the ANSI code page (Vietnamese OneDrive path): the title screen never ends	imports/imp_system.cpp asks the Unicode function and gives a name the exe can use (ansi_folder)
+MOUSE	00BECF3E	open	later	mouse pointer stays inside the window while the game has hidden it	belongs to the window of the 64-bit program (imports/imp_user32.cpp, owner: helper A)
+D3DXHANDLES	00CE23F8	shim	must	shader constant handles above 2 GB	d3d9/d3dx.cpp makes its own constant table, handles are guest addresses
+X87MAIN	00000000	shim	must	Direct3D 9's CreateDevice sets the main thread to 24 bits	d3d9/facade.cpp sets c.cw = 007F
+UNWIND	00A68B80	none	later	LuaObjects left over after a Lua error	only our C++ ports without unwind handlers leave them; the translation has the exe's handlers. Needed again when such a port (clean/) is switched on
+ENGINE_LOG	004254B0	none	later	engine messages and Lua print go to bsp_debug.log (xlive/stub/alter_compat.cpp)	diagnosis only; a clean function at 004254B0 / 00BFE2B6 can do it
+AI_YAW	007F6190	none	later	nearest yaw where a mount may fire: endless loop for a mount that may turn everywhere and fire nowhere	off in the shipped settings, no known mount is like that

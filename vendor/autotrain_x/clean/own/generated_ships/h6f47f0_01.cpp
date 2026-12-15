@@ -1,0 +1,38 @@
+// by hand: fix_rest, 15.12.2026; the judge: proven
+#include "h6f47f0_calls.h"
+
+namespace game::h6f47f0 {
+namespace {
+// 6F47F0
+// to polish: 2 places without a name
+// health after a repair by this part of the full health
+float repaired(const UnitInstance* unit, float part) {
+    const float full = unit->field_36C, health = full * part + unit->field_370;
+    return full > health ? health : full;
+}
+
+void CommandBuilding_Repair(CommandBuilding* self, UnitInstance* unit, float time, float duration) {
+    auto* settings = exe::GameSingleton_00e19a64_GetOrCreate(self);
+    const float part = float(double(at<float>(settings, self->field_770 * 4 + 0x2C)) * time / duration);
+    if (part > 0.0f && unit->field_36C > unit->field_370) exe::UnitInstance_SetHealth(unit, repaired(unit, part));
+
+    settings = exe::GameSingleton_00e19a64_GetOrCreate(0);
+    const float childPart = float(double(at<float>(settings, self->field_770 * 4 + 0x2C)) * time / exe::GameSingleton_00e19a64_GetOrCreate(0)->field_40);
+    if (!(childPart > 0.0f)) return;
+    for (auto* child = unit->unitInstance_48.get(); child; child = child->unitInstance_44.get()) {
+        if (!callVirtual<bool>(child, 23 /* IsKindOf */, {4})) continue;
+        exe::UnitInstance_SetHealth(child, repaired(child, childPart));
+        if (child->field_370 >= child->field_36C && child->field_5D != 0) {
+            OwnedString key;
+            exe::NativeString_Assign(&key, kText_destroyed);
+            callVirtual(child, 103, {&key, 0});
+        }
+    }
+}
+
+x32::Rep rows[] = {
+    {0x6F47F0, "auto_ships", "CommandBuilding_Repair", GAME_MEMBER(CommandBuilding_Repair)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

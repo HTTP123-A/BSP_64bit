@@ -1,0 +1,51 @@
+STATE of subject script (branch script; generator lane: branch autocpp_script)
+
+ALL SWITCHES OFF (decision of 15 Dec) until the independent sweep has given its verdicts.
+
+TEST: clean/tests/writer/script_bindings_test.cpp (Linux, g++, lin.sh or run3.sh in clean/tests/script_tools): 464 functions, our version against the exe's, whole numbers and pointers
+compared exactly. It replaces script_test.cpp, whose comparison let 0/1 and wrong pointers pass. Seeds 1 and 21 x 30 rounds: 0 unexplained differences, 448 and 452 equal, 9 to 11 with a
+difference that was read (list kExplained in the test), 0 to 1 without a usable case. Branch coverage not measured.
+It found these faults of ours, all repaired:
+  AddWaterLoad          the message had the address of a text as its virtual table: would have crashed the game
+  SetFireDamage, SetWaterDamage   two fields of the message swapped, one turned around
+  KillBullets, KillStationaries   another way to die (2 instead of 0); Kill of a group with a second argument
+  GetFormationPositions second coordinate read 48 bytes too far: the macro FIELD must not be used with arrays other than [1]
+  SquadronSetAttackAlt, SquadronSetReleaseAlt, SquadronSetTravelSpeed   third argument only counts when there are exactly three
+SWEEP of aa59dfd7825b6ea29 (made-up inputs, independent comparison), list agents/sub/fn_tools/out/t4/for_script.tsv, made from 94713e6: 328 equal, 74 equal so far, 95 not judged,
+33 different. Of the 33, four were faults of ours and are repaired (judge again):
+  PilotMoveToRange      third argument, the distance, was not used
+  Force3dVisibility     with nil for the unit it counts for all
+  LandConvoySetPath     nil takes the path away
+  KillTorpedoesFromUnit nil: the torpedoes whose launcher is gone
+  (SetWeaponDirectorTargetEnable: the fourth argument counts only when there are exactly four; no script is known to give five)
+The others of the 14 modules were read: branches for network games (EntityTurnTo*, SetRoleAvailable, PutFormationTo), getters whose answer the exe throws away (PutTo, PutRelTo,
+IsUnitUntouchable), functions that never look at the Lua state and got none (Save, EndSCore, EndScene), the name that the exe registers once, and the cases of kExplained.
+NOT READ: the four of the modules lua_values and lua_reader: B67080 (ours leaves the Lua stack one entry higher), B68D70, BD7A20, BD7A30.
+
+SECOND SWEEP (fn_tools/out/t4/script_menu_off_5785fd0.tsv, after 4debddd), script rows: 317 equal, 146 weak (too few sides), 2 intended, 28 untested, 37 open.
+The five repaired ones: four equal, PilotMoveToRange weak without a fault. The open ones of the 14 modules were read, no new fault:
+  JoinFormation without a leader would crash in the exe; SquadronSetBaseUnsupported and SupportManagerEnable would put nothing into a list as an entry: ours returns.
+  LuaObjectives_Add, AddUnit, RemoveUnit: the exe looks at all targets first, ours only when a player is meant. GetBorderCross asks once more whether it is a unit.
+  The rest is the name that the exe registers once, network branches, getters without use, and the functions that need a Lua state.
+Open and not read: B67080, B68D70, BD63B0, BD7130, BD7A20, BD7A30 (lua_values, lua_reader).
+
+NOT TESTED: GetCameraPosRot (the exe answers three values, ours one: what a script sees differs), what happens behind the stand-ins of the test (Loading_Start: the stand-in hid that
+0x68A670 writes 64 bytes), RemoveListener without warnings, network games (CountdownCancel does not tell the other machines), ClearThink (no usable case).
+These repairs are compiled with g++ only, not with MSVC.
+
+  script_spawning     in the same test.
+  script_lua_values, script_lua_reader   own test lua_values_test.cpp: on the merged version 39 equal, 0 different, 21 without a usable case, the last 4
+                      not reached in 450 s (the run before the merge had 42 equal, 22 without a case). BD7130 and BD7A30 not called.
+
+GENERATOR: first run with the old core: 154 equal (class 1), 83 weak, 184 untested, 9 wrong, 7 do not compile, 145 not written. NONE of them read yet, all off, not handed over.
+  Core bc3af69 is merged, run.py has NOT been run again. "result not known" functions can lack a return value (mov eax, esi at the end).
+  Most untested ones read Lua tables; the generator has no Lua state, clean/tests/writer/lua_values_test.cpp has one.
+
+NEXT
+  1. Find why the exe faults at 0x94 while showing a table (string < string does, the C locale is not set up; something else too), then measure branch coverage.
+  2. Run the generator again, read class 1, add lua_values and lua_reader to SKIP.
+  3. Death and birth of a unit in Lua: 929800, 928C80, 928A00, 440F50; then 887E50, 690FD0.
+  4. Class readers 87CA80, 7D1F70, 960230, 87D7B0, 83B5E0 as tables of {path, offset, default}: rows.py and path.py in clean/tests/script_tools make the rows.
+
+TOOLS: clean/tests/script_tools. lin.sh "MODULES" "TESTS" "COMMAND" = g++ and test on Ubuntu (folder script_ub, 3 jobs); run3.sh ROUNDS "ADDRESSES" = the test of the script functions in three jobs.
+NOT RUN: reg.sh and a full MSVC build after the merge (night rule 9).

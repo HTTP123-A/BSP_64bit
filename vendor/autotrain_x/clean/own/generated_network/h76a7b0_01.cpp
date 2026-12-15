@@ -1,0 +1,29 @@
+// by hand: fix_network, 15.12.2026; the judge: proven
+#include "h76a7b0_calls.h"
+
+namespace game::h76a7b0 {
+namespace {
+// 76A7B0
+void Session_ApplyServerInfo(Session* self, ServerInfo* info, u32) {
+    self->field_128 = info->field_18;
+    self->field_12A = info->field_19;
+    const char* from = info->name;
+    char* to = self->name;
+    while ((*to++ = *from++) != 0) {}
+    self->field_169 = info->field_3B;
+    self->field_129 = info->field_3D;
+    self->field_127 = info->field_3C;
+    self->field_16C = info->field_40;
+    self->field_12D = info->field_45;
+    self->field_12C = info->field_44;
+    self->field_170 = info->field_48;
+    self->field_174 = info->field_4C;
+    for (s32 i = 0; i < 14; ++i) self->settings[i] = info->settings[i];
+}
+
+x32::Rep rows[] = {
+    {0x76A7B0, "auto_network", "Session_ApplyServerInfo", GAME_MEMBER(Session_ApplyServerInfo)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

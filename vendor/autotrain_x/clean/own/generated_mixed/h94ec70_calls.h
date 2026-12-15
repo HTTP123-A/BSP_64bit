@@ -1,0 +1,12 @@
+#pragma once
+#include "h94ec70_types.h"
+
+namespace game::h94ec70 {
+
+namespace exe {
+inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
+inline s32 strchr(Word a1, Word a2) { return call<s32>(0xBF86F0, 0, {a1, a2}); }
+inline s32 STL_LegacySboString_ConstructSubstring(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x4CDBE0, self, {a1, a2, a3}); }
+inline s32 function_849170(Word self, Word a1) { return call<s32>(0x849170, self, {a1}); }
+}
+}

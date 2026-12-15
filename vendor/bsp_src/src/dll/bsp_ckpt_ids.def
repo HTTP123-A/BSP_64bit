@@ -1,0 +1,15 @@
+// bsp_ckpt_ids.def - the checkpoint id table (user 11/12: encode with a map table, print little in the game).
+// One line per checkpoint: X(NAME, id, category, "description", "meaning of a", "meaning of b")
+// ids are u16 and never reused; tools\ckpt_dump.py reads this file directly to decode a dump (no build step).
+// categories: init alloc table load ipc exit port render heap (bits in [ckpt] mask, see bsp_ckpt.h)
+X(kStrAlloc,      1, kAlloc, "string pool allocate",          "block",        "size")
+X(kStrFree,       2, kAlloc, "string pool release",           "block",        "size")
+X(kGameAlloc,     3, kAlloc, "game pool allocate",            "block",        "size")
+X(kGameFree,      4, kAlloc, "game pool release",             "block",        "size")
+X(kObjRegister,  20, kTable, "objtab register (0x4F71D0)",    "object",       "-")
+X(kObjDtor,      21, kTable, "objtab base dtor (0x4F71A0)",   "object",       "-")
+X(kHeapPhase,    40, kLoad,  "heapcheck phase point",         "phase string", "-")
+X(kHeapClean,    60, kHeap,  "heapcheck clean",               "-",            "-")
+X(kHeapBad,      61, kHeap,  "heapcheck BAD",                 "bucket",       "-")
+X(kExitProcess,  80, kExit,  "ExitProcess (exe import)",      "exit code",    "-")
+X(kTermSelf,     81, kExit,  "TerminateProcess(self)",        "exit code",    "-")

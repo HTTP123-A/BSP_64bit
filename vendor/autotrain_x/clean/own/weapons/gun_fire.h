@@ -1,0 +1,294 @@
+// gun_fire.h - one shot: the barrel, the scatter, the effects, and the thing that flies.
+#pragma once
+#include "gun.h"
+
+namespace weapon_cpp::gun_fire {
+using gun::isArtillery;
+
+// ---- scatter
+inline bool isShell(int32_t shotKind) { return shotKind >= kShellFirst && shotKind <= kShellLast; }
+// the crew or pilot of the computer whose skill changes the scatter; nullptr = a player, or nobody
+inline const void* scatterSource(const Gun* gun) {
+    const Unit* const unit = gun->unit;
+    if (unit == nullptr || gun->ammunition->shot == nullptr) return nullptr;
+    if (isKind(unit, kPlane) && gun->cls->kind == kPlaneBarrels) return computerHolds(unit, 1) ? static_cast<const Plane*>(unit)->pilot : nullptr;
+    const int32_t kind = gun->ammunition->shot->kind;
+    if (kind == kTorpedoShot) return gun->torpedoCrew != nullptr && computerHolds(unit, 5) ? gun->torpedoCrew : nullptr;
+    if (kind == kDepthCharge) return !computerHolds(unit, 7) ? nullptr : gun->depthChargeCrewB != nullptr ? gun->depthChargeCrewB : gun->depthChargeCrewA;
+    if (kind == kFlakShot) return computerHolds(unit, 3) ? gun->flakCrew : nullptr;
+    if (isShell(kind)) return computerHolds(unit, 4) ? gun->shellCrew : nullptr;
+    return gun->bulletCrew != nullptr && computerHolds(unit, 2) && computerHolds(unit, 3) ? gun->bulletCrew : nullptr;
+}
+inline float scatterOf(const Gun* gun) {
+    const bool light = gun::isAntiAir(gun->cls->kind);
+    const float scatter = light && settings()->exactGuns != 0 ? 0.0f : gun->ammunition->scatter;
+    const void* const source = scatterSource(gun);
+    return source != nullptr ? scatter * scatterFactorOf(source) : scatter;
+}
+// tubes side by side: evenly from -spread / 2 to spread / 2
+inline float tubeAngle(float spread, int32_t tubes, int32_t tube) { return tubes < 2 ? 0.0f : spread / static_cast<float>(tubes - 1) * static_cast<float>(tube) - spread * 0.5f; }
+// a random point in a cone around the barrel. turn, out: given when another computer has fired this shot
+inline Vec3 scattered(Gun* gun, const Axes& muzzle, float scatter, bool isGiven, float turn, float out) {
+    if (!isGiven) {
+        turn = randomBetween(0.0f, kTwoPi);
+        out = sineOf(scatter) / cosineOf(scatter) * randomBetween(0.0f, 1.0f);
+        if (gun->unit != nullptr && gun->ammunition->shot != nullptr && isShell(gun->ammunition->shot->kind)) out *= gun->unit->shellScatter;
+    }
+    const float modifier = scatterModifier(gun->unit);
+    gun->scatterTurn = turn * modifier;                                      // sent to the other players
+    gun->scatterOut = out * modifier;
+    return muzzle.forward + (muzzle.up * cosineOf(gun->scatterTurn) + muzzle.right * sineOf(gun->scatterTurn)) * gun->scatterOut;
+}
+
+// ---- which barrel, from where
+inline int32_t nextReadyBarrel(const Gun* gun) {                             // the first loaded one from the barrel on, else that barrel
+    for (int32_t i = 0; i < gun->barrelCount; ++i) {
+        const int32_t barrel = (gun->barrel + i) % gun->barrelCount;
+        if (gun->reloadLeft[barrel] <= 0.0f) return barrel;
+    }
+    return gun->barrel;
+}
+inline void chooseBarrel(Gun* gun) {
+    const bool isShared = isKind(gun, kSharedGun);
+    if (isShared && isGuest()) {                                             // the host has said which one
+        const int32_t last = static_cast<int32_t>(gun->cls->muzzles.size()) - 1;
+        gun->barrel = gun->barrelFromHost > last ? last : gun->barrelFromHost;
+        if (gun->barrel < 0) gun->barrel = 0;
+        return;
+    }
+    gun->barrel = nextReadyBarrel(gun);
+    if (isShared) gun->barrelFromHost = gun->barrel;
+}
+inline Matrix muzzleMatrix(const Gun* gun) {
+    const Matrix& muzzle = worldOf(gun->muzzleNode);
+    const Entity* const carrier = gun->parent;
+    if (carrier == nullptr || !movesBetweenSteps(carrier)) return muzzle;
+    Matrix room;
+    return *movementSince(carrier, &room) * muzzle;
+}
+inline bool takeRound(Gun* gun, int32_t barrel) {                            // true: the last one; the barrel then gets a new magazine
+    Magazine* const m = gun->magazine;
+    if (m->left == nullptr) return false;
+    return --m->left[barrel] <= 0;
+}
+inline void throwBack(Gun* gun) {                                            // recoil; some models have no barrels that move
+    if (gun->cls->recoilDistance == 0.0f || static_cast<uint32_t>(gun->barrel) >= gun->barrels.size()) return;
+    Barrel& barrel = gun->barrels.first[gun->barrel];
+    if (barrel.speed == 0.0f) barrel.speed = gun->cls->recoilSpeed;
+}
+inline bool isInMenu() { const InputState* const s = input()->state; return s->menuOpen != 0 && s->menuTime > 0.0f; }       // ?
+
+inline void __fastcall fire(Gun* gun, Edx, bool isGiven, float turn, float out) {
+    if (isInMenu() || gun->dead != 0 || (gun->failure > 0 && !isGuest())) return;
+    const Matrix muzzle = muzzleMatrix(gun);
+    chooseBarrel(gun);
+    const int32_t barrel = gun->barrel;
+    const bool hasMuzzles = gun->cls->muzzles.size() > 0;
+
+    const float scatter = scatterOf(gun);
+    Vec3 direction = muzzle.forward;
+    if (gun->ammunition->shot->kind == kTorpedoShot) {
+        direction = turnedAround(direction, muzzle.up, tubeAngle(scatter, static_cast<int32_t>(gun->cls->muzzles.size()), barrel));
+    } else if (scatter > 0.0f) direction = scattered(gun, muzzle.axes(), scatter, isGiven, turn, out);
+
+    const Vec3 inGun = hasMuzzles ? gun->cls->muzzles.first[barrel] : Vec3{0, 0, 0};
+    const Vec3 place = hasMuzzles ? placed(inGun, muzzle) : worldOf(gun->yawNode).place;
+    const int32_t magazine = hasMuzzles ? barrel : 0;
+    const bool isLast = takeRound(gun, magazine);
+    weapon_cpp::spawnShot(gun, &place, &inGun, &direction, isLast);
+    if (isLast) gun->magazine->left[magazine] = gun->magazine->shotsPerBarrel;
+
+    throwBack(gun);
+    weapon_cpp::rearm(gun, barrel, true);
+    gun->barrelPause = gun->ammunition->barrelPause;
+    gun->barrel = (barrel + 1) % gun->barrelCount;
+}
+
+// ---- what is seen, heard and felt of a shot
+inline void startSteadyFire(Gun* gun, const Matrix& muzzle) {                // flame of a gun that fires on and on
+    EffectDescription* const description = gun->ammunition->steadyFireEffect;
+    if (description == nullptr) return;
+    if (gun->steadyFire == nullptr) {
+        Ptr32<Effect> effect = nullptr;
+        startEffect(&effect, description, gun->muzzleNode, &muzzle);
+        keepEffect(&gun->steadyFire, &effect);
+        letGo(effect);
+        setLoudness(gun->steadyFire, gun->unit->silentGuns != 0 ? 0.0f : 1.0f);
+    } else moveEffect(gun->steadyFire, &muzzle);
+    tellFireEffect(gun->unit, gun, nullptr);
+}
+inline void feelSteadyFire(Gun* gun, bool isOwn) {
+    if (gun->ammunition->steadyFeel == 0 || (gun->steadyFeelOn != 0) == isOwn) return;
+    if (isOwn) startFeel(gun->ammunition, gun); else stopFeel(gun->ammunition, gun);
+    gun->steadyFeelOn = isOwn;
+}
+inline void startMuzzleFire(Gun* gun, const Matrix& muzzle) {
+    EffectDescription* const description = gun->ammunition->fireEffect;
+    if (description == nullptr) return;
+    Effect* const effect = startEffect(description, gun->muzzleNode, &muzzle);
+    if (effect != nullptr) {
+        effect->startedHere = 1;
+        setLoudness(effect, gun->unit->silentGuns != 0 ? 0.0f : 1.0f);
+    }
+    tellFireEffect(gun->unit, gun, effect);
+    letGo(effect);
+}
+inline void startAtCamera(const Gun* gun) {                                  // only for the player who fires
+    Entity* const camera = game()->camera;
+    if (camera == nullptr || gun->ammunition->playerFireEffect == nullptr) return;
+    const Matrix place = matrixOf(kUpright, positionOf(camera));
+    Effect* const effect = startEffect(gun->ammunition->playerFireEffect, &place);
+    if (effect != nullptr) effect->startedHere = 1;
+    letGo(effect);
+}
+inline void shake(const Gun* gun) {
+    if (gun->ammunition->cameraShake == 0.0f || game()->camera == nullptr) return;
+    const Actor* steered = playerObject();
+    if (steered == nullptr) return;
+    if (isKind(steered, kSquadron)) steered = static_cast<const Squadron*>(steered)->leader;
+    if (gun->unit == steered) shakeCamera(game()->camera, gun->ammunition->cameraShake);
+}
+inline void holdOthersBack(const Gun* gun) {                                 // the guns of a ship do not fire all at once
+    Unit* const unit = gun->unit;
+    if (isArtillery(gun->cls->kind)) unit->artilleryPause = randomBetween(0.075f, 0.225f);
+    if (gun->cls->kind == kTorpedoTube) unit->torpedoPause = torpedoPauseFor(unit);
+}
+
+// ---- what flies
+enum class Tracer { noShot, no, yes };
+inline Tracer nextInPattern(Gun* gun, bool isLast) {
+    Tracer result = isLast ? Tracer::yes : Tracer::no;
+    if (gun->tracerPattern != -1) {
+        const uint32_t entry = gun->magazine->pattern[gun->patternPlace];
+        result = entry == 0 ? Tracer::noShot : (entry & 2) != 0 ? Tracer::yes : Tracer::no;
+    }
+    const int32_t length = gun->magazine->shotsPerBarrel * gun->shotsInOne;
+    gun->patternPlace = length == 0 ? 0 : (gun->patternPlace + 1) % length;
+    return result;
+}
+inline bool isMadeByHost(int32_t shotKind) { return (shotKind >= 8 && shotKind <= 0xF) || shotKind == 0x12 || shotKind == 0x13; }
+inline void createAll(Gun* gun, const Vec3* place, const Vec3& direction, bool tracer) {       // some guns fire a ring of shots
+    const int32_t count = gun->cls->shotsPerTrigger;
+    if (count <= 1) { weapon_cpp::createShot(gun, place, &direction, tracer); return; }
+    const bool isSteep = direction.y * direction.y > 0.998f * length2(direction);
+    const Vec3 right = unitOf(cross(isSteep ? Vec3{0, 1, 0.1f} : Vec3{0, 1, 0}, direction)), up = unitOf(cross(direction, right));
+    for (int32_t i = 0; i < count; ++i) {
+        const float angle = static_cast<float>(i) * kTwoPi / static_cast<float>(count);
+        const Vec3 one = direction + (right * cosineOf(angle) + up * sineOf(angle)) * gun->cls->shotCone;
+        weapon_cpp::createShot(gun, place, &one, tracer);
+    }
+}
+inline void sendShot(const Gun* gun) {
+    const bool hasFuse = gun->cls->kind == kFlak || (gun->cls->kind == kDualPurpose && gun->ammunitionIndex == 1);
+    ShotMessage m;
+    shotMessage(&m, gun, gun->barrelFromHost, gun->scatterTurn, gun->scatterOut, hasFuse, hasFuse ? gun->shotOrder->value : 0.0f);
+    sendToAll(gun, &m.base);
+}
+inline void __fastcall spawnShot(Gun* gun, Edx, const Vec3* place, const Vec3* inGun, const Vec3* wanted, bool isLast) {
+    const int32_t player = gun->controllingPlayer == kNobody && isKind(gun, kPlaneGun) ? gun->unit->gunPlayer : gun->controllingPlayer;
+    const bool isOwn = player == game()->localPlayer;
+    const Matrix muzzle = matrixOf(kUpright, *inGun);
+    if (gun->triggerHeld != 0) {
+        startSteadyFire(gun, muzzle);
+        feelSteadyFire(gun, isOwn);
+    }
+    startMuzzleFire(gun, muzzle);
+    holdOthersBack(gun);
+    if (isOwn) startAtCamera(gun);
+    shake(gun);
+
+    const Tracer tracer = nextInPattern(gun, isLast);
+    const ShotClass* const shot = gun->ammunition->shot;
+    if (shot == nullptr || tracer == Tracer::noShot || (isGuest() && isMadeByHost(shot->kind))) return;
+    Vec3 direction;
+    shotDirection(gun, &direction, wanted);
+    createAll(gun, place, direction, tracer == Tracer::yes);
+    if (isKind(gun, kSharedGun)) sendShot(gun);
+}
+
+inline const Plane* asPlane(const Unit* unit) { return isKind(unit, kPlane) ? static_cast<const Plane*>(unit) : nullptr; }
+inline const Actor* shooterOf(const Unit* unit, const Plane* plane) {        // shots of a led squadron count for its first plane
+    return plane != nullptr && plane->ledByPlayer > 0.0f ? static_cast<const Actor*>(plane->squadron->leader) : unit;
+}
+inline void setUsualLook(Shot* shot) {
+    const Vec3 one{1, 1, 1}, still{0, 0, 0};
+    setLook(shot, &one, &still);
+}
+inline bool isNearPlayersShip(const Gun* gun) {
+    Actor* const player = playerObject();
+    if (gun->ammunitionIndex != 0 || player == nullptr || !isKind(player, kShip)) return false;
+    return length2(gun->shotPlace - positionOf(player)) < 150.0f * 150.0f && gun->unit != player;
+}
+inline void __fastcall createShot(Gun* gun, Edx, const Vec3* place, const Vec3* direction, bool tracer) {
+    Unit* const unit = gun->unit;
+    Shot* const shot = makeShot(gun->ammunition->shot, unit->side, place, direction, tracer, isNearPlayersShip(gun), gun->shotOrder);
+    if (shot == nullptr) return;
+    shot->body->id = gun->id;
+    shot->body->side = unit->side;
+    gunReceivesShot(gun, shot);
+    gun->lastShotTime = gameTime();
+    if (gun->cls->addsOwnVelocity != 0) {
+        shot->carrierVelocity = velocityOf(unit);
+        shot->velocity = shot->velocity + shot->carrierVelocity;
+    }
+    if (gun->shotsInOne != 1) countAs(shot, static_cast<float>(gun->shotsInOne));
+    setUsualLook(shot);
+    shot->shooterPlayer = static_cast<uint32_t>(gun->controllingPlayer);
+    if (gun->controllingPlayer == kNobody && isKind(gun, kPlaneGun)) shot->shooterPlayer = static_cast<uint32_t>(shooterOf(unit, asPlane(unit))->gunPlayer);
+    addShot(unit, shot);
+}
+
+// ---- a shot without a gun: from one point of a moving object to another one, so that it falls exactly there
+// The flight in steps of 1/30 s until it is as low as the goal. Returns how long that takes and where it comes down.
+struct Landing { float seconds; Vec3 place; };
+inline Landing fallDown(const Vec3& from, Vec3 velocity, float goalHeight, float dt) {
+    Vec3 place = from;
+    float before = from.y + 0.01f;
+    float steps = 0.0f;
+    const Vec3 flatStep = flat(velocity) * dt;
+    if (from.y > goalHeight) {
+        do {
+            before = place.y;
+            place = place + velocity * dt;
+            place.y -= 0.5f * kGravity * dt * dt;
+            velocity.y -= kGravity * dt;
+            steps += 1.0f;
+        } while (place.y > goalHeight);
+    }
+    const float tooFar = (place.y - goalHeight) / (place.y - before);        // part of the last step
+    return {(steps - tooFar) / 30.0f, place - flatStep * tooFar};
+}
+inline void __fastcall shootBetween(Unit* unit, GunClass* cls, Entity* carrier, const Vec3* from, const Vec3* to, float speed, bool tracer) {
+    ShotClass* const shotClass = loadedClass(cls)->ammunition->shot;
+    if (shotClass == nullptr) return;
+    refresh(carrier);
+    const Vec3 start = placed(*from, carrier->world), goal = placed(*to, carrier->world);
+    const Landing landing = fallDown(start, unitOf(goal - start) * speed, goal.y, 1.0f / (shotClass->timeFactor * 30.0f));
+    const Vec3 carried = velocityOf(carrier) * landing.seconds, place = start + carried;
+    const Vec3 direction = unitOf(goal + flat(goal - landing.place) + carried - place);
+    Shot* const shot = makeShot(shotClass, unit->side, &place, &direction, tracer, false, nullptr);
+    if (shot == nullptr) return;
+    shot->velocity = direction * speed;
+    const Plane* const plane = asPlane(unit);
+    const Actor* const shooter = shooterOf(unit, plane);
+    setOwner(shot, plane);
+    shot->shooterId = shooterIdOf(shooter);
+    shot->shooterSide = shooter->side;
+    shot->shooterPlayer = shooter->value180;
+    setUsualLook(shot);
+}
+
+// ---- an order for one shot out of a saved game or a message
+inline ShotOrder* __fastcall readShotOrder(void* reader, Edx) {
+    TempString type;
+    readType(reader, &type);
+    ShotOrder* order = nullptr;
+    if (type.text != nullptr && gun::isSameText(type.text, "flak")) {
+        if (void* const room = newMemory(8)) order = flakOrder(room);
+    } else if (type.text != nullptr && gun::isSameText(type.text, "torpedo")) {
+        if (void* const room = newMemory(0x24)) order = torpedoOrder(room, 0.0f, -2.5f, nullptr);
+    }
+    if (order != nullptr) readOrder(order, reader);
+    return order;
+}
+}  // namespace weapon_cpp::gun_fire

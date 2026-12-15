@@ -1,0 +1,30 @@
+// by hand: fix_network, 15.12.2026; the judge: proven
+#include "h76fec0_calls.h"
+
+namespace game::h76fec0 {
+namespace {
+// 76FEC0
+void Session_BroadcastStartGateState(Session* self) {
+    if (self->role == 1) {
+        auto* child_34 = g_E188A8->field_19CC->field_34.get();
+        struct { String part; u8 rest[4]; } string_{};
+        String& string = string_.part;
+        while (child_34) {
+            auto* child_8 = child_34->field_8.get();
+            if (child_8->field_15C != 0) {
+                const s32 result = callVirtual<s32>(child_8, 5);
+                string.construct(pointer<char>(result));
+                callVirtual(child_8, 3, {&string, 0});
+                string.destroy();
+            }
+            child_34 = child_34->field_4.get();
+        }
+    }
+}
+
+x32::Rep rows[] = {
+    {0x76FEC0, "auto_network", "Session_BroadcastStartGateState", GAME_MEMBER(Session_BroadcastStartGateState)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

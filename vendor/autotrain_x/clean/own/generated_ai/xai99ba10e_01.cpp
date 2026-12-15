@@ -1,0 +1,326 @@
+// xai99ba10e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xai99ba10e_calls.h"
+
+namespace game::xai99ba10e {
+namespace {
+// 99BA10
+Math* Math_NormalizeAngleToPiByRef(Math* self, float* in) {
+    const float x = std::fmod(*in, 6.2831855f);
+    if (-3.1415927f >= x) {
+        self->field_0 = x + 6.2831855f;
+        return self;
+    }
+    if (!(x > 3.1415927f)) {
+        self->field_0 = x;
+        return self;
+    }
+    self->field_0 = x - 6.2831855f;
+    return self;
+}
+
+// 99BB40
+float PilotBot_SlewSlot(PilotBot* self, float rate, float dt) {
+    const float x_4 = self->field_4;
+    const float x_0 = self->field_0;
+    const float x = x_4 - x_0;
+    const float x2 = rate * dt;
+    if (x2 > std::fabs(x)) return x_4;
+    if (0.0f > x) return x2 * -1.0f + x_0;
+    const bool yes = x > 0.0f;
+    return x2 * float(yes) + x_0;
+}
+
+// 99BC00
+// to polish: 4 places without a name
+void PilotBot_EvaluatePlanSlotAxes(PilotBot* self, Object_4* object, float x2, float x3) {
+    float slewSlot = exe::PilotBot_SlewSlot(self, x2, x3);
+    if (0.0f > slewSlot) {
+        slewSlot = 0.0f;
+    }
+    else if (slewSlot > 1.0f) slewSlot = 1.0f;
+    object->field_C = slewSlot;
+    float slewSlot2 = exe::PilotBot_SlewSlot(advance(self, 12), x2, x3);
+    if (-1.0f > slewSlot2) {
+        slewSlot2 = -1.0f;
+    }
+    else if (slewSlot2 > 1.0f) slewSlot2 = 1.0f;
+    object->field_0 = slewSlot2;
+    float slewSlot3 = exe::PilotBot_SlewSlot(advance(self, 24), x2, x3);
+    if (-1.0f > slewSlot3) {
+        slewSlot3 = -1.0f;
+    }
+    else if (slewSlot3 > 1.0f) slewSlot3 = 1.0f;
+    object->field_8 = slewSlot3;
+    float slewSlot4 = exe::PilotBot_SlewSlot(advance(self, 36), x2, x3);
+    if (-1.0f > slewSlot4) {
+        slewSlot4 = -1.0f;
+    }
+    else if (slewSlot4 > 1.0f) slewSlot4 = 1.0f;
+    object->field_4 = slewSlot4;
+    float slewSlot5 = exe::PilotBot_SlewSlot(advance(self, 48), x2, x3);
+    if (0.0f > slewSlot5) {
+        object->field_10 = 0.0f;
+        return;
+    }
+    if (slewSlot5 > 1.0f) slewSlot5 = 1.0f;
+    object->field_10 = slewSlot5;
+}
+
+// 99BDB0
+PilotPlan* PilotPlan_Construct_99BDB0(PilotPlan* self) {
+    self->owner25c = kTable_PilotPlanElement;
+    auto* object = &self->pitchTarget2bc;
+    s32 value = 23;
+    for (;;) {
+        object->field_4 = 0.0f;
+        object->field_0 = 0.0f;
+        object = advance(object, 8);
+        const s32 value2 = value - 1;
+        if (value - 1 < 0) {
+            self->field_C4 = 0;
+            return self;
+        }
+        value = value2;
+    }
+}
+
+// 99BE30
+PilotPlan* PilotPlan_Construct_99BE30(PilotPlan* self, Object_7* object) {
+    exe::function_BF7CD1(self, 200, 3, kFunction_PilotPlan_Construct, kFunction_PilotPlanElement_Destruct);
+    self->field_258 = 1.0f;
+    self->field_25C = 0;
+    self->field_2F0.address = addressOf(object);
+    self->field_2F4 = object->field_538;
+    auto* child_9D4 = object->field_9D4.get();
+    self->field_268 = 0;
+    self->field_2F8.address = addressOf(child_9D4);
+    self->field_2E0 = 7;
+    const float global_E0E2EC = g_E0E2EC;
+    self->field_2B8 = 1.0f;
+    self->field_260 = 0.12f;
+    self->field_2EC = global_E0E2EC;
+    self->field_264 = 0.0f;
+    exe::PilotBot_SeedPlanSlots(self);
+    return self;
+}
+
+// 99BF30
+void PilotBot_RepairCommandBands(PilotBot* self, s32 arg1) {
+    float local{};
+    local = floatOf(arg1);
+    auto* child_2F0 = self->field_2F0.get();
+    float x_1B8 = child_2F0->field_AB0.field_1B8;
+    if (!(x_1B8 > 0.0f)) x_1B8 = -0.0f - x_1B8;
+    const s32 local2 = bitsOf(local);
+    const s32 value = at<s32>(pointer<u8>(child_2F0->field_72C.table), 56);
+    local = pointer<Object_10>(local2)->field_4;
+    if (call<bool>(u32(value), &child_2F0->field_72C)) {
+        float local3{};
+        if (!exe::PilotAvoidBands_Search(&self->field_C8, &local)) {
+            if (x_1B8 > 1.5707964f) {
+                local = -1.1f;
+                local3 = -1.1f;
+            }
+            else {
+                local = 1.1f;
+                local3 = 1.1f;
+            }
+        }
+        else {
+            local3 = local;
+        }
+        if (pointer<Object_10>(local2)->field_4 != local) {
+            if (-1.0f > local3) {
+                local3 = -1.0f;
+            }
+            else if (local3 > 1.0f) local3 = 1.0f;
+            pointer<Object_10>(local2)->field_4 = local3;
+            auto* child_2F02 = self->field_2F0.get();
+            if (call<bool>(u32(at<s32>(pointer<u8>(child_2F02->field_72C.table), 56)), &child_2F02->field_72C)) {
+                exe::PilotPlan_ResetCommandTimer(&child_2F02->field_AB0);
+            }
+        }
+    }
+    const float x_0 = pointer<Object_10>(local2)->field_0;
+    local = x_0;
+    float local4{};
+    if (!exe::PilotAvoidBands_Search(self, &local)) {
+        if (self->field_2F0->field_AB0.field_1B8 > 0.0f) {
+            local = 1.1f;
+            local4 = 1.1f;
+        }
+        else {
+            local = -1.1f;
+            local4 = -1.1f;
+        }
+    }
+    else {
+        local4 = local;
+    }
+    if (x_0 != local) {
+        if (-1.0f > local4) {
+            local4 = -1.0f;
+        }
+        else if (local4 > 1.0f) local4 = 1.0f;
+        pointer<Object_10>(local2)->field_0 = local4;
+        auto* child_2F03 = self->field_2F0.get();
+        if (call<bool>(u32(at<s32>(pointer<u8>(child_2F03->field_72C.table), 56)), &child_2F03->field_72C)) {
+            exe::PilotPlan_ResetCommandTimer(&child_2F03->field_AB0);
+        }
+    }
+    if (callVirtual<bool>(&self->field_2F0->field_72C, 14)) {
+        const float x_8 = pointer<Object_10>(local2)->field_8;
+        local = x_8;
+        float local5{};
+        if (!exe::PilotAvoidBands_Search(&self->field_190, &local)) {
+            local5 = !(x_8 >= 0.0f) ? -1.0f : 1.0f;
+        }
+        else {
+            local5 = local;
+        }
+        pointer<Object_10>(local2)->field_8 = local5;
+    }
+    const float x_258 = self->field_258;
+    if (!(1.0f > x_258)) return;
+    if (!(0.0f >= x_258)) {
+        local = pointer<Object_10>(local2)->field_C;
+        const float x_2582 = self->field_258;
+        if (!(x_2582 > local)) {
+            pointer<Object_10>(local2)->field_C = x_2582;
+            return;
+        }
+        pointer<Object_10>(local2)->field_C = local;
+        return;
+    }
+    pointer<Object_10>(local2)->field_C = 0.01f;
+    const float x = -self->field_258;
+    local = pointer<Object_10>(local2)->field_10;
+    if (!(local > x)) {
+        pointer<Object_10>(local2)->field_10 = x;
+        return;
+    }
+    pointer<Object_10>(local2)->field_10 = local;
+}
+
+// 99C210
+s32 BotTask_PilotRobotsRow(BotTask* self) {
+    const s32 value = self->field_38C.field_68->field_34 * 584 + g_F8A30C + 12;
+    return value;
+}
+
+// 99C230
+bool BotTask_BreakOffAllowedForUnit(BotTask* self) {
+    auto* object_14 = g_E198C4.get();
+    if (object_14 && object_14->field_8C) {
+        auto* child_8C = object_14->field_8C.get();
+        if (child_8C->field_4 != 0) {
+            auto* child_34 = child_8C->field_34.get();
+            if (child_34 == self->ownerBot.field_2F0.get() || child_34 == self->ownerBot.field_2F8.get()) return false;
+        }
+    }
+    return true;
+}
+
+// 99C270
+bool BotTask_TickGatePasses(BotTask* self) {
+    auto* child_2F0 = self->ownerBot.field_2F0.get();
+    if (child_2F0 && at<u8>(child_2F0, g_F876B8 * 8 + 2498) != 0) return true;
+    return false;
+}
+
+// 99C2A0
+s32 BotTask_CurrentStateQuery18(BotTask* self) {
+    auto* child_310 = self->field_310.get();
+    if (child_310 && callVirtual<bool>(child_310, 6)) return 1;
+    return 0;
+}
+
+// 99C2C0
+// to polish: block left with break
+s32 BotTask_IsCommandStillValidBase(BotTask* self) {
+    if (self->ownerBot.field_2F8) {
+        auto* result = callVirtual<Object_19*>(self, 15);
+        if (result) {
+            auto* result2 = callVirtual<WeaponDirector*>(self->ownerBot.field_2F8.get(), 69);
+            s32 value{};
+            if (exe::WeaponDirector_CurrentCommand(result2) == result) {
+                value = 1;
+            }
+            else {
+                value = 0;
+            }
+            do {
+                if (exe::WeaponDirector_CurrentCommand(result2) == pointer<Object_19>(0xE08F78)) {
+                    const s32 result3 = callVirtual<s32>(result, 3);
+                    if (result3 == 1 || result3 == 2) break;
+                }
+                if (u8(value) == 0) return 0;
+            } while (false);
+            Object_18 local2{};
+            callVirtual(self, 3 /* valid */, {&local2});
+            if (local2.field_C != 0) {
+                u32 local[3]{};
+                auto* resolvePosition = exe::TargetDescriptor_ResolvePosition(exe::EntityCommand_ActiveTargetDescriptor(result2), local);
+                Vector3 vector3{};
+                vector3.field_0 = resolvePosition->x - local2.field_0;
+                vector3.field_4 = resolvePosition->y - local2.field_4;
+                vector3.field_8 = resolvePosition->z - local2.field_8;
+                if (!(1e+02f > exe::Vector3_LengthFloatThreshold(&vector3))) return 0;
+            }
+            return 1;
+        }
+    }
+    return 2;
+}
+
+// 99C6F0
+BotTask* BotTask_ConstructBase(BotTask* self, Object_13* object, s32 arg2) {
+    const s32 value_4 = object->field_4;
+    auto* object2 = value_4 == 0 ? nullptr : pointer<Object_7>(value_4 - 784);
+    exe::PilotPlan_Construct(&self->ownerBot, object2);
+    self->table = kTable_BotTask;
+    self->field_300 = arg2;
+    self->field_304 = 1.0f;
+    self->field_308 = -exe::Random_UniformFloatRange(1, 0, 1.0f);
+    self->field_30C = kText_x;
+    self->field_310.address = 0;
+    auto* botTaskGun = &self->field_314;
+    exe::BotTaskGun_Construct(botTaskGun, self);
+    exe::PilotBot_OpportunisticRocketConstruct(&self->field_38C, self);
+    self->field_38C.field_5C = exe::Random_UniformFloatRange(0, -1.0f, 0);
+    self->field_38C.field_68.address = addressOf(object);
+    self->field_38C.field_60 = -1.0f;
+    self->field_38C.field_64 = 1;
+    Object_22* object3 = pointer<Object_22>(object->field_34 * 584 + g_F8A30C + 12);
+    if (!object3) return self;
+    const s32 value_228 = object3->field_228;
+    exe::BotTaskGun_InitAimParameters(botTaskGun, value_228, object3->field_220, object3->field_224, object3->field_22C);
+    float x = object3->field_220 * 3.0f;
+    if (0.08f > x) x = 0.08f;
+    const float x_230 = object3->field_230;
+    botTaskGun->f38 = x;
+    botTaskGun->f34 = x_230;
+    const float x_2302 = object3->field_230;
+    self->field_314.f2c = 0.4f;
+    self->field_314.f30 = x_2302 + 6.5e+02f;
+    return self;
+}
+
+x32::Rep rows[] = {
+    {0x99BA10, "auto_ai", "Math_NormalizeAngleToPiByRef", GAME_REGISTERS(Math_NormalizeAngleToPiByRef)},
+    {0x99BB40, "auto_ai", "PilotBot_SlewSlot", GAME_MEMBER(PilotBot_SlewSlot)},
+    {0x99BC00, "auto_ai", "PilotBot_EvaluatePlanSlotAxes", GAME_MEMBER(PilotBot_EvaluatePlanSlotAxes)},
+    {0x99BDB0, "auto_ai", "PilotPlan_Construct_99BDB0", GAME_MEMBER(PilotPlan_Construct_99BDB0)},
+    {0x99BE30, "auto_ai", "PilotPlan_Construct_99BE30", GAME_MEMBER(PilotPlan_Construct_99BE30)},
+    {0x99BF30, "auto_ai", "PilotBot_RepairCommandBands", GAME_MEMBER(PilotBot_RepairCommandBands)},
+    {0x99C210, "auto_ai", "BotTask_PilotRobotsRow", GAME_MEMBER(BotTask_PilotRobotsRow)},
+    {0x99C230, "auto_ai", "BotTask_BreakOffAllowedForUnit", GAME_MEMBER(BotTask_BreakOffAllowedForUnit)},
+    {0x99C270, "auto_ai", "BotTask_TickGatePasses", GAME_MEMBER(BotTask_TickGatePasses)},
+    {0x99C2A0, "auto_ai", "BotTask_CurrentStateQuery18", GAME_MEMBER(BotTask_CurrentStateQuery18)},
+    {0x99C2C0, "auto_ai", "BotTask_IsCommandStillValidBase", GAME_MEMBER(BotTask_IsCommandStillValidBase)},
+    {0x99C6F0, "auto_ai", "BotTask_ConstructBase", GAME_MEMBER(BotTask_ConstructBase)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

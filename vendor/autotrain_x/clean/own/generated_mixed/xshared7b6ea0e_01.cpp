@@ -1,0 +1,122 @@
+// xshared7b6ea0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xshared7b6ea0e_calls.h"
+
+namespace game::xshared7b6ea0e {
+namespace {
+// 7B6EA0
+BotTaskRocket* function_7B6EA0(BotTaskRocket* self, u32 arg1) {
+    auto* botTaskRocket = advance(self, -1232);
+    exe::BotTaskRocket_Destruct(botTaskRocket);
+    if (arg1 & 1) exe::free(botTaskRocket);
+    return botTaskRocket;
+}
+
+// 7B8A80
+s32 VehicleClass_GetOrCreateThunk(VehicleClass* self, s32 extra) {
+    return exe::VehicleClass_GetOrCreate(self, 1, extra);
+}
+
+// 7B9010
+void function_7B9010(Object_3* self) {
+    self->field_C01 = 1;
+}
+
+// 7B9070
+s32 projectile_set_air_mode_thunk(ReconPlaneUnitInstance* self, s32 arg1) {
+    return exe::ProjectileShot_SetAirMode(self, arg1);
+}
+
+// 7C33E0
+FiringGunRegistry* function_7C33E0(FiringGunRegistry* self, u32 arg1) {
+    self->field_0 = kTable_FiringGunRegistry;
+    exe::CriticalSection_DestroyOwned(&self->field_4);
+    g_F87294 = 0;
+    self->field_0 = kText_A;
+    if (arg1 & 1) exe::free(self);
+    return self;
+}
+
+// 7C3FC0
+void PodArray64_Destruct(PodArray64* self) {
+    if (self->field_8 < 0) exe::PodArray64_Reserve(self, 0);
+    while (self->field_4 > 0) --self->field_4;
+    self->field_4 = 0;
+    exe::free_BF6989(self->field_0);
+}
+
+// 7C4330
+void LIBCOMP_reference_counted_vector_copy_a(LIBCOMP* self, Object_9* object) {
+    if (!self) return;
+    self->field_0.address = 0;
+    auto* child_0 = object->field_0.get();
+    if (child_0) {
+        self->field_0.address = addressOf(child_0);
+        hold(child_0);
+    }
+    self->field_4 = object->field_4;
+    self->field_8 = object->field_8;
+    self->field_C = object->field_C;
+}
+
+// 7C4390
+void LIBCOMP_reference_counted_vector_copy_b(LIBCOMP* self, Object_11* object) {
+    if (!self) return;
+    self->field_0.address = 0;
+    auto* child_0 = object->field_0.get();
+    if (child_0) {
+        self->field_0.address = addressOf(child_0);
+        hold(child_0);
+    }
+    self->field_4 = object->field_4;
+    self->field_8 = object->field_8;
+    self->field_C = object->field_C;
+}
+
+// 7C6F20
+s32 Record_DestructString3C(Record* self) {
+    if (self->strcpy >= 16u) exe::free(self->field_3C);
+    self->strcpy = 15u;
+    self->field_4C = 0;
+    part<u8>(self->field_3C, 0) = 0;
+    return 0;
+}
+
+// 7CDE80
+void function_7CDE80(s32 value, s32 arg1, s32 arg2) {
+    exe::STL_DestroyRange(arg1, arg2, value, arg2);
+}
+
+// 7D79F0
+PlaneFlightController* Vt00D06844_ScalarDeletingDestruct(PlaneFlightController* self, u32 arg1) {
+    self->field_0 = kTable_PlaneFlightController;
+    if (arg1 & 1) exe::free(self);
+    return self;
+}
+
+// 7DDFB0
+void SingletonF87440_DestructUnwind(SingletonF87440* self) {
+    g_F87440 = 0;
+    self->field_0 = kText_A;
+}
+
+// ---- functions whose arguments come in registers
+void enter_7B8A80(Cpu& c) { enterPrivate(c, 0, [&] { return VehicleClass_GetOrCreateThunk(incoming<VehicleClass*>(c.ecx), incoming<s32>(c.ebx)); }); }
+
+x32::Rep rows[] = {
+    {0x7B6EA0, "auto_mixed", "function_7B6EA0", GAME_MEMBER(function_7B6EA0)},
+    {0x7B8A80, "auto_mixed", "VehicleClass_GetOrCreateThunk", enter_7B8A80},
+    {0x7B9010, "auto_mixed", "function_7B9010", GAME_MEMBER(function_7B9010)},
+    {0x7B9070, "auto_mixed", "projectile_set_air_mode_thunk", GAME_MEMBER(projectile_set_air_mode_thunk)},
+    {0x7C33E0, "auto_mixed", "function_7C33E0", GAME_MEMBER(function_7C33E0)},
+    {0x7C3FC0, "auto_mixed", "PodArray64_Destruct", GAME_MEMBER(PodArray64_Destruct)},
+    {0x7C4330, "auto_mixed", "LIBCOMP_reference_counted_vector_copy_a", GAME_REGISTERS(LIBCOMP_reference_counted_vector_copy_a)},
+    {0x7C4390, "auto_mixed", "LIBCOMP_reference_counted_vector_copy_b", GAME_REGISTERS(LIBCOMP_reference_counted_vector_copy_b)},
+    {0x7C6F20, "auto_mixed", "Record_DestructString3C", GAME_MEMBER(Record_DestructString3C)},
+    {0x7CDE80, "auto_mixed", "function_7CDE80", GAME_MEMBER(function_7CDE80)},
+    {0x7D79F0, "auto_mixed", "Vt00D06844_ScalarDeletingDestruct", GAME_MEMBER(Vt00D06844_ScalarDeletingDestruct)},
+    {0x7DDFB0, "auto_mixed", "SingletonF87440_DestructUnwind", GAME_MEMBER(SingletonF87440_DestructUnwind)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

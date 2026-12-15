@@ -1,0 +1,19 @@
+// xscript6e6360e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xscript6e6360e_calls.h"
+
+namespace game::xscript6e6360e {
+namespace {
+// 6E6360
+void SkillLevel_Read(SkillLevel* self, Object_2* object) {
+    s32 local{};
+    callVirtual(object, 4, {0, kText_skilllevel, 1, &local});
+    callVirtual(self, 0, {local});
+}
+
+x32::Rep rows[] = {
+    {0x6E6360, "auto_script", "SkillLevel_Read", GAME_MEMBER(SkillLevel_Read)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

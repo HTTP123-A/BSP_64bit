@@ -1,0 +1,126 @@
+// xshared4a6ba0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xshared4a6ba0e_calls.h"
+
+namespace game::xshared4a6ba0e {
+namespace {
+// 4A6BA0
+s32 function_4A6BA0(Object_1* self, s32 arg1) {
+    self->field_174 = arg1;
+    return arg1;
+}
+
+// 4A7140
+void GameClassRegistry_ClearPublicationBase(GameClassRegistry* self) {
+    g_E187BC = 0;
+    self->field_0 = kText_A;
+}
+
+// 4A7BA0
+PlanePart* function_4A7BA0(PlanePart* self, u32 arg1) {
+    auto* planePart = advance(self, -16);
+    exe::PlanePart_Destruct(planePart);
+    if (arg1 & 1) exe::free(planePart);
+    return planePart;
+}
+
+// 4A7BB0
+PlanePart* function_4A7BB0(PlanePart* self, u32 arg1) {
+    auto* planePart = advance(self, -36);
+    exe::PlanePart_Destruct(planePart);
+    if (arg1 & 1) exe::free(planePart);
+    return planePart;
+}
+
+// 4AAFE0
+ShipExplosion* function_4AAFE0(ShipExplosion* self, u32 arg1) {
+    self->field_0 = kTable_ShipExplosion;
+    self->field_4 = 0;
+    self->field_8 = 0;
+    if (arg1 & 1) exe::free_BF65AC(self);
+    return self;
+}
+
+// 4AC8C0
+ShipPart* function_4AC8C0(ShipPart* self, u32 arg1) {
+    auto* shipPart = advance(self, -36);
+    exe::ShipPart_Destruct(shipPart);
+    if (arg1 & 1) exe::free(shipPart);
+    return shipPart;
+}
+
+// 4AC8D0
+ShipPart* function_4AC8D0(ShipPart* self, u32 arg1) {
+    auto* shipPart = advance(self, -16);
+    exe::ShipPart_Destruct(shipPart);
+    if (arg1 & 1) exe::free(shipPart);
+    return shipPart;
+}
+
+// 4AD380
+void PtrVectorOwner00CE6F68_Destruct(PtrVectorOwner00CE6F68* self) {
+    self->field_0 = kTable_PtrVectorOwner00CE6F68;
+    u32 value = 0u;
+    for (;;) {
+        auto* child_18 = self->field_18.get();
+        if (!child_18 || value >= u32(s32(self->field_1C.address - addressOf(child_18)) >> 2)) break;
+        auto* child_0 = self->field_18->items_0[s32(value)].get();
+        if (child_0) callVirtual(child_0, 0, {1});
+        self->field_18->items_0[s32(value)].address = 0;
+        ++value;
+    }
+    auto* child_1C = self->field_1C.get();
+    auto* child_182 = self->field_18.get();
+    if (child_182 != child_1C) {
+        const s32 value2 = s32(self->field_1C.address - addressOf(child_1C)) >> 2;
+        const s32 value3 = value2 * 4;
+        auto* object = advance(child_182, value3);
+        if (value2 > 0) exe::memmove_s(child_182, value3, child_1C, value3);
+        self->field_1C.address = addressOf(object);
+    }
+    auto* child_183 = self->field_18.get();
+    if (child_183) exe::free_BF65AC(child_183);
+    self->field_18.address = 0;
+    self->field_1C.address = 0;
+    self->field_20 = 0;
+}
+
+// 4AF950
+void SoldierRegistry_UnpublishAndBaseTail(SoldierRegistry* self) {
+    g_E187F0 = 0;
+    self->field_0 = kText_A;
+}
+
+// 4B46E0
+void function_4B46E0(s32 value, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    exe::InputConfiguration_SetDeviceFlags(value + 60, arg1, arg2, arg3, arg4);
+}
+
+// 4B4A40
+void function_4B4A40(u32, u32) {
+
+}
+
+// 4B4E20
+void Singleton00F8A71C_DestructBase(Singleton00F8A71C* self) {
+    g_F8A71C = 0;
+    self->field_0 = kText_A;
+}
+
+x32::Rep rows[] = {
+    {0x4A6BA0, "auto_mixed", "function_4A6BA0", GAME_MEMBER(function_4A6BA0)},
+    {0x4A7140, "auto_mixed", "GameClassRegistry_ClearPublicationBase", GAME_MEMBER(GameClassRegistry_ClearPublicationBase)},
+    {0x4A7BA0, "auto_mixed", "function_4A7BA0", GAME_MEMBER(function_4A7BA0)},
+    {0x4A7BB0, "auto_mixed", "function_4A7BB0", GAME_MEMBER(function_4A7BB0)},
+    {0x4AAFE0, "auto_mixed", "function_4AAFE0", GAME_MEMBER(function_4AAFE0)},
+    {0x4AC8C0, "auto_mixed", "function_4AC8C0", GAME_MEMBER(function_4AC8C0)},
+    {0x4AC8D0, "auto_mixed", "function_4AC8D0", GAME_MEMBER(function_4AC8D0)},
+    {0x4AD380, "auto_mixed", "PtrVectorOwner00CE6F68_Destruct", GAME_MEMBER(PtrVectorOwner00CE6F68_Destruct)},
+    {0x4AF950, "auto_mixed", "SoldierRegistry_UnpublishAndBaseTail", GAME_MEMBER(SoldierRegistry_UnpublishAndBaseTail)},
+    {0x4B46E0, "auto_mixed", "function_4B46E0", GAME_MEMBER(function_4B46E0)},
+    {0x4B4A40, "auto_mixed", "function_4B4A40", GAME_STDCALL(function_4B4A40)},
+    {0x4B4E20, "auto_mixed", "Singleton00F8A71C_DestructBase", GAME_MEMBER(Singleton00F8A71C_DestructBase)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

@@ -1,0 +1,92 @@
+// setup.cpp - a unit with health enters the scene: its parts, its model, the number on the hull, what the scene file says about it.
+#include "ship_calls.h"
+
+namespace ships {
+namespace {
+// ---- what the unit was made from
+enum Origin : s32 { kFromScene = 1, kFromUnit = 2, kFromSave = 3 };          // ? the second: by a message or a script
+struct SceneValue { u32 unknown00; s32 isNumber; u32 unknown08; union { u8 flag; s32 whole; float number; }; };
+struct SceneValues {
+    union { FIELD(0x58, s32, look); FIELD(0x5C, s32, numbering); };          // only when it comes from a unit
+    const SceneValue* find(const char* name) const { return thiscall<const SceneValue*, 0x8F2260>(this, name); }
+};
+struct Description { u32 unknown00; s32 origin; Ref<SceneValues> values; };
+const Description* descriptionOf(const Living* unit) { return reinterpret_cast<const Ref<Description>*>(reinterpret_cast<const u8*>(unit) + 0xC0)->get(); }
+const SceneValues* sceneOf(const Living* unit) {
+    const Description* const from = descriptionOf(unit);
+    return from && from->origin == kFromScene ? from->values.get() : nullptr;
+}
+
+constexpr u32 kUnknownShare = 0x164, kDecals = 0x168;                        // of every unit ?
+
+// ---- parts and numbers
+const DamageSection* findSection(const BuildingClass* kind, s32 part, s32 section) {                 // the first one if there is none
+    for (const DamageSection* s = kind->sections.get(); s != kind->sectionsEnd.get(); ++s)
+        if (s->part == part && s->section == section) return s;
+    return kind->sections.get();
+}
+constexpr Kind kNumbered{0x1B};                                              // ? other things with a number
+void setNumbering(Living* unit, s32 number) {
+    if (unit->numbering == number) return;
+    unit->numbering = number;
+    if (unit->wholeBody && (unit->is(Kind::Ship) || unit->is(kNumbered))) thiscall<void, 0x711BE0>(unit->wholeBody.get(), number);
+}
+void makeModel(Living* unit) {
+    const void* const model = unit->vehicleClass->model.get();
+    unit->wholeBody.address = 0;
+    if (!model) return;
+    const float detail = unit->is(kNumbered) ? 0.95f : 1.0f;                 // ?
+    if (void* const memory = allocate(0x1AC)) {
+        const void* const look = vcall<const void*, 0x190>(unit, detail);
+        setRef(unit->wholeBody, thiscall<HullLooks*, 0x7135C0>(memory, unit, vcall<const void*, 8>(model, look)));
+    }
+    const Description* const from = descriptionOf(unit);
+    const bool isCopy = from && from->origin == kFromUnit;
+    thiscall<void, 0x876EC0>(unit, isCopy ? from->values->look : 0);
+    s32 number = 1;
+    if (isCopy) number = from->values->numbering;
+    else if (from && from->values)
+        if (const SceneValue* const value = from->values->find("Numbering")) number = value->whole;
+    thiscall<void, 0x8761E0>(unit, number);
+}
+void initHealth(Living* unit) {
+    thiscall<void, 0x77F0E0>(unit);
+    const BuildingClass& kind = *unit->vehicleClass.get();
+    unit->armour = kind.armour;
+    unit->fullHealth = unit->health = kind.health;
+    valueAt<float>(unit, kUnknownShare) = 1.0f;
+    unit->repairs = 1;
+    const s32 count = static_cast<s32>(kind.sectionsEnd.get() - kind.sections.get());
+    thiscall<void, 0x87B460>(reinterpret_cast<u8*>(&unit->parts) - 4, count, 0);
+    for (s32 i = 0; i < count; ++i) unit->parts.get()[i].address = game::addressOf(kind.sections.get() + i);
+    makeModel(unit);
+}
+void initModel(Ship* unit) {
+    constexpr u32 kReflects = 2;                                             // flag of a node: seen in the water
+    thiscall<void, 0x87BCC0>(unit);
+    void* const node = reinterpret_cast<const Ref<void>*>(reinterpret_cast<const Ref<const u8>*>(reinterpret_cast<const u8*>(unit->wholeBody.get()) + 0x160)->get() + 0xC)->get();
+    setRef(unit->modelNode, node);
+    vcall<void, 0x30>(node, &unit->place());
+    thiscall<void, 0xB6D890>(node, reinterpret_cast<const u32*>(theGame())[0x19EC / 4]);
+    thiscall<void, 0x9292B0>(unit, unit->shipClass->createMessage, vcall<const void*, 0x10>(unit));                // the class in the scripts
+    valueAt<u32>(unit, kDecals) = thiscall<u32, 0x740FE0>(global<Ref<void>>(0xE1AEA0).get());
+    if (const SceneValues* const scene = sceneOf(unit)) {
+        if (scene->find("MinLevel")) unit->sceneValues.address = thiscall<u32, 0x8F41F0>(scene);
+        if (const SceneValue* const value = scene->find("XOceanReflect")) value->flag ? thiscall<void, 0x475E60>(node, kReflects) : thiscall<void, 0x728340>(node, kReflects);
+        if (const SceneValue* const value = scene->find("XStaticShadowFactor")) {
+            unit->shadowFactor = value->isNumber == 1 ? value->number : static_cast<float>(value->whole);
+            fastcall<void, 0x747560>(node, game::addressOf(&unit->shadowFactor));
+        }
+    }
+    unit->isLaunching = 0;
+}
+
+x32::Rep rows[] = {
+    {0x876E20, "ship_setup", "findSection", GAME_MEMBER(findSection)},
+    {0x8761E0, "ship_setup", "setNumbering", GAME_MEMBER(setNumbering)},
+    {0x87BCC0, "ship_setup", "initHealth", GAME_MEMBER(initHealth)},
+    {0x955420, "ship_setup", "initModel", GAME_MEMBER(initModel)},
+};
+const bool installed = game::install(rows);
+}  // namespace
+}  // namespace ships

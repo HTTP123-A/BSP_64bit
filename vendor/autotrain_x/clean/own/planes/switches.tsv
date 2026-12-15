@@ -1,0 +1,33 @@
+planes_base	on	equal to the exe, 46 of 49 functions
+006C58A0	off	equal, but only 4/6 branch sides reached
+006C6540	off	equal, but only 6/9 branch sides reached
+006CA5D0	off	equal, but only 3/4 branch sides reached
+planes_traffic	on	equal to the exe, 39 of 40 functions
+006C23D0	off	equal, but only 1/2 branch sides reached
+planes_airfield	on	equal to the exe, 25 of 26 functions
+006D2FC0	off	equal, but only 3/4 branch sides reached
+planes_spots	on	equal to the exe, 27 of 32 functions
+006CE910	off	equal, but only 5/12 branch sides reached
+006CF730	off	equal, but only 6/8 branch sides reached
+006CFE90	off	equal, but only 1/2 branch sides reached
+006FC720	off	equal, but only 11/14 branch sides reached
+006FC810	off	equal, but only 11/14 branch sides reached
+planes_engines	on	equal to the exe, 26 of 26 functions
+planes_steering	on	equal to the exe, 21 of 22 functions
+007D8020	off	equal, but only 1/2 branch sides reached
+planes_flight	on	equal to the exe, 12 of 13 functions
+007D92B0	off	equal, but only 3/4 branch sides reached
+planes_landing	on	equal to the exe, 7 of 10 functions
+006C4B30	off	equal, but only 8/12 branch sides reached
+006C7210	off	equal, but only 23/30 branch sides reached
+006CD350	off	equal, but only 20/30 branch sides reached
+planes_neighbours	on	equal to the exe, 7 of 7 functions
+planes_body	on	equal to the exe, 7 of 7 functions
+planes_control	on	equal to the exe, 28 of 28 functions
+planes_state	on	equal to the exe, 40 of 40 functions
+planes_fixed	on	equal to the exe, 1 of 1 functions
+planes_steps	on	equal to the exe, 25 of 26 functions
+007C71E0	off	not equal
+planes_squadron	on	equal to the exe, 38 of 38 functions
+planes_orders	on	equal to the exe, 17 of 17 functions
+planes_flock	on	equal to the exe, 16 of 16 functions

@@ -1,0 +1,6 @@
+00827A40	ship_repair	safe	setPoints ends when all points are at their highest value; the game looped forever	own/ships	ship_repair	closed
+0082A920	ship_turning	safe	the height of an empty keel list is 0 instead of garbage	own/ships	ship_turning	closed
+008531A0	ship_families	safe	create functions and bodies without memory answer null instead of writing to it	own/ships	ship_families	closed
+00742330	ship_buildings	safe	a convoy without trucks keeps the sum of its damage and nothing else; the game stopped with an error	own/ships	ship_buildings	closed
+00846CC0	ship_buildings	safe	a name without text is an empty one	own/ships	ship_buildings	closed
+008132C0	ship_failures	safe	the failure "Periscope" is for submarines only; the game wrote into other ships	own/ships	ship_failures	closed

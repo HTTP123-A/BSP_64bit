@@ -40,7 +40,7 @@ DWORD g_rLast;
 using AddDmg = x32::GuestFn<x32::CC_THISCALL, void(void*, float)>;
 
 void LogReplace() {
-    Log("dmgq replace: goi %ld, C++ %ld, ban goc (fallback) %ld, AddDamage %ld, loi doc luot bo phan %ld, thread khac %ld",
+    Log("dmgq replace: goi %ld, C++ %ld, ban goc (fallback) %ld, AddDamage %ld, part read faults %ld, other thread %ld",   // "goi" (calls) and "ban goc" (original) stay: bsptool comp_legacy.json parses them
         g_r.calls, g_r.done, g_r.fallback, g_r.adds, g_r.part_fault, g_r.other_thread);
 }
 void FlushReplace() { if (g_replace) LogReplace(); }

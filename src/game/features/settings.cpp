@@ -329,7 +329,7 @@ void LogReplaceAll() {
         if (ReleaseOn()) {
             int over = 0;
             for (const auto& d : kRelease) if (InIni(d.section, d.key)) ++over;
-            Log("preset: release (%d check/shadow/verify/dump keys forced off, %d of them also set in the ini: ignored). CHUA THU",
+            Log("preset: release (%d check/shadow/verify/dump keys forced off, %d of them also set in the ini: ignored). untested",
                 int(sizeof kRelease / sizeof kRelease[0]), over);
             for (const auto& d : kRelease)
                 if (InIni(d.section, d.key)) {

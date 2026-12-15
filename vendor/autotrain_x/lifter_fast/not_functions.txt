@@ -1,0 +1,3 @@
+# Names in the function database that are only a block INSIDE another function (a jcc reaches them with the frame still on the
+# stack). The x32 lifter must decode them as part of their function, never as a tail call. Gate: tools/lift_cdecl_args/tail_inner.py
+009EB4D1   # inside 009EAFC0 (jbe at 009EB470): IJN01 / IJN02 ShipAi list crash, 12/12

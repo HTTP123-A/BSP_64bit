@@ -1,0 +1,11 @@
+// xships93b1c0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#pragma once
+#include "xships93b1c0e_types.h"
+
+namespace game::xships93b1c0e {
+
+namespace exe {
+inline s32 named_row_copy(Word a1, Word a2, Word a3) { return call<s32>(0x93ADF0, 0, {a1, a2, a3}); }
+}
+}

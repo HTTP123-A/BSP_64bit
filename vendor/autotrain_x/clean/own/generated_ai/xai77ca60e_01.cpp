@@ -1,0 +1,203 @@
+// xai77ca60e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xai77ca60e_calls.h"
+
+namespace game::xai77ca60e {
+namespace {
+// 77CA60
+void UnitGroup_SnapshotMembers(UnitGroup* self) {
+    auto* unitGroup_284 = self->unitGroup_284.get();
+    if (!unitGroup_284) return;
+    const s32 memberCount = unitGroup_284->memberCount;
+    auto* new_ = exe::operator_new((highProductUnsigned(u32(memberCount), 4u) != 0u ? -1 : 0) | memberCount * 4);
+    auto* session_14 = self->unitGroup_284->session_14.get();
+    s32 value{};
+    if (memberCount <= 0) {
+        value = 0;
+    }
+    else {
+        s32 value2 = 0;
+        value = 0;
+        do {
+            auto* memberAt = exe::UnitGroup_MemberAt(self->unitGroup_284, value2);
+            if (memberAt && memberAt != session_14) {
+                new_[value].address = addressOf(memberAt);
+                ++value;
+            }
+            ++value2;
+        } while (value2 < memberCount);
+    }
+    new_[value].address = addressOf(session_14);
+    const s32 value3 = value + 1;
+    SessionMessage sessionMessage{};
+    for (s32 i = 0; i < value3; ++i) {
+        auto* new_2 = new_[i].get();
+        if (new_2->field_284 != 0) {
+            const u32 value_1AC = new_2->field_1AC;
+            if (value_1AC <= 7u) exe::SlotCounter_Increment(g_E188A8->slotCounter_21A0, value_1AC);
+            exe::SessionMessage_ConstructBase(&sessionMessage, 119);
+            sessionMessage.name = 0;
+            sessionMessage.field_1A = 0;
+            sessionMessage.field_4 = 1;
+            sessionMessage.direction = 0;
+            sessionMessage.vtable = kTable_UnitGroup;
+            sessionMessage.entries = 0;
+            exe::Session_RouteMessage(new_2, &sessionMessage, 7, 0);
+            sessionMessage.vtable = kTable_SessionMessageRoot;
+        }
+    }
+    exe::free(new_);
+}
+
+// 77F940
+void UnitGroup_JoinOrMerge(UnitGroup* self, UnitGroup* other) {
+    Ref<UnitGroup> local[24]{};
+    if (self->field_5D == 0 && other->field_5D == 0) {
+        auto* unitGroup_284 = other->unitGroup_284.get();
+        auto* unitGroup_2842 = self->unitGroup_284.get();
+        if (!unitGroup_2842 || unitGroup_2842 != unitGroup_284) {
+            s32 value{};
+            UnitGroup* unitGroup{};
+            if (!unitGroup_2842) {
+                unitGroup = self;
+                value = 1;
+            }
+            else {
+                unitGroup = pointer<UnitGroup>((addressOf(self) & 0xFFFFFF00u) | (addressOf(unitGroup_2842->session_14.get()) == addressOf(self)));
+                value = u8(addressOf(unitGroup)) == 0 ? 1 : unitGroup_2842->memberCount;
+            }
+            const s32 value2 = !unitGroup_284 ? 1 : unitGroup_284->memberCount;
+            auto* singleton = exe::GameSettings_GetSingleton(unitGroup);
+            if (!(float(value2 + value) > singleton->field_420)) {
+                if (!unitGroup_284) {
+                    unitGroup_284 = exe::UnitGroup_CreateForLeader(other);
+                }
+                else {
+                    other = as<UnitGroup>(unitGroup_284->session_14.get());
+                }
+                (*local).address = addressOf(self);
+                if (value <= 1) {
+                    auto* unitGroup_2843 = self->unitGroup_284.get();
+                    if (unitGroup_2843) exe::UnitGroup_HandOverLeadership(self, unitGroup_2843->session_14);
+                }
+                else {
+                    const s32 memberCount = self->unitGroup_284->memberCount;
+                    s32 value3{};
+                    if (memberCount <= 0) {
+                        value3 = 1;
+                    }
+                    else {
+                        s32 value4 = 0;
+                        value3 = 1;
+                        do {
+                            auto* memberAt = exe::UnitGroup_MemberAt(self->unitGroup_284, value4);
+                            if (memberAt && addressOf(memberAt) != addressOf(self)) {
+                                local[value3].address = addressOf(memberAt);
+                                ++value3;
+                            }
+                            ++value4;
+                        } while (value4 < memberCount);
+                    }
+                    for (s32 i = value3 - 1; i > 0; --i) exe::UnitGroup_HandOverLeadership(local[i], self);
+                    exe::UnitGroup_HandOverLeadership(*local, 0);
+                }
+                for (s32 j = 0; j < value; ++j) {
+                    exe::UnitGroup_AddMember(unitGroup_284, local[j]);
+                    if (callVirtual<s32>(self, 69) != 0) callVirtual(callVirtual<Object_6*>(self, 69), 22, {other});
+                }
+            }
+        }
+    }
+}
+
+// 7B3BA0
+void PilotPlanElement_Destruct(PilotPlanElement* self) {
+    self->field_0 = kTable_PilotPlanElement;
+}
+
+// 7B3CD0
+void BotObserverHolder_Destruct(BotObserverHolder* self) {
+    self->field_0 = kText__0;
+    auto* observer_14 = self->observer_14.get();
+    if (observer_14) exe::Observer_UnregisterPair(observer_14, self);
+    exe::CallbackOwner_Destroy(self);
+}
+
+// 7B3DA0
+void Vt00D056D0_Destruct(Vt00D056D0* self) {
+    self->field_0 = kTable_Vt00D056D0;
+}
+
+// 7B3E00
+Vt00D056D0* function_7B3E00(Vt00D056D0* self, u32 arg1) {
+    self->field_0 = kTable_Vt00D056D0;
+    if (arg1 & 1) exe::free_BF65AC(self);
+    return self;
+}
+
+// 7B3E20
+void OwnedObjectHolder_Destruct(OwnedObjectHolder* self) {
+    self->field_0 = kText_x;
+    auto* child_4 = self->field_4.get();
+    if (child_4) callVirtual(child_4, 2);
+}
+
+// 7B3E40
+PilotPlanElement* function_7B3E40(PilotPlanElement* self, u32 arg1) {
+    auto* child_4 = self->field_4.get();
+    self->field_0 = kText_x;
+    if (child_4) callVirtual(child_4, 2);
+    if (arg1 & 1) exe::free_BF65AC(self);
+    return self;
+}
+
+// 7B3EA0
+void BotApproachRocket_SeedGlide(BotApproachRocket* self) {
+    const float x = float(std::atan2(double(self->field_C->field_398), double(self->field_34)));
+    float x_100 = self->field_14->field_100;
+    if (x_100 > x) x_100 = x;
+    const float x2 = exe::Random_UniformFloatRange(1, 0x3f4ccccd, 0x3f99999a) * x_100;
+    self->field_2C = x2;
+    self->field_30 = exe::Math_TangentX87Float(x2);
+    const float uniformFloatRange = exe::Random_UniformFloatRange(1, -1e+01f, 4e+01f);
+    self->field_40 = uniformFloatRange + self->field_30 * self->field_34;
+}
+
+// 7B3F70
+void BotObserverHolder_DestructFull(BotObserverHolder* self) {
+    exe::BotObserverHolder_Destruct(advance(self, 68));
+    exe::ObserverLink_DestroyBase(&self->field_24);
+}
+
+// 7B4030
+void BotTask_DestructBase(BotTask* self) {
+    self->kind = kTable_BotTask;
+    exe::BotObserverHolder_DestructFull(&self->field_38C);
+    auto* child_310 = self->field_310.get();
+    self->field_30C = kText_x;
+    if (child_310) callVirtual(child_310, 2);
+    exe::destroyArray(&self->ownerBot, 200, 3, kFunction_PilotPlanElement_Destruct);
+}
+
+// 7B40E0
+s32 BotTask_Base_GetName() {
+    return kText_not_defined;
+}
+
+x32::Rep rows[] = {
+    {0x77CA60, "auto_ai", "UnitGroup_SnapshotMembers", GAME_MEMBER(UnitGroup_SnapshotMembers)},
+    {0x77F940, "auto_ai", "UnitGroup_JoinOrMerge", GAME_MEMBER(UnitGroup_JoinOrMerge)},
+    {0x7B3BA0, "auto_ai", "PilotPlanElement_Destruct", GAME_MEMBER(PilotPlanElement_Destruct)},
+    {0x7B3CD0, "auto_ai", "BotObserverHolder_Destruct", GAME_MEMBER(BotObserverHolder_Destruct)},
+    {0x7B3DA0, "auto_ai", "Vt00D056D0_Destruct", GAME_MEMBER(Vt00D056D0_Destruct)},
+    {0x7B3E00, "auto_ai", "function_7B3E00", GAME_MEMBER(function_7B3E00)},
+    {0x7B3E20, "auto_ai", "OwnedObjectHolder_Destruct", GAME_MEMBER(OwnedObjectHolder_Destruct)},
+    {0x7B3E40, "auto_ai", "function_7B3E40", GAME_MEMBER(function_7B3E40)},
+    {0x7B3EA0, "auto_ai", "BotApproachRocket_SeedGlide", GAME_MEMBER(BotApproachRocket_SeedGlide)},
+    {0x7B3F70, "auto_ai", "BotObserverHolder_DestructFull", GAME_MEMBER(BotObserverHolder_DestructFull)},
+    {0x7B4030, "auto_ai", "BotTask_DestructBase", GAME_MEMBER(BotTask_DestructBase)},
+    {0x7B40E0, "auto_ai", "BotTask_Base_GetName", GAME_STDCALL(BotTask_Base_GetName)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

@@ -1,0 +1,6 @@
+# written by gen_patches.py: new functions of the image that the exe reaches only through a pointer (script functions). For the lifter, format of eh/entries.tsv
+012524A2	Lua GetPosition of a freed unit = nil
+012524EF	os.execute blocked
+0125251F	os.exit blocked
+0125253D	io.popen blocked
+01252522	package.loadlib blocked

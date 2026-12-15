@@ -1,0 +1,16 @@
+#pragma once
+#include "h68b3f0_types.h"
+
+namespace game::h68b3f0 {
+inline s32& g_E188A8 = global<s32>(0xE188A8);
+inline s32& g_E18D1C = global<s32>(0xE18D1C);
+inline s32& g_E18D20 = global<s32>(0xE18D20);
+inline Ref<Object_2>& g_E198C4 = global<Ref<Object_2>>(0xE198C4);
+namespace exe {
+inline s32 Game_GetControlledVehicle() { return call<s32>(0x4B4B00, 0); }
+inline s32 GameInputContexts_PushLevel(Word a1, Word a2) { return call<s32>(0x4D8B70, 0, {a1, a2}); }
+inline s32 FrontEndScreens_SetLevel3Set(Word a1) { return call<s32>(0x4F8670, 0, {a1}); }
+inline bool function_6529E0(Word self) { return call<bool>(0x6529E0, self); }
+inline s32 InGameInterface_RequestSceneForUnit(Word self, Word a1) { return call<s32>(0x68AA40, self, {a1}); }
+}
+}

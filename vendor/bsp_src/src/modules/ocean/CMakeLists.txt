@@ -1,0 +1,8 @@
+bsp_plain_flags()
+set(flags /nologo /Brepro /O2 /EHsc /std:c++17 /W3 /utf-8 /MT /fp:precise /D_CRT_SECURE_NO_WARNINGS)
+add_library(bspocean STATIC src/ocean_scalar.cpp src/ocean_sse2.cpp src/ocean_avx2.cpp src/ocean_foam.cpp src/ocean_host.cpp)
+set_target_properties(bspocean PROPERTIES OUTPUT_NAME bspocean_s)   # sources name it: #pragma comment(lib, "bspocean_s.lib")
+target_include_directories(bspocean PRIVATE include)
+target_compile_options(bspocean PRIVATE ${flags})
+set_source_files_properties(src/ocean_avx2.cpp PROPERTIES COMPILE_OPTIONS /arch:AVX2)
+set_target_properties(bspocean PROPERTIES STATIC_LIBRARY_OPTIONS "/nologo;/Brepro")

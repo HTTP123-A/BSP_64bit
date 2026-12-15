@@ -1,0 +1,2 @@
+L="C:/BSP/Battlestation Pacifics/MOD/agents/sub/fn_tools/lib/linux_test.sh"
+bash "$L" render "C:/BSP/Battlestation Pacifics/MOD/agents/sub/render64" "shared ocean render" "harness_cov cov_fns ocean_test ocean_more_test render_test render_more_test card_test streams_test scene_render_test ${MORE:-}" "rm -f cov_*.txt; for g in $*; do COV=cov_\$g.txt setarch -R nice -n 10 timeout 140 ./t \$g > r_\$g.txt 2>&1 || echo \$g exit \$?; grep -v ^equal r_\$g.txt | grep -v ' 0 not equal, 0'; done; echo HITS; cat cov_*.txt" 2>&1 | cut -c1-3000

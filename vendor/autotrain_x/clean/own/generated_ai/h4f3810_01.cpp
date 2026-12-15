@@ -1,0 +1,31 @@
+// by hand: fix_ai, 15.12.2026; the judge: proven
+#include "h4f3810_calls.h"
+
+namespace game::h4f3810 {
+namespace {
+// 4F3810
+// the two points where the tangents from a point outside touch the circle: the middle of their chord and half of the chord
+bool Circle2D_TangentChord(Circle2D* self, Object_2* point, Object_3* middle, Object_4* half) {
+    const float centerX = self->field_0, centerY = self->field_4, radius = self->field_8;
+    float x = point->field_0 - centerX, y = point->field_4 - centerY;
+    const float squared = double(x) * x + double(y) * y;
+    const float distance = squared > 1e-10 ? std::sqrt(squared) : 0.0f;
+    if (radius >= distance) return false;
+    x /= distance;
+    y /= distance;
+    const float toChord = double(radius) * radius / distance;
+    const float tangent = double(distance) * distance - double(radius) * radius;
+    const float halfChord = double(std::sqrt(tangent)) * radius / distance;
+    middle->field_0 = centerX + x * toChord;
+    middle->field_4 = centerY + y * toChord;
+    half->field_0 = -y * halfChord;
+    half->field_4 = x * halfChord;
+    return true;
+}
+
+x32::Rep rows[] = {
+    {0x4F3810, "auto_ai", "Circle2D_TangentChord", GAME_MEMBER(Circle2D_TangentChord)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

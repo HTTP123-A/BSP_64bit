@@ -1,0 +1,13 @@
+render_slabs	on	tested against the exe, 21 functions
+render_vertices	on	tested
+render_debug_lines	on	tested
+render_buffers	on	tested
+render_sort	on	tested; equal entries stay in the order they came
+render_passes	on	tested
+render_shaders	on	tested
+render_queries	on	tested
+render_card	on	tested; gamma ramp within 8/65535
+render_frame	on	tested
+render_streams	on	tested
+render_scene	off	tested; one sort for each list instead of the repeated sorts with jobs. Off until the order is counted in a battle (render_scene_check) and the branches are counted
+render_scene_check	off	only for test runs with render_scene=1 render_sort=0: counts changes of the order in the log
