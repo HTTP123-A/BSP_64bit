@@ -6,19 +6,34 @@ our hand-written C++ replaces it function by function until nothing translated i
 **No file of the game is in this repository**: no models, textures, sounds, terrains, films, mission data and no program file of the game.
 They live in the folder `assets\`, which you copy from a PC that has them (see below). You need your own copy of the game.
 
+## Requirements
+
+| Tool | Version | Where to get it | Used for | Needed |
+|---|---|---|---|---|
+| Build Tools for Visual Studio 2022 | 17.x; workload **"Desktop development with C++"** with the components **MSVC v143 - VS 2022 C++ x64/x86 build tools** (the main PC has 14.44) and **Windows 11 SDK 10.0.26100** (or newer: `tools/build/toolchain.py` takes the newest SDK installed) | visualstudio.microsoft.com, "Tools for Visual Studio" | `cl`, `link`, `ml64` for the program, the renderer and the launcher; `vcvars32.bat` for the 32-bit patch stubs (`tools/lifter/patches/image.py`). Install into the **default folder** `C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools` (that step looks there, `docs/portability_todo.md` item 1); Community/Professional do not work yet | required |
+| `fxc.exe` (shader compiler) | from the Windows 11 SDK above (`C:\Program Files (x86)\Windows Kits\10\bin\<version>\x64\fxc.exe`) | comes with the SDK | compiles the ocean shaders of the renderer at build time (`build.py`, `renderer()`) | required |
+| `D3DCompiler_47.dll` | the copy in `C:\Windows\System32` | part of Windows 10/11 | the renderer compiles the game's shaders at run time (delay-loaded from System32 only) | already there |
+| Python | 3.12 or newer (3.12.10 on the main PC), 64-bit, "Add python.exe to PATH" ticked | python.org | `build.py`, the translator `tools/lifter`, `tools/*.py`, `tools/setup/setup.ps1` | required |
+| pip package `capstone` | 5.x (5.0.7 on the main PC) | `python -m pip install capstone` (the setup script does it) | disassembles the game's program for the translator. It is the only package outside the Python standard library that the tools import | required |
+| Git for Windows | 2.x | git-scm.com | clone, update; `build.py` writes the commit of a build into `out/stamps/built` | required |
+| Disk | NTFS, **40 GB** free on the drive of the repository (`assets\` 25 GB, `out\` build files several GB) | | `assets\` and `out\game` must be on the same drive (hard links) | required |
+| RAM | 16 GB recommended; with 8 GB set `"jobs": 2` in `local.json` | | compilers run in parallel (`jobs`, default 6) | |
+| DirectX / VC++ redistributable | none | | the program is linked with the static C runtime; Direct3D 11, `D3DCompiler_47.dll` and XInput 1.4 are part of Windows 10/11. Only a current graphics driver is needed | not needed |
+| Windows | 10 or 11, 64-bit, Direct3D 11 graphics card | | | required |
+| Visual Studio Code or another editor, Notepad++ | any | | reading and changing the sources, `boot.ini` | optional |
+
+The repository path must contain only plain ASCII letters (no accented characters), for example `C:\BSP\BSP_Source`.
+
 ## Quick start on a new PC: clone, copy `assets\`, run one script, play
 
 Takes about two hours, mostly the first build.
 
-1. **Install once**
-   - **Build Tools for Visual Studio 2022** (free, visualstudio.microsoft.com, "Tools for Visual Studio"). Tick **"Desktop development with C++"**;
-     the defaults on the right must include **MSVC v143 x64/x86** and a **Windows 11 SDK**. Keep the default install folder
-     (`C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools`); do not install Community instead, one build step still looks for exactly this
-     folder (`docs/portability_todo.md`, item 1).
-   - **Python 3.12** or newer (python.org), tick **"Add python.exe to PATH"**. The package `capstone` is installed by the setup script.
-   - **Git for Windows** (git-scm.com).
-   - An NTFS drive with at least **40 GB** free. The repository path must contain only plain ASCII letters (no accented characters), for example `C:\BSP\BSP_Source`.
-2. **Clone.** The repository is local (there is no server). Carry it on an external drive, e.g. `E:`:
+1. **Install** everything marked "required" in [Requirements](#requirements).
+2. **Clone**, from your private GitHub repository (sign in to GitHub when Git asks):
+   ```
+   git clone <url of your private GitHub repository> C:\BSP\BSP_Source
+   ```
+   or without internet, through an external drive, e.g. `E:`:
    ```
    git clone --bare <folder of the repository on the old PC> E:\BSP_Source.git      (on the old PC)
    git clone E:\BSP_Source.git C:\BSP\BSP_Source                                    (on the new PC)
@@ -40,8 +55,8 @@ Takes about two hours, mostly the first build.
    line `game=` of `out\game\boot.ini` and checks the result. `-CheckOnly`: only the checks. `-SkipBuild`: do not build, only set up `out\game` again.
 5. **Play**: open `out\game\Battlestations Pacific x64.exe`. Settings (window, sound, anti-aliasing, ...) are in `out\game\boot.ini`, edit with Notepad.
 
-**Updates**: on the old PC `git push E:\BSP_Source.git main`; on the new PC `git pull`, then run the setup script again. Only what changed is built;
-`boot.ini` and the saves in `out\game\user` are kept.
+**Updates**: `git pull` (from GitHub; with the external drive, first `git push E:\BSP_Source.git main` on the old PC), then run the setup script
+again. Only what changed is built; `boot.ini` and the saves in `out\game\user` are kept.
 
 ## Build by hand
 ```
@@ -70,6 +85,59 @@ writes it; by hand, start from `local.json.example`:
 ```
 More keys, all optional: `guard` (folders that a test must not change), `locks` (folder of lock files shared with other projects), `owner_folders` and
 `playing` (do not compile or test while somebody plays).
+
+## Rebuild
+
+All commands run in PowerShell in the repository folder (`cd C:\BSP\BSP_Source`). Close the game first: `package.py --to` replaces
+`out\game\bin`, and `assets.py place` skips its work while the game runs.
+
+**What `build.py` makes** (each step only when its inputs changed): `out\bsp_guest.exe` (the game's program with our patches, `out\image`),
+`out\gen` (translated code), `out\wrap` (entry tables), `out\obj` (objects, with `.dep` files listing the headers each one read),
+`out\bin\bsp64.exe` (+ `.pdb`), `out\bin\renderer\bsp_r4.dll`, `out\bin\bink64.dll`, `out\shaders` (compiled ocean shaders), `out\stamps` (what was built
+from what; `out\stamps\built` = the commit). At the end it runs `tools\build\assets.py place`.
+
+1. **Full rebuild from scratch** (an hour or more):
+   ```
+   Remove-Item -Recurse -Force out\obj, out\gen, out\wrap, out\image, out\shaders, out\stamps, out\bin
+   Remove-Item -Force out\env64.json, out\bsp_guest.exe, out\bsp_guest.json -ErrorAction SilentlyContinue
+   python -B build.py --translate
+   ```
+   `out\env64.json` caches the Visual Studio environment: delete it after installing or updating Visual Studio or the SDK.
+2. **Fast rebuild after changing one C++ file**: just
+   ```
+   python -B build.py
+   ```
+   It compiles only the files whose source or included headers are newer than their object, then links what uses them.
+   To only see whether one file compiles (no link): `python -B build.py --only src/game/weapons/shots/impact.cpp` (path as in the tree, forward
+   slashes; several paths allowed); then `python -B build.py` to link.
+3. **Only one part**
+   - **Program (`boot.exe` in the package = `out\bin\bsp64.exe`)** and **renderer (`out\bin\renderer\bsp_r4.dll`)**: `python -B build.py`. There is
+     no separate target; each is linked only when one of its objects changed, so a change in `src\platform\render` relinks only the renderer.
+     To force the renderer and the film decoder: delete `out\obj\dll__*` and run `python -B build.py`.
+   - **Launcher (`Battlestations Pacific x64.exe` = `src\start\start.cpp`)**: it is not built by `build.py`; `python -B tools\package.py` compiles it
+     every time into `out\bin\start.exe`.
+   - **Translated game code again**: `python -B build.py --translate`.
+4. **Repack and install into `out\game`**
+   ```
+   python -B tools\package.py --to out\game
+   ```
+   Builds the launcher, makes `out\package\BSP64` and copies it into `out\game`: its `bin\` is replaced, `boot.ini` and `user\` there are kept.
+   `powershell -ExecutionPolicy Bypass -File tools\setup\setup.ps1 -SkipBuild` does the same plus `assets.py place` and the `game=` line of `boot.ini`.
+5. **Cleaning: what is safe to delete**
+   | Safe (made again by the next build) | Keep |
+   |---|---|
+   | `out\obj` (objects and their `.dep`), `out\gen`, `out\wrap`, `out\image`, `out\shaders`, `out\stamps`, `out\bin`, `out\env64.json`, `out\bsp_guest.exe`, `out\bsp_guest.json` | `out\game` (the installed game: `boot.ini`, saves in `user\`, data hard-linked from `assets\`) |
+   | `out\package` (made again by `package.py`), `out\run` (test runs), `out\locks`, `*.log` in `out\` | `assets\` (the game data, not in git) |
+   | `__pycache__` folders | `local.json` |
+   Deleting `out\obj` or `out\gen` means the next build takes an hour again; deleting `out\stamps` alone makes it redo the translation.
+6. **Verify a build**
+   - `python -B build.py` ends with `ready: out/bin`; `type out\stamps\built` shows the commit it was built from (empty when there were uncommitted
+     changes).
+   - `python -B tools\build\assets.py check` ends with `check: 0 problems` (the game data in `out\game` are the files of `assets\`).
+   - `python -B tools\gate.py` (five missions, 60 s then 300 s) ends with `GATE PASS`; its first line `program <hash>` is the start of the
+     SHA-256 of `out\bin\bsp64.exe` (`package=1`: of the packed `boot.exe`). A quick single test: `python -B tools\run.py test mission=IJN11 play=60`.
+   - Hashes by hand: `Get-FileHash out\bin\bsp64.exe, out\bin\renderer\bsp_r4.dll, out\game\bin\boot.exe`. In a package, `bin\build.txt` holds the
+     `git describe` of the build (`-dirty` = built with uncommitted changes).
 
 ## Logs
 | Where | What |
