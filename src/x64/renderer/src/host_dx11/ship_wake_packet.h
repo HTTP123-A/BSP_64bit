@@ -12,7 +12,7 @@ constexpr uint32_t kMaxShips = 64;            // the sender keeps the first 64 l
 
 #pragma pack(push, 4)
 struct Head {
-    uint32_t count, version;                  // version 1
+    uint32_t count, version;                  // version 1 (Ship) or 2 (Ship2)
     float waveHeight, choppy;                 // [0x109FF00], [0x109FF04]: sea state of the mission
 };
 struct Ship {                                 // 32 bytes, world metres, y up
@@ -22,6 +22,10 @@ struct Ship {                                 // 32 bytes, world metres, y up
     float yawRate;                            // dot(w, r1), rad/s
     float length, beam;                       // class +A0h, +A4h
 };
+struct Ship2 : Ship {                         // version 2 (16/12, wake S2): 40 bytes; yawRate is then the turn rate toward n = (fwdZ, -fwdX), rad/s,
+    float mass;                               //   measured by the sender from the course (heading change per metre x speed); mass = class +B0h (t)
+    float spare;
+};
 #pragma pack(pop)
-static_assert(sizeof(Head) == 16 && sizeof(Ship) == 32, "ship wake packet layout");
+static_assert(sizeof(Head) == 16 && sizeof(Ship) == 32 && sizeof(Ship2) == 40, "ship wake packet layout");
 }  // namespace wake

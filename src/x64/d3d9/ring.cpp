@@ -14,10 +14,11 @@
 #include <mutex>
 #include <thread>
 #include <vector>
+namespace x32 { const std::string& home(); }   // runtime/home.cpp: the exe's folder or G64_HOME
 namespace x32::gfx { int cfg(const char* key, int def); std::string cfg_text(const char* key); }
 namespace x32::ring {
 // files we write go beside the exe, never to the current folder: the game sets that to the owner's game folder
-std::string out_path(const std::string& name) { if (name.size() > 1 && name[1] == ':') return name; char me[MAX_PATH]; GetModuleFileNameA(nullptr, me, MAX_PATH); std::string s = me; s.erase(s.rfind('\\') + 1); return s + name; }
+std::string out_path(const std::string& name) { if (name.size() > 1 && name[1] == ':') return name; return x32::home() + name; }   // runtime/home.cpp
 using namespace r4; using gfx::cfg; using gfx::cfg_text;
 bool on, drop; static int g_mode; static u32 g_id = kFirstId, g_max = 4u << 20, g_frame, g_draws; static FILE* g_trace;
 static u32 g_size, g_mask, g_w, g_pub, g_lead; static R4Header* H; static u8* g_data; static HANDLE g_evData, g_evSpace, g_host;                         // mode 1

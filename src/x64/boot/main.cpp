@@ -9,7 +9,7 @@ namespace x32 { void host_stacks_report(); }
 #include "../clean/lowstack.h"
 #include <cstdio>
 #include <share.h>
-namespace x32 { void load_image(const char* path); void bind_imports(); int patches_gate(bool); void patches_args(const char*); void boot_hooks(); void boot_stop(u32); void test_after(); void replace_install(); void boot_report(const char* why); void engine_log(); int start_high(const char*& why); void test_load(const std::string& here, const std::string& paths); extern std::string g_args; extern void (*g_exit)(u32); extern __declspec(thread) u32 g_fs; }
+namespace x32 { void load_image(const char* path); void bind_imports(); int patches_gate(bool); void patches_args(const char*); void boot_hooks(); void boot_stop(u32); void test_after(); void replace_install(); void boot_report(const char* why); void engine_log(); int start_high(const char*& why); const std::string& home(); bool launcher_wanted(); int launcher_main(); void test_load(const std::string& here, const std::string& paths); extern std::string g_args; extern void (*g_exit)(u32); extern __declspec(thread) u32 g_fs; }
 namespace x32::gfx { void report(); }
 using namespace x32;
 static void on_exit_(u32 code) { glog("the game ends with code %u", code); x32::gfx::report(); }
@@ -20,12 +20,12 @@ static unsigned long long guest_main(void*) {
 }
 int main(int argc, char** argv) {
     SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOGPFAULTERRORBOX | SEM_NOOPENFILEERRORBOX);
-    char exe[MAX_PATH]; GetModuleFileNameA(nullptr, exe, MAX_PATH); if (char* q = strrchr(exe, '\\')) q[1] = 0;
-    const std::string here = exe, file = argc > 1 ? argv[1] : here + "boot\\paths.txt"; std::string v[7]; const char* const key[7] = {"exe=", "base=", "overlay=", "args=", "stop=", "strict=", "limit="};   // stop=VA: end the run when the guest enters this function
+    if (argc < 2 && launcher_wanted()) return launcher_main();   // G6.2 (boot/launcher.cpp): opened by the player in the package root
+    const std::string here = home(), file = argc > 1 ? argv[1] : here + "boot\\paths.txt"; std::string v[7]; const char* const key[7] = {"exe=", "base=", "overlay=", "args=", "stop=", "strict=", "limit="};   // stop=VA: end the run when the guest enters this function
     const char* why; if (const int r = start_high(why); r != -1) return r;   // high.cpp: once more, with the memory of the host above 4 GB
     glog("boot"); if (why) glog("boot: the host stays below 4 GB, %s failed", why);
     if (FILE* f = _fsopen(file.c_str(), "r", 0x40)) { char l[600]; while (fgets(l, sizeof l, f)) for (int k = 0; k < 7; ++k) if (!strncmp(l, key[k], strlen(key[k]))) { v[k] = l + strlen(key[k]); while (!v[k].empty() && (u8)v[k].back() <= ' ') v[k].pop_back(); } fclose(f); }
-    for (int k = 0; k < 3; ++k) { auto& s = v[k]; if (s.empty()) gstop(nullptr, "%s: exe=, base=, overlay= needed", file.c_str()); if (s[1] != ':') s = here + s; }
+    for (int k = 0; k < 3; ++k) { auto& s = v[k]; if (s.empty() && k == 0) continue; if (s.empty()) gstop(nullptr, "%s: base=, overlay= needed", file.c_str()); if (s[1] != ':') s = here + s; }   // exe= empty or absent: the image inside boot.exe (G6.1)
     quit_watch((u32)atoi(v[6].c_str()), boot_report);                             // limit=SECONDS: a test run always ends by itself
     quit_add("memory report", gpages_report); quit_add("stack report", host_stacks_report); quit_add("sound and films", [] { sound_stop(1500); }); quit_add("renderer", [] { ring::close(6000); }, 7000);
     load_image(v[0].c_str()); bind_imports(); patches_gate(v[5] == "1"); patches_args(v[3].c_str()); if (!v[4].empty()) boot_stop(strtoul(v[4].c_str(), nullptr, 16)); boot_hooks(); engine_log(); test_load(here, file); replace_install(); test_after();

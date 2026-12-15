@@ -1,0 +1,2 @@
+// guest.rc - bsp_guest.exe (tools/lifter/patches/image.py output, staged as obj\bsp_guest.exe) inside boot.exe: load_image("") reads it from here (G6.1)
+BSP_GUEST RCDATA "obj\\bsp_guest.exe"

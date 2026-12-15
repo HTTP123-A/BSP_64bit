@@ -35,6 +35,11 @@ def one(u):
 def run(us):
     with F.ThreadPoolExecutor(J) as p: r=list(p.map(one,us))
     print('compiled',r.count(1),'failed',r.count(2),'up to date',r.count(0),flush=True); return not r.count(2)
+RES='obj/guest.res'   # G6.1: bsp_guest.exe as resource BSP_GUEST of boot.exe (boot/guest.rc; runtime/rt.cpp load_image(""))
+def res():
+    if mt(RES)>max(mt('boot/guest.rc'),mt('obj/bsp_guest.exe')): return
+    r=subprocess.run([tool('rc.exe'),'/nologo','/fo',RES,'boot/guest.rc'],env=env,capture_output=True)
+    if r.returncode: sys.exit('rc: '+(r.stdout+r.stderr).decode('mbcs','replace')[-800:])
 os.makedirs('game_core/obj',exist_ok=True); os.makedirs(OWN,exist_ok=True)
 if '--only' in sys.argv: sys.exit(not run([unit(f) for f in sys.argv[sys.argv.index('--only')+1:]]))
 BUILD=run_lock.Lock(['build']); BUILD.__enter__(); os.environ["LEAD"]="1"   # one full build at a time, with its own compiler slots; free again when the process ends
@@ -43,10 +48,11 @@ gen=[unit(f) for f in sorted(glob.glob('game_core/gen/*.cpp'))]
 if os.environ.get('REV'): sys.exit(not run(gen[::-1]))   # a second process that helps from the other end (compiles game_core only)
 if not run(rt) or ('--host' not in sys.argv and not run(gen)): sys.exit(1)
 lib='game_core/game_core.lib'
+res()
 if max(mt(o) for _,o,_ in gen)>mt(lib):
     open('obj/lib.rsp','w').write('\n'.join('"%s"'%o for _,o,_ in gen)); r=subprocess.run([tool('lib.exe'),'/nologo','/OUT:'+lib,'@obj/lib.rsp'],env=env,capture_output=True)
     if r.returncode: print(r.stdout.decode('mbcs')); sys.exit(1)
-L=[tool('link.exe'),'/nologo','/OUT:boot.exe','/DEBUG','/PDB:boot.pdb','/STACK:67108864','/BASE:0x3F0000','/FIXED','/DYNAMICBASE:NO','/MAP:obj/boot.map','/INCREMENTAL:NO','/OPT:NOREF,NOICF']+[o for _,o,_ in rt]+[lib]+(['/WHOLEARCHIVE:clean/clean.lib'] if os.path.exists('clean/clean.lib') else [])+'user32.lib advapi32.lib ole32.lib winmm.lib shell32.lib dbghelp.lib gdi32.lib ws2_32.lib powrprof.lib shlwapi.lib'.split()
+L=[tool('link.exe'),'/nologo','/OUT:boot.exe','/DEBUG','/PDB:boot.pdb','/STACK:67108864','/BASE:0x3F0000','/FIXED','/DYNAMICBASE:NO','/MAP:obj/boot.map','/INCREMENTAL:NO','/OPT:NOREF,NOICF']+[o for _,o,_ in rt]+[RES]+[lib]+(['/WHOLEARCHIVE:clean/clean.lib'] if os.path.exists('clean/clean.lib') else [])+'user32.lib advapi32.lib ole32.lib winmm.lib shell32.lib dbghelp.lib gdi32.lib ws2_32.lib powrprof.lib shlwapi.lib'.split()
 open('obj/link.rsp','w').write('\n'.join('"%s"'%x for x in L[2:]))
 
 for k in range(200):   # boot.exe may be running (the lanes run copies) or a virus scanner may hold it: try again

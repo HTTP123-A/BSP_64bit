@@ -12,7 +12,7 @@ struct BINK { u32 width, height, frames, frameNum, last, rate, rateDiv, rest[249
 std::mutex g_m; std::map<u32, std::unique_ptr<Film>> g_f; std::vector<int> g_tracks = {0}; Dll g_dll; int g_state; struct Blank { double t0, period; bool paused; }; std::map<u32, Blank> g_blank;   // the stand-ins
 int on() { static const int v = live("films", 0); return v; }
 bool start() {
-    if (g_state) return g_state == 1; g_state = 2; wchar_t e[MAX_PATH]; GetModuleFileNameW(nullptr, e, MAX_PATH); std::wstring d = e; d.resize(d.find_last_of(L'\\') + 1);
+    if (g_state) return g_state == 1; g_state = 2; std::wstring d(x32::home().begin(), x32::home().end());   // runtime/home.cpp
     for (const wchar_t* t : {L"bink64.dll", L"imports\\films\\bink64\\bink64.dll", L"..\\..\\imports\\films\\bink64\\bink64.dll"}) { const std::wstring p = d + t; wchar_t q[MAX_PATH]; if (GetFileAttributesW(p.c_str()) == INVALID_FILE_ATTRIBUTES || !GetFullPathNameW(p.c_str(), MAX_PATH, q, nullptr)) continue; if (g_dll.load(q)) { g_state = 1; glog("films: %ls", q); return true; } }
     glog("films: bink64.dll is missing or not usable. It belongs beside boot.exe or in imports\\films\\bink64. All films are skipped"); return false;
 }

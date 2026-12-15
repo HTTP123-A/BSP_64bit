@@ -7,14 +7,21 @@
 //   unit + 5Dh dead, controller [unit + 1018h] (its unit at + 1Ch), body [controller + 2Ch], motion [body + 4]: v at + 0, w at + 0Ch
 //   body + 8: rows r0, r1 (up), r2 (forward), position, 3 floats each. Class [unit + 538h]: length + A0h, beam + A4h.
 //   Sea state: wave height [109FF00], choppiness [109FF04].
+// S2 (16/12): list version 2 (wake::Ship2): + class mass (+B0h) and a turn rate measured from the course (heading change per metre x speed, toward
+// n = (fwdZ, -fwdX): no sign convention of the body's w needed). While the renderer draws the wake (its capability bit), the game's own ship trails
+// (foam parts, type 4, of the effects BowWave_* / SternWave_* near a listed ship) are kept invisible: 0x872790 runs as before and its ribbon gets
+// alpha 0 (0x872080 SetAlpha is forced to 0 too), so the "old wake under the new one" is gone; torpedo and periscope trails are not touched.
 #include "ship_wake.h"
 #include "../shared/game.h"
 #include "../../../d3d9/ring.h"
 #include "../../../renderer/src/host_dx11/ship_wake_packet.h"
+#include <algorithm>
 #include <atomic>
 #include <cmath>
 #include <cstdio>
 #include <cstring>
+#include <mutex>
+#include <unordered_map>
 
 namespace x32::gfx { struct Lock { Lock(); ~Lock(); }; }   // d3d9/facade.h: every ring call is made under it
 
@@ -61,7 +68,7 @@ struct State {
 State& state() { static State s; return s; }
 
 // one record per living, moving ship; returns false for everything else
-bool shipOf(u32 unit, wake::Ship& out) {
+bool shipOf(u32 unit, wake::Ship2& out) {
     if (!plausible(unit) || at<unsigned char>(unit + 0x5D)) return false;  // dead (sinking hulls keep their trail from the game)
     const u32 ctrl = at<u32>(unit + 0x1018);
     if (!plausible(ctrl) || at<u32>(ctrl + 0x1C) != unit) return false;
@@ -77,9 +84,38 @@ bool shipOf(u32 unit, wake::Ship& out) {
     const float length = at<float>(cls + 0xA0), beam = at<float>(cls + 0xA4);
     if (!(std::fabs(speed) >= kMinSpeed) || !(length >= kMinLength) || !(beam > 0.5f)) return false;   // also drops NaN
     if (!std::isfinite(pos[0]) || !std::isfinite(pos[2]) || !std::isfinite(r2[0]) || !std::isfinite(r2[2])) return false;
-    out = {pos[0], pos[2], r2[0], r2[2], speed, w[0] * r1[0] + w[1] * r1[1] + w[2] * r1[2], length, beam};
+    (void)w; (void)r1;
+    out = {};
+    out.x = pos[0]; out.z = pos[2]; out.fwdX = r2[0]; out.fwdZ = r2[2]; out.speed = speed; out.yawRate = 0.0f; out.length = length; out.beam = beam;
+    const float mass = at<float>(cls + 0xB0);
+    out.mass = std::isfinite(mass) && mass > 0.0f ? mass : 0.0f;
     return true;
 }
+
+// turn rate from the course: heading change per metre travelled (curvature) x speed, smoothed; positive = toward n = (fwdZ, -fwdX)
+struct Course { float x, z, fx, fz, k; u32 seen; };
+std::unordered_map<u32, Course>& courses() { static std::unordered_map<u32, Course> m; return m; }
+float turnRate(u32 unit, const wake::Ship2& s, u32 frame) {
+    float fl = std::sqrt(s.fwdX * s.fwdX + s.fwdZ * s.fwdZ); if (!(fl > 1e-4f)) return 0.0f;
+    const float fx = s.fwdX / fl, fz = s.fwdZ / fl;
+    auto& m = courses();
+    auto it = m.find(unit);
+    if (it == m.end()) { m[unit] = {s.x, s.z, fx, fz, 0.0f, frame}; return 0.0f; }
+    Course& c = it->second; c.seen = frame;
+    const float dx = s.x - c.x, dz = s.z - c.z, ds = std::sqrt(dx * dx + dz * dz);
+    if (ds > 1.0f) {                                                      // a metre at least: no noise from tiny steps
+        const float turn = std::atan2(fx * c.fz - fz * c.fx, fx * c.fx + fz * c.fz);   // dot(F, n_old) with n_old = (fz_old, -fx_old)
+        const float k = std::clamp(turn / ds, -0.05f, 0.05f);            // 1/m: at most a 20 m radius
+        c.k += (k - c.k) * 0.3f;
+        c.x = s.x; c.z = s.z; c.fx = fx; c.fz = fz;
+    }
+    return c.k * std::fabs(s.speed);
+}
+// what the foam parts are checked against: the ships of the last list (centre, reach), while the renderer draws the wake
+struct Near { float x, z, r2; };
+struct Snapshot { std::mutex lock; Near ships[wake::kMaxShips]; u32 count = 0, frame = 0; };
+Snapshot& snapshot() { static Snapshot s; return s; }
+std::atomic<u32> g_hidden{0}, g_names{0};
 
 void send() {
     State& s = state();
@@ -91,26 +127,73 @@ void send() {
     const u32 world = at<u32>(game + kGameWorld);
     if (!plausible(world)) return;
     const u32 chain = world + kChains + 0xC * kShipChain;
-    wake::Ship list[wake::kMaxShips]; u32 n = 0, guard = 0;
-    for (u32 node = at<u32>(chain + 4); plausible(node) && n < wake::kMaxShips && guard < 4096; node = at<u32>(node + 4), ++guard)   // last -> previous
-        if (shipOf(at<u32>(node + 8), list[n])) ++n;
-    const wake::Head head{n, 1, at<float>(kWaveHeight), at<float>(kChoppy)};
-    const u32 bytes = sizeof head + n * sizeof(wake::Ship);
+    wake::Ship2 list[wake::kMaxShips]; u32 n = 0, guard = 0;
+    for (u32 node = at<u32>(chain + 4); plausible(node) && n < wake::kMaxShips && guard < 4096; node = at<u32>(node + 4), ++guard) {   // last -> previous
+        const u32 unit = at<u32>(node + 8);
+        if (shipOf(unit, list[n])) { list[n].yawRate = turnRate(unit, list[n], frame); ++n; }
+    }
+    if (courses().size() > 4 * wake::kMaxShips)                           // ships gone: forget their course
+        for (auto it = courses().begin(); it != courses().end();) it = frame - it->second.seen > 600 ? courses().erase(it) : std::next(it);
+    {
+        Snapshot& sn = snapshot();
+        const std::lock_guard<std::mutex> guard2(sn.lock);
+        for (u32 i = 0; i < n; ++i) { const float r = 0.75f * list[i].length + 25.0f; sn.ships[i] = {list[i].x, list[i].z, r * r}; }
+        sn.count = n; sn.frame = frame;
+    }
+    const wake::Head head{n, 2, at<float>(kWaveHeight), at<float>(kChoppy)};
+    const u32 bytes = sizeof head + n * sizeof(wake::Ship2);
     {
         x32::gfx::Lock lock;
         unsigned char* p = x32::ring::begin(wake::OP_SHIP_WAKE, bytes, 0);
         if (!p) { ++s.refused; return; }
-        memcpy(p, &head, sizeof head); memcpy(p + sizeof head, list, n * sizeof(wake::Ship));
+        memcpy(p, &head, sizeof head); memcpy(p + sizeof head, list, n * sizeof(wake::Ship2));
     }
     s.lastFrame = frame; ++s.sends; s.ships += n;
     if (!s.told && n) { s.told = true; x32::glog("ship_wake: first list sent, frame %u, %u ships, nearest record %.0f %.0f speed %.1f m/s length %.0f beam %.1f",
                                                 frame, n, list[0].x, list[0].z, list[0].speed, list[0].length, list[0].beam); }
-    if (s.sends % 3600 == 0) x32::glog("ship_wake: %u lists, %.1f ships each, %u not sent (ring off)", s.sends, s.ships / double(s.sends), s.refused);
+    if (s.sends % 3600 == 0) x32::glog("ship_wake: %u lists, %.1f ships each, %u not sent (ring off), %u game trail updates hidden", s.sends, s.ships / double(s.sends), s.refused, g_hidden.load());
 }
 
 void wrapped(x32::Cpu& c) {
     state().next(c);
     send();
+}
+
+// ---- the game's own ship trails (foam parts of BowWave_* / SternWave_*) while the renderer draws the wake
+// FoamInstance (BSP_Source src/game/effects/effect/cpp/game_types.h): owner PointEffect +10h, trail +34h; PointEffect: position +3Ch, template +84h;
+// EffectTemplate: name {length +1Ch, text +20h} = the Name of effects.lua.
+constexpr u32 kFoamUpdate = 0x872790, kFoamSetAlpha = 0x872080, kTrailSetAlpha = 0xBA9960;
+x32::Fn g_foamNext = nullptr, g_alphaNext = nullptr;
+bool shipTrailName(u32 tmpl) {
+    if (!plausible(tmpl)) return false;
+    const u32 len = at<u32>(tmpl + 0x1C), text = at<u32>(tmpl + 0x20);
+    if (!plausible(text) || len < 7 || len > 64) return false;
+    char name[65]; memcpy(name, x32::gp<void>(text), len); name[len] = 0;
+    const bool ours = !_strnicmp(name, "BowWave", 7) || !_strnicmp(name, "SternWave", 9);
+    if (ours && g_names.fetch_add(1) < 6) x32::glog("ship_wake: hides the game's trail of \"%s\" (renderer draws the wake)", name);
+    return ours;
+}
+bool hideThis(u32 part) {
+    if (!plausible(part)) return false;
+    const u32 owner = at<u32>(part + 0x10);
+    if (!plausible(owner) || !shipTrailName(at<u32>(owner + 0x84))) return false;
+    const float px = at<float>(owner + 0x3C), pz = at<float>(owner + 0x44);
+    Snapshot& sn = snapshot();
+    const std::lock_guard<std::mutex> guard(sn.lock);
+    if (x32::ring::frame() - sn.frame > 120) return false;                // no recent list: the renderer does not draw the wake, keep the game's trail
+    for (u32 i = 0; i < sn.count; ++i) { const float dx = px - sn.ships[i].x, dz = pz - sn.ships[i].z; if (dx * dx + dz * dz < sn.ships[i].r2) return true; }
+    return false;
+}
+void foamWrapped(x32::Cpu& c) {                                           // fastcall (part, edx, float dt, const Camera*): ret 8
+    const u32 part = c.ecx;
+    g_foamNext(c);
+    if (!hideThis(part)) return;
+    const u32 trail = at<u32>(part + 0x34);
+    if (plausible(trail)) { game::call(kTrailSetAlpha, trail, {0.0f}); g_hidden.fetch_add(1, std::memory_order_relaxed); }
+}
+void alphaWrapped(x32::Cpu& c) {                                          // fastcall (part, edx, float alpha): ret 4
+    if (hideThis(c.ecx)) x32::m32(c.esp + 4) = 0;                         // 0.0f
+    g_alphaNext(c);
 }
 }  // namespace
 }  // namespace fx::ship_wake
@@ -126,7 +209,15 @@ void ship_wake_install() {
     if (!old) { glog("ship_wake: no function at %08X, off", kUpdateInMission); return; }
     if (old == &wrapped) { glog("ship_wake: already on"); return; }
     s.next = old;
-    glog("ship_wake: on, the ship list follows every %08X (renderer needs [v] ocean_v5=1, ocean_v5_wake=1)", kUpdateInMission);
+    glog("ship_wake: on, the ship list (version 2) follows every %08X (renderer needs [v] ocean_v5=1, ocean_v5_wake=1)", kUpdateInMission);
+    const Fn f = wrap_fn(kFoamUpdate, &foamWrapped), a = f ? wrap_fn(kFoamSetAlpha, &alphaWrapped) : nullptr;
+    if (f && f != &foamWrapped) g_foamNext = f;
+    if (a && a != &alphaWrapped) g_alphaNext = a;
+    if (!g_foamNext || !g_alphaNext) {                                    // put back what was there: the game's trails stay (doubled wake, as B10.13)
+        if (g_foamNext) wrap_fn(kFoamUpdate, g_foamNext);
+        g_foamNext = g_alphaNext = nullptr;
+        glog("ship_wake: no function at %08X / %08X: the game's ship trails stay", kFoamUpdate, kFoamSetAlpha);
+    } else glog("ship_wake: the game's ship trails (BowWave_* / SternWave_*) are hidden near listed ships while the renderer draws the wake");
 }
 }  // namespace x32
 extern "C" int x64_keep_ship_wake() { return 1; }

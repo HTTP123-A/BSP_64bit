@@ -1,31 +1,74 @@
-// bsp_r4host_wake.inl - ship wake S1 in the V5 ocean pass (BSP_Source docs/proposals/ship_wake_design.md). Included by bsp_r4host.cpp before namespace v5.
-// In: OP_SHIP_WAKE (ship_wake_packet.h) from the module "ship_wake" (clean\own\fx\ship_wake.cpp). Out: for the ocean draw, the PS
-// PS_OceanV5 built with V5_WAKE=1 (g_psOceanV5Wake) and cbWake at b3 with the nearest ships in the view (ocean_v5_wake_ships, 8), precomputed here.
-// [v] ocean_v5_wake=1 (needs ocean_v5=1), ocean_v5_wake_oldtrail=N (share of the game's own 2D trail in %, default 50),
-//     ocean_v5_wake_gain=N (slope gain in %, default 200), ocean_v5_wake_ships=N (ships drawn, nearest in the view, 1..16, default 8),
-//     ocean_v5_wake_light=N (scene light x100 at which the foam is at full brightness, default 50: less light = darker foam, no white at night),
-//     ocean_v5_wake_foam=N (foam strength in %, default 100), ocean_v5_debug=14 (r = wake foam, g = slope, b = inside a footprint).
-// Off, or no ship in the list: nothing is bound, the ocean draw keeps the very same PS_OceanV5 as before (same bytecode).
+// bsp_r4host_wake.inl - ship wake S2/S3 in the V5 ocean pass (16/12; replaces S1b). Included by bsp_r4host.cpp before namespace v5.
+// Model: MOD\agents\claude1\wake_viz_1612\README.md (offline study, same formulas and names); shader code: ocean_v5\wake_s2.hlsli.
+// In: OP_SHIP_WAKE (ship_wake_packet.h, version 1 or 2) from the module "ship_wake" (clean\own\fx\ship_wake.cpp). For the ocean draw:
+//   - cbWake at b3 (PS, VS, CS) with the nearest ships (ocean_v5_wake_ships, 8): every constant of the model precomputed here (prepShip);
+//   - the sea VS (ocean_vertexsampler0F3/0T3) recompiled with the wake height added to the displaced position (patchVs, ocean_v5_wake_vs=1);
+//   - PS_OceanV5 built with V5_WAKE=1 (g_psOceanV5Wake): exact normal of the same height + foam from the history texture;
+//   - CS_WakeFoam once per frame: the foam history (768 x 768 texels of 2 m round the camera, RGBA8 thick / thin / slick, ping-pong).
+// The game's own ship trails (WaterTracer BowWave_* / SternWave_*) are stopped by the module itself when this host draws the wake, so
+// ocean_v5_wake_oldtrail (default 100) only scales what is left of ShadowTexture.rg: torpedo and periscope trails.
+// Off (ocean_v5_wake=0), or no ship and no foam left: nothing is bound, the ocean draw keeps the very same PS_OceanV5 as before.
+#include "ocean_v5/wake_s2_src.h"   // g_wakeS2Src: wake_s2.hlsli as text (renderer/build.py), for the VS patch
+#include "ocean_v5/v5_wake_cs.h"    // g_csWakeFoam: CS_WakeFoam (wake_foam_cs.hlsl)
 namespace wakeh {
 constexpr float g_wakeFadeEnd = 3500.f;   // camera distance (m) where the wake is gone (the PS fades it over the last 1000 m)
-constexpr uint32_t kMost = 16, kStale = 1800;   // ships the cbuffer holds (ocean_v5_wake_ships picks how many are used, 8); frames after the last list that it still counts
-struct Cb { float head[4], box[4], light[4], a[kMost][4], b[kMost][4], c[kMost][4], d[kMost][4]; };
-static_assert(sizeof(Cb) == 1072, "cbWake");
-static std::vector<wake::Ship> g_ships; static wake::Head g_head{};
-static uint32_t g_listFrame = 0, g_lists = 0, g_bad = 0, g_draws = 0, g_shipsDrawn = 0, g_outView = 0;
-static bool g_have = false, g_failed = false;
-static ComPtr<ID3D11PixelShader> g_ps; static ComPtr<ID3D11Buffer> g_cb;
+constexpr uint32_t kMost = 16, kStale = 1800;   // ships the cbuffer holds; frames after the last list that it still counts
+constexpr int kTex = 768; constexpr float kTexel = 2.f;   // foam history: 768 x 2 m = 1536 m round the camera
+struct Cb { float head[4], box[4], light[4], map[4], map2[4], decay[4], diff[4], a[kMost][4], b[kMost][4], c[kMost][4], d[kMost][4], e[kMost][4], f[kMost][4]; };
+static_assert(sizeof(Cb) == 7 * 16 + 6 * kMost * 16, "cbWake");
+static std::vector<wake::Ship2> g_ships; static wake::Head g_head{};
+static uint32_t g_listFrame = 0, g_lists = 0, g_bad = 0, g_draws = 0, g_shipsDrawn = 0, g_csRuns = 0, g_lastShipFrame = 0, g_vsPatched = 0;
+static bool g_have = false, g_failed = false, g_foamOk = false;
+static ComPtr<ID3D11PixelShader> g_ps; static ComPtr<ID3D11Buffer> g_cb; static ComPtr<ID3D11ComputeShader> g_cs; static ComPtr<ID3D11SamplerState> g_smp;
+static ComPtr<ID3D11Texture2D> g_foam[2]; static ComPtr<ID3D11ShaderResourceView> g_foamSrv[2]; static ComPtr<ID3D11UnorderedAccessView> g_foamUav[2];
+static int g_cur = 0, g_ox = 0, g_oz = 0; static bool g_originSet = false; static uint32_t g_csFrame = ~0u;
 
 static void onRecord(const Rec* r) {
     const uint32_t n = r->size - (uint32_t)sizeof(Rec);
     const uint8_t* p = (const uint8_t*)(r + 1);
     if (n < sizeof(wake::Head)) { g_bad++; return; }
     wake::Head h; memcpy(&h, p, sizeof h);
-    if (h.version != 1 || h.count > wake::kMaxShips || n < sizeof h + h.count * sizeof(wake::Ship)) { g_bad++; WARN_ONCE("wakerec", "ship wake: list with unexpected layout (version %u, %u ships, %u bytes)", h.version, h.count, n); return; }
-    g_head = h; g_ships.resize(h.count); if (h.count) memcpy(g_ships.data(), p + sizeof h, h.count * sizeof(wake::Ship));
+    const uint32_t stride = h.version == 2 ? (uint32_t)sizeof(wake::Ship2) : (uint32_t)sizeof(wake::Ship);
+    if ((h.version != 1 && h.version != 2) || h.count > wake::kMaxShips || n < sizeof h + h.count * stride) {
+        g_bad++; WARN_ONCE("wakerec", "ship wake: list with unexpected layout (version %u, %u ships, %u bytes)", h.version, h.count, n); return; }
+    g_head = h; g_ships.resize(h.count);
+    for (uint32_t i = 0; i < h.count; i++) {
+        wake::Ship2 s{}; memcpy(&s, p + sizeof h + i * stride, stride);
+        if (h.version == 1) { s.mass = 0.f; s.yawRate = 0.f; }   // version 1: yaw rate of the body, sign unknown: drawn straight
+        g_ships[i] = s;
+    }
     g_listFrame = g_frame; g_have = true;
-    if (g_lists++ == 0) Log("ship wake: first list, frame %u, %u ships, wave height %.2f, choppy %.2f%s", g_frame, h.count, h.waveHeight, h.choppy,
+    if (g_lists++ == 0) Log("ship wake: first list, frame %u, %u ships (version %u), wave height %.2f, choppy %.2f%s", g_frame, h.count, h.version, h.waveHeight, h.choppy,
                             g_v.oceanV5 && g_v.oceanV5Wake ? "" : " (ocean_v5_wake is off: not drawn)");
+}
+
+// the translated sea VS + wake_s2.hlsli: the wake height goes on the displaced world position (r3) and on its eye-relative copy (r1),
+// right after the game adds the wave displacement; everything after it (clip position, reflection and refraction coordinates, PS xz) follows.
+static bool patchVs(Shader& s) {
+    std::string src = readText(g_analysis / "shaders_sm5" / (s.name + ".hlsl"));
+    static const std::string anchor = "r1.xyz = (r0.xyzw + r2.xyzw).xyz;", before = "r3.xyz = (r1.xyzw + r2.xyzw).xyz;", mainAt = "DX9VO main(";
+    const size_t a = src.find(anchor), b = src.find(before), m = src.find(mainAt);
+    if (a == std::string::npos || b == std::string::npos || b > a || m == std::string::npos || m > b || src.find(anchor, a + 1) != std::string::npos) {
+        Log("ship wake: %s does not have the expected lines: the sea VS is not patched (wake without vertex height)", s.name.c_str()); return false; }
+    src.insert(a + anchor.size(), "\n    { float wkh_ = wkVsHeight(r3.xz, C[6].xyz); r3.y += wkh_; r1.y += wkh_; }   // ship wake S2 (host patch)");
+    static const char* vsFn =
+        "Texture2D tWakeFoamV : register(t14); SamplerState sWakeV : register(s13);\n"
+        "float wkVsHeight(float2 xz, float3 eye) {\n"
+        "    if ((wkHead.x < 0.5 && wkMap.w <= 0.0) || wkLight.z < 0.5) return 0.0;\n"
+        "    float dist = length(xz - eye.xz), fade = saturate(1.0 - (dist - 600.0) / 900.0);\n"   // vertex height gone at 1.5 km (grid cells 20-50 m there)
+        "    if (fade <= 0.0) return 0.0;\n"
+        "    float aa = max(0.6 * dist * 0.008, 0.5), h = 0.0;\n"                                     // projected grid cell ~ 0.8 % of the distance
+        "    if (all(xz >= wkBox.xy) && all(xz <= wkBox.zw)) h = wkStruct(xz, aa).x;\n"
+        "    float2 fuv = (xz - wkMap.xy) * wkMap.w;\n"
+        "    if (all(fuv > 0.0) && all(fuv < 1.0)) h += wkChurn(xz, tWakeFoamV.SampleLevel(sWakeV, fuv, 0).r, wkD[0].w, aa).x;\n"
+        "    return h * fade;\n"
+        "}\n";
+    src.insert(m, std::string(g_wakeS2Src) + "\n" + vsFn);
+    ComPtr<ID3DBlob> blob = compileSrc(src, "vs_5_0", s.name + "|wake");
+    if (!blob) { Log("ship wake: patched %s did not compile: the sea VS is not patched", s.name.c_str()); return false; }
+    s.blob = blob; s.top = 256; g_vsPatched++;
+    Log("ship wake: sea VS %s patched (vertex height, %zu bytes)", s.name.c_str(), blob->GetBufferSize());
+    return true;
 }
 
 static bool init() {
@@ -35,92 +78,136 @@ static bool init() {
     if (FAILED(dev->CreatePixelShader(g_psOceanV5Wake, sizeof g_psOceanV5Wake, nullptr, &g_ps))) { Log("ship wake: CreatePixelShader failed: off"); return false; }
     D3D11_BUFFER_DESC bd{sizeof(Cb), D3D11_USAGE_DYNAMIC, D3D11_BIND_CONSTANT_BUFFER, D3D11_CPU_ACCESS_WRITE, 0, 0};
     if (FAILED(dev->CreateBuffer(&bd, nullptr, &g_cb))) { g_ps.Reset(); Log("ship wake: constant buffer failed: off"); return false; }
+    D3D11_SAMPLER_DESC sd{D3D11_FILTER_MIN_MAG_MIP_LINEAR, D3D11_TEXTURE_ADDRESS_CLAMP, D3D11_TEXTURE_ADDRESS_CLAMP, D3D11_TEXTURE_ADDRESS_CLAMP, 0, 1, D3D11_COMPARISON_NEVER, {0, 0, 0, 0}, 0, D3D11_FLOAT32_MAX};
+    if (FAILED(dev->CreateSamplerState(&sd, &g_smp))) { g_ps.Reset(); Log("ship wake: sampler failed: off"); return false; }
+    g_foamOk = SUCCEEDED(dev->CreateComputeShader(g_csWakeFoam, sizeof g_csWakeFoam, nullptr, &g_cs));
+    for (int i = 0; i < 2 && g_foamOk; i++) {
+        D3D11_TEXTURE2D_DESC td{(UINT)kTex, (UINT)kTex, 1, 1, DXGI_FORMAT_R8G8B8A8_UNORM, {1, 0}, D3D11_USAGE_DEFAULT, D3D11_BIND_SHADER_RESOURCE | D3D11_BIND_UNORDERED_ACCESS, 0, 0};
+        g_foamOk = SUCCEEDED(dev->CreateTexture2D(&td, nullptr, &g_foam[i])) && SUCCEEDED(dev->CreateShaderResourceView(g_foam[i].Get(), nullptr, &g_foamSrv[i]))
+                && SUCCEEDED(dev->CreateUnorderedAccessView(g_foam[i].Get(), nullptr, &g_foamUav[i]));
+        if (g_foamOk) { const float z[4] = {0, 0, 0, 0}; ctx->ClearUnorderedAccessViewFloat(g_foamUav[i].Get(), z); }
+    }
+    if (!g_foamOk) Log("ship wake: foam history (CS / textures) failed: wake without foam history");
     g_failed = false;
-    Log("ship wake: ready (PS %zu bytes), at most %d ships in the view, old trail %d%%, slope gain %d%%, light %d, foam %d%%", sizeof g_psOceanV5Wake,
-        g_v.oceanV5WakeShips, g_v.oceanV5WakeOld, g_v.oceanV5WakeGain, g_v.oceanV5WakeLight, g_v.oceanV5WakeFoam);
+    Log("ship wake: ready (PS %zu bytes, CS %zu bytes, foam %dx%d x %.0f m), at most %d ships, old trail %d%%, normal gain %d%%, light %d, foam %d%%, sea VS patched %u",
+        sizeof g_psOceanV5Wake, sizeof g_csWakeFoam, kTex, kTex, kTexel, g_v.oceanV5WakeShips, g_v.oceanV5WakeOld, g_v.oceanV5WakeGain, g_v.oceanV5WakeLight, g_v.oceanV5WakeFoam, g_vsPatched);
     return true;
 }
 
-// One ship, ready for the shader: footprint (the wedge the PS tests) as 4 world corners, a bounding circle round it, the cbuffer rows.
-struct Prep { float d; float a[4], b[4], c[4], circ[4]; float cx[4], cz[4]; };
-static bool prepShip(const wake::Ship& s, const float eye[3], Prep& o) {
+static float smooth01(float a, float b, float x) { const float t = std::clamp((x - a) / (b - a), 0.f, 1.f); return t * t * (3.f - 2.f * t); }
+// One ship, ready for the shaders: every constant of the README (derive()), the bounding circle of its footprint.
+struct Prep { float d, D[2]; float a[4], b[4], c[4], dd[4], e[4], f[4]; float box[4]; };
+static bool prepShip(const wake::Ship2& s, const float eye[3], Prep& o) {
     float fx = s.fwdX, fz = s.fwdZ; const float fl = sqrtf(fx * fx + fz * fz);
     if (!(fl > 1e-3f)) return false;
     fx /= fl; fz /= fl;
-    float v = s.speed; if (v < 0.f) { v = -v; fx = -fx; fz = -fz; }   // astern: the wake turns round
-    v = std::max(v, 0.5f);
-    const float L = std::max(s.length, 5.f), B = std::max(s.beam, 1.f), g = 9.81f;
-    const float Fr = v / sqrtf(g * L);
-    const float alpha = std::min(0.33983691f, 0.20f / std::max(Fr, 1e-3f));   // 19.47 deg, narrower at high Froude (Rabaud & Moisy 2013)
-    const float tanA = tanf(alpha), hBow = std::min(0.18f * v * v / (2.f * g), 0.12f * B);
-    const float sf = std::clamp((v - 1.5f) / 8.f, 0.f, 1.f);   // foam and slope grow with speed: none below 1.5 m/s, full from 9.5 m/s (~18 kn)
-    if (sf <= 0.f) return false;
-    const float reach = 4.f * L, Rb = 0.5f * B + 0.015f * v * v;
-    // footprint in ship space (x behind the bow, c across): x from -Rb to reach, |c| < max(x, 0) tanA + B + Rb (as the PS)
-    const float xs[4] = {-Rb, -Rb, reach, reach}, a0 = B + Rb, a1 = reach * tanA + B + Rb, cs[4] = {a0, -a0, a1, -a1};
-    const float rx = fz, rz = -fx;   // Rt = (F.y, -F.x)
-    for (int i = 0; i < 4; i++) { const float t = 0.5f * L - xs[i]; o.cx[i] = s.x + fx * t + rx * cs[i]; o.cz[i] = s.z + fz * t + rz * cs[i]; }
-    // smallest circle through both pairs of corners (centre on the axis), so the PS rejects most pixels with 3 ALU
-    float x0 = (reach * reach + a1 * a1 - Rb * Rb - a0 * a0) / (2.f * (reach + Rb)); x0 = std::clamp(x0, -Rb, reach);
-    const float r2 = std::max((x0 + Rb) * (x0 + Rb) + a0 * a0, (reach - x0) * (reach - x0) + a1 * a1) * 1.0001f;
-    const float ccx = s.x + fx * (0.5f * L - x0), ccz = s.z + fz * (0.5f * L - x0);
-    const float ex = ccx - eye[0], ez = ccz - eye[2];
-    if (sqrtf(ex * ex + ez * ez) - sqrtf(r2) > g_wakeFadeEnd) return false;   // the whole footprint is past the camera fade-out
+    float V = s.speed, om = s.yawRate;   // yawRate (version 2) = turn rate toward n = (fz, -fx) in rad/s, measured from the course
+    if (V < 0.f) { V = -V; fx = -fx; fz = -fz; om = -om; }   // astern: the wake turns round (n flips with F, the turn centre stays)
+    if (!(V >= 1.0f)) return false;
+    const float g = 9.81f, L = std::max(s.length, 5.f), B = std::max(s.beam, 1.f);
+    const float T = s.mass > 0.f ? std::clamp(s.mass / (1.025f * L * B * 0.55f), 0.2f * B, 0.45f * B) : 0.33f * B;   // draft from displacement
+    const float Fr = V / sqrtf(g * L), k0 = g / (V * V), lam = 2.f * 3.14159265f / k0;
+    const float e = std::clamp((B / L) / 0.1f, 0.6f, 1.6f), plane = smooth01(0.45f, 0.9f, Fr);
+    const float hBow = std::min(0.18f * e * V * V / (2.f * g), 0.5f * T + 0.05f * B) * (1.f - 0.5f * plane);
+    const float hMid = std::min({0.25f * V * V * B / (g * L), 0.4f * T, 1.5f});
+    float Rs = 0.f, turn = 0.f;
+    if (std::isfinite(om) && fabsf(om) > V / (30.f * L)) { Rs = V / om; if (fabsf(Rs) < 1.2f * L) Rs = Rs < 0.f ? -1.2f * L : 1.2f * L; turn = std::clamp(2.f * L / fabsf(Rs), 0.f, 1.f); }
+    const float reach = std::clamp(std::max(5.f * L, 2.5f * lam), 60.f, 1500.f);
+    const float bx = s.x + fx * 0.5f * L, bz = s.z + fz * 0.5f * L;   // record = hull origin (mid-ship): bow = origin + F L/2
+    // bounding circle: u from -0.3 L to reach, |v| < 0.354 x + 2 B + 0.3 L (Kelvin wedge + near field); a turn bends it, the radius grows
+    const float half = 0.3536f * reach + 2.f * B + 0.3f * L, len = reach + 0.3f * L;
+    const float cx = bx - fx * (0.5f * len - 0.3f * L), cz = bz - fz * (0.5f * len - 0.3f * L);
+    float r = sqrtf(0.25f * len * len + half * half);
+    if (Rs != 0.f) r += std::min(reach * reach / (2.f * fabsf(Rs)), reach) * 0.5f;
+    const float ex = cx - eye[0], ez = cz - eye[2];
+    if (sqrtf(ex * ex + ez * ez) - r > g_wakeFadeEnd) return false;   // the whole footprint is past the camera fade-out
     const float hx = s.x - eye[0], hz = s.z - eye[2];
-    o.d = sqrtf(hx * hx + hz * hz) - 0.5f * L;
-    o.a[0] = s.x; o.a[1] = s.z; o.a[2] = fx; o.a[3] = fz;
-    o.b[0] = L; o.b[1] = B; o.b[2] = v; o.b[3] = g / (v * v);
-    o.c[0] = tanA; o.c[1] = hBow; o.c[2] = sf; o.c[3] = reach;
-    o.circ[0] = ccx; o.circ[1] = ccz; o.circ[2] = r2; o.circ[3] = 1.f / L;
+    o.d = sqrtf(hx * hx + hz * hz);   // sort key: the hull
+    o.a[0] = bx; o.a[1] = bz; o.a[2] = fx; o.a[3] = fz;
+    o.b[0] = L; o.b[1] = B; o.b[2] = V; o.b[3] = k0;
+    o.c[0] = 0.40f * hBow; o.c[1] = 0.25f * B; o.c[2] = hBow; o.c[3] = hMid;
+    o.dd[0] = std::min(0.25f * B + 0.03f * lam, 0.7f * B); o.dd[1] = Rs; o.dd[2] = turn; o.dd[3] = 0.04f + 0.012f * V;
+    o.e[0] = cx; o.e[1] = cz; o.e[2] = r * r; o.e[3] = smooth01(0.08f, 0.6f, hBow);
+    o.f[0] = smooth01(1.f, 6.f, V); o.f[1] = plane; o.f[2] = 1.f / L; o.f[3] = reach;
+    o.box[0] = cx - r; o.box[1] = cz - r; o.box[2] = cx + r; o.box[3] = cz + r;
+    o.D[0] = 0.012f * B * V + 0.2f; o.D[1] = 0.05f * B * V + 0.5f;   // spreading of thick foam and slick (m^2/s)
     return true;
 }
-// footprint (4 corners on the sea, y = 0) against the view: outside when every corner is beyond the same clip plane. vp = cViewProjMat
-// of the ocean VS (c15..c18, vs_regs.tsv: all game VS), clip[i] = dot(p, vp[i]) like scull. No usable matrix: everything counts as inside.
-static bool inView(const Prep& p, const float (*vp)[4]) {
-    uint32_t all = 0x1F;
-    for (int i = 0; i < 4; i++) {
-        float c[4]; for (int r = 0; r < 4; r++) c[r] = p.cx[i] * vp[r][0] + p.cz[i] * vp[r][2] + vp[r][3];
-        uint32_t out = 0;
-        if (c[0] < -c[3]) out |= 1; if (c[0] > c[3]) out |= 2; if (c[1] < -c[3]) out |= 4; if (c[1] > c[3]) out |= 8; if (c[3] <= 0.f) out |= 16;
-        all &= out;
-    }
-    return all == 0;
+
+static void unbindFoam() {
+    ID3D11ShaderResourceView* z = nullptr;
+    ctx->PSSetShaderResources(14, 1, &z); g_b.srv[14] = nullptr; ctx->VSSetShaderResources(14, 1, &z);
+}
+// once per frame: scroll + spread + decay + seed (CS_WakeFoam), from g_foam[g_cur] into g_foam[g_cur ^ 1]; uploads c (cbWake)
+static bool runFoam(Cb& c, const float eye[3], float dt, float Hs, float Dthick, float Dslick) {
+    const int ox = (int)floorf(eye[0] / kTexel) - kTex / 2, oz = (int)floorf(eye[2] / kTexel) - kTex / 2;
+    const int sx = g_originSet ? ox - g_ox : kTex, sz = g_originSet ? oz - g_oz : kTex;   // first run: nothing to keep
+    g_ox = ox; g_oz = oz; g_originSet = true;
+    c.map[0] = ox * kTexel; c.map[1] = oz * kTexel; c.map[2] = kTexel; c.map[3] = 1.f / (kTex * kTexel);
+    c.map2[0] = (float)std::clamp(sx, -kTex, kTex); c.map2[1] = (float)std::clamp(sz, -kTex, kTex); c.map2[2] = dt; c.map2[3] = (float)(g_frame & 1023);
+    const float tauT = 30.f / (1.f + Hs / 2.f), tauN = 8.f / (1.f + Hs / 2.f), tauS = 150.f / (1.f + Hs / 3.f);   // README: 20-40 s thick foam, faster in a rough sea
+    c.decay[0] = expf(-dt / tauT); c.decay[1] = expf(-dt / tauN); c.decay[2] = expf(-dt / tauS); c.decay[3] = (float)kTex;
+    const float k = dt / (kTexel * kTexel);
+    c.diff[0] = std::min(Dthick * k, 0.2f); c.diff[1] = std::min(0.3f * k, 0.2f); c.diff[2] = std::min(Dslick * k, 0.2f); c.diff[3] = 0.f;
+    D3D11_MAPPED_SUBRESOURCE ms; if (FAILED(ctx->Map(g_cb.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &ms))) return false;
+    memcpy(ms.pData, &c, sizeof c); ctx->Unmap(g_cb.Get(), 0);
+    unbindFoam();
+    ID3D11ShaderResourceView* in = g_foamSrv[g_cur].Get(); ID3D11UnorderedAccessView* out = g_foamUav[g_cur ^ 1].Get();
+    ctx->CSSetShader(g_cs.Get(), nullptr, 0); ctx->CSSetConstantBuffers(3, 1, g_cb.GetAddressOf());
+    ctx->CSSetShaderResources(0, 1, &in); ctx->CSSetUnorderedAccessViews(0, 1, &out, nullptr);
+    ctx->Dispatch((kTex + 7) / 8, (kTex + 7) / 8, 1);
+    ID3D11UnorderedAccessView* nu = nullptr; ID3D11ShaderResourceView* ns = nullptr; ID3D11Buffer* nb = nullptr;
+    ctx->CSSetUnorderedAccessViews(0, 1, &nu, nullptr); ctx->CSSetShaderResources(0, 1, &ns); ctx->CSSetConstantBuffers(3, 1, &nb); ctx->CSSetShader(nullptr, nullptr, 0);
+    g_cur ^= 1; g_csRuns++;
+    return true;
 }
 
 // called at the end of v5::beforeDraw: the ocean PS and its inputs are bound. eye = cEyePos (PS c6) of the ocean draw
 static void beforeOcean(const float eye[3]) {
-    if (!g_v.oceanV5Wake || !g_have || g_frame - g_listFrame > kStale || g_ships.empty()) return;
+    static bool vsBound = false;
+    const bool fresh = g_v.oceanV5Wake && g_have && g_frame - g_listFrame <= kStale;
     static Prep pick[wake::kMaxShips]; uint32_t n = 0;
-    const float (*vp)[4] = &VSC[15];
-    bool vpOk = false; for (int r = 0; r < 4; r++) for (int c = 0; c < 4; c++) { if (!std::isfinite(vp[r][c])) { r = 4; vpOk = false; break; } if (vp[r][c] != 0.f) vpOk = true; }
-    for (uint32_t i = 0; i < (uint32_t)g_ships.size() && n < wake::kMaxShips; i++) {
-        if (!prepShip(g_ships[i], eye, pick[n])) continue;
-        if (vpOk && !inView(pick[n], vp)) { g_outView++; continue; }
-        n++;
+    const float Hs = std::isfinite(g_head.waveHeight) ? std::clamp(g_head.waveHeight, 0.f, 6.f) : 0.f;
+    if (fresh) for (uint32_t i = 0; i < (uint32_t)g_ships.size() && n < wake::kMaxShips; i++) if (prepShip(g_ships[i], eye, pick[n])) n++;
+    if (n) g_lastShipFrame = g_frame;
+    const bool foamLeft = g_foamOk && g_csRuns && g_frame - g_lastShipFrame < 60u * 120u;   // foam still fading for up to ~2 minutes after the last ship
+    if ((!n && !foamLeft) || !g_v.oceanV5Wake || !init()) {
+        if (vsBound) { ID3D11Buffer* z = nullptr; ctx->VSSetConstantBuffers(3, 1, &z); vsBound = false; }   // the patched VS reads 0 ships
+        return;
     }
-    if (!n || !init()) return;
     const uint32_t most = (uint32_t)std::clamp(g_v.oceanV5WakeShips, 1, (int)kMost);
     if (n > most) { std::partial_sort(pick, pick + most, pick + n, [](const Prep& a, const Prep& b) { return a.d < b.d; }); n = most; }
+    else std::sort(pick, pick + n, [](const Prep& a, const Prep& b) { return a.d < b.d; });
     Cb c{};
     c.head[0] = (float)n; c.head[1] = g_v.oceanV5WakeOld / 100.f; c.head[2] = g_v.oceanV5WakeGain / 100.f; c.head[3] = g_wakeFadeEnd - 1000.f;
     c.box[0] = c.box[1] = 1e30f; c.box[2] = c.box[3] = -1e30f;
-    c.light[0] = 100.f / std::max(g_v.oceanV5WakeLight, 1); c.light[1] = g_v.oceanV5WakeFoam / 100.f;
+    c.light[0] = 100.f / std::max(g_v.oceanV5WakeLight, 1); c.light[1] = g_v.oceanV5WakeFoam / 100.f; c.light[2] = g_v.oceanV5WakeVs ? 1.f : 0.f; c.light[3] = Hs;
     for (uint32_t k = 0; k < n; k++) {
         const Prep& p = pick[k];
-        memcpy(c.a[k], p.a, 16); memcpy(c.b[k], p.b, 16); memcpy(c.c[k], p.c, 16); memcpy(c.d[k], p.circ, 16);
-        for (int i = 0; i < 4; i++) { c.box[0] = std::min(c.box[0], p.cx[i]); c.box[1] = std::min(c.box[1], p.cz[i]); c.box[2] = std::max(c.box[2], p.cx[i]); c.box[3] = std::max(c.box[3], p.cz[i]); }
+        memcpy(c.a[k], p.a, 16); memcpy(c.b[k], p.b, 16); memcpy(c.c[k], p.c, 16); memcpy(c.d[k], p.dd, 16); memcpy(c.e[k], p.e, 16); memcpy(c.f[k], p.f, 16);
+        c.box[0] = std::min(c.box[0], p.box[0]); c.box[1] = std::min(c.box[1], p.box[1]); c.box[2] = std::max(c.box[2], p.box[2]); c.box[3] = std::max(c.box[3], p.box[3]);
     }
-    D3D11_MAPPED_SUBRESOURCE ms; if (FAILED(ctx->Map(g_cb.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &ms))) return;
-    memcpy(ms.pData, &c, sizeof c); ctx->Unmap(g_cb.Get(), 0);
-    ctx->PSSetConstantBuffers(3, 1, g_cb.GetAddressOf());
+    float dt = PSC[34][0]; if (!(dt >= 0.f && dt < 0.1f)) dt = 0.f;   // cElapsedTime
+    bool uploaded = false;
+    if (g_foamOk && g_csFrame != g_frame) { g_csFrame = g_frame; uploaded = runFoam(c, eye, dt, Hs, n ? pick[0].D[0] : 0.5f, n ? pick[0].D[1] : 1.f); }
+    if (!uploaded) {   // second ocean draw of the frame (or no foam history): same origin, no CS
+        c.map[0] = g_ox * kTexel; c.map[1] = g_oz * kTexel; c.map[2] = kTexel; c.map[3] = g_foamOk && g_originSet ? 1.f / (kTex * kTexel) : 0.f;
+        D3D11_MAPPED_SUBRESOURCE ms; if (FAILED(ctx->Map(g_cb.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &ms))) return;
+        memcpy(ms.pData, &c, sizeof c); ctx->Unmap(g_cb.Get(), 0);
+    }
+    ctx->PSSetConstantBuffers(3, 1, g_cb.GetAddressOf()); ctx->VSSetConstantBuffers(3, 1, g_cb.GetAddressOf()); vsBound = true;
+    ID3D11ShaderResourceView* fs = g_foamOk ? g_foamSrv[g_cur].Get() : nullptr;
+    ctx->PSSetShaderResources(14, 1, &fs); g_b.srv[14] = fs; ctx->VSSetShaderResources(14, 1, &fs);
+    ctx->PSSetSamplers(13, 1, g_smp.GetAddressOf()); g_b.smp[13] = g_smp.Get(); ctx->VSSetSamplers(13, 1, g_smp.GetAddressOf());
+    g_texDirty = true;
     ctx->PSSetShader(g_ps.Get(), nullptr, 0); g_b.ps = g_ps.Get();   // the next draw binds its own PS again (g_b.ps differs)
     g_draws++; g_shipsDrawn += n;
-    if (g_draws <= 2) Log("ship wake: ocean draw %u frame %u: %u of %zu ships (view test %s, %u out of view so far), nearest %.0f m (L %.0f B %.1f v %.1f m/s), box %.0f..%.0f x %.0f..%.0f",
-                          g_draws, g_frame, n, g_ships.size(), vpOk ? "on" : "off (no view matrix)", g_outView, pick[0].d, pick[0].b[0], pick[0].b[1], pick[0].b[2],
-                          c.box[0], c.box[2], c.box[1], c.box[3]);
+    if (g_draws <= 2) Log("ship wake: ocean draw %u frame %u: %u of %zu ships, Hs %.2f, nearest %.0f m (L %.0f B %.1f v %.1f m/s, h_bow %.2f, turn radius %.0f), box %.0f..%.0f x %.0f..%.0f",
+                          g_draws, g_frame, n, g_ships.size(), Hs, n ? pick[0].d : 0.f, n ? pick[0].b[0] : 0.f, n ? pick[0].b[1] : 0.f, n ? pick[0].b[2] : 0.f,
+                          n ? pick[0].c[2] : 0.f, n ? pick[0].dd[1] : 0.f, c.box[0], c.box[2], c.box[1], c.box[3]);
 }
 static void summary() {
-    if (g_lists || g_v.oceanV5Wake) Log("ship wake: %u lists (%u refused), %u ocean draws with the wake, %.1f ships each, %u ship-draws out of view", g_lists, g_bad, g_draws,
-                                        g_draws ? g_shipsDrawn / double(g_draws) : 0.0, g_outView);
+    if (g_lists || g_v.oceanV5Wake) Log("ship wake: %u lists (%u refused), %u ocean draws with the wake, %.1f ships each, %u foam runs, sea VS patched %u", g_lists, g_bad, g_draws,
+                                        g_draws ? g_shipsDrawn / double(g_draws) : 0.0, g_csRuns, g_vsPatched);
 }
 }   // namespace wakeh

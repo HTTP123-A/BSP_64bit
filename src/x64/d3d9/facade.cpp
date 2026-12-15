@@ -4,9 +4,10 @@
 #include "ring.h"
 #include <string>
 #pragma comment(lib, "user32.lib")
+namespace x32 { const std::string& home(); }   // runtime/home.cpp: the exe's folder or G64_HOME
 namespace x32::gfx {
 #include "caps_table.inc"
-static const std::string& ini() { static const std::string f = [] { char p[MAX_PATH]; if (GetEnvironmentVariableA("G64_D3D9_INI", p, MAX_PATH)) return std::string(p); GetModuleFileNameA(nullptr, p, MAX_PATH); std::string s = p; return s.substr(0, s.rfind('\\') + 1) + "boot\\d3d9.ini"; }(); return f; }
+static const std::string& ini() { static const std::string f = [] { char p[MAX_PATH]; if (GetEnvironmentVariableA("G64_D3D9_INI", p, MAX_PATH)) return std::string(p); return x32::home() + "boot\\d3d9.ini"; }(); return f; }
 int cfg(const char* key, int def) { return (int)GetPrivateProfileIntA("d3d9", key, def, ini().c_str()); }
 std::string cfg_text(const char* key) { char b[1024]; GetPrivateProfileStringA("d3d9", key, "", b, sizeof b, ini().c_str()); return b; }
 // ---- vtables. d3d9_vtables.inc = interfaces and methods in the order of d3d9.h; the number of stack words comes from the method's C++ type

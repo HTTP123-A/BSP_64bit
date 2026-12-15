@@ -121,10 +121,12 @@ namespace x32 {
 void load_image(const char* path) {
     const u64 lo = (u64)&guest_space; if (lo > 0x400000 || lo + 0xE80000 < 0x400000 + 0xE70000) gstop(nullptr, "space.asm lies at %llX, not around 0x400000", lo);
     DWORD old; if (!VirtualProtect(gp(0x400000), 0xE70000, PAGE_READWRITE, &old)) gstop(nullptr, "guest image range: error %lu", GetLastError());
-    FILE* f = _fsopen(path, "rb", 0x40); if (!f) gstop(nullptr, "exe image %s?", path); std::vector<u8> pe; fseek(f, 0, SEEK_END); pe.resize(ftell(f)); rewind(f); fread(pe.data(), 1, pe.size(), f); fclose(f);
-    auto d = [&](u32 o) { return *(u32*)&pe[o]; }; const u32 h = d(60), ns = *(u16*)&pe[h + 6], opt = h + 24, tab = opt + *(u16*)&pe[h + 20];
+    std::vector<u8> file; const u8* pe = nullptr;                   // G6.1: path "" = resource BSP_GUEST of boot.exe (boot/guest.rc), else the file as before
+    if (!*path) { HRSRC r = FindResourceW(nullptr, L"BSP_GUEST", MAKEINTRESOURCEW(10)); HGLOBAL g = r ? LoadResource(nullptr, r) : nullptr; pe = g ? (const u8*)LockResource(g) : nullptr; if (!pe || SizeofResource(nullptr, r) < 0x400) gstop(nullptr, "exe image: no resource BSP_GUEST in boot.exe"); path = "<resource BSP_GUEST>"; }
+    else { FILE* f = _fsopen(path, "rb", 0x40); if (!f) gstop(nullptr, "exe image %s?", path); fseek(f, 0, SEEK_END); file.resize(ftell(f)); rewind(f); fread(file.data(), 1, file.size(), f); fclose(f); pe = file.data(); }
+    auto d = [&](u32 o) { return *(const u32*)&pe[o]; }; const u32 h = d(60), ns = *(const u16*)&pe[h + 6], opt = h + 24, tab = opt + *(const u16*)&pe[h + 20];
     if (d(opt + 28) != 0x400000 || d(opt + 56) > 0xE70000) gstop(nullptr, "unexpected image size %X", d(opt + 56));
-    memcpy(gp(0x400000), pe.data(), d(opt + 60));
+    memcpy(gp(0x400000), pe, d(opt + 60));
     for (u32 i = 0; i < ns; ++i) { const u32 vs = d(tab + i * 40 + 8), va = d(tab + i * 40 + 12), rs = d(tab + i * 40 + 16), ra = d(tab + i * 40 + 20); const u32 pages = (vs + 0xFFF) & ~0xFFFu; if (rs) memcpy(gp(0x400000 + va), &pe[ra], vs && pages < rs ? pages : rs); }
     g_dir = (Fn*)VirtualAlloc(nullptr, (T1 - T0) * sizeof(Fn), MEM_RESERVE | MEM_COMMIT, PAGE_READWRITE);
     for (u32 i = 0; i < exe_table_n; ++i) if (exe_table[i].va < T1) g_dir[exe_table[i].va - T0] = exe_table[i].fn; else g_far[exe_table[i].va] = exe_table[i].fn;

@@ -12,7 +12,7 @@ namespace x32 {
 extern bool (*g_di_state)(int device, void* out, u32 bytes);
 int live(const char* key, int def) {
     static const std::map<std::string, int> m = [] {
-        std::map<std::string, int> r; wchar_t w[MAX_PATH]; GetModuleFileNameW(nullptr, w, MAX_PATH); std::wstring p = w; p = p.substr(0, p.find_last_of(L'\\') + 1) + L"boot\\live.ini"; if (GetFileAttributesW(p.c_str()) == INVALID_FILE_ATTRIBUTES) p = L"boot\\live.ini";   // beside the program: the guest's current folder is the game folder (tests: current folder)
+        std::map<std::string, int> r; std::wstring p(x32::home().begin(), x32::home().end()); p += L"boot\\live.ini";   // runtime/home.cpp if (GetFileAttributesW(p.c_str()) == INVALID_FILE_ATTRIBUTES) p = L"boot\\live.ini";   // beside the program: the guest's current folder is the game folder (tests: current folder)
             if (FILE* f = _wfsopen(p.c_str(), L"r", 0x40)) { char l[200], k[60]; int v; while (fgets(l, sizeof l, f)) if (l[0] != ';' && sscanf_s(l, " %59[^= ] = %d", k, 60u, &v) == 2) r[k] = v; fclose(f);
             std::string s; for (auto& x : r) s += " " + x.first + "=" + std::to_string(x.second); glog("boot\\live.ini:%s", s.c_str()); } return r; }();
     const auto i = m.find(key); return i == m.end() ? def : i->second;

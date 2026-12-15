@@ -12,6 +12,8 @@
 #                   current folder is used when it is a package, else it asks. Its boot.ini gets game=<game folder> (backup boot.ini.bak_<time>)
 #   -InstallRoot PATH  where missing tools go, e.g. D:\Tools (a full C: can go to D:); without it the script suggests one and asks.
 #                   'default' = each tool's own default folder. Recorded in tools\setup\found_tools.json
+#   -SelfTest       Builder: only test the build tools in seconds (compile, link and run a tiny C++ program, ml64, the 32-bit compiler, fxc,
+#                   capstone, git; tools\setup\selftest.py). Also runs by itself before the build.
 #   -NoBuild        Builder: stop after the tools, do not offer to build.   -SkipBuild / -Jobs N: passed on to build_game.ps1
 # Double-click: tools\setup\setup.cmd. The list of tools, versions, sizes and sources is tools.json (the one list; docs must match it).
 # Safety: never uninstalls or downgrades, never changes antivirus or security settings, never writes into the game data, can be run again.
@@ -24,7 +26,7 @@ param(
     [switch]$CheckOnly, [switch]$DryRun, [switch]$Yes, [switch]$IncludeOptional,
     [Alias('GameDir')][string]$GameData = '', [string]$Target = '',
     [string]$InstallRoot = '',
-    [switch]$NoBuild, [switch]$SkipBuild, [int]$Jobs = 0
+    [switch]$SelfTest, [switch]$NoBuild, [switch]$SkipBuild, [int]$Jobs = 0
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version 2
@@ -784,6 +786,26 @@ function Invoke-Plan($p) {
     }
 }
 
+# ---------- self-test and build, with their output in the logs ----------
+function Invoke-Logged([string]$exe, [string[]]$a) {
+    # runs a program; every line of stdout and stderr goes to the screen and to the setup log; returns the exit code
+    $old = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+    try { & $exe @a 2>&1 | ForEach-Object { Out-Line ("$_") }; $code = $LASTEXITCODE }
+    catch { Out-Line ('  could not start ' + $exe + ': ' + $_.Exception.Message) 'Red'; $code = -1 }
+    finally { $ErrorActionPreference = $old }
+    return $code
+}
+function Invoke-SelfTest {
+    Out-Step 'Self-test of the build tools (seconds)'
+    if (-not $script:Py) { $null = Get-ToolState ($Cfg.tools | Where-Object { $_.id -eq 'python' }) }
+    if (-not $script:Py) { Out-Line '  no Python 3.12+ found: run setup.cmd (Builder) first' 'Red'; return 1 }
+    if ($script:Found.Count) { Save-Found }   # the self-test reads what was found, like the build
+    $env:PYTHONUNBUFFERED = '1'; $env:PYTHONUTF8 = '0'
+    $code = Invoke-Logged $script:Py.Exe ($script:Py.Pre + @('-B', (Join-Path $Here 'selftest.py')))
+    if ($code -ne 0) { Out-Line ('  The self-test failed: the build would fail the same way. Send ' + $LogFile + ' and the newest out\logs\selftest_*.log') 'Red' }
+    return $code
+}
+
 # =================== main ===================
 $flags = @(); foreach ($n in 'CheckOnly', 'DryRun', 'Yes', 'IncludeOptional', 'NoBuild', 'SkipBuild') { if ((Get-Variable $n).Value) { $flags += "-$n" } }
 Out-Line ('BSP64 setup, mode {0} {1}' -f $Mode, ($flags -join ' ')) 'Cyan'
@@ -793,6 +815,14 @@ if ($Mode -eq 'Builder' -and -not $IsRepo) { Out-Line '  ERROR: -Mode Builder mu
 $tools = @($Cfg.tools | Where-Object { $_.modes -contains $Mode })
 $script:Steps = 10 + $tools.Count + 1 + 1   # machine, tools, winget, disk
 if ($Mode -eq 'Builder') { $script:Steps += 3 } else { $script:Steps += 2 }
+
+if ($SelfTest) {
+    if (-not $IsRepo) { Out-Line '  -SelfTest needs the source repository (build.py two folders up).' 'Red'; exit 1 }
+    foreach ($t in @($Cfg.tools | Where-Object { $_.id -in 'vs_buildtools', 'python', 'git' })) { $null = Get-ToolState $t }
+    $code = Invoke-SelfTest
+    Out-Line ('  Log: ' + $LogFile)
+    exit $code
+}
 
 Out-Step '1. Checking this PC'
 Test-Machine
@@ -915,10 +945,26 @@ if ($plans) {
 if ($Mode -eq 'Builder') { Save-Found }
 if ($Mode -eq 'Builder' -and -not $NoBuild) {
     if (Ask 'Build the game now and set up out\game (an hour or more the first time)?') {
-        $ba = @{}; if ($SkipBuild) { $ba.SkipBuild = $true }; if ($Jobs -gt 0) { $ba.Jobs = $Jobs }
-        & (Join-Path $Here 'build_game.ps1') @ba
-        $code = $LASTEXITCODE
-        Out-Line ('  build_game.ps1 finished with exit code {0}. Log of this setup: {1}' -f $code, $LogFile)
+        if ((Invoke-SelfTest) -ne 0) { Out-Line '  STOP: the build tools do not work (see the self-test above); nothing was built.' 'Red'; exit 1 }
+        $buildLog = Join-Path $RepoRoot ('out\logs\build_' + (Get-Date -Format 'yyyyMMdd_HHmmss') + '.log')
+        Out-Step 'Build (build_game.ps1; its output also goes to the build log)'
+        $ba = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $Here 'build_game.ps1'), '-LogFile', $buildLog)
+        if ($SkipBuild) { $ba += '-SkipBuild' }; if ($Jobs -gt 0) { $ba += @('-Jobs', "$Jobs") }
+        $ps = (Get-Process -Id $PID).Path   # the same PowerShell (5.1 or 7) as this script
+        $sw = [Diagnostics.Stopwatch]::StartNew()
+        $old = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+        try { & $ps @ba 2>&1 | ForEach-Object { Write-Host ("$_") }; $code = $LASTEXITCODE } finally { $ErrorActionPreference = $old }
+        Add-Content -Path $LogFile -Value ('---- build log ' + $buildLog + ' ----') -Encoding UTF8
+        if (Test-Path -LiteralPath $buildLog) { Get-Content -LiteralPath $buildLog | Add-Content -Path $LogFile -Encoding UTF8 }
+        Out-Line ('  build_game.ps1 finished with exit code {0} after {1}.' -f $code, (Format-Time $sw.Elapsed.TotalSeconds))
+        if ($code -ne 0 -and (Test-Path -LiteralPath $buildLog)) {
+            Out-Line '---- last 30 lines of the build log ----' 'Yellow'
+            Get-Content -LiteralPath $buildLog -Tail 30 | ForEach-Object { Out-Line ('  ' + $_) }
+            Out-Line '----' 'Yellow'
+        }
+        Out-Line ('  Build log: ' + $buildLog) 'Cyan'
+        Out-Line ('  Setup log (has the build log too): ' + $LogFile) 'Cyan'
+        if ($code -ne 0) { Out-Line '  Send both files (or the setup log alone) when asking for help.' 'Yellow' }
         exit $code
     }
 }

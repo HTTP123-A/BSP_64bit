@@ -213,6 +213,10 @@ models\bullets\kh55_air_ultra.mmod	models\bullets\kh55_air_ultra.mmod	98720
 models\bullets\medium_shell.MMOD	models\bullets\medium_shell.MMOD	112187
 models\bullets\mk46_ultra.mmod	models\bullets\mk46_ultra.mmod	26446
 models\bullets\nuclear_bomb.MMOD	models\bullets\nuclear_bomb.MMOD	23455
+models\bullets\pt_torp_loaded_l_aft.mmod	models\bullets\pt_torp_loaded_l_aft.mmod	11719
+models\bullets\pt_torp_loaded_l_fwd.mmod	models\bullets\pt_torp_loaded_l_fwd.mmod	11719
+models\bullets\pt_torp_loaded_r_aft.mmod	models\bullets\pt_torp_loaded_r_aft.mmod	11719
+models\bullets\pt_torp_loaded_r_fwd.mmod	models\bullets\pt_torp_loaded_r_fwd.mmod	11719
 models\bullets\r33_ultra.mmod	models\bullets\r33_ultra.mmod	93760
 models\bullets\r37m_ultra.mmod	models\bullets\r37m_ultra.mmod	38190
 models\bullets\sanshiki_rocket.MMOD	models\bullets\sanshiki_rocket.MMOD	31209
@@ -788,6 +792,10 @@ models\devices\us\pensacola_turret.MMOD	models\devices\us\pensacola_turret.MMOD	
 models\devices\us\perth_turret.MMOD	models\devices\us\perth_turret.MMOD	279765
 models\devices\us\PhalanxCIWS.MMOD	models\devices\us\PhalanxCIWS.MMOD	145671
 models\devices\us\pt_elco_torptube.mmod	models\devices\us\pt_elco_torptube.mmod	490
+models\devices\us\pt_elco_torptube_l_aft.mmod	models\devices\us\pt_elco_torptube_l_aft.mmod	496
+models\devices\us\pt_elco_torptube_l_fwd.mmod	models\devices\us\pt_elco_torptube_l_fwd.mmod	496
+models\devices\us\pt_elco_torptube_r_aft.mmod	models\devices\us\pt_elco_torptube_r_aft.mmod	496
+models\devices\us\pt_elco_torptube_r_fwd.mmod	models\devices\us\pt_elco_torptube_r_fwd.mmod	496
 models\devices\us\Quad_Torpedo_launcher.mmod	models\devices\us\Quad_Torpedo_launcher.mmod	848697
 models\devices\us\quad_tubes_us.MMOD	models\devices\us\quad_tubes_us.MMOD	848697
 models\devices\us\repulse_secundary_turret.mmod	models\devices\us\repulse_secundary_turret.mmod	122096

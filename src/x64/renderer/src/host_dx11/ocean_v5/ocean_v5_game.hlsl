@@ -88,79 +88,14 @@ float lumW(float3 c) { return dot(c, float3(0.2126, 0.7152, 0.0722)); }
 #define V5_WAKE 0
 #endif
 #if V5_WAKE
-// ------------------------------------------------------------------ ship wake S1 (BSP_Source docs/proposals/ship_wake_design.md)
+// ------------------------------------------------------------------ ship wake S2/S3 (16/12, replaces S1b): wake_s2.hlsli
 // Built as a second PS (fxc /D V5_WAKE=1 -> g_psOceanV5Wake); the host binds it only with [v] ocean_v5_wake=1 and ships in the list, so
-// with the wake off the picture comes from the very same PS_OceanV5 as before. Normal perturbation + foam only (no geometry: S2).
-// Ship space: x = metres behind the bow (bow 0, stern L), c = metres across (|c| = B/2 at the hull side).
-// S1b (16/12): water pushed aside instead of a painted band. Foam is a DENSITY here (thick at the stem and the stern, thin along the
-// sides, falling off away from the hull and with lower speed); the caller turns it into lacy patches with a noise texture and the
-// waves, and lights it with the scene light (no glowing foam at night). Cost: the host sends only the N nearest ships in the view
-// (ocean_v5_wake_ships, 8) with a box round all of them (wkBox: one test per pixel) and a bounding circle per ship (wkD).
-#define WAKE_MAX 16
-cbuffer cbWake : register(b3) {
-    float4 wkHead;           // x = ships, y = share of the game's own trail (ocean_v5_wake_oldtrail / 100), z = slope gain, w = camera fade start (m)
-    float4 wkBox;            // world box round every wake footprint: min x, min z, max x, max z
-    float4 wkLight;          // x = 1 / scene light luminance at which the foam is at full brightness (ocean_v5_wake_light), y = foam strength
-    float4 wkA[WAKE_MAX];    // xy = hull origin (world x, z), zw = forward (unit, the way the ship moves)
-    float4 wkB[WAKE_MAX];    // x = L, y = B, z = speed (m/s), w = k = g / v^2 (transverse wave number)
-    float4 wkC[WAKE_MAX];    // x = tan(Kelvin half angle), y = bow wave height (m), z = speed factor 0..1, w = reach (m)
-    float4 wkD[WAKE_MAX];    // xy = centre of the bounding circle (world), z = radius^2, w = 1 / L
-};
-static const float WK_COSB = 0.8164966, WK_SINB = 0.5773503;   // divergent crests at 35.26 deg to the track
-// xy = (dh/dx, dh/dz) of the wake height in world space, z = foam density 0..1, w = 1 inside any wake footprint (debug 14)
-float4 wakeField(float2 xz) {
-    float2 g = 0.0; float fo = 0.0, inside = 0.0;
-    [loop] for (int i = 0; i < (int)wkHead.x; i++) {
-        float2 q = xz - wkD[i].xy;
-        [branch] if (dot(q, q) > wkD[i].z) continue;   // bounding circle: 3 ALU
-        float2 F = wkA[i].zw, Rt = float2(F.y, -F.x);
-        float L = wkB[i].x, B = wkB[i].y, v = wkB[i].z, k = wkB[i].w;
-        float tanA = wkC[i].x, hb = wkC[i].y, sf = wkC[i].z, reach = wkC[i].w, iL = wkD[i].w;
-        float2 d = xz - wkA[i].xy;
-        float x = 0.5 * L - dot(d, F), c = dot(d, Rt), ac = abs(c);
-        float halfB = 0.5 * B, Rb = 0.5 * B + 0.015 * v * v;   // bow cushion radius
-        [branch] if (x < -Rb || x > reach || ac > max(x, 0.0) * tanA + B + Rb) continue;   // outside the wedge
-        inside = 1.0;
-        float xp = max(x, 0.0), xh = x * iL;
-        // hull half width: sharp at the stem, full from 12 % of L, a little narrower at the stern
-        float wH = halfB * sqrt(saturate(x / (0.12 * L))) * (1.0 - 0.2 * smoothstep(0.8, 1.0, xh));
-        float onHull = smoothstep(-0.02, 0.03, xh) * (1.0 - smoothstep(0.97, 1.03, xh));
-        float sOut = max(ac - wH, 0.0);   // metres out from the hull side
-        // 1. bow cushion: the water piles up on the stem (short in front of it, longer along the sides)
-        float xb = x < 0.0 ? 2.5 * x : 0.5 * x;
-        float f = exp(-(xb * xb + c * c) / (Rb * Rb));
-        // 2. bow wave: a ridge of pushed water that leaves the hull at ~11 deg and dies out over ~0.5 L
-        float rb = ac - (wH + 0.2 * xp), wb = 0.2 * B + 0.03 * xp;
-        f = max(f, exp(-(rb * rb) / (wb * wb)) * exp(-xp / (0.4 * L)) * smoothstep(-0.03, 0.02, xh) * 0.9);
-        // 3. side band: thin and hugging the hull, thinner toward the middle, a little more again at the quarter
-        float alongS = lerp(0.5, 0.25, smoothstep(0.15, 0.5, xh)) + 0.2 * smoothstep(0.65, 0.95, xh);
-        f = max(f, exp(-sOut / (0.15 * B + 0.015 * v)) * alongS * onHull);
-        // 4. stern wash: thick behind the stern, about the beam wide, widens and thins out over ~L (the game's own trail goes on)
-        float xs = x - L, ws = 0.55 * B + 0.07 * max(xs, 0.0);
-        float st = smoothstep(-0.12 * L, 0.02 * L, xs) * exp(-max(xs, 0.0) / L) * (1.0 - smoothstep(0.2 * ws, ws, ac)) * 0.8;
-        f = max(f, st);
-        // bow hump (slope only): the raised water that rolls off both sides
-        float sx = 0.06 * L, sy = 0.9 * B, dxh = x - 0.03 * L;
-        float hh = hb * exp(-(dxh * dxh) / (sx * sx) - (c * c) / (sy * sy));
-        float gx = hh * (-2.0 * dxh / (sx * sx)), gc = hh * (-2.0 * ac / (sy * sy));
-        // 5. Kelvin: weak transverse waves inside the wedge, divergent ridge on the cusp line, thin broken foam on its first crests
-        [branch] if (x > 0.0) {
-            float xr = max(xh, 0.05), fk = saturate(1.0 - x / reach); fk *= fk;
-            float At = 0.06 * hb * rsqrt(xr), Ac = 0.22 * hb * exp2(-log2(xr) * (1.0 / 3.0));
-            float edge = x * tanA, ins = 1.0 - smoothstep(edge * 0.85, edge + 0.3 * B, ac);
-            float w = 0.06 * x + 0.3 * B, dr = ac - edge, G = exp(-(dr * dr) / (w * w));
-            float kc = 1.5 * k, pc = kc * (x * WK_COSB + ac * WK_SINB);   // lambda_c = 2/3 lambda_t
-            float sp, cp; sincos(pc, sp, cp);
-            gx += (-At * k * sin(k * x) * ins - Ac * G * kc * WK_COSB * sp) * fk;
-            gc += (-Ac * G * kc * WK_SINB * sp - Ac * cp * G * 2.0 * dr / (w * w)) * fk;
-            float cq = saturate(cp);
-            f = max(f, G * cq * cq * 0.45 * saturate(1.0 - x / (3.0 * L)) * smoothstep(0.1, 0.35, xh));
-        }
-        g += gx * (-F) + gc * (c >= 0.0 ? 1.0 : -1.0) * Rt;   // x = L/2 - d.F, |c| = sign(c) * d.Rt
-        fo = max(fo, f * sf);
-    }
-    return float4(g, fo, inside);
-}
+// with the wake off the picture comes from the very same PS_OceanV5 as before. The VS of the sea lifts the water by the same height
+// field (host-patched ocean_vertexsampler VS), this PS uses its exact gradient for the normal and the foam history texture (t14) for
+// the foam: foam stays where the water was, spreads and fades in 20-40 s, follows a curved course.
+#include "wake_s2.hlsli"
+Texture2D tWakeFoam : register(t14);   // CS_WakeFoam: r thick, g thin, b slick (camera-centred, wkMap)
+SamplerState sWake : register(s13);    // linear clamp
 #endif
 
 struct PSOUT { float4 oC0 : SV_Target0; };
@@ -271,21 +206,31 @@ PSOUT PS_OceanV5(DX9V IN) {
             }
         }
 #if V5_WAKE
-        float wkIn = 0.0, wkFoam = 0.0; float2 wkG = 0.0;
+        float wkIn = 0.0, wkFoam = 0.0, wkAer = 0.0; float2 wkG = 0.0;
         float2 wkUv = xz * 0.043 + float2(0.31, 0.17), wkDx = ddx(wkUv), wkDy = ddy(wkUv);   // noise texture coordinates (gradients outside the branch)
-        [branch] if (wkHead.x > 0.5 && all(xz >= wkBox.xy) && all(xz <= wkBox.zw)) {   // one box round all wakes: most of the sea stops here
-            float4 wk = wakeField(xz);
-            wkIn = wk.w;
+        float wkAa = 0.6 * max(length(ddx(xz)), length(ddy(xz)));                          // anti-alias length of the Kelvin waves (m)
+        [branch] if (wkHead.x > 0.5 || wkMap.w > 0.0) {   // ships, or foam of ships that left
             float wkFade = saturate(1.0 - (distXZ - wkHead.w) / 1000.0);   // camera distance: gone 1 km after the start (the grid normal is flat there anyway)
-            wkG = clamp(wk.xy * wkHead.z, -0.5, 0.5) * wkFade;
+            float3 hs = 0.0;
+            [branch] if (all(xz >= wkBox.xy) && all(xz <= wkBox.zw)) { hs = wkStruct(xz, wkAa); wkIn = 1.0; }
+            float2 fuv = (xz - wkMap.xy) * wkMap.w;
+            float3 fh = (all(fuv > 0.0) && all(fuv < 1.0)) ? tWakeFoam.SampleLevel(sWake, fuv, 0).rgb : 0.0;
+            float3 ch = 0.0;
+            [branch] if (fh.r > 0.01) ch = wkChurn(xz, fh.r, wkD[0].w, wkAa);   // churn: the wash has relief (a_churn of the nearest ship)
+            wkG = clamp((hs.yz + ch.yz) * wkHead.z, -0.8, 0.8) * wkFade;
             Nv = normalize(Nv + float3(-wkG.x, 0.0, -wkG.y));
-            [branch] if (wk.z * wkFade > 0.004) {
-                // broken up: the game's detail normal map as a world-fixed noise texture (1 fetch) + the wave detail already read (d1, d2)
-                // + the wave height (foam rides on the crests and opens in the troughs). Thick foam stays closed, thin foam turns to lace.
+            // (16/12) the wake height is NOT added to h: crest SSS on the wake crests gave turquoise streaks in a rough sea
+            [branch] if (max(fh.r, fh.g) * wkFade > 0.01) {
+                // lace: the game's detail normal map as a world-fixed noise texture (1 fetch) + the wave detail already read (d1, d2).
+                // README: visible = saturate((1.6 F - n) 2.6 + 0.35) smoothstep(0.03, 0.12, F); thin: saturate((F - n') 2.5) 0.7
                 float2 nt = T5.SampleGrad(S5, wkUv, wkDx, wkDy).xy - 0.5;
                 float nz = saturate(0.5 + 1.8 * (nt.x + nt.y) + 0.3 * (d1.x + d2.z));
-                float dens = wk.z * wkLight.y * saturate(0.6 + 0.4 * h) * wkFade;
-                wkFoam = saturate((dens * 1.5 - nz * (1.0 - 0.3 * dens)) * 3.0) * lerp(0.75, 1.0, saturate(dens * 1.6 - nz * 0.5));
+                float nz2 = saturate(0.5 + 1.8 * (nt.x - nt.y) + 0.3 * (d1.z - d2.x));
+                float Ft = fh.r * wkLight.y * wkFade, Fn = fh.g * wkLight.y * wkFade;
+                float vt = saturate((1.6 * Ft - nz) * 2.6 + 0.35) * smoothstep(0.03, 0.12, Ft);
+                float vn = saturate((Fn - nz2) * 2.5) * 0.7 * smoothstep(0.03, 0.1, Fn);
+                wkFoam = max(vt, vn);
+                wkAer = saturate(Ft * 1.6) * (1.0 - wkFoam);              // aerated water next to the foam (light, not turquoise: see body below)
             }
         }
 #endif
@@ -333,6 +278,9 @@ PSOUT PS_OceanV5(DX9V IN) {
         float below = -Pb.y;
         float3 Trgb = below > 0.05 ? saturate(lerp(exp(-ab * lenV), exp(-ab * below), 0.8)) : 0.0;
         float3 water = lerp(body, refr, Trgb);
+#if V5_WAKE
+        water += body * wkAer * 0.35;   // aerated wash: a little lighter, same hue (16/12: no turquoise streaks)
+#endif
 #if V5_SHORE
         float nearBlend = smoothstep(0.0, 5.0, below);
         float tintWeight = smoothstep(0.05, 0.4, below) * lerp(0.6, 0.5, nearBlend) * (1.0 - smoothstep(5.0, 30.0, below));   // DX11 review: no step at the shoreline

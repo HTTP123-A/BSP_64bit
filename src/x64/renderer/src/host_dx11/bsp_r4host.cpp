@@ -178,7 +178,7 @@ struct VCfg { bool magenta = true; int preset = 0; uint32_t aniso = 0; bool soft
                     bool dbgShadowOff = false; int dbgShadowBias = 0; float dbgShadowSlope = 0.f; float dbgShadowZBias = 0.f;
                     int upscaler = 0; int cas = 0; int oceanB2 = 0; int dof = 1; int lodbias = 0; int texhd = 0;
                     int oceanV5 = 0, oceanV5Preset = 1, oceanV5Mix = 100, oceanV5Dbg = 0, oceanV5Foam = -1, oceanV5Sun = 100, oceanV5Haze = 1, oceanV5Macro = 45, oceanV5FoamCov = -1, oceanV5SunVis = 0, oceanV5Foam2 = 0;
-                    int oceanV5Wake = 0, oceanV5WakeOld = 50, oceanV5WakeGain = 200, oceanV5WakeShips = 8, oceanV5WakeLight = 50, oceanV5WakeFoam = 100;   // ship wake S1 (bsp_r4host_wake.inl)   // V5.1: foam cover, sun visibility
+                    int oceanV5Wake = 0, oceanV5WakeOld = 100, oceanV5WakeGain = 100, oceanV5WakeShips = 8, oceanV5WakeLight = 50, oceanV5WakeFoam = 100, oceanV5WakeVs = 1;   // ship wake S2/S3 (bsp_r4host_wake.inl)   // V5.1: foam cover, sun visibility
                     int sceneCull = 0; bool cullAll = false, cullStat = false; float sceneCullPx = 0.f, sceneCullShadowPx = 1.f, sceneCullDist = 0.f; } g_v;   // B1 R7.3/R7.4 scene cull (scull below)   // V7 08/12: upscaler 1 = AMD FSR1 (EASU + RCAS); cas N = AMD CAS sharpen at native size   // debug 08/12 (acne test): off by default
 static int g_lean;                  // see resC()
 static uint64_t g_hiddenSkipped;   // GPU ops skipped on frames not shown (present_every > 1)
@@ -252,11 +252,13 @@ static void parseV(const std::string& s) {
     g_v.oceanV5SunVis = get("ocean_v5_sunvis", 0) != 0;
     // ship wake S1 (BSP_Source docs/proposals/ship_wake_design.md): ocean_v5_wake=1 = bow foam, side foam, stern wash and Kelvin lines from the
     //   ship list of the module ship_wake (needs ocean_v5=1); ocean_v5_wake_oldtrail N = share of the game's 2D trail in % (50), ocean_v5_wake_gain N = slope x N/100 (200),
-    //   S1b: ocean_v5_wake_ships N = nearest ships in the view that get a wake (8), ocean_v5_wake_light N = scene light x100 for full foam (50), ocean_v5_wake_foam N = foam % (100)
-    g_v.oceanV5Wake = g_v.oceanV5 && get("ocean_v5_wake", 0) != 0; g_v.oceanV5WakeOld = std::clamp(get("ocean_v5_wake_oldtrail", 50), 0, 100);
-    g_v.oceanV5WakeGain = std::clamp(get("ocean_v5_wake_gain", 200), 0, 2000); g_v.oceanV5WakeShips = std::clamp(get("ocean_v5_wake_ships", 8), 1, 16);
+    //   S1b: ocean_v5_wake_ships N = nearest ships that get a wake (8), ocean_v5_wake_light N = scene light x100 for full foam (50), ocean_v5_wake_foam N = foam % (100)
+    //   S2/S3 (16/12): ocean_v5_wake_vs=0|1 = the water is lifted by the wake height in the ocean VS (1); the game's ship trails are stopped at their source by the
+    //   module ship_wake, so oldtrail now defaults to 100 (it only scales what is left: torpedo and periscope trails); gain is the normal gain of the exact gradient (100)
+    g_v.oceanV5Wake = g_v.oceanV5 && get("ocean_v5_wake", 0) != 0; g_v.oceanV5WakeOld = std::clamp(get("ocean_v5_wake_oldtrail", 100), 0, 100);
+    g_v.oceanV5WakeGain = std::clamp(get("ocean_v5_wake_gain", 100), 0, 2000); g_v.oceanV5WakeVs = get("ocean_v5_wake_vs", 1) != 0; g_v.oceanV5WakeShips = std::clamp(get("ocean_v5_wake_ships", 8), 1, 16);
     g_v.oceanV5WakeLight = std::clamp(get("ocean_v5_wake_light", 50), 1, 1000); g_v.oceanV5WakeFoam = std::clamp(get("ocean_v5_wake_foam", 100), 0, 300);
-    if (g_v.oceanV5Wake) Log("ship wake (S1b): on, %d ships, old trail %d%%, slope gain %d%%, light %d, foam %d%%", g_v.oceanV5WakeShips, g_v.oceanV5WakeOld, g_v.oceanV5WakeGain, g_v.oceanV5WakeLight, g_v.oceanV5WakeFoam);
+    if (g_v.oceanV5Wake) Log("ship wake (S2/S3): on, %d ships, old trail %d%%, normal gain %d%%, light %d, foam %d%%, vertex height %d", g_v.oceanV5WakeShips, g_v.oceanV5WakeOld, g_v.oceanV5WakeGain, g_v.oceanV5WakeLight, g_v.oceanV5WakeFoam, g_v.oceanV5WakeVs);
     if (g_v.oceanV5) { if (g_v.ocean) Log("V5 ocean pass on: overlay %s not used (same shaders)", kOcean[g_v.ocean]); g_v.ocean = 0;
                        Log("V5 ocean pass (V5.1): preset %d, mix %d%%, debug %d, foam bias %d, foam cover %d, sun %d%%, sunvis %d, haze %d, macro %d%%", g_v.oceanV5Preset, g_v.oceanV5Mix, g_v.oceanV5Dbg, g_v.oceanV5Foam, g_v.oceanV5FoamCov, g_v.oceanV5Sun, g_v.oceanV5SunVis, g_v.oceanV5Haze, g_v.oceanV5Macro); }
     if (g_v.ocean) g_overlayDirs.push_back(g_analysis / "shader_overlays" / kOcean[g_v.ocean]);
@@ -387,6 +389,7 @@ static void gpuFrameEnd(uint32_t frame) {
     g_gfCur = (g_gfCur + 1) % kGpuSlots;
 }
 #include "hitch_host_pre.inl"
+namespace wakeh { static bool patchVs(Shader& s); }   // ship wake S2 (bsp_r4host_wake.inl)
 static bool prepareShader(Shader& s) {
     if (s.tried) return s.ok;
     s.tried = true;
@@ -404,6 +407,8 @@ static bool prepareShader(Shader& s) {
             Log("V5 ocean pass: %s -> PS_OceanV5 (%zu bytes)", s.name.c_str(), sizeof g_psOceanV5);
         } else if (s.name.rfind("oceanheightmapgen", 0) == 0) s.v5 = 2;
     }
+    if (g_v.oceanV5Wake && g_v.oceanV5WakeVs && s.stage == 0 && (s.name == "ocean_vertexsampler0F3.vso" || s.name == "ocean_vertexsampler0T3.vso"))
+        if (wakeh::patchVs(s)) s.v5 = 3;   // ship wake S2: the sea VS lifts the water by the wake height (no prewarm / cache for it)
     if (!s.blob && !s.v5 && hh::prewarmTake(s)) return true;   // counts its own hit
     hh::noteCreate(s.name);
     if (!s.blob) s.blob = compileCached(file, s.stage ? "ps_5_0" : "vs_5_0");

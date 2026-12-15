@@ -1,25 +1,29 @@
 # player.py - G2 prototype (docs/proposals/g2_one_tree.md): builds the PLAYER boot.exe and bsp_r4.dll from this repository alone, with exactly the commands,
 # flags and link order that autotrain's xbuild (autotrain/compile_tree.py + autotrain/build.py link) used for B10.11, then compares with the freeze of the same tree (B10.13 = train G20).
-#   python -B tools/build/player.py [--jobs 8] [stage] [overlay] [modules] [runtime] [lib] [link] [renderer] [compare]     (no step named = all)
-# Inputs (all inside the repository or out/prebuilt):
+#   python -B tools/build/player.py [--jobs 8] [guest] [core] [stage] [overlay] [modules] [runtime] [lib] [link] [renderer] [compare]   (no step = all)
+# Inputs (all inside the repository; out/prebuilt only holds env64.txt, the MSVC environment):
 #   src/x64             = auto/B1013 3754c05f9 (B10.13) merged with history (step B, g2b); holds clean/own, clean/port.py, runtime, eh, imports, d3d9,
 #                         patches, boot, renderer. G2_TREE=vendor/autotrain_x G2_REF=G17 rebuilds B10.11 from the old archive copy (auto/X 207a4e870)
 #   vendor/bsp_src/src  = world_readers_x64 25d6bca (the BSP_SRC that port.py turns into clean/gen_src)
 #   vendor/src32/src    = 05203d8 (BSP_SRC32: ocean + shared, read by renderer/build.py)
-#   out/prebuilt        = game_core.lib (the copy in autotrain_x\game_core, sha d16f2960.., 15.12 14:27: B10.11 linked THIS one, not guest64's
-#                         TRAIN3 33f5d83b.. named in core_ok.txt - with that one g_900.obj differs), bsp_guest.exe (0d5fa0cd..), env64.txt (MSVC 14.44.35207, SDK 10.0.26100.0)
+#   guest               = tools/lifter/patches/image.py -> out/bsp_guest.exe (= 0d5fa0cd..); reads the game's exe BSP_GAME_EXE (default assets/ref/bsp_hybrid.exe)
+#   core                = tools/build/core_c.py gen compile lib -> game_core.lib (= d16f2960.. member by member: TRAIN3 files + the class-42 g_900)
+#   out/prebuilt        = env64.txt (MSVC 14.44.35207, SDK 10.0.26100.0)
 # Everything is written under out/player. The staged tree has a path of the same length as the reference tree, so the one __FILE__ string that ends up in
 # boot.exe (gen_src/dll/features/subai.cpp) has the same length and every later byte keeps its place.
 import concurrent.futures as F, glob, hashlib, json, os, re, shutil, struct, subprocess, sys, threading, time
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).replace('\\', '/')
 REF_TREE = 'C:/BSP/Battlestation Pacifics/MOD/agents/sub/autotrain_x'
 TREE = REPO + '/' + os.environ.get('G2_TREE', 'src/x64')                                            # the tree that is built
-REF_FREEZE = r'C:\BSP\Battlestation Pacifics\MOD\agents\sub\autotrain\obj\trains\%s\freeze' % os.environ.get('G2_REF', 'G20')
-REF_PDB = r'C:\BSP\Battlestation Pacifics\MOD\agents\sub\autotrain\obj\trains\X\freeze\boot.pdb'     # the PDB path written into B10.11
+REF_FREEZE = r'C:\BSP\Battlestation Pacifics\MOD\agents\sub\autotrain\obj\trains\%s\freeze' % os.environ.get('G2_REF', 'G24')   # B10.15
+def ref_pdb():
+    """the PDB path written into the reference boot.exe (B10.11/13: trains\\X\\freeze, B10.15: trains\\G24\\freeze); kept so the debug directory matches"""
+    try: return re.search(rb'[A-Za-z]:\\[ -~]{1,240}?\\boot\.pdb(?=\0)', open(REF_FREEZE + '\\boot.exe', 'rb').read()).group().decode()
+    except (OSError, AttributeError): return 'boot.pdb'
 OUT = REPO + '/out/player'; T = OUT + '/tree'; T += '_' * (len(REF_TREE) - len(T)); assert len(T) == len(REF_TREE)
 FREEZE = OUT + '/freeze'
 args = sys.argv[1:]; J = int(args[args.index('--jobs') + 1]) if '--jobs' in args else 8; J = min(J, 8)
-STEPS = [a for a in args if not a.startswith('--') and not a.isdigit()] or ['stage', 'overlay', 'modules', 'runtime', 'lib', 'link', 'renderer', 'compare']
+STEPS = [a for a in args if not a.startswith('--') and not a.isdigit()] or ['guest', 'core', 'stage', 'overlay', 'modules', 'runtime', 'lib', 'link', 'renderer', 'compare']
 HIDDEN, IDLE, LOW = 0x08000000, 0x40, 0x4000
 SLOTS = threading.Semaphore(J)
 def log(*a):
@@ -33,10 +37,27 @@ def stage():
     robocopy(TREE, T, '/XD', *[k.replace('/', '\\') for k in keep[:-2]], '/XF', *[k.replace('/', '\\') for k in keep[-2:]])
     robocopy(REPO + '/vendor/bsp_src/src', OUT + '/bsp_src')
     robocopy(REPO + '/vendor/src32/src', OUT + '/src32/src')
-    for src, dst in (('game_core.lib', 'game_core/game_core.lib'), ('bsp_guest.exe', 'obj/bsp_guest.exe'), ('env64.txt', 'proto/env64.txt')):
+    sys.path.insert(0, REPO + '/tools/build'); import core_c
+    for src, dst in ((core_c.LIB, 'game_core/game_core.lib'), (REPO + '/out/bsp_guest.exe', 'obj/bsp_guest.exe'), (REPO + '/out/prebuilt/env64.txt', 'proto/env64.txt')):
         os.makedirs(os.path.dirname(T + '/' + dst), exist_ok=True)
-        if not os.path.exists(T + '/' + dst) or open(T + '/' + dst, 'rb').read() != open(OUT + '/../prebuilt/' + src, 'rb').read(): shutil.copy2(OUT + '/../prebuilt/' + src, T + '/' + dst)
+        if not os.path.exists(src): sys.exit('missing %s: run the steps guest and core first' % src)
+        if not os.path.exists(T + '/' + dst) or open(T + '/' + dst, 'rb').read() != open(src, 'rb').read(): shutil.copy2(src, T + '/' + dst)
     log('staged', T)
+
+def guest():
+    """bsp_guest.exe = the game's exe + every run-time code change of bsp_ultra.dll (tools/lifter/patches/image.py); kept when up to date"""
+    exe = os.environ.get('BSP_GAME_EXE', REPO + '/assets/ref/bsp_hybrid.exe')
+    if not os.path.exists(exe): sys.exit('guest: the game exe %s is missing: set BSP_GAME_EXE (bsp_hybrid.exe, MD5 70602C3A..)' % exe)
+    e = dict(os.environ, BSP_GAME_EXE=exe); p = REPO + '/tools/lifter/patches/image.py'
+    if subprocess.run([sys.executable, '-B', p, '--check'], env=e, capture_output=True).returncode:
+        r = subprocess.run([sys.executable, '-B', p], env=e, capture_output=True, creationflags=HIDDEN | IDLE)
+        log('guest', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-400:]); r.returncode and sys.exit('image.py failed')
+    log('guest: out/bsp_guest.exe sha256', hashlib.sha256(open(REPO + '/out/bsp_guest.exe', 'rb').read()).hexdigest()[:16])
+
+def core():
+    """game_core.lib from tools/lifter (tools/build/core_c.py: gen_all + gen_more, compile with the GEN flags, lib); objects are kept when unchanged"""
+    r = subprocess.run([sys.executable, '-B', REPO + '/tools/build/core_c.py', '--jobs', str(J), 'gen', 'compile', 'lib', 'compare'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
+    log('core', r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip()[-900:]); r.returncode and sys.exit('core_c.py failed')
 
 def port_module():
     os.environ['BSP_SRC'] = (OUT + '/bsp_src').replace('/', '\\'); os.environ['BSP_SRC32'] = OUT + '/src32'
@@ -109,6 +130,7 @@ def runtime():
     with F.ThreadPoolExecutor(J) as p: bad = {a: b for a, b in p.map(one, s['rt']) if b}
     for a, b in bad.items(): log('FAILED', a, b[:400])
     log('runtime units', len(s['rt']), 'failed', len(bad))
+    if 'res' in s: s['res'](); log('resource', s['RES'], 'from obj/bsp_guest.exe')     # G6.1 (src/x64 build.py res())
 
 def lib(port):
     """port.py lib: clean.lib = every module object in modules.json order, then the extra objects sorted. 'Committed' = present in TREE (a git checkout: tracked files only)"""
@@ -123,7 +145,7 @@ def lib(port):
 def link():
     os.chdir(T); s = build_space(); os.makedirs(FREEZE, exist_ok=True); pch = json.load(open(OUT + '/modules.json'))['pch']
     F_ = FREEZE.replace('\\', '/')
-    line = [re.sub(r'^/(OUT|PDB|MAP):.*', lambda m: '/%s:%s/boot.%s' % (m[1], F_, {'OUT': 'exe', 'PDB': 'pdb', 'MAP': 'map'}[m[1]]), x) for x in s['L'][2:]] + pch + ['/PDBALTPATH:' + REF_PDB]
+    line = [re.sub(r'^/(OUT|PDB|MAP):.*', lambda m: '/%s:%s/boot.%s' % (m[1], F_, {'OUT': 'exe', 'PDB': 'pdb', 'MAP': 'map'}[m[1]]), x) for x in s['L'][2:]] + pch + ['/PDBALTPATH:' + ref_pdb()]
     open(OUT + '/link.rsp', 'w').write('\n'.join('"%s"' % x for x in line)); t = time.time()
     r = subprocess.run([s['L'][0], '/nologo', '@' + OUT + '/link.rsp'], cwd=T, env=s['env'], capture_output=True, creationflags=HIDDEN | LOW)
     text = '\n'.join(l for l in (r.stdout + r.stderr).decode('mbcs', 'replace').split('\n') if 'LNK4281' not in l and 'LNK4254' not in l)
@@ -177,6 +199,8 @@ def compare():
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True); log('steps', STEPS, 'jobs', J)
+    if 'guest' in STEPS: guest()
+    if 'core' in STEPS: core()
     if 'stage' in STEPS: stage()
     port = port_module() if any(s in STEPS for s in ('overlay', 'modules', 'lib')) else None
     if 'overlay' in STEPS: port.overlay()

@@ -8,6 +8,9 @@ Windows 10/11 64-bit. Double-click `setup.cmd` and choose:
 | 2 Builder | installs what is missing to **build** from source, then offers to build (`build_game.ps1`). |
 | 3 Check only | Builder checks, changes nothing. |
 | 4 Dry run | Builder: shows what it would download and install, with sizes and time, changes nothing. |
+| 5 Test build tools | Builder: in seconds, compiles, links and runs a tiny C++ program (x64), ml64, the 32-bit compiler, fxc, capstone and git with the tools the build will use (`selftest.py`, `-SelfTest`). Also runs by itself before a build. |
+
+**Logs**: setup `%LOCALAPPDATA%\BSP64\setup_<time>.log` (with the build log appended); build `out\logs\build_<time>.log` (all output of `build_game.ps1`, `build.py` and the other steps); self-test `out\logs\selftest_<time>.log`. On a failure the last 30 lines are shown again with the path: send that file.
 
 From a PowerShell window (in the repository folder):
 ```
@@ -30,6 +33,7 @@ Exit code: 0 ok, 1 something failed or is missing, 2 cancelled.
 | `setup.ps1` | the checks and installs (Windows PowerShell 5.1 and PowerShell 7) |
 | `tools.json` | **the one list** of tools: version, size, time, winget id, download URL, check, which mode needs it |
 | `bsp64.vsconfig` | the Visual Studio components the build uses (same list as `tools.json`, `vs_buildtools.components`) |
+| `selftest.py` | the quick test of the build tools (option 5) |
 | `requirements.txt` | the Python packages the build imports (only `capstone`) |
 | `found_tools.json` | written by a real run (not in git): where Visual Studio, the SDK, Python and git were found and the install root. `tools\build\toolchain.py` and `build_game.ps1` read it, so a tool outside PATH still works; PATH is never changed |
 | `build_game.ps1` | after the tools: checks `assets\`, writes `local.json`, builds, places the game data into `out\game`, packs, sets `boot.ini` (this was `setup.ps1` before) |

@@ -1,0 +1,77 @@
+// wake_foam_cs.hlsl - S3 foam history of the ship wake (16/12). One camera-centred, world-aligned texture (RGBA8: r = thick foam,
+// g = thin / breaking foam, b = slick = calm water left by the wash), ping-pong, run once per frame by bsp_r4host_wake.inl:
+//   scroll by the snapped camera offset -> spread (D dt / texel^2 per channel) -> decay exp(-dt / tau) -> max with this frame's seeds.
+// tau: thick 30 s, thin 8 s, slick 150 s, divided by (1 + Hs/2) / (1 + Hs/3) by the host (rough sea = foam goes faster).
+// Seeds = foam_seed() of the offline study (README of MOD\agents\claude1\wake_viz_1612): bow cushion, bow ridge, side band, quarter,
+// stern wash, the outer band of a turn; thin foam where the wake slope breaks (|grad h| 0.20 .. 0.36). Stored with a dither so the slow
+// decay (0.9993 a frame) does not stall in 8 bits.
+#include "wake_s2.hlsli"
+Texture2D<float4> wkPrev : register(t0);
+RWTexture2D<float4> wkOut : register(u0);
+
+float3 wkSeed(int i, float2 p) {
+    float L = wkB[i].x, B = wkB[i].y, V = wkB[i].z;
+    float2 F = wkA[i].zw, n = float2(F.y, -F.x), d = p - wkA[i].xy;
+    float u = -dot(d, F), v = dot(d, n), av = abs(v);
+    if (u < -0.2 * L || u > 2.7 * L || av > 1.1 * L + 2.0 * B) return 0.0;
+    float sb = wkE[i].w, sw = wkF[i].x, pl = wkF[i].y, tf = wkD[i].z, wr = wkD[i].x;
+    float hbw = wkHalfBeam(u, L, B), out_ = max(av - hbw, 0.0);
+    float thick = 0.0;
+    [branch] if (u < 1.2 * L && av < 2.5 * B + 0.4 * L) {
+        float bu = (u + 0.01 * L) / (0.04 * L + 0.25 * B), bv = v / (0.6 * B);
+        thick = sb * exp(-bu * bu - bv * bv);                                                              // bow cushion
+        float dr = av - (0.15 * B + 0.30 * u), wq = 0.35 * wr;
+        thick = max(thick, sb * 0.9 * exp(-(dr * dr) / (wq * wq)) * exp(-max(u, 0.0) / (0.22 * L)) * smoothstep(-0.02 * L, 0.02 * L, u));   // ridge
+        float so = 0.12 * B + 0.3;
+        float side = sb * 0.7 * exp(-(out_ * out_) / (so * so)) * smoothstep(-0.02 * L, 0.05 * L, u) * (1.0 - smoothstep(0.45 * L, 0.75 * L, u));
+        float sq = 0.15 * B + 0.3, uq = (u - 0.88 * L) / (0.1 * L);
+        float quarter = 0.5 * sw * exp(-(out_ * out_) / (sq * sq) - uq * uq);
+        // turning: the outer side (away from the turn, -sign(Rs) n) gets a thicker band and the skid of the stern
+        float outer = (wkD[i].y != 0.0 && (v >= 0.0 ? 1.0 : -1.0) != (wkD[i].y > 0.0 ? 1.0 : -1.0)) ? 1.0 : 0.0;
+        side *= outer > 0.5 ? 1.0 + 1.5 * tf : 1.0 - 0.6 * tf;
+        float sk = 0.25 * B + 0.5;
+        float skid = tf * sw * exp(-(out_ * out_) / (sk * sk)) * smoothstep(0.25 * L, 0.5 * L, u) * (1.0 - smoothstep(0.95 * L, 1.1 * L, u)) * outer;
+        float vw = v / (0.6 * B * (1.0 + pl));
+        float wash = sw * (1.0 + 0.8 * pl) * smoothstep(0.9 * L, 1.0 * L, u) * (1.0 - smoothstep(1.06 * L, 1.15 * L, u)) * exp(-vw * vw * vw * vw);
+        thick = saturate(max(max(thick, side), max(max(quarter, skid), wash)));
+        float slick = max(thick, saturate(wash * 1.2));
+        // thin foam from the slope of the wake (only behind the bow and within 2.6 L), the near field + Kelvin of this ship
+        float thin = 0.0;
+        [branch] if (u > 0.05 * L && V > 2.0) {
+            float3 hs = wkShip(i, p, wkMap.z * 0.6);
+            thin = smoothstep(0.20, 0.36, length(hs.yz)) * smoothstep(2.0, 6.0, V) * smoothstep(0.05 * L, 0.25 * L, u) * 0.7;
+        }
+        return float3(thick, thin, slick);
+    }
+    float thin = 0.0;
+    [branch] if (V > 2.0) {
+        float3 hs = wkShip(i, p, wkMap.z * 0.6);
+        thin = smoothstep(0.20, 0.36, length(hs.yz)) * smoothstep(2.0, 6.0, V) * (1.0 - smoothstep(1.5 * L, 2.6 * L, u)) * 0.7;
+    }
+    return float3(0.0, thin, 0.0);
+}
+
+[numthreads(8, 8, 1)]
+void CS_WakeFoam(uint3 id : SV_DispatchThreadID) {
+    int N = (int)wkDecay.w;
+    int2 p = int2(id.xy);
+    if (p.x >= N || p.y >= N) return;
+    int2 s = p + int2(wkMap2.xy);                                    // the same water in the previous texture
+    float3 c = 0.0, nb = 0.0;
+    if (all(s >= 1) && all(s < N - 1)) {
+        c = wkPrev.Load(int3(s, 0)).rgb;
+        nb = wkPrev.Load(int3(s + int2(1, 0), 0)).rgb + wkPrev.Load(int3(s - int2(1, 0), 0)).rgb
+           + wkPrev.Load(int3(s + int2(0, 1), 0)).rgb + wkPrev.Load(int3(s - int2(0, 1), 0)).rgb;
+        c += wkDiff.xyz * (nb - 4.0 * c);
+        c *= wkDecay.xyz;
+    }
+    float2 w = wkMap.xy + (float2(p) + 0.5) * wkMap.z;               // texel (x, y) -> world (x, z): y grows with z
+    [loop] for (int i = 0; i < (int)wkHead.x; i++) {
+        float2 q0 = w - (wkA[i].xy - wkA[i].zw * (1.25 * wkB[i].x));
+        float r = 1.7 * wkB[i].x + wkB[i].y;
+        if (dot(q0, q0) > r * r) continue;
+        c = max(c, wkSeed(i, w));
+    }
+    float dz = (wkHash(float2(p) + wkMap2.w * float2(0.37, 0.71)) - 0.5) / 255.0;   // dithered rounding to 8 bits: no stall of the slow decay
+    wkOut[p] = float4(saturate(c + dz), 1.0);
+}

@@ -1,14 +1,15 @@
 # core_c.py : step C of docs/proposals/g2_one_tree.md - game_core.lib from THIS repository's lifter, compared member by member with d16f2960..
 # (the library B10.11 .. B10.13 linked: guest64 TRAIN3 33f5d83b.. with g_900.obj of the class-42 fix, see core_d16f.py).
 #
-#   d16f mixes two lifter states, so it takes two revisions of tools/lifter/x32lift.py:
-#   git checkout f32f4cb1 -- tools/lifter/x32lift.py; python -B tools/lifter/gen_all.py out/gen   (BF7420 = ftol2 as TRAIN3: the 303 big files)
-#   git checkout HEAD -- tools/lifter/x32lift.py;     python -B tools/lifter/gen_more.py          (BF7420 = cvtt as f89076c8c: g_900.cpp)
-#   A gen_all with the present rule gives a NEWER game_core (every BF7420 site as cvtt): that is lane A's change, not d16f.
+#   d16f mixes two lifter states (step gen does both; needs out/bsp_guest.exe from tools/lifter/patches/image.py):
+#   X32LIFT_BF7420=ftol2 python -B tools/lifter/gen_all.py out/gen   (BF7420 = ftol2 as TRAIN3: the 303 big files)
+#   python -B tools/lifter/gen_more.py                               (BF7420 = cvtt as f89076c8c: g_900.cpp)
+#   A gen_all without the variable gives a NEWER game_core (every BF7420 site as cvtt): that is lane A's change, not d16f.
 # Result 16.12 (g2b): 302 of 304 members identical after masking; g_105.obj = same size, same instructions (dumpbin /disasm), same symbol set,
 # only the symbol table order (guest64's g_105.cpp has 8 'extern Fn' lines in another order); g_900.obj differs only by the object path LENGTH
 # (d16f compiled it in autotrain_x\core, 61 characters): core_d16f.py, which compiles at that length, gets it equal after masking.
-#   python -B tools/build/core_c.py [--jobs 6] [diff] [compile] [lib] [compare]
+#   python -B tools/build/core_c.py [--jobs 6] [gen] [diff] [compile] [lib] [compare]      (no step = gen compile lib compare)
+# Output: LIB below (tools/build/player.py links it).
 # diff    : out/gen/*.cpp against guest64 game_core\gen (TRAIN3 sources, 14.12) and g_900.cpp against autotrain_x\core (sha 11346390..)
 # compile : every out/gen/*.cpp with guest64 build.py's GEN flags (-O1 -GS- -EHsc -std:c++20 -Iruntime -w; g_table.cpp -Od), runtime = src/runtime/x32lift.h,
 #           in a folder whose path has the length of guest64's, so the object path inside each .obj keeps its length
@@ -21,7 +22,8 @@ REF = REPO + '/out/prebuilt/game_core.lib'
 W = (REPO + '/out/core_c_' + 'w' * 52)[:52] + '/'               # len('C:\BSP\Battlestation Pacifics\MOD\agents\sub\guest64') = 52
 assert len(W) == 53
 args = sys.argv[1:]; J = int(args[args.index('--jobs') + 1]) if '--jobs' in args else 6
-STEPS = [a for a in args if not a.startswith('--') and not a.isdigit()] or ['diff', 'compile', 'lib', 'compare']
+STEPS = [a for a in args if not a.startswith('--') and not a.isdigit()] or ['gen', 'compile', 'lib', 'compare']
+LIB = W + 'game_core/game_core.lib'
 IDLE = 0x40 | 0x08000000
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 env = dict(l.rstrip('\n').split('=', 1) for l in open(REPO + '/out/prebuilt/env64.txt', errors='replace') if '=' in l)
@@ -42,6 +44,14 @@ def mask_obj(b):
     return bytes(b)
 
 
+def gen():
+    for cmd, extra in ((['tools/lifter/gen_all.py', 'out/gen'], {'X32LIFT_BF7420': 'ftol2'}), (['tools/lifter/gen_more.py'], {})):
+        r = subprocess.run([sys.executable, '-B'] + cmd, cwd=REPO, env=dict(os.environ, **extra), capture_output=True, creationflags=IDLE)
+        print(cmd[0], r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace').strip().split('\n')[-1][:300], flush=True)
+        if r.returncode: sys.exit(1)
+    print('g_900.cpp sha', sha(REPO + '/out/gen/g_900.cpp')[:16], '(d16f: 113463905502e2c5)')
+
+
 def diff():
     gen = sorted(os.path.basename(p) for p in glob.glob(REPO + '/out/gen/*.cpp')); ref = sorted(os.path.basename(p) for p in glob.glob(GUEST + '/game_core/gen/*.cpp'))
     if gen != ref: print('file lists differ: only ours', sorted(set(gen) - set(ref))[:10], 'only guest64', sorted(set(ref) - set(gen))[:10])
@@ -51,22 +61,29 @@ def diff():
 
 
 def compile_():
-    os.makedirs(W + 'game_core/obj', exist_ok=True); os.makedirs(W + 'runtime', exist_ok=True)
-    shutil.copy(REPO + '/src/runtime/x32lift.h', W + 'runtime/x32lift.h')
-    if os.path.exists(W + 'game_core/gen'): shutil.rmtree(W + 'game_core/gen')
-    shutil.copytree(REPO + '/out/gen', W + 'game_core/gen', ignore=shutil.ignore_patterns('*.txt'))
+    """objects are kept when source, header and flags are the same (key file next to each object)"""
+    os.makedirs(W + 'game_core/obj', exist_ok=True); os.makedirs(W + 'runtime', exist_ok=True); os.makedirs(W + 'game_core/gen', exist_ok=True)
+    shutil.copy(REPO + '/src/runtime/x32lift.h', W + 'runtime/x32lift.h'); head = sha(W + 'runtime/x32lift.h')
+    for f in glob.glob(W + 'game_core/gen/*.cpp'):
+        if not os.path.exists(REPO + '/out/gen/' + os.path.basename(f)): os.remove(f)
+    for f in glob.glob(REPO + '/out/gen/*.cpp'):
+        d = W + 'game_core/gen/' + os.path.basename(f)
+        if not os.path.exists(d) or open(d, 'rb').read() != open(f, 'rb').read(): shutil.copy(f, d)
     GEN = ['-O1', '-GS-', '-EHsc', '-std:c++20', '-Iruntime', '-w']
     def one(f):
-        o = 'game_core/obj/' + os.path.basename(f)[:-4] + '.obj'
-        r = subprocess.run([tool('cl.exe'), '/nologo', '/c', 'game_core/gen/' + os.path.basename(f), '/Fo' + o] + (['-Od'] + GEN[1:] if f.endswith('g_table.cpp') else GEN),
-                           cwd=W, env=env, capture_output=True, creationflags=IDLE)
+        o = 'game_core/obj/' + os.path.basename(f)[:-4] + '.obj'; c = [tool('cl.exe'), '/nologo', '/c', 'game_core/gen/' + os.path.basename(f), '/Fo' + o] + (['-Od'] + GEN[1:] if f.endswith('g_table.cpp') else GEN)
+        key = hashlib.sha1(('\0'.join(c) + head + sha(f)).encode()).hexdigest()
+        if os.path.exists(W + o) and os.path.exists(W + o + '.key') and open(W + o + '.key').read() == key: return f, 0, 'kept'
+        r = subprocess.run(c, cwd=W, env=env, capture_output=True, creationflags=IDLE)
+        if not r.returncode: open(W + o + '.key', 'w').write(key)
         return f, r.returncode, (r.stdout + r.stderr).decode('mbcs', 'replace')[-600:]
-    fs = sorted(glob.glob(W + 'game_core/gen/*.cpp')); bad = 0
+    fs = sorted(glob.glob(W + 'game_core/gen/*.cpp')); bad = kept = 0
     with F.ThreadPoolExecutor(J) as p:
         for i, (f, code, text) in enumerate(p.map(one, fs[::-1])):     # the big g_table.cpp first
+            kept += text == 'kept'
             if code: bad += 1; print('FAILED', f, text, flush=True)
-            if i % 25 == 0: print('compiled', i + 1, 'of', len(fs), flush=True)
-    print('compile done, failed', bad); bad and sys.exit(1)
+            if i % 50 == 0: print('compiled', i + 1, 'of', len(fs), flush=True)
+    print('compile done, %d units, %d kept, failed %d' % (len(fs), kept, bad)); bad and sys.exit(1)
 
 
 def lib():
@@ -77,7 +94,8 @@ def lib():
 
 
 def compare():
-    a, b = members(W + 'game_core/game_core.lib'), members(REF)
+    if not os.path.exists(REF): print('no reference', REF); return
+    a, b = members(LIB), members(REF)
     same = [k for k in b if k in a and mask_obj(a[k]) == mask_obj(b[k])]
     differ = sorted(k for k in b if k in a and k not in same)
     lines = ['game_core.lib from this repository vs d16f2960 (%s): %d members, %d identical after masking time stamp / object path / .chks64'
@@ -86,4 +104,4 @@ def compare():
 
 
 if __name__ == '__main__':
-    for s in STEPS: {'diff': diff, 'compile': compile_, 'lib': lib, 'compare': compare}[s]()
+    for s in STEPS: {'gen': gen, 'diff': diff, 'compile': compile_, 'lib': lib, 'compare': compare}[s]()

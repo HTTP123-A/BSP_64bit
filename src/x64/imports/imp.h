@@ -8,6 +8,7 @@
 #include <cstdio>
 #include <string>
 namespace x32 {
+const std::string& home();          // runtime/home.cpp: folder of boot\*.ini, renderer\, imports\ (the exe's folder or G64_HOME)
 // ---- settings: the boot program may set them before the guest starts
 extern std::string g_exe_path;       // what GetModuleFileNameA(NULL) and argv[0] say. Empty: <current directory>\battlestationspacific.exe
 extern std::string g_args;           // command line after argv[0], e.g. "skipLogos"

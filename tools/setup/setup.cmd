@@ -12,8 +12,10 @@ echo    1  Player   : check this PC for PLAYING a built package (installs nothin
 echo    2  Builder  : install everything to BUILD from source (Visual Studio Build Tools, Python, Git), then build
 echo    3  Check only (Builder list, changes nothing)
 echo    4  Dry run   (Builder: show what would be downloaded and installed, changes nothing)
+echo    5  Test build tools (Builder: compile, link and run a tiny program, fxc, Python; takes seconds)
 echo.
-choice /c 1234 /n /m "Choose 1, 2, 3 or 4: "
+choice /c 12345 /n /m "Choose 1, 2, 3, 4 or 5: "
+if errorlevel 5 ( set "ARGS=-Mode Builder -SelfTest" & goto go )
 if errorlevel 4 ( set "ARGS=-Mode Builder -DryRun" & goto go )
 if errorlevel 3 ( set "ARGS=-Mode Builder -CheckOnly" & goto go )
 if errorlevel 2 ( set "ARGS=-Mode Builder" & goto go )
