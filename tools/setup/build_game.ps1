@@ -3,7 +3,8 @@
 #   powershell -ExecutionPolicy Bypass -File tools\setup\build_game.ps1             everything
 #   powershell -ExecutionPolicy Bypass -File tools\setup\build_game.ps1 -CheckOnly  only the checks, changes nothing
 #   -SkipBuild   do not build again (out\bin is already there)      -Jobs N   so many compilers at once (default: half the cores)
-# Needs before: Visual Studio 2022 Build Tools (C++ x64/x86, Windows 11 SDK), Python 3.12+, Git, and the folder assets\ copied from the old PC.
+# Needs before: Visual Studio 2022 (any edition, any folder) with the C++ x64/x86 tools and a Windows 11 SDK, Python 3.12+, Git, and the folder assets\
+# copied from the old PC. Tools that setup.ps1 found outside PATH are read from tools\setup\found_tools.json (not in git).
 # Changes only: local.json (written when missing or when it points to folders that are not on this PC; the old one is kept as local.json.old_<time>),
 # out\ (build, out\game, out\package) and the game= line of out\game\boot.ini. It does not change any tracked file.
 # Messages are plain ASCII English so that Windows PowerShell 5.1 shows them in any code page.
@@ -13,6 +14,9 @@ $Root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path.TrimEnd('\')
 $Game = Join-Path $Root 'out\game'
 $Assets = Join-Path $Root 'assets'
 $script:bad = 0
+$Found = $null; $ff = Join-Path $PSScriptRoot 'found_tools.json'
+if (Test-Path $ff) { try { $Found = Get-Content $ff -Raw | ConvertFrom-Json } catch {} }
+function FoundPath($n) { if ($Found -and $Found.PSObject.Properties[$n] -and $Found.$n -and (Test-Path -LiteralPath $Found.$n)) { return $Found.$n } return $null }
 function Say($t) { Write-Host $t }
 function Ok($t) { Write-Host ('  OK   ' + $t) -ForegroundColor Green }
 function Bad($t) { Write-Host ('  ERROR ' + $t) -ForegroundColor Red; $script:bad++ }
@@ -27,7 +31,8 @@ if ($drive -and $drive.Free -lt 40GB) { Bad ('{0:N0} GB free, about 40 GB are ne
 
 # Python 3.12+ with capstone
 $Py = $null; $PyPre = @()
-foreach ($c in @(@('py', '-3'), @('python'))) {
+$cands = @(@('py', '-3'), @('python')); $fp = FoundPath 'python'; if ($fp) { $cands = @(, @($fp)) + $cands }
+foreach ($c in $cands) {
     $exe = $c[0]; $pre = @($c | Select-Object -Skip 1)
     try { $v = & $exe @pre -c 'import sys; print(sys.version_info[0]*100+sys.version_info[1])' 2>$null; if ([int]$v -ge 312) { $Py = $exe; $PyPre = $pre; break } } catch {}
 }
@@ -41,21 +46,25 @@ if (-not $Py) { Bad 'Python 3.12 or newer is missing (python.org, tick "Add pyth
 }
 function RunPy { & $Py @PyPre -B @args; if ($LASTEXITCODE -ne 0) { throw ('failed: python ' + ($args -join ' ')) } }
 
-# Visual Studio C++ (build.py finds it with vswhere; tools\lifter\patches\image.py still wants the Build Tools 2022 folder, see docs\portability_todo.md)
-$vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
-$vs = if (Test-Path $vswhere) { & $vswhere -products * -latest -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath } else { $null }
-if (-not $vs) { Bad 'Visual Studio 2022 Build Tools with "Desktop development with C++" missing' } else { Ok "Visual Studio C++: $vs" }
-$vc32 = 'C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Auxiliary\Build\vcvars32.bat'
-if (-not (Test-Path $vc32)) { Bad "$vc32 not found - install 'Build Tools for Visual Studio 2022' into its default folder (tools\lifter\patches\image.py needs this path)" } else { Ok 'vcvars32 of Build Tools 2022' }
-$fxc = Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin\*\x64\fxc.exe' -ErrorAction SilentlyContinue | Select-Object -Last 1
-if (-not $fxc) { Bad 'Windows SDK (fxc.exe) missing; tick "Windows 11 SDK" in the Build Tools installer' } else { Ok "Windows SDK: $($fxc.FullName)" }
-if (-not (Get-Command git -ErrorAction SilentlyContinue)) { Bad 'Git missing (git-scm.com)' } else { Ok 'git' }
+# Visual Studio C++ and the SDK: the same search as the build (tools\build\toolchain.py: found_tools.json, then vswhere, any edition and folder)
+if ($Py) {
+    $old = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+    try { $tc = @(& $Py @PyPre -B -c "import sys; sys.path.insert(0, r'$Root\tools\build'); import toolchain as t; print(t.vcvars(32)); print(t.fxc()); print(t.git())" 2>$null) } catch { $tc = @() }
+    $ErrorActionPreference = $old
+    if ($LASTEXITCODE -ne 0 -or @($tc).Count -lt 3) { Bad 'Visual Studio 2022 with the C++ x64/x86 tools or the Windows SDK (fxc.exe) is missing: run tools\setup\setup.cmd (Builder)' }
+    else {
+        Ok ('Visual Studio C++: ' + (Split-Path (Split-Path (Split-Path (Split-Path $tc[0])))))
+        Ok ('Windows SDK: ' + $tc[1])
+        if ($tc[2] -eq 'git' -and -not (Get-Command git -ErrorAction SilentlyContinue)) { Bad 'Git missing: run tools\setup\setup.cmd (Builder)' } else { Ok ('git: ' + $tc[2]) }
+    }
+}
 
 Step '2. Checking assets\ (game data copied from the old PC)'
 $need = @('layout.tsv', 'ref\bsp_hybrid.exe', 'shaders\shfx_report.csv', 'shaders\shaders_sm5', 'shaders\shaders_bin')
+# shader caches (shaders_sm5\cso*) are made again by the renderer, shader_overlays are optional: setup.ps1 reports them, not counted here
 foreach ($n in $need) { if (Test-Path (Join-Path $Assets $n)) { Ok "assets\$n" } else { Bad "missing assets\$n" } }
 if ($Py -and (Test-Path (Join-Path $Assets 'layout.tsv'))) {
-    $miss = & $Py @PyPre -B -c "import os,sys; a=sys.argv[1]; r=[l.split('\t') for l in open(a+'/layout.tsv',encoding='utf-8') if l.strip() and l[0]!='#']; m=[x[0] for x in r if not os.path.isfile(os.path.join(a,x[0]))]; print(len(r),len(m)); [print(x) for x in m[:10]]" $Assets
+    $miss = & $Py @PyPre -B -c "import os,re,sys; a=sys.argv[1]; k=re.compile(r'shaders.(shaders_sm5.cso|shader_overlays.)',re.I); r=[l.split('\t') for l in open(a+'/layout.tsv',encoding='utf-8') if l.strip() and l[0]!='#' and not k.match(l)]; m=[x[0] for x in r if not os.path.isfile(os.path.join(a,x[0]))]; print(len(r),len(m)); [print(x) for x in m[:10]]" $Assets
     $cnt = ($miss | Select-Object -First 1) -split ' '
     if ([int]$cnt[1] -gt 0) { Bad ("assets\ is missing {0} of {1} files, for example:`n    " -f $cnt[1], $cnt[0]) + (($miss | Select-Object -Skip 1) -join "`n    ") } else { Ok ("all {0} files of layout.tsv present" -f $cnt[0]) }
 }

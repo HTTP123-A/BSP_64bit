@@ -1,4 +1,5 @@
 // mother_ship.cpp - an aircraft carrier: a ship that is an air base too, its two own failures, its deck and the lift.
+// No address of the game in here: functions of the game by name from exe/exe.tsv (exe::...), our own C++ directly (ship_functions.h).
 #include "site_types.h"
 
 namespace ships {
@@ -8,34 +9,34 @@ Carrier* carrierOf(u8* vehiclePart) { return reinterpret_cast<Carrier*>(vehicleP
 
 // ---- both at once: ship and air base
 void fillInPlaces(Carrier* ship) {
-    thiscall<void, 0x81F980>(ship);
+    exe::ship::bindSectionPoints(ship);
     ship->isReady = 1;
 }
 void update(Carrier* ship, float seconds) {
-    thiscall<void, 0x8255B0>(ship, seconds);
+    exe::unit::update(ship, seconds);
     stepAirBase(ship, seconds);
 }
 void move(u8* vehiclePart, float seconds) {
     Carrier* const ship = carrierOf(vehiclePart);
-    thiscall<void, 0x825F20>(vehiclePart, seconds);
-    thiscall<void, 0x6CDC70>(&ship->airBase, seconds);
-    if (ship->runway) thiscall<void, 0x758090>(ship->runway.get(), seconds);
+    exe::vehicle::move(vehiclePart, seconds);
+    exe::airBase::move(&ship->airBase, seconds);
+    if (ship->runway) exe::runway::move(ship->runway.get(), seconds);
 }
 void showPlace(u8* vehiclePart, float seconds) {
     const Carrier* const ship = carrierOf(vehiclePart);
-    thiscall<void, 0x811AB0>(vehiclePart, seconds);
-    if (ship->runway) thiscall<void, 0x6BEE40>(ship->runway.get(), seconds);
+    exe::vehicle::showPlace(vehiclePart, seconds);
+    if (ship->runway) exe::runway::followOwner(ship->runway.get(), seconds);
 }
 bool mayFollow(Carrier* ship, const void* command, const Unit* target) {
-    return thiscall<bool, 0x6BA6A0>(&ship->airBase, command, target) || thiscall<bool, 0x8162B0>(ship, command, target);
+    return exe::airBase::mayFollow(&ship->airBase, command, target) || exe::ship::mayFollow(ship, command, target);
 }
 bool knowsCommand(Carrier* ship, const char* command) {
     if (isSameWord(command, "attackmove")) return false;
-    return isSameWord(command, "launchairstrike") || thiscall<bool, 0x812B00>(ship, command);
+    return isSameWord(command, "launchairstrike") || exe::ship::knowsCommand(ship, command);
 }
 bool getProperty(Carrier* ship, const void* name, void* answer) {
-    thiscall<void, 0x815870>(ship, name, answer);
-    return thiscall<bool, 0x6C6630>(&ship->airBase, name, answer);
+    exe::ship::getProperty(ship, name, answer);
+    return exe::airBase::getProperty(&ship->airBase, name, answer);
 }
 float approachSpeed(const void*) { return 25.0f; }                          // ? of planes, an air base on land has another
 const u8* planesOfClass(const u8* airBase) {
@@ -44,71 +45,70 @@ const u8* planesOfClass(const u8* airBase) {
 }
 bool turnsTooMuch(Carrier* ship) {                                           // ? for the planes that wait or fly
     constexpr float kRudder = 0.05f, kSpeed = 1.0f;
-    if (std::fabs(ship->helm.rudder) <= kRudder || std::fabs(thiscall<float, 0x92D730>(ship->body.get())) <= kSpeed) return false;
-    return thiscall<bool, 0x7584B0>(&ship->airBase) || ship->planesInAir != 0;
+    if (std::fabs(ship->helm.rudder) <= kRudder || std::fabs(exe::body::axisSpeed(ship->body.get())) <= kSpeed) return false;
+    return exe::airBase::isBusy(&ship->airBase) || ship->planesInAir != 0;
 }
 void placeLift(Carrier* ship, float depth) {                                 // metres below the deck
     Matrix pose = ship->liftPose;
     pose.place = plus(pose.place, axis(pose.up), -depth);
-    vcall<void, 0x38>(ship->liftNode.get(), &pose);
+    vcall<void, exe::slot::node::setPose>(ship->liftNode.get(), &pose);
 }
 
 // ---- failures: "RunwayFailure", "HangarFailure" and those of every ship
 enum CarrierNote : u8 { kRunwayBreaks = 0x72, kRunwayIsMended = 0x73, kHangarBreaks = 0x74, kHangarIsMended = 0x75 };
-constexpr u32 kRunwayBreaksTable = 0xCF8B40, kRunwayIsMendedTable = 0xCF8B54, kHangarBreaksTable = 0xCF8B68, kHangarIsMendedTable = 0xCF8B7C;
 constexpr float kDefaultSeconds = 256.0f;                                    // ?
 bool isRunway(const String* name) { return game::sameName(*name, "RunwayFailure"); }
 bool isHangar(const String* name) { return game::sameName(*name, "HangarFailure"); }
-template <u32 FOR_SHIPS> bool startFailure(Carrier* ship, const String* name, const void* arguments) {
-    if (isRunway(name)) send(ship, Note<float>(kRunwayBreaks, kRunwayBreaksTable, kDefaultSeconds), kToAll);
-    else if (isHangar(name)) send(ship, Note<float>(kHangarBreaks, kHangarBreaksTable, kDefaultSeconds), kToAll);
-    else return thiscall<bool, FOR_SHIPS>(ship, name, arguments);
+template <auto FOR_SHIPS> bool startFailure(Carrier* ship, const String* name, const void* arguments) {    // FOR_SHIPS: what every ship does
+    if (isRunway(name)) send(ship, Note<float>(kRunwayBreaks, exe::vtable::RunwayBreaksNote, kDefaultSeconds), kToAll);
+    else if (isHangar(name)) send(ship, Note<float>(kHangarBreaks, exe::vtable::HangarBreaksNote, kDefaultSeconds), kToAll);
+    else return FOR_SHIPS(ship, name, arguments);
     return true;
 }
 bool failureIsMended(Carrier* ship, const String* name, u32 value) {
-    if (isRunway(name)) send(ship, Note<float>(kRunwayIsMended, kRunwayIsMendedTable, kDefaultSeconds), kToAll);
-    else if (isHangar(name)) send(ship, Note<float>(kHangarIsMended, kHangarIsMendedTable, kDefaultSeconds), kToAll);
-    else return thiscall<bool, 0x813660>(ship, name, value);
+    if (isRunway(name)) send(ship, Note<float>(kRunwayIsMended, exe::vtable::RunwayIsMendedNote, kDefaultSeconds), kToAll);
+    else if (isHangar(name)) send(ship, Note<float>(kHangarIsMended, exe::vtable::HangarIsMendedNote, kDefaultSeconds), kToAll);
+    else return failures::isOver(ship, name, value);
     return true;
 }
 bool getFailure(Carrier* ship, const String* name, u32 value, u8* answer) {
     if (isRunway(name)) *answer = ship->runwayIsBroken;
     else if (isHangar(name)) *answer = ship->hangarIsBroken;
-    else return thiscall<bool, 0x8135C0>(ship, name, value, answer);
+    else return failures::get(ship, name, value, answer);
     return true;
 }
 void mendAll(Carrier* ship) {
-    thiscall<void, 0x80E410>(ship);
+    resetCondition(ship);
     ship->runwayIsBroken = ship->hangarIsBroken = 0;
 }
-void startFromMessage(Carrier* ship, const void* note) {
+void startFromMessage(Carrier* ship, const Message* note) {
     if (isKind(note, kRunwayBreaks)) ship->runwayIsBroken = 1;
     else if (isKind(note, kHangarBreaks)) ship->hangarIsBroken = 1;
-    else thiscall<void, 0x8198A0>(ship, note);
+    else failures::startFromMessage(ship, note);
 }
-void endFromMessage(Carrier* ship, const void* note) {
+void endFromMessage(Carrier* ship, const Message* note) {
     if (isKind(note, kRunwayIsMended)) ship->runwayIsBroken = 0;
     else if (isKind(note, kHangarIsMended)) ship->hangarIsBroken = 0;
-    else thiscall<void, 0x8137B0>(ship, note);
+    else failures::endFromMessage(ship, note);
 }
 struct PlaneNote { union { FIELD(0x0C, s32, step); FIELD(0x22, u8, slot); }; };                       // a plane came to the deck ?
 bool handleMessage(Carrier* ship, const PlaneNote* note) {
     constexpr s32 kPlaneNote = 0x87;
-    constexpr u32 kStart = 0x220, kEnd = 0x224;                              // the functions for failures
-    if (isKind(note, kRunwayBreaks) || isKind(note, kHangarBreaks)) vcall<void, kStart>(ship, note);
-    else if (isKind(note, kRunwayIsMended) || isKind(note, kHangarIsMended)) vcall<void, kEnd>(ship, note);
+    if (isKind(note, kRunwayBreaks) || isKind(note, kHangarBreaks)) vcall<void, exe::slot::ship::startFromMessage>(ship, note);
+    else if (isKind(note, kRunwayIsMended) || isKind(note, kHangarIsMended)) vcall<void, exe::slot::ship::endFromMessage>(ship, note);
     else if (isKind(note, kPlaneNote)) {
         const float late = static_cast<float>(stepNumber() - note->step);
-        vcall<void, 0x50>(ship->deck.get(), static_cast<u32>(note->slot), thiscall<void*, 0x758CF0>(note, late));
-    } else return thiscall<bool, 0x6CD6C0>(&ship->airBase, note) || handleShipMessage(ship, note);
+        vcall<void, exe::slot::deck::planeArrived>(ship->deck.get(), static_cast<u32>(note->slot), exe::deck::planeOfNote(note, late));
+    } else return exe::airBase::handleMessage(&ship->airBase, note) || handleShipMessage(ship, note);
     return true;
 }
 
 // ---- the deck
+void destructLift(Lift* lift);                                               // below
 DeckTraffic* createDeck(Carrier* ship) {
     constexpr u32 kSize = 0xC0;
     void* const memory = game::allocate(kSize);
-    return memory ? thiscall<DeckTraffic*, 0x6CFAF0>(memory, ship) : nullptr;
+    return memory ? exe::deck::construct(memory, ship) : nullptr;
 }
 void destructDeck(DeckTraffic* deck) {
     if (CountedObject* const sound = deck->liftSound.get()) {
@@ -117,13 +117,13 @@ void destructDeck(DeckTraffic* deck) {
     }
     deck->liftSound.set(nullptr);
     endWatcher(&deck->lastLifted);
-    thiscall<void, 0x6FC2E0>(&deck->lift);
-    thiscall<void, 0x6CEB70>(deck);
+    destructLift(&deck->lift);
+    exe::deck::destructBase(deck);
 }
 u8* airBaseOfDeck(const DeckTraffic* deck) { return deck->ship ? &deck->ship->airBase : nullptr; }
 s32 isNearLift(const DeckTraffic* deck, const Unit* plane) {
     constexpr float kNear = 20.0f;                                           // metres
-    return thiscall<float, 0x6CFE90>(deck, plane) < kNear;
+    return exe::deck::distanceToLift(deck, plane) < kNear;
 }
 s32 mayTakeOff(const DeckTraffic* deck, const Unit* plane) {                 // nobody of the others is before it
     const Runway* const runway = deck->ship->runway.get();
@@ -138,7 +138,7 @@ s32 mayTakeOff(const DeckTraffic* deck, const Unit* plane) {                 // 
 }
 bool liftIsBlocked(const DeckTraffic* deck) {
     if (deck->lift.plane.target) return true;
-    const float room = global<float>(0xE08FC8), lift = reinterpret_cast<const CarrierClass*>(deck->ship->shipClass.get())->liftPlace.z;
+    const float room = exe::liftRoom(), lift = reinterpret_cast<const CarrierClass*>(deck->ship->shipClass.get())->liftPlace.z;
     return std::any_of(deck->planes.get(), deck->planes.get() + deck->planeCount, [=](const Ref<Unit>& plane) {
         const float z = plane->placeInParent.place.z;
         return z > lift - 2.0f * room && z < lift + room;
@@ -146,24 +146,23 @@ bool liftIsBlocked(const DeckTraffic* deck) {
 }
 
 // ---- the lift
-constexpr u32 kLiftTable = 0xCFB9F4, kLiftOwnerTable = 0xCFB9C8, kNoOwnerTable = 0xCF88F8, kWatcherTable = 0xCF89B4;
 Lift* constructLift(Lift* lift) {
-    lift->vtable = kLiftTable;
-    lift->ownerVtable = kLiftOwnerTable;
+    lift->vtable = exe::vtable::Lift;
+    lift->ownerVtable = exe::vtable::LiftOwner;
     lift->owner.address = game::addressOf(&lift->ownerVtable);
     lift->plane = {};
-    lift->plane.unknown00[0] = kWatcherTable;
+    lift->plane.unknown00[0] = exe::vtable::Watcher;
     reinterpret_cast<u8&>(lift->plane.unknown00[4]) = 1;
     lift->share = 1.0f;
     lift->sound.address = 0;
     return lift;
 }
 void destructLift(Lift* lift) {
-    lift->vtable = kLiftTable;
-    if (lift->owner && lift->owner.get() != &lift->ownerVtable) vcall<void, 0>(lift->owner.get(), 1);
+    lift->vtable = exe::vtable::Lift;
+    if (lift->owner && lift->owner.get() != &lift->ownerVtable) vcall<void, exe::slot::object::destruct>(lift->owner.get(), 1);
     lift->sound.set(nullptr);
     endWatcher(&lift->plane);
-    lift->ownerVtable = kNoOwnerTable;
+    lift->ownerVtable = exe::vtable::NoOwner;
 }
 void setUpLift(Lift* lift, const Vec3* place, float seconds, float depth, CountedObject* given) {  // the caller gave us the sound: it is ours to give back
     lift->place = *place;
@@ -209,8 +208,8 @@ x32::Rep rows[] = {
     {0x758230, "ship_mother_ship", "planesOfClass", GAME_MEMBER(planesOfClass)},
     {0x758630, "ship_mother_ship", "turnsTooMuch", GAME_MEMBER(turnsTooMuch)},
     {0x7586D0, "ship_mother_ship", "placeLift", GAME_MEMBER(placeLift)},
-    {0x758750, "ship_mother_ship", "startFailure", GAME_MEMBER(startFailure<0x8132C0>)},
-    {0x758890, "ship_mother_ship", "startFailureAtOnce", GAME_MEMBER(startFailure<0x827B90>)},
+    {0x758750, "ship_mother_ship", "startFailure", GAME_MEMBER(startFailure<failures::start>)},
+    {0x758890, "ship_mother_ship", "startFailureAtOnce", GAME_MEMBER(startFailure<exe::ship::startFailureAtOnce>)},
     {0x758A50, "ship_mother_ship", "failureIsMended", GAME_MEMBER(failureIsMended)},
     {0x7589D0, "ship_mother_ship", "getFailure", GAME_MEMBER(getFailure)},
     {0x758370, "ship_mother_ship", "mendAll", GAME_MEMBER(mendAll)},

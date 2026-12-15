@@ -54,3 +54,6 @@ recordings/
 dumps/
 *.cache
 *.tmp
+
+# tools found on this PC by tools/setup/setup.ps1 (paths of one PC)
+/tools/setup/found_tools.json

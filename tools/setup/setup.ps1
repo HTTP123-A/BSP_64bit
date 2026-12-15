@@ -1,6 +1,6 @@
 # setup.ps1 - one-click setup of a Windows 10/11 x64 PC for the Battlestations Pacific 64-bit port.
-#   -Mode Player    only what is needed to PLAY a built package (Direct3D 11 check; nothing else has to be installed)
-#   -Mode Builder   everything to BUILD from source (Visual Studio 2022 Build Tools + Windows SDK, Python 3.12 + capstone, Git), then offers to build
+#   -Mode Player    only what is needed to PLAY a built package (Direct3D 11 check; nothing else has to be installed), and game= in its boot.ini
+#   -Mode Builder   everything to BUILD from source (Visual Studio 2022 C++ tools + Windows SDK, Python 3.12+ + capstone, Git), then offers to build
 #                   (default when run inside the source repository)
 #   -CheckOnly      only check and report, change nothing
 #   -DryRun         print what would be downloaded and installed (commands, sizes, time), change nothing
@@ -10,16 +10,20 @@
 #                   (Steam libraries, retail) are searched, else it asks. Builder: not used, assets\ of the repository is checked
 #   -Target PATH    Player: the folder of the unpacked package (holds boot.ini and "Battlestations Pacific x64.exe"); without it the
 #                   current folder is used when it is a package, else it asks. Its boot.ini gets game=<game folder> (backup boot.ini.bak_<time>)
+#   -InstallRoot PATH  where missing tools go, e.g. D:\Tools (a full C: can go to D:); without it the script suggests one and asks.
+#                   'default' = each tool's own default folder. Recorded in tools\setup\found_tools.json
 #   -NoBuild        Builder: stop after the tools, do not offer to build.   -SkipBuild / -Jobs N: passed on to build_game.ps1
 # Double-click: tools\setup\setup.cmd. The list of tools, versions, sizes and sources is tools.json (the one list; docs must match it).
 # Safety: never uninstalls or downgrades, never changes antivirus or security settings, never writes into the game data, can be run again.
 # Admin rights are asked (UAC) only by the installers that need them. Log: %LOCALAPPDATA%\BSP64\setup_<time>.log
+# Test hook: BSP_SETUP_VSWHERE_JSON=<file> makes the Visual Studio check read that file instead of running vswhere (to try other layouts).
 # Plain ASCII on purpose: Windows PowerShell 5.1 reads scripts without BOM in the ANSI code page.
 [CmdletBinding()]
 param(
     [ValidateSet('', 'Player', 'Builder')][string]$Mode = '',
     [switch]$CheckOnly, [switch]$DryRun, [switch]$Yes, [switch]$IncludeOptional,
     [Alias('GameDir')][string]$GameData = '', [string]$Target = '',
+    [string]$InstallRoot = '',
     [switch]$NoBuild, [switch]$SkipBuild, [int]$Jobs = 0
 )
 $ErrorActionPreference = 'Stop'
@@ -30,25 +34,35 @@ $IsRepo = Test-Path (Join-Path $RepoRoot 'build.py')
 if (-not $Mode) { if ($IsRepo) { $Mode = 'Builder' } else { $Mode = 'Player' } }
 $Cfg = Get-Content (Join-Path $Here 'tools.json') -Raw | ConvertFrom-Json
 $Started = Get-Date
-$script:Py = $null; $script:GameDataPath = $null; $script:GameDataOk = $false; $script:PackageDir = $null; $script:Online = $false; $script:NativeExit = 0; $script:HasWinget = $false
+$script:Py = $null; $script:GameDataPath = $null; $script:GameDataOk = $false; $script:PackageDir = $null
+$script:Online = $false; $script:NativeExit = 0; $script:HasWinget = $false
+$script:Step = 0; $script:Steps = 0
+$script:TargetDrive = $null; $script:Found = [ordered]@{}; $script:VsPaths = @(); $script:Root = ''; $script:UseFound = @{}
 
-# ---------- output and log ----------
+# ---------- output, log, progress ----------
 $LogDir = Join-Path $env:LOCALAPPDATA 'BSP64'
 New-Item -ItemType Directory -Force $LogDir | Out-Null
 $LogFile = Join-Path $LogDir ('setup_' + $Started.ToString('yyyyMMdd_HHmmss') + '.log')
+$script:Colors = @{ PASS = 'Green'; WARN = 'Yellow'; FAIL = 'Red'; INFO = 'Gray' }
 function Out-Line([string]$t = '', [string]$c = '') {
     if ($c) { Write-Host $t -ForegroundColor $c } else { Write-Host $t }
     Add-Content -Path $LogFile -Value $t -Encoding UTF8
 }
 function Out-Step([string]$t) { Out-Line ''; Out-Line ('== ' + $t) 'Cyan' }
+function Start-Check([string]$what) {
+    $script:Step++
+    Out-Line ('  [{0}/{1}] checking {2} ...' -f $script:Step, $script:Steps, $what)
+    Write-Progress -Id 1 -Activity 'BSP64 setup: checking this PC' -Status $what -PercentComplete ([math]::Min(100, 100 * ($script:Step - 1) / [math]::Max(1, $script:Steps)))
+}
 $script:Results = New-Object System.Collections.ArrayList
 function Add-Result([string]$status, [string]$item, [string]$detail) {
     [void]$script:Results.Add([pscustomobject]@{ Status = $status; Item = $item; Detail = $detail })
+    Out-Line ('        {0,-5} {1}: {2}' -f $status, $item, $detail) $script:Colors[$status]
 }
 function Show-Results([string]$title) {
+    Write-Progress -Id 1 -Activity 'BSP64 setup' -Completed
     Out-Step $title
-    $colors = @{ PASS = 'Green'; WARN = 'Yellow'; FAIL = 'Red'; INFO = 'Gray' }
-    foreach ($r in $script:Results) { Out-Line ('  {0,-5} {1,-20} {2}' -f $r.Status, $r.Item, $r.Detail) $colors[$r.Status] }
+    foreach ($r in $script:Results) { Out-Line ('  {0,-5} {1,-20} {2}' -f $r.Status, $r.Item, $r.Detail) $script:Colors[$r.Status] }
 }
 function Ask([string]$q) {
     if ($Yes) { Out-Line ($q + ' [y/N] y (-Yes)'); return $true }
@@ -56,6 +70,7 @@ function Ask([string]$q) {
     Add-Content -Path $LogFile -Value ($q + ' -> ' + $a) -Encoding UTF8
     return ($a -match '^\s*(y|yes)\s*$')
 }
+function Format-Time([double]$sec) { return ('{0}:{1:00}' -f [int][math]::Floor($sec / 60), [int]($sec % 60)) }
 
 # ---------- helpers ----------
 function ConvertTo-Ver($s) {
@@ -71,6 +86,13 @@ function Invoke-Native([string]$exe, [string[]]$argv) {
     catch { $script:NativeExit = -1; return $null }
     finally { $ErrorActionPreference = $old }
 }
+function Join-Args([string[]]$a) {
+    # one command line from single arguments, quoted the way Windows programs split it again
+    return (($a | ForEach-Object {
+        if ($_ -notmatch '[\s"]' -and $_ -ne '') { $_ }
+        else { '"' + (($_ -replace '(\\*)"', '$1$1\"') -replace '(\\+)$', '$1$1') + '"' }
+    }) -join ' ')
+}
 function Update-SessionPath {
     $m = [Environment]::GetEnvironmentVariable('Path', 'Machine'); $u = [Environment]::GetEnvironmentVariable('Path', 'User')
     $env:Path = (@($m, $u) | Where-Object { $_ }) -join ';'
@@ -84,6 +106,26 @@ function Get-FreeGB([string]$path) {
     if (-not $root) { return $null }
     $d = New-Object IO.DriveInfo($root)
     return [pscustomobject]@{ Root = $root; FreeGB = [math]::Round($d.AvailableFreeSpace / 1GB, 1); Fs = $d.DriveFormat }
+}
+function Get-KitsRoot {
+    foreach ($k in 'HKLM:\SOFTWARE\Microsoft\Windows Kits\Installed Roots', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows Kits\Installed Roots') {
+        try { $v = (Get-ItemProperty $k -Name KitsRoot10 -ErrorAction Stop).KitsRoot10; if ($v) { return $v.TrimEnd('\') } } catch {}
+    }
+    return (Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10')
+}
+function Wait-Proc($proc, [string]$label) {
+    # waits for a started program; prints the elapsed time every 10 s (plain text, for consoles that hide Write-Progress)
+    $null = $proc.Handle   # keeps the exit code readable in PS 5.1
+    $sw = [Diagnostics.Stopwatch]::StartNew(); $next = 10
+    while (-not $proc.HasExited) {
+        Start-Sleep -Milliseconds 500
+        Write-Progress -Id 2 -Activity $label -Status ('running for ' + (Format-Time $sw.Elapsed.TotalSeconds))
+        if ($sw.Elapsed.TotalSeconds -ge $next) { Out-Line ('    ... {0}: running for {1}' -f $label, (Format-Time $sw.Elapsed.TotalSeconds)) 'Gray'; $next += 10 }
+    }
+    $proc.WaitForExit()
+    Write-Progress -Id 2 -Activity $label -Completed
+    Out-Line ('    {0}: finished after {1}, exit code {2}' -f $label, (Format-Time $sw.Elapsed.TotalSeconds), $proc.ExitCode) 'Gray'
+    return $proc.ExitCode
 }
 
 # ---------- Direct3D 11 feature level ----------
@@ -110,16 +152,21 @@ public static class BspD3D11Probe {
 }
 '@
     try {
-        if (-not ('BspD3D11Probe' -as [type])) { Add-Type -TypeDefinition $src -Language CSharp }
+        if (-not ('BspD3D11Probe' -as [type])) { Out-Line '        (compiling a small probe, a few seconds)' 'Gray'; Add-Type -TypeDefinition $src -Language CSharp }
         $fl = [BspD3D11Probe]::Level()
         if ($fl -lt 0) { return [pscustomobject]@{ Ok = $false; Text = ('no hardware Direct3D 11 device (0x{0:X8})' -f $fl) } }
         return [pscustomobject]@{ Ok = ($fl -ge 0xb000); Text = ('{0}_{1}' -f ($fl -shr 12), (($fl -shr 8) -band 0xF)) }
     } catch {
-        # fallback: dxdiag text report
+        Out-Line '        (probe not possible, asking dxdiag instead: up to 2 minutes)' 'Gray'
         $f = Join-Path $env:TEMP ('bsp64_dxdiag_' + [guid]::NewGuid().ToString('N') + '.txt')
         try {
             $p = Start-Process dxdiag -ArgumentList '/whql:off', '/t', $f -PassThru -WindowStyle Hidden
-            if (-not $p.WaitForExit(120000)) { try { $p.Kill() } catch {} }
+            $sw = [Diagnostics.Stopwatch]::StartNew(); $next = 10
+            while (-not $p.HasExited -and $sw.Elapsed.TotalSeconds -lt 120) {
+                Start-Sleep -Milliseconds 500
+                if ($sw.Elapsed.TotalSeconds -ge $next) { Out-Line ('        ... dxdiag running for ' + (Format-Time $sw.Elapsed.TotalSeconds)) 'Gray'; $next += 10 }
+            }
+            if (-not $p.HasExited) { try { $p.Kill() } catch {} }
             $line = Select-String -Path $f -Pattern 'Feature Levels:\s*(.+)$' | Select-Object -First 1
             if ($line) {
                 $best = $line.Matches[0].Groups[1].Value.Split(',')[0].Trim()
@@ -130,8 +177,9 @@ public static class BspD3D11Probe {
     }
 }
 
-# ---------- 1. machine checks ----------
+# ---------- 1. machine checks (10 steps) ----------
 function Test-Machine {
+    Start-Check 'Windows version'
     $os = Get-CimInstance Win32_OperatingSystem
     $build = [int]$os.BuildNumber
     $bits = '32-bit'; if ([Environment]::Is64BitOperatingSystem) { $bits = '64-bit' }
@@ -140,11 +188,14 @@ function Test-Machine {
     elseif ($build -lt 19041) { Add-Result WARN 'Windows' ($osText + ' - older than Windows 10 2004, not tested') }
     else { Add-Result PASS 'Windows' $osText }
 
+    Start-Check 'PowerShell'
     $psv = $PSVersionTable.PSVersion
     if ($psv -ge [version]'5.1') { Add-Result PASS 'PowerShell' ("$psv " + $PSVersionTable.PSEdition) } else { Add-Result FAIL 'PowerShell' "$psv - 5.1 or newer needed" }
 
+    Start-Check 'admin rights'
     if (Test-Admin) { Add-Result INFO 'Admin rights' 'yes' } else { Add-Result INFO 'Admin rights' 'no - installers that need them will ask (UAC)' }
 
+    Start-Check 'memory'
     $ram = [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB, 1)
     if ($Mode -eq 'Builder') {
         if ($ram -ge 15) { Add-Result PASS 'RAM' "$ram GB" } elseif ($ram -ge 7) { Add-Result WARN 'RAM' "$ram GB - set ""jobs"": 2 in local.json" } else { Add-Result FAIL 'RAM' "$ram GB - 8 GB or more needed to build" }
@@ -152,12 +203,14 @@ function Test-Machine {
         if ($ram -ge 7) { Add-Result PASS 'RAM' "$ram GB" } elseif ($ram -ge 4) { Add-Result WARN 'RAM' "$ram GB - 8 GB recommended" } else { Add-Result FAIL 'RAM' "$ram GB - too little" }
     }
 
+    Start-Check 'CPU'
     $cpu = @(Get-CimInstance Win32_Processor)
     $cores = ($cpu | Measure-Object NumberOfCores -Sum).Sum; $threads = ($cpu | Measure-Object NumberOfLogicalProcessors -Sum).Sum
     $cpuText = '{0} cores / {1} threads ({2})' -f $cores, $threads, ($cpu[0].Name -replace '\s+', ' ').Trim()
     $minCores = 2; if ($Mode -eq 'Builder') { $minCores = 4 }
     if ($cores -ge $minCores) { Add-Result PASS 'CPU' $cpuText } else { Add-Result WARN 'CPU' ($cpuText + ' - slow') }
 
+    Start-Check 'graphics cards and drivers'
     $all = @(Get-CimInstance Win32_VideoController)
     $gpus = @($all | Where-Object { $_.Name -and $_.Name -notmatch 'Remote|Basic Display|Virtual|Parsec|Indirect' })
     if (-not $gpus) { $gpus = $all }
@@ -167,9 +220,14 @@ function Test-Machine {
         $t = '{0}, driver {1} ({2})' -f $g.Name, $g.DriverVersion, $dt
         if ($null -ne $age -and $age -gt 3 * 365) { Add-Result WARN 'GPU / driver' ($t + ' - driver older than 3 years, update it') } else { Add-Result PASS 'GPU / driver' $t }
     }
-    $d3d = Get-D3D11Level
-    if ($d3d.Ok) { Add-Result PASS 'Direct3D 11' ('feature level ' + $d3d.Text) } else { Add-Result FAIL 'Direct3D 11' ($d3d.Text + ' - 11_0 needed; update the graphics driver') }
 
+    Start-Check 'Direct3D 11 (creates a device on the graphics card)'
+    $sw = [Diagnostics.Stopwatch]::StartNew()
+    $d3d = Get-D3D11Level
+    $el = ' ({0:N1} s)' -f $sw.Elapsed.TotalSeconds
+    if ($d3d.Ok) { Add-Result PASS 'Direct3D 11' ('feature level ' + $d3d.Text + $el) } else { Add-Result FAIL 'Direct3D 11' ($d3d.Text + ' - 11_0 needed; update the graphics driver') }
+
+    Start-Check 'internet (up to 8 s)'
     try {
         [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
         $rq = [Net.WebRequest]::Create('https://aka.ms/'); $rq.Method = 'HEAD'; $rq.Timeout = 8000; $rq.AllowAutoRedirect = $false
@@ -179,65 +237,111 @@ function Test-Machine {
     } catch {}
     if ($script:Online) { Add-Result PASS 'Internet' 'reachable' } else { Add-Result WARN 'Internet' 'not reachable - needed only to download missing tools' }
 
+    Start-Check 'long paths'
     $lp = $null; try { $lp = (Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem' -Name LongPathsEnabled -ErrorAction Stop).LongPathsEnabled } catch {}
     if ($lp -eq 1) { Add-Result PASS 'Long paths' 'enabled' }
     else { Add-Result WARN 'Long paths' 'off - keep the folders short (e.g. C:\BSP\BSP_Source); this script does not change it' }
 
+    Start-Check 'antivirus (advice only)'
     if ($Mode -eq 'Builder') { Add-Result INFO 'Antivirus (advice)' 'a build writes very many files; you may add an exclusion for <repository>\out yourself. Not changed here.' }
     else { Add-Result INFO 'Antivirus (advice)' 'if bin\boot.exe is blocked, allow it in your antivirus. Not changed here.' }
 }
 
-# ---------- disk ----------
-function Test-Disk([double]$needSystemExtra) {
+# ---------- disk (1 step) ----------
+function Add-DiskResult([string]$item, [double]$free, [double]$need, [string]$text, [string]$failNote) {
+    # FAIL below the need, WARN when the margin is under 20 %
+    if ($free -lt $need) { Add-Result FAIL $item ($text + $failNote) }
+    elseif ($free -lt $need * 1.2) { Add-Result WARN $item ('{0} - only {1:N1} GB to spare (under 20 %); free some space' -f $text, ($free - $need)) }
+    else { Add-Result PASS $item $text }
+}
+function Test-Disk {
+    Start-Check 'free disk space'
     $need = [double]$Cfg.disk_gb.$Mode.target
     $where = $RepoRoot
-    if ($Mode -eq 'Player') { if ($Target) { $where = $Target } else { $where = $Here } }
+    if ($Mode -eq 'Player') { if ($script:PackageDir) { $where = $script:PackageDir } elseif ($Target) { $where = $Target } else { $where = $Here } }
     $d = Get-FreeGB $where
     if (-not $d) { Add-Result WARN 'Disk' "cannot read the drive of $where"; return }
-    $txt = '{0} {1} GB free, about {2} GB needed' -f $d.Root, $d.FreeGB, $need
-    if ($d.FreeGB -lt $need) { Add-Result FAIL 'Disk (target)' ($txt + ' - ' + $Cfg.disk_gb.$Mode.note) } else { Add-Result PASS 'Disk (target)' $txt }
+    $script:TargetDrive = $d.Root
+    Add-DiskResult 'Disk (target)' $d.FreeGB $need ('{0} {1} GB free, about {2} GB needed' -f $d.Root, $d.FreeGB, $need) (' - ' + $Cfg.disk_gb.$Mode.note)
     if ($Mode -eq 'Builder' -and $d.Fs -and $d.Fs -ne 'NTFS') { Add-Result FAIL 'File system' "$($d.Root) is $($d.Fs); NTFS is needed (hard links)" }
-    if ($needSystemExtra -gt 0) {
-        $s = Get-FreeGB $env:SystemDrive
-        $want = $needSystemExtra
-        $t = '{0} {1} GB free, about {2} GB more for Visual Studio Build Tools' -f $s.Root, $s.FreeGB, $needSystemExtra
-        if ($s.Root -eq $d.Root) { $want += $need; $t += ' (same drive: about ' + $want + ' GB in total)' }
-        if ($s.FreeGB -lt $want) { Add-Result FAIL 'Disk (system)' $t } else { Add-Result PASS 'Disk (system)' $t }
-    }
+}
+function Get-FixedDrives {
+    return @([IO.DriveInfo]::GetDrives() | Where-Object { $_.DriveType -eq 'Fixed' -and $_.IsReady } | ForEach-Object { [pscustomobject]@{ Root = $_.RootDirectory.FullName; FreeGB = [math]::Round($_.AvailableFreeSpace / 1GB, 1) } })
 }
 
-# ---------- game data (only read) ----------
-function Test-GameData {
-    $gd = $Cfg.game_data.$Mode
-    if ($Mode -eq 'Builder') {
-        if ($RepoRoot -match '[^\x20-\x7E]') { Add-Result FAIL 'Repository path' "$RepoRoot has accented characters; move it to a plain path such as C:\BSP\BSP_Source" }
-        else { Add-Result PASS 'Repository path' $RepoRoot }
-        $a = Join-Path $RepoRoot 'assets'
-        $miss = @()
-        foreach ($f in $gd.files) { if (-not (Test-Path -LiteralPath (Join-Path $a $f) -PathType Leaf)) { $miss += "assets\$f" } }
-        foreach ($f in $gd.dirs) { if (-not (Test-Path -LiteralPath (Join-Path $a $f) -PathType Container)) { $miss += "assets\$f\" } }
-        if ($miss) { Add-Result FAIL 'Game data (assets\)' ('missing: ' + ($miss -join ', ') + ' - copy assets\ from a PC that has the game (not in git)'); return }
-        $rows = 0; $lost = 0; $first = ''
-        foreach ($l in [IO.File]::ReadLines((Join-Path $a 'layout.tsv'))) {
-            if (-not $l -or $l[0] -eq '#') { continue }
-            $rows++; $p = $l.Split("`t")[0]
-            if (-not [IO.File]::Exists((Join-Path $a $p))) { $lost++; if (-not $first) { $first = $p } }
-        }
-        if ($lost) { Add-Result FAIL 'Game data (assets\)' ("{0} of {1} files missing, e.g. assets\{2} - copy assets\ again (robocopy /E copies only what is missing)" -f $lost, $rows, $first) }
-        else { Add-Result PASS 'Game data (assets\)' ("all {0} files of layout.tsv present (only read)" -f $rows) }
-        return
+# ---------- repository and game data (only read) ----------
+function Test-Repo {
+    Start-Check 'repository path'
+    if ($RepoRoot -match '[^\x20-\x7E]') { Add-Result FAIL 'Repository path' "$RepoRoot has accented characters; move it to a plain path such as C:\BSP\BSP_Source" }
+    else { Add-Result PASS 'Repository path' $RepoRoot }
+    Start-Check 'repository files (complete clone?)'
+    $key = @('build.py', 'assets\layout.tsv', 'tools\build\toolchain.py', 'tools\lifter\gen_all.py', 'src\start\start.cpp', 'src\start\boot.ini')
+    $gone = @($key | Where-Object { -not (Test-Path -LiteralPath (Join-Path $RepoRoot $_)) })
+    $deleted = @()
+    if ((Test-Path (Join-Path $RepoRoot '.git')) -and (Get-Command git -ErrorAction SilentlyContinue)) {
+        $deleted = @(Invoke-Native 'git' @('-C', $RepoRoot, 'ls-files', '--deleted') | Where-Object { $_ })
     }
+    if ($gone -or $deleted) {
+        $ex = @($gone + $deleted | Select-Object -First 3) -join ', '
+        Add-Result FAIL 'Repository files' ('{0} file(s) of the repository are missing (e.g. {1}): the clone is incomplete or files were deleted - clone again or run git checkout -- .' -f ([math]::Max($gone.Count, $deleted.Count)), $ex)
+    } else { Add-Result PASS 'Repository files' 'all tracked files present' }
+}
+function Test-Assets {
+    Start-Check 'game data in assets\ (reads the whole list, about 44,000 files)'
+    $gd = $Cfg.game_data.Builder
+    $a = Join-Path $RepoRoot 'assets'
+    $lt = Join-Path $a 'layout.tsv'
+    if (-not (Test-Path -LiteralPath $lt)) { Add-Result FAIL 'Game data (assets\)' 'assets\layout.tsv is missing: it is in git, so the clone is incomplete'; return }
+    $groups = @($gd.groups | ForEach-Object { [pscustomobject]@{ G = $_; Re = (New-Object regex($_.match, 'IgnoreCase')); Total = 0; Lost = 0; Ex = @() } })
+    $lines = [IO.File]::ReadAllLines($lt)
+    $n = $lines.Count; $i = 0; $sw = [Diagnostics.Stopwatch]::StartNew(); $nextText = 3
+    foreach ($l in $lines) {
+        $i++
+        if (($i % 500) -eq 0) {
+            $pc = [int](100 * $i / $n)
+            Write-Progress -Id 2 -Activity 'Checking assets\' -Status ('{0} of {1} lines' -f $i, $n) -PercentComplete $pc
+            if ($sw.Elapsed.TotalSeconds -ge $nextText) { Out-Line ('        ... {0} of {1} lines ({2} %)' -f $i, $n, $pc) 'Gray'; $nextText += 3 }
+        }
+        if (-not $l -or $l[0] -eq '#') { continue }
+        $p = $l.Split("`t")[0]
+        $grp = $null; foreach ($g in $groups) { if ($g.Re.IsMatch($p)) { $grp = $g; break } }
+        $grp.Total++
+        if (-not [IO.File]::Exists((Join-Path $a $p))) { $grp.Lost++; if ($grp.Ex.Count -lt 2) { $grp.Ex += "assets\$p" } }
+    }
+    Write-Progress -Id 2 -Activity 'Checking assets\' -Completed
+    $all = ($groups | Measure-Object Total -Sum).Sum; $lost = ($groups | Measure-Object Lost -Sum).Sum
+    Out-Line ('        {0:N0} files listed, {1:N0} missing ({2:N1} s). Per group:' -f $all, $lost, $sw.Elapsed.TotalSeconds)
+    foreach ($g in $groups) {
+        if ($g.Total -eq 0) { continue }
+        $c = 'Green'; if ($g.Lost) { $c = $script:Colors[$g.G.if_missing] }
+        Out-Line ('          {0,-44} {1,6:N0} of {2,6:N0} present   [{3}]' -f $g.G.name, ($g.Total - $g.Lost), $g.Total, $g.G.origin) $c
+    }
+    $re = $gd.ref_exe; $rp = Join-Path $a $re.path
+    if (-not (Test-Path -LiteralPath $rp)) { Add-Result FAIL 'assets: game program' ("assets\$($re.path) is missing - $($re.note); copy it from a PC that has it") }
+    else {
+        $h = (Get-FileHash -LiteralPath $rp -Algorithm MD5).Hash
+        if ($h -ne $re.md5) { Add-Result FAIL 'assets: game program' ("assets\$($re.path) has MD5 $h, expected $($re.md5) - $($re.note)") } else { Add-Result PASS 'assets: game program' "assets\$($re.path) (MD5 as expected)" }
+    }
+    if (-not $lost) { Add-Result PASS 'Game data (assets\)' ('all {0:N0} files of layout.tsv present (only read)' -f $all); return }
+    foreach ($g in $groups) {
+        if (-not $g.Lost) { continue }
+        Add-Result $g.G.if_missing ('assets: ' + $g.G.id) ('{0:N0} of {1:N0} missing, e.g. {2} - {3}' -f $g.Lost, $g.Total, ($g.Ex -join ', '), $g.G.note)
+    }
+}
+function Test-GameData {
     # Player: the installed original game folder
+    Start-Check 'game folder (only read)'
+    $gd = $Cfg.game_data.Player
     $path = $GameData
     if (-not $path) {
         foreach ($p in (Get-GameCandidates $gd)) {
-            if (@($gd.dirs | Where-Object { -not (Test-Path -LiteralPath (Join-Path $p $_) -PathType Container) }).Count -eq 0) { $path = $p; Out-Line "  game folder found: $p"; break }
+            if (@($gd.dirs | Where-Object { -not (Test-Path -LiteralPath (Join-Path $p $_) -PathType Container) }).Count -eq 0) { $path = $p; Out-Line "        game folder found: $p"; break }
         }
     }
     if (-not $path -and -not $Yes) {
         try { $path = ([string](Read-Host 'Folder of the installed game (the one with movies, sound, models); Enter to skip')).Trim('"', ' ') } catch { $path = '' }
     }
-    if (-not $path) { Add-Result WARN 'Game data' 'not given (-GameData PATH). You need your own copy of the game; no game file is shipped.'; return }
+    if (-not $path) { Add-Result WARN 'Game data' 'not given (-GameDir PATH). You need your own copy of the game; no game file is shipped.'; return }
     $script:GameDataPath = $path.TrimEnd('\')
     $miss = @($gd.dirs | Where-Object { -not (Test-Path -LiteralPath (Join-Path $path $_) -PathType Container) })
     if ($miss) { Add-Result FAIL 'Game data' ("$path is missing: " + ($miss -join ', ')) }
@@ -262,18 +366,18 @@ function Get-GameCandidates($gd) {
     return @($c | Select-Object -Unique)
 }
 
-# ---------- Player: game= in the package's boot.ini ----------
+# ---------- Player: game= in the package's boot.ini (1 step) ----------
 function Find-Package {
     $cands = @()
     if ($Target) { $cands += $Target } else { $cands += (Get-Location).Path }
     foreach ($d in $cands) {
         if ((Test-Path -LiteralPath (Join-Path $d 'boot.ini') -PathType Leaf) -and ((Test-Path -LiteralPath (Join-Path $d 'Battlestations Pacific x64.exe')) -or (Test-Path -LiteralPath (Join-Path $d 'bin\boot.exe')))) { return (Resolve-Path -LiteralPath $d).Path.TrimEnd('\') }
     }
-    if ($Target) { Out-Line "  $Target is not a package folder (no boot.ini next to ""Battlestations Pacific x64.exe"")" 'Yellow'; return $null }
+    if ($Target) { Out-Line "        $Target is not a package folder (no boot.ini next to ""Battlestations Pacific x64.exe"")" 'Yellow'; return $null }
     if ($Yes) { return $null }
     try { $d = ([string](Read-Host 'Folder of the unpacked BSP64 package (with boot.ini); Enter to skip')).Trim('"', ' ') } catch { $d = '' }
     if ($d -and (Test-Path -LiteralPath (Join-Path $d 'boot.ini') -PathType Leaf)) { return (Resolve-Path -LiteralPath $d).Path.TrimEnd('\') }
-    if ($d) { Out-Line "  $d has no boot.ini" 'Yellow' }
+    if ($d) { Out-Line "        $d has no boot.ini" 'Yellow' }
     return $null
 }
 function Read-TextKeep([string]$file) {
@@ -286,6 +390,7 @@ function Read-TextKeep([string]$file) {
     return [pscustomobject]@{ Text = $t; Enc = $enc; Nl = $nl }
 }
 function Set-BootIni([bool]$write) {
+    Start-Check 'package boot.ini (game=)'
     $pkg = Find-Package
     if (-not $pkg) { Add-Result WARN 'boot.ini game=' 'no package folder given (-Target PATH): set game= in its boot.ini by hand'; return }
     $script:PackageDir = $pkg
@@ -294,12 +399,12 @@ function Set-BootIni([bool]$write) {
     $m = [regex]::Match($f.Text, '(?m)^[ \t]*game[ \t]*=([^\r\n]*)')
     $before = ''; if ($m.Success) { $before = $m.Groups[1].Value.Trim() }
     $shown = $before; if (-not $shown) { $shown = '(empty)' }
-    Out-Line "  package: $pkg"
-    Out-Line "  boot.ini game= now:   $shown"
+    Out-Line "        package: $pkg"
+    Out-Line "        boot.ini game= now:   $shown"
     if (-not $script:GameDataOk) { Add-Result WARN 'boot.ini game=' "left as it is ($shown): no valid game folder (-GameDir PATH)"; return }
     $want = $script:GameDataPath
-    if ($before.TrimEnd('\') -eq $want) { Out-Line "  boot.ini game= after: $want (already set, nothing written)" 'Green'; Add-Result PASS 'boot.ini game=' "$want (already set)"; return }
-    Out-Line "  boot.ini game= after: $want" 'Yellow'
+    if ($before.TrimEnd('\') -eq $want) { Out-Line "        boot.ini game= after: $want (already set, nothing written)" 'Green'; Add-Result PASS 'boot.ini game=' "$want (already set)"; return }
+    Out-Line "        boot.ini game= after: $want" 'Yellow'
     if (-not $write) { Add-Result INFO 'boot.ini game=' "would set game=$want (was $shown); a backup boot.ini.bak_<time> would be made"; return }
     if (-not (Ask "Write game=$want into $($ini)?")) { Add-Result WARN 'boot.ini game=' "not changed ($shown)"; return }
     $line = 'game=' + $want
@@ -309,25 +414,126 @@ function Set-BootIni([bool]$write) {
     Copy-Item -LiteralPath $ini -Destination $bak
     $bytes = $f.Enc.GetPreamble() + $f.Enc.GetBytes($new)
     [IO.File]::WriteAllBytes($ini, [byte[]]$bytes)
-    Out-Line "  written; backup: $bak" 'Green'
+    Out-Line "        written; backup: $bak" 'Green'
     Add-Result PASS 'boot.ini game=' "$want (was $shown; backup $(Split-Path $bak -Leaf))"
 }
 
 # ---------- tool states ----------
 $script:VsWhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
 $script:VsSetup = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\setup.exe'
-function Find-Python {
-    foreach ($c in @(@('py', '-3'), @('python'))) {
-        $exe = $c[0]; $pre = @($c | Select-Object -Skip 1)
-        $cmd = Get-Command $exe -ErrorAction SilentlyContinue | Select-Object -First 1
-        if (-not $cmd -or $cmd.Source -match '\\WindowsApps\\') { continue }   # the Microsoft Store stub is not Python
-        $o = Invoke-Native $exe ($pre + @('-c', 'import sys,struct;print(''%d.%d.%d %d'' % (sys.version_info[:3] + (struct.calcsize(''P'')*8,)))'))
-        if ($o -and ("$o" -match '^(\d+\.\d+\.\d+) (\d+)')) { return [pscustomobject]@{ Exe = $exe; Pre = $pre; Version = [version]$Matches[1]; Bits = [int]$Matches[2] } }
+function Expand-Glob([string]$g) {
+    # {drive} = every fixed drive, {VS} = every Visual Studio 2022 found, {InstallRoot}, {LOCALAPPDATA}, {USERPROFILE}
+    $out = @()
+    if ($g -match '\{InstallRoot\}' -and -not $script:Root) { return $out }
+    $g = $g.Replace('{InstallRoot}', $script:Root).Replace('{LOCALAPPDATA}', $env:LOCALAPPDATA).Replace('{USERPROFILE}', $env:USERPROFILE)
+    $bases = @($g)
+    if ($g -match '\{drive\}') { $bases = @(Get-FixedDrives | ForEach-Object { $g.Replace('{drive}\', $_.Root).Replace('{drive}', $_.Root.TrimEnd('\')) }) }
+    if ($g -match '\{VS\}') { $bases = @($script:VsPaths | ForEach-Object { $g.Replace('{VS}', $_) }) }
+    foreach ($b in $bases) { $out += @(Resolve-Path -Path $b -ErrorAction SilentlyContinue | ForEach-Object { $_.ProviderPath }) }
+    return $out
+}
+function Find-ToolCandidates($t) {
+    # PATH, py launcher, registry (PEP 514, uninstall entries, own keys), App Paths, then a bounded folder search; 20 s at most
+    # (winget list is not asked: it reads the same uninstall entries and is slow)
+    $se = $t.search; $c = New-Object System.Collections.ArrayList; $seen = @{}
+    $add = { param($path, $how) if ($path -and -not $seen.ContainsKey($path.ToLower()) -and (Test-Path -LiteralPath $path -PathType Leaf)) { $seen[$path.ToLower()] = 1; [void]$c.Add([pscustomobject]@{ Path = $path; How = $how }) } }
+    $sw = [Diagnostics.Stopwatch]::StartNew()
+    foreach ($n in $se.names) { foreach ($cmd in @(Get-Command $n -CommandType Application -All -ErrorAction SilentlyContinue)) { & $add $cmd.Source 'PATH' } }
+    if ((Get-Prop $se 'py_launcher') -and (Get-Command py -ErrorAction SilentlyContinue)) {
+        foreach ($l in @(Invoke-Native 'py' @('-0p'))) { if ("$l" -match '([A-Za-z]:\\.+\.exe)\s*$') { & $add $Matches[1].Trim() 'py launcher' } }
     }
-    return $null
+    $hives = @('HKLM:\SOFTWARE', 'HKLM:\SOFTWARE\WOW6432Node', 'HKCU:\SOFTWARE')
+    if (Get-Prop $se 'pep514') {
+        foreach ($h in $hives) {
+            foreach ($k in @(Get-Item "$h\Python\*\*\InstallPath" -ErrorAction SilentlyContinue)) {
+                $ip = Get-ItemProperty $k.PSPath -ErrorAction SilentlyContinue
+                $exe = $null; if ($ip -and $ip.PSObject.Properties['ExecutablePath']) { $exe = $ip.ExecutablePath }
+                if (-not $exe -and $ip -and $ip.PSObject.Properties['(default)']) { $exe = Join-Path $ip.'(default)' 'python.exe' }
+                & $add $exe 'registry (PEP 514)'
+            }
+        }
+    }
+    if (Get-Prop $se 'uninstall') {
+        foreach ($h in $hives) {
+            foreach ($k in @(Get-ChildItem "$h\Microsoft\Windows\CurrentVersion\Uninstall" -ErrorAction SilentlyContinue)) {
+                $v = Get-ItemProperty $k.PSPath -ErrorAction SilentlyContinue
+                if (-not $v -or -not $v.PSObject.Properties['DisplayName'] -or $v.DisplayName -notmatch $se.uninstall) { continue }
+                if (-not $v.PSObject.Properties['InstallLocation'] -or -not $v.InstallLocation) { continue }
+                foreach ($n in $se.names) { & $add (Join-Path $v.InstallLocation $n) 'registry (installed programs)'; & $add (Join-Path $v.InstallLocation ('cmd\' + $n)) 'registry (installed programs)' }
+            }
+        }
+    }
+    foreach ($rv in @(Get-Prop $se 'registry_values')) {
+        if (-not $rv) { continue }
+        foreach ($h in $hives) { try { $x = (Get-ItemProperty ($h + '\' + $rv.key.Substring(9)) -Name $rv.value -ErrorAction Stop).($rv.value); & $add (Join-Path $x $rv.exe) 'registry' } catch {} }
+    }
+    foreach ($ap in @(Get-Prop $se 'app_paths')) {
+        if (-not $ap) { continue }
+        foreach ($h in 'HKLM:\SOFTWARE', 'HKCU:\SOFTWARE') { try { $x = (Get-ItemProperty "$h\Microsoft\Windows\CurrentVersion\App Paths\$ap" -ErrorAction Stop).'(default)'; & $add $x.Trim('"') 'App Paths' } catch {} }
+    }
+    $nf = 0
+    foreach ($g in $se.globs) {
+        if ($sw.Elapsed.TotalSeconds -gt 20) { Out-Line '        (folder search stopped after 20 s)' 'Yellow'; break }
+        foreach ($f in (Expand-Glob $g)) { & $add $f 'folder search' }
+        $nf++
+    }
+    Out-Line ('        searched PATH, registry, App Paths and {0} folder patterns on {1} in {2:N1} s: {3} candidate(s)' -f $nf, ((Get-FixedDrives | ForEach-Object { $_.Root.TrimEnd('\') }) -join ' '), $sw.Elapsed.TotalSeconds, $c.Count) 'Gray'
+    return @($c)
+}
+function Test-OnPath([string]$exe) {
+    $dir = (Split-Path $exe).TrimEnd('\')
+    return @(($env:Path -split ';') | Where-Object { $_ -and $_.TrimEnd('\') -ieq $dir }).Count -gt 0
+}
+function Select-Python($t) {
+    $best = $null
+    foreach ($c in (Find-ToolCandidates $t)) {
+        if ($c.Path -match '\\WindowsApps\\python3?\.exe$') { $o = Invoke-Native $c.Path @('-c', 'print(1)'); if ("$o" -ne '1') { continue } }   # the Store stub is not Python
+        $o = Invoke-Native $c.Path @('-c', 'import sys,struct;print(''%d.%d.%d %d'' % (sys.version_info[:3] + (struct.calcsize(''P'')*8,)))')
+        if (-not ($o -and ("$o" -match '^(\d+\.\d+\.\d+) (\d+)'))) { continue }
+        $v = [version]$Matches[1]; $bits = [int]$Matches[2]
+        Out-Line ('          {0} {1}-bit  {2}  (found via {3})' -f $v, $bits, $c.Path, $c.How) 'Gray'
+        if ($bits -ne 64 -or $v -lt (ConvertTo-Ver $t.check.min_version) -or $v -ge (ConvertTo-Ver $t.check.max_version)) { continue }
+        if (-not $best -or $v -gt $best.Version) { $best = [pscustomobject]@{ Exe = $c.Path; Pre = @(); Version = $v; Bits = $bits; How = $c.How } }
+    }
+    return $best
+}
+function Select-Command($t) {
+    $best = $null
+    foreach ($c in (Find-ToolCandidates $t)) {
+        $o = (Invoke-Native $c.Path @($t.check.args)) -join ' '
+        $m = [regex]::Match($o, $t.check.regex); if (-not $m.Success) { continue }
+        $v = ConvertTo-Ver $m.Groups[1].Value
+        Out-Line ('          {0}  {1}  (found via {2})' -f $v, $c.Path, $c.How) 'Gray'
+        if ($v -lt (ConvertTo-Ver $t.check.min_version)) { continue }
+        $onPath = Test-OnPath $c.Path
+        if (-not $best -or ($onPath -and -not $best.OnPath) -or ($onPath -eq $best.OnPath -and $v -gt $best.Version)) { $best = [pscustomobject]@{ Path = $c.Path; Version = $v; How = $c.How; OnPath = $onPath } }
+    }
+    return $best
+}
+function Get-VsInstances {
+    if ($env:BSP_SETUP_VSWHERE_JSON) { return @(Get-Content $env:BSP_SETUP_VSWHERE_JSON -Raw | ConvertFrom-Json) }
+    if (-not (Test-Path $script:VsWhere)) { return @() }
+    $json = (Invoke-Native $script:VsWhere @('-products', '*', '-version', '[17.0,18.0)', '-format', 'json', '-include', 'packages', '-utf8')) -join "`n"
+    if (-not $json) { return @() }
+    return @($json | ConvertFrom-Json)
+}
+function Get-VsMissing($inst, $t) {
+    $ids = @($inst.packages | ForEach-Object { $_.id })
+    $miss = @()
+    foreach ($c in $t.components) {
+        $have = $ids -contains $c
+        if (-not $have -and $c -match 'Windows11SDK\.(\d+)$') {   # a newer Windows 11 SDK is fine too, also one installed outside this Visual Studio
+            $want = [int]$Matches[1]
+            $have = @($ids | Where-Object { $_ -match 'Windows11SDK\.(\d+)$' -and [int]$Matches[1] -ge $want }).Count -gt 0
+            if (-not $have) { $have = @(Get-ChildItem (Join-Path (Get-KitsRoot) 'bin\10.*\x64\fxc.exe') -ErrorAction SilentlyContinue | Where-Object { (ConvertTo-Ver $_.Directory.Parent.Name) -ge (ConvertTo-Ver $t.check.sdk_min) }).Count -gt 0 }
+        }
+        if (-not $have) { $miss += $c }
+    }
+    if (-not (Test-Path -LiteralPath (Join-Path $inst.installationPath 'VC\Auxiliary\Build\vcvars32.bat')) -and -not ($miss -contains 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64')) { $miss += 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64' }
+    return , $miss
 }
 function Get-ToolState($t) {
-    $s = [pscustomobject]@{ Ok = $false; Detail = ''; Missing = @(); Partial = $false; Blocked = $false }
+    $s = [pscustomobject]@{ Ok = $false; Detail = ''; Missing = @(); Partial = $false; Instance = $null }
     switch ($t.check.type) {
         'vcredist' {
             foreach ($k in 'HKLM:\SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x64', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\VisualStudio\14.0\VC\Runtimes\x64') {
@@ -336,42 +542,37 @@ function Get-ToolState($t) {
             if (-not $s.Detail) { $s.Detail = 'not installed' } elseif (-not $s.Ok) { $s.Detail += ' (older than ' + $t.check.min_version + ')' }
         }
         'vs_buildtools' {
-            if (-not (Test-Path $script:VsWhere)) { $s.Detail = 'Visual Studio Installer not found'; $s.Missing = @($t.components); break }
-            $json = (Invoke-Native $script:VsWhere @('-products', '*', '-all', '-format', 'json', '-include', 'packages', '-utf8')) -join "`n"
-            $inst = @(); if ($json) { $inst = @($json | ConvertFrom-Json) }
-            $bt = $inst | Where-Object { $_.installationPath -and ($_.installationPath.TrimEnd('\') -eq $t.install_path) } | Select-Object -First 1
-            if (-not $bt) {
-                $other = ($inst | ForEach-Object { $_.displayName }) -join ', '
-                $s.Detail = 'not in ' + $t.install_path; if ($other) { $s.Detail += " (found: $other - not used by the build)" }
-                $s.Missing = @($t.components); break
+            # any Visual Studio 2022 (Build Tools, Community, Professional, Enterprise) in any folder; the one that misses least is used
+            $best = $null; $bestMiss = $null
+            $script:VsPaths = @()
+            foreach ($inst in (Get-VsInstances)) {
+                if (-not $inst.installationPath) { continue }
+                $script:VsPaths += $inst.installationPath.TrimEnd('\')
+                $v = ConvertTo-Ver $inst.installationVersion
+                if ($v -lt (ConvertTo-Ver $t.check.min_version) -or $v -ge (ConvertTo-Ver $t.check.max_version)) { continue }
+                $mi = Get-VsMissing $inst $t
+                $better = ($null -eq $best) -or ($mi.Count -lt $bestMiss.Count) -or ($mi.Count -eq $bestMiss.Count -and $inst.productId -match 'BuildTools' -and $best.productId -notmatch 'BuildTools')
+                if ($better) { $best = $inst; $bestMiss = $mi }
             }
-            $v = ConvertTo-Ver $bt.installationVersion
-            if ($v -lt (ConvertTo-Ver $t.check.min_version) -or $v -ge (ConvertTo-Ver $t.check.max_version)) { $s.Detail = "version $v is not 17.x"; $s.Blocked = $true; break }
-            $ids = @($bt.packages | ForEach-Object { $_.id })
-            foreach ($c in $t.components) {
-                $have = $ids -contains $c
-                if (-not $have -and $c -match 'Windows11SDK\.(\d+)$') {   # a newer Windows 11 SDK is fine too
-                    $want = [int]$Matches[1]
-                    $have = @($ids | Where-Object { $_ -match 'Windows11SDK\.(\d+)$' -and [int]$Matches[1] -ge $want }).Count -gt 0
-                }
-                if (-not $have) { $s.Missing += $c }
-            }
-            $vc32 = Join-Path $t.install_path 'VC\Auxiliary\Build\vcvars32.bat'
-            $fxc = @(Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\10.*\x64\fxc.exe" -ErrorAction SilentlyContinue | Where-Object { (ConvertTo-Ver $_.Directory.Parent.Name) -ge (ConvertTo-Ver $t.check.sdk_min) } | Sort-Object { ConvertTo-Ver $_.Directory.Parent.Name })
-            $msvc = @(Get-ChildItem (Join-Path $t.install_path 'VC\Tools\MSVC') -Directory -ErrorAction SilentlyContinue | Sort-Object { ConvertTo-Ver $_.Name } | ForEach-Object { $_.Name })
+            if (-not $best) { $s.Detail = 'no Visual Studio 2022 found'; $s.Missing = @($t.components); break }
+            $s.Instance = $best.installationPath.TrimEnd('\'); $s.Missing = $bestMiss
+            $msvc = @(Get-ChildItem (Join-Path $s.Instance 'VC\Tools\MSVC') -Directory -ErrorAction SilentlyContinue | Sort-Object { ConvertTo-Ver $_.Name } | ForEach-Object { $_.Name })
+            $fxc = @(Get-ChildItem (Join-Path (Get-KitsRoot) 'bin\10.*\x64\fxc.exe') -ErrorAction SilentlyContinue | Where-Object { (ConvertTo-Ver $_.Directory.Parent.Name) -ge (ConvertTo-Ver $t.check.sdk_min) } | Sort-Object { ConvertTo-Ver $_.Directory.Parent.Name })
+            if (-not $fxc -and -not ($s.Missing -match 'Windows11SDK')) { $s.Missing += 'Microsoft.VisualStudio.Component.Windows11SDK.26100' }
             $mv = 'none'; if ($msvc) { $mv = $msvc[-1] }
             $sv = 'none'; if ($fxc) { $sv = $fxc[-1].Directory.Parent.Name }
-            $s.Detail = 'version {0}, MSVC {1}, SDK {2}' -f $v, $mv, $sv
-            if (-not (Test-Path $vc32) -and -not ($s.Missing -contains 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64')) { $s.Missing += 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64' }
-            if (-not $fxc -and -not ($s.Missing -contains 'Microsoft.VisualStudio.Component.Windows11SDK.26100')) { $s.Missing += 'Microsoft.VisualStudio.Component.Windows11SDK.26100' }
+            $name = $best.displayName; if (-not $name) { $name = $best.productId }
+            $s.Detail = '{0} {1} in {2}, MSVC {3}, SDK {4}' -f $name, $best.installationVersion, $s.Instance, $mv, $sv
             $s.Partial = ($s.Missing.Count -gt 0); $s.Ok = -not $s.Partial
+            $script:Found['vs'] = $s.Instance; $script:Found['kits_root'] = Get-KitsRoot
         }
         'python' {
-            $py = Find-Python; $script:Py = $null
-            if (-not $py) { $s.Detail = 'not found (py launcher or python on PATH)'; break }
-            $s.Detail = '{0} {1} {2}-bit' -f (($py.Exe + ' ' + ($py.Pre -join ' ')).Trim()), $py.Version, $py.Bits
-            if ($py.Bits -ne 64) { $s.Detail += ' - 64-bit needed' } elseif ($py.Version -lt (ConvertTo-Ver $t.check.min_version)) { $s.Detail += ' - older than ' + $t.check.min_version }
-            else { $s.Ok = $true; $script:Py = $py }
+            $py = Select-Python $t; $script:Py = $null
+            if (-not $py) { $s.Detail = ('no 64-bit Python {0} to {1} found' -f $t.check.min_version, $t.check.max_version); break }
+            $s.Ok = $true; $script:Py = $py; $script:Found['python'] = $py.Exe
+            $s.Detail = '{0} {1}-bit at {2} (found via {3})' -f $py.Version, $py.Bits, $py.Exe, $py.How
+            if (-not (Test-OnPath $py.Exe)) { $s.Detail += '; not on PATH: the build uses this full path (found_tools.json)' }
+            if ($py.Version -ge (ConvertTo-Ver $t.check.tested_below)) { $s.Detail += '; newer than tested ' + $t.check.tested + ', expected to work' }
         }
         'python_packages' {
             if (-not $script:Py) { $s.Detail = 'waits for Python'; $s.Missing = @($t.packages | ForEach-Object { $_.name }); break }
@@ -387,12 +588,19 @@ function Get-ToolState($t) {
             $s.Detail = $parts -join ', '; $s.Ok = ($s.Missing.Count -eq 0)
         }
         'command' {
-            if (-not (Get-Command $t.check.command -ErrorAction SilentlyContinue)) { $s.Detail = 'not found on PATH'; break }
-            $o = (Invoke-Native $t.check.command @($t.check.args)) -join ' '
-            $m = [regex]::Match($o, $t.check.regex)
-            if (-not $m.Success) { $s.Detail = "unreadable version: $o"; break }
-            $v = ConvertTo-Ver $m.Groups[1].Value; $s.Detail = "version $v"
-            if ($v -ge (ConvertTo-Ver $t.check.min_version)) { $s.Ok = $true } else { $s.Detail += ' - older than ' + $t.check.min_version }
+            $b = Select-Command $t
+            if (-not $b) { $s.Detail = 'not found (PATH, registry, common folders)'; break }
+            $s.Detail = 'version {0} at {1} (found via {2})' -f $b.Version, $b.Path, $b.How
+            if (-not $b.OnPath) {
+                $s.Detail += '; not on PATH'
+                if (-not $script:UseFound.ContainsKey($t.id)) {
+                    if ($CheckOnly -or $DryRun) { $script:UseFound[$t.id] = $true }
+                    else { $script:UseFound[$t.id] = (Ask ("$($t.id) was found at $($b.Path) but is not on PATH. Use it through its full path (PATH is not changed)?")) }
+                }
+                if (-not $script:UseFound[$t.id]) { $s.Detail += ' and not wanted: will install'; break }
+                $s.Detail += ': the build uses this full path (found_tools.json)'
+            }
+            $s.Ok = $true; $script:Found[$t.id] = $b.Path
         }
     }
     return $s
@@ -404,29 +612,55 @@ function Test-Winget {
     $o = Invoke-Native 'winget' @('--version'); return ($script:NativeExit -eq 0 -and "$o" -match '\d')
 }
 function Get-Prop($o, [string]$n) { if ($o -and $o.PSObject.Properties[$n]) { return $o.$n } return $null }
-function Get-VsArgs($t) { return ('--wait --quiet --norestart --nocache --installPath "' + $t.install_path + '" --config "' + (Join-Path $Here $t.vsconfig) + '"') }
+function Get-ToolDir($t) { if ($script:Root -and (Get-Prop $t 'location')) { return (Join-Path $script:Root $t.location.subdir) } return $null }
+function Test-VsInstallerPresent { return ((Test-Path $script:VsSetup) -or @($script:VsPaths).Count -gt 0) }
+function Get-VsArgs($t) {
+    $dir = Get-ToolDir $t; if (-not $dir) { $dir = $t.default_install_path }
+    $a = '--wait --passive --norestart --nocache --installPath "' + $dir + '"'
+    if ($script:Root -and -not (Test-VsInstallerPresent)) {   # shared components and package cache can only be placed on the first install
+        $a += ' --path shared="' + (Join-Path $script:Root $t.location.shared_subdir) + '" --path cache="' + (Join-Path $script:Root $t.location.cache_subdir) + '"'
+    }
+    return ($a + ' --config "' + (Join-Path $Here $t.vsconfig) + '"')
+}
+function Get-VsModifyArgs($st) { return (@('modify', '--installPath', $st.Instance) + @($st.Missing | ForEach-Object { '--add'; $_ }) + @('--passive', '--norestart')) }
+function Get-InstallerArgs($t, [string]$base) {
+    # the installer's own folder option (python.org: TargetDir=)
+    $dir = Get-ToolDir $t
+    if ($dir -and $t.location.how -eq 'arg') { return ($base + ' ' + $t.location.arg.Replace('{dir}', $dir)) }
+    return $base
+}
 function Get-WingetArgs($t) {
     $a = @('install', '--id', $t.winget.id, '--exact', '--source', 'winget', '--scope', $t.winget.scope, '--silent', '--accept-package-agreements', '--accept-source-agreements', '--disable-interactivity')
     if ($t.id -eq 'vs_buildtools') { $a += @('--override', (Get-VsArgs $t)) }
-    elseif (Get-Prop $t.winget 'override') { $a += @('--override', $t.winget.override) }
+    elseif (Get-Prop $t.winget 'override') { $a += @('--override', (Get-InstallerArgs $t $t.winget.override)) }
+    $dir = Get-ToolDir $t
+    if ($dir -and $t.location.how -eq 'winget') { $a += @('--location', $dir) }
     return $a
 }
 function New-Plan($t, $st) {
-    $p = [pscustomobject]@{ Tool = $t; Kind = ''; Display = @(); DownloadMB = [double]$t.download_mb; Minutes = [double]$t.minutes; Admin = [bool]$t.needs_admin }
-    if ($t.id -eq 'python_packages') { $p.Kind = 'pip'; $p.Display = @('py -3 -m pip install --user --disable-pip-version-check -r tools\setup\requirements.txt'); return $p }
-    if ($t.id -eq 'vs_buildtools' -and $st.Partial) {
+    # Where: the folder; TargetMB on its drive; SysMB what stays on the system drive anyway
+    $sys = [IO.Path]::GetPathRoot($env:SystemRoot)
+    $dir = Get-ToolDir $t
+    $where = $dir; $tdrive = $sys
+    if ($dir) { $tdrive = [IO.Path]::GetPathRoot($dir) } elseif (Get-Prop $t 'location') { $where = 'default folder (' + $sys.TrimEnd('\') + ')' } else { $where = 'system (cannot be moved)' }
+    $p = [pscustomobject]@{ Tool = $t; Kind = ''; Display = @(); DownloadMB = [double]$t.download_mb; Minutes = [double]$t.minutes; Admin = [bool]$t.needs_admin
+        Where = $where; TargetDrive = $tdrive; TargetMB = [double]$t.install_mb; SysMB = [double]$t.system_drive_mb }
+    if ($t.id -eq 'python_packages') { $p.Kind = 'pip'; $p.Where = 'Python user site (' + $sys.TrimEnd('\') + ')'; $p.Display = @('python -m pip install --user --disable-pip-version-check -r tools\setup\requirements.txt'); return $p }
+    if ($t.id -eq 'vs_buildtools' -and $st.Instance) {
         $p.Kind = 'vs_modify'
         $share = $st.Missing.Count / [math]::Max(1, @($t.components).Count)
-        $p.DownloadMB = [math]::Round($t.download_mb * $share); $p.Minutes = [math]::Round($t.minutes * $share)
-        $p.Display = @('"' + $script:VsSetup + '" modify --installPath "' + $t.install_path + '" ' + (($st.Missing | ForEach-Object { "--add $_" }) -join ' ') + ' --quiet --norestart   (adds only, removes nothing)')
+        $p.DownloadMB = [math]::Round($t.modify_download_mb * $share); $p.Minutes = [math]::Round($t.modify_minutes * $share)
+        $p.Where = $st.Instance + ' (the Visual Studio found)'; $p.TargetDrive = [IO.Path]::GetPathRoot($st.Instance)
+        $p.TargetMB = [math]::Round($t.install_mb * $share / 2); $p.SysMB = [math]::Round($t.system_drive_mb * $share)
+        $p.Display = @(('"' + $script:VsSetup + '" ' + (Join-Args (Get-VsModifyArgs $st)) + '   (adds to the Visual Studio found, removes nothing)'))
         return $p
     }
     if ($script:HasWinget -and (Get-Prop $t 'winget')) {
         $p.Kind = 'winget'
-        $p.Display = @('winget ' + ((Get-WingetArgs $t | ForEach-Object { if ($_ -match '\s') { "'" + $_ + "'" } else { $_ } }) -join ' '))
+        $p.Display = @('winget ' + (Join-Args (Get-WingetArgs $t)))
     } elseif (Get-Prop $t 'fallback') {
         $p.Kind = 'download'
-        $al = Get-Prop $t.fallback 'args'; if ($t.id -eq 'vs_buildtools') { $al = Get-VsArgs $t }
+        $al = Get-InstallerArgs $t (Get-Prop $t.fallback 'args'); if ($t.id -eq 'vs_buildtools') { $al = Get-VsArgs $t }
         $h = 'Authenticode signer "' + $t.fallback.signer + '"'; if ($t.fallback.sha256) { $h = 'SHA256 ' + $t.fallback.sha256 + ' + ' + $h }
         $p.Display = @(('download ' + $t.fallback.url), "check $h", "run: $al")
     } else {
@@ -435,12 +669,77 @@ function New-Plan($t, $st) {
     return $p
 }
 
+# ---------- where to install, and is there room ----------
+function Get-DriveNeeds($plans) {
+    # MB per drive root: tools on their drives, the remainder on the system drive, plus the build itself on the repository drive (Builder)
+    $n = @{}
+    $sys = [IO.Path]::GetPathRoot($env:SystemRoot)
+    foreach ($p in $plans) {
+        $n[$p.TargetDrive] = [double]$n[$p.TargetDrive] + $p.TargetMB
+        $n[$sys] = [double]$n[$sys] + $p.SysMB
+    }
+    if ($script:TargetDrive) { $n[$script:TargetDrive] = [double]$n[$script:TargetDrive] + 1024 * [double]$Cfg.disk_gb.$Mode.target }
+    return $n
+}
+function Select-InstallRoot($plans) {
+    $movable = @($plans | Where-Object { $_.Kind -in 'winget', 'download' -and (Get-Prop $_.Tool 'location') })
+    if (-not $movable) { return }
+    $sys = [IO.Path]::GetPathRoot($env:SystemRoot)
+    $drives = Get-FixedDrives
+    $mv = ($movable | ForEach-Object { [double]$_.Tool.install_mb } | Measure-Object -Sum).Sum
+    Out-Step 'Where to install the missing tools'
+    Out-Line ('  The tools that can be moved need about {0:N1} GB; about {1:N1} GB stays on {2} in any case.' -f ($mv / 1024), ((($plans | ForEach-Object { $_.SysMB }) | Measure-Object -Sum).Sum / 1024), $sys.TrimEnd('\'))
+    foreach ($p in $movable) { if ($p.Tool.location.note) { Out-Line ('    ' + $p.Tool.id + ': ' + $p.Tool.location.note) 'Gray' } }
+    Out-Line '  Free space per fixed drive (need = tools + 20 % margin, plus the build on the repository drive):'
+    $best = $null; $bestScore = -1
+    foreach ($d in $drives) {
+        $need = $mv + [double]((($plans | ForEach-Object { $_.SysMB }) | Measure-Object -Sum).Sum) * [int]($d.Root -eq $sys)
+        if ($script:TargetDrive -eq $d.Root) { $need += 1024 * [double]$Cfg.disk_gb.$Mode.target }
+        $ok = ($d.FreeGB * 1024) -ge $need * 1.2
+        $tag = 'too little'; if ($ok) { $tag = 'enough' }
+        Out-Line ('    {0}  {1,8:N1} GB free   needs about {2,6:N1} GB here -> {3}' -f $d.Root.TrimEnd('\'), $d.FreeGB, ($need / 1024), $tag)
+        $score = 0; if ($ok) { $score = 1 + [int]($script:TargetDrive -eq $d.Root) * 2 + [int]($d.Root -ne $sys) }
+        if ($score -gt $bestScore -or ($score -eq $bestScore -and $best -and $d.FreeGB -gt $best.FreeGB)) { $best = $d; $bestScore = $score }
+    }
+    $suggest = 'default'
+    if ($best -and $best.Root -ne $sys -and $bestScore -gt 0) { $suggest = Join-Path $best.Root 'Tools' }
+    $root = $InstallRoot
+    if (-not $root) {
+        if ($Yes -or $DryRun -or $CheckOnly) { $root = $suggest; Out-Line "  Suggested install root: $suggest (-InstallRoot PATH to choose another)" }
+        else {
+            try { $root = ([string](Read-Host "Install root for the missing tools ('default' = their own folders on $($sys.TrimEnd('\'))) [$suggest]")).Trim('"', ' ') } catch { $root = '' }
+            if (-not $root) { $root = $suggest }
+        }
+    }
+    if ($root -eq 'default') { $script:Root = ''; Out-Line '  Install root: each tool''s default folder' } else {
+        if ($root -match '[^\x20-\x7E]') { Add-Result FAIL 'Install root' "$root has accented characters"; return }
+        if (-not [IO.Path]::IsPathRooted($root)) { Add-Result FAIL 'Install root' "$root is not a full path (e.g. D:\Tools)"; return }
+        $script:Root = $root.TrimEnd('\'); Out-Line "  Install root: $script:Root" 'Cyan'
+    }
+    $script:Found['install_root'] = $script:Root
+}
+function Test-PlanSpace($plans) {
+    $n = Get-DriveNeeds $plans
+    $free = @{}; foreach ($d in (Get-FixedDrives)) { $free[$d.Root] = $d.FreeGB }
+    foreach ($k in ($n.Keys | Sort-Object)) {
+        $f = $free[$k]; if ($null -eq $f) { Add-Result FAIL "Disk $($k.TrimEnd('\'))" "$k is not a fixed drive of this PC"; continue }
+        Add-DiskResult ('Disk ' + $k.TrimEnd('\') + ' (plan)') $f ($n[$k] / 1024) ('{0} {1} GB free, about {2:N1} GB needed by the build and the tools there' -f $k.TrimEnd('\'), $f, ($n[$k] / 1024)) ' - choose another -InstallRoot or free some space'
+    }
+}
+function Save-Found {
+    $f = Join-Path $Here 'found_tools.json'
+    $o = [ordered]@{ written = (Get-Date).ToString('s'); note = 'written by tools/setup/setup.ps1 for this PC (not in git); read by tools/build/toolchain.py and tools/setup/build_game.ps1' }
+    foreach ($k in $script:Found.Keys) { $o[$k] = $script:Found[$k] }
+    [IO.File]::WriteAllText($f, ($o | ConvertTo-Json), (New-Object Text.UTF8Encoding($false)))
+    Out-Line "  Found tools written to $f" 'Gray'
+    foreach ($k in $script:Found.Keys) { Out-Line ('    {0,-12} {1}' -f $k, $script:Found[$k]) 'Gray' }
+}
+
 # ---------- install ----------
-function Invoke-Installer([string]$file, [string]$argline, [bool]$admin) {
-    $sp = @{ FilePath = $file; ArgumentList = $argline; Wait = $true; PassThru = $true }
+function Invoke-Installer([string]$file, [string]$argline, [bool]$admin, [string]$label) {
+    $sp = @{ FilePath = $file; ArgumentList = $argline; PassThru = $true }
     if ($admin -and -not (Test-Admin)) { $sp.Verb = 'RunAs'; Out-Line '  Windows will ask for permission (UAC) for this step.' 'Yellow' }
-    $pr = Start-Process @sp
-    return $pr.ExitCode
+    return (Wait-Proc (Start-Process @sp) $label)
 }
 function Invoke-Plan($p) {
     $t = $p.Tool
@@ -448,21 +747,17 @@ function Invoke-Plan($p) {
         'pip' {
             $req = Join-Path $Here $t.requirements
             $null = Invoke-Native $script:Py.Exe ($script:Py.Pre + @('-m', 'ensurepip', '--user'))
-            $old = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
-            & $script:Py.Exe @($script:Py.Pre + @('-m', 'pip', 'install', '--user', '--disable-pip-version-check', '-r', $req)) 2>&1 | ForEach-Object { Out-Line ('    ' + $_) }
-            $code = $LASTEXITCODE; $ErrorActionPreference = $old
-            return $code
+            $al = Join-Args ($script:Py.Pre + @('-m', 'pip', 'install', '--user', '--disable-pip-version-check', '-r', $req))
+            return (Wait-Proc (Start-Process $script:Py.Exe -ArgumentList $al -NoNewWindow -PassThru) 'pip install')
         }
         'vs_modify' {
             $st = Get-ToolState $t
-            $a = 'modify --installPath "' + $t.install_path + '" ' + (($st.Missing | ForEach-Object { "--add $_" }) -join ' ') + ' --quiet --norestart'
-            return (Invoke-Installer $script:VsSetup $a $true)
+            return (Invoke-Installer $script:VsSetup (Join-Args (Get-VsModifyArgs $st)) $true 'Visual Studio Installer (its window shows the progress)')
         }
         'winget' {
-            $old = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
-            $wa = Get-WingetArgs $t
-            & winget @wa 2>&1 | ForEach-Object { Out-Line ('    ' + $_) }
-            $code = $LASTEXITCODE; $ErrorActionPreference = $old
+            # winget prints its own progress bar in this window; the elapsed time is printed every 10 s as well
+            $label = 'winget ' + $t.winget.id; if ($t.id -eq 'vs_buildtools') { $label += ' (the Visual Studio Installer window shows the progress)' }
+            $code = Wait-Proc (Start-Process 'winget' -ArgumentList (Join-Args (Get-WingetArgs $t)) -NoNewWindow -PassThru) $label
             if ($code -eq -1978335189 -or $code -eq -1978335135) { $code = 0 }   # already installed / no newer version: checked again anyway
             return $code
         }
@@ -471,8 +766,9 @@ function Invoke-Plan($p) {
             $file = Join-Path $dir ([IO.Path]::GetFileName(([uri]$t.fallback.url).AbsolutePath))
             Out-Line "  downloading $($t.fallback.url)"
             [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
-            $pp = $ProgressPreference; $ProgressPreference = 'SilentlyContinue'
-            try { Invoke-WebRequest -Uri $t.fallback.url -OutFile $file -UseBasicParsing } finally { $ProgressPreference = $pp }
+            $sw = [Diagnostics.Stopwatch]::StartNew()
+            Invoke-WebRequest -Uri $t.fallback.url -OutFile $file -UseBasicParsing   # shows its own progress bar
+            Out-Line ('  downloaded {0:N1} MB in {1}' -f ((Get-Item $file).Length / 1MB), (Format-Time $sw.Elapsed.TotalSeconds))
             if ($t.fallback.sha256) {
                 $h = (Get-FileHash $file -Algorithm SHA256).Hash
                 if ($h -ne $t.fallback.sha256.ToUpper()) { Out-Line "  SHA256 mismatch: $h" 'Red'; return 1 }
@@ -481,8 +777,8 @@ function Invoke-Plan($p) {
             $sig = Get-AuthenticodeSignature $file
             if ($sig.Status -ne 'Valid' -or $sig.SignerCertificate.Subject -notmatch [regex]::Escape($t.fallback.signer)) { Out-Line ('  signature not valid or not from ' + $t.fallback.signer + ': ' + $sig.Status) 'Red'; return 1 }
             Out-Line ('  signature OK: ' + $sig.SignerCertificate.Subject)
-            $al = Get-Prop $t.fallback 'args'; if ($t.id -eq 'vs_buildtools') { $al = Get-VsArgs $t }
-            return (Invoke-Installer $file $al ([bool]$t.needs_admin))
+            $al = Get-InstallerArgs $t (Get-Prop $t.fallback 'args'); if ($t.id -eq 'vs_buildtools') { $al = Get-VsArgs $t }
+            return (Invoke-Installer $file $al ([bool]$t.needs_admin) ([IO.Path]::GetFileName($file)))
         }
         default { Out-Line ('  ' + $p.Display[0]) 'Red'; return 1 }
     }
@@ -494,59 +790,61 @@ Out-Line ('BSP64 setup, mode {0} {1}' -f $Mode, ($flags -join ' ')) 'Cyan'
 Out-Line ('  started {0}, log {1}' -f $Started.ToString('yyyy-MM-dd HH:mm:ss'), $LogFile)
 if ($Mode -eq 'Builder' -and -not $IsRepo) { Out-Line '  ERROR: -Mode Builder must be run from tools\setup inside the source repository (build.py not found two folders up).' 'Red'; exit 1 }
 
+$tools = @($Cfg.tools | Where-Object { $_.modes -contains $Mode })
+$script:Steps = 10 + $tools.Count + 1 + 1   # machine, tools, winget, disk
+if ($Mode -eq 'Builder') { $script:Steps += 3 } else { $script:Steps += 2 }
+
 Out-Step '1. Checking this PC'
 Test-Machine
-Test-GameData
+if ($Mode -eq 'Builder') { Test-Repo; Test-Assets } else { Test-GameData; Set-BootIni (-not ($CheckOnly -or $DryRun)) }
 
 Out-Step '2. Tools (tools.json)'
+Start-Check 'winget'
 $script:HasWinget = Test-Winget
-$tools = @($Cfg.tools | Where-Object { $_.modes -contains $Mode })
+if ($script:HasWinget) { Add-Result INFO 'winget' 'available' } else { Add-Result INFO 'winget' 'not available - official downloads are used instead (signature checked)' }
 $plans = @(); $states = @{}
 foreach ($t in $tools) {
+    Start-Check $t.name
     $st = Get-ToolState $t; $states[$t.id] = $st
     $want = $t.required -or $IncludeOptional
-    if ($st.Ok) {
-        Out-Line ('  {0}: already present, skip ({1})' -f $t.name, $st.Detail) 'Green'
-        Add-Result PASS $t.id $st.Detail
-    } elseif ($st.Blocked) {
-        Out-Line ('  {0}: {1} - left as it is (this script never up- or downgrades across versions)' -f $t.name, $st.Detail) 'Red'
-        Add-Result FAIL $t.id $st.Detail
-    } elseif (-not $want) {
-        Out-Line ('  {0}: {1} - optional, not installed (-IncludeOptional installs it).' -f $t.name, $st.Detail) 'Gray'
-        Out-Line ('      ' + $t.used_for) 'Gray'
-        Add-Result INFO $t.id ($st.Detail + ' (optional, not needed by this build)')
+    if ($st.Ok) { Add-Result PASS $t.id ('already present, skip (' + $st.Detail + ')') }
+    elseif (-not $want) {
+        Add-Result INFO $t.id ($st.Detail + ' - optional, not installed (-IncludeOptional installs it)')
+        Out-Line ('        ' + $t.used_for) 'Gray'
     } else {
-        if ($t.check.type -eq 'vs_buildtools' -and $st.Partial) {
-            Out-Line ('  {0}: present ({1}), components:' -f $t.name, $st.Detail) 'Yellow'
-            foreach ($c in $t.components) { if ($st.Missing -contains $c) { Out-Line "      $c : missing, will install" 'Yellow' } else { Out-Line "      $c : already present, skip" 'Green' } }
+        if ($t.check.type -eq 'vs_buildtools' -and $st.Instance) {
+            Add-Result WARN $t.id ('present, components missing, will add them (' + $st.Detail + ')')
+            foreach ($c in $t.components) { if ($st.Missing -contains $c) { Out-Line "          $c : missing, will install" 'Yellow' } else { Out-Line "          $c : already present, skip" 'Green' } }
         } else {
-            Out-Line ('  {0}: missing, will install ({1})' -f $t.name, $st.Detail) 'Yellow'
-            if ($t.check.type -eq 'vs_buildtools') { foreach ($c in $t.components) { Out-Line "      $c : missing, will install" 'Yellow' } }
+            Add-Result WARN $t.id ('missing, will install (' + $st.Detail + ')')
+            if ($t.check.type -eq 'vs_buildtools') { foreach ($c in $t.components) { Out-Line "          $c : missing, will install" 'Yellow' } }
         }
         $plans += New-Plan $t $st
-        Add-Result WARN $t.id ($st.Detail + ' - to install')
     }
 }
-$sysExtra = 0
-if ($states.ContainsKey('vs_buildtools') -and -not $states['vs_buildtools'].Ok -and -not $states['vs_buildtools'].Partial) { $sysExtra = [double]$Cfg.disk_gb.Builder.system_extra_if_vs_missing }
-Test-Disk $sysExtra
+Test-Disk
 if ($plans -and -not $script:Online) { Add-Result FAIL 'Internet' 'needed to download the missing tools' }
-if ($plans) { if ($script:HasWinget) { Add-Result INFO 'winget' 'available, used for the installs' } else { Add-Result INFO 'winget' 'not available - official downloads are used instead (signature checked)' } }
+if ($plans) {
+    Select-InstallRoot $plans
+    $plans = @($plans | ForEach-Object { New-Plan $_.Tool $states[$_.Tool.id] })   # again, with the chosen folders
+    Test-PlanSpace $plans
+}
 
-if ($Mode -eq 'Player') { Out-Step 'Package: game= in boot.ini'; Set-BootIni (-not ($CheckOnly -or $DryRun)) }
 Show-Results 'Check results'
 $fails = @($script:Results | Where-Object { $_.Status -eq 'FAIL' })
 
 if ($plans) {
-    Out-Step '3. What would be downloaded and installed'
+    Out-Step '3. Plan: what would be downloaded and installed'
+    Out-Line ('  {0,-16} {1,-46} {2,9} {3,10} {4,10} {5,6}  {6}' -f 'tool', 'where', 'download', 'on target', 'on system', 'time', 'admin')
     $sumMB = 0; $sumMin = 0
     foreach ($p in $plans) {
-        $adm = 'no admin'; if ($p.Admin) { $adm = 'asks for admin (UAC)' }
-        Out-Line ('  {0}' -f $p.Tool.name)
-        Out-Line ('      about {0:N0} MB download, about {1} min, {2}' -f $p.DownloadMB, $p.Minutes, $adm)
-        foreach ($d in $p.Display) { Out-Line ('      ' + $d) 'Gray' }
+        $adm = 'no'; if ($p.Admin) { $adm = 'UAC' }
+        $w = $p.Where; if ($w.Length -gt 46) { $w = '...' + $w.Substring($w.Length - 43) }
+        Out-Line ('  {0,-16} {1,-46} {2,6:N0} MB {3,7:N0} MB {4,7:N0} MB {5,3} min  {6}' -f $p.Tool.id, $w, $p.DownloadMB, $p.TargetMB, $p.SysMB, $p.Minutes, $adm)
         $sumMB += $p.DownloadMB; $sumMin += $p.Minutes
     }
+    Out-Line '  Commands:'
+    foreach ($p in $plans) { foreach ($d in $p.Display) { Out-Line ('    ' + $p.Tool.id + ': ' + $d) 'Gray' } }
     $size = '{0:N0} MB' -f $sumMB; if ($sumMB -ge 1024) { $size = '{0:N1} GB' -f ($sumMB / 1024) }
     Out-Line ('  TOTAL: about {0} to download, about {1} minutes (depends on the line and the disk)' -f $size, $sumMin) 'Cyan'
 } else { Out-Line ''; Out-Line '  Nothing to install: every needed tool is already present.' 'Green' }
@@ -584,8 +882,11 @@ if ($fails) { Out-Line ''; Out-Line ('  STOP: {0} FAIL item(s) above. Fix them a
 if ($plans) {
     if (-not (Ask 'Install the tools listed above? This accepts their licence agreements.')) { Out-Line '  Cancelled, nothing was installed.' 'Yellow'; exit 2 }
     Out-Step '4. Installing (stops at the first failure)'
+    $k = 0
     foreach ($p in $plans) {
-        Out-Line ('  -> ' + $p.Tool.name) 'Cyan'
+        $k++
+        Out-Line ('  [{0}/{1}] {2}' -f $k, $plans.Count, $p.Tool.name) 'Cyan'
+        Write-Progress -Id 1 -Activity 'BSP64 setup: installing' -Status $p.Tool.name -PercentComplete (100 * ($k - 1) / $plans.Count)
         if ($p.Tool.id -eq 'python_packages') { $null = Get-ToolState ($tools | Where-Object { $_.id -eq 'python' }) }
         if ($p.Tool.id -eq 'python_packages' -and -not $script:Py) { Out-Line '  STOP: Python 3.12+ is still not found, cannot install its packages. Open a new window and run this script again.' 'Red'; exit 1 }
         $code = 1
@@ -602,14 +903,16 @@ if ($plans) {
         if ($code -eq 3010 -or $code -eq 1641) { Out-Line '  (the installer recommends a restart of Windows)' 'Yellow' }
     }
     $script:Results.Clear()
+    Out-Step '5. Checking the tools again'
     foreach ($t in $tools) {
         $st = Get-ToolState $t
         if ($st.Ok) { Add-Result PASS $t.id $st.Detail } elseif (-not ($t.required -or $IncludeOptional)) { Add-Result INFO $t.id ($st.Detail + ' (optional)') } else { Add-Result FAIL $t.id $st.Detail }
     }
-    Show-Results '5. Final check'
+    Show-Results 'Final check'
     if (@($script:Results | Where-Object { $_.Status -eq 'FAIL' })) { Out-Line '  Some tools are still not ready (see FAIL).' 'Red'; exit 1 }
 }
 
+if ($Mode -eq 'Builder') { Save-Found }
 if ($Mode -eq 'Builder' -and -not $NoBuild) {
     if (Ask 'Build the game now and set up out\game (an hour or more the first time)?') {
         $ba = @{}; if ($SkipBuild) { $ba.SkipBuild = $true }; if ($Jobs -gt 0) { $ba.Jobs = $Jobs }

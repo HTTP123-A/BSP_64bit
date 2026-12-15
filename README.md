@@ -12,10 +12,10 @@ The setup script installs these; its list is `tools/setup/tools.json` (keep this
 
 | Tool | Version | Where to get it | Used for | Needed |
 |---|---|---|---|---|
-| Build Tools for Visual Studio 2022 | 17.x; workload **"Desktop development with C++"** with the components **MSVC v143 - VS 2022 C++ x64/x86 build tools** (the main PC has 14.44) and **Windows 11 SDK 10.0.26100** (or newer: `tools/build/toolchain.py` takes the newest SDK installed) | visualstudio.microsoft.com, "Tools for Visual Studio" | `cl`, `link`, `ml64` for the program, the renderer and the launcher; `vcvars32.bat` for the 32-bit patch stubs (`tools/lifter/patches/image.py`). Install into the **default folder** `C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools` (that step looks there, `docs/portability_todo.md` item 1); Community/Professional do not work yet | required |
+| Visual Studio 2022 (Build Tools, Community, Professional or Enterprise; any folder) | 17.x with the components **MSVC v143 - VS 2022 C++ x64/x86 build tools** (the main PC has 14.44) and **Windows 11 SDK 10.0.26100** or newer | visualstudio.microsoft.com, "Tools for Visual Studio" (the setup script installs Build Tools when none is there, or adds the missing components to the one it finds) | `cl`, `link`, `ml64` for the program, the renderer and the launcher; `vcvars32.bat` for the 32-bit patch stubs (`tools/lifter/patches/image.py`). Found with vswhere or `tools/setup/found_tools.json` (`tools/build/toolchain.py`) | required |
 | `fxc.exe` (shader compiler) | from the Windows 11 SDK above (`C:\Program Files (x86)\Windows Kits\10\bin\<version>\x64\fxc.exe`) | comes with the SDK | compiles the ocean shaders of the renderer at build time (`build.py`, `renderer()`) | required |
 | `D3DCompiler_47.dll` | the copy in `C:\Windows\System32` | part of Windows 10/11 | the renderer compiles the game's shaders at run time (delay-loaded from System32 only) | already there |
-| Python | 3.12 or newer (3.12.10 on the main PC), 64-bit, "Add python.exe to PATH" ticked | python.org | `build.py`, the translator `tools/lifter`, `tools/*.py` | required |
+| Python | 3.12 to 3.15 (3.12.10 on the main PC, newer ones not built with yet), 64-bit; PATH not required (the setup script records where it is) | python.org | `build.py`, the translator `tools/lifter`, `tools/*.py` | required |
 | pip package `capstone` | 5.x (5.0.7 on the main PC) | `python -m pip install capstone` (the setup script does it) | disassembles the game's program for the translator. It is the only package outside the Python standard library that the tools import | required |
 | Git for Windows | 2.x | git-scm.com | clone, update; `build.py` writes the commit of a build into `out/stamps/built` | required |
 | Disk | NTFS, **40 GB** free on the drive of the repository (`assets\` 25 GB, `out\` build files several GB) | | `assets\` and `out\game` must be on the same drive (hard links) | required |
@@ -146,7 +146,7 @@ When something goes wrong in the game, keep the whole `logs` folder (it only hol
 ## Troubleshooting
 | Message | Fix |
 |---|---|
-| setup: `Visual Studio 2022 Build Tools ... missing` or `... vcvars32.bat not found` | install the Build Tools as in step 1, default folder |
+| setup: `Visual Studio 2022 with the C++ x64/x86 tools ... missing` | run `tools\setup\setup.cmd` (Builder): it adds the missing components to the Visual Studio it finds, or installs Build Tools |
 | setup: `Windows SDK (fxc.exe) missing` | Visual Studio Installer, Modify, tick a Windows 11 SDK |
 | setup: `assets\ is missing N of M files` | copy `assets\` again (robocopy copies only what is missing) |
 | setup: `the folder path has accented characters` | move the repository to a plain path, e.g. `C:\BSP\BSP_Source` |

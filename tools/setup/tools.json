@@ -1,6 +1,6 @@
 {
-  "_about": "The one list of tools for the Battlestations Pacific 64-bit port. tools/setup/setup.ps1 reads it; docs/INSTALL_GUIDE.md and its 'What you need' table must match it. Sizes and minutes are rough estimates for a typical broadband line and SSD. modes: which setup mode checks/installs the tool. required=false: checked and reported, installed only with -IncludeOptional.",
-  "schema": 1,
+  "_about": "The one list of tools for the Battlestations Pacific 64-bit port. tools/setup/setup.ps1 reads it; docs/INSTALL_GUIDE.md, docs/HUONG_DAN_CAI_DAT.docx ('What you need') and the Requirements table of README.md must match it. Sizes and minutes are rough estimates for a typical broadband line and SSD. modes: which setup mode checks/installs the tool. required=false: checked and reported, installed only with -IncludeOptional. install_mb: on the install drive; system_drive_mb: what stays on the system drive even with -InstallRoot elsewhere. search: where setup.ps1 looks besides PATH ({drive} = every fixed drive, {InstallRoot} = the chosen install root, {VS} = every Visual Studio 2022 found).",
+  "schema": 2,
   "tools": [
     {
       "id": "vcredist_x64",
@@ -10,43 +10,69 @@
       "used_for": "Not needed by the current build: boot.exe, bsp_r4.dll, bink64.dll and the launcher are linked with the static C runtime (/MT). Listed so a player can see it is not missing anything; install only if a later build says so.",
       "check": { "type": "vcredist", "min_version": "14.30" },
       "winget": { "id": "Microsoft.VCRedist.2015+.x64", "scope": "machine" },
-      "fallback": { "url": "https://aka.ms/vs/17/release/vc_redist.x64.exe", "sha256": null, "signer": "Microsoft Corporation", "args": "/install /quiet /norestart" },
+      "fallback": { "url": "https://aka.ms/vs/17/release/vc_redist.x64.exe", "sha256": null, "signer": "Microsoft Corporation", "args": "/install /passive /norestart" },
+      "location": null,
       "page": "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist",
       "needs_admin": true,
-      "download_mb": 25, "install_mb": 60, "minutes": 2
+      "download_mb": 25, "install_mb": 0, "system_drive_mb": 60, "minutes": 2
     },
     {
       "id": "vs_buildtools",
-      "name": "Build Tools for Visual Studio 2022 (C++ x64/x86 build tools v143 + Windows 11 SDK 10.0.26100)",
+      "name": "Visual Studio 2022 C++ x64/x86 build tools (v143) + Windows 11 SDK 10.0.26100 or newer",
       "modes": ["Builder"],
       "required": true,
-      "used_for": "cl, link, ml64 (program, renderer, launcher), vcvars32.bat (32-bit patch stubs, tools/lifter/patches/image.py), fxc.exe from the SDK (ocean shaders). Tested with MSVC 14.44.35207 and SDK 10.0.26100.0. Must be in the default folder below (image.py looks there); Community/Professional editions are not used.",
-      "install_path": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools",
+      "used_for": "cl, link, ml64 (program, renderer, launcher), vcvars32.bat (32-bit patch stubs, tools/lifter/patches/image.py), fxc.exe from the SDK (ocean shaders). Any Visual Studio 2022 edition (Build Tools, Community, Professional, Enterprise) in any folder works: the build finds it with vswhere (tools/build/toolchain.py). Tested with Build Tools, MSVC 14.44.35207, SDK 10.0.26100.0. When none is installed, Build Tools are installed.",
+      "default_install_path": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools",
       "vsconfig": "bsp64.vsconfig",
       "components": [
-        "Microsoft.VisualStudio.Workload.VCTools",
         "Microsoft.VisualStudio.Component.VC.Tools.x86.x64",
         "Microsoft.VisualStudio.Component.Windows11SDK.26100"
       ],
       "check": { "type": "vs_buildtools", "min_version": "17.0", "max_version": "18.0", "sdk_min": "10.0.26100.0" },
       "winget": { "id": "Microsoft.VisualStudio.2022.BuildTools", "scope": "machine" },
       "fallback": { "url": "https://aka.ms/vs/17/release/vs_buildtools.exe", "sha256": null, "signer": "Microsoft Corporation" },
+      "location": { "how": "vs", "subdir": "VS2022\\BuildTools", "shared_subdir": "VS2022\\Shared", "cache_subdir": "VS2022\\Cache", "note": "--installPath moves the tools; --path shared= and cache= move the shared components and the package cache, but only on the first Visual Studio install of this PC. The Windows SDK (about 2.5 GB) and the Visual Studio Installer always go to the system drive." },
       "page": "https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2022",
       "needs_admin": true,
-      "download_mb": 2500, "install_mb": 7500, "minutes": 30
+      "download_mb": 2500, "install_mb": 4500, "system_drive_mb": 3500, "minutes": 30,
+      "modify_download_mb": 1800, "modify_minutes": 20
     },
     {
       "id": "python",
-      "name": "Python 3.12 (64-bit, with the py launcher, on PATH for this user)",
+      "name": "Python 3.12 or newer (64-bit; supported 3.12 to 3.15)",
       "modes": ["Builder"],
       "required": true,
-      "used_for": "build.py, the translator tools/lifter, tools/*.py. Tested with 3.12.10. Any 3.12 or newer works.",
-      "check": { "type": "python", "min_version": "3.12" },
-      "winget": { "id": "Python.Python.3.12", "scope": "user", "override": "/quiet InstallAllUsers=0 PrependPath=1 Include_launcher=1 Include_test=0" },
-      "fallback": { "url": "https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe", "sha256": null, "signer": "Python Software Foundation", "args": "/quiet InstallAllUsers=0 PrependPath=1 Include_launcher=1 Include_test=0" },
+      "used_for": "build.py, the translator tools/lifter, tools/*.py. Tested with 3.12.10. 3.13-3.15: the scripts use no module or call removed in those versions (static check: no distutils, imp, asyncore, lib2to3, ast.Num/Str, pkgutil loaders, locale.getdefaultlocale; capstone wheels are py3-none, any 3.x), but a full build on them is not tested yet. The newest 64-bit Python in the range is used.",
+      "check": { "type": "python", "min_version": "3.12", "max_version": "3.16", "tested": "3.12.10", "tested_below": "3.13" },
+      "search": {
+        "names": ["python.exe", "python3.exe"],
+        "py_launcher": true,
+        "pep514": true,
+        "uninstall": "^Python 3\\.",
+        "app_paths": ["python.exe"],
+        "globs": [
+          "{InstallRoot}\\Python3*\\python.exe",
+          "{LOCALAPPDATA}\\Programs\\Python\\Python3*\\python.exe",
+          "{drive}\\Python3*\\python.exe",
+          "{drive}\\Python\\Python3*\\python.exe",
+          "{drive}\\Program Files\\Python3*\\python.exe",
+          "{drive}\\tools\\python3*\\python.exe",
+          "{USERPROFILE}\\scoop\\apps\\python*\\current\\python.exe",
+          "{drive}\\scoop\\apps\\python*\\current\\python.exe",
+          "{USERPROFILE}\\miniconda3\\python.exe",
+          "{USERPROFILE}\\anaconda3\\python.exe",
+          "{drive}\\ProgramData\\miniconda3\\python.exe",
+          "{drive}\\ProgramData\\anaconda3\\python.exe",
+          "{drive}\\miniconda3\\python.exe",
+          "{drive}\\anaconda3\\python.exe"
+        ]
+      },
+      "winget": { "id": "Python.Python.3.12", "scope": "user", "override": "/passive InstallAllUsers=0 PrependPath=1 Include_launcher=1 Include_test=0" },
+      "fallback": { "url": "https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe", "sha256": null, "signer": "Python Software Foundation", "args": "/passive InstallAllUsers=0 PrependPath=1 Include_launcher=1 Include_test=0" },
+      "location": { "how": "arg", "subdir": "Python312", "arg": "TargetDir=\"{dir}\"", "note": "the py launcher (a few MB) stays in the user profile on the system drive" },
       "page": "https://www.python.org/downloads/windows/",
       "needs_admin": false,
-      "download_mb": 26, "install_mb": 110, "minutes": 3
+      "download_mb": 26, "install_mb": 110, "system_drive_mb": 5, "minutes": 3
     },
     {
       "id": "python_packages",
@@ -57,30 +83,61 @@
       "requirements": "requirements.txt",
       "packages": [ { "name": "capstone", "min_version": "5.0", "max_version": "6.0", "tested": "5.0.7" } ],
       "check": { "type": "python_packages" },
+      "location": null,
       "page": "https://pypi.org/project/capstone/",
       "needs_admin": false,
-      "download_mb": 3, "install_mb": 15, "minutes": 1
+      "download_mb": 3, "install_mb": 0, "system_drive_mb": 15, "minutes": 1
     },
     {
       "id": "git",
       "name": "Git for Windows",
       "modes": ["Builder"],
       "required": true,
-      "used_for": "clone and update the source; build.py writes the commit of a build into out/stamps/built; package.py writes git describe into bin/build.txt.",
-      "check": { "type": "command", "command": "git", "args": ["--version"], "regex": "(\\d+\\.\\d+(\\.\\d+)?)", "min_version": "2.30" },
+      "used_for": "clone and update the source; build.py writes the commit of a build into out/stamps/built; package.py writes git describe into bin/build.txt. A git found outside PATH (GitHub Desktop, Visual Studio) is used through its full path (tools/setup/found_tools.json).",
+      "check": { "type": "command", "args": ["--version"], "regex": "(\\d+\\.\\d+(\\.\\d+)?)", "min_version": "2.30" },
+      "search": {
+        "names": ["git.exe"],
+        "uninstall": "^Git( version|$| \\d)",
+        "registry_values": [ { "key": "SOFTWARE\\GitForWindows", "value": "InstallPath", "exe": "cmd\\git.exe" } ],
+        "app_paths": ["git.exe"],
+        "globs": [
+          "{InstallRoot}\\Git\\cmd\\git.exe",
+          "{drive}\\Program Files\\Git\\cmd\\git.exe",
+          "{drive}\\Program Files (x86)\\Git\\cmd\\git.exe",
+          "{drive}\\Git\\cmd\\git.exe",
+          "{LOCALAPPDATA}\\Programs\\Git\\cmd\\git.exe",
+          "{USERPROFILE}\\scoop\\apps\\git\\current\\cmd\\git.exe",
+          "{drive}\\scoop\\apps\\git\\current\\cmd\\git.exe",
+          "{drive}\\tools\\git\\cmd\\git.exe",
+          "{LOCALAPPDATA}\\GitHubDesktop\\app-*\\resources\\app\\git\\cmd\\git.exe",
+          "{VS}\\Common7\\IDE\\CommonExtensions\\Microsoft\\TeamFoundation\\Team Explorer\\Git\\cmd\\git.exe"
+        ]
+      },
       "winget": { "id": "Git.Git", "scope": "machine" },
       "fallback": null,
+      "location": { "how": "winget", "subdir": "Git", "note": "" },
       "page": "https://git-scm.com/download/win",
       "needs_admin": true,
-      "download_mb": 70, "install_mb": 350, "minutes": 3
+      "download_mb": 70, "install_mb": 350, "system_drive_mb": 0, "minutes": 3
     }
   ],
   "disk_gb": {
     "Player": { "target": 1, "note": "the package is about 0.2 GB; the game data stays in the installed game folder (read only)" },
-    "Builder": { "target": 40, "system_extra_if_vs_missing": 8, "note": "assets 25 GB + out (build files) several GB on the drive of the repository; Visual Studio Build Tools about 7.5 GB on the system drive" }
+    "Builder": { "target": 40, "note": "assets 25 GB + out (build files) several GB on the drive of the repository" }
   },
   "game_data": {
     "Player": { "what": "the installed original game folder (the one with movies, sound, models)", "dirs": ["movies", "sound", "models", "interface", "universe", "scripts"], "steam_subdir": "steamapps\\common\\Battlestations Pacific", "default_paths": ["C:\\Program Files (x86)\\Steam\\steamapps\\common\\Battlestations Pacific", "C:\\Program Files\\Steam\\steamapps\\common\\Battlestations Pacific", "C:\\Program Files (x86)\\Eidos\\Battlestations Pacific", "C:\\Program Files (x86)\\Square Enix\\Battlestations Pacific", "C:\\Games\\Battlestations Pacific"] },
-    "Builder": { "what": "the folder assets\\ of the repository, copied from a PC that has the game", "files": ["layout.tsv", "ref\\bsp_hybrid.exe", "shaders\\shfx_report.csv"], "dirs": ["shaders\\shaders_sm5", "shaders\\shaders_bin"] }
+    "Builder": {
+      "what": "the folder assets\\ of the repository (not in git except layout.tsv), copied from a PC that has it",
+      "ref_exe": { "path": "ref\\bsp_hybrid.exe", "md5": "70602C3A2B74E4C7AC76155ADF62925D", "note": "the game program the translator reads: the 32-bit mod's patched exe, not the plain exe of a game install (MD5 = IN_MD5 of tools/lifter/patches/image.py)" },
+      "groups": [
+        { "id": "shader caches", "name": "shader caches (shaders_sm5\\cso*)", "match": "^shaders\\\\shaders_sm5\\\\cso(_v4|_int)?\\\\", "origin": "made by the renderer", "if_missing": "INFO", "note": "will be built: the renderer compiles them from the .hlsl the first time a shader is used; nothing to copy (the first battles may stutter a little)" },
+        { "id": "shader overlays", "name": "shader overlays (picture options)", "match": "^shaders\\\\shader_overlays\\\\", "origin": "port data, optional", "if_missing": "WARN", "note": "precompiled replacements for soft particles, tone mapping, alpha-to-coverage, ocean, ship metal; without them the plain translated shader is used. Not in git: copy assets\\shaders\\shader_overlays" },
+        { "id": "translated shaders", "name": "translated shaders (shaders_sm5\\*.hlsl)", "match": "^shaders\\\\shaders_sm5\\\\", "origin": "port data, not in git", "if_missing": "FAIL", "note": "Direct3D 11 translation of the game's shaders made by the old tree's tool; not in a game install and not in git: copy assets\\shaders from a PC that has it" },
+        { "id": "game shader binaries", "name": "game shader binaries + tables (shaders_bin)", "match": "^shaders\\\\shaders_bin\\\\", "origin": "port data from the game", "if_missing": "FAIL", "note": "the game's shader code taken out of its files plus our pass tables; not in git: copy assets\\shaders from a PC that has it" },
+        { "id": "shader report", "name": "shader report (shfx_report.csv)", "match": "^shaders\\\\", "origin": "port data, not in git", "if_missing": "FAIL", "note": "read by the renderer and checked by the launcher; copy assets\\shaders from a PC that has it" },
+        { "id": "game files", "name": "files of the game (models, textures, sounds, ...)", "match": ".", "origin": "game (incl. 32-bit mod files)", "if_missing": "FAIL", "note": "copy assets\\ from a PC that has it (robocopy /E copies only what is missing)" }
+      ]
+    }
   }
 }

@@ -17,10 +17,12 @@ float radiusFactor(const BuildingClass*, float speedShare) {                 // 
     return speedShare <= s.turnMiddleSpeed ? between(speedShare, s.turnSlowSpeed, s.turnSlowFactor, s.turnMiddleSpeed, s.turnMiddleFactor)
                                            : between(speedShare, s.turnMiddleSpeed, s.turnMiddleFactor, s.turnFastSpeed, s.turnFastFactor);
 }
-float yawRateOf(const BuildingClass* kind, float rudder, float speed, float factor) {                  // radians per second
+}  // namespace
+float yawRateOf(const BuildingClass* kind, float rudder, float speed, float factor) {                  // radians per second; ship_functions.h
     const float share = speed / kind->topSpeed;
     return kind->turnRate / radiusFactor(kind, std::fabs(share)) * share * rudder * factor;
 }
+namespace {
 struct ProfilePoint { float unknown00, height, distance; };                  // of the keel, ordered along the ship
 float heightOfKeel(const void*, const ProfilePoint* first, const void*, const ProfilePoint* end, float distance) {
     if (first == end) return 0.0f;

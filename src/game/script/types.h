@@ -6,21 +6,12 @@
 #include "../shared/containers.h"
 #include "../shared/strings.h"
 #include "lua_types.h"
+#include "../exe/call_conv.h"                                              // thiscall, vcall, ...: calls into the game
 
 namespace script {
 using lua_cpp::CommandTarget; using lua_cpp::LuaObject; using lua_cpp::LuaState; using lua_cpp::LuaValue; using game::Ref; using game::String; using game::Vec3;
 using lua_cpp::field; using lua_cpp::global; using lua_cpp::ptr;
 
-// Calls into the game with a checked result type:  thiscall<float, 0x923BE0>(unit)  vcall<void, 0x1AC>(unit, damage)
-template <class R, class... A> R callAt(uint32_t function, const void* self, uint32_t second, A... a) {
-    if constexpr (std::is_same_v<R, float>) return game::callFloat(function, self, {game::Word(a)...});
-    else return game::callRegisters<R>(function, self, second, {game::Word(a)...});
-}
-template <class R, uint32_t ADDRESS, class... A> R thiscall(const void* self, A... a) { return callAt<R>(ADDRESS, self, 0, a...); }
-template <class R, uint32_t ADDRESS, class... A> R stdcall_(A... a) { return callAt<R>(ADDRESS, nullptr, 0, a...); }
-template <class R, uint32_t ADDRESS, class... A> R cdecl_(A... a) { return callAt<R>(ADDRESS, nullptr, 0, a...); }
-template <class R, uint32_t ADDRESS, class... A> R fastcall(const void* self, uint32_t second, A... a) { return callAt<R>(ADDRESS, self, second, a...); }
-template <class R, uint32_t OFFSET, class... A> R vcall(const void* self, A... a) { return callAt<R>(*ptr<uint32_t>(*static_cast<const uint32_t*>(self) + OFFSET), self, 0, a...); }
 
 // All fields of an object share one union. FIELD: in an object of its own; MORE: in a class that adds fields behind those of Base.
 #define FIELD(offset, type, name) struct { uint8_t before_##name[offset]; type name; }

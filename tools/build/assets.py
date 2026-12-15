@@ -85,14 +85,15 @@ def busy():
 
 def place(g):
     if busy(): print('assets place: skipped, the game runs or somebody plays'); return 0
-    made = kept = 0
+    made = kept = absent = 0
     for k, rel, _ in load():
         src, dst = os.path.join(A, k), os.path.join(g, rel)
+        if not os.path.exists(src): absent += 1; continue                     # e.g. shader caches the renderer makes again (tools/setup/tools.json, game_data groups)
         if same(src, dst): continue
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         if os.path.exists(dst): os.replace(dst, dst + '.__pre_assets'); kept += 1
         os.link(src, dst); made += 1
-    print('placed %d links, kept %d differing files as .__pre_assets' % (made, kept)); return 0
+    print('placed %d links, kept %d differing files as .__pre_assets' % (made, kept) + (', %d listed files not in assets\\ (skipped)' % absent if absent else '')); return 0
 
 def check(g):
     rows = load(); known = {r[1].lower() for r in rows}; bad = 0

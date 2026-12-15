@@ -35,7 +35,7 @@ open(W+'/settings.h','w').write(''.join('#define %s %s\n'%(k,lit(x) if k!='BINOC
 X=sorted(set(re.findall(r'\bX([0-9A-F]{8})\b',open(H+'/image/stubs.cpp',encoding='utf-8').read()))); strs=b''; syms=b''
 for x in X: syms+=struct.pack('<IIIhHBB',0,4+len(strs),(int(x,16)-(CODE-0x2000))&0xffffffff,-1,0,2,0); strs+=b'_X'+x.encode()+b'\0'   # COFF with absolute symbols; the linker adds the image base to them
 open(W+'/exe_names.obj','wb').write(struct.pack('<HHIIIHH',0x14C,0,0,20,len(X),0,0)+syms+struct.pack('<I',4+len(strs))+strs)
-VC='C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Auxiliary/Build/vcvars32.bat'
+sys.path.insert(0,ROOT+'/tools/build'); import toolchain; VC=toolchain.vcvars(32).replace('\\','/')   # any VS 2022 with C++ tools, any folder (vswhere / tools/setup/found_tools.json)
 open(W+'/b.cmd','w').write('@echo off\nset VSLANG=1033\ncall "%s" >nul 2>&1\ncd /d "%s"\ncl /nologo /c /O1 /Oi /GS- /GR- /EHs-c- /arch:SSE2 /fp:precise /std:c++17 /W3 /Zl /I. "%s" /Fostubs.obj || exit 1\n'%(VC,W.replace('/','\\'),(H+'/image/stubs.cpp').replace('/','\\'))+
  'link /nologo /DLL /NOENTRY /NODEFAULTLIB /FIXED /BASE:0x%X /ALIGN:0x2000 /MERGE:.rdata=.text /MERGE:.data=.text /SECTION:.text,ERW /IGNORE:4254 /OPT:NOREF,NOICF /SAFESEH:NO /MAP:stubs.map /Brepro /OUT:stubs.bin stubs.obj exe_names.obj || exit 1\n'%(CODE-0x2000))
 r=subprocess.run(['cmd','/c',W.replace('/','\\')+'\\b.cmd'],capture_output=True,text=True,creationflags=0x08004000)

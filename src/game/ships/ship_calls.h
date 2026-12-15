@@ -1,6 +1,11 @@
-// ship_calls.h - the functions and variables of the game that ships need and script/calls.h does not have. The only place with addresses, besides the tables of what we replace.
+// ship_calls.h - the functions and variables of the game that ships need and script/calls.h does not have, as typed C++. Their addresses are in exe/exe.tsv
+// (the helm part below shows the goal; the rest still has its addresses here), our own C++ that other ship files call is in ship_functions.h.
 #pragma once
 #include "ship_types.h"
+#include "ship_functions.h"
+#include "../exe/functions.h"
+#include "../exe/globals.h"
+#include "../exe/vtables.h"
 
 namespace ships {
 inline const Settings& settings() { return *thiscall<const Settings*, 0x424C40>(nullptr); }
@@ -22,7 +27,7 @@ template <class T> struct Note : Message {                                   // 
     T value;
     Note(u8 kind, u32 vtable, T v) : Message(kind, vtable), unknown1C{}, value(v) {}
 };
-inline void sendToOthers(const Unit* unit, const Message& message) { thiscall<void, 0x77C7B0>(unit, &message, 0); }
+inline void sendToOthers(const Unit* unit, const Message& message) { exe::unit::sendToOthers(unit, &message, 0); }
 inline bool isKind(const void* message, s32 kind) { return vcall<bool, 0xC>(message, kind); }
 
 // ---- what the player and the mission script hear
@@ -82,29 +87,29 @@ inline void forgetPieces(Unit* unit) {                                       // 
 }
 
 // ---- helm
-inline float yawRate(const void* shipClass, float rudder, float speed) { return thiscall<float, 0x82ECB0>(shipClass, rudder, speed, 1.0f); }
-inline float yawRateNow(const Unit* ship, float rudder) { return thiscall<float, 0x811890>(ship, rudder); }
-inline float turnBetween(float a, float b) { return stdcall_<float, 0x438B10>(a, b); }                    // a - b, -pi .. pi
-inline void approach(SmoothedValue& value, float target, float seconds) { thiscall<void, 0x810900>(&value, target, seconds); }
-inline void directionOf(float heading, float out[2]) { thiscall<void, 0x6BC0C0>(out, heading); }
-inline void fillInOrder(Helm& helm, float throttle, float rudder, bool isEmergency, s32 steps) { thiscall<void, 0x812FA0>(&helm, throttle, rudder, static_cast<u32>(isEmergency), steps); }
-inline HelmOrder clampedOrder(float throttle, float rudder, u32 isEmergency) { HelmOrder out; thiscall<void, 0x815440>(&out, throttle, rudder, isEmergency); return out; }
-constexpr u32 kHelmDelay = 0xE0B51C;                                         // steps between an order and its effect
-inline s32 stepNumber() { return global<s32>(0xF876B0); }
-inline void resetAfterMove(Unit* ship) { thiscall<void, 0x818EA0>(ship); }
-inline void moveTo(Unit* unit, const Vec3& place) { thiscall<void, 0x9583C0>(unit, &place); }
-inline void moveTo(Unit* unit, const Matrix& matrix) { thiscall<void, 0x9585B0>(unit, &matrix); }
-inline void afterPlacing(Unit* unit) { vcall<void, 0xD8>(unit); }
-inline void pointOnWake(const Ship* leader, float distance, Vec3* place, Vec3* direction, float* rest) { thiscall<void, 0x810630>(&leader->wake, distance, place, direction, rest); }
+inline float yawRate(const BuildingClass* shipClass, float rudder, float speed) { return yawRateOf(shipClass, rudder, speed, 1.0f); }     // turning.cpp
+inline float yawRateNow(const Unit* ship, float rudder) { return exe::ship::yawRateNow(ship, rudder); }
+inline float turnBetween(float a, float b) { return exe::math::turnBetween(a, b); }                     // a - b, -pi .. pi
+inline void approach(SmoothedValue& value, float target, float seconds) { exe::math::approach(&value, target, seconds); }
+inline void directionOf(float heading, float out[2]) { exe::math::directionOf(out, heading); }
+inline void fillInOrder(Helm& helm, float throttle, float rudder, bool isEmergency, s32 steps) { exe::helm::fillInOrder(&helm, throttle, rudder, static_cast<u32>(isEmergency), steps); }
+inline HelmOrder clampedOrder(float throttle, float rudder, u32 isEmergency) { HelmOrder out; exe::helm::clampOrder(&out, throttle, rudder, isEmergency); return out; }
+inline s32& helmDelay() { return exe::helmDelay(); }                         // steps between an order and its effect
+inline s32 stepNumber() { return exe::stepNumber(); }
+inline void resetAfterMove(Unit* ship) { exe::ship::resetAfterMove(ship); }
+inline void moveTo(Unit* unit, const Vec3& place) { exe::unit::setPlace(unit, &place); }
+inline void moveTo(Unit* unit, const Matrix& matrix) { exe::unit::setMatrix(unit, &matrix); }
+inline void afterPlacing(Unit* unit) { vcall<void, exe::slot::unit::afterPlacing>(unit); }
+inline void pointOnWake(const Ship* leader, float distance, Vec3* place, Vec3* direction, float* rest) { exe::ship::pointOnWake(&leader->wake, distance, place, direction, rest); }
 struct StationRow { u32 unknown00[4]; float aside[4], behind[4]; };           // of one ship in its formation, for each shape
-inline const StationRow* stationOf(const Formation* formation, const Unit* ship) { return thiscall<const StationRow*, 0x70D080>(formation, ship); }
+inline const StationRow* stationOf(const Formation* formation, const Unit* ship) { return exe::formation::stationOf(formation, ship); }
 inline void sendPlace(const Unit* unit, const Vec3& place, s32 shape) {      // to the guests
     u32 message[16];
-    thiscall<void, 0x7EDF00>(message, &place, shape);
-    thiscall<void, 0x77C7B0>(unit, message, 0);
+    exe::message::constructPlace(message, &place, shape);
+    exe::unit::sendToOthers(unit, message, 0);
 }
 inline bool placesAreSent() { return isHost() && reinterpret_cast<const u8*>(theGame())[0x218C] == 0; }
-inline const Vec3& nowhere() { return global<Vec3>(0xF87574); }
+inline const Vec3& nowhere() { return exe::nowhere(); }
 
 // ---- bases
 inline Unit* nearestLandingPlace(Unit* ship) {

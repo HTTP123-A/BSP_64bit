@@ -94,12 +94,13 @@ class RUnit(Unit):                                                           # t
     def __init__(self, source, flags): super().__init__(source, flags); self.object = self.object.replace('out/obj/', 'out/obj/dll__')
 
 def built():                                                                 # which commit out/ belongs to, for tools/build/copy_out.py; empty with changed files
-    g = lambda *a: subprocess.run(['git', *a], capture_output=True, text=True).stdout.strip()
+    g = lambda *a: subprocess.run([toolchain.git(), *a], capture_output=True, text=True).stdout.strip()
     open('out/stamps/built', 'w').write('' if g('status', '--porcelain', '--untracked-files=no') else g('rev-parse', 'HEAD'))
 def main():
     if '--only' in args:
         want = {a.replace('\\', '/') for a in args[args.index('--only') + 1:]}; U = [u for u in program() + renderer() + films() if u.source in want]; [os.path.exists(u.object) and os.remove(u.object) for u in U]; return compile_all(U)
     for d in ('out/obj', 'out/bin/renderer'): os.makedirs(d, exist_ok=True)
+    python('tools/build/exe_names.py', 'check')                            # names of the game program: headers up to date, no new raw address
     game_code(); U = program(); R = renderer(); B = films(); compile_all(U + R + B)
     if max(mtime(u.object) for u in U) > mtime('out/bin/bsp64.exe'):
         link('out/bin/bsp64.exe', [u.object for u in U] + [l + '.lib' for l in LIBS], '/DEBUG', '/PDB:out/bin/bsp64.pdb', '/STACK:67108864', '/BASE:0x3F0000', '/FIXED', '/DYNAMICBASE:NO', '/MAP:out/obj/bsp64.map', '/INCREMENTAL:NO', '/OPT:NOREF,NOICF', rsp='out/obj/bsp64.rsp')

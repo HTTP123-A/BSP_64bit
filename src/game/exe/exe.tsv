@@ -1,0 +1,65 @@
+# exe.tsv - every function, variable, class table and table slot of the game program (bsp_hybrid.exe) that our C++ uses, by name.
+# The only place in src/game with these addresses (besides the rows that say which function of the game a C++ function replaces).
+# tools/build/exe_names.py makes functions.h, globals.h and vtables.h from it; "python -B tools/build/exe_names.py check" fails when they are old
+# or when a source file has more raw addresses than src/game/exe/raw_baseline.tsv allows.
+# When a function gets its own C++: delete its row here and call the C++ function by its name (its callers then fail to compile until they do).
+#
+# kind    fn: a function. signature = "result convention(parameters)", convention thiscall | fastcall | stdcall | cdecl;
+#             fastcall: the first two parameters go in ecx, edx. A pointer to an object of the game is "const void*" unless the result needs its type.
+#         var: a variable of the game; signature = its C++ type. Read and write it as exe::name().
+#         vtable: the address of a class table (what the first word of an object holds). slot: byte offset of a function in a class table.
+# name    namespace::name inside namespace exe (fn, var) or exe::vtable / exe::slot. "?" in the note = guessed from its use.
+# state   lifted = only the translated code of the game exists; port = C++ in the machine-port form (*_game32.cpp, physics_port, AI ports);
+#         cpp = our clean C++ exists (then the row should go: call it directly)
+#kind	address	name	signature	state	note
+fn	0x81F980	ship::bindSectionPoints	void thiscall(const void* ship)	lifted	ShipUnit_BindSectionPoints_Provisional; what every ship does in fillInPlaces
+fn	0x8255B0	unit::update	void thiscall(const void* unit, float seconds)	port	UnitInstance_Update (ue_game32.cpp)
+fn	0x825F20	vehicle::move	void thiscall(const void* vehiclePart, float seconds)	lifted	the ship part at +0x310 of a ship
+fn	0x811AB0	vehicle::showPlace	void thiscall(const void* vehiclePart, float seconds)	port	ue32_run_shifted_controller_update_811ab0
+fn	0x6CDC70	airBase::move	void thiscall(const void* airBase, float seconds)	lifted
+fn	0x6BA6A0	airBase::mayFollow	bool thiscall(const void* airBase, const void* command, const void* target)	lifted
+fn	0x6C6630	airBase::getProperty	bool thiscall(const void* airBase, const void* name, void* answer)	port	BSP_AirOpsBlock_GetProperty
+fn	0x7584B0	airBase::isBusy	bool thiscall(const void* airBase)	lifted	? planes wait or fly
+fn	0x6CD6C0	airBase::handleMessage	bool thiscall(const void* airBase, const void* note)	lifted
+fn	0x758090	runway::move	void thiscall(const void* runway, float seconds)	lifted
+fn	0x6BEE40	runway::followOwner	void thiscall(const void* runway, float seconds)	cpp	planes/air_traffic.cpp followOwner(Holder*, float): types differ (Runway / Holder), settle them first
+fn	0x8162B0	ship::mayFollow	bool thiscall(const void* ship, const void* command, const void* target)	port	ent_cmdavail_8162b0 (AI port)
+fn	0x812B00	ship::knowsCommand	bool thiscall(const void* ship, const char* command)	port	ShipUnit_IsCommandAvailable (physics_port)
+fn	0x815870	ship::getProperty	void thiscall(const void* ship, const void* name, void* answer)	port	Ship_GetPropertyTorpedoStock
+fn	0x827B90	ship::startFailureAtOnce	bool thiscall(const void* ship, const void* name, const void* arguments)	lifted
+fn	0x92D730	body::axisSpeed	float thiscall(const void* body)	port	UnitController_GetBodyAxisSpeed; metres per second ?
+fn	0x758CF0	deck::planeOfNote	void* thiscall(const void* note, float late)	lifted	argcount.inc says 0 arguments: "late" belongs to slot::deck::planeArrived (src/x64 has it so)
+fn	0x6CFAF0	deck::construct	ships::DeckTraffic* thiscall(void* memory, const void* ship)	lifted
+fn	0x6CEB70	deck::destructBase	void thiscall(const void* deck)	lifted
+fn	0x6CFE90	deck::distanceToLift	float thiscall(const void* deck, const void* plane)	lifted	metres
+fn	0x811890	ship::yawRateNow	float thiscall(const void* ship, float rudder)	lifted
+fn	0x438B10	math::turnBetween	float stdcall(float a, float b)	port	a - b, -pi .. pi (cam_game32.cpp and guns_game32.cpp both have it)
+fn	0x810900	math::approach	void thiscall(void* value, float target, float seconds)	lifted	a SmoothedValue
+fn	0x6BC0C0	math::directionOf	void thiscall(float* out, float heading)	port	mg32_heading_dir_6bc0c0; out[2]
+fn	0x812FA0	helm::fillInOrder	void thiscall(void* helm, float throttle, float rudder, u32 isEmergency, s32 steps)	port	ue32_order_ring_backfill_812fa0
+fn	0x815440	helm::clampOrder	void thiscall(void* out, float throttle, float rudder, u32 isEmergency)	port	ue32_order_record_construct_clamped_815440
+fn	0x818EA0	ship::resetAfterMove	void thiscall(const void* ship)	port	ue32_l3c_reset_pose_state_818ea0
+fn	0x9583C0	unit::setPlace	void thiscall(const void* unit, const void* place)	port	ue32_unit_set_world_position_9583c0
+fn	0x9585B0	unit::setMatrix	void thiscall(const void* unit, const void* matrix)	cpp	ships/unit_basics.cpp setMatrixOf(Ship*, ...): it is called for any unit, so its type must become Unit first
+fn	0x810630	ship::pointOnWake	void thiscall(const void* wake, float distance, void* place, void* direction, float* rest)	lifted
+fn	0x70D080	formation::stationOf	const ships::StationRow* thiscall(const void* formation, const void* ship)	lifted
+fn	0x7EDF00	message::constructPlace	void thiscall(void* message, const void* place, s32 shape)	lifted
+fn	0x77C7B0	unit::sendToOthers	void thiscall(const void* unit, const void* message, u32 zero)	lifted
+var	0xF876B0	stepNumber	s32		fixed steps since the start (ai/ai/game_calls.h reads it as volatile uint32_t)
+var	0xE0B51C	helmDelay	s32		steps between an order and its effect
+var	0xF87574	nowhere	game::Vec3		the place of a unit that has none
+var	0xE08FC8	liftRoom	float		metres ? around the lift where no plane may stand
+vtable	0xCF8B40	RunwayBreaksNote	-	-
+vtable	0xCF8B54	RunwayIsMendedNote	-	-
+vtable	0xCF8B68	HangarBreaksNote	-	-
+vtable	0xCF8B7C	HangarIsMendedNote	-	-
+vtable	0xCFB9F4	Lift	-	-
+vtable	0xCFB9C8	LiftOwner	-	-
+vtable	0xCF88F8	NoOwner	-	-
+vtable	0xCF89B4	Watcher	-	-
+slot	0x0	object::destruct	-	-	argument 1 = free the memory too
+slot	0x38	node::setPose	-	-	a scene node, the matrix
+slot	0x50	deck::planeArrived	-	-	DeckTraffic: (slot, plane, late seconds)
+slot	0xD8	unit::afterPlacing	-	-
+slot	0x220	ship::startFromMessage	-	-	the failure functions
+slot	0x224	ship::endFromMessage	-	-

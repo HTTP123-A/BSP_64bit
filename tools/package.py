@@ -31,7 +31,7 @@ def make():
         if n == 'boot.ini' and os.path.exists(P + '/' + n): continue
         open(P + '/' + n, 'wb').write(b'\xef\xbb\xbf' + open('src/start/' + n, encoding='utf-8-sig').read().replace('\r', '').replace('\n', '\r\n').encode())
     for a, b in {'bsp64.exe': 'boot.exe', 'bsp64.pdb': 'boot.pdb', 'bsp_guest.exe': 'bsp_guest.exe', 'renderer/bsp_r4.dll': 'renderer/bsp_r4.dll'}.items(): put('out/bin/' + a, 'bin/' + b)
-    open(P + '/bin/build.txt', 'w').write(subprocess.run(['git', 'describe', '--always', '--dirty'], capture_output=True, text=True).stdout)
+    open(P + '/bin/build.txt', 'w').write(subprocess.run([toolchain.git(), 'describe', '--always', '--dirty'], capture_output=True, text=True).stdout)
     put('config/replace.ini', 'bin/clean/replace.ini'); put('config/game/bsp_ultra.ini', 'bin/config/game/bsp_ultra.ini'); shutil.copytree(SET['shaders'], P + '/bin/renderer/analysis')
     put('out/bin/bink64.dll', 'bin/imports/films/bink64/bink64.dll')
     for n in ('COPYING.LGPLv2.1', 'README.txt'): put(FILMS + n, 'bin/imports/films/bink64/' + n)

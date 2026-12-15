@@ -1,13 +1,25 @@
-# toolchain.py - finds the Visual Studio compiler and the Windows SDK, and how many compilers may run at once
-import functools, glob, json, os, subprocess, sys
+# toolchain.py - finds the Visual Studio compiler, the Windows SDK and git, and how many compilers may run at once
+# Any Visual Studio 2022 with the C++ x64/x86 tools works (Build Tools, Community, Professional, Enterprise, any folder). Order: the folder that
+# tools/setup/setup.ps1 found (tools/setup/found_tools.json, not in git), then vswhere. The same file names git when it is not on PATH.
+import functools, glob, json, os, shutil, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 @functools.lru_cache(None)
-def vcvars(bits):
+def found():
+    try: return json.load(open(ROOT + '/tools/setup/found_tools.json', encoding='utf-8-sig'))
+    except Exception: return {}
+def _vs_dirs():
+    f = found().get('vs')
+    if f: yield f
     where = os.environ.get('ProgramFiles(x86)', r'C:\Program Files (x86)') + r'\Microsoft Visual Studio\Installer\vswhere.exe'
-    vs = subprocess.run([where, '-products', '*', '-latest', '-requires', 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64', '-property', 'installationPath'], capture_output=True, text=True).stdout.strip()
-    f = vs + r'\VC\Auxiliary\Build\vcvars%d.bat' % bits
-    if not os.path.exists(f): sys.exit('Visual Studio Build Tools with C++ are missing')
-    return f
+    if os.path.exists(where):
+        r = subprocess.run([where, '-products', '*', '-version', '[17.0,18.0)', '-requires', 'Microsoft.VisualStudio.Component.VC.Tools.x86.x64', '-sort', '-property', 'installationPath'], capture_output=True, text=True)
+        yield from (l.strip() for l in r.stdout.splitlines() if l.strip())
+@functools.lru_cache(None)
+def vcvars(bits):
+    for vs in _vs_dirs():
+        f = vs + r'\VC\Auxiliary\Build\vcvars%d.bat' % bits
+        if os.path.exists(f): return f
+    sys.exit('Visual Studio 2022 with the C++ x64/x86 build tools is missing (run tools\\setup\\setup.cmd, Builder)')
 @functools.lru_cache(None)
 def env():
     keep = ROOT + '/out/env64.json'
@@ -19,4 +31,22 @@ def env():
 def tool(name):
     e = env(); path = e[next(k for k in e if k.upper() == 'PATH')]
     return next(p + '\\' + name for p in path.split(';') if os.path.exists(p + '\\' + name))
-def fxc(): return sorted(glob.glob(r'C:\Program Files (x86)\Windows Kits\10\bin\*\x64\fxc.exe'))[-1]
+def kits_root():
+    if found().get('kits_root'): return found()['kits_root']
+    try:
+        import winreg
+        for view in (winreg.KEY_WOW64_64KEY, winreg.KEY_WOW64_32KEY):
+            try:
+                with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r'SOFTWARE\Microsoft\Windows Kits\Installed Roots', 0, winreg.KEY_READ | view) as k: return winreg.QueryValueEx(k, 'KitsRoot10')[0]
+            except OSError: pass
+    except ImportError: pass
+    return r'C:\Program Files (x86)\Windows Kits\10'
+def fxc():
+    ver = lambda f: tuple(int(x) for x in os.path.basename(os.path.dirname(os.path.dirname(f))).split('.') if x.isdigit())
+    c = sorted(glob.glob(os.path.join(kits_root(), 'bin', '10.*', 'x64', 'fxc.exe')), key=ver)
+    if not c: sys.exit('fxc.exe of the Windows SDK is missing (run tools\\setup\\setup.cmd, Builder)')
+    return c[-1]
+@functools.lru_cache(None)
+def git():
+    f = found().get('git')
+    return f if f and os.path.exists(f) else (shutil.which('git') or 'git')

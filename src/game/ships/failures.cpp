@@ -31,7 +31,11 @@ bool getPower(const Ship* ship, const String* name, u32, float* power) {
 
 // ---- failures by name. arguments = what the script function got
 FailureNote* constructEngineJam(FailureNote* note) { return new (note) FailureNote(kEngineJamNote, 0xD0343C, kDefaultSeconds); }
-bool start(Submarine* ship, const String* name, const void* arguments) {
+const Submarine* asSubmarine(const Ship* ship) { return static_cast<const Submarine*>(ship); }   // after ship->is(Kind::Submarine)
+}  // namespace
+
+namespace failures {                                                         // ship_functions.h: mother_ship.cpp calls them directly
+bool start(Ship* ship, const String* name, const void* arguments) {
     if (isNamed(name, "Explosion")) {
         ExplosionNote note(kExplosionNote, 0xD03414, kDefaultSeconds);
         note.part = luaInteger(arguments, 2);
@@ -45,34 +49,37 @@ bool start(Submarine* ship, const String* name, const void* arguments) {
         FailureNote note(0, 0, 0.0f);
         send(ship, *constructEngineJam(&note), kToAll);
         jamEngine(ship->repair, arguments);
-    } else if (isNamed(name, "Periscope") && ship->is(Kind::Submarine) && ship->periscopeState != kPeriscopeBroken) breakPeriscope(ship->body.get());
+    } else if (isNamed(name, "Periscope") && ship->is(Kind::Submarine) && asSubmarine(ship)->periscopeState != kPeriscopeBroken) breakPeriscope(ship->body.get());
     return true;
 }
-bool get(const Submarine* ship, const String* name, u32 value, u8* answer) {
+bool get(const Ship* ship, const String* name, u32 value, u8* answer) {
     if (isNamed(name, "SteeringJam")) *answer = ship->steeringIsJammed;
     else if (isNamed(name, "EngineJam")) *answer = ship->engineIsJammed;
-    else if (isNamed(name, "Periscope") && ship->is(Kind::Submarine)) *answer = ship->periscopeState == kPeriscopeBroken;
+    else if (isNamed(name, "Periscope") && ship->is(Kind::Submarine)) *answer = asSubmarine(ship)->periscopeState == kPeriscopeBroken;
     else return unitHasFailure(ship, name, value, answer);
     return true;
 }
-bool isOver(Submarine* ship, const String* name, u32) {                      // mended, or the script ends it
+bool isOver(Ship* ship, const String* name, u32) {                      // mended, or the script ends it
     if (isNamed(name, "SteeringJam")) send(ship, FailureNote(kSteeringFreeNote, 0xD03450, kDefaultSeconds), kToAll);
     else if (isNamed(name, "EngineJam")) send(ship, FailureNote(kEngineFreeNote, 0xD03464, kDefaultSeconds), kToAll);
-    else if (isNamed(name, "Periscope") && ship->is(Kind::Submarine) && ship->periscopeState == kPeriscopeBroken) mendPeriscope(ship->body.get());
+    else if (isNamed(name, "Periscope") && ship->is(Kind::Submarine) && asSubmarine(ship)->periscopeState == kPeriscopeBroken) mendPeriscope(ship->body.get());
     return true;
 }
 
 // ---- the messages arrive
+namespace {
 template <class F> void forSmokes(const Ship* ship, F f) {
     for (s32 i = 0; i < ship->smokeCount; ++i)
         if (CountedObject* smoke = ship->smokes.get()[i].get()) f(smoke);
 }
-void startFromMessage(Ship* ship, const ExplosionNote* note) {
-    if (isKind(note, kExplosionNote)) {
+}  // namespace
+void startFromMessage(Ship* ship, const Message* message) {
+    if (isKind(message, kExplosionNote)) {
+        const auto* const note = static_cast<const ExplosionNote*>(message);
         if (const DamageSection* section = sectionOf(ship->shipClass.get(), note->part, note->section))
             startExplosion(ship, note->part, note->section, section->place, note->valueA, note->valueB, note->valueC);
-    } else if (isKind(note, kSteeringJamNote)) ship->steeringIsJammed = 1;
-    else if (isKind(note, kEngineJamNote)) {
+    } else if (isKind(message, kSteeringJamNote)) ship->steeringIsJammed = 1;
+    else if (isKind(message, kEngineJamNote)) {
         ship->engineIsJammed = 1;
         forSmokes(ship, startEffect);
     }
@@ -84,16 +91,18 @@ void endFromMessage(Ship* ship, const Message* note) {
         forSmokes(ship, stopEffect);
     }
 }
+}  // namespace failures
 
+namespace {
 x32::Rep rows[] = {
     {0x8131E0, "ship_failures", "setPower", GAME_MEMBER(setPower)},
     {0x813250, "ship_failures", "getPower", GAME_MEMBER(getPower)},
     {0x7619B0, "ship_failures", "constructEngineJam", GAME_MEMBER(constructEngineJam)},
-    {0x8132C0, "ship_failures", "start", GAME_MEMBER(start)},
-    {0x8135C0, "ship_failures", "get", GAME_MEMBER(get)},
-    {0x813660, "ship_failures", "isOver", GAME_MEMBER(isOver)},
-    {0x8198A0, "ship_failures", "startFromMessage", GAME_MEMBER(startFromMessage)},
-    {0x8137B0, "ship_failures", "endFromMessage", GAME_MEMBER(endFromMessage)},
+    {0x8132C0, "ship_failures", "start", GAME_MEMBER(failures::start)},
+    {0x8135C0, "ship_failures", "get", GAME_MEMBER(failures::get)},
+    {0x813660, "ship_failures", "isOver", GAME_MEMBER(failures::isOver)},
+    {0x8198A0, "ship_failures", "startFromMessage", GAME_MEMBER(failures::startFromMessage)},
+    {0x8137B0, "ship_failures", "endFromMessage", GAME_MEMBER(failures::endFromMessage)},
 };
 const bool installed = game::install(rows);
 }  // namespace

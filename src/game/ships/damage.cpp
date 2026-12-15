@@ -76,11 +76,13 @@ void applyDamage(Living* unit, float amount) {
     if (before != unit->health) reportHealth(unit, unit->health < before ? "damage" : "repair", before / unit->fullHealth, unit->health / unit->fullHealth);
 }
 void repairBy(Living* unit, float amount) { thiscall<void, 0x879070>(unit, -amount); }
-void resetCondition(Ship* ship) {
+}  // namespace
+void resetCondition(Ship* ship) {                                           // ship_functions.h
     heal(ship);
     ship->enginePower = ship->steeringPower = 1.0f;
     ship->engineIsJammed = ship->steeringIsJammed = 0;
 }
+namespace {
 void releaseModels(Living* unit) {                                           // it leaves the screen for good
     if (const Unit* viewed = viewedUnit(unit); viewed && viewed == controlledUnit()) endControl();
     releaseModel(unit);
