@@ -1,0 +1,65 @@
+// group_orders.cpp - giving a group its command, asking what it is busy with, and letting the command work from time to time.
+#include "commands.h"
+#include "judgement.h"
+
+namespace game::ai {
+void setCommand(Group* group, Command* command) {
+    if (group->command) destroyCommand(group->command.get());
+    setRef(group->command, command);
+}
+static void forwardOrder(Group* group, u32 order, const Target* target) { if (group->command) tellMemberOrder(group->command.get(), order, target); }
+
+// ---- what it is busy with
+static const Vec3& placeOf(const Group* group) { return static_cast<const MoveCommand*>(group->command.get())->place; }
+static bool isGoingTo(const Group* group, CommandKind kind, const Vec3& place) { return isCommand(group->command.get(), kind) && squareOfDistance(placeOf(group), place) < 1.0f; }
+static bool isMovingTo(const Group* group, const Vec3* place) { return isGoingTo(group, kMove, *place); }
+static bool isRegroupingTo(const Group* group, const Vec3* place) { return isGoingTo(group, kRegroupingMove, *place); }
+bool isPatrollingTo(const Group* group, const Vec3* place) { return isGoingTo(group, kPatrolTo, *place); }
+bool isSelling(const Group* group) { return isCommand(group->command.get(), kSelling); }
+constexpr float kArrived = 100.0f;                                           // metres
+bool isEngaged(const Group* group) {                                         // it has something to do before the planner may think of it again
+    const Command* command = group->command.get();
+    if (isCommand(command, kAttack) || isCommand(command, kDefend)) return true;
+    return isCommand(command, kMove) && squareOfDistance(placeOf(group), leaderPoint(group)) > kArrived * kArrived;
+}
+
+// ---- orders. A group that already does it goes on
+void orderDefendPosition(Group* group) { if (!isCommand(group->command.get(), kDefendPosition)) setCommand(group, newPlainCommand(tables::kDefendPosition, group)); }
+void orderPatrolTo(Group* group, const Vec3* place) { if (!isPatrollingTo(group, place)) setCommand(group, newMove(tables::kPatrolTo, group, *place)); }
+static void orderMove(Group* group, const Vec3* place, float boldness) {     // boldness 0 .. 1: how often aircraft go straight although enemies stand on the way
+    const Unit* leader = group->leader();
+    if (!leader || isMovingTo(group, place)) return;
+    const bool isCautious = !isShip(leader) && isWorthCaution(group, place) && randomShare() > boldness;
+    setCommand(group, isCautious ? newCautiousMove(group, *place) : newMove(tables::kMoveTo, group, *place));
+}
+
+// ---- every step of the game: the command hears what its members were ordered, and works when its time has come
+static void updateGroup(Group* group) {
+    Command* const before = group->command.get();
+    if (group->members.isEmpty() || !before) return;
+    for (Ref<Unit> unit : group->members)
+        if (Director* director = directorOf(unit.get())) forwardOrder(group, orderNow(director), orderedTarget(director));
+    if (group->nextTick > gameTime()) return;
+    tickCommand(group->command.get());
+    float least, most;
+    tickPeriod(group->command.get(), &least, &most);                         // the work may have brought a new command
+    group->nextTick = gameTime() + randomBetween(least, most);
+}
+
+namespace {
+x32::Rep rows[] = {
+    {0xA2BD00, "ai_rules", "setCommand", GAME_MEMBER(setCommand)},
+    {0xA2BD90, "ai_rules", "forwardOrder", GAME_MEMBER(forwardOrder)},
+    {0xA2C150, "ai_rules", "isMovingTo", GAME_MEMBER(isMovingTo)},
+    {0xA2C1C0, "ai_rules", "isRegroupingTo", GAME_MEMBER(isRegroupingTo)},
+    {0xA2C230, "ai_rules", "isPatrollingTo", GAME_MEMBER(isPatrollingTo)},
+    {0xA2BE10, "ai_rules", "isSelling", GAME_MEMBER(isSelling)},
+    {0xA2CB10, "ai_rules", "isEngaged", GAME_MEMBER(isEngaged)},
+    {0xA2BE20, "ai_rules", "orderDefendPosition", GAME_MEMBER(orderDefendPosition)},
+    {0xA2C310, "ai_rules", "orderPatrolTo", GAME_MEMBER(orderPatrolTo)},
+    {0xA2CCF0, "ai_rules", "orderMove", GAME_MEMBER(orderMove)},
+    {0xA2C790, "ai_rules", "updateGroup", GAME_MEMBER(updateGroup)},
+};
+const bool installed = install(rows);
+}  // namespace
+}  // namespace game::ai

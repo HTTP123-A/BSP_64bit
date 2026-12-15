@@ -1,0 +1,46 @@
+// by hand: fix_scene, 15.12.2026; the judge: proven
+#include "h991d60_calls.h"
+
+namespace game::h991d60 {
+namespace {
+// 991D60
+// std::use_facet<ctype<char>>: asks the locale, then the global one; otherwise the facet is made once for all
+Facet* std_use_facet(const Locale* locale) {
+    Lock lock{};
+    exe::function_BF5993(&lock, 0);
+    Ref<Facet> saved = g_F8A2F0;
+    if (g_F8A2F4 == 0u) {                                                 // the number of this kind of facet
+        Lock lock2{};
+        exe::function_BF5993(&lock2, 0);
+        if (g_F8A2F4 == 0u) g_F8A2F4 = ++g_109DCB8;
+        exe::function_BF59B4(&lock2);
+    }
+    const u32 number = g_F8A2F4;
+    const FacetTable* table = locale->table.get();
+    Facet* facet = number < table->count ? table->facets.get()[number].get() : nullptr;
+    if (!facet && table->alsoGlobal) {
+        table = exe::function_BF5ACC();
+        if (number < table->count) facet = table->facets.get()[number].get();
+    }
+    if (!facet) facet = saved.get();
+    if (!facet) {
+        if (exe::std_facet_Getcat(&saved) == -1) {
+            Bad_cast_std error{};
+            exe::function_BF6477(&error, kText_bad_cast);
+            exe::throwException(&error, 0xde182c);
+        }
+        facet = saved.get();
+        g_F8A2F0 = saved;
+        exe::function_98D9C0(facet);
+        exe::function_BF5BC4(facet);                                      // lets it die with the program
+    }
+    exe::function_BF59B4(&lock);
+    return facet;
+}
+
+x32::Rep rows[] = {
+    {0x991D60, "auto_scene", "std_use_facet", GAME_CDECL(std_use_facet)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

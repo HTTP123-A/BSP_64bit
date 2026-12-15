@@ -1,0 +1,619 @@
+// xmenu55c5a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xmenu55c5a0e_calls.h"
+#include "../auto/plain_support.h"
+
+namespace game::xmenu55c5a0e {
+namespace {
+// 55C5A0
+// to polish: 48 places without a name, block left with break, long
+void ControlBindingScreen_UpdateBindingRowText(ControlBindingScreen* self) {
+    struct { String part; u8 rest[16]; } string7_{};
+    String& string7 = string7_.part;
+    at<s32>(&string7, 20) = addressOf(self);
+    auto* singleton = exe::InputSettings_GetSingleton(self);
+    const s32 value_16C = self->field_16C;
+    at<s32>(&string7, 8) = addressOf(singleton);
+    GuiWidget* guiWidget = pointer<GuiWidget>(singleton->field_18 + value_16C * 8);
+    struct { String part; u8 rest[4]; } string8_{};
+    String& string8 = string8_.part;
+    at<s32>(&string8, 8) = addressOf(guiWidget);
+    auto* n9C = exe::STL_InputDeviceMap_Index_N9C(&singleton->field_8, guiWidget);
+    auto* guiWidget2 = as<GuiWidget>(advance(self->field_20.get(), 332));
+    at<s32>(&string7, 16) = addressOf(n9C);
+    auto* table = (*guiWidget2->head.get()).get();
+    at<s32>(&string7, 12) = addressOf(guiWidget2);
+    struct { String part; u8 rest[8]; } string9_{};
+    String& string9 = string9_.part;
+    at<s32>(&string9, 12) = addressOf(table);
+    struct { String part; u8 rest[8]; } string_{};
+    String& string = string_.part;
+    String string2{};
+    String string3{};
+    struct { String part; u8 rest[8]; } string4_{};
+    String& string4 = string4_.part;
+    String string5{};
+    String string6{};
+    Object_4 local{};
+    String string10{};
+    Object_4 local2{};
+    String string11{};
+    s32 stricmp{};
+    Object_4* object{};
+    Object_8* object2{};
+    Object_10* child_4{};
+    Object_10* lowerBound{};
+    Object_10* child_42{};
+    for (;;) {
+        Object_9* object3 = pointer<Object_9>(at<s32>(pointer<u8>(at<s32>(&string7, 20)), 32));
+        auto* guiWidget_150 = object3->guiWidget_150.get();
+        if (table == guiWidget_150) {
+            exe::ControlBindingScreen_ShowConflictText(at<s32>(&string7, 20));
+            return;
+        }
+        const s32 global_E086A0 = g_E086A0;
+        auto* size = table->size.get();
+        at<s32>(&string, 12) = addressOf(size);
+        string4.construct(pointer<char>(global_E086A0));
+        auto* childByName = exe::GuiWidget_FindChildByName(size, &string4, 0);
+        auto* characters = string4.characters.get();
+        const bool yes = !childByName;
+        if (characters) {
+            SizedStoragePool* sizedStoragePool = pointer<SizedStoragePool>(string4.length + 1);
+            auto* singleton2 = exe::SizedStoragePool_GetSingleton(sizedStoragePool);
+            exe::SizedStoragePool_ReturnBlock(singleton2, singleton2, characters, sizedStoragePool, 1);
+        }
+        if (!yes) {
+            const s32 global_E086A02 = g_E086A0;
+            string2.construct(pointer<char>(global_E086A02));
+            auto* string12 = as<String>(advance(exe::GuiWidget_FindChildByName(at<s32>(&string, 12), &string2, 1), 244));
+            string.length = 0;
+            string.characters.address = 0;
+            string.assign(*string12);
+            string2.destroy();
+            do {
+                object2 = pointer<Object_8>(at<s32>(&string7, 16));
+                child_4 = object2->field_4.get();
+                lowerBound = exe::STL_WordVectorMap_LowerBound(object2, &string);
+                child_42 = object2->field_4.get();
+                local.field_4.address = addressOf(lowerBound);
+                local.field_0.address = addressOf(object2);
+                if (lowerBound != child_42) {
+                    if (string.length == 0) {
+                        stricmp = lowerBound->field_C != 0 ? -1 : 0;
+                    }
+                    else {
+                        if (lowerBound->field_C == 0) {
+                            object = &local;
+                            break;
+                        }
+                        stricmp = exe::stricmp(string.characters, lowerBound->field_10);
+                    }
+                    if (stricmp >= 0) {
+                        object = &local;
+                        break;
+                    }
+                }
+                local2.field_4.address = object2->field_4.address;
+                local2.field_0.address = addressOf(object2);
+                object = &local2;
+            } while (false);
+            auto* child_43 = object->field_4.get();
+            if (child_43 != child_4) {
+                const s32 global_E086A4 = g_E086A4;
+                string5.construct(pointer<char>(global_E086A4));
+                GuiWidget* guiWidget4 = pointer<GuiWidget>(at<s32>(&string, 12));
+                at<s32>(&string, 8) = addressOf(exe::GuiWidget_FindChildByName(guiWidget4, &string5, 1));
+                string5.destroy();
+                const s32 global_E086A8 = g_E086A8;
+                string3.construct(pointer<char>(global_E086A8));
+                auto* childByName2 = exe::GuiWidget_FindChildByName(guiWidget4, &string3, 1);
+                auto* characters2 = string3.characters.get();
+                at<s32>(&string4, 12) = addressOf(childByName2);
+                if (characters2) {
+                    SizedStoragePool* sizedStoragePool2 = pointer<SizedStoragePool>(string3.length + 1);
+                    auto* singleton3 = exe::SizedStoragePool_GetSingleton(sizedStoragePool2);
+                    exe::SizedStoragePool_ReturnBlock(singleton3, singleton3, characters2, sizedStoragePool2, 1);
+                }
+                GuiWidget* guiWidget5 = pointer<GuiWidget>(at<s32>(&string8, 8));
+                InputSettings* inputSettings = pointer<InputSettings>(at<s32>(&string7, 8));
+                const s32 bindingSlotText = exe::InputSettings_BindingSlotText(inputSettings, &string10, guiWidget5, &string, 0);
+                exe::GuiText_SetLocalisedSource(at<s32>(&string, 8), childByName2, bindingSlotText, 1);
+                string10.destroy();
+                exe::GuiText_SetLocalisedSource(childByName2, childByName2, exe::InputSettings_BindingSlotText(inputSettings, &string11, guiWidget5, &string, 1), 1);
+                string11.destroy();
+                const s32 value = exe::InputSettings_FindBindingConflict(inputSettings, guiWidget5, &string, 0, 0);
+                const s32 global_E086AC = g_E086AC;
+                at<u8>(&string4, 8) = u8(value);
+                string7.construct(pointer<char>(global_E086AC));
+                auto* childByName3 = exe::GuiWidget_FindChildByName(at<s32>(&string, 12), &string7, 1);
+                string7.destroy();
+                callVirtual(childByName3, 13 /* SetVisible */, {at<s32>(&string4, 8)});
+                if (u8(value) != 0) {
+                    exe::NativeString_Assign(&string9, kText_Left_Text);
+                    at<float>(&string, 8) = at<float>(pointer<u8>(at<s32>(&string, 8)), 276) / 9.6e+02f;
+                    const float x = -at<float>(&string, 8);
+                    exe::GuiWidget_SetLocalX(exe::GuiWidget_FindChildByName(childByName3, &string9, 1), x);
+                    string9.destroy();
+                }
+                const s32 value2 = exe::InputSettings_FindBindingConflict(at<s32>(&string7, 8), guiWidget5, &string, 1, 0);
+                const s32 global_E086B0 = g_E086B0;
+                at<u8>(&string4, 8) = u8(value2);
+                string6.construct(pointer<char>(global_E086B0));
+                auto* childByName4 = exe::GuiWidget_FindChildByName(at<s32>(&string, 12), &string6, 1);
+                string6.destroy();
+                callVirtual(childByName4, 13 /* SetVisible */, {at<s32>(&string4, 8)});
+                if (u8(value2) != 0) {
+                    exe::NativeString_Assign(&string8, kText_Left_Text);
+                    at<float>(&string4, 12) = at<float>(pointer<u8>(at<s32>(&string4, 12)), 276) / 9.6e+02f;
+                    const float x2 = -at<float>(&string4, 12);
+                    exe::GuiWidget_SetLocalX(exe::GuiWidget_FindChildByName(childByName4, &string8, 1), x2);
+                    string8.destroy();
+                }
+            }
+            string.destroy();
+            guiWidget2 = pointer<GuiWidget>(at<s32>(&string7, 12));
+        }
+        GuiWidget* guiWidget3 = pointer<GuiWidget>(at<s32>(&string9, 12));
+        table = pointer<GuiWidget>(guiWidget3->table);
+        at<s32>(&string9, 12) = addressOf(table);
+    }
+}
+
+// 55CCC0
+void ControlBindingScreen_AdjustSetting(ControlBindingScreen* self, s32 arg1) {
+    auto* singleton = exe::InputSettings_GetSingleton(self);
+    const s32 value_16C = self->field_16C;
+    const s32 value = singleton->field_18 + value_16C * 8;
+    const s32 n9C = addressOf(exe::STL_InputDeviceMap_Index_N9C(&singleton->field_8, value));
+    auto* p = &self->field_184;
+    auto* n2C = exe::STL_Tree_MapIndex_StringSensitivity_N2C(n9C + 24, p);
+    WeatherFloatMap* weatherFloatMap = pointer<WeatherFloatMap>(n9C + 36);
+    auto* orInsert = exe::WeatherFloatMap_LookupOrInsert(weatherFloatMap, p);
+    const float orInsert2 = *orInsert;
+    const s32 n2C2 = *n2C;
+    if (n2C2 == 3 || n2C2 == 4) {
+        const float x = -0.0f - orInsert2;
+        exe::InputConfiguration_SetDeviceAxisValue(singleton, value, p, x);
+        auto* guiWidget_70 = self->field_190->guiWidget_70.get();
+        const s32 value2 = x > 0.0f ? kText_FE_opt_normal : kText_FE_opt_inverted;
+        String string{};
+        exe::NativeString_Assign(&string, kText_var_Text);
+        exe::GuiText_SetLocalisedCString(exe::GuiWidget_FindChildByName(guiWidget_70, &string, 1), 1, value2, 1);
+        string.destroy();
+        self->field_19C = 1;
+        return;
+    }
+    float x2 = float(arg1) * 0.25f + orInsert2;
+    if (0.25f > x2) {
+        x2 = 0.25f;
+    }
+    else if (x2 > 2.75f) x2 = 2.75f;
+    exe::InputConfiguration_SetDeviceAxisValue(singleton, value, p, x2);
+    auto* guiWidget_702 = self->field_190->guiWidget_70.get();
+    auto* orInsert3 = exe::WeatherFloatMap_LookupOrInsert(weatherFloatMap, p);
+    exe::ControlBindingScreen_SetSliderRow(guiWidget_702, -1 - s32(*orInsert3 * -4.0f));
+    self->field_19C = 1;
+}
+
+// 55D180
+// to be polished: plain form, because: plain form asked for
+void enter_55D180(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg2 = memory<u32>(entry + 8), &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
+    u32 &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10), &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18);
+    u32 &word1C = memory<u32>(entry - 0x1C), &word20 = memory<u32>(entry - 0x20), &word24 = memory<u32>(entry - 0x24), &word28 = memory<u32>(entry - 0x28);
+    u32 &word2C = memory<u32>(entry - 0x2C), &word30 = memory<u32>(entry - 0x30), &word34 = memory<u32>(entry - 0x34), &word38 = memory<u32>(entry - 0x38);
+    u32 &word3C = memory<u32>(entry - 0x3C);
+    eax = memory<u32>(x32::g_fs);
+    word4 = 0xFFFFFFFFu;
+    word8 = 0xC6DED8u;
+    wordC = eax;
+    memory<u32>(x32::g_fs) = (entry - 0xC);
+    word28 = ebp;
+    ebp = arg1;
+    { const u32 result = u32(ebp); zero = result == 0; }
+    word2C = esi;
+    esi = ecx;
+    if (zero) goto at55D30E;
+    word30 = edi;
+    edi = arg2;
+    ecx = edi;
+    enter(c, entry - 0x30, 0xA9C920u, 0x55D1B4u);  // GuiListbox_GetSelectedIndex
+    ecx = memory<u32>(esi + 0x160);
+    memory<u32>(esi + ecx * 4 + 0x164) = eax;
+    if (memory<u32>(esi + 0x160) != 0) goto at55D26D;
+    word34 = 0xCEE6BCu;  // "_help"
+    ecx = entry - 0x24;
+    enter(c, entry - 0x34, 0x41E870u, 0x55D1DCu);  // NativeString_Assign
+    edx = entry - 0x24;
+    word34 = edx;
+    eax = entry - 0x14;
+    word38 = eax;
+    ecx = ebp + 0xF4;
+    word4 = 0;
+    enter(c, entry - 0x38, 0x4261A0u, 0x55D1F9u);  // NativeString_Concat
+    ecx = memory<u32>(0xE1930Cu);
+    word34 = eax;
+    part<u8>(word4, 0) = u8(1);
+    enter(c, entry - 0x34, 0x54A0C0u, 0x55D20Au);  // MainMenuCommandBar_SetHelpLine
+    eax = word10;
+    { const u32 result = u32(eax); zero = result == 0; }
+    part<u8>(word4, 0) = u8(0);
+    if (zero) goto at55D22E;
+    ecx = word14;
+    word34 = 1;
+    ecx += 1;
+    word38 = ecx;
+    word3C = eax;
+    enter(c, entry - 0x3C, 0x419CC0u, 0x55D227u);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x3C, 0xBD1510u, 0x55D22Eu);  // SizedStoragePool_ReturnBlock
+at55D22E:
+    eax = word20;
+    { const u32 result = u32(eax); zero = result == 0; }
+    word4 = 0xFFFFFFFFu;
+    if (zero) goto at55D30D;
+    ecx = word24;
+    word34 = 1;
+    ecx += 1;
+    word38 = ecx;
+    word3C = eax;
+    enter(c, entry - 0x3C, 0x419CC0u, 0x55D252u);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x3C, 0xBD1510u, 0x55D259u);  // SizedStoragePool_ReturnBlock
+    edi = word30;
+    esi = word2C;
+    ebp = word28;
+    ecx = wordC;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 0xC; return;
+at55D26D:
+    eax = memory<u32>(esi + 0x160);
+    if (eax != 1) goto at55D2D9;
+    word34 = 0xCEE698u;  // "FE_pc.cs_loadcontrollerpreset_help"
+    ecx = entry - 0x1C;
+    enter(c, entry - 0x34, 0x41E870u, 0x55D286u);  // NativeString_Assign
+    ecx = memory<u32>(0xE1930Cu);
+    edx = entry - 0x1C;
+    word34 = edx;
+    word4 = 2;
+    enter(c, entry - 0x34, 0x54A0C0u, 0x55D29Eu);  // MainMenuCommandBar_SetHelpLine
+    ecx = word18;
+    { const u32 result = u32(ecx); zero = result == 0; }
+    word4 = 0xFFFFFFFFu;
+    if (zero) goto at55D30D;
+    eax = word1C;
+    word34 = 1;
+    eax += 1;
+    word38 = eax;
+    word3C = ecx;
+    enter(c, entry - 0x3C, 0x419CC0u, 0x55D2BEu);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x3C, 0xBD1510u, 0x55D2C5u);  // SizedStoragePool_ReturnBlock
+    edi = word30;
+    esi = word2C;
+    ebp = word28;
+    ecx = wordC;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 0xC; return;
+at55D2D9:
+    if (eax != 2) goto at55D30D;
+    if (edi != memory<u32>(esi + 0x18)) goto at55D30D;
+    esi += 0xFFFFFFF8u;
+    ecx = esi;
+    enter(c, entry - 0x30, 0x55C3B0u, 0x55D2EDu);  // ControlBindingScreen_RefreshSelectedBinding
+    eax = memory<u32>(edi);
+    edx = memory<u32>(eax + 0x60);
+    word34 = 1;
+    ecx = edi;
+    enter(c, entry - 0x34, edx, 0x55D2F8u);
+    goto at55D300;
+at55D300:
+    word34 = 0;
+    ecx = esi;
+    enter(c, entry - 0x34, 0x55CEC0u, 0x55D309u);  // ControlBindingScreen_ScrollToSelection
+    if (u8(eax) != 0) goto at55D300;
+at55D30D:
+    edi = word30;
+at55D30E:
+    ecx = wordC;
+    esi = word2C;
+    ebp = word28;
+    memory<u32>(x32::g_fs) = ecx;
+    c.esp = entry + 0xC; return;
+}
+
+// 55F710
+// to polish: 3 places without a name
+void ControlBindingScreen_LoadSelectedPreset(ControlBindingScreen* self) {
+    OnGameStack<LuaObject, 20> luaObject_;
+    LuaObject& luaObject = *luaObject_.get();
+    LuaObject luaObject2{};
+    struct { LuaObject part; u8 rest[1220]; } luaObject3_{};
+    LuaObject& luaObject3 = luaObject3_.part;
+    if (self->field_38 == 0) {
+        exe::LuaStateOwner_Construct(&luaObject3.accuracy40percentRange);
+        exe::LuaStateOwner_Open(&luaObject3.accuracy40percentRange, 1);
+        exe::LuaStateOwner_RunScriptWithOverrides(&luaObject3.accuracy40percentRange, &self->field_3C, 1);
+        exe::LuaObject_Destruct(&luaObject3, exe::LuaObject_GetByName(exe::LuaStateOwner_GetGlobals(&luaObject3.accuracy40percentRange, &luaObject3), &luaObject2, kText_Preset));
+        LuaObject* isNil = pointer<LuaObject>(exe::LuaObject_IsNil(&luaObject2));
+        if (u8(addressOf(isNil)) == 0) {
+            exe::LuaObject_CopyConstruct(&luaObject, &luaObject2);
+            const s32 construct = exe::LuaReader_Construct_placed(&luaObject3.owned, &luaObject);
+            exe::InputSettings_ReadKeyboardArchive(exe::InputSettings_GetSingleton(0), construct);
+            isNil = exe::LuaReader_DestroyStackInstance(&luaObject3.owned);
+        }
+        exe::LuaObject_Destruct(&luaObject2, isNil);
+        exe::LuaStateOwner_Close(&luaObject3.accuracy40percentRange);
+    }
+    else {
+        String* string2 = pointer<String>(exe::STL_inst(self->guiWidget_1C) + 244);
+        struct { String part; u8 rest[4]; } string_{};
+        String& string = string_.part;
+        string.length = 0;
+        string.characters.address = 0;
+        string.assign(*string2);
+        exe::LuaObject_Destruct(&luaObject3.owned, exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_GetByNativeString(exe::LuaObject_GetByName(exe::LuaStateOwner_GetGlobals(&exe::InputSettings_GetSingleton(0)->field_78, &luaObject3.owned), &luaObject2, kText_ControlPresets), advance(&luaObject3, 40), &string)));
+        exe::LuaObject_CopyConstruct(&luaObject, advance(&luaObject3, 40));
+        const s32 construct2 = exe::LuaReader_Construct_placed(&luaObject3, &luaObject);
+        exe::InputSettings_ReadKeyboardArchive(exe::InputSettings_GetSingleton(0), construct2);
+        exe::LuaObject_Destruct(advance(&luaObject3, 40), exe::LuaReader_DestroyStackInstance(&luaObject3));
+        string.destroy();
+    }
+    exe::ControlBindingScreen_RefreshPage(self, 0);
+}
+
+// 55FA80
+void ControlBindingScreen_Enter(ControlBindingScreen* self) {
+    String string2{};
+    if (g_E188A8->field_61F == 0) {
+        exe::NativeString_Assign(&string2, kText_Main_Listbox);
+        self->guiWidget_1C.address = addressOf(exe::GuiWidget_FindChildByName(self->guiWidget_14, &string2, 1));
+        string2.destroy();
+        exe::NativeString_Assign(&string2, kText_Ingame_Main_Listbox);
+    }
+    else {
+        exe::NativeString_Assign(&string2, kText_Ingame_Main_Listbox);
+        self->guiWidget_1C.address = addressOf(exe::GuiWidget_FindChildByName(self->guiWidget_14, &string2, 1));
+        string2.destroy();
+        exe::NativeString_Assign(&string2, kText_Main_Listbox);
+    }
+    callVirtual(exe::GuiWidget_FindChildByName(self->guiWidget_14, &string2, 1), 13 /* SetVisible */, {0});
+    string2.destroy();
+    String string{};
+    string.construct(pointer<char>(kText_MainListbox_Text));
+    self->guiWidget_24.address = addressOf(exe::GuiWidget_FindChildByName(self->guiWidget_1C, &string, 1));
+    string.destroy();
+    exe::GuiListbox_SetListener(self->guiWidget_1C, &self->field_8);
+    callVirtual(self->guiWidget_1C.get(), 13 /* SetVisible */, {1});
+    exe::ControlBindingScreen_RefreshPage(self, 0);
+    self->field_10 = 0.25f;
+    self->field_E4 = 0;
+    self->field_38 = 1;
+    const s32 length2 = self->field_3C.length;
+    auto* string3 = &self->field_3C;
+    if (length2 != 0) {
+        auto* characters = string3->characters.get();
+        const s32 value = u32(length2) < 0x7FFFFFFFu ? length2 : 0x7fffffff;
+        exe::memmove(characters, characters + value, length2 - value);
+        exe::NativeString_Resize(string3, string3->length - value, 1);
+    }
+}
+
+// 560210
+// to polish: 3 places without a name
+void ControlBindingScreen_ConfirmOrNextDevice(ControlBindingScreen* self) {
+    if (self->field_19C == 0) {
+        exe::InputSettings_CopyShadowToPrimary(exe::InputSettings_GetSingleton(self));
+        ++self->field_16C;
+        exe::ControlBindingScreen_RefreshPage(self, 0);
+        return;
+    }
+    String string2{};
+    const s32 assign = exe::NativeString_Assign(&string2, kText_FE_opt_cancel);
+    exe::STL_CheckedNativeStringVector_Append(advance(exe::MenuPromptScreen_GetSingleton(0), 616), assign);
+    string2.destroy();
+    const s32 assign2 = exe::NativeString_Assign(&string2, kText_FE_opt_discard);
+    exe::STL_CheckedNativeStringVector_Append(advance(exe::MenuPromptScreen_GetSingleton(0), 616), assign2);
+    string2.destroy();
+    const s32 assign3 = exe::NativeString_Assign(&string2, kText_globals_accept);
+    exe::STL_CheckedNativeStringVector_Append(advance(exe::MenuPromptScreen_GetSingleton(0), 616), assign3);
+    string2.destroy();
+    exe::MenuPromptScreen_GetSingleton(0)->field_284 = 0;
+    String string4{};
+    exe::NativeString_Assign(&string4, 0xce3a0c);
+    String string3{};
+    exe::NativeString_Assign(&string3, kText_FE_opt_acceptchanges);
+    String string{};
+    exe::NativeString_Assign(&string, 0xce3a0c);
+    auto* singleton = exe::MenuPromptScreen_GetSingleton(0);
+    exe::MenuPromptScreen_Raise(singleton, 0, &string3, 4, kFunction_ControlBindingScreen_OnRevertPromptResult, 0, &string4, 0, 0, string.length, string.characters, 1);
+    string3.destroy();
+    string4.destroy();
+}
+
+// 560BF0
+// to polish: 8 places without a name
+void ControlBindingScreen_HandleGuiEvent(ControlBindingScreen* self, s32 extra, Object_19* object) {
+    if (self->field_15C == 3 || callVirtual<s32>(object, 23) == 16) return;
+    if (callVirtual<s32>(object, 23) == 6) {
+        auto* child_70 = object->field_70.get();
+        if (child_70 != self->field_1F0.get()) {
+            const s32 value_D8 = child_70->field_D8;
+            if (value_D8 == 0) return;
+            auto* orCreate = exe::GuiManager_GetOrCreate(0);
+            const bool yes = orCreate->pointer > 0.625f;
+            auto* controlBindingScreen = advance(self, -12);
+            self->field_174 = yes;
+            exe::ControlBindingScreen_RefreshSelectedBinding(controlBindingScreen);
+            exe::GuiListbox_SelectIndex(self->guiWidget_14, u16(value_D8));
+            if (s16(callVirtual<s32>(object, 38)) > 1) {
+                if (exe::NativeString_HasPrefixAt(callVirtual<String*>(object, 10), kText_arrow_left_Icon, 0)) {
+                    exe::ControlBindingScreen_AdjustSetting(controlBindingScreen, -1);
+                    return;
+                }
+                if (!exe::NativeString_HasPrefixAt(callVirtual<String*>(object, 10), kText_arrow_right_Icon, 0)) return;
+                exe::ControlBindingScreen_AdjustSetting(controlBindingScreen, 1);
+            }
+            return;
+        }
+    }
+    if (callVirtual<s32>(object, 23) == 2) {
+        const u32 value_D82 = object->field_D8;
+        if (value_D82 == 0u) return;
+        auto* orCreate2 = exe::GuiManager_GetOrCreate(0);
+        const bool yes2 = orCreate2->pointer > 0.625f;
+        self->field_174 = yes2;
+        exe::ControlBindingScreen_RefreshSelectedBinding(advance(self, -12));
+        exe::GuiListbox_SelectIndex(self->guiWidget_14, u16(value_D82));
+        return;
+    }
+    if (callVirtual<s32>(object, 23) != 3) {
+        if (object == self->field_1F8.get()) {
+            exe::GuiScroller_SetAutoScroll(&self->field_194, 2, 0x3b83126f, 1);
+        }
+        else if (object == self->field_1F4.get()) {
+            exe::GuiScroller_SetAutoScroll(&self->field_194, 1, 0x3b83126f, 1);
+        }
+        else if (object == self->field_200.get()) exe::GuiScroller_BeginThumbDrag(&self->field_194);
+        if (callVirtual<s32>(object, 23) == 6) {
+            callVirtual(object, 34, {2, 0, 1.0f});
+            return;
+        }
+        if (callVirtual<s32>(object, 23) == 18) callVirtual(object, 33, {2});
+        return;
+    }
+    callVirtual(object, 19, {1.0f});
+    auto* child_F0 = object->field_F0.get();
+    if (!child_F0) child_F0 = pointer<u8>(0xE1942C);
+    if (*child_F0 == 167) return;
+    auto* child_F02 = object->field_F0.get();
+    if (!child_F02) child_F02 = pointer<u8>(0xE1942C);
+    if (*child_F02 == 162) {
+        const s32 value_15C = self->field_15C;
+        if (value_15C == 0 || value_15C == 1) {
+            const s32 value_10 = bitsOf(self->field_10);
+            callVirtual(advance(self, -4), 1 /* IsSelfManaged */, {exe::STL_inst(value_10), value_10});
+        }
+        return;
+    }
+    auto* child_F03 = object->field_F0.get();
+    if (!child_F03) child_F03 = pointer<u8>(0xE1942C);
+    if (*child_F03 != 163) {
+        const u32 value_D83 = object->field_D8;
+        if (value_D83 == 0u) return;
+        const s32 value = value_D83 & 0xFF000000u;
+        if (value == -0x2000000) {
+            self->field_174 = 0;
+        }
+        else if (value == -0x1000000) self->field_174 = 1;
+        auto* controlBindingScreen2 = advance(self, -12);
+        exe::ControlBindingScreen_RefreshSelectedBinding(controlBindingScreen2);
+        exe::GuiListbox_SelectIndex(self->guiWidget_14, u16(value_D83));
+        const s32 value2 = self->field_180 == 0 ? self->field_184 : 0;
+        exe::ControlBindingScreen_PositionMarker(controlBindingScreen2, value2);
+        exe::ControlBindingScreen_RefreshPage(controlBindingScreen2, 3);
+        return;
+    }
+    const s32 value_15C2 = self->field_15C;
+    if (value_15C2 != 0) {
+        if (value_15C2 == 1) {
+            exe::ControlBindingScreen_RefreshPage(advance(self, -12), 0);
+            return;
+        }
+        if (value_15C2 == 2) exe::ControlBindingScreen_ConfirmOrNextDevice(advance(self, -12), extra);
+        return;
+    }
+    g_E19650 = 0;
+    exe::FrontEndManager_PushInterfaceRequest(g_E198B8, 12, 0);
+    if (g_F88A30 == 0) exe::InputConfiguration_Load(&g_E188A8->field_3C, extra);
+    self->field_160 = 0;
+    self->field_164 = 0;
+    self->field_168 = 0;
+    self->field_16C = 0;
+    self->field_170 = 0;
+    callVirtual(self->field_204.get(), 13, {0});
+}
+
+// 565D80
+void HudLimboScreen_PollRespawnInput(s32 extra) {
+    if (g_E188A8->field_5D4 != 12 && (exe::InputAction_WasPressedThisFrame(225) || exe::InputAction_WasPressedThisFrame(141) || exe::InputAction_WasPressedThisFrame(140) || exe::InputAction_WasPressedThisFrame(142) || exe::InputAction_WasPressedThisFrame(143))) {
+        exe::InGameHudRoot_ForceSelectUnit(g_E198C4->inGameHudRoot_40, extra);
+    }
+}
+
+// 565EE0
+void HudLimboScreen_Register(HudLimboScreen* self, s32 extra) {
+    exe::FrontEndScreen_Register(self);
+    String string{};
+    string.construct(pointer<char>(kText_GUI_limbo));
+    self->page.address = addressOf(exe::GuiManager_LoadPage(exe::GuiManager_GetOrCreate(0), extra, &string, 1, 0));
+    string.destroy();
+}
+
+// 566080
+void HudLimboScreen_Enter(HudLimboScreen* self) {
+    String string{};
+    string.construct(pointer<char>(kText_Message_Text));
+    self->stateText.address = addressOf(exe::GuiWidget_FindChildByName(self->page, &string, 1));
+    string.destroy();
+    String string2{};
+    string2.construct(pointer<char>(kText_Continue_Text));
+    self->samples.address = addressOf(exe::GuiWidget_FindChildByName(self->page, &string2, 1));
+    string2.destroy();
+    callVirtual(self->samples.get(), 13 /* SetVisible */, {0});
+    exe::HudLimboScreen_SetState(self, self->state);
+    self->swap = 6.0f;
+    exe::GamepadForce_ClearAllChannels();
+}
+
+// 568220
+s32 GuiColour_StaticRed() {
+    if (g_E194A8 & 1) return 0xe19498;
+    global<u32>(0xE194A8) |= 1;
+    g_E19498 = 1.0f;
+    g_E1949C = 0.0f;
+    g_E194A0 = 0.0f;
+    g_E194A4 = 1.0f;
+    return 0xe19498;
+}
+
+// 57BEC0
+void LoadingScreen_ReportProgress(float fraction) {
+    auto* object_24 = g_E194B4.get();
+    if (object_24) {
+        float x_30 = object_24->field_30;
+        if (!(x_30 > fraction)) x_30 = fraction;
+        object_24->field_30 = x_30;
+        const s32 value = s32(fraction * 128.0f);
+        const s32 value_2C = object_24->field_2C;
+        if (value_2C <= value && value_2C != value) object_24->field_2C = value;
+    }
+}
+
+// ---- functions whose arguments come in registers
+void enter_560BF0(Cpu& c) { enterPrivate(c, 1, [&] { return ControlBindingScreen_HandleGuiEvent(incoming<ControlBindingScreen*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<Object_19*>(c, 0)); }); }
+void enter_565D80(Cpu& c) { enterPrivate(c, 0, [&] { return HudLimboScreen_PollRespawnInput(incoming<s32>(c.edi)); }); }
+void enter_565EE0(Cpu& c) { enterPrivate(c, 0, [&] { return HudLimboScreen_Register(incoming<HudLimboScreen*>(c.ecx), incoming<s32>(c.ebx)); }); }
+
+x32::Rep rows[] = {
+    {0x55C5A0, "auto_menu", "ControlBindingScreen_UpdateBindingRowText", GAME_MEMBER(ControlBindingScreen_UpdateBindingRowText)},
+    {0x55CCC0, "auto_menu", "ControlBindingScreen_AdjustSetting", GAME_MEMBER(ControlBindingScreen_AdjustSetting)},
+    {0x55D180, "auto_menu", "ControlBindingScreen_OnListboxSelectionChanged", enter_55D180},
+    {0x55F710, "auto_menu", "ControlBindingScreen_LoadSelectedPreset", GAME_MEMBER(ControlBindingScreen_LoadSelectedPreset)},
+    {0x55FA80, "auto_menu", "ControlBindingScreen_Enter", GAME_MEMBER(ControlBindingScreen_Enter)},
+    {0x560210, "auto_menu", "ControlBindingScreen_ConfirmOrNextDevice", GAME_MEMBER(ControlBindingScreen_ConfirmOrNextDevice)},
+    {0x560BF0, "auto_menu", "ControlBindingScreen_HandleGuiEvent", enter_560BF0},
+    {0x565D80, "auto_menu", "HudLimboScreen_PollRespawnInput", enter_565D80},
+    {0x565EE0, "auto_menu", "HudLimboScreen_Register", enter_565EE0},
+    {0x566080, "auto_menu", "HudLimboScreen_Enter", GAME_MEMBER(HudLimboScreen_Enter)},
+    {0x568220, "auto_menu", "GuiColour_StaticRed", GAME_STDCALL(GuiColour_StaticRed)},
+    {0x57BEC0, "auto_menu", "LoadingScreen_ReportProgress", GAME_STDCALL(LoadingScreen_ReportProgress)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

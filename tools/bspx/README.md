@@ -1,7 +1,8 @@
 # bspx
 
 One command-line tool with subcommands for the BSP scripts (step10_fast.md, lane D). The old scripts stay where they are.
-`bspx` only calls them, so each one keeps its own checks, backups and logs.
+`bspx` mostly calls them, so each one keeps its own checks, backups and logs. `install` is now done by bspx itself (Python port
+of `install_pkg.sh`); `--sh` still runs the old script.
 
 ## Run it
 
@@ -24,6 +25,9 @@ already installed. It never downloads anything. `dist/` is not committed.
 
   Other caps come from the thread and memory numbers in the private farm `hosts.json`. bspx never reads, prints or stores host addresses.
   For `farm put`, `--host X` adds `--on X`.
+- `--mem-gb GB`: memory cap of the child. Windows: a job object for the whole process tree (allocations above the cap fail;
+  everything in the job ends with bspx). Linux: `ulimit -v` (RLIMIT_AS) for each process; a tree-wide cap would need cgroups.
+  `--host win4060` forces 8 GB.
 - `--dry-run`: prints every command it would run and starts nothing. The game guard still checks; it only reads the process list.
 
 Every call writes a log to `BSP_Source\logs\bspx\<time>_<command>_<pid>.log`. These are `*.log` files, so git ignores them.
@@ -55,7 +59,7 @@ bspx never runs the game on this PC. `gate` only prints the Lenovo runner comman
 | `pack [--to F] [--compare F]` | `tools\package.py` |
 | `pack --train NAME LABEL` | autotrain `obj\pack.py` |
 | `check player TRAIN [log]`, `check twice INI` | autotrain `obj\playercheck.py`, `obj\twicecheck.py` |
-| `install FOLDER NAME "NOTE" [--snapshot]` | `save_guard.py take`, then optionally `snapshot.py take --game out\game`, then `maintenance\install_pkg.sh` (lock check, backup, rollback) |
+| `install [--game DIR] [--snapshot] [--sh] FOLDER NAME "NOTE"` | `save_guard.py take`, optionally `snapshot.py take`, then the Python install (see below). `--sh`: the old `install_pkg.sh`. Options go before FOLDER. |
 | `install --package NAME [bsptool args]` | `bsptool.py install NAME` |
 | `ini on\|off ADDR... --note T`, `ini file FILE` | `maintenance\apply_off.py` (backup of replace.ini, both install logs) |
 | `ini show [ADDR...]` | reads `out\game\bin\clean\replace.ini` (read only) |
@@ -65,7 +69,10 @@ bspx never runs the game on this PC. `gate` only prints the Lenovo runner comman
 | `gate main\|local\|source` | prints `tools\gate.py` for a test machine; never starts it |
 | `farm status\|put\|wait\|cancel\|fill ...` | `MOD\tools\farm\farm.py` |
 | `farm judge\|run ...`, `farm part JOB` | autocpp `farmjudge.sh`, `farmrun.sh`, `farmpart.py` |
-| `farm replay`, `lift` | stubs |
+| `farm caps` | per-host caps of the private hosts.json against the hard caps (exit 1 when over) |
+| `farm replay` | stub |
+| `lift image\|all\|more\|fns\|missed\|list\|survey [args]` | `tools/lifter`: `patches/image.py`, `gen_all.py out/gen` (NP = `--threads`), `gen_more.py`, `gen_fns.py`, `find_missed.py`, `x32lift.py`, `survey.py`. `lift` alone lists them. |
+| `run -- COMMAND ...` | any command under `--mem-gb` / `--priority` with a log (not guarded) |
 | `model list`, `model make\|install NAME [args]`, `model tool ARGS` | `tools_mmod\make_*.ps1`, `install_*.ps1`, `mmodtool.exe` |
 | `assets check\|place\|sync\|adopt\|scan` | `tools\build\assets.py` |
 | `saves take\|list\|back`, `snapshot take\|back` | `bsptool\save_guard.py`, `bsptool\snapshot.py` |
@@ -76,8 +83,69 @@ Exit codes:
 - 3: refused (guard or bad arguments);
 - 2: stub, or `gate main`.
 
+## install (Python, replaces `install_pkg.sh`)
+
+Same guarantees as the 15/12 script:
+
+1. Refuses while the game runs: `Battlestations Pacific x64.exe`, `boot.exe`, `bsp_guest.exe`, or anything started from `out\`
+   (or from the target folder). It also asks `playing.py` through the game guard.
+2. Lock check before anything is copied: every game file the package overwrites must open read+write with no sharing.
+   Otherwise nothing is installed, and the holders are named (Restart Manager).
+3. Full backup of `bin\`, the launcher, `boot.ini`, `user\` and the help file into `MOD\_backup_game64\<old build>_<time>`.
+   The backup is compared byte by byte with the game. The saves also go to `D:\BSP_backup\saves_x64\<time>`.
+4. It copies the launcher and `bin\`, then compares every package file byte by byte with the game.
+5. Any error in step 4 brings `bin\` and the launcher back from the backup, compares them again and exits 1. The broken `bin\` is
+   moved to `<backup>\bin_failed`, not deleted.
+6. `user\` and `boot.ini` are never written. Both are checked unchanged at the end (exit 4 if not).
+7. It writes one line to `MOD\install_log.txt`, `out\game\_ultra_tools\docs\install_log.txt` and `MOD\docs\handoff\COORDINATOR.md`,
+   in the old format.
+
+Differences from the old script:
+
+- A stale `HUONG_DAN.txt` goes into the backup instead of being deleted.
+- A second install in the same minute gets its own backup folder (`_2`).
+- A crash of `playing.py` no longer counts as "game closed".
+
+Tests: `--game DIR` installs into a scratch copy. All side files then go to `DIR_bspx_side\`, so the real backup folder, the logs
+and `D:\` are not touched. `BSPX_INSTALL_FAULT=copy|compare` simulates a failure; it works only with `--game`.
+`BSPX_INSTALL_SCRATCH_WHILE_PLAYING=1` (scratch only) skips the real-game check.
+
+## farm on Linux
+
+On Linux, `bspx farm status|put|wait|cancel|fill|front` runs the unchanged `farm.py` through `farmlinux.py`. It uses `ssh` and
+`scp` from PATH and drops the Windows-only flags.
+
+- **On the queue host** (`~/bsp_ci/farm` has `ctl.py` and `farmd.py`), "ssh big" becomes a local `bash`. The live farm programs are
+  linked in, so `farm.py`'s update never restarts farmd.
+- **On any other Linux host**, it needs `farm.py` + `farm.json` (in `BSPX_FARM_DIR` or `$BSPX_MOD/tools/farm`) and an ssh key to the
+  queue host. It never replaces the farm programs or restarts farmd from Linux, unless `BSPX_FARM_PUSH=1`.
+- `BSPX_FARM_REMOTE=1` forces plain ssh, even on the queue host.
+
+Thread caps per host are enforced by farmd from `hosts.json` (a40 100, win4060 6 threads / 8 GB). `bspx farm caps` checks that file
+against the hard caps. `farm put` refuses `--cores` above a host's cap, and refuses any put while `hosts.json` is over the caps.
+
+## Which old scripts each command replaces
+
+| Command | Replaces (old way, still works) |
+|---|---|
+| `bspx build` | `python -B build.py --jobs N`; `tools/build/*.py` called by it |
+| `bspx setup` | `powershell -File tools\setup\setup.ps1` |
+| `bspx pack` / `pack --train` | `python tools/package.py`; autotrain `obj\pack.py` |
+| `bspx check player\|twice` | autotrain `obj\playercheck.py`, `obj\twicecheck.py` |
+| `bspx install` | `bash tools/maintenance/install_pkg.sh` (now ported); `bsptool.py install` (`--package`); the older `install_*.ps1` replaced by bsptool before |
+| `bspx ini on\|off\|file\|show` | `maintenance/apply_off.py`; editing `replace.ini` by hand |
+| `bspx progress` | `bsptool.py progress` (after editing `dash/exit32.json`); `tools/translated.py` |
+| `bspx gate lenovo ...` | autotrain `tour.py` with `TOUR_ON=Lap`, `obj\battle.py`; `tools/gate.py` (printed only) |
+| `bspx farm ...` | `MOD/tools/farm/farm.py` (Windows), and now on Linux too; autocpp `farmjudge.sh`, `farmrun.sh`, `farmpart.py` |
+| `bspx lift ...` | `tools/lifter/patches/image.py`, `gen_all.py`, `gen_more.py`, `gen_fns.py`, `find_missed.py`, `x32lift.py`, `survey.py` |
+| `bspx model ...` | `tools_mmod\make_*.ps1`, `install_*.ps1`, `mmodtool.exe` |
+| `bspx assets ...` | `tools/build/assets.py` |
+| `bspx saves`, `bspx snapshot` | `bsptool\save_guard.py`, `bsptool\snapshot.py` |
+| `bspx --mem-gb ... run -- CMD` | `MOD/tools/guarded_run.py --mem-mb` (memory and priority part only; guarded_run also waits for the game and caps CPU) |
+
 ## Not done yet
 
-- On Linux, only `list`, `doctor`, help and `--dry-run` work. `farm.py` uses the Windows OpenSSH, so `farm` is Windows only for now.
-- The memory cap (`--host win4060`: 8 GB) is only passed on as `BSPX_MEM_GB`. There is no Windows job object yet.
-- `install` does not yet replace `install_pkg.sh`; it calls it.
+- On Linux, `farm` works (tested on the queue host). `build`, `install`, `setup`, `model make|install` and `gate` are Windows only.
+- `farm replay` is still a stub.
+- Linux `--mem-gb` is per process, not per tree.
+- The Python install has been tested only on scratch copies.

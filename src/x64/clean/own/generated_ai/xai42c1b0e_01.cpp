@@ -1,0 +1,158 @@
+// xai42c1b0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xai42c1b0e_calls.h"
+
+namespace game::xai42c1b0e {
+namespace {
+// 42C1B0
+void RandomWander_Retarget(RandomWander* self) {
+    const float x_40 = self->field_40;
+    const float x_44 = self->field_44;
+    if (x_40 != x_44) {
+        self->field_28 = exe::Random_UniformFloatRange(0, x_40, x_44);
+    }
+    else {
+        self->field_28 = x_40;
+    }
+    float x_34 = self->field_34;
+    const float x_38 = self->field_38;
+    if (x_34 != x_38) x_34 = exe::Random_UniformFloatRange(0, x_34, x_38);
+    self->field_24 = 0.0f;
+    const float uniformFloatRange = exe::Random_UniformFloatRange(0, 0.5f, 0x40b90fdb);
+    const float addWrappedAngle = exe::Math_AddWrappedAngle(self->field_3C, uniformFloatRange);
+    self->field_3C = addWrappedAngle;
+    const float uniformFloatRange2 = exe::Random_UniformFloatRange(0, 0, 0x40490fdb);
+    self->field_C = float(std::sin(double(addWrappedAngle))) * float(std::sin(double(uniformFloatRange2))) * x_34;
+    self->field_10 = float(std::cos(double(addWrappedAngle))) * float(std::sin(double(uniformFloatRange2))) * x_34;
+    self->field_14 = x_34 * float(std::cos(double(uniformFloatRange2)));
+    self->start00 = self->field_18;
+    self->field_4 = self->field_1C;
+    self->field_8 = self->field_20;
+}
+
+// 42C3D0
+void Target_AccumulateClampedShake(Target* self, float contribution) {
+    self->field_1C0 = contribution + self->field_1C0;
+    const float x_1C0 = self->field_1C0;
+    const float x_1C8 = self->field_1C8;
+    if (x_1C8 > x_1C0) {
+        self->field_1C0 = x_1C8;
+        return;
+    }
+    const float x_1C4 = self->field_1C4;
+    if (!(x_1C0 > x_1C4)) {
+        self->field_1C0 = x_1C0;
+        return;
+    }
+    self->field_1C0 = x_1C4;
+}
+
+// 42EDD0
+Object_4* function_42EDD0(Object_3* self, Object_4* object) {
+    const s32 value_8 = self->field_8;
+    object->field_0.address = 0;
+    object->field_0.address = addressOf(self);
+    object->field_4 = value_8;
+    return object;
+}
+
+// 42EE00
+Object_6* function_42EE00(Object_5* self, Object_6* object) {
+    const s32 value_4 = self->field_4;
+    object->field_0.address = 0;
+    object->field_0.address = addressOf(self);
+    object->field_4 = value_4;
+    return object;
+}
+
+// 431FE0
+void function_431FE0() {
+    CharacterString characterString{};
+    characterString.field_18 = 15;
+    characterString.field_14 = 0;
+    characterString.field_4 = 0;
+    exe::CharacterString_AssignCounted(&characterString, kText_vector_T_too_long, 18);
+    struct { Logic_error_std part; u8 rest[36]; } logic_error_std_{};
+    Logic_error_std& logic_error_std = logic_error_std_.part;
+    exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
+    logic_error_std.field_0 = kTable_length_error_std;
+    exe::throwException(&logic_error_std, 0xd83f98);
+    return;
+}
+
+// 438F80
+Object_9* construct_borrowed_cstring_key(Object_9* self, s32 arg1) {
+    self->field_0 = arg1;
+    self->field_4 = 0;
+    return self;
+}
+
+// 439000
+void destroy_cstring_key(Object_10* self) {
+    if (self->field_4 != 0) exe::free(self->field_0);
+}
+
+// 43A610
+bool compare_cstring_key_casefold(s32* self, s32* rightKey) {
+    const s32 rightKey2 = *rightKey;
+    const s32 value = *self;
+    if (value != rightKey2) {
+        if (value == 0) return true;
+        if (rightKey2 != 0) return exe::stricmp(value, rightKey2) < 0;
+    }
+    return false;
+}
+
+// 4643A0
+void FireTargetHolder_Apply(MovieAction* self, Object_12* object) {
+    auto* result = callVirtual<WeaponDirector*>(object, 69);
+    if (result) exe::WeaponDirector_SetFireTarget(result, self->entity, 1);
+}
+
+// 4684F0
+UnitReference* UnitReference_Construct(UnitReference* self, Object_15* object) {
+    self->field_8 = g_F87574;
+    self->field_C = g_F87578;
+    self->field_10 = g_F8757C;
+    at<u16>(self, 0) = 0;
+    self->field_4.address = addressOf(object);
+    if (object) {
+        self->field_0 = 1;
+        self->field_2 = object->field_174;
+        self->field_14 = 0.0f;
+        return self;
+    }
+    self->field_0 = addressOf(object);
+    self->field_2 = addressOf(object);
+    self->field_14 = 0.0f;
+    return self;
+}
+
+// 4B5510
+bool ParticipantSlot_IsActiveAi(ParticipantSlot* self) {
+    if (self->field_8 != 0 && self->field_9 != 0 && self->field_A != 0) return true;
+    return false;
+}
+
+// 4F2B00
+bool function_4F2B00(Math* self, s32 arg1, s32 arg2) {
+    return exe::Math_BoxMeetsSegment2D(self, &self->field_8, arg1, arg2);
+}
+
+x32::Rep rows[] = {
+    {0x42C1B0, "auto_ai", "RandomWander_Retarget", GAME_MEMBER(RandomWander_Retarget)},
+    {0x42C3D0, "auto_ai", "Target_AccumulateClampedShake", GAME_MEMBER(Target_AccumulateClampedShake)},
+    {0x42EDD0, "auto_ai", "function_42EDD0", GAME_MEMBER(function_42EDD0)},
+    {0x42EE00, "auto_ai", "function_42EE00", GAME_MEMBER(function_42EE00)},
+    {0x431FE0, "auto_ai", "function_431FE0", GAME_STDCALL(function_431FE0)},
+    {0x438F80, "auto_ai", "construct_borrowed_cstring_key", GAME_MEMBER(construct_borrowed_cstring_key)},
+    {0x439000, "auto_ai", "destroy_cstring_key", GAME_MEMBER(destroy_cstring_key)},
+    {0x43A610, "auto_ai", "compare_cstring_key_casefold", GAME_REGISTERS(compare_cstring_key_casefold)},
+    {0x4643A0, "auto_ai", "FireTargetHolder_Apply", GAME_MEMBER(FireTargetHolder_Apply)},
+    {0x4684F0, "auto_ai", "UnitReference_Construct", GAME_MEMBER(UnitReference_Construct)},
+    {0x4B5510, "auto_ai", "ParticipantSlot_IsActiveAi", GAME_MEMBER(ParticipantSlot_IsActiveAi)},
+    {0x4F2B00, "auto_ai", "function_4F2B00", GAME_MEMBER(function_4F2B00)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

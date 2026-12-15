@@ -1,0 +1,228 @@
+// xscene70bee0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xscene70bee0e_calls.h"
+
+namespace game::xscene70bee0e {
+namespace {
+// 70BEE0
+void FlagModel_Setup(FlagModel* self, s32 extra, s32 arg1) {
+    exe::FlagParams_Assign(&self->field_184, arg1);
+    exe::FlagModel_BuildGeometry(self, extra);
+    auto* child_194 = self->field_194.get();
+    Object_3 local{};
+    local.field_0 = g_F87574;
+    local.field_4 = g_F87578;
+    local.field_8 = g_F8757C;
+    const float x_44 = child_194->field_44;
+    float x_48 = child_194->field_48;
+    if (x_44 > x_48) x_48 = x_44;
+    local.field_C = x_48 * 4.0f;
+    exe::NativeParticleGeometry_SetBounds(exe::GeneratedModel_GetGeometry(self, 0), &local);
+    exe::MeshElement_SetBounds(exe::MeshObject_GetElement(exe::GeneratedModel_GetGeometry(self, 0), 0), &local);
+    exe::GeneratedModel_SetLocalBounds(self, &local);
+}
+
+// 711A20
+// to polish: block left with break
+void SceneNode_SetNumberingRecursive(SceneNode* self, s32 extra) {
+    s32* p = pointer<s32>(self->vtable + 12);
+    const s32 currentType = exe::GeneratedModel_GetCurrentType();
+    if (call<bool>(u32(*p), self, {currentType}) && exe::GeneratedModel_HasGeometry(self) != 0u) {
+        u32 value = 0u;
+        u32 value2 = 0u;
+        Object_8* material{};
+        s32 strstr{};
+        s32 strstr2{};
+        Object_9* name{};
+        u32 i{};
+        s32 value_4{};
+        bool leave{};
+        LogicalTextureBase* logicalTextureBase{};
+        LogicalTextureBase* logicalTextureBase2{};
+        s32 strstr3{};
+        Object_11* nameAddress{};
+        Object_11* nameAddress2{};
+        MeshElement* element{};
+        s32 value_42{};
+        s32 value_43{};
+        do {
+            auto* geometry = exe::GeneratedModel_GetGeometry(self, value);
+            for (i = 0u; i < exe::MeshObject_GetCount58(geometry); ++i) {
+                element = exe::MeshObject_GetElement(geometry, i);
+                material = element->material.get();
+                name = exe::Effect_GetName(material->effect_7C);
+                value_4 = name->field_4;
+                if (value_4 != 0) {
+                    strstr3 = exe::strstr(value_4, kText_shipnumber);
+                    if (strstr3 != 0 && strstr3 - name->field_4 != -1) {
+                        logicalTextureBase = s16(material->field_34) <= 0 ? nullptr : material->logicalTextureBase_10.get();
+                        leave = false;
+                        do {
+                            nameAddress2 = exe::LogicalTextureBase_GetNameAddress(logicalTextureBase);
+                            value_43 = nameAddress2->field_4;
+                            if (value_43 != 0) {
+                                strstr2 = exe::strstr(value_43, kText_shipnumber);
+                                if (strstr2 != 0 && strstr2 - nameAddress2->field_4 != -1) break;
+                            }
+                            logicalTextureBase2 = s16(material->field_34) <= 0 ? nullptr : material->logicalTextureBase_10.get();
+                            nameAddress = exe::LogicalTextureBase_GetNameAddress(logicalTextureBase2);
+                            value_42 = nameAddress->field_4;
+                            if (value_42 == 0) {
+                                leave = true;
+                                break;
+                            }
+                            strstr = exe::strstr(value_42, kText_num_0);
+                            if (strstr == 0 || strstr - nameAddress->field_4 == -1) {
+                                leave = true;
+                                break;
+                            }
+                        } while (false);
+                        if (!leave) {
+                            value2 = (value2 & 0xFF00FFFFu) | 0x10000u;
+                            if (extra == 0) value2 = (value2 & 0xFFFFFFu) | 0x1000000u;
+                            exe::DrawSection_SetNumbering(geometry, exe::MeshObject_GetElement(geometry, i), extra);
+                        }
+                    }
+                }
+            }
+            ++value;
+        } while (value < exe::GeneratedModel_HasGeometry(self));
+        if (u8(value2 >> 16) != 0) exe::SceneNode_SetVisibilityFactor(self, float(value2 >> 24 == 0u), 0);
+    }
+    auto* sceneNode_34 = self->sceneNode_34.get();
+    while (sceneNode_34) {
+        exe::SceneNode_SetNumberingRecursive(sceneNode_34, extra);
+        sceneNode_34 = sceneNode_34->next.get();
+    }
+}
+
+// 711BE0
+void ModelInstance_SetNumbering(ModelInstance* self, s32 value) {
+    exe::SceneNode_SetNumberingRecursive(self->field_160->sceneNode_C, value);
+}
+
+// 714910
+CG* function_714910(CG* self, u32 arg1) {
+    self->vtable = kTable_CG;
+    if (arg1 & 1) exe::free(self);
+    return self;
+}
+
+// 714960
+CG* function_714960(CG* self, u32 arg1) {
+    self->vtable = kText_Iq;
+    if (arg1 & 1) exe::free(self);
+    return self;
+}
+
+// 717E80
+void GameResourceParsers_Register(GameResourceParsers* self) {
+    auto* singleton = exe::ResourceManager_GetSingleton(self);
+    exe::ResourceManager_RegisterTypeParser(singleton, exe::AuxResourceParser_GetSingleton(0));
+    auto* singleton2 = exe::ResourceManager_GetSingleton(0);
+    exe::ResourceManager_RegisterTypeParser(singleton2, exe::ZoneDescResourceParser_GetSingleton(0));
+    auto* singleton3 = exe::ResourceManager_GetSingleton(0);
+    exe::ResourceManager_RegisterTypeParser(singleton3, exe::NoteResourceParser_GetSingleton(0));
+    auto* singleton4 = exe::ResourceManager_GetSingleton(0);
+    exe::ResourceManager_RegisterTypeParser(singleton4, exe::GeomMeshResourceParser_GetSingleton(0));
+    auto* singleton5 = exe::ResourceManager_GetSingleton(0);
+    exe::ResourceManager_RegisterTypeParser(singleton5, exe::ConvexObjectResourceParser_GetSingleton(0));
+}
+
+// 717F20
+bool GameResource_ContainsNamedPointGroup(GameResource* self, Object_19* object, s32 arg2) {
+    auto* child_4 = self->field_64.field_4.get();
+    auto* object2 = &self->field_64;
+    s32 value = 0;
+    for (;;) {
+        auto* child_8 = object2->field_8.get();
+        if (child_4 == child_8) return value != 0;
+        auto* child_0 = child_4->field_0.get();
+        const u32 value_14 = object->field_14;
+        auto* object3 = object->field_18 < 16u ? &object->field_4 : object->field_4.field_0.get();
+        const u32 value_1C = child_0->field_1C;
+        const u32 value2 = value_1C < value_14 ? value_1C : value_14;
+        auto* object4 = child_0->field_20 < 16u ? &child_0->field_C : child_0->field_C.field_0.get();
+        const u32 compare = exe::STL_UnsignedByteSequence_Compare(object4, object3, value2);
+        if (compare == 0u && value_1C >= value_14 && ((compare & 0xFFFFFF00u) | (value_1C != value_14)) == 0u && child_0->field_24 == arg2) {
+            ++value;
+        }
+        child_4 = advance(child_4, 4);
+    }
+}
+
+// 718710
+ResourceItemNote* CG_scalar_deleting_dtor(ResourceItemNote* self, u32 flags) {
+    if (self->field_20 >= 16u) exe::free(self->field_C);
+    self->field_20 = 15u;
+    self->field_1C = 0;
+    part<u8>(self->field_C, 0) = 0;
+    exe::ResourceItem_DestroyReferenceBase(self);
+    if (flags & 1) exe::free(self);
+    return self;
+}
+
+// 718790
+ResourceItemZoneDesc* function_718790(ResourceItemZoneDesc* self, u32 arg1) {
+    if (self->field_30 >= 16u) exe::free(self->field_1C);
+    self->field_30 = 15u;
+    self->field_2C = 0;
+    part<u8>(self->field_1C, 0) = 0;
+    exe::ResourceItem_DestroyReferenceBase(self);
+    if (arg1 & 1) exe::free(self);
+    return self;
+}
+
+// 718810
+void GameResource_Destroy(GameResource* self) {
+    self->other = kTable_GameResource;
+    auto* child_4 = self->field_64.field_4.get();
+    if (child_4) exe::free(child_4);
+    self->field_64.field_4.address = 0;
+    self->field_64.field_8.address = 0;
+    self->field_70 = 0;
+    const s32 value_58 = self->field_58;
+    if (value_58 != 0) exe::free(value_58);
+    self->field_58 = 0;
+    self->field_5C = 0;
+    self->field_60 = 0;
+    const s32 value_48 = self->field_48;
+    if (value_48 != 0) exe::free(value_48);
+    self->field_48 = 0;
+    self->field_4C = 0;
+    self->field_50 = 0;
+    exe::Resource_Destroy(self);
+}
+
+// 718870
+s32 GameResource_LookupNamedPointGroup(GameResource* self, Object_19* name, s32 index) {
+    if (!exe::GameResource_ContainsNamedPointGroup(self, name, index)) return 0;
+    return exe::GameResource_FindLastNamedPointGroup(self, name, index);
+}
+
+// 7188A0
+s32 Resource_LoadWithGameFactory(Resource* self) {
+    const s32 singleton = exe::GameResourceFactory_GetSingleton(self);
+    return exe::ResourceManager_LoadAndCache(exe::ResourceManager_GetSingleton(0), self, singleton);
+}
+
+// ---- functions whose arguments come in registers
+void enter_70BEE0(Cpu& c) { enterPrivate(c, 1, [&] { return FlagModel_Setup(incoming<FlagModel*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<s32>(c, 0)); }); }
+
+x32::Rep rows[] = {
+    {0x70BEE0, "auto_scene", "FlagModel_Setup", enter_70BEE0},
+    {0x711A20, "auto_scene", "SceneNode_SetNumberingRecursive", GAME_REGISTERS(SceneNode_SetNumberingRecursive)},
+    {0x711BE0, "auto_scene", "ModelInstance_SetNumbering", GAME_MEMBER(ModelInstance_SetNumbering)},
+    {0x714910, "auto_scene", "function_714910", GAME_MEMBER(function_714910)},
+    {0x714960, "auto_scene", "function_714960", GAME_MEMBER(function_714960)},
+    {0x717E80, "auto_scene", "GameResourceParsers_Register", GAME_MEMBER(GameResourceParsers_Register)},
+    {0x717F20, "auto_scene", "GameResource_ContainsNamedPointGroup", GAME_MEMBER(GameResource_ContainsNamedPointGroup)},
+    {0x718710, "auto_scene", "CG_scalar_deleting_dtor", GAME_MEMBER(CG_scalar_deleting_dtor)},
+    {0x718790, "auto_scene", "function_718790", GAME_MEMBER(function_718790)},
+    {0x718810, "auto_scene", "GameResource_Destroy", GAME_MEMBER(GameResource_Destroy)},
+    {0x718870, "auto_scene", "GameResource_LookupNamedPointGroup", GAME_MEMBER(GameResource_LookupNamedPointGroup)},
+    {0x7188A0, "auto_scene", "Resource_LoadWithGameFactory", GAME_MEMBER(Resource_LoadWithGameFactory)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

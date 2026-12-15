@@ -1,0 +1,48 @@
+// count_calls.cpp - how often each of our functions was called in this run: a function that was never called has proved nothing by a good flight.
+// boot\count_calls.txt beside the program: names of parts (switches; counts what is on) or addresses (counts whoever runs there), one a line; "*" = every function that is on. At the end boot\calls.txt: ADDRESS calls. No file = nothing happens.
+// Each function gets a piece of machine code in front of it that adds one and jumps on; no frame, so stacks and exceptions stay as they are. Two threads at the same moment may lose a count.
+#include "clean.h"
+#include "../runtime/quit.h"
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <set>
+#include <share.h>
+#include <string>
+#include <vector>
+#define NOMINMAX
+#include <windows.h>
+namespace x32 {
+Rep* rep_list(); bool rep_on(const char* module, u32 va);
+namespace {
+struct Thunk { u8 code[24]; };
+u64* g_calls; std::vector<u32> g_counted;
+void write_calls() {
+    FILE* f = _fsopen("boot\\calls.txt", "w", 0x20); if (!f) return;
+    for (size_t i = 0; i < g_counted.size(); ++i) fprintf(f, "%08X %llu\n", g_counted[i], g_calls[i]);
+    fclose(f);
+}
+}
+void count_calls_install() {
+    FILE* f = _fsopen("boot\\count_calls.txt", "r", 0x40); if (!f) return;
+    std::set<std::string> wanted; for (char word[100]; fscanf_s(f, " %99s", word, 100u) == 1;) wanted.insert(word);
+    fclose(f);
+    std::vector<u32> list; std::set<u32> seen;
+    for (const std::string& w : wanted) if (w.size() == 8 && w.find_first_not_of("0123456789ABCDEF") == w.npos) if (const u32 one = (u32)strtoul(w.c_str(), nullptr, 16); seen.insert(one).second) list.push_back(one);      // an address: whoever runs there, the translation too
+    for (Rep* r = rep_list(); r; r = r->next) {
+        if ((wanted.count("*") || wanted.count(r->module)) && rep_on(r->module, r->va) && seen.insert(r->va).second) list.push_back(r->va);
+    }
+    if (list.empty()) return;
+    const size_t counters = list.size() * 8;
+    auto* const page = (u8*)VirtualAlloc(nullptr, counters + list.size() * sizeof(Thunk), MEM_RESERVE | MEM_COMMIT, PAGE_EXECUTE_READWRITE); if (!page) { glog("count of calls: no memory"); return; }
+    g_calls = (u64*)page; auto* thunks = (Thunk*)(page + counters);
+    for (const u32 one : list) {
+        u8* const p = thunks[g_counted.size()].code; const Fn old = wrap_fn(one, (Fn)p); if (!old) continue;
+        const s32 away = (s32)((u8*)&g_calls[g_counted.size()] - (p + 7)); const u64 to = (u64)old;
+        static const u8 add[3] = {0x48, 0xFF, 0x05}, jump[6] = {0xFF, 0x25, 0, 0, 0, 0};                       // inc qword [rip+away]; jmp [rip]
+        memcpy(p, add, 3); memcpy(p + 3, &away, 4); memcpy(p + 7, jump, 6); memcpy(p + 13, &to, 8);
+        g_counted.push_back(one);
+    }
+    quit_add("count of calls", write_calls); glog("count of calls: %zu functions", g_counted.size());
+}
+}

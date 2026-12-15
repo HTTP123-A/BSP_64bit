@@ -1,0 +1,28 @@
+// by hand: fix_network, 15.12.2026; the judge: weak
+#include "h7728b0_calls.h"
+
+namespace game::h7728b0 {
+namespace {
+// 7728B0
+void Session_BroadcastGameClosed(Session* self, u8 reason) {
+    SessionTransport* const transport = self->transport.get();
+    // the first peer is the host himself
+    for (PeerNode* node = transport->peers->next->next.get(); node != transport->peers.get(); node = node->next.get()) {
+        GameClosedMessage message{};
+        exe::SessionMessage_ConstructBase(&message, 19);
+        message.field_4 = 1;
+        message.vtable = kTable_SessionMessage19;
+        message.reason = reason;
+        exe::Session_SendMessageToNonlocalPeer(self, node->peer, &message);
+        message.vtable = kTable_SessionMessageRoot;
+    }
+    exe::SessionTransport_FlushPeerBuffers(self->transport ? self->transport : self->fallbackTransport);
+    if (reason == 0) g_E188A8->field_1EE4 = 1;
+}
+
+x32::Rep rows[] = {
+    {0x7728B0, "auto_network", "Session_BroadcastGameClosed", GAME_MEMBER(Session_BroadcastGameClosed)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

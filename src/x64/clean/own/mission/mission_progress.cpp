@@ -1,0 +1,112 @@
+// mission_progress.cpp - reading, writing and adding to the missions of a profile.
+#include "mission_progress.h"
+
+namespace mission {
+namespace {
+enum { kIsSignedInSlot = 0x198 / 4, kCountsOnline = 0x4D };
+// online sums only grow in a ranked session; without the online service there is none, and the sums stay as they are
+bool countsOnline() {
+    const u8* statistics = game::global<Ref<u8>>(calls::kOnlineStatistics).get();
+    return statistics && callVirtual<bool>(statistics, kIsSignedInSlot) && statistics[kCountsOnline];
+}
+void writeNumbers(const Archive& archive, const char* name, const NamedNumbers& map) {
+    const ArchivePart part(archive, name);
+    for (const NamedNumber& item : map) archive.write(item.name, item.value);
+}
+void readNumbers(const Archive& archive, NamedNumbers& map) { for (const auto& entry : Archive::Names(archive)) archive.read(entry.key(), valueOf(map, entry.name.get())); }
+}  // namespace
+
+MissionProgress* MissionProgress::construct() {
+    missions.construct();
+    bestAlone.construct();
+    sumOnline.construct();
+    return this;
+}
+void MissionProgress::destruct() {
+    sumOnline.destroy();
+    bestAlone.destroy();
+    missions.destroy();
+}
+s32 MissionProgress::onlineScore() const {
+    s32 sum = 0;
+    for (const NamedNumber& item : sumOnline) sum += item.value;
+    return sum;
+}
+PlayedMission& MissionProgress::missionOf(const String& name) {
+    auto* node = missions.find(name, PlayedMissionOrder());
+    if (node != missions.endNode()) return node->value;
+    PlayedMission fresh;
+    fresh.name.construct(name.view());
+    fresh.sum.construct();
+    fresh.count = 0;
+    PlayedMission& added = missions.insert(fresh, PlayedMissionOrder())->value;
+    game::Element<PlayedMission>::end(fresh);
+    return added;
+}
+bool MissionProgress::isCompleted(const String& name) const {
+    const auto* node = missions.find(name, PlayedMissionOrder());
+    return node != missions.endNode() && node->value.sum.isCompleted();
+}
+
+void MissionProgress::write(const Archive& archive) const {
+    writeNumbers(archive, "singleBestScores", bestAlone);
+    writeNumbers(archive, "MultiScores", sumOnline);
+    const ArchivePart part(archive, "missionScores");
+    for (PlayedMission& mission : missions) {
+        const ArchivePart one(archive, mission.name);
+        {
+            const ArchivePart sum(archive, "sum");
+            mission.sum.write(archive);
+        }
+        archive.write("count", mission.count);
+    }
+}
+void MissionProgress::read(const Archive& archive) {
+    if (!archive.has("missionScores")) return readMissions(archive);      // old form: nothing but the missions
+    {
+        const ArchivePart part(archive, "singleBestScores");
+        readNumbers(archive, bestAlone);
+    }
+    if (archive.has("MultiScores")) {
+        const ArchivePart part(archive, "MultiScores");
+        readNumbers(archive, sumOnline);
+    }
+    const ArchivePart part(archive, "missionScores");
+    readMissions(archive);
+}
+void MissionProgress::readMissions(const Archive& archive) {
+    for (const auto& entry : Archive::Names(archive)) {
+        PlayedMission& mission = missionOf(OwnedString(entry.name.get()));
+        const ArchivePart one(archive, entry.key());
+        {
+            const ArchivePart sum(archive, "sum");
+            mission.sum.read(archive);
+        }
+        archive.read("count", mission.count);
+    }
+}
+
+void MissionProgress::commit(const String& name, const ScoreRecord& record) {
+    PlayedMission& mission = missionOf(name);
+    mission.sum.add(record);
+    ++mission.count;
+    if (theGame().sessionMode == kAlone) {
+        s32& best = valueOf(bestAlone, name);
+        best = std::max(best, record.total);
+    } else if (countsOnline()) valueOf(sumOnline, name) += record.total;
+}
+
+namespace {
+ScoreRecord* sumOf(MissionProgress* progress, const String* name) { return &progress->missionOf(*name).sum; }
+x32::Rep rows[] = {
+    {0x920E10, "mission_progress", "MissionProgress::construct", GAME_METHOD(&MissionProgress::construct)},
+    {0x7FD780, "mission_progress", "MissionProgress::destruct", GAME_METHOD(&MissionProgress::destruct)},
+    {0x90CB40, "mission_progress", "MissionProgress::write", GAME_METHOD(&MissionProgress::write)},
+    {0x920000, "mission_progress", "MissionProgress::read", GAME_METHOD(&MissionProgress::read)},
+    {0x9205E0, "mission_progress", "MissionProgress::commit", GAME_METHOD(&MissionProgress::commit)},
+    {0x90C560, "mission_progress", "MissionProgress::isCompleted", GAME_METHOD(&MissionProgress::isCompleted)},
+    {0x594A70, "mission_progress", "sumOf", GAME_MEMBER(sumOf)},
+};
+const bool installed = game::install(rows);
+}  // namespace
+}  // namespace mission

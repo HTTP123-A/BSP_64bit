@@ -1,0 +1,4 @@
+# the script of luatest.cpp with the translation alone (off) and with all our C++ (on): the two texts must be equal. bash tests/luatest.sh [module ...=only these on]
+cd "$(dirname "$0")/.."; mkdir -p obj/t/off/clean obj/t/on/clean; echo all=0 > obj/t/off/clean/replace.ini; { [ $# -gt 0 ] && { echo all=0; for m in "$@"; do echo "$m=1"; done; } || sed 's/^all=0/all=1/' replace.ini; } > obj/t/on/clean/replace.ini
+for d in off on; do (cd obj/t/$d; G64_INI='C:\BSP\BSP_Source\config\game\bsp_ultra.ini' timeout 40 ../luatest.exe 'C:\BSP\Battlestation Pacifics\MOD\agents\sub\guest64\obj\bsp_guest.exe' > all.txt 2>&1; echo "$d exit $?"; sed -n '/^state/,$p' all.txt | sed 's/^\[ *[0-9.]* t[0-9]*\] //' > out.txt); done
+[ -s obj/t/on/out.txt ] && cmp obj/t/off/out.txt obj/t/on/out.txt && echo "equal, $(wc -l < obj/t/on/out.txt) lines" || { echo "NOT equal (or no output)"; exit 1; }

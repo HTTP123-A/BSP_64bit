@@ -1,0 +1,334 @@
+// xai999ee0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xai999ee0e_calls.h"
+
+namespace game::xai999ee0e {
+namespace {
+// 999EE0
+void PilotBot_DrainRetiredTasks(PilotBot* self) {
+    Object_3* object{};
+    while (self->field_68 != 0u) {
+        callVirtual(self->field_64->items_0[0].get(), 22);
+        auto* child_0 = as<Object_5>(self->field_64->items_0[0].get());
+        if (child_0) callVirtual(child_0, 0, {1});
+        auto* child_64 = self->field_64.get();
+        if (child_64 != advance(child_64, s32(self->field_68) * 4 + -4)) {
+            do {
+                child_64->items_0[0].address = child_64->field_4.address;
+                child_64 = advance(child_64, 4);
+                object = advance(self->field_64.get(), s32(self->field_68) * 4 + -4);
+            } while (child_64 != object);
+        }
+        --self->field_68;
+    }
+}
+
+// 99A020
+void PilotBot_AppendActiveTask(PilotBot* self, Object_4* object) {
+    const u32 value_60 = self->field_60;
+    if (self->field_5C == value_60) {
+        const u32 value = value_60 * 2 + 2;
+        self->field_60 = value;
+        auto* new_ = exe::operator_new(value * 4);
+        auto* object2 = new_;
+        for (u32 i = 0u; i < self->field_5C; ++i) {
+            if (object2) object2->items_0[i] = self->field_58->items_0[i];
+        }
+        auto* child_58 = self->field_58.get();
+        if (child_58) exe::free(child_58);
+        self->field_58.address = addressOf(new_);
+    }
+    auto* object3 = as<Object_6>(&self->field_58->items_0[s32(self->field_5C)]);
+    if (object3) object3->items_0[0] = addressOf(object);
+    ++self->field_5C;
+}
+
+// 99A0A0
+void PilotBot_RetireLeadingTasks(PilotBot* self) {
+    if (self->field_5C != 0u) {
+        u32 i{};
+        Object_6* object{};
+        while (callVirtual<bool>(pointer<void>(self->field_58->items_0[0]), 13)) {
+            const u32 value_6C = self->field_6C;
+            auto* child_58 = self->field_58.get();
+            if (self->field_68 == value_6C) {
+                const u32 value = value_6C * 2 + 2;
+                self->field_6C = value;
+                auto* new_ = as<Object_3>(exe::operator_new(value * 4));
+                auto* object2 = new_;
+                for (i = 0u; i < self->field_68; ++i) {
+                    if (object2) object2->items_0[i].address = self->field_64->items_0[i].address;
+                }
+                auto* child_64 = self->field_64.get();
+                if (child_64) exe::free(child_64);
+                self->field_64.address = addressOf(new_);
+            }
+            auto* p = as<Ref<Object_4>>(advance(self->field_64.get(), s32(self->field_68) * 4));
+            if (p) (*p).address = child_58->items_0[0];
+            ++self->field_68;
+            auto* child_582 = self->field_58.get();
+            if (child_582 != advance(child_582, s32(self->field_5C) * 4 + -4)) {
+                do {
+                    child_582->items_0[0] = child_582->items_0[1];
+                    child_582 = advance(child_582, 4);
+                    object = advance(self->field_58.get(), s32(self->field_5C) * 4 + -4);
+                } while (child_582 != object);
+            }
+            --self->field_5C;
+            if (self->field_5C == 0u) break;
+        }
+    }
+}
+
+// 99A170
+void Bot_InstallCommandTask(Bot* self) {
+    auto* unit_9D4 = self->field_50->unit_9D4.get();
+    if (!unit_9D4) return;
+    auto* result = callVirtual<WeaponDirector*>(unit_9D4, 69);
+    s32 currentCommand = exe::WeaponDirector_CurrentCommand(result);
+    if (currentCommand == 0) return;
+    auto* resolveObject = exe::CommandTarget_ResolveObject(exe::EntityCommand_ActiveTargetDescriptor(result));
+    if (currentCommand == 0xe08fa0 && !resolveObject) currentCommand = 0xe08f98;
+    s32 local[7]{};
+    if (currentCommand == 0xe08f78) {
+        if (resolveObject) currentCommand = exe::Unit_ChooseAttackCommand(self->field_50->unit_9D4, resolveObject, 1, 1);
+    }
+    else if (currentCommand == 0xe08f98) {
+        exe::Plane_ResolveReturnToBase(self->field_50->unit_9D4, local);
+        currentCommand = *local;
+    }
+    Object_4* moveToForAttackMove{};
+    if (currentCommand == 0) {
+        moveToForAttackMove = exe::BotTask_MakeMoveToForAttackMove(self, exe::EntityCommand_ActiveTargetDescriptor(result));
+    }
+    else if (currentCommand == 0xe08f68) {
+        moveToForAttackMove = exe::BotTask_MakeMoveTo(self, exe::EntityCommand_ActiveTargetDescriptor(result));
+    }
+    else if (currentCommand == 0xe08f80) {
+        moveToForAttackMove = exe::BotTaskMoveOnPath_Create(self);
+    }
+    else if (currentCommand == 0xe08f20) {
+        if (!resolveObject || !callVirtual<bool>(resolveObject, 23 /* IsKindOf */, {2})) return;
+        moveToForAttackMove = exe::BotTask_MakeDiveBomb(self, resolveObject);
+    }
+    else if (currentCommand == 0xe08f28) {
+        if (!resolveObject || !callVirtual<bool>(resolveObject, 23 /* IsKindOf */, {2})) return;
+        moveToForAttackMove = exe::BotTask_MakeLevelBomb(self, resolveObject);
+    }
+    else if (currentCommand == 0xe08f30) {
+        if (!resolveObject || !callVirtual<bool>(resolveObject, 23 /* IsKindOf */, {2})) return;
+        moveToForAttackMove = exe::BotTask_MakeDropKamikaze(self, resolveObject);
+    }
+    else if (currentCommand == 0xe08f18) {
+        if (!resolveObject || !exe::Entity_KindOrFakedKind(resolveObject, 6)) return;
+        moveToForAttackMove = exe::BotTask_MakeTorpedo(self, resolveObject);
+    }
+    else if (currentCommand == 0xe08f40) {
+        if (!resolveObject) return;
+        moveToForAttackMove = exe::BotTask_MakeStrafe(self, resolveObject);
+    }
+    else if (currentCommand == 0xe08f48) {
+        if (!resolveObject || !callVirtual<bool>(resolveObject, 23 /* IsKindOf */, {2}) || callVirtual<bool>(resolveObject, 23 /* IsKindOf */, {24})) {
+            return;
+        }
+        moveToForAttackMove = exe::BotTask_MakeRocket(self, resolveObject);
+    }
+    else if (currentCommand == 0xe08f50) {
+        if (!resolveObject || !callVirtual<bool>(resolveObject, 23 /* IsKindOf */, {2})) return;
+        moveToForAttackMove = exe::BotTask_MakeKamikaze(self, resolveObject);
+    }
+    else if (currentCommand == 0xe08f58) {
+        if (!resolveObject || !callVirtual<bool>(resolveObject, 23 /* IsKindOf */, {2})) return;
+        moveToForAttackMove = exe::BotTask_MakeDogfight(self, resolveObject);
+    }
+    else if (currentCommand == 0xe08fa0) {
+        auto* block = exe::AirOps_GetBlock(resolveObject, 1);
+        if (!block || !exe::AirOps_SquadronNotExcluded(block, self->field_50->unit_9D4)) return;
+        moveToForAttackMove = exe::BotTask_MakeLand(self, block);
+    }
+    else if (currentCommand == 0xe08fa8) {
+        if (!resolveObject || !exe::Entity_KindOrFakedKind(resolveObject, 6)) return;
+        moveToForAttackMove = exe::BotTask_MakeCloseToShip(self, resolveObject);
+    }
+    else if (currentCommand == 0xe08f38) {
+        if (!resolveObject || !callVirtual<bool>(resolveObject, 23 /* IsKindOf */, {8})) return;
+        moveToForAttackMove = exe::BotTask_MakeDepthCharge(self, resolveObject);
+    }
+    else if (currentCommand == 0xe08f90) {
+        moveToForAttackMove = exe::BotTask_MakeRetreat(self);
+    }
+    else {
+        if (currentCommand != 0xe08f88) return;
+        moveToForAttackMove = exe::BotTask_MakeStop(self);
+    }
+    if (moveToForAttackMove) exe::PilotBot_AppendActiveTask(self, moveToForAttackMove);
+}
+
+// 99A4A0
+void PilotBot_InstallTakeoffTask(PilotBot* self) {
+    exe::PilotBot_PrependActiveTask(self, exe::PilotBot_CreateTakeoffTask(self, 1));
+}
+
+// 99A4C0
+void PilotBot_RetireFinishedTasks(PilotBot* self) {
+    if (exe::WeaponDirector_CurrentCommand(callVirtual<WeaponDirector*>(self->field_50->field_9D4.get(), 69)) == 0xe08f88) {
+        exe::PilotBot_RetireLeadingTasks(self);
+    }
+    bool leave = false;
+    u32 i{};
+    Object_6* object{};
+    for (;;) {
+        if (self->field_5C == 0u) {
+            leave = true;
+            break;
+        }
+        Object_4* child_0 = pointer<Object_4>(self->field_58->items_0[0]);
+        if (!child_0 || !callVirtual<bool>(child_0, 14) || callVirtual<bool>(child_0, 13) || (self->field_5C <= 1u && callVirtual<s32>(child_0, 16) == 1)) {
+            break;
+        }
+        const u32 value_6C = self->field_6C;
+        auto* child_58 = self->field_58.get();
+        if (self->field_68 == value_6C) {
+            const u32 value = value_6C * 2 + 2;
+            self->field_6C = value;
+            auto* new_ = as<Object_3>(exe::operator_new(value * 4));
+            auto* object2 = new_;
+            for (i = 0u; i < self->field_68; ++i) {
+                if (object2) object2->items_0[i].address = self->field_64->items_0[i].address;
+            }
+            auto* child_64 = self->field_64.get();
+            if (child_64) exe::free(child_64);
+            self->field_64.address = addressOf(new_);
+        }
+        auto* p = as<Ref<Object_4>>(advance(self->field_64.get(), s32(self->field_68) * 4));
+        if (p) (*p).address = child_58->items_0[0];
+        ++self->field_68;
+        auto* child_582 = self->field_58.get();
+        if (child_582 != advance(child_582, s32(self->field_5C) * 4 + -4)) {
+            do {
+                child_582->items_0[0] = child_582->items_0[1];
+                child_582 = advance(child_582, 4);
+                object = advance(self->field_58.get(), s32(self->field_5C) * 4 + -4);
+            } while (child_582 != object);
+        }
+        --self->field_5C;
+    }
+    const s32 value2 = leave ? 0 : self->field_5C != 0u;
+    if (!value2) exe::Bot_InstallCommandTask(self);
+}
+
+// 99A600
+void thunk_BSP_PilotBot_RetireFinishedTasks(PilotBot* self) {
+    exe::PilotBot_RetireFinishedTasks(self);
+}
+
+// 99A630
+PilotBot* PilotBot_InitObserverNode(PilotBot* self) {
+    self->field_4 = 0;
+    self->field_8 = 0;
+    self->field_C = 0;
+    self->field_14 = 0;
+    self->field_10 = 1;
+    self->field_0 = kTable_ObserverHandleDerived;
+    self->field_18 = 256.0f;
+    return self;
+}
+
+// 99A660
+// to polish: 4 places without a name
+Object_6* PilotBot_RetireTask(PilotBot* self, Object_4* object) {
+    auto* child_58 = self->field_58.get();
+    auto* object2 = as<Object_6>(&child_58->items_0[s32(self->field_5C)]);
+    if (child_58 != object2) {
+        while (child_58->items_0[0] != s32(addressOf(object))) {
+            child_58 = advance(child_58, 4);
+            if (child_58 == object2) break;
+        }
+    }
+    const u32 value_6C = self->field_6C;
+    if (self->field_68 == value_6C) {
+        const u32 value = value_6C * 2 + 2;
+        self->field_6C = value;
+        auto* new_ = as<Object_3>(exe::operator_new(value * 4));
+        auto* object3 = new_;
+        for (u32 i = 0u; i < self->field_68; ++i) {
+            if (object3) object3->items_0[i].address = self->field_64->items_0[i].address;
+        }
+        auto* child_64 = self->field_64.get();
+        if (child_64) exe::free(child_64);
+        self->field_64.address = addressOf(new_);
+    }
+    auto* p = as<Ref<Object_4>>(advance(self->field_64.get(), s32(self->field_68) * 4));
+    if (p) (*p).address = child_58->items_0[0];
+    ++self->field_68;
+    auto* object4 = advance(self->field_58.get(), s32(self->field_5C) * 4 + -4);
+    if (child_58 != object4) {
+        Object_6* object5{};
+        do {
+            child_58->items_0[0] = child_58->items_0[1];
+            child_58 = advance(child_58, 4);
+            object5 = advance(self->field_58.get(), s32(self->field_5C) * 4 + -4);
+        } while (child_58 != object5);
+    }
+    --self->field_5C;
+    return child_58;
+}
+
+// 99A720
+void PilotBot_DestroyOwnedTaskStorage(PilotBot* self) {
+    auto* callbackOwner = &self->field_1C;
+    self->field_0 = kTable_PilotBot;
+    callbackOwner->field_0 = kTable_PilotBot_;
+    auto* child_58 = self->field_58.get();
+    if (addressOf(child_58) != addressOf(&child_58->items_0[s32(self->field_5C)])) {
+        for (;;) {
+            Object_4* child_0 = pointer<Object_4>(child_58->items_0[0]);
+            auto* object = advance(child_58, 4);
+            if (child_0) {
+                callVirtual(child_0, 0, {1});
+                child_58->items_0[0] = 0;
+            }
+            if (addressOf(object) == addressOf(&self->field_58->items_0[s32(self->field_5C)])) break;
+            child_58 = object;
+        }
+    }
+    exe::destroyArray(&self->field_84, 28, 2, kFunction_thunk_BSP_ObserverLink_DestroyBase);
+    auto* child_64 = self->field_64.get();
+    if (child_64) exe::free(child_64);
+    auto* child_582 = self->field_58.get();
+    if (child_582) exe::free(child_582);
+    exe::CallbackOwner_Destroy(callbackOwner);
+    exe::TickSubnode_BaseCleanup(self);
+}
+
+// 99A800
+PilotBot* function_99A800(PilotBot* self, u32 arg1) {
+    auto* pilotBot = advance(self, -28);
+    exe::PilotBot_DestroyOwnedTaskStorage(pilotBot);
+    if (arg1 & 1) exe::free_BF65AC(pilotBot);
+    return pilotBot;
+}
+
+// 99A810
+s32 PilotBot_HeadTaskSlot08(PilotBot* self) {
+    if (self->field_5C == 0u) return 0;
+    return callVirtual<s32>(pointer<void>(self->field_58->items_0[0]), 2);
+}
+
+x32::Rep rows[] = {
+    {0x999EE0, "auto_ai", "PilotBot_DrainRetiredTasks", GAME_MEMBER(PilotBot_DrainRetiredTasks)},
+    {0x99A020, "auto_ai", "PilotBot_AppendActiveTask", GAME_MEMBER(PilotBot_AppendActiveTask)},
+    {0x99A0A0, "auto_ai", "PilotBot_RetireLeadingTasks", GAME_MEMBER(PilotBot_RetireLeadingTasks)},
+    {0x99A170, "auto_ai", "Bot_InstallCommandTask", GAME_MEMBER(Bot_InstallCommandTask)},
+    {0x99A4A0, "auto_ai", "PilotBot_InstallTakeoffTask", GAME_MEMBER(PilotBot_InstallTakeoffTask)},
+    {0x99A4C0, "auto_ai", "PilotBot_RetireFinishedTasks", GAME_MEMBER(PilotBot_RetireFinishedTasks)},
+    {0x99A600, "auto_ai", "thunk_BSP_PilotBot_RetireFinishedTasks", GAME_MEMBER(thunk_BSP_PilotBot_RetireFinishedTasks)},
+    {0x99A630, "auto_ai", "PilotBot_InitObserverNode", GAME_MEMBER(PilotBot_InitObserverNode)},
+    {0x99A660, "auto_ai", "PilotBot_RetireTask", GAME_MEMBER(PilotBot_RetireTask)},
+    {0x99A720, "auto_ai", "PilotBot_DestroyOwnedTaskStorage", GAME_MEMBER(PilotBot_DestroyOwnedTaskStorage)},
+    {0x99A800, "auto_ai", "function_99A800", GAME_MEMBER(function_99A800)},
+    {0x99A810, "auto_ai", "PilotBot_HeadTaskSlot08", GAME_MEMBER(PilotBot_HeadTaskSlot08)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

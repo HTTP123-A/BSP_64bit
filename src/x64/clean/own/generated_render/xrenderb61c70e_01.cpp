@@ -1,0 +1,267 @@
+// xrenderb61c70e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xrenderb61c70e_calls.h"
+
+namespace game::xrenderb61c70e {
+namespace {
+// B61C70
+SingletonLifetimeClient* SingletonLifetimeClient_Construct(SingletonLifetimeClient* self) {
+    exe::SingletonLifetimeClient_Construct(self);
+    self->field_0 = kTable_SingletonLifetimeClient;
+    return self;
+}
+
+// B61C90
+void function_B61C90(SingletonLifetimeClient* self) {
+    self->field_0 = kTable_SingletonLifetimeClient;
+    exe::SingletonLifetimeClient_Destruct(self);
+}
+
+// B61E10
+s32 LogicalVertexStream_GetDecodeRecord(LogicalVertexStream* self, s32 arg1) {
+    return arg1 * 32 + self->field_50;
+}
+
+// B7C290
+AmbientLight* AmbientLight_Construct(AmbientLight* self) {
+    self->registry = kTable_LogicalTextureBase;
+    self->ambientProfile00d62f3c = 1;
+    self->registry = kTable_AmbientLight;
+    self->field_8 = 0;
+    self->field_C = 0;
+    self->field_10 = 0;
+    self->field_14 = 1.0f;
+    self->field_18 = 0.0f;
+    self->field_1C = 0.0f;
+    self->field_20 = 0.0f;
+    self->field_24 = 1.0f;
+    self->field_38 = 0;
+    self->field_3C = 0;
+    self->field_40 = 0;
+    self->field_44 = 0x3f800000;
+    self->field_48 = 0;
+    self->field_4C = 0;
+    self->field_50 = 0;
+    self->field_54 = 0x3f800000;
+    self->field_58 = 0;
+    self->field_5C = 0;
+    self->field_60 = 0;
+    self->field_64 = 0x3f800000;
+    self->field_68 = 0;
+    self->field_6C = 0;
+    self->field_70 = 0;
+    self->field_78 = 0;
+    self->field_74 = 0x3f800000;
+    self->field_7C = 0;
+    self->field_80 = 0;
+    self->field_84 = 0x3f800000;
+    self->field_88 = 0;
+    self->field_8C = 0;
+    self->field_90 = 0;
+    self->field_94 = 0x3f800000;
+    return self;
+}
+
+// B850F0
+void Model_SetTextureSlotAll_Provisional(Model* self, s32 extra, s32 arg1) {
+    s32* p = pointer<s32>(self->client + 12);
+    const s32 currentType = exe::GeneratedModel_GetCurrentType();
+    if (call<bool>(u32(*p), self, {currentType}) && exe::GeneratedModel_HasGeometry(self) != 0u) {
+        u32 value = 0u;
+        Object_5* element{};
+        s32 i{};
+        Material* material_20{};
+        s32 value2{};
+        u32 j{};
+        s32* p2{};
+        do {
+            auto* geometry = exe::GeneratedModel_GetGeometry(self, value);
+            for (j = 0u; j < exe::MeshObject_GetCount58(geometry); ++j) {
+                element = exe::MeshObject_GetElement(geometry, j);
+                material_20 = element->material_20.get();
+                p2 = as<s32>(advance(material_20, 16));
+                for (i = 0; i < exe::function_B179C0(material_20); ++i) {
+                    value2 = i >= 0 && i < s16(material_20->textureCount) ? p2[i] : 0;
+                    if (value2 == extra) exe::Material_SetTextureSlot(material_20, i, arg1);
+                }
+            }
+            ++value;
+        } while (value < exe::GeneratedModel_HasGeometry(self));
+    }
+    auto* model_34 = self->model_34.get();
+    while (model_34) {
+        exe::Model_SetTextureSlotAll_Provisional(model_34, extra, arg1);
+        model_34 = model_34->model_3C.get();
+    }
+}
+
+// B90490
+void SkinModel_Render(SkinModel* self, Object_9* object, float x2, float x3, s32 arg4) {
+    auto* camera_C = object->camera_C.get();
+    Object_10 local{};
+    if (exe::Node_GetNotificationContext(self) != 0) {
+        const s32 viewProjectionMatrix = exe::Camera_GetViewProjectionMatrix(camera_C);
+        exe::Sphere_TransformAffine(callVirtual<Sphere*>(self, 18 /* GetWorldSphere */), &local, viewProjectionMatrix);
+        float x_8 = local.field_8;
+        if (!(x_8 > 0.01f)) x_8 = 0.01f;
+        x2 = 1.0f - camera_C->screenScale * std::fabs(local.field_C / x_8);
+        if (0.0f > x2) {
+            x2 = 0.0f;
+        }
+        else if (x2 > 1.0f) x2 = 1.0f;
+    }
+    exe::NativeGeneratedModel_Render(self, object, x2, x3, arg4);
+}
+
+// B91A50
+void QuadTreeNode_Render(QuadTreeNode* self, Object_14* object, s32 arg2, s32 arg3, u32 arg4) {
+    auto* camera_8 = object->camera_8.get();
+    if (self->tag & camera_8->shows) {
+        if ((arg4 & 0x555u) != 1365u) {
+            u32 count = exe::PlaneSet_GetCount(exe::Camera_GetFrustum(camera_8));
+            if (count > 6u) count = 6u;
+            s32 value = count - 1;
+            if (value >= 0) {
+                s32 value2 = 0;
+                for (;;) {
+                    auto* plane = exe::Camera_GetPlane(camera_8, value);
+                    const s32 clipRange = exe::QuadTreeNode_ClipRange(self, plane->field_0, plane->field_4, plane->field_8, plane->field_C);
+                    if (clipRange == 0) return;
+                    value2 += clipRange;
+                    const s32 value3 = value - 1;
+                    if (value - 1 < 0) break;
+                    value = value3;
+                }
+                if (value2 == 6) arg4 |= 0x555u;
+            }
+        }
+        exe::Node_RenderChildren(self, object, arg2, arg3, arg4);
+    }
+}
+
+// B93390
+void StructuredReader_ReadLightingRecord(StructuredReader* self, LightingRecord* lightingRecord) {
+    lightingRecord->field_0 = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_4 = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_8 = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_C = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_10 = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_14 = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_18 = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_1C = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_20 = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_24 = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_28 = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_2C = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_30 = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_34 = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_38 = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_3C = exe::StructuredNode_ReadFloat(self);
+    lightingRecord->field_40 = exe::StructuredNode_ReadFloat(self);
+}
+
+// B937A0
+void Material_ReadLightingSettingsField(Material* material, StructuredNode* structuredNode) {
+    s32 dwordSlot38 = exe::StructuredNode_ReadDwordSlot38(structuredNode);
+    LightingRecord lightingRecord{};
+    if (dwordSlot38 != 0) {
+        for (;;) {
+            const s32 dwordSlot382 = exe::StructuredNode_ReadDwordSlot38(structuredNode);
+            exe::LightingRecord_Initialize(&lightingRecord);
+            exe::StructuredReader_ReadLightingRecord(structuredNode, &lightingRecord);
+            exe::Material_SetLightingRecord(material, dwordSlot382, &lightingRecord);
+            const s32 value = dwordSlot38 - 1;
+            if (dwordSlot38 == 1) break;
+            dwordSlot38 = value;
+        }
+    }
+}
+
+// BB5080
+s32 MpakProvider_MaterializeEntry(MpakProvider* self, s32 arg1) {
+    if (arg1 < 0) return 0;
+    const s32 value_20 = self->field_20;
+    Object_22* object = pointer<Object_22>(self->field_20 + arg1 * 36);
+    self->field_40 = arg1;
+    const u32 result = callVirtual<u32>(self->stream_14.get(), 8);
+    auto* object2 = as<Object_23>(advance(object, 20));
+    auto* child_4 = object2->field_4.get();
+    u32 value_0 = child_4->field_0;
+    bool leave = false;
+    for (;;) {
+        auto* child_8 = object2->field_8.get();
+        if (child_4 == child_8) {
+            leave = true;
+            break;
+        }
+        if (child_4->field_0 >= result) break;
+        child_4 = advance(child_4, 4);
+    }
+    s32 value_8{};
+    s32 copyRangeToMemory{};
+    if (!leave) {
+        value_0 = child_4->field_0;
+        value_8 = object->field_8;
+        if (object->field_10 == 0) {
+            copyRangeToMemory = exe::Stream_CopyRangeToMemory(self->stream_14, value_0, 0, value_8, 0);
+            return copyRangeToMemory;
+        }
+    }
+    else {
+        value_8 = object->field_8;
+        if (object->field_10 == 0) {
+            copyRangeToMemory = exe::Stream_CopyRangeToMemory(self->stream_14, value_0, 0, value_8, 0);
+            return copyRangeToMemory;
+        }
+    }
+    const s32 value_C = object->field_C;
+    Object_21 local{};
+    local.field_0 = value_0;
+    local.field_4 = value_C;
+    local.field_8 = value_8;
+    auto* allocate2 = as<RawInflateStream>(allocate(52u));
+    Stream* construct{};
+    if (!allocate2) {
+        construct = nullptr;
+    }
+    else {
+        construct = exe::RawInflateStream_Construct(allocate2, self->stream_14, &local, 16384, 65536);
+    }
+    const s32 convertToMemory = exe::Stream_ConvertToMemory(construct);
+    letGo(construct);
+    return convertToMemory;
+}
+
+// BBC460
+ProceduralFactory* ProceduralTextureFactory_ScalarDeletingDestructor(ProceduralFactory* self, u32 arg1) {
+    self->field_0 = kTable_ProceduralFactory;
+    if (arg1 & 1) exe::free(self);
+    return self;
+}
+
+// BBC6F0
+TextureSource* CausticsTextureSource_Create() {
+    auto* allocate2 = as<TextureSource>(allocate(52u));
+    if (!allocate2) return nullptr;
+    exe::TextureSource_Construct(allocate2);
+    allocate2->field_0 = kTable_CausticsTextureSource;
+    return allocate2;
+}
+
+x32::Rep rows[] = {
+    {0xB61C70, "auto_render", "SingletonLifetimeClient_Construct", GAME_MEMBER(SingletonLifetimeClient_Construct)},
+    {0xB61C90, "auto_render", "function_B61C90", GAME_MEMBER(function_B61C90)},
+    {0xB61E10, "auto_render", "LogicalVertexStream_GetDecodeRecord", GAME_MEMBER(LogicalVertexStream_GetDecodeRecord)},
+    {0xB7C290, "auto_render", "AmbientLight_Construct", GAME_MEMBER(AmbientLight_Construct)},
+    {0xB850F0, "auto_render", "Model_SetTextureSlotAll_Provisional", GAME_REGISTERS(Model_SetTextureSlotAll_Provisional)},
+    {0xB90490, "auto_render", "SkinModel_Render", GAME_MEMBER(SkinModel_Render)},
+    {0xB91A50, "auto_render", "QuadTreeNode_Render", GAME_MEMBER(QuadTreeNode_Render)},
+    {0xB93390, "auto_render", "StructuredReader_ReadLightingRecord", GAME_REGISTERS(StructuredReader_ReadLightingRecord)},
+    {0xB937A0, "auto_render", "Material_ReadLightingSettingsField", GAME_STDCALL(Material_ReadLightingSettingsField)},
+    {0xBB5080, "auto_render", "MpakProvider_MaterializeEntry", GAME_MEMBER(MpakProvider_MaterializeEntry)},
+    {0xBBC460, "auto_render", "ProceduralTextureFactory_ScalarDeletingDestructor", GAME_MEMBER(ProceduralTextureFactory_ScalarDeletingDestructor)},
+    {0xBBC6F0, "auto_render", "CausticsTextureSource_Create", GAME_STDCALL(CausticsTextureSource_Create)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

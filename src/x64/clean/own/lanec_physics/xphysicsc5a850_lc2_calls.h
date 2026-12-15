@@ -1,0 +1,13 @@
+// xphysicsc5a850_lc2_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#pragma once
+#include "xphysicsc5a850_lc2_types.h"
+
+namespace game::xphysicsc5a850_lc2 {
+
+namespace exe {
+inline s32 DynSap_UpdateAxisEndpoints(Word esi_, Word a1, Word a2) { return callWith<s32>(0xC4C700, {{&Cpu::esi, esi_}}, {a1, a2}); }
+inline s32 DynSap_ProcessPendingEndpoints(Word edi_) { return callWith<s32>(0xC4CBF0, {{&Cpu::edi, edi_}}, {}); }
+inline s32 DynSap_RebuildRadixPairs(Word a1) { return call<s32>(0xC54DA0, 0, {a1}); }
+}
+}

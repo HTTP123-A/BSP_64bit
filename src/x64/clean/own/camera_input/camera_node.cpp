@@ -1,0 +1,137 @@
+// camera_node.cpp - what the scene's camera sees: projection, view, axes of the picture; aiming it and its settings.
+#include "camera_node.h"
+
+namespace camera_input {
+namespace {
+Matrix product(const Matrix& a, const Matrix& b) {                        // first a, then b
+    const auto row = [&b](const Matrix::Row& r) -> Matrix::Row {
+        return {b.right.v * r.v.x + b.up.v * r.v.y + b.front.v * r.v.z + b.place.v * r.w, b.right.w * r.v.x + b.up.w * r.v.y + b.front.w * r.v.z + b.place.w * r.w};
+    };
+    return {row(a.right), row(a.up), row(a.front), row(a.place)};
+}
+constexpr Vec3 kUpwards{0.0f, 1.0f, 0.0f};
+enum { kSetLocal = 11, kSetPlace = 12, kSetMatrix = 13 };                 // virtual functions of a node
+}  // namespace
+
+const Matrix& CameraNode::projectionMatrix() {
+    if (hasToCompute(kProjection)) {
+        callRegisters(calls::kPerspective, &lens, 0, {fieldOfView, aspect, nearest, farthest});
+        projection = lens;
+    }
+    return projection;
+}
+const Matrix& CameraNode::viewProjectionMatrix() {
+    if (hasToCompute(kViewProjection)) viewProjection = product(*call<const Matrix*>(calls::kViewOfCamera, this), projectionMatrix());
+    return viewProjection;
+}
+const Matrix& CameraNode::inverseMatrix() {
+    if (hasToCompute(kInverse)) callRegisters(calls::kInverse, &inverseViewProjection, &viewProjectionMatrix());
+    return inverseViewProjection;
+}
+void CameraNode::computeAxes() {
+    if (!hasToCompute(kAxes)) return;
+    const Vec3 front = world().front.v;
+    up = unit(cross(cross(front, kUpwards), front));
+    right = unit(cross(front, up));
+    if (length(up) >= 0.5f) return;
+    up = kUpwards;                                                        // it looks straight up or down
+    right = {1.0f, 0.0f, 0.0f};
+}
+void CameraNode::rememberWay() {
+    const Matrix& m = world();
+    direction = m.front.v;
+    target = m.place.v + direction;
+}
+void CameraNode::turnTo(Vec3 from) {
+    Matrix view, pose;
+    callRegisters(calls::kLookAt, &view, &from, {&target, kUpwards.x, kUpwards.y, kUpwards.z});
+    callRegisters(calls::kInverseOfPose, &pose, &view);
+    callVirtual(this, kSetMatrix, {&pose});
+}
+
+namespace {
+const Matrix* projectionOf(CameraNode* camera) { return &camera->projectionMatrix(); }
+const Matrix* viewProjectionOf(CameraNode* camera) { return &camera->viewProjectionMatrix(); }
+const Matrix* inverseOf(CameraNode* camera) { return &camera->inverseMatrix(); }
+const Vec3* upOf(CameraNode* camera) { camera->computeAxes(); return &camera->up; }
+const Vec3* rightOf(CameraNode* camera) { camera->computeAxes(); return &camera->right; }
+void setFieldOfView(CameraNode* camera, float angle) { camera->setLens(camera->fieldOfView, angle); }
+void setAspect(CameraNode* camera, float aspect) { camera->setLens(camera->aspect, aspect); }
+float widthOfView(const CameraNode* camera) { return camera->aspect * camera->fieldOfView; }
+void setProjection(CameraNode* camera, const Matrix* m) { camera->setProjection(*m); }
+
+// aiming
+void lookFromTo(CameraNode* camera, const Vec3* place, const Vec3* target) {
+    camera->kept &= ~CameraNode::kChangedWithPlace;
+    callVirtual(camera, kSetPlace, {place});
+    camera->target = *target;
+    const Vec3 way = camera->target - *place;
+    const float distance = length(way);
+    camera->direction = distance > 0.0f ? way * (1.0f / distance) : Vec3{0.0f, 0.0f, 0.0f};
+    camera->turnTo(*place);
+}
+void lookFromAlong(CameraNode* camera, const Vec3* place, const Vec3* direction) {
+    camera->kept &= ~CameraNode::kChangedWithPlace;
+    callVirtual(camera, kSetLocal, {place});
+    camera->direction = *direction;
+    camera->target = camera->direction + *place;
+    camera->turnTo(*place);
+}
+void setLocalPlace(CameraNode* camera, const Vec3* place) {
+    camera->kept &= ~CameraNode::kChangedWithPlace;
+    call(calls::kSetLocalPlace, camera, {place});
+    camera->rememberWay();
+}
+void setLocalMatrix(CameraNode* camera, const Matrix* matrix) {
+    camera->kept &= ~CameraNode::kChangedWithPlace;
+    call(calls::kSetLocalMatrix, camera, {matrix});
+    camera->rememberWay();
+}
+void rememberWay(CameraNode* camera) { camera->rememberWay(); }
+
+// settings
+void* viewportOf(const CameraNode* camera) { return camera->viewport.get(); }
+void setViewport(CameraNode* camera, CountedObject* viewport) { camera->viewport.set(viewport); }
+void setRenderMode(CameraNode* camera, s32 mode) { camera->renderMode = mode; camera->renderMask = 1u << (mode & 31); }
+void setClearFlags(CameraNode* camera, u32 flags) { camera->clearFlags = flags; }
+void setClearDepth(CameraNode* camera, float depth) { camera->clearDepth = depth; }
+void setClearColour(CameraNode* camera, u32 colour) { camera->clearColour = colour; }
+u32* clearColourOf(const CameraNode* camera, u32* to) { *to = camera->clearColour; return to; }
+void setClearStencil(CameraNode* camera, u32 stencil) { camera->clearStencil = stencil; }
+void* depthScaleOf(const CameraNode* camera) { return camera->depthScale.get(); }
+void setDepthScale(CameraNode* camera, u32 scale) { camera->depthScale.address = scale; }
+void clearPicture(CameraNode* camera) {
+    constexpr int kClear = 2;
+    callVirtual(global<Ref<void>>(calls::kRenderer).get(), kClear, {0, 0, camera->clearFlags, &camera->clearColour, camera->clearDepth, camera->clearStencil});
+}
+
+x32::Rep rows[] = {
+    {0xB6FBB0, "camera_node", "setFieldOfView", GAME_MEMBER(setFieldOfView)},
+    {0xB6FBD0, "camera_node", "setAspect", GAME_MEMBER(setAspect)},
+    {0xB6FC30, "camera_node", "widthOfView", GAME_MEMBER(widthOfView)},
+    {0xB6FCF0, "camera_node", "projectionOf", GAME_MEMBER(projectionOf)},
+    {0xB6FD60, "camera_node", "setProjection", GAME_MEMBER(setProjection)},
+    {0xB6FDE0, "camera_node", "viewportOf", GAME_MEMBER(viewportOf)},
+    {0xB6FDF0, "camera_node", "setRenderMode", GAME_MEMBER(setRenderMode)},
+    {0xB6FE10, "camera_node", "setClearFlags", GAME_MEMBER(setClearFlags)},
+    {0xB6FE20, "camera_node", "setClearDepth", GAME_MEMBER(setClearDepth)},
+    {0xB6FE50, "camera_node", "setClearColour", GAME_MEMBER(setClearColour)},
+    {0xB6FE60, "camera_node", "clearColourOf", GAME_MEMBER(clearColourOf)},
+    {0xB6FE70, "camera_node", "setClearStencil", GAME_MEMBER(setClearStencil)},
+    {0xB6FEB0, "camera_node", "depthScaleOf", GAME_MEMBER(depthScaleOf)},
+    {0xB6FEC0, "camera_node", "setDepthScale", GAME_MEMBER(setDepthScale)},
+    {0xB700A0, "camera_node", "clearPicture", GAME_MEMBER(clearPicture)},
+    {0xB700E0, "camera_node", "lookFromTo", GAME_MEMBER(lookFromTo)},
+    {0xB70320, "camera_node", "lookFromAlong", GAME_MEMBER(lookFromAlong)},
+    {0xB70490, "camera_node", "viewProjectionOf", GAME_MEMBER(viewProjectionOf)},
+    {0xB70510, "camera_node", "inverseOf", GAME_MEMBER(inverseOf)},
+    {0xB70660, "camera_node", "rememberWay", GAME_MEMBER(rememberWay)},
+    {0xB70EA0, "camera_node", "upOf", GAME_MEMBER(upOf)},
+    {0xB70FE0, "camera_node", "rightOf", GAME_MEMBER(rightOf)},
+    {0xB713D0, "camera_node", "setLocalPlace", GAME_MEMBER(setLocalPlace)},
+    {0xB71430, "camera_node", "setLocalMatrix", GAME_MEMBER(setLocalMatrix)},
+    {0xB71990, "camera_node", "setViewport", GAME_MEMBER(setViewport)},
+};
+const bool installed = install(rows);
+}  // namespace
+}  // namespace camera_input

@@ -1,0 +1,108 @@
+FIXED C:/BSP/Battlestation Pacifics/MOD/agents/sub/world_readers/merge/clean/own/script/calls.h 77C2A0 words 4 exe ['12'] BSP_Session_RouteMessage | thiscall<void, 0x77C2A0>(base->owner.get(), thiscall<const Message*, 0x6BD800>(&message, base, slot), 0, 0);
+FIXED C:/BSP/Battlestation Pacifics/MOD/agents/sub/world_readers/merge/clean/own/script/calls.h A933F0 words 3 exe ['8'] BSP_InputManager_SetContextLevel | inline void setInputLevel(int32_t context, int32_t level) { thiscall<void, 0xA933F0>(cdecl_<void*, 0x4BEC00>(), context, level); }
+FIXED C:/BSP/Battlestation Pacifics/MOD/agents/sub/world_readers/merge/clean/own/weapons/game_calls.h 4120D0 words 2 exe ['4'] BSP_AvoidZoneManager_GroupForLayerOrBelow_004120D0 | void* const zones = thiscall<void*, 0x4120D0>(cdecl_<void*, 0x4218E0>(), 5);
+FIXED C:/BSP/Battlestation Pacifics/MOD/agents/sub/world_readers/merge/clean/own/weapons/game_calls.h 78D1B0 words 3 exe ['28'] BSP_GameWorld_BisectWaterCrossing | inline void meetWave(Vec3* out, const Vec3& from, const Vec3& to) { thiscall<const Vec3*, 0x78D1B0>(game()->sea, out, from, to); }
+FIXED C:/BSP/Battlestation Pacifics/MOD/agents/sub/world_readers/merge/clean/own/weapons/game_calls.h 84C430 words 7 exe ['44'] BSP_Projectile_SweepStepSegment | fastcall<void, 0x84C430>(ptr<void>(decides), shows, from, to, shot, owner, cls, noVelocity(), last);
+FIXED C:/BSP/Battlestation Pacifics/MOD/agents/sub/world_readers/merge/clean/own/weapons/game_calls.h 98B370 words 4 exe ['12'] BSP_SpatialIndex_SweepSegments | return thiscall<bool, 0x98B370>(cdecl_<void*, 0x42E630>(), lines, notThese, found);
+FIXED dll/features/save_files.cpp 8D4DF0 words 0 exe ['4'] BSP_NativeIntVector_Assign | Call<u32>(kCopyInts, kSamples, r + 0x28);
+FIXED dll/features/save_files.cpp 8D4EA0 words 0 exe ['4'] BSP_NativeIntPairVector_Assign | Call<u32>(kCopyPairs, kResolutions, r + 0x1C);
+FIXED dll/features/save_files.cpp B200C0 words 0 exe ['4'] BSP_D3D9Renderer_SelectShaderModelNoOp | Call<void>(kUseShaderModel, r, static_cast<u32>(a.shaderModel));
+FIXED dll/features/save_files.cpp B295C0 words 0 exe ['4'] BSP_D3D9Renderer_RebuildAntialiasSamples | Call<void>(kFindSamples, r, static_cast<u32>(At<uint8_t>(s + 0x8C) ? 0x71 : 0x15));   // D3DFMT_A16B16G16R16F / A8R8G8B8: which sample counts work
+FIXED dll/features/weapon64_flight.h 84C430 words 7 exe ['44'] BSP_Projectile_SweepStepSegment | Call(kHitTest, u32{may}, u32{show}, a, b, shot, owner, shell, u32{kZeroVector}, last);
+FIXED modules/anim_cpp/game_calls.h 723D60 words 1 exe ['12'] BSP_GeomMesh_TraceSegmentClosestElement (double?) | template <class... A> inline const trace::Element* geomMeshTraceSegmentClosestElement(const void* self, A... a) { return thiscall<const trace::Element
+FIXED modules/anim_cpp/game_calls.h 7C1180 words 1 exe ['8'] BSP_Sphere_TransformAffine (double?) | template <class... A> inline const Sphere* sphereTransformAffine(const void* self, A... a) { return thiscall<const Sphere*, 0x7C1180>(self, a...); }
+FIXED modules/camera/src/camera_core.h B63F10 words 5 exe ['16'] BSP_Matrix_BuildLookAt | call_v(e,0xb63f10,dst,{target,0,bitsf(1),0,eye});
+FIXED modules/flight/harness/ref/bsp_phys_ref.cpp 7DC80E words 0 exe ['16']  | call(0x7dc80e, controller, 0);
+FIXED modules/flight/harness/ref/bsp_phys_ref.cpp 7DC81D words 0 exe ['16']  | call(0x7dc81d, controller, step_bits);
+FIXED modules/flight/harness/ref/corelaw_flight.inc 419010 words 0 exe ['20'] BSP_Math_InterpolateClamped | call(site, 0x419010);
+FIXED modules/flight/harness/ref/corelaw_flight.inc 7DBF53 words 0 exe ['16']  | const auto auxiliary = call(0x7dbf53, 0x6049f0, unit);
+FIXED modules/flight/harness/ref/corelaw_flight.inc 7DBF78 words 0 exe ['16']  | call(0x7dbf78, 0x438b10);
+FIXED modules/flight/harness/ref/corelaw_flight.inc 7DBFCD words 0 exe ['16']  | call(0x7dbfcd, 0x414c60, at(0x40));
+FIXED modules/flight/harness/ref/corelaw_flight.inc 7DBFF9 words 0 exe ['16']  | const auto globals = call(0x7dbff9, 0x42e740);
+FIXED modules/flight/harness/ref/corelaw_flight.inc 7DC004 words 0 exe ['16']  | call(0x7dc004, 0x414c60, at(0x40));
+FIXED modules/flight/harness/ref/corelaw_flight.inc 7DC017 words 0 exe ['16']  | const auto limits = call(0x7dc017, 0x42e740);
+FIXED modules/flight/harness/ref/corelaw_flight.inc 7DC024 words 0 exe ['16']  | call(0x7dc024, 0x415510, limits + 0x51c, angleControl);
+FIXED modules/flight/harness/ref/corelaw_flight.inc 7DC038 words 0 exe ['16']  | if (call(0x7dc038, 0x6049f0, unit)) {
+FIXED modules/flight/harness/ref/corelaw_flight.inc 7DC043 words 0 exe ['16']  | const auto auxiliary = call(0x7dc043, 0x6049f0, unit);
+FIXED modules/flight/harness/ref/corelaw_flight.inc 7DC099 words 0 exe ['16']  | call(0x7dc099, 0x415620, controller + offsetof(ControllerFields, control), 0xf8737c);
+FIXED modules/flight/harness/ref/corelaw_flight.inc 7DC0B2 words 0 exe ['16']  | const auto transform = call(0x7dc0b2, 0x414e10, unit);
+FIXED modules/flight/harness/ref/corelaw_flight.inc 7DC0CD words 0 exe ['16']  | call(0x7dc0cd, 0x42d0d0, at(0x4c), vector);
+FIXED modules/flight/harness/ref/corelaw_flight.inc 7DC189 words 0 exe ['16']  | call(0x7dc189, 0x419010);
+FIXED modules/flight/harness/ref/corelaw_flight.inc 7DC2D9 words 0 exe ['16']  | call(0x7dc2d9, 0x415620, at(0x3c), at(0x40));
+FIXED modules/flight/harness/ref/corelaw_flight.inc 7DC325 words 0 exe ['16']  | call(0x7dc325, 0x415550, at(0x3c), at(0x40));
+FIXED modules/flight/harness/ref/corelaw_flight.inc 7DC38B words 0 exe ['16']  | call(0x7dc38b, 0x415510, at(sideWeight), at(0x40));
+FIXED modules/flight/harness/ref/corelaw_flight.inc 7DC3D3 words 0 exe ['16']  | call(0x7dc3d3, 0x415620, at(0x60), at(0x3c));
+FIXED modules/flight/harness/ref/corelaw_flight.inc 7DC527 words 0 exe ['16']  | call(0x7dc527, 0x415550, at(0x60), at(0x64));
+FIXED modules/flight/harness/ref/corelaw_flight.inc 7DC564 words 0 exe ['16']  | call(0x7dc564, 0x415620, at(0x64), at(0x68));
+FIXED modules/flight/harness/ref/corelaw_flight.inc 7DC586 words 0 exe ['16']  | call(0x7dc586, 0x415550, at(speedInput), 0xf873dc);
+FIXED modules/flight/harness/ref/corelaw_flight.inc 7DC67A words 0 exe ['16']  | call(0x7dc67a, 0x415690, at(0x64), at(0x60));
+FIXED modules/flight/harness/ref/corelaw_flight.inc 7DC6E6 words 0 exe ['16']  | call(0x7dc6e6, 0x7d8470, dynamics());
+FIXED modules/flight/harness/ref/corelaw_flight.inc 7DC80E words 0 exe ['16']  | call(0x7dc80e, 0x7d9c80, controller, abi.edx);
+FIXED modules/flight/harness/ref/corelaw_flight.inc 7DC81D words 0 exe ['16']  | call(0x7dc81d, 0x7d80c0, controller, abi.edx);
+FIXED modules/gui/game_calls.h 427C90 words 1 exe ['8'] BSP_Vector3f_SubtractTo (double?) | template <class... A> inline const Vec3* vector3fSubtractTo(const void* self, A... a) { return thiscall<const Vec3*, 0x427C90>(self, a...); }
+FIXED modules/gui/game_calls.h 43A290 words 1 exe ['16'] BSP_Camera_PickWorldPointOnHorizontalPlane (double?) | template <class... A> inline uint8_t cameraPickWorldPointOnHorizontalPlane(const void* first, Word second, A... a) { return fastcall<uint8_t, 0x43A290
+FIXED modules/gui/game_calls.h 44BA00 words 1 exe ['8'] BSP_PanelSequenceMap_Find (double?) | template <class... A> inline const screens_core::SequenceIterator* panelSequenceMapFind(const void* self, A... a) { return thiscall<const screens_core
+FIXED modules/gui/game_calls.h 44E090 words 1 exe ['8'] BSP_PanelPalette_InsertUnique (double?) | template <class... A> inline const screens_core::PaletteIterator* panelPaletteInsertUnique(const void* self, A... a) { return thiscall<const screens_c
+FIXED modules/gui/game_calls.h 4581E0 words 1 exe ['12'] BSP_EntityTrack_EvalPosition (double?) | template <class... A> inline const Vec3* entityTrackEvalPosition(const void* self, A... a) { return thiscall<const Vec3*, 0x4581E0>(self, a...); }
+FIXED modules/gui/game_calls.h 465A40 words 1 exe ['56'] BSP_MovieTimedRecord_Construct (double?) | template <class... A> inline const movie_tracks::TimedSample* movieTimedRecordConstruct(const void* self, A... a) { return thiscall<const movie_tracks
+FIXED modules/gui/game_calls.h 4B4D80 words 1 exe ['8'] BSP_Lighting_DirectionFromAngles (double?) | template <class... A> inline const Vec3* lightingDirectionFromAngles(const void* self, A... a) { return thiscall<const Vec3*, 0x4B4D80>(self, a...); }
+FIXED modules/gui/game_calls.h 4BA6D0 words 1 exe ['8'] BSP_InputBackend_GetDeviceByClassAndIndex_Provisional (double?) | template <class... A> inline void* inputBackendGetDeviceByClassAndIndex(const void* self, A... a) { return thiscall<void*, 0x4BA6D0>(self, a...); }
+FIXED modules/gui/game_calls.h 4CE6F0 words 1 exe ['12'] BSP_NativeRenderResourceAliasNode_AllocateCopy (double?) | template <class... A> inline library_hints::StringListNode* nativeRenderResourceAliasNodeAllocateCopy(const void* self, A... a) { return thiscall<libr
+FIXED modules/gui/game_calls.h 522680 words 1 exe ['8'] BSP_HudUnitPick_AttackMoveColour (double?) | template <class... A> inline void* hudUnitPickAttackMoveColour(const void* self, A... a) { return thiscall<void*, 0x522680>(self, a...); }
+FIXED modules/gui/game_calls.h 530890 words 1 exe ['8'] BSP_Timestamp_Subtract (double?) | template <class... A> inline const int64_t* timestampSubtract(const void* self, A... a) { return thiscall<const int64_t*, 0x530890>(self, a...); }
+FIXED modules/gui/game_calls.h 531FC0 words 1 exe ['12']  (double?) | template <class... A> inline menu_parts::PromptNode* makePromptNode(const void* self, A... a) { return thiscall<menu_parts::PromptNode*, 0x531FC0>(sel
+FIXED modules/gui/game_calls.h 5803E0 words 1 exe ['8'] BSP_Float3_LerpRounded (double?) | template <class... A> inline const Vec3* float3LerpRounded(const void* first, Word second, A... a) { return fastcall<const Vec3*, 0x5803E0>(first, sec
+FIXED modules/gui/game_calls.h 58D130 words 1 exe ['16']  (double?) | template <class... A> inline const map_minimap::TextIterator* insertTextEntry(const void* self, A... a) { return thiscall<const map_minimap::TextItera
+FIXED modules/gui/game_calls.h 5BE110 words 1 exe ['8'] BSP_HudMinimapIconMap_Find (double?) | template <class... A> inline map_minimap::IconIterator* hudMinimapIconMapFind(const void* self, A... a) { return thiscall<map_minimap::IconIterator*,
+FIXED modules/gui/game_calls.h 5F3AA0 words 1 exe ['16']  (double?) | template <class... A> inline pause_options::OptionRow* copyOptionRowsToRaw(const void* first, Word second, A... a) { return fastcall<pause_options::Op
+FIXED modules/gui/game_calls.h 5F5AF0 words 1 exe ['12']  (double?) | template <class... A> inline pause_options::OptionRow* fillRawOptionRows(const void* self, A... a) { return thiscall<pause_options::OptionRow*, 0x5F5A
+FIXED modules/gui/game_calls.h 614060 words 1 exe ['8'] STL_IntMap_Find (double?) | template <class... A> inline const support_rings::PictureIterator* intMapFind(const void* self, A... a) { return thiscall<const support_rings::Picture
+FIXED modules/gui/game_calls.h 659C30 words 1 exe ['12']  (double?) | template <class... A> inline hud_frame::UnitRefNode* makeNewUnitNode(const void* self, A... a) { return thiscall<hud_frame::UnitRefNode*, 0x659C30>(se
+FIXED modules/gui/game_calls.h 68E450 words 1 exe ['8'] BSP_AwardTracker_FindHintDefinition (double?) | template <class... A> inline const library_hints::HintDefinitionIterator* awardTrackerFindHintDefinition(const void* self, A... a) { return thiscall<c
+FIXED modules/gui/game_calls.h 770E50 words 1 exe ['12'] BSP_WideString_Substring (double?) | template <class... A> inline const void* wideStringSubstring(const void* self, A... a) { return thiscall<const void*, 0x770E50>(self, a...); }
+FIXED modules/gui/game_calls.h 793920 words 1 exe ['8'] BSP_CameraRef_ConstructPoint (double?) | template <class... A> inline const movcam_listbox::CameraRef* cameraRefConstructPoint(const void* self, A... a) { return thiscall<const movcam_listbox
+FIXED modules/gui/game_calls.h 793AC0 words 1 exe ['8'] BSP_CameraRef_Resolve (double?) | template <class... A> inline const Vec3* cameraRefResolve(const void* self, A... a) { return thiscall<const Vec3*, 0x793AC0>(self, a...); }
+FIXED modules/gui/game_calls.h A9B790 words 1 exe ['12'] BSP_GuiWidget_ListAllocateNode (double?) | template <class... A> inline WidgetListNode* guiWidgetListAllocateNode(const void* self, A... a) { return thiscall<WidgetListNode*, 0xA9B790>(self, a.
+FIXED modules/gui/game_calls.h AA7E00 words 1 exe ['8'] BSP_GuiWidget_FindChildByName (double?) | template <class... A> inline GuiWidget* guiWidgetFindChildByName(const void* self, A... a) { return thiscall<GuiWidget*, 0xAA7E00>(self, a...); }
+FIXED modules/gui/game_calls.h AC6600 words 1 exe ['12'] BSP_GuiLayer_ConstructFromScript (double?) | template <class... A> inline GuiWidget* guiLayerConstructFromScript(const void* self, A... a) { return thiscall<GuiWidget*, 0xAC6600>(self, a...); }
+FIXED modules/gui/game_calls.h AD4370 words 1 exe ['8'] STL_Tree_LboundU16_00ad4370 (double?) | template <class... A> inline void* treeLboundU16(const void* self, A... a) { return thiscall<void*, 0xAD4370>(self, a...); }
+FIXED modules/gui/game_calls.h BD1120 words 1 exe ['8'] BSP_SizedStoragePool_AllocateBlock (double?) | template <class... A> inline char* sizedStoragePoolAllocateBlock(const void* self, A... a) { return thiscall<char*, 0xBD1120>(self, a...); }
+FIXED modules/gui/game_calls.h BE7CD0 words 1 exe ['8'] BSP_FileStore_RequestFile (double?) | template <class... A> inline uint8_t fileStoreRequestFile(const void* self, A... a) { return thiscall<uint8_t, 0xBE7CD0>(self, a...); }
+FIXED modules/gui/gui_common.h 531B00 words 10 exe ['44'] BSP_MenuPromptScreen_Raise | game::menuPromptScreenRaise(prompt, style, message, buttons, onAnswer, 0, title, 0.0f, 0, lastText, 1);
+FIXED modules/gui/hints_loading_menu.h 425850 words 2 exe ['4'] BSP_NativeString_EqualsCStringInsensitive | if (game::nativeStringEqualsCStringInsensitive<bool>(vcall<const NativeString*, 0x28>(widget), "scroll_right_Icon")) {
+FIXED modules/gui/hints_loading_menu.h 425850 words 2 exe ['4'] BSP_NativeString_EqualsCStringInsensitive | } else if (game::nativeStringEqualsCStringInsensitive<bool>(vcall<const NativeString*, 0x28>(widget), "scroll_left_Icon")) {
+FIXED modules/gui/hints_loading_menu.h 427190 words 0 exe ['4'] BSP_AutoTest_Step | if (!game::inputActionWasReleasedThisFrame(kActionConfirm) && !autoTestStep(kAutoTestHint)) return;
+FIXED modules/gui/hints_loading_menu.h 427190 words 0 exe ['4'] BSP_AutoTest_Step | if (goOn || autoTestStep(kAutoTestHint)) game::tutorialHintAdvanceBasicStep(self);
+FIXED modules/gui/hud_panels/edge_counter.h 52A470 words 2 exe ['16'] BSP_HudCounter_SetTexts | game::hudCounterSetTexts(self, first, second);
+FIXED modules/gui/hud_panels/pause_and_hints.h 8D44C0 words 2 exe ['4'] BSP_Settings_SetXboxCompatibilityMode | game::settingsSetXboxCompatibilityMode(ptr<void>(game::kSettings), vcall<uint32_t, 8>(inputBackend()));
+FIXED modules/gui/mainmenu_map/main_menu.h 531B00 words 10 exe ['44'] BSP_MenuPromptScreen_Raise | game::menuPromptScreenRaise(prompt, 5, message, 1, onAnswer, 0, title, 0.0f, 0, lastText, 1);          // lastText by value, the prompt gives it back
+FIXED modules/gui/markers_support/markers.h 6395E0 words 6 exe ['32'] BSP_InGameHudMarkers_ProjectPartBounds | game::inGameHudMarkersProjectPartBounds(self, position, unit, &left, &top, &right, &bottom);
+FIXED modules/gui/markers_support/markers.h 63C620 words 11 exe ['56'] BSP_HudMarker_EmitBoxMarker | game::hudMarkerEmitBoxMarker(marker, &corners[0], 3, 0, 1, value, 0, label, 0.0f, corners[0], corners[1], 0);   // which gives the string back
+FIXED modules/gui/markers_support/support_manager.h 658580 words 2 exe ['16'] BSP_HudSupportManagerScreen_WorldToMap | game::hudSupportManagerScreenWorldToMap(self, &onMap, unit->worldPosition);
+FIXED modules/gui/markers_support/unit_selection.h 4D6790 words 2 exe ['4']  | inline void __fastcall collectChildren(InGameHudRootScreen* self, int /*edx*/, void* collector) {
+FIXED modules/gui/menu_parts/command_bar.h 544E60 words 2 exe ['40'] TMPL_ByteSboPairVector_Resize_00544e60 | game::tmplByteSboPairVectorResize(rows, texts->size(), emptyRow);
+FIXED modules/gui/pick_counters/hud_counters.h 52BFA0 words 2 exe ['12'] BSP_HudCounters_ShowUnitHP | game::hudCountersShowUnitHP(self, &units, label);
+FIXED modules/gui/pick_counters/hud_counters.h 52C990 words 3 exe ['20'] BSP_HudCounters_ShowScore | else game::hudCountersShowScore(self, message->counterId, textA, textB);
+FIXED modules/gui/pick_counters/hud_counters.h 52CAC0 words 5 exe ['28'] BSP_HudCounters_ShowScorePair | if (twoValues) game::hudCountersShowScorePair(self, message->counterId, textA, textB, valueA, valueB);
+FIXED modules/gui/screens_core/front_end_screens.h AA3F70 words 2 exe ['20'] BSP_GuiManager_UpdatePageList | game::guiManagerUpdatePageList(manager, copy, frameTime);
+FIXED modules/gui/widget_icon_text/movies.h AAC930 words 0 exe ['4']  | const Subtitle* const subtitle = subtitleAt(self->nextSubtitle);
+FIXED modules/gui/widget_icon_text/movies.h AAC930 words 0 exe ['4']  | if (self->nextSubtitle < self->subtitles.size() && now > subtitleAt(self->nextSubtitle)->end) {
+FIXED modules/lua_cpp/game_calls.h 6E8250 words 1 exe ['8'] BSP_WeaponDirector_HasFired | inline int32_t weaponGroup(NativeString word) { return stdcall_<int32_t, 0x6E8250>(word); }           // "TORPEDO" ... -> number; the function gives t
+FIXED modules/lua_cpp/game_calls.h 8674C0 words 2 exe ['4'] BSP_LiveEffectManager_StopMatchingEffects | inline void destroyEffects(const void* effect) { thiscall<void, 0x8674C0>(cdecl_<void*, 0x4D1100>(), effect); }              // nullptr = all
+FIXED modules/lua_cpp/game_calls.h A679D0 words 1 exe ['8']  | inline void luaPushNumber(LuaState* L, double value) { thiscall<void, 0xA679D0>(L, value); }
+FIXED modules/lua_cpp/game_calls.h AC5600 words 1 exe ['8'] BSP_GuiScreen_ComposeScriptPath | inline void layerScriptPath(NativeString* out, NativeString name) { thiscall<void*, 0xAC5600>(out, name); }
+FIXED modules/render_core/run_frame.cpp BE3640 words 0 exe ['4'] BSP_Profiler_BeginCounter | call(0xbe3640, profiler(), slot);
+FIXED modules/render_core/run_frame.cpp BE3660 words 0 exe ['4'] BSP_Profiler_EndCounter | call(0xbe3660, profiler(), slot);
+FIXED modules/vfs_asset/src/vfsa_r4_2_sfread.h 46DF00 words 5 exe ['24'] BSP_SceneFile_Read | call_v(e, kDiagLog, kSceneSite, {path, dot, extlen, caller, why});
+SLOT modules/audio_port/src/aup_sound2.h slot 48 words 4 exe {8: 103, 0: 90, 4: 40, 28: 1, None: 4}  | u32 r = call_i(e, vfn(e, es, 0x48), es, {es, name, 2, s + 0x54});   // EventSystem::getEvent(name, INFO_ONLY?, &ev)
+SLOT modules/audio_port/src/aup_sound2.h slot 7C words 6 exe {0: 121, 4: 11, 8: 4, 28: 3, None: 2}  | call_i(e, vfn(e, es, 0x7c), es, {es, 0, lp, lv, lf, lu});  // EventSystem::set3DListenerAttributes
+SLOT modules/audio_port/src/aup_sound3.h slot 48 words 4 exe {8: 103, 0: 90, 4: 40, 28: 1, None: 4}  | u32 r = call_i(e, vfn(e, es, 0x48), nm, {es, nm, 4, ev});          // ECX = name in the exe
+SLOT modules/effect/cpp/game_calls.h slot 48 words 4 exe {8: 103, 0: 90, 4: 40, 28: 1, None: 4}  | inline int32_t getEvent(EventGroups* groups, const char* path, uint32_t* event) { return vcall<int32_t, 0x48>(groups, groups, path, 2, event); }
+SLOT modules/physics_port/src/phy_port2.h slot 3BC words 1 exe {0: 10, None: 1}  | call_v(e, fn, e.r32(s + 0x3BC), {mb});
+SLOT modules/weapon/src/weapon_more5_g.h slot 3BC words 1 exe {0: 10, None: 1}  | call_v(e, e.r32(fn), e.r32(g + 0x3BC), {m});
+WRONG C:/BSP/Battlestation Pacifics/MOD/agents/sub/world_readers/merge/clean/own/scene/nodes.cpp B72030 letSceneGo slot 0 words 0 [('B7204F', [4])] | void letSceneGo(Scene* self) { if (_InterlockedDecrement(reinterpret_cast<long*>(&self->users)) == 0) callVirtual(self, 0); }
+WRONG clean/own/ocean/field.cpp 9E9190,BD3450 update slot 8 words 1 [('BD3458', [0])] | callVirtual(spectrum, kAdvance, {time * self->speed});
+WRONG modules/effect/src/fx_effect.h 866C60 release_ref slot 8 words 0 [('866CC3', [4])] | if ((call_i(e, vfn(e, c, 8), c, {}) & 0xFF) != 0) {
+WRONG modules/effect/src/fx_effect.h 866C60 release_ref slot 8 words 0 [('866CC3', [4])] | if ((call_i(e, vfn(e, src, 8), src, {}) & 0xFF) == 0) {
+WRONG modules/effect/src/fx_effect.h 866C60 release_ref slot 8 words 0 [('866CC3', [4])] | if (e.r8(c + 0xC) != 0) go = (call_i(e, vfn(e, c, 8), c, {}) & 0xFF) != 0;
+WRONG modules/weapon/src/weapon_more5_h.h 720850 wd_internal_clear_primary_720850 slot 10 words 1 [('7208A3', [0])] | const u32 m = call_i(e, vfn(e, u, 0x10), u, {f6b0});   // vt10 khong don stack: f6b0 o lai lam doi so thu 6 cua printf

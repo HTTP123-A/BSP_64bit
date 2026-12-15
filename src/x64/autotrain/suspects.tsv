@@ -1,0 +1,7 @@
+# what the gate switches off first, as one group, when a mission fails without a named function (word of the writers); from top to bottom
+weapons	weapon_kinds weapon_lists weapon_births weapon_values weapon_messages weapon_permissions weapon_turning weapon_devices weapon_movie weapon_groups
+ships, every step	ship_motion ship_updates
+ships, battle	ship_hits ship_body ship_setup
+planes	planes_fixed planes_steering
+scene	scene_camera scene_places
+render	render_frame render_streams

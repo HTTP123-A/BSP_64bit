@@ -1,0 +1,19 @@
+// xsharedcd7f90_lc4_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#pragma once
+#include "xsharedcd7f90_lc4_types.h"
+
+namespace game::xsharedcd7f90_lc4 {
+constexpr u32 kFunction_CE0E70 = 0xCE0E70;
+constexpr u32 kText_c3dNodeAnimator = 0xD62E50;   // "c3dNodeAnimator"
+inline u8& g_10900C5 = global<u8>(0x10900C5);
+inline s32& g_10900E0 = global<s32>(0x10900E0);
+inline s32& g_10900E4 = global<s32>(0x10900E4);
+inline s32& g_10900E8 = global<s32>(0x10900E8);
+inline s32& g_109DB84 = global<s32>(0x109DB84);
+namespace exe {
+inline s32 TypeInfo_InitializeRoot(Word self) { return call<s32>(0xBEA780, self); }
+inline s32 function_BF6FF5(Word a1) { return call<s32>(0xBF6FF5, 0, {a1}); }
+inline Object_1* TypeId_GetCounterSingleton(Word self) { return call<Object_1*>(0x6FAC20, self); }
+}
+}

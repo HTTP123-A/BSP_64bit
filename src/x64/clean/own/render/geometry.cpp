@@ -1,0 +1,181 @@
+// geometry.cpp - sections (one draw call each) and geometry: what they are made of; materials and their numbers; targets of a camera.
+#include "render_calls.h"
+
+namespace game::render {
+namespace {
+// ---- sections
+struct WholeSection : Section { u32 unknown54; u8 isIndexed, a[3]; Counted<CountedObject> unknown5C; Counted<CountedObject>& unknown38() { return *reinterpret_cast<Counted<CountedObject>*>(&bounds[5]); } };
+constexpr u32 kSectionTable = 0xD63194;
+AT(WholeSection, isIndexed, 0x58);
+Section* constructSection(WholeSection* self) {
+    constexpr u32 kSize = 0x60;
+    std::memset(static_cast<void*>(self), 0, kSize);
+    self->table = kSectionTable;
+    self->users = 1;
+    self->primitive = kTriangleList;
+    self->bounds[0] = self->bounds[1] = self->bounds[2] = self->bounds[4] = 0;
+    self->bounds[3] = 1e10f;
+    self->isIndexed = 1;
+    return self;
+}
+Section* createSection() {
+    auto* section = call<WholeSection*>(calls::kTakeSection, 0);
+    return section ? constructSection(section) : nullptr;
+}
+void setMaterial(Section* self, Material* material) { self->material.set(material); }
+void setLayout(Section* self, VertexLayout* layout) { self->layout.set(layout); }
+void setSectionStream(Section* self, s32 i, VertexStream* stream) { self->streams[i].set(stream); }
+void addStream(Section* self, VertexStream* stream) {
+    Counted<VertexStream>& place = self->streams[self->streamCount++];
+    place.address = 0;                                                    // the game does not let go of what stood here
+    place.set(stream);
+}
+void clearStreams(Section* self) {
+    for (u32 i = 0; i < self->streamCount; ++i) self->streams[i].set(nullptr);
+    self->streamCount = 0;
+}
+void emptySection(Section* self) {
+    self->material.set(nullptr);
+    for (u32 i = 0; i < self->streamCount; ++i) self->streams[i].set(nullptr);                                               // the number stays: the section is at its end
+    self->layout.set(nullptr);
+}
+void destructSection(WholeSection* self) {
+    self->table = kSectionTable;
+    self->unknown38().set(nullptr);
+    self->unknown5C.set(nullptr);
+    emptySection(self);
+    call(calls::kEndCounted, self);
+}
+void rebuildLayout(Section* self, Geometry* from) {                       // after the streams of the geometry changed
+    constexpr int kDeclarationOf = 9;
+    if (self->layout) {
+        clearStreams(self);
+        self->layout.set(nullptr);
+    }
+    if (self->streamCount == 0) addStream(self, from->streams[0].get());
+    u32 declarations[5] = {};
+    for (u32 i = 0; i < self->streamCount; ++i) declarations[i] = callVirtual(self->streams[i].get(), kDeclarationOf);
+    declarations[4] = self->streamCount;                                  // the renderer reads the count behind the four declarations
+    self->layout.address = callVirtual(renderer(), 16, {declarations});
+}
+u8 isIndexed(WholeSection* self) { return self->isIndexed; }
+
+// ---- geometry
+struct WholeGeometry : Geometry {
+    s32& streamCount() { return *reinterpret_cast<s32*>(&streams[6]); }
+    struct Bounds { u8 isKnown, a[3]; Vec4 sphere; };
+    Bounds& bounds() { return *reinterpret_cast<Bounds*>(reinterpret_cast<u8*>(this) + 0x80); }
+};
+void setStream(WholeGeometry* self, s32 i, VertexStream* stream) {
+    for (s32& count = self->streamCount(); count <= i; ++count) self->streams[count].address = 0;
+    self->streams[i].set(stream);
+}
+VertexStream* streamOf(Geometry* self, s32 i) { return self->streams[i].get(); }
+s32 streamCountOf(WholeGeometry* self) { return self->streamCount(); }
+void forgetBounds(WholeGeometry* self) {
+    self->bounds().isKnown = 0;
+    self->bounds().sphere = {0, 0, 0, 0};
+}
+void forgetSections(Geometry* self) {
+    for (u32 i = 0; i < self->sectionCount; ++i) self->sections[i].set(nullptr);
+    self->sectionCount = 0;
+}
+
+// ---- materials
+struct Lighting { u32 numbers[17]; };
+struct MaterialFields : CountedObject {
+    u32 unknown8; Counted<CountedObject> owner; Counted<Texture> textures[9];
+    s16 textureCount, a; Lighting lighting;
+    u8 b[0x104 - 0x7C]; u32 alphaLimit; u8 c[4]; u8 hasLighting, countsOwner;
+};
+AT(MaterialFields, textures, 0x10); AT(MaterialFields, textureCount, 0x34); AT(MaterialFields, lighting, 0x38); AT(MaterialFields, alphaLimit, 0x104); AT(MaterialFields, countsOwner, 0x10D);
+struct Effect { u8 a[0xB0]; s32 order; u8 b[4]; String name; u8 group; };
+AT(Effect, order, 0xB0); AT(Effect, group, 0xC0);
+void setTexture(MaterialFields* self, u32 i, Texture* texture) {
+    if (i >= static_cast<u32>(static_cast<s32>(self->textureCount))) self->textureCount = static_cast<s16>(i + 1);
+    self->textures[i].set(texture);
+}
+void setOwner(MaterialFields* self, CountedObject* owner, bool counts) {
+    if (self->countsOwner) self->owner.set(nullptr);
+    self->owner.address = 0;
+    self->countsOwner = counts;
+    if (counts) self->owner.set(owner); else self->owner.address = addressOf(owner);
+}
+s32 textureCountOf(MaterialFields* self) { return self->textureCount; }
+void setAlphaLimit(MaterialFields* self, u32 limit) { self->alphaLimit = limit; }
+void setLighting(MaterialFields* self, u32, const Lighting* lighting) { self->hasLighting = 1; self->lighting = *lighting; }
+Lighting* lightingOf(MaterialFields* self, u32) { return &self->lighting; }
+String* effectName(Effect* self) { return &self->name; }
+void setEffectOrder(Effect* self, s32 order) { self->order = order; }
+// a number of a shader by name: the material is told where its value stands
+constexpr u32 kAddParameter = 0xB17E10;
+template <u32 FLOATS, bool IS_MATRIX = false> u32 addNumber(Material* self, const String* name, const void* value) { return call(kAddParameter, self, {name, value, FLOATS, static_cast<u32>(IS_MATRIX)}); }
+u32 addList(Material* self, const String* name, const Vec4* values, u32 count) { return call(kAddParameter, self, {name, values, 4 * count, 0}); }
+
+// ---- where a camera draws to
+struct TargetFields : CountedObject { Counted<Surface> colours[4]; Counted<Surface> depth; u32 sizes[7], unknown38; u8 hasGamma; };
+AT(TargetFields, depth, 0x18); AT(TargetFields, hasGamma, 0x3C);
+TargetFields* constructTargets(TargetFields* self) {
+    self->table = 0xD5E600;
+    self->users = 1;
+    std::memset(self->colours, 0, 0x38 - 8);
+    self->unknown38 = 0;
+    self->hasGamma = 0;
+    return self;
+}
+void setColourTarget(TargetFields* self, s32 i, Surface* surface) { self->colours[i].set(surface); }
+void setDepthTarget(TargetFields* self, Surface* surface) { self->depth.set(surface); }
+Surface* colourTarget(TargetFields* self, s32 i) { return self->colours[i].get(); }
+u8 hasGamma(TargetFields* self) { return self->hasGamma; }
+struct ViewportFields : CountedObject { Size corner, size; float nearest, farthest; u8 isCut; };
+void setCorner(ViewportFields* self, const Size* corner) { self->corner = *corner; }
+void setSize(ViewportFields* self, const Size* size) { self->size = *size; }
+void setNearest(ViewportFields* self, float depth) { self->nearest = depth; }
+void setFarthest(ViewportFields* self, float depth) { self->farthest = depth; }
+u8 isCut(ViewportFields* self) { return self->isCut; }
+
+x32::Rep rows[] = {
+    {0xB857F0, "render_geometry", "constructSection", GAME_MEMBER(constructSection)},
+    {0x533FA0, "render_geometry", "createSection", GAME_STDCALL(createSection)},
+    {0xB864C0, "render_geometry", "setMaterial", GAME_MEMBER(setMaterial)},
+    {0xB86650, "render_geometry", "setLayout", GAME_MEMBER(setLayout)},
+    {0xB86500, "render_geometry", "setSectionStream", GAME_MEMBER(setSectionStream)},
+    {0xB85B80, "render_geometry", "addStream", GAME_MEMBER(addStream)},
+    {0xB86550, "render_geometry", "clearStreams", GAME_MEMBER(clearStreams)},
+    {0xB86390, "render_geometry", "emptySection", GAME_MEMBER(emptySection)},
+    {0xB86420, "render_geometry", "destructSection", GAME_MEMBER(destructSection)},
+    {0xB865A0, "render_geometry", "rebuildLayout", GAME_MEMBER(rebuildLayout)},
+    {0xB855F0, "render_geometry", "isIndexed", GAME_MEMBER(isIndexed)},
+    {0xB73BB0, "render_geometry", "setStream", GAME_MEMBER(setStream)},
+    {0xB73260, "render_geometry", "streamOf", GAME_MEMBER(streamOf)},
+    {0xB72B20, "render_geometry", "streamCountOf", GAME_MEMBER(streamCountOf)},
+    {0xB72B50, "render_geometry", "forgetBounds", GAME_MEMBER(forgetBounds)},
+    {0xB73C10, "render_geometry", "forgetSections", GAME_MEMBER(forgetSections)},
+    {0xB189F0, "render_materials", "setTexture", GAME_MEMBER(setTexture)},
+    {0xB18A40, "render_materials", "setOwner", GAME_MEMBER(setOwner)},
+    {0xB179C0, "render_materials", "textureCountOf", GAME_MEMBER(textureCountOf)},
+    {0xB17310, "render_materials", "setAlphaLimit", GAME_MEMBER(setAlphaLimit)},
+    {0xB179D0, "render_materials", "setLighting", GAME_MEMBER(setLighting)},
+    {0xB179F0, "render_materials", "lightingOf", GAME_MEMBER(lightingOf)},
+    {0xB172D0, "render_materials", "effectName", GAME_MEMBER(effectName)},
+    {0xB172E0, "render_materials", "setEffectOrder", GAME_MEMBER(setEffectOrder)},
+    {0xB18B20, "render_materials", "addFloat", GAME_MEMBER(addNumber<1>)},
+    {0xB18B00, "render_materials", "addFloat2", GAME_MEMBER(addNumber<2>)},
+    {0xB18AE0, "render_materials", "addFloat3", GAME_MEMBER(addNumber<3>)},
+    {0xB18AA0, "render_materials", "addFloat4", GAME_MEMBER(addNumber<4>)},
+    {0xB18B40, "render_materials", "addMatrix", GAME_MEMBER((addNumber<16, true>))},
+    {0xB18AC0, "render_materials", "addList", GAME_MEMBER(addList)},
+    {0xB1FBB0, "render_targets", "constructTargets", GAME_MEMBER(constructTargets)},
+    {0xB1FAB0, "render_targets", "setColourTarget", GAME_MEMBER(setColourTarget)},
+    {0xB1FB00, "render_targets", "setDepthTarget", GAME_MEMBER(setDepthTarget)},
+    {0xB1F6D0, "render_targets", "colourTarget", GAME_MEMBER(colourTarget)},
+    {0xB1F710, "render_targets", "hasGamma", GAME_MEMBER(hasGamma)},
+    {0xB1F920, "render_targets", "setCorner", GAME_MEMBER(setCorner)},
+    {0xB1F940, "render_targets", "setSize", GAME_MEMBER(setSize)},
+    {0xB1F750, "render_targets", "setNearest", GAME_MEMBER(setNearest)},
+    {0xB1F760, "render_targets", "setFarthest", GAME_MEMBER(setFarthest)},
+    {0xB1F7D0, "render_targets", "isCut", GAME_MEMBER(isCut)},
+};
+const bool installed = install(rows);
+}  // namespace
+}  // namespace game::render

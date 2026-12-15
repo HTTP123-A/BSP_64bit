@@ -1,0 +1,224 @@
+// xscene42e630e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xscene42e630e_calls.h"
+
+namespace game::xscene42e630e {
+namespace {
+// 42E630
+s32 SpatialIndex_GetSingleton() {
+    const s32 global_F8A0D8 = g_F8A0D8;
+    if (global_F8A0D8 != 0) return global_F8A0D8;
+    auto* manager = exe::SingletonLifetime_GetManager();
+    auto* child_10 = manager->field_10.get();
+    if (child_10) {
+        call(imported(kImport_EnterCriticalSection), 0, {child_10});
+        ++child_10->field_18;
+    }
+    if (g_F8A0D8 == 0) {
+        auto* allocate2 = as<SpatialIndex>(allocate(90136u));
+        s32 construct{};
+        if (!allocate2) {
+            construct = 0;
+        }
+        else {
+            construct = exe::SpatialIndex_Construct(allocate2);
+        }
+        g_F8A0D8 = construct;
+        auto* manager2 = exe::SingletonLifetime_GetManager();
+        exe::SingletonLifetime_Register(manager2, g_F8A0D8);
+    }
+    if (child_10) {
+        --child_10->field_18;
+        call(imported(kImport_LeaveCriticalSection), 0, {child_10});
+    }
+    const s32 global_F8A0D82 = g_F8A0D8;
+    return global_F8A0D82;
+}
+
+// 438FE0
+Object_4* transfer_cstring_key(Object_4* self, Object_5* object) {
+    self->field_4 = object->field_4;
+    object->field_4 = 0;
+    self->field_0 = object->field_0;
+    return self;
+}
+
+// 439040
+// to polish: 4 places without a name
+void Application_CaptureModulePath() {
+    struct { Object_6 part; u8 rest[256]; } local_{};
+    Object_6& local = local_.part;
+    call(imported(kImport_GetModuleFileNameA), 0, {0, &local.field_4, 260});
+    exe::function_BF8F6E(&local.field_4);
+    struct { Object_7 part; u8 rest[252]; } local2_{};
+    Object_7& local2 = local2_.part;
+    u32 local3[64]{};
+    u32 local4[64]{};
+    exe::function_BF8D35(&local.field_4, &local, &local2, local4, local3);
+    Object_8* object = nullptr;
+    s32 value_0{};
+    do {
+        value_0 = local.items_0[s32(addressOf(object))];
+        object->field_E176C8 = u8(value_0);
+        object = advance(object, 1);
+    } while (u8(value_0) != 0);
+    auto* object2 = &local2;
+    Object_7* object3{};
+    for (;;) {
+        object3 = as<Object_7>(advance(&object2->items_0[0], 1));
+        if (at<u8>(&object2->items_0[0], 0) == 0) break;
+        object2 = object3;
+    }
+    const u32 value = s32(addressOf(object3) - addressOf(&local2));
+    auto* object4 = pointer<Object_9>(0xE176C7);
+    Object_9* object5{};
+    for (;;) {
+        object5 = as<Object_9>(advance(&object4->items_0[0], 1));
+        if (at<u8>(&object4->items_0[0], 1) == 0) break;
+        object4 = object5;
+    }
+    const s32 value2 = value >> 2;
+    std::memcpy(object5, &local2, u32(value2 * 4));
+    std::memcpy(&object5->items_0[value2], &local2.items_0[value2], value & 3);
+}
+
+// 43B8B0
+String* PropertyMap_FindBorrowedKeyNode(PropertyMap* self, String* key, Ref<String>* bucket) {
+    auto* bucket2 = exe::PropertyKey_ComputeBucket(key);
+    (*bucket).address = addressOf(bucket2);
+    auto* size = self->size[s32(addressOf(bucket2))].get();
+    if (size) {
+        const s32 length2 = key->length;
+        do {
+            if (size->length == length2) {
+                auto* characters = size->characters.get();
+                if (!characters) characters = pointer<char>(0xE177E4);
+                auto* dataOrEmpty = exe::NativeString_DataOrEmpty(key);
+                if (dataOrEmpty == characters || (dataOrEmpty && characters && exe::stricmp(dataOrEmpty, characters) == 0)) break;
+            }
+            size = pointer<String>(at<s32>(size, 12));
+        } while (size);
+    }
+    return size;
+}
+
+// 43D2D0
+// to polish: 3 places without a name
+void PropertyMapNode_Destroy(String* string) {
+    Object_12* object = pointer<Object_12>(at<s32>(string, 8));
+    if (object) {
+        callVirtual(object, 0, {1});
+        at<s32>(string, 8) = 0;
+    }
+    if (string) {
+        string->destroy();
+        exe::EnumNodePool_Return14h(0xE175B0u, string);
+    }
+}
+
+// 43D4D0
+// to polish: 5 places without a name
+bool PropertyMap_Erase(PropertyMap* self, String* string) {
+    Ref<String> local{};
+    local.address = addressOf(string);
+    auto* borrowedKeyNode = exe::PropertyMap_FindBorrowedKeyNode(self, local, &local);
+    if (!borrowedKeyNode) return false;
+    auto* local2 = local.get();
+    auto* size = self->size[s32(addressOf(local2))].get();
+    if (size == borrowedKeyNode) {
+        self->size[s32(addressOf(local2))].address = at<s32>(borrowedKeyNode, 12);
+        exe::PropertyMapNode_Destroy(borrowedKeyNode);
+        --self->head;
+        return true;
+    }
+    while (at<s32>(size, 12) != s32(addressOf(borrowedKeyNode))) size = pointer<String>(at<s32>(size, 12));
+    at<s32>(size, 12) = at<s32>(borrowedKeyNode, 12);
+    exe::PropertyMapNode_Destroy(borrowedKeyNode);
+    --self->head;
+    return true;
+}
+
+// 43D7F0
+void function_43D7F0(s32 arg1, s32 arg2, s32 arg3) {
+    exe::STL_Record10hRange_CopyBackward(arg1, arg2, arg3);
+}
+
+// 43D870
+u8 PropertyMap_EraseByName(PropertyMap* self, s32 arg1) {
+    String string{};
+    exe::NativeString_Assign(&string, arg1);
+    const s32 value = exe::PropertyMap_Erase(&self->head, &string);
+    string.destroy();
+    return u8(value);
+}
+
+// 43EBD0
+void DamageableClass_EnsureModelResource(DeviceClass* self, s32 arg) {
+    if (self->field_44 == 0) exe::DamageableClass_ActivateModelResource(self, arg);
+}
+
+// 43F860
+bool Entity_HandleMessages4B4C(GunBase* self, Object_15* message) {
+    if (u32(message->field_10 - 75) > 1u) return exe::Entity_HandleMessageFallback(self, message);
+    return true;
+}
+
+// 444BE0
+s32 WeatherFloatMap_LookupOrInsert(WeatherFloatMap* self, String* string) {
+    s32 lowerBound = exe::WeatherFloatMap_LowerBound(self, string);
+    u32 local[2]{};
+    struct { String part; u8 rest[4]; } string2_{};
+    String& string2 = string2_.part;
+    if (lowerBound == self->field_4 || exe::NativeString_LessCaseInsensitive(string, lowerBound + 12)) {
+        string2.length = 0;
+        string2.characters.address = 0;
+        char* characters{};
+        if (&string2 == string) {
+            characters = nullptr;
+        }
+        else {
+            exe::NativeString_Resize(&string2, string->length, 1);
+            characters = string2.characters.get();
+            if (string->length != 0) std::memcpy(characters, string->characters.get(), u32(string2.length));
+        }
+        at<float>(&string2, 8) = 0.0f;
+        auto* insertHint = exe::STL_StringFloatMap_InsertHint(self, local, self, lowerBound, &string2);
+        self = insertHint->weatherFloatMap_0.get();
+        lowerBound = insertHint->field_4;
+        if (characters) {
+            const s32 value = string2.length + 1;
+            auto* singleton = exe::SizedStoragePool_GetSingleton(0);
+            exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, value, 1);
+        }
+    }
+    return lowerBound + 20;
+}
+
+// 454340
+Object_20* function_454340(Object_19* self, Object_20* object, u32) {
+    const s32 value_0 = self->field_0;
+    auto* child_4 = self->field_4.get();
+    object->field_0 = value_0;
+    object->field_4.address = addressOf(child_4);
+    auto* child_42 = self->field_4->field_4.get();
+    self->field_4.address = addressOf(child_42);
+    return object;
+}
+
+x32::Rep rows[] = {
+    {0x42E630, "auto_scene", "SpatialIndex_GetSingleton", GAME_STDCALL(SpatialIndex_GetSingleton)},
+    {0x438FE0, "auto_scene", "transfer_cstring_key", GAME_MEMBER(transfer_cstring_key)},
+    {0x439040, "auto_scene", "Application_CaptureModulePath", GAME_STDCALL(Application_CaptureModulePath)},
+    {0x43B8B0, "auto_scene", "PropertyMap_FindBorrowedKeyNode", GAME_MEMBER(PropertyMap_FindBorrowedKeyNode)},
+    {0x43D2D0, "auto_scene", "PropertyMapNode_Destroy", GAME_STDCALL(PropertyMapNode_Destroy)},
+    {0x43D4D0, "auto_scene", "PropertyMap_Erase", GAME_MEMBER(PropertyMap_Erase)},
+    {0x43D7F0, "auto_scene", "function_43D7F0", GAME_CDECL(function_43D7F0)},
+    {0x43D870, "auto_scene", "PropertyMap_EraseByName", GAME_MEMBER(PropertyMap_EraseByName)},
+    {0x43EBD0, "auto_scene", "DamageableClass_EnsureModelResource", GAME_MEMBER(DamageableClass_EnsureModelResource)},
+    {0x43F860, "auto_scene", "Entity_HandleMessages4B4C", GAME_MEMBER(Entity_HandleMessages4B4C)},
+    {0x444BE0, "auto_scene", "WeatherFloatMap_LookupOrInsert", GAME_MEMBER(WeatherFloatMap_LookupOrInsert)},
+    {0x454340, "auto_scene", "function_454340", GAME_MEMBER(function_454340)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

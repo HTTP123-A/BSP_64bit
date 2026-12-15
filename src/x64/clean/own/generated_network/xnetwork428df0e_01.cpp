@@ -1,0 +1,193 @@
+// xnetwork428df0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xnetwork428df0e_calls.h"
+
+namespace game::xnetwork428df0e {
+namespace {
+// 428DF0
+void BitCursor_ReadByteLengthString(BitCursor* self, Object_2* object) {
+    Object_4 local{};
+    local.field_3.items_0[0] = 0;
+    exe::BitCursor_ReadBits(self, &local.field_3, 8);
+    const s32 value_0 = local.field_3.items_0[0];
+    exe::BitCursor_ReadBits(self, object, value_0 * 8);
+    object->items_0[value_0] = 0;
+}
+
+// 428E50
+void BitCursor_ReadWordArray(BitCursor* self, Object_2* words, s32 count, s32 bits) {
+    if (count != 0) {
+        for (;;) {
+            part<u16>(words->items_0, 0) = 0;
+            exe::BitCursor_ReadBits(self, words, bits);
+            words = advance(words, 2);
+            const s32 value = count - 1;
+            if (count == 1) break;
+            count = value;
+        }
+    }
+}
+
+// 428E90
+Object_5* BitCursor_ReadQword(BitCursor* self, Object_5* object) {
+    Object_2 local{};
+    exe::BitCursor_ReadBits(self, &local, 64);
+    const s32 value = part<s32>(local.items_2, 2);
+    object->field_0 = at<s32>(&local, 0);
+    object->field_4 = value;
+    return object;
+}
+
+// 428EC0
+void BitCursor_CopyAbsoluteMsbSlice(BitCursor* self, Object_6* object, u32 arg2, s32 arg3) {
+    s32 value = arg2 >> 3;
+    s32 value2 = value * 8 - s32(arg2) + 7;
+    s32 value3 = 7;
+    while (arg3 != 0) {
+        --arg3;
+        if (value3 == 7) object->field_0 = 0;
+        if ((self->field_0.get()[value] >> s32(value2 & 0x1Fu)) & 1) {
+            object->field_0 = u8(object->field_0 + u8(1u << s32(value3 & 0x1Fu)));
+        }
+        if (value3 <= 0) {
+            object = advance(object, 1);
+            value3 = 7;
+        }
+        else {
+            --value3;
+        }
+        if (value2 <= 0) {
+            ++value;
+            value2 = 7;
+        }
+        else {
+            --value2;
+        }
+    }
+}
+
+// 428FF0
+void BitCursor_WriteByteBits(BitCursor* self, Object_7* object, Object_7* object2) {
+    Object_7& local = argumentObject<Object_7>(1);
+    exe::BitCursor_WriteBits(self, &local, local.field_4);
+}
+
+// 4290D0
+// to polish: 2 places without a name
+void BitCursor_WriteByteLengthString(BitCursor* self, Object_7* object) {
+    Object_7 local{};
+    local.field_0.address = addressOf(object);
+    auto* child_0 = local.field_0.get();
+    const s32 value = u8(addressOf(advance(child_0, 1)));
+    auto* object2 = child_0;
+    Object_7* object3{};
+    for (;;) {
+        object3 = advance(object2, 1);
+        if (part<u8>(object2->field_0, 0) == 0) break;
+        object2 = object3;
+    }
+    const s32 value2 = u8(s32(addressOf(object3)) - value);
+    part<u8>(local.field_0, 0) = u8(value2);
+    exe::BitCursor_WriteBits(self, &local, 8);
+    exe::BitCursor_WriteBits(self, child_0, u8(value2) * 8);
+}
+
+// 429140
+void BitCursor_WriteWordArray(BitCursor* self, u16* to, Object_7* object, Object_7* object2) {
+    Object_7& local = argumentObject<Object_7>(2);
+    auto* child_0 = local.field_0.get();
+    if (child_0) {
+        auto* child_4 = local.field_4.get();
+        u32 value = 0u;
+        do {
+            local.field_0.address = to[s32(value)];
+            exe::BitCursor_WriteBits(self, &local, child_4);
+            ++value;
+        } while (value < addressOf(child_0));
+    }
+}
+
+// 429180
+void BitCursor_WriteQword(BitCursor* self, Object_7* object, Object_7* object2) {
+    Object_7 local{};
+    local.field_0.address = addressOf(object);
+    local.field_4.address = addressOf(object2);
+    exe::BitCursor_WriteBits(self, &local, 64);
+}
+
+// 429390
+s32 function_429390(Bad_alloc_std* self) {
+    if (!self) {
+        self = nullptr;
+    }
+    else if (0xFFFFFFFFu / addressOf(self) < 10u) {
+        s32 local{};
+        local = 0;
+        struct { Exception_std part; u8 rest[8]; } exception_std_{};
+        Exception_std& exception_std = exception_std_.part;
+        exe::exception(&exception_std, &local);
+        exception_std.field_0 = kTable_bad_alloc_std;
+        exe::throwException(&exception_std, 0xe03cc0);
+        return {};
+    }
+    return addressOf(allocate(u32(s32(addressOf(self)) * 10)));
+}
+
+// 429540
+BitCursor* BitCursor_AppendMsbPackedBits(BitCursor* self, Object_10* object, s32 arg2) {
+    s32 value = 7;
+    while (arg2 != 0) {
+        auto* child_8 = self->field_8.get();
+        --arg2;
+        const s32 value2 = (object->field_0 >> s32(value & 0x1Fu)) & 1;
+        const s32 value3 = child_8->field_0 | u8(u8(value2) << s32(self->field_C & 0x1Fu));
+        child_8->field_0 = u8(value3);
+        const u32 value4 = u8(8 - part<u8>(self->field_C, 0));
+        ++self->field_C;
+        const s32 value5 = u8(u8(value2) >> s32(value4 & 0x1Fu));
+        const s32 value_C = self->field_C;
+        if (value_C > 7) {
+            self->field_8.address = addressOf(advance(self->field_8.get(), 1));
+            self->field_C = value_C - 8;
+            self->field_8->field_0 = u8(value5);
+        }
+        if (value <= 0) {
+            object = advance(object, 1);
+            value = 7;
+        }
+        else {
+            --value;
+        }
+    }
+    return self;
+}
+
+// 429AC0
+void BitCursor_WriteOwnedString(BitCursor* self, Object_7* s) {
+    Object_7 local{};
+    local.field_0.address = addressOf(s);
+    auto* child_0 = local.field_0.get();
+    const s32 value = part<u8>(child_0->field_0, 0);
+    part<u8>(local.field_0, 0) = u8(value);
+    exe::BitCursor_WriteBits(self, &local, 8);
+    auto* child_4 = child_0->field_4.get();
+    if (!child_4) child_4 = pointer<Object_7>(0xE17669);
+    exe::BitCursor_WriteBits(self, child_4, u8(value) * 8);
+}
+
+x32::Rep rows[] = {
+    {0x428DF0, "auto_network", "BitCursor_ReadByteLengthString", GAME_MEMBER(BitCursor_ReadByteLengthString)},
+    {0x428E50, "auto_network", "BitCursor_ReadWordArray", GAME_MEMBER(BitCursor_ReadWordArray)},
+    {0x428E90, "auto_network", "BitCursor_ReadQword", GAME_MEMBER(BitCursor_ReadQword)},
+    {0x428EC0, "auto_network", "BitCursor_CopyAbsoluteMsbSlice", GAME_MEMBER(BitCursor_CopyAbsoluteMsbSlice)},
+    {0x428FF0, "auto_network", "BitCursor_WriteByteBits", GAME_MEMBER(BitCursor_WriteByteBits)},
+    {0x4290D0, "auto_network", "BitCursor_WriteByteLengthString", GAME_MEMBER(BitCursor_WriteByteLengthString)},
+    {0x429140, "auto_network", "BitCursor_WriteWordArray", GAME_MEMBER(BitCursor_WriteWordArray)},
+    {0x429180, "auto_network", "BitCursor_WriteQword", GAME_MEMBER(BitCursor_WriteQword)},
+    {0x429390, "auto_network", "function_429390", GAME_MEMBER(function_429390)},
+    {0x429540, "auto_network", "BitCursor_AppendMsbPackedBits", GAME_MEMBER(BitCursor_AppendMsbPackedBits)},
+    {0x429AC0, "auto_network", "BitCursor_WriteOwnedString", GAME_MEMBER(BitCursor_WriteOwnedString)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

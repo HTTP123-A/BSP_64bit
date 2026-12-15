@@ -1,0 +1,174 @@
+// group.cpp - members of a group: the strongest one leads; groups of the same kind join, mixed ones split.
+#include "commands.h"
+#include "judgement.h"
+#include <vector>
+
+namespace game::ai {
+const Vec3& leaderPoint(const Group* group) {
+    const Unit* leader = group->leader();
+    return leader ? positionOf(leader) : nowhere();
+}
+static const Vec3* leaderPointOf(const Group* group) { return &leaderPoint(group); }
+static Unit* leaderOf(const Group* group) { return group->leader(); }
+
+// ---- coming and going
+void addMember(Group* group, Unit* unit) {
+    setRef(unit->group, group);
+    watch(unit, &group->observer);
+    const float weight = leaderWeight(unit);
+    Members::Node* place = group->firstNode();
+    while (place != group->members.head.get() && !(leaderWeight(place->value.get()) < weight)) place = place->next.get();
+    group->members.insert(place, Ref<Unit>{addressOf(unit)});
+}
+void removeMember(Group* group, Unit* unit, bool dropWhenEmpty) {
+    removeFrom(group->members, unit);
+    if (unit->group.get() == group) unit->group.address = 0;
+    unwatchIfWatched(unit, &group->observer);
+    if (group->members.isEmpty() && dropWhenEmpty) appendTo(emptiedGroups(), group);
+}
+static void memberIsGone(Observer* self, Unit* unit) {
+    Group* group = groupOf(self);
+    if (hasMember(group, unit)) removeMember(group, unit, true);
+}
+constexpr s32 kSideChanged = 6;
+static void memberChanged(Observer* self, Unit* unit, s32 what, s32 newSide) {
+    Group* group = groupOf(self);
+    if (what == kSideChanged && newSide != group->side) removeMember(group, unit, true);
+}
+static bool belongsTo(const Group* group, const Unit* unit) { return unit->isActive() && partyOf(unit) == group->party && unit->side == group->side; }
+static void evictStrangers(Group* group) {
+    const auto stranger = [&]() -> Unit* { for (Ref<Unit> unit : group->members) if (!belongsTo(group, unit.get())) return unit.get(); return nullptr; };
+    while (Unit* unit = stranger()) removeMember(group, unit, true);
+}
+
+// ---- who is in
+template <class Test> static bool anyMember(const Group* group, Test test) {
+    for (Ref<Unit> unit : group->members) if (test(unit.get())) return true;
+    return false;
+}
+bool hasMember(const Group* group, const Unit* unit) { return find(group->members, unit) != nullptr; }
+bool hasMobileMember(const Group* group) { return anyMember(group, isMobile); }
+bool hasBuilding(const Group* group) { return anyMember(group, isBuilding); }
+bool hasAircraft(const Group* group) { return anyMember(group, isAircraft); }
+bool hasShip(const Group* group) { return anyMember(group, isShip); }
+static bool hasMemberInSet(const Group* group, s32 side) { return anyMember(group, [=](const Unit* unit) { return isInSet(side, unit); }); }
+static void collectFromSet(const Group* group, s32 side, Members* out) {     // headquarters always count
+    for (Ref<Unit> unit : group->members) if (isKind(unit.get(), kHeadquarters) || isInSet(side, unit.get())) out->append(unit);
+}
+float totalWeight(const Group* group) {
+    float sum = 0.0f;
+    for (Ref<Unit> unit : group->members) sum += weightOf(unit.get());
+    return sum;
+}
+float totalCost(const Group* group) {
+    float sum = 0.0f;
+    for (Ref<Unit> unit : group->members) sum += unit->cost;
+    return sum;
+}
+static float knownShare(const Group* group) {                                // how much of it the enemy knows
+    if (group->side > 1 || group->members.isEmpty()) return 0.0f;
+    s32 known = 0;
+    for (Ref<Unit> unit : group->members) known += reconLevel(unit.get()) > 0;
+    return static_cast<float>(known) / static_cast<float>(group->members.count);
+}
+static void countClasses(const Group* group, void* countOfClass) {
+    for (Ref<Unit> unit : group->members) *counterOf(countOfClass, callVirtual<s32>(&unit->typeTable, 0)) += unitCount(unit.get());
+}
+
+// ---- joining and splitting
+static Command* sameAttackOn(Group* attacker, Group* target) {
+    switch (kindOf(attacker->command.get())) {
+    case kMoveToAttack: return newMoveToAttack(attacker, target);
+    case kCautiousAttack: return newCautiousAttack(attacker, target);
+    case kCloseAttack: return newCloseAttack(attacker, target);
+    default: return nullptr;
+    }
+}
+bool isAttacking(const Group* group, const Group* target) {
+    const Command* command = group->command.get();
+    return isCommand(command, kAttack) && static_cast<const AttackCommand*>(command)->target.get() == target;
+}
+void mergeGroups(Group* group, Group* other) {                               // other is empty afterwards; who attacked it attacks the new group
+    if (other->members.isEmpty()) return;
+    for (Ref<Group> attacker : allGroups())
+        if (!attacker->members.isEmpty() && isAttacking(attacker.get(), other))
+            if (Command* command = sameAttackOn(attacker.get(), group)) setCommand(attacker.get(), command);
+    while (Unit* unit = other->leader()) {
+        removeMember(other, unit, true);
+        addMember(group, unit);
+    }
+}
+static bool mayMerge(const Group* group) { return group->mayMerge != 0 && !group->members.isEmpty(); }
+static bool mayMergeWith(Group* group, Group* other) {                       // never ships with aircraft
+    if (!other || other == group || !mayMerge(group) || !mayMerge(other)) return false;
+    if (hasShip(group) ? hasAircraft(other) : hasAircraft(group) && hasShip(other)) return false;
+    return other->command && acceptsMerge(other->command.get(), group);
+}
+template <class Test> static Group* splitOff(Group* group, Test test) {      // nothing happens when all or none of them pass the test
+    std::vector<Unit*> leaving;
+    for (Ref<Unit> unit : group->members) if (test(unit.get())) leaving.push_back(unit.get());
+    if (leaving.empty() || leaving.size() >= static_cast<size_t>(group->members.count)) return nullptr;
+    Group* fresh = nullptr;
+    for (Unit* unit : leaving) {
+        removeMember(group, unit, true);
+        if (fresh) addMember(fresh, unit);
+        else fresh = newGroup(unit);
+    }
+    return fresh;
+}
+static void splitOffMobileMembers(Group* group) { splitOff(group, isMobile); }
+Group* splitOffAircraft(Group* group) { return splitOff(group, isAircraft); }
+
+// ---- the end of a group
+static void destroyGroup(Group* group) {
+    group->table = tables::kGroup;
+    group->observer.table = tables::kGroupObserver;
+    if (group->observers > 0) tellObservers(group);
+    if (group->party >= 0) removeFrom(groupsOfParty(group->party), group);
+    removeFrom(groupsOfSide(group->side), group);
+    removeFrom(allGroups(), group);
+    if (group->command) destroyCommand(group->command.get());
+    group->command.address = 0;
+    if (shownGroup().get() == group) shownGroup().address = 0;
+    group->members.destroy();
+    destroyObserver(&group->observer);
+    destroyObserved(group);
+}
+static Group* deleteGroup(Group* group, u8 freeMemory) {
+    destroyGroup(group);
+    if ((freeMemory & 1) != 0) release(group);
+    return group;
+}
+static Group* deleteByObserver(Observer* self, u8 freeMemory) { return deleteGroup(groupOf(self), freeMemory); }
+
+namespace {
+x32::Rep rows[] = {
+    {0xA10C00, "ai_rules", "leaderOf", GAME_MEMBER(leaderOf)},
+    {0xA10C20, "ai_rules", "leaderPoint", GAME_MEMBER(leaderPointOf)},
+    {0xA2D8E0, "ai_rules", "addMember", GAME_MEMBER(addMember)},
+    {0xA2D9D0, "ai_rules", "removeMember", GAME_MEMBER(removeMember)},
+    {0xA2DA60, "ai_rules", "memberIsGone", GAME_MEMBER(memberIsGone)},
+    {0xA2DB50, "ai_rules", "memberChanged", GAME_MEMBER(memberChanged)},
+    {0xA2DDE0, "ai_rules", "evictStrangers", GAME_MEMBER(evictStrangers)},
+    {0xA2C5A0, "ai_rules", "hasMobileMember", GAME_MEMBER(hasMobileMember)},
+    {0xA2C600, "ai_rules", "hasBuilding", GAME_MEMBER(hasBuilding)},
+    {0xA2C660, "ai_rules", "hasAircraft", GAME_MEMBER(hasAircraft)},
+    {0xA2C6C0, "ai_rules", "hasShip", GAME_MEMBER(hasShip)},
+    {0xA2C720, "ai_rules", "hasMember", GAME_MEMBER(hasMember)},
+    {0xA2C450, "ai_rules", "hasMemberInSet", GAME_MEMBER(hasMemberInSet)},
+    {0xA2DEF0, "ai_rules", "collectFromSet", GAME_MEMBER(collectFromSet)},
+    {0xA2C4C0, "ai_rules", "totalWeight", GAME_MEMBER(totalWeight)},
+    {0xA2C530, "ai_rules", "totalCost", GAME_MEMBER(totalCost)},
+    {0xA2C3D0, "ai_rules", "knownShare", GAME_MEMBER(knownShare)},
+    {0xA2E1E0, "ai_rules", "countClasses", GAME_MEMBER(countClasses)},
+    {0xA2BDB0, "ai_rules", "isAttacking", GAME_MEMBER(isAttacking)},
+    {0xA2DB80, "ai_rules", "mergeGroups", GAME_MEMBER(mergeGroups)},
+    {0xA2C8D0, "ai_rules", "mayMergeWith", GAME_MEMBER(mayMergeWith)},
+    {0xA2E260, "ai_rules", "splitOffMobileMembers", GAME_MEMBER(splitOffMobileMembers)},
+    {0xA2E4C0, "ai_rules", "splitOffAircraft", GAME_MEMBER(splitOffAircraft)},
+    {0xA2D440, "ai_rules", "destroyGroup", GAME_MEMBER(destroyGroup)},
+    {0xA2D570, "ai_rules", "deleteByObserver", GAME_MEMBER(deleteByObserver)},
+};
+const bool installed = install(rows);
+}  // namespace
+}  // namespace game::ai

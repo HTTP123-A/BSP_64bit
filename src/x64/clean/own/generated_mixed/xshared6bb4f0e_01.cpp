@@ -1,0 +1,135 @@
+// xshared6bb4f0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xshared6bb4f0e_calls.h"
+
+namespace game::xshared6bb4f0e {
+namespace {
+// 6BB4F0
+// to polish: 3 places without a name
+void ObjectArray58_Destroy(ObjectArray58* self) {
+    if (self->field_0) {
+        const s32 value = 0;
+        for (u32 i = 0u; i < self->field_4; ++i) {
+            auto* child_0 = self->field_0.get();
+            call(u32(at<s32>(pointer<u8>(at<s32>(child_0, s32(i) * 88)), 0)), advance(child_0, s32(i) * 88), {0});
+        }
+        exe::free(self->field_0);
+    }
+}
+
+// 6BC440
+void airbase_do_launch_slot_write(SessionMessage* self, BitCursor* bitCursor) {
+    exe::SessionMessage_WriteExtendedHeader(self, bitCursor);
+    exe::BitCursor_WriteBoolean(bitCursor, self->direction);
+    exe::BitCursor_WriteUnsignedDwordBits(bitCursor, self->entries, 8);
+}
+
+// 6BC470
+void airbase_do_launch_slot_read(SessionMessage* self, s32 arg1) {
+    exe::SessionMessage_ReadExtendedHeader(self, arg1);
+    BitCursor* bitCursor = pointer<BitCursor>(arg1 + 4);
+    exe::BitCursor_ReadBoolean(bitCursor, &self->direction);
+    exe::BitCursor_ReadUnsignedDword(bitCursor, &self->entries, 8);
+}
+
+// 6BDCE0
+void airbase_set_orders_write(AirOpsBlock* self, BitCursor* bitCursor) {
+    exe::SessionMessage_WriteExtendedHeader(self, bitCursor);
+    exe::BitCursor_WriteBoolean(bitCursor, self->field_1C);
+    exe::BitCursor_WriteBoolean(bitCursor, self->field_20);
+    exe::BitCursor_WriteBoolean(bitCursor, self->field_21);
+    exe::BitCursor_WriteUnsignedDwordBits(bitCursor, self->field_24, 3);
+}
+
+// 6BDD30
+void airbase_set_orders_read(AirOpsBlock* self, s32 arg1) {
+    exe::SessionMessage_ReadExtendedHeader(self, arg1);
+    BitCursor* bitCursor = pointer<BitCursor>(arg1 + 4);
+    exe::BitCursor_ReadBoolean(bitCursor, &self->field_1C);
+    exe::BitCursor_ReadBoolean(bitCursor, &self->field_20);
+    exe::BitCursor_ReadBoolean(bitCursor, &self->field_21);
+    exe::BitCursor_ReadUnsignedDword(bitCursor, &self->field_24, 3);
+}
+
+// 6CDD70
+void FollowObserverMember_Destroy(FollowObserverMember* self) {
+    self->field_0 = kTable_FollowObserverMember;
+    auto* observer_14 = self->observer_14.get();
+    if (observer_14) exe::Observer_UnregisterPair(observer_14, self);
+    exe::CallbackOwner_Destroy(self);
+}
+
+// 6CE8A0
+FollowObserverMember* FollowObserverMember_CopyConstruct(FollowObserverMember* self, Object_8* src) {
+    self->field_4 = 0;
+    self->field_8 = 0;
+    self->field_C = 0;
+    self->field_10 = 0;
+    self->field_0 = kTable_FollowObserverMember;
+    auto* observer_14 = src->observer_14.get();
+    self->observer_14.address = addressOf(observer_14);
+    self->field_10 = 1;
+    if (observer_14) exe::Observer_RegisterPair(observer_14, self);
+    return self;
+}
+
+// 6CEA10
+FollowObserverMember* FollowObserverMember_Construct(FollowObserverMember* self, Observer* observer) {
+    self->field_4 = 0;
+    self->field_8 = 0;
+    self->field_C = 0;
+    self->field_0 = kTable_FollowObserverMember;
+    self->observer_14.address = addressOf(observer);
+    self->field_10 = 1;
+    if (observer) exe::Observer_RegisterPair(observer, self);
+    return self;
+}
+
+// 6CEAD0
+void SaveWriter_WriteObserverRef(SaveWriter* self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, Observer* observer) {
+    FollowObserverMember& followObserverMember = argumentObject<FollowObserverMember>(3);
+    callVirtual(self, 3, {arg1, arg2, 4, followObserverMember.observer_14});
+    exe::FollowObserverMember_Destroy(&followObserverMember);
+}
+
+// 6D1D80
+AirField* function_6D1D80(AirField* self, u32 arg1) {
+    auto* airField = advance(self, -36);
+    exe::AirField_Destruct(airField);
+    if (arg1 & 1) exe::free(airField);
+    return airField;
+}
+
+// 6D1D90
+AirField* function_6D1D90(AirField* self, u32 arg1) {
+    auto* airField = advance(self, -1836);
+    exe::AirField_Destruct(airField);
+    if (arg1 & 1) exe::free(airField);
+    return airField;
+}
+
+// 6D1DA0
+AirField* function_6D1DA0(AirField* self, u32 arg1) {
+    auto* airField = advance(self, -784);
+    exe::AirField_Destruct(airField);
+    if (arg1 & 1) exe::free(airField);
+    return airField;
+}
+
+x32::Rep rows[] = {
+    {0x6BB4F0, "auto_mixed", "ObjectArray58_Destroy", GAME_MEMBER(ObjectArray58_Destroy)},
+    {0x6BC440, "auto_mixed", "airbase_do_launch_slot_write", GAME_MEMBER(airbase_do_launch_slot_write)},
+    {0x6BC470, "auto_mixed", "airbase_do_launch_slot_read", GAME_MEMBER(airbase_do_launch_slot_read)},
+    {0x6BDCE0, "auto_mixed", "airbase_set_orders_write", GAME_MEMBER(airbase_set_orders_write)},
+    {0x6BDD30, "auto_mixed", "airbase_set_orders_read", GAME_MEMBER(airbase_set_orders_read)},
+    {0x6CDD70, "auto_mixed", "FollowObserverMember_Destroy", GAME_MEMBER(FollowObserverMember_Destroy)},
+    {0x6CE8A0, "auto_mixed", "FollowObserverMember_CopyConstruct", GAME_MEMBER(FollowObserverMember_CopyConstruct)},
+    {0x6CEA10, "auto_mixed", "FollowObserverMember_Construct", GAME_MEMBER(FollowObserverMember_Construct)},
+    {0x6CEAD0, "auto_mixed", "SaveWriter_WriteObserverRef", GAME_MEMBER(SaveWriter_WriteObserverRef)},
+    {0x6D1D80, "auto_mixed", "function_6D1D80", GAME_MEMBER(function_6D1D80)},
+    {0x6D1D90, "auto_mixed", "function_6D1D90", GAME_MEMBER(function_6D1D90)},
+    {0x6D1DA0, "auto_mixed", "function_6D1DA0", GAME_MEMBER(function_6D1DA0)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

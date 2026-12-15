@@ -1,0 +1,331 @@
+// xnetwork8e6e00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xnetwork8e6e00e_calls.h"
+
+namespace game::xnetwork8e6e00e {
+namespace {
+// 8E6E00
+SessionMessage67* SessionMessage67_ConstructFromClass(SessionMessage67* self, s32 playerSlot, Object_3* item, s32 op, Object_4* unit1, Object_5* unit2) {
+    exe::SessionMessage_ConstructBase(self, 67);
+    self->field_4 = 1;
+    auto* string = &self->field_1C;
+    self->field_0 = kText__0Xv;
+    string->length = 0;
+    string->characters.address = 0;
+    self->field_18 = playerSlot;
+    auto* child_4 = item->field_4.get();
+    string->assign(*child_4);
+    self->field_24 = item->field_C;
+    self->field_28 = op;
+    const s32 value = !unit2 ? 0 : unit2->field_174;
+    self->field_2C = u16(value);
+    const s32 value2 = !unit1 ? 0 : unit1->field_174;
+    self->field_2E = u16(value2);
+    return self;
+}
+
+// 8E6ED0
+SessionMessage67* SessionMessage67_ConstructFromName(SessionMessage67* self, s32 playerSlot, String* nameStr, s32 usesLeft, s32 op, Object_6* unit1, Object_7* unit2) {
+    exe::SessionMessage_ConstructBase(self, 67);
+    self->field_4 = 1;
+    auto* string = &self->field_1C;
+    self->field_0 = kText__0Xv;
+    string->length = 0;
+    string->characters.address = 0;
+    self->field_18 = playerSlot;
+    string->assign(*nameStr);
+    self->field_24 = usesLeft;
+    self->field_28 = op;
+    const s32 value = !unit2 ? 0 : unit2->field_174;
+    self->field_2C = u16(value);
+    const s32 value2 = !unit1 ? 0 : unit1->field_174;
+    self->field_2E = u16(value2);
+    return self;
+}
+
+// 8E6FB0
+SessionMessage68* SessionMessage68_ConstructFromModifier(SessionMessage68* self, Object_9* modifier, s32 op) {
+    exe::SessionMessage_ConstructBase(self, 68);
+    self->field_4 = 1;
+    auto* string = &self->field_3C;
+    self->field_0 = kText_Yv;
+    string->length = 0;
+    string->characters.address = 0;
+    self->field_18 = modifier->field_4;
+    self->field_20 = modifier->field_14;
+    self->field_24 = modifier->field_C;
+    self->field_26 = modifier->field_E;
+    self->field_28 = modifier->field_10;
+    self->field_30 = modifier->field_8;
+    self->field_34 = modifier->field_18;
+    auto* string2 = &modifier->field_20;
+    self->field_2C = modifier->field_1C;
+    string->assign(*string2);
+    if (op == 0) {
+        auto* child_0 = modifier->field_0.get();
+        if (child_0) {
+            auto* child_8 = child_0->field_8.get();
+            if (child_8) {
+                auto* child_4 = child_8->field_4.get();
+                if (child_4) {
+                    self->field_1C = child_4->field_174;
+                    self->field_38 = op;
+                    return self;
+                }
+            }
+        }
+    }
+    self->field_1C = 0;
+    self->field_38 = op;
+    return self;
+}
+
+// 8EB7E0
+void SessionMessage69_Read(SessionMessage69* self, s32 arg1) {
+    BitCursor* bitCursor = pointer<BitCursor>(arg1 + 4);
+    exe::BitCursor_ReadUnsignedByte(bitCursor, &self->field_10, 8);
+    struct { Object_15 part; u8 rest[8]; } local_{};
+    Object_15& local = local_.part;
+    local.field_10.length = 0;
+    local.field_10.characters.address = 0;
+    exe::BitCursor_ReadSignedDword(bitCursor, &local.field_8, 8);
+    local.field_4 = 0;
+    if (local.field_8 > 0) {
+        auto* object = &self->field_18;
+        local.field_C.address = addressOf(&self->field_28);
+        s32 value{};
+        do {
+            exe::BitCursor_ReadWordBits(bitCursor, &local, 12);
+            const s32 value_4 = object->field_4;
+            const u32 value2 = value_4 != 0 ? u32(s32(object->field_8.address) - value_4 >> 1) : 0u;
+            if (value_4 != 0 && value2 < u32(object->field_C - value_4 >> 1)) {
+                auto* child_8 = object->field_8.get();
+                child_8->field_0 = local.field_0;
+                object->field_8.address = addressOf(&child_8->field_2);
+            }
+            else {
+                auto* child_82 = object->field_8.get();
+                exe::STL_CheckedWordVector_InsertOne(object, &local.field_18, object, child_82, &local);
+            }
+            exe::BitCursor_ReadOwnedString(bitCursor, &local.field_10);
+            exe::STL_CheckedNativeStringVector_Append(local.field_C, &local.field_10);
+            value = local.field_4 + 1;
+            local.field_4 = value;
+        } while (value < local.field_8);
+    }
+    local.field_10.destroy();
+}
+
+// 9064F0
+void SessionMessage21_Write(LuaBinding* self, BitCursor* bitCursor) {
+    exe::BitCursor_WriteByteBits(bitCursor, self->field_10, 8);
+    exe::BitCursor_WriteSignedDwordBits(bitCursor, self->count, 6);
+    exe::BitCursor_WriteSignedDwordBits(bitCursor, self->maximum00d7a248, 8);
+    const s32 maximum00d7a248 = self->maximum00d7a248;
+    s32 value_184{};
+    s32 value{};
+    switch (maximum00d7a248) {
+    case 0: {
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_2C, 3);
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_30, 4);
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_34, 4);
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_78, 5);
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_68, 3);
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_6C, 3);
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_74, 4);
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_70, 4);
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_38, 32);
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_3C, 32);
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_40, 32);
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_44, 32);
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_48, 32);
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_4C, 32);
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_50, 32);
+        exe::BitCursor_WriteNumericFloat(bitCursor, self->field_28, 0, 1, 0x7f7fffff, 32);
+        exe::BitCursor_WriteNumericFloat(bitCursor, self->field_20, 0, 1, 0x7f7fffff, 32);
+        exe::BitCursor_WriteNumericFloat(bitCursor, self->field_24, 0, 1, 0x7f7fffff, 32);
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_54, 6);
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_58, 6);
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_5C, 6);
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_60, 6);
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_64, 32);
+        return;
+    }
+    case 1: {
+        exe::BitCursor_WriteNumericFloat(bitCursor, self->field_28, 0, 1, 0x7f7fffff, 32);
+        return;
+    }
+    case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9: case 10: case 19: case 20: {
+        exe::BitCursor_WriteByteLengthString(bitCursor, &self->field_7C);
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_188, 32);
+        return;
+    }
+    case 11: case 12: case 13: case 14: {
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_180, 6);
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_17C, 3);
+        value_184 = self->field_184;
+        value = 6;
+        break;
+    }
+    case 15: {
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_180, 6);
+        exe::BitCursor_WriteNumericFloat(bitCursor, self->field_18C, 0, 1, 0x7f7fffff, 32);
+        return;
+    }
+    case 16: {
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_180, 6);
+        value_184 = self->field_17C;
+        value = 3;
+        break;
+    }
+    case 17: {
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_180, 6);
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_188, 32);
+        return;
+    }
+    case 18: {
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_50, 32);
+        return;
+    }
+    case 21: case 22: case 23: {
+        exe::BitCursor_WriteByteLengthString(bitCursor, &self->field_7C);
+        return;
+    }
+    default: {
+        return;
+    }
+    }
+    exe::BitCursor_WriteSignedDwordBits(bitCursor, value_184, value);
+    exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_188, 32);
+}
+
+// 906AF0
+void SessionMessage22_Write(LuaBinding* self, BitCursor* bitCursor) {
+    exe::BitCursor_WriteByteBits(bitCursor, self->field_10, 8);
+    exe::BitCursor_WriteSignedDwordBits(bitCursor, self->maximum00d7a248, 4);
+    const s32 maximum00d7a248 = self->maximum00d7a248;
+    switch (maximum00d7a248) {
+    case 0: case 1: case 2: case 3: case 4: case 5: {
+        exe::BitCursor_WriteByteLengthString(bitCursor, &self->count);
+        return;
+    }
+    case 6: {
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_11C, 8);
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_120, 8);
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_124, 8);
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_128, 8);
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_12C, 8);
+        exe::BitCursor_WriteSignedDwordBits(bitCursor, self->field_130, 8);
+        const s32 value_120 = self->field_120;
+        const s32 value = self->field_12C + self->field_11C + self->field_130 + value_120;
+        const s32 value2 = value + self->field_124 + self->field_128;
+        for (s32 i = 0; i < value2; ++i) exe::BitCursor_WriteUnsignedDwordBits(bitCursor, s8(at<u8>(&self->count, i)), 8);
+        break;
+    }
+    case 7: {
+        exe::BitCursor_WriteByteBits(bitCursor, self->field_134, 3);
+        return;
+    }
+    }
+}
+
+// 906C20
+u8 SessionMessage22_Read(LuaBinding* self, s32 arg1) {
+    s32 local2{};
+    local2 = arg1;
+    BitCursor* bitCursor = pointer<BitCursor>(local2 + 4);
+    exe::BitCursor_ReadUnsignedByte(bitCursor, &self->field_10, 8);
+    exe::BitCursor_ReadSignedDword(bitCursor, &local2, 4);
+    s32 local22 = local2;
+    self->maximum00d7a248 = local22;
+    u8 local[4]{};
+    switch (local22) {
+    case 0: case 1: case 2: case 3: case 4: case 5: {
+        return u8(exe::BitCursor_ReadByteLengthString(bitCursor, &self->count));
+    }
+    case 6: {
+        auto* p = &self->field_11C;
+        exe::BitCursor_ReadSignedDword(bitCursor, p, 8);
+        exe::BitCursor_ReadSignedDword(bitCursor, &self->field_120, 8);
+        exe::BitCursor_ReadSignedDword(bitCursor, &self->field_124, 8);
+        auto* p2 = &self->field_128;
+        exe::BitCursor_ReadSignedDword(bitCursor, p2, 8);
+        exe::BitCursor_ReadSignedDword(bitCursor, &self->field_12C, 8);
+        local22 = exe::BitCursor_ReadSignedDword(bitCursor, &self->field_130, 8);
+        const s32 value = *p2 + self->field_124 + self->field_130 + self->field_120;
+        const s32 value2 = value + self->field_12C + *p;
+        for (s32 i = 0; i < value2; ++i) {
+            exe::BitCursor_ReadUnsignedDword(bitCursor, local, 8);
+            local22 = *local;
+            at<u8>(&self->count, i) = u8(local22);
+        }
+        break;
+    }
+    case 7: {
+        return u8(exe::BitCursor_ReadUnsignedByte(bitCursor, &self->field_134, 3));
+    }
+    }
+    return u8(local22);
+}
+
+// 90BF50
+s32 MissionProgress_SumMultiScores(MissionProgress* self) {
+    auto* child_0 = self->sumOnline.field_4->field_0.get();
+    auto* object = &self->sumOnline;
+    Object_21 local{};
+    local.field_4.address = addressOf(child_0);
+    local.field_0.address = addressOf(object);
+    s32 value = 0;
+    for (;;) {
+        auto* child_4 = object->field_4.get();
+        if (child_0 == child_4) return value;
+        value += child_0->field_14;
+        exe::STL_NativeStringIntTree_IncrementIterator(&local);
+        child_0 = local.field_4.get();
+    }
+}
+
+// 927850
+bool UnitHasRoleSlotValue(BSP* self, s32 value) {
+    auto* object = &self->field_1AC;
+    s32 value2 = 0;
+    for (;;) {
+        if (object->field_0 == value) return true;
+        ++value2;
+        object = advance(object, 4);
+        if (value2 >= 9) return false;
+    }
+}
+
+// 9278A0
+void UnitSetRole(Landscape* self, s32 arg1) {
+    self->field_180 = arg1;
+    callVirtual(self, 82 /* SetRoleAvailability */, {511, arg1});
+}
+
+// 92D700
+Vec3* MotionProxyAngularVelocity(BSP* self, Vec3* to) {
+    u32 local[3]{};
+    auto* result = exe::function_C31F20(self->field_2C, local);
+    to->x = result->x;
+    to->y = result->y;
+    to->z = result->z;
+    return to;
+}
+
+x32::Rep rows[] = {
+    {0x8E6E00, "auto_network", "SessionMessage67_ConstructFromClass", GAME_MEMBER(SessionMessage67_ConstructFromClass)},
+    {0x8E6ED0, "auto_network", "SessionMessage67_ConstructFromName", GAME_MEMBER(SessionMessage67_ConstructFromName)},
+    {0x8E6FB0, "auto_network", "SessionMessage68_ConstructFromModifier", GAME_MEMBER(SessionMessage68_ConstructFromModifier)},
+    {0x8EB7E0, "auto_network", "SessionMessage69_Read", GAME_MEMBER(SessionMessage69_Read)},
+    {0x9064F0, "auto_network", "SessionMessage21_Write", GAME_MEMBER(SessionMessage21_Write)},
+    {0x906AF0, "auto_network", "SessionMessage22_Write", GAME_MEMBER(SessionMessage22_Write)},
+    {0x906C20, "auto_network", "SessionMessage22_Read", GAME_MEMBER(SessionMessage22_Read)},
+    {0x90BF50, "auto_network", "MissionProgress_SumMultiScores", GAME_MEMBER(MissionProgress_SumMultiScores)},
+    {0x927850, "auto_network", "UnitHasRoleSlotValue", GAME_MEMBER(UnitHasRoleSlotValue)},
+    {0x9278A0, "auto_network", "UnitSetRole", GAME_MEMBER(UnitSetRole)},
+    {0x92D700, "auto_network", "MotionProxyAngularVelocity", GAME_MEMBER(MotionProxyAngularVelocity)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

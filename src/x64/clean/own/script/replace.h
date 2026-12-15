@@ -1,0 +1,13 @@
+// replace.h - tables of functions that other code of the game calls (call.h has those that scripts call), and the calls of Lua that lua_cpp does not name.
+#pragma once
+#include "types.h"
+#include "../shared/game.h"
+
+namespace lua_cpp {
+inline void* luaToUserData(LuaState* L, int32_t index) { return fastcall<void*, 0xA67910>(L, word(index)); }
+inline const void* luaToPointer(LuaState* L, int32_t index) { return fastcall<const void*, 0xA67950>(L, word(index)); }
+inline void luaPushPointer(LuaState* L, const void* pointer) { fastcall<void, 0xA67BE0>(L, addressOf(pointer)); }
+}  // namespace lua_cpp
+#define REPLACE_MODULE(module, rows) \
+    static const bool done_##module = game::install(rows); \
+    extern "C" int x64_keep_##module() { return done_##module; }

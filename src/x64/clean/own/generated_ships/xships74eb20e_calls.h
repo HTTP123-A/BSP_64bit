@@ -1,0 +1,17 @@
+// xships74eb20e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#pragma once
+#include "xships74eb20e_types.h"
+
+namespace game::xships74eb20e {
+
+namespace exe {
+inline s32 BitCursor_ReadUnsignedDword(Word self, Word a1, Word a2) { return call<s32>(0x428D10, self, {a1, a2}); }
+inline s32 BitCursor_WriteUnsignedDwordBits(Word self, Word a1, Word a2) { return call<s32>(0x429070, self, {a1, a2}); }
+inline s32 BitCursor_ReadNumericFloat(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x4293F0, self, {a1, a2, a3, a4, a5}); }
+inline s32 BitCursor_WriteNumericFloat(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x4295C0, self, {a1, a2, a3, a4, a5}); }
+inline s32 SessionMessage_WriteExtendedHeader(Word self, Word a1) { return call<s32>(0x75B480, self, {a1}); }
+inline s32 SessionMessage_ReadExtendedHeader(Word self, Word a1) { return call<s32>(0x75B4C0, self, {a1}); }
+inline bool ShipClass_DeriveTurnFields(Word self) { return call<bool>(0x828F20, self); }
+}
+}

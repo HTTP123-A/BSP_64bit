@@ -1,0 +1,1 @@
+for p in 24 53; do for r in 0 1; do s=; [ $r = 1 ] && s=_repo; ./guest64.exe $p $r . ; cmp out/x64_$p$s.txt <(sed -n "/== pc$p/,/^memory/p" out/ref.txt | grep -v '^memory') && echo "pc$p repo=$r: text identical to Unicorn"; done; done

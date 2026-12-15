@@ -1,0 +1,3618 @@
+// bsp_r4host.cpp (2026-12-07, MIGRATE_MAP 6.7 R4) - 64-bit Direct3D 11 "shadow" renderer for Battlestations Pacific.
+// Started by bsp_ultra.dll ([r4] enabled=1) with --pid <game pid>. Reads the D3D9 call stream that the DLL records in
+// shared memory (MOD\native\src\shared\r4_ipc.h) and replays it with the SM5 translations of the game's own shaders
+// (MOD\analysis\shaders_sm5, R3). All GPU objects live here; the game process holds none of them.
+//   bsp_r4host.exe --pid N [--analysis DIR]     normal use (window "BSP R4 shadow"; S = save PNG, F = stats)
+//   bsp_r4host.exe --precompile [--analysis DIR] fill shaders_sm5\cso\ for all 1628 shaders (avoids hitches later)
+#define NOMINMAX
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#include <d3d11_1.h>
+#include <dxgi1_5.h>
+#include <d3d9types.h>
+#include <d3dcompiler.h>
+#include <wincodec.h>
+#include <wrl/client.h>
+#include <cstdio>
+#include <cstdint>
+#include <cstring>
+#include <cstdarg>
+#include <cmath>
+#include <string>
+#include <vector>
+#include <map>
+#include <deque>
+#include <unordered_map>
+#include <set>
+#include <memory>
+#include <filesystem>
+#include <fstream>
+#include <sstream>
+#include <algorithm>
+#include <array>
+#include <regex>
+#include <share.h>
+#include <compressapi.h>
+#include "shared/r4_ipc.h"
+#include "shared/ocean_snap_ipc.h"   // ocean64_1412 B3 stage 9 (CHUA THU): ocean height snapshots for the 32-bit DLL
+#include "shared/r7_ipc.h"   // R7.2 engine-level draw records (sprint B1)
+#include "shared/r7g_ipc.h"  // B2 render passes (09/12): engine group ops terrain / weather / GUI / post
+#include "shared/r7s_dec.h"   // R7.3 compact engine draws (B1, 09/12): SOP_* -> D3D9 records
+#include "bsp_ocean_host.h"   // R9/V5 ocean (ocean-64): spectrum + pack of the height texture, x64 /MT
+#ifndef BSP_R4_LIB   // the in-process lib (N3): the exe that links it also links bspocean_s.lib (native64 does)
+#pragma comment(lib, "bspocean_s.lib")
+#endif
+#include "ocean_v5/v5_ocean_ps.h"   // V5 ocean pass: PS_OceanV5 + CS_SurfaceV5 bytecode (fxc in build.ps1, ocean_v5\ocean_v5_game.hlsl)
+#include "ocean_v5/v5_ocean_cs.h"
+#include "ocean_v5/v5_ocean_wake_ps.h"   // ship wake S1: PS_OceanV5 with V5_WAKE=1 (g_psOceanV5Wake), bound only with ocean_v5_wake=1 and ships
+#include "ship_wake_packet.h"   // ship wake S0: OP_SHIP_WAKE from clean\own\fx\ship_wake.cpp
+#include "shared/r4_vini.h"   // L 10/12: [v] host keys + [r7] modes, shared with native64 (DX11 item 11)
+#include "shared/particle_packet.h"   // particles64_1412
+#include "fp_host_core.h"   // parallel_frame_1312: frame packet core (Shader::fpRead below; the rest in bsp_r4host_fp.inl)
+#pragma comment(lib, "d3d11.lib")
+#pragma comment(lib, "d3dcompiler.lib")
+#pragma comment(lib, "windowscodecs.lib")
+#pragma comment(lib, "ole32.lib")
+#pragma comment(lib, "user32.lib")
+#pragma comment(lib, "cabinet.lib")
+// L 10/12 (DX11 OK, option A): next to bsp_hybrid.exe the folder holds the community DXVK dxgi.dll; d3d11.dll would load it
+// (the exe folder is searched first). d3d11 + d3dcompiler are delay-loaded and main() first limits DLL loading to System32
+// (no LOAD_LIBRARY_SEARCH_APPLICATION_DIR: that flag brings the exe-folder dxgi.dll back). Checked after the device: dxgi=<path>.
+#ifndef BSP_R4_LIB
+#pragma comment(lib, "delayimp.lib")   // /DELAYLOAD:d3d11.dll /DELAYLOAD:D3DCOMPILER_47.dll are on the link line (tools\steps.ps1)
+#endif
+
+using Microsoft::WRL::ComPtr;
+namespace fs = std::filesystem;
+using namespace r4;
+
+// ------------------------------------------------------------------ log
+static FILE* g_logf;
+static void Log(const char* f, ...) {
+    char b[2048]; va_list a; va_start(a, f); vsnprintf(b, sizeof b, f, a); va_end(a);
+    SYSTEMTIME t; GetLocalTime(&t);
+    printf("[%02d:%02d:%02d.%03d] %s\n", t.wHour, t.wMinute, t.wSecond, t.wMilliseconds, b);
+    if (g_logf) { fprintf(g_logf, "[%02d:%02d:%02d.%03d] %s\r\n", t.wHour, t.wMinute, t.wSecond, t.wMilliseconds, b); fflush(g_logf); }
+}
+static std::map<std::string, int> g_once;
+#define WARN_ONCE(key, ...) do { if (g_once[key]++ == 0) Log(__VA_ARGS__); } while (0)
+static std::string readText(const fs::path& p) { std::ifstream f(p, std::ios::binary); std::stringstream s; s << f.rdbuf(); return s.str(); }
+static std::vector<uint8_t> readBin(const fs::path& p) { std::ifstream f(p, std::ios::binary); return std::vector<uint8_t>((std::istreambuf_iterator<char>(f)), {}); }
+static uint64_t fnv(const void* p, size_t n) { uint64_t h = 1469598103934665603ull; auto* b = (const uint8_t*)p; for (size_t i = 0; i < n; i++) { h ^= b[i]; h *= 1099511628211ull; } return h; }
+
+#ifndef BSP_DEV_ANALYSIS
+#define BSP_DEV_ANALYSIS L""   // developer folder (config/paths.json dev_analysis); empty = only <game>\analysis is used
+#endif
+static fs::path g_analysis = BSP_DEV_ANALYSIS;
+static const char* g_analysisFrom = "default (dev path)";
+// L 10/12 (DX11 OK, same order as native64 n3::AnalysisDir): --analysis DIR > env BSP_ANALYSIS > <exe dir>\analysis or
+// <exe dir>\..\analysis (must hold shaders_bin\index.csv) > the dev path above. A frozen releases\<stamp>\ or migrate\r4host
+// build has neither folder, so it keeps the dev path as before. out\game gets <game>\analysis from a hybrid data layer.
+static void pickAnalysisDir(const fs::path& exeFolder, bool fromArg) {
+    if (fromArg) { g_analysisFrom = "--analysis"; return; }
+    std::error_code ec;
+    if (const wchar_t* a = _wgetenv(L"BSP_ANALYSIS"); a && *a) { g_analysis = a; g_analysisFrom = "env BSP_ANALYSIS"; return; }
+    for (const fs::path& c : {exeFolder / L"analysis", exeFolder.parent_path() / L"analysis"})
+        if (fs::exists(c / L"shaders_bin" / L"index.csv", ec)) { g_analysis = c.lexically_normal(); g_analysisFrom = "exe folder"; return; }
+}
+// Where the host WRITES (DX11 review 10/12): r4_dump, r5trace, whiterect, r4_unknown_shaders, and r4_probe.txt (tools write it).
+// env BSP_ANALYSIS_OUT > the dev MOD\analysis if that folder exists (trace_bench, n3_ref_trace, claude3 look there) > g_analysis.
+// Every other read (shaders, overlays, textures_hd) stays on g_analysis.
+static fs::path g_out;
+static const char* g_outFrom = "analysis dir";
+static void pickOutDir() {
+    std::error_code ec;
+    if (const wchar_t* a = _wgetenv(L"BSP_ANALYSIS_OUT"); a && *a) { g_out = a; g_outFrom = "env BSP_ANALYSIS_OUT"; return; }
+    const fs::path dev = BSP_DEV_ANALYSIS;
+    if (fs::is_directory(dev, ec)) { g_out = dev; g_outFrom = "dev path"; return; }
+    g_out = g_analysis; g_outFrom = "analysis dir";
+}
+static ComPtr<ID3D11Device> dev;
+static ComPtr<ID3D11DeviceContext> ctx;
+
+// ------------------------------------------------------------------ shaders
+struct VSIn { std::string sem; int idx; };
+struct Shader {
+    uint32_t stage = 0; std::string name; bool tried = false, ok = false; uint8_t pass = 0; uint32_t top = 256;   // pass: GPU profile bucket (passes.tsv); top: constants 0 .. top-1 are all it reads (multiple of 16)
+    uint8_t v5 = 0;   // V5 ocean pass (ocean_v5=1): 1 = ocean PS replaced by PS_OceanV5, 2 = oceanheightmapgen PS (wave tile + scales)
+    ComPtr<ID3D11VertexShader> vs; ComPtr<ID3D11PixelShader> ps; ComPtr<ID3DBlob> blob;
+    std::vector<VSIn> inputs; uint32_t cmpMask = 0;   // PS/VS registers declared SamplerComparisonState
+    fph::ShaderRead fpRead;   // frame packet: constant registers / samplers the DX9 bytecode reads (fph::ScanShaderReads)
+    std::map<std::string, std::pair<ComPtr<ID3D11VertexShader>, ComPtr<ID3DBlob>>> intVariants;
+};
+static std::unordered_map<uint64_t, std::string> g_shaderByHash;
+static std::vector<fs::path> g_overlayDirs;   // <name>.cso here replaces the R3 translation (later dirs win); see parseV / --overlay
+static std::unordered_map<uint32_t, Shader> g_shaders;
+static uint32_t g_shaderGen;               // bumped when shaders / objects are created or destroyed (draw memos)
+
+static ComPtr<ID3DBlob> compileSrc(const std::string& src, const char* target, const std::string& name) {
+    ComPtr<ID3DBlob> b, err;
+    HRESULT hr = D3DCompile(src.data(), src.size(), name.c_str(), nullptr, nullptr, "main", target, D3DCOMPILE_OPTIMIZATION_LEVEL3 | D3DCOMPILE_ENABLE_STRICTNESS, 0, &b, &err);
+    if (FAILED(hr)) { Log("compile failed %s: %s", name.c_str(), err ? (const char*)err->GetBufferPointer() : "?"); return nullptr; }
+    return b;
+}
+// V4 (07/12): every translated PS ends with the DX9 alpha-test emulation "if (!p_) discard;". With g_fix.z = 1 (host: sharpened
+// alpha-to-coverage for this draw) the shader writes alpha = coverage around the reference instead. g_fix.z is 0 otherwise, so
+// the patched shaders behave as before. The host's own cache is cso_v4 (the viewer keeps using cso\ with the unpatched text).
+static std::string patchAlphaTest(std::string s) {
+    static const std::string from = "if (!p_) discard;", to = "if (g_fix.z > 0.5) oC0.w = saturate((a_ - r_) / max(fwidth(a_), 1e-4) + 0.5); else if (!p_) discard;";
+    const size_t at = s.find(from); if (at != std::string::npos && s.find("oC0.w") != std::string::npos) s.replace(at, from.size(), to);
+    return s;
+}
+static ComPtr<ID3DBlob> compileCached(const std::string& file, const char* target) {
+    const bool ps = target[0] == 'p';
+    fs::path src = g_analysis / "shaders_sm5" / file, cache = g_analysis / "shaders_sm5" / (ps ? "cso_v4" : "cso") / (file + ".cso");
+    std::error_code ec; ComPtr<ID3DBlob> b;
+    if (fs::exists(cache, ec) && fs::last_write_time(cache, ec) >= fs::last_write_time(src, ec) && SUCCEEDED(D3DReadFileToBlob(cache.c_str(), &b))) return b;
+    b = compileSrc(ps ? patchAlphaTest(readText(src)) : readText(src), target, file);
+    if (b) { fs::create_directories(cache.parent_path(), ec); D3DWriteBlobToFile(b.Get(), cache.c_str(), TRUE); }
+    return b;
+}
+static void loadShaderDB() {
+    fs::path bin = g_analysis / "shaders_bin" / "bin";
+    std::error_code ec; int n = 0;
+    for (auto& e : fs::directory_iterator(bin, ec)) { auto b = readBin(e.path()); g_shaderByHash[fnv(b.data(), b.size())] = e.path().filename().string(); n++; }
+    Log("shader DB: %d DX9 shaders from %s", n, bin.string().c_str());
+}
+
+// ------------------------------------------------------------------ GPU time per pass (luong V step 0)
+// --gpuprof <csv> (or the note "gpuprof <csv>" from bsp_r4replay): a timestamp query wherever the pass changes; a draw
+// belongs to the pass of its pixel shader (MOD\analysis\shaders_bin\passes.tsv, make_pass_map.ps1). Clears are
+// "clear", copies "misc", the resolve + blit + Present of the frame "present". One CSV row per frame, read 6 frames later.
+enum : uint8_t { P_WORLD, P_OCEAN, P_SKY, P_PARTICLE, P_SHADOW, P_REFLECT, P_UNDERWATER, P_POST, P_HUD, P_CLEAR, P_MISC, P_PRESENT, P_COUNT, P_END = 255 };
+static const char* kPassName[P_COUNT] = {"world", "ocean", "sky", "particle", "shadow", "reflect", "underwater", "post", "hud", "clear", "misc", "present"};
+static std::unordered_map<std::string, uint8_t> g_passByName;
+static void loadPassMap() {
+    std::ifstream f(g_analysis / "shaders_bin" / "passes.tsv"); std::string line; int n = 0;
+    while (std::getline(f, line)) {
+        const size_t t = line.find('\t'); if (t == std::string::npos) continue;
+        std::string p = line.substr(t + 1); while (!p.empty() && (p.back() == '\r' || p.back() == ' ')) p.pop_back();
+        for (uint8_t i = 0; i < P_COUNT; i++) if (p == kPassName[i]) { g_passByName[line.substr(0, t)] = i; n++; break; }
+    }
+    Log("gpuprof: pass map %d shaders%s", n, n ? "" : " (passes.tsv missing: run make_pass_map.ps1; every draw counts as world)");
+}
+// ------------------------------------------------------------------ luong V: visual options, all off unless asked for
+// --v "preset=3,aniso=16,..." (bsp_ultra.dll builds it from the ini section [v]; bsp_r4replay passes its own --v through).
+// preset 0 = off, 1 Low, 2 Med, 3 High; a named key overrides its preset value.
+struct VCfg { bool magenta = true; int preset = 0; uint32_t aniso = 0; bool soft = false; int tonemap = 0; bool a2c = false; uint32_t msaa = 0; int aa = 0; bool skipHidden = true; int ocean = 0; bool shadowCull = false; float shadowMinPx = 2.f;
+                    bool dbgShadowOff = false; int dbgShadowBias = 0; float dbgShadowSlope = 0.f; float dbgShadowZBias = 0.f;
+                    int upscaler = 0; int cas = 0; int oceanB2 = 0; int dof = 1; int lodbias = 0; int texhd = 0;
+                    int oceanV5 = 0, oceanV5Preset = 1, oceanV5Mix = 100, oceanV5Dbg = 0, oceanV5Foam = -1, oceanV5Sun = 100, oceanV5Haze = 1, oceanV5Macro = 45, oceanV5FoamCov = -1, oceanV5SunVis = 0, oceanV5Foam2 = 0;
+                    int oceanV5Wake = 0, oceanV5WakeOld = 50, oceanV5WakeGain = 200, oceanV5WakeShips = 8, oceanV5WakeLight = 50, oceanV5WakeFoam = 100;   // ship wake S1 (bsp_r4host_wake.inl)   // V5.1: foam cover, sun visibility
+                    int sceneCull = 0; bool cullAll = false, cullStat = false; float sceneCullPx = 0.f, sceneCullShadowPx = 1.f, sceneCullDist = 0.f; } g_v;   // B1 R7.3/R7.4 scene cull (scull below)   // V7 08/12: upscaler 1 = AMD FSR1 (EASU + RCAS); cas N = AMD CAS sharpen at native size   // debug 08/12 (acne test): off by default
+static int g_lean;                  // see resC()
+static uint64_t g_hiddenSkipped;   // GPU ops skipped on frames not shown (present_every > 1)
+static int g_nanWatch = 0;        // [v] nan_watch=N lines (see nanWatchDraw)
+static bool g_upBatch = true;      // P-b batched buffer uploads (see upBatch)
+// V7 render scale: screen-sized render targets (back buffer size, or 1/2, 1/4, 1/8 of it) are created at scale * size; the
+// game keeps working in its own (D3D9) pixel units and the host scales viewports, scissors and copy rectangles where they
+// reach D3D11. Present upscales (edge-adaptive) and sharpens to the window. 1 = off.
+static float g_rscale = 1.f, g_vSharp = 0.5f; static uint32_t g_scaleRefW, g_scaleRefH;
+static bool scaleDims(uint32_t w, uint32_t h, uint32_t& w11, uint32_t& h11) {
+    if (g_rscale >= 0.999f || !g_scaleRefW) return false;
+    for (uint32_t k : {1u, 2u, 4u, 8u}) {
+        const int dw = (int)w - (int)(g_scaleRefW / k), dh = (int)h - (int)(g_scaleRefH / k);
+        if (dw >= -1 && dw <= 1 && dh >= -8 && dh <= 8) {
+            w11 = std::max(1u, (uint32_t)lroundf(w * g_rscale)); h11 = std::max(1u, (uint32_t)lroundf(h * g_rscale)); return true;
+        }
+    }
+    return false;
+}
+static bool g_aaPending;   // V4: the draw just issued was the game's hdrfinalpass -> run the post AA on its target
+static bool g_directResolve = true;   // StretchRect MSAA -> same-size texture: ResolveSubresource into it (--v direct_resolve=0)
+static bool g_resolveCache = false; static uint32_t g_resolves, g_resolvesSaved;   // MSAA resolve cache (see resolve())
+namespace r7post { extern int g_mode; void onFrameEnd(); void summary(); }
+struct Res;
+namespace wrg { extern int g_every, g_heal, g_test, g_minSide, g_minPx, g_fillPct, g_frameDump, g_dumpSmall, g_attr; extern bool g_recTex, g_attrOn, g_attrPending; void noteDraw(const char* psName); void attrNote(const char* psName); void attrAfterDraw(); void onPresent(Res* bb, ID3D11ShaderResourceView* srv); void summary(); }   // white-rect guard: bsp_r4host_wrg.inl   // R7.4b post (OCEAN-64): bsp_r4host_post.inl
+static int g_scLevel; static uint32_t g_scFrame0;   // [v] r7_synth_check (2 = second trace), r7_synth_check_frame0
+namespace r7gh { extern uint32_t g_synthTailGroups; extern void (*g_scOut)(const void*, uint32_t); extern uint8_t g_mode[r7g::G_COUNT]; extern bool g_synth, g_synthCheck, g_on; extern uint32_t g_every; extern int g_mutate, g_strict, g_useTail; void load(); }   // B2: bsp_r4host_r7g.inl
+static void parseV(const std::string& s) {
+    std::map<std::string, int> kv;
+    for (size_t i = 0; i < s.size();) {
+        size_t e = s.find(',', i); if (e == std::string::npos) e = s.size();
+        const std::string t = s.substr(i, e - i); const size_t q = t.find('=');
+        if (q != std::string::npos) kv[t.substr(0, q)] = atoi(t.c_str() + q + 1);
+        i = e + 1;
+    }
+    auto get = [&](const char* k, int def) { auto it = kv.find(k); return it == kv.end() || it->second < 0 ? def : it->second; };
+    g_v.preset = std::clamp(get("preset", 0), 0, 3);
+    static const uint32_t kAniso[4] = {0, 4, 8, 16};
+    g_v.aniso = (uint32_t)std::clamp(get("aniso", (int)kAniso[g_v.preset]), 0, 16); if (g_v.aniso < 2) g_v.aniso = 0;
+    g_v.soft = get("soft", g_v.preset >= 2 ? 1 : 0) != 0;   // V2 soft particles: .shfx overlay MOD\shaderfx_mod\v2_soft (built by shfx_build.py)
+    if (g_v.soft) g_overlayDirs.push_back(g_analysis / "shader_overlays" / "v2_soft");
+    // V3 tonemap in hdrfinalpass (overlays built from MOD\shaderfx_mod\v3_*). Numbers = the cells of the grid the user graded
+    // (vgrid\tonemap, 07/12): 0/1 game curve, 2 ACES fit, 3 ACES +0.4 EV (user's pick), 4 AgX, 5 Hable/Uncharted2, 6 ACES 50% + game
+    //   7 = AgX -0.2 EV, 8 = AgX -0.4 EV (08/12: grey ships looked near-white under AgX in bright scenes)
+    static const char* kTone[] = {"", "", "v3_aces", "v3_aces04", "v3_agx", "v3_hable", "v3_acesmix", "v3_agx_m02", "v3_agx_m04"};
+    g_v.tonemap = std::clamp(get("tonemap", g_v.preset >= 2 ? 3 : 0), 0, 8);
+    if (kTone[g_v.tonemap][0]) g_overlayDirs.push_back(g_analysis / "shader_overlays" / kTone[g_v.tonemap]);
+    g_v.a2c = get("a2c", g_v.preset >= 1 ? 1 : 0) != 0;                       // V4: sharpened alpha-to-coverage for alpha-tested draws
+    if (g_v.a2c) g_overlayDirs.push_back(g_analysis / "shader_overlays" / "v4_a2c");   // + SV_Coverage for clip() materials (a2c_overlay.py)
+    g_v.msaa = (uint32_t)std::clamp(get("msaa", 0), 0, 8);                     // V4: MSAA cap (0 = as [r4] msaa / the game asks)
+    g_v.aa = std::clamp(get("aa", g_v.preset >= 1 ? 1 : 0), 0, 1);             // V4: post AA, 1 = own FXAA-style pass (2 = SMAA reserved)
+    // V5 ocean shader (bit mask): 1 = sun glint + specular AA (overlay v5_ocean), 2 = view-dependent Fresnel (v5b_fresnel), 3 = both (v5ab_ocean)
+    g_v.ocean = std::clamp(get("ocean", g_v.preset >= 2 ? 3 : 0), 0, 3);
+    static const char* kOcean[] = {"", "v5_ocean", "v5b_fresnel", "v5ab_ocean"};
+    // V5 ocean pass (09/12, ban patch ocean_v5_patch): ocean_v5=1 replaces the PS of ocean0F3/0T3 + ocean_vertexsampler0F3/0T3
+    //   with PS_OceanV5 (r4host\ocean_v5\ocean_v5_game.hlsl, bytecode built into the exe by build.ps1) + a CS for
+    //   slope / Jacobian / foam of the game's 64x64 wave tile. ocean_v5_preset 1 = deep Pacific, 2 = tropical coast, 3 = overcast;
+    //   ocean_v5_mix 0..100 (0 = the game's own colour through the V5 shader: translation check), ocean_v5_debug 1 J / 2 foam / 3 rough / 4 sun / 5 body / 6 refl*F / 7 F / 8 sun visibility / 9 env BRDF (V5.1),
+    //   ocean_v5_foam N = Jacobian foam threshold N/100 (default per preset), ocean_v5_sun N = sun glitter x N/100 (default 100),
+    //   ocean_v5_haze 0/1 = extra horizon haze (default 1). Off (ocean_v5=0) = nothing changes.
+    g_v.oceanV5 = std::clamp(get("ocean_v5", 0), 0, 1); g_v.oceanV5Preset = std::clamp(get("ocean_v5_preset", 3), 1, 3);   // DX11 09/12: user chose preset 3 (overcast colours) as default
+    g_v.oceanV5Mix = std::clamp(get("ocean_v5_mix", 100), 0, 100); g_v.oceanV5Dbg = std::clamp(get("ocean_v5_debug", 0), 0, 14);   // ocean-64 10/12: T1 debug 12 / 13
+    g_v.oceanV5Foam = get("ocean_v5_foam", -1) >= 0 ? std::clamp(get("ocean_v5_foam", -1), 0, 150) : -1;
+    g_v.oceanV5Sun = std::clamp(get("ocean_v5_sun", 100), 0, 1000); g_v.oceanV5Haze = get("ocean_v5_haze", 1) != 0;
+    g_v.oceanV5Macro = std::clamp(get("ocean_v5_macro", 45), 0, 100);   // DX11 09/12: macro variation amplitude in % (100 = claude2 original; 45 = less blotchy)
+    // V5.1 (09/12, ocean_look): ocean_v5_foamcov N = share of the wave tile covered by foam > 0.25, N/1000 (default per preset 40/25/40; 0 = no
+    //   Jacobian foam): the J threshold follows the tile's own J distribution (GPU readback every 30 frames), ocean_v5_foam N overrides it;
+    //   ocean_v5_sunvis 0/1 = sun glitter + crest SSS scaled by how much brighter the sky cube is toward the sun (overcast -> none), default 0: replay 09/12 showed the cube ratio does not separate overcast from sunset
+    g_v.oceanV5Foam2 = std::clamp(get("ocean_v5_foam2", 0), 0, 1);   // DX11 10/12: 1 = foam without tile rows + soft textured edges (native64 GameFrame)
+    g_v.oceanV5FoamCov = get("ocean_v5_foamcov", -1) >= 0 ? std::clamp(get("ocean_v5_foamcov", -1), 0, 300) : -1;
+    g_v.oceanV5SunVis = get("ocean_v5_sunvis", 0) != 0;
+    // ship wake S1 (BSP_Source docs/proposals/ship_wake_design.md): ocean_v5_wake=1 = bow foam, side foam, stern wash and Kelvin lines from the
+    //   ship list of the module ship_wake (needs ocean_v5=1); ocean_v5_wake_oldtrail N = share of the game's 2D trail in % (50), ocean_v5_wake_gain N = slope x N/100 (200),
+    //   S1b: ocean_v5_wake_ships N = nearest ships in the view that get a wake (8), ocean_v5_wake_light N = scene light x100 for full foam (50), ocean_v5_wake_foam N = foam % (100)
+    g_v.oceanV5Wake = g_v.oceanV5 && get("ocean_v5_wake", 0) != 0; g_v.oceanV5WakeOld = std::clamp(get("ocean_v5_wake_oldtrail", 50), 0, 100);
+    g_v.oceanV5WakeGain = std::clamp(get("ocean_v5_wake_gain", 200), 0, 2000); g_v.oceanV5WakeShips = std::clamp(get("ocean_v5_wake_ships", 8), 1, 16);
+    g_v.oceanV5WakeLight = std::clamp(get("ocean_v5_wake_light", 50), 1, 1000); g_v.oceanV5WakeFoam = std::clamp(get("ocean_v5_wake_foam", 100), 0, 300);
+    if (g_v.oceanV5Wake) Log("ship wake (S1b): on, %d ships, old trail %d%%, slope gain %d%%, light %d, foam %d%%", g_v.oceanV5WakeShips, g_v.oceanV5WakeOld, g_v.oceanV5WakeGain, g_v.oceanV5WakeLight, g_v.oceanV5WakeFoam);
+    if (g_v.oceanV5) { if (g_v.ocean) Log("V5 ocean pass on: overlay %s not used (same shaders)", kOcean[g_v.ocean]); g_v.ocean = 0;
+                       Log("V5 ocean pass (V5.1): preset %d, mix %d%%, debug %d, foam bias %d, foam cover %d, sun %d%%, sunvis %d, haze %d, macro %d%%", g_v.oceanV5Preset, g_v.oceanV5Mix, g_v.oceanV5Dbg, g_v.oceanV5Foam, g_v.oceanV5FoamCov, g_v.oceanV5Sun, g_v.oceanV5SunVis, g_v.oceanV5Haze, g_v.oceanV5Macro); }
+    if (g_v.ocean) g_overlayDirs.push_back(g_analysis / "shader_overlays" / kOcean[g_v.ocean]);
+    {   // V7: render scale in percent (50..100; preset Low 67 / Med 77, High 100) + sharpening 0..100
+        static const int kScale[4] = {100, 67, 77, 100};
+        const int pct = std::clamp(get("scale", kScale[g_v.preset]), 50, 100);
+        g_rscale = pct / 100.f; g_vSharp = std::clamp(get("sharp", 50), 0, 100) / 100.f;
+        //   upscaler=1: FidelityFX FSR 1 (EASU upscale + RCAS sharpen, sharp 0..100 -> 2..0 stops) instead of the own Catmull-Rom + sharpen
+        //   cas=N (1..100): FidelityFX CAS sharpening of the frame when there is no render scale (N = CAS sharpness 0.01..1)
+        g_v.upscaler = std::clamp(get("upscaler", 0), 0, 1); g_v.cas = std::clamp(get("cas", 0), 0, 100);
+        if (pct < 100) Log("V7: render scale %d%%, sharpen %.2f, upscaler %s", pct, g_vSharp, g_v.upscaler ? "FSR1 EASU+RCAS" : "own Catmull-Rom");
+        else if (g_v.cas) Log("V7: CAS sharpen %d at native size", g_v.cas);
+    }
+    if (get("shipmetal", 0) > 0) g_overlayDirs.push_back(g_analysis / "shader_overlays" / "v_shipmetal");   // ships/guns: GGX + sky/sea reflection (per_pixel_shadow_metal)
+    g_v.shadowCull = get("shadow_cull", 0) > 0;                      // R7.1: cull shadow casters outside the cascade / under N texels
+    g_v.shadowMinPx = (float)std::clamp(get("shadow_cull", 0), 0, 16); // the value is N (texels); 1 = only outside-the-cascade + < 1 texel
+    // B1 R7.3/R7.4 (09/12, CHUA THU trong game): cull of ENGINE draws (paired with an EOP_DRAW / SOP_DRAW) in the host, every
+    // target (main view, reflection, shadow cascades): box of the mesh through cWorldMat and cViewProjMat, homogeneous clip test
+    //   scene_cull=1   shadow: everything is drawn, the would-be-culled draws get an occlusion query -> "false culls" (pixels)
+    //   scene_cull=2   replace: culled draws are not drawn
+    //   scene_cull_px=N         also cull draws smaller than N pixels in a normal target (0 = off, lossy)
+    //   scene_cull_shadow_px=N  same in the shadow atlas, N texels (default 1: only sub-texel casters, as R7.1 shadow_cull=1)
+    //   scene_cull_dist=M       also cull draws whose nearest corner is farther than M (view depth w, perspective only; 0 = off)
+    g_v.sceneCull = std::clamp(get("scene_cull", 0), 0, 2);
+    g_v.cullAll = get("scene_cull_all", 0) != 0; g_v.cullStat = get("cull_stat", 0) != 0;   // guest64: draws without an engine record too
+    g_v.sceneCullPx = (float)std::clamp(get("scene_cull_px", 0), 0, 64);
+    g_v.sceneCullShadowPx = (float)std::clamp(get("scene_cull_shadow_px", 1), 0, 64);
+    g_v.sceneCullDist = (float)std::max(0, get("scene_cull_dist", 0));
+    // debug (08/12, model-fix: diagonal "carbon weave" on the Burke = shadow acne?): the game's shadow pass has no HW bias (D16 atlas)
+    //   shadow_off=1      skip every draw into the shadow atlas (atlas stays cleared = fully lit)
+    //   shadow_bias=N     add N D16 units of depth bias to shadow-atlas draws;  shadow_slope=S  add S/10 slope-scaled bias
+    g_v.dbgShadowOff = get("shadow_off", 0) != 0; g_v.dbgShadowBias = get("shadow_bias", 0); g_v.dbgShadowSlope = get("shadow_slope", 0) / 10.f;
+    //   shadow_zbias=N    (the bias that matters: the caster PS writes oDepth, so HW bias does nothing) subtract N/10000 from the
+    //                     receivers' shadow z (cShadowMapMat rows c55/c59/c63/c67 .w), depth is 0..1 over the light range (c71)
+    g_v.dbgShadowZBias = get("shadow_zbias", 0) / 10000.f;
+    // R9 B2 test (08/12): ocean_b2=1 = the host fills the ocean texture from its own pack and ignores the game's uploads of it
+    // (replay/offline check of the B2 path before the DLL skips them; in the game the DLL sets OCEAN_DLL_SKIPPED_UPLOAD instead)
+    g_v.oceanB2 = get("ocean_b2", 0) != 0;
+    g_v.texhd = get("texhd", 0) != 0;   // texhd 09/12: BC7 replacements for DXT1 textures listed in <dir>\manifest.tsv (by fnv1a64 of mip 0)
+    // deck blur (08/12): dof=0 = sharp hdrfinalpass_dof (blur weight c81.z / c82.x forced to 0 for that draw only);
+    //   lodbias=N = mip LOD bias -N/10 on the samplers the host upgrades to anisotropic (aniso>0, world/ocean/sky passes)
+    wrg::g_every = std::max(0, get("white_guard", 30)); wrg::g_heal = get("white_heal", 0); wrg::g_test = get("white_test", 0); wrg::g_minSide = std::clamp(get("white_min_side", 4), 1, 64); wrg::g_minPx = std::max(1, get("white_min_px", 16)); wrg::g_fillPct = std::clamp(get("white_fill", 95), 1, 100); wrg::g_frameDump = get("white_dump", 1); wrg::g_dumpSmall = std::max(0, get("white_dump_small", 0)); wrg::g_attr = get("white_attr", 0); g_nanWatch = std::max(0, get("nan_watch", 0));   // DX11 09/12: white-rect guard (bsp_r4host_wrg.inl)
+    g_v.magenta = get("magenta", 1) != 0;   // DX11 09/12: missing textures drawn magenta + logged (missingTexSrv)
+    r7post::g_mode = std::clamp(get("post_native", 0), 0, 9);   // R7.4b: native post chain (bsp_r4host_post.inl), 0 off
+    g_v.dof = get("dof", 1) != 0 ? 1 : 0; g_v.lodbias = std::clamp(get("lodbias", 0), 0, 20);
+    if (!g_v.dof || g_v.lodbias) Log("V: dof %d, aniso-pass LOD bias -%.1f", g_v.dof, g_v.lodbias / 10.f);
+    if (g_v.dbgShadowOff || g_v.dbgShadowBias || g_v.dbgShadowSlope > 0 || g_v.dbgShadowZBias > 0) Log("V debug: shadow_off %d, shadow bias +%d, slope +%.1f, zbias %.4f", (int)g_v.dbgShadowOff, g_v.dbgShadowBias, g_v.dbgShadowSlope, g_v.dbgShadowZBias);
+    {   // B2 render passes (09/12): r7_terrain / r7_weather / r7_gui / r7_post = 0 off, 1 shadow, 2 replace; r7_synth=1 offline
+        static const char* kR7[r7g::G_COUNT] = {nullptr, "r7_terrain", "r7_weather", "r7_gui", "r7_post"};
+        r7gh::g_on = false;
+        for (int g = 1; g < r7g::G_COUNT; g++) { r7gh::g_mode[g] = (uint8_t)std::clamp(get(kR7[g], 0), 0, 2); if (r7gh::g_mode[g]) r7gh::g_on = true; }
+        r7gh::g_synth = get("r7_synth", 0) != 0; r7gh::g_synthCheck = get("r7_synth_check", 0) != 0; g_scLevel = get("r7_synth_check", 0); g_scFrame0 = (uint32_t)std::max(0, get("r7_synth_check_frame0", 0)); r7gh::g_synthTailGroups = (uint32_t)std::max(0, get("r7_synth_tail_groups", 8));   // DX11 10/12: synth vs DLL op, offline (bsp_r4replay)
+         r7gh::g_mutate = get("r7_mutate", 0); r7gh::g_strict = get("r7_strict", 0); r7gh::g_useTail = get("r7_tail", 1); r7gh::g_every = (uint32_t)std::max(0, get("r7_every", 30));
+        if (r7gh::g_on) r7gh::load();
+    }
+    g_lean = std::clamp(get("lean", 0), 0, 2); Log("V: lean %d", g_lean);
+    g_v.skipHidden = get("skip_hidden", 1) != 0;
+    g_upBatch = get("up_batch", 1) != 0;              // P-b: batched buffer uploads (pure optimisation, same data)   // present_every > 1: no GPU work for frames that are not shown
+    g_directResolve = get("direct_resolve", 1) != 0;
+    g_resolveCache = get("resolve_cache", 0) != 0;   // measured 07/12: the game draws into the scene between its StretchRects, ~0.3% hits -> off
+    Log("V: a2c %d, msaa cap %u, post aa %d", (int)g_v.a2c, g_v.msaa, g_v.aa);
+    Log("V: preset %d, aniso %u, soft particles %d, tonemap %d, direct resolve %d, resolve cache %d (from \"%s\")", g_v.preset, g_v.aniso, (int)g_v.soft, g_v.tonemap, (int)g_directResolve, (int)g_resolveCache, s.c_str());
+}
+static inline bool vAnisoPass(uint8_t pass) { return pass == P_WORLD || pass == P_OCEAN || pass == P_SKY || pass == P_REFLECT || pass == P_UNDERWATER; }
+
+struct GpuFrame { ComPtr<ID3D11Query> disj; std::vector<ComPtr<ID3D11Query>> ts; std::vector<uint8_t> pass; std::vector<uint16_t> lab; uint32_t n = 0, frame = 0, draws = 0; bool open = false, pending = false; };
+static constexpr int kGpuSlots = 6; static constexpr uint32_t kGpuMaxStamps = 8192;
+static GpuFrame g_gf[kGpuSlots]; static int g_gfCur; static bool g_gpuProf; static uint8_t g_gpuPass = P_END;
+static FILE* g_gpuCsv; static std::string g_gpuCsvPath;
+static double g_gpuWin[P_COUNT + 1]; static uint32_t g_gpuWinN, g_gpuDisjoint, g_gpuOverflow;   // window for the 10 s log line ([P_COUNT] = total)
+// guest64 (render_gpu): beside the pass also a label = pass + target + viewport (renderer/src/host_dx11/gpu_detail.inl), mean over the whole run at "gpuprof end"
+static std::vector<std::string> g_labName{"-"}; static std::vector<double> g_labMs{0}; static std::vector<uint64_t> g_labDraws{0}; static uint32_t g_labFrames; static uint16_t g_gpuLab; static uint16_t gpuLabel(uint8_t pass, const std::string& ps); static void gpuLabelReport();
+static uint16_t gpuLabelId(const std::string& n) { for (size_t i = 1; i < g_labName.size(); i++) if (g_labName[i] == n) return (uint16_t)i; g_labName.push_back(n); g_labMs.push_back(0); g_labDraws.push_back(0); return (uint16_t)(g_labName.size() - 1); }
+static void gpuStamp(GpuFrame& f, uint8_t pass, uint16_t lab = 0) {
+    if (f.n >= kGpuMaxStamps - (pass == P_END ? 0 : 1)) { g_gpuOverflow++; return; }   // keep charging the last pass (the end stamp always fits)
+    if (f.n == f.ts.size()) { D3D11_QUERY_DESC d{D3D11_QUERY_TIMESTAMP, 0}; ComPtr<ID3D11Query> q; if (FAILED(dev->CreateQuery(&d, &q))) return; f.ts.push_back(q); f.pass.push_back(0); f.lab.push_back(0); }
+    ctx->End(f.ts[f.n].Get()); f.pass[f.n] = pass; f.lab[f.n] = lab ? lab : pass < P_COUNT ? gpuLabelId(kPassName[pass]) : 0; f.n++; g_gpuPass = pass; g_gpuLab = lab;
+}
+static void gpuCollect(GpuFrame& f) {   // blocking: the slot is kGpuSlots frames old, normally long finished
+    f.pending = false;
+    D3D11_QUERY_DATA_TIMESTAMP_DISJOINT dj{};
+    const ULONGLONG t0 = GetTickCount64();
+    while (ctx->GetData(f.disj.Get(), &dj, sizeof dj, 0) != S_OK) { if (GetTickCount64() - t0 > 500) { g_gpuDisjoint++; return; } Sleep(0); }
+    if (dj.Disjoint || !dj.Frequency || f.n < 2) { g_gpuDisjoint++; return; }
+    std::vector<uint64_t> t(f.n);
+    for (uint32_t i = 0; i < f.n; i++) while (ctx->GetData(f.ts[i].Get(), &t[i], 8, 0) != S_OK) { if (GetTickCount64() - t0 > 500) { g_gpuDisjoint++; return; } Sleep(0); }
+    double ms[P_COUNT] = {}; const double toMs = 1000.0 / (double)dj.Frequency;
+    for (uint32_t i = 0; i + 1 < f.n; i++) if (f.pass[i] < P_COUNT && t[i + 1] >= t[i]) { ms[f.pass[i]] += (t[i + 1] - t[i]) * toMs; g_labMs[f.lab[i]] += (t[i + 1] - t[i]) * toMs; }
+    const double total = t[f.n - 1] >= t[0] ? (t[f.n - 1] - t[0]) * toMs : 0;
+    for (int i = 0; i < P_COUNT; i++) g_gpuWin[i] += ms[i]; g_gpuWin[P_COUNT] += total; g_gpuWinN++; g_labFrames++;
+    if (g_gpuCsv) {
+        fprintf(g_gpuCsv, "%u,%u,%u,%.4f", f.frame, f.draws, f.n, total); for (double v : ms) fprintf(g_gpuCsv, ",%.4f", v); fputs("\r\n", g_gpuCsv);
+    }
+}
+static void gpuOpen(const std::string& path) {
+    if (g_gpuCsv) fclose(g_gpuCsv);
+    g_gpuCsvPath = path; g_gpuCsv = nullptr; fopen_s(&g_gpuCsv, path.c_str(), "wb");
+    if (g_gpuCsv) { fputs("frame,draws,stamps,total_ms", g_gpuCsv); for (auto* n : kPassName) fprintf(g_gpuCsv, ",%s", n); fputs("\r\n", g_gpuCsv); }
+    if (g_passByName.empty()) loadPassMap();
+    g_gpuProf = true;
+    for (auto& s : g_shaders) if (s.second.stage == 1) { auto it = g_passByName.find(s.second.name); s.second.pass = it == g_passByName.end() ? P_WORLD : it->second; }
+    Log("gpuprof: on -> %s", g_gpuCsv ? path.c_str() : "(log only: cannot write the CSV)");
+}
+static void gpuFlush(bool close) {
+    for (int k = 1; k <= kGpuSlots; k++) { GpuFrame& f = g_gf[(g_gfCur + k) % kGpuSlots]; if (f.pending) gpuCollect(f); }
+    if (g_gpuCsv) { fflush(g_gpuCsv); if (close) { fputs("#end\r\n", g_gpuCsv); fclose(g_gpuCsv); g_gpuCsv = nullptr; } }
+    if (close) gpuLabelReport();
+}
+static inline void gpuMark(uint8_t pass, uint16_t lab = 0) {
+    if (!g_gpuProf) return;
+    GpuFrame& f = g_gf[g_gfCur];
+    if (!f.open) {
+        if (f.pending) gpuCollect(f);
+        if (!f.disj) { D3D11_QUERY_DESC d{D3D11_QUERY_TIMESTAMP_DISJOINT, 0}; if (FAILED(dev->CreateQuery(&d, &f.disj))) { g_gpuProf = false; return; } }
+        ctx->Begin(f.disj.Get()); f.n = 0; f.draws = 0; f.open = true; g_gpuPass = P_END;
+    }
+    if (pass != g_gpuPass || lab != g_gpuLab) gpuStamp(f, pass, lab);
+}
+static inline void gpuDraw(uint32_t ps) {
+    if (!g_gpuProf) return;
+    auto it = g_shaders.find(ps); const uint8_t pass = it == g_shaders.end() ? P_WORLD : it->second.pass; const uint16_t lab = gpuLabel(pass, it == g_shaders.end() ? std::string() : it->second.name); gpuMark(pass, lab); g_gf[g_gfCur].draws++; g_labDraws[lab]++;
+}
+static void gpuFrameEnd(uint32_t frame) {
+    if (!g_gpuProf) return;
+    GpuFrame& f = g_gf[g_gfCur];
+    if (!f.open) return;
+    gpuStamp(f, P_END); ctx->End(f.disj.Get()); f.frame = frame; f.open = false; f.pending = true;
+    g_gfCur = (g_gfCur + 1) % kGpuSlots;
+}
+#include "hitch_host_pre.inl"
+static bool prepareShader(Shader& s) {
+    if (s.tried) return s.ok;
+    s.tried = true;
+    if (s.name.empty()) return false;
+    hh::CreateTimer _ct(&hh::g_createQ); ++hh::g_createShaders;
+    std::string file = s.name + ".hlsl";
+    for (auto it = g_overlayDirs.rbegin(); it != g_overlayDirs.rend() && !s.blob; ++it) {   // T4/V: SM5 built from edited .shfx (R8), same contract
+        const fs::path p = *it / (s.name + ".cso"); std::error_code ec;
+        if (fs::exists(p, ec) && SUCCEEDED(D3DReadFileToBlob(p.c_str(), &s.blob))) { s.top = 256; Log("shader %s from overlay %s", s.name.c_str(), it->string().c_str()); }
+    }
+    if (g_v.oceanV5 && s.stage == 1) {   // V5 ocean pass: the four ocean PS have the same code (same contract: DX9V, b0, b1, t0..t6)
+        if (s.name == "ocean0F3.pso" || s.name == "ocean0T3.pso" || s.name == "ocean_vertexsampler0F3.pso" || s.name == "ocean_vertexsampler0T3.pso") {
+            s.blob.Reset(); s.v5 = 1; s.top = 256;
+            if (SUCCEEDED(D3DCreateBlob(sizeof g_psOceanV5, &s.blob))) memcpy(s.blob->GetBufferPointer(), g_psOceanV5, sizeof g_psOceanV5);
+            Log("V5 ocean pass: %s -> PS_OceanV5 (%zu bytes)", s.name.c_str(), sizeof g_psOceanV5);
+        } else if (s.name.rfind("oceanheightmapgen", 0) == 0) s.v5 = 2;
+    }
+    if (!s.blob && !s.v5 && hh::prewarmTake(s)) return true;   // counts its own hit
+    hh::noteCreate(s.name);
+    if (!s.blob) s.blob = compileCached(file, s.stage ? "ps_5_0" : "vs_5_0");
+    if (!s.blob) return false;
+    if (s.stage == 0) {
+        if (FAILED(dev->CreateVertexShader(s.blob->GetBufferPointer(), s.blob->GetBufferSize(), nullptr, &s.vs))) return false;
+        ComPtr<ID3D11ShaderReflection> rf;
+        if (FAILED(D3DReflect(s.blob->GetBufferPointer(), s.blob->GetBufferSize(), IID_PPV_ARGS(&rf)))) return false;
+        D3D11_SHADER_DESC sd; rf->GetDesc(&sd);
+        for (UINT i = 0; i < sd.InputParameters; i++) { D3D11_SIGNATURE_PARAMETER_DESC p; rf->GetInputParameterDesc(i, &p); s.inputs.push_back({p.SemanticName, (int)p.SemanticIndex}); }
+    } else if (FAILED(dev->CreatePixelShader(s.blob->GetBufferPointer(), s.blob->GetBufferSize(), nullptr, &s.ps))) return false;
+    std::string src = readText(g_analysis / "shaders_sm5" / file);
+    s.cmpMask |= hh::cmpMaskFast(src);
+    s.ok = true;
+    return true;
+}
+// VS with integer vertex inputs (UBYTE4 / SHORT2 / SHORT4 have no float conversion in the D3D11 input assembler):
+// recompile with those VSIN members declared int4/uint4 (the body's "float4 vN = IN.vN" converts like DX9 did).
+static ID3D11VertexShader* vsVariant(Shader& s, const std::string& key, const std::map<std::string, const char*>& types, ID3DBlob** blobOut) {
+    auto it = s.intVariants.find(key);
+    if (it == s.intVariants.end()) {
+        hh::CreateTimer _ct(&hh::g_createQ); ++hh::g_createVariants;
+        ComPtr<ID3DBlob> b; ComPtr<ID3D11VertexShader> v;
+        if (!hh::variantTake(s.name, key, b, v)) {
+        hh::noteCreate("var:" + s.name);
+        b = hh::variantLoad(s.name, key);
+        if (!b) {
+        std::string src = readText(g_analysis / "shaders_sm5" / (s.name + ".hlsl"));
+        for (auto& t : types) {
+            std::regex re("float4 (v\\d+) : " + t.first + ";");
+            src = std::regex_replace(src, re, std::string(t.second) + " $1 : " + t.first + ";");
+        }
+        b = compileSrc(src, "vs_5_0", s.name + "|" + key);
+        if (b) hh::variantSave(s.name, key, b.Get());
+        }
+        if (b) dev->CreateVertexShader(b->GetBufferPointer(), b->GetBufferSize(), nullptr, &v);
+        }
+        it = s.intVariants.emplace(key, std::make_pair(v, b)).first;
+    }
+    *blobOut = it->second.second.Get();
+    return it->second.first.Get();
+}
+
+// ------------------------------------------------------------------ formats
+enum Conv { CV_NONE, CV_L8, CV_A8L8, CV_L16, CV_RGB24, CV_X8B8G8R8, CV_A4R4G4B4, CV_X4R4G4B4, CV_X1R5G5B5, CV_A2R10G10B10, CV_V8U8, CV_G16R16 };
+struct FmtMap { DXGI_FORMAT res = DXGI_FORMAT_UNKNOWN, lin = DXGI_FORMAT_UNKNOWN, srgb = DXGI_FORMAT_UNKNOWN, dsv = DXGI_FORMAT_UNKNOWN; Conv conv = CV_NONE; uint32_t srcBpb = 0, dstBpb = 0, bw = 1; bool depth = false, null = false; };
+static FmtMap mapFormat(uint32_t f) {
+    FmtMap m;
+    auto set = [&](DXGI_FORMAT r, DXGI_FORMAT l, DXGI_FORMAT s, uint32_t sb, uint32_t db, Conv c = CV_NONE, uint32_t bw = 1) { m.res = r; m.lin = l; m.srgb = s; m.srcBpb = sb; m.dstBpb = db; m.conv = c; m.bw = bw; };
+    switch (f) {
+    case D3DFMT_A8R8G8B8: set(DXGI_FORMAT_B8G8R8A8_TYPELESS, DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_B8G8R8A8_UNORM_SRGB, 4, 4); break;
+    case D3DFMT_X8R8G8B8: set(DXGI_FORMAT_B8G8R8X8_TYPELESS, DXGI_FORMAT_B8G8R8X8_UNORM, DXGI_FORMAT_B8G8R8X8_UNORM_SRGB, 4, 4); break;
+    case D3DFMT_A8B8G8R8: set(DXGI_FORMAT_R8G8B8A8_TYPELESS, DXGI_FORMAT_R8G8B8A8_UNORM, DXGI_FORMAT_R8G8B8A8_UNORM_SRGB, 4, 4); break;
+    case D3DFMT_X8B8G8R8: set(DXGI_FORMAT_R8G8B8A8_TYPELESS, DXGI_FORMAT_R8G8B8A8_UNORM, DXGI_FORMAT_R8G8B8A8_UNORM_SRGB, 4, 4, CV_X8B8G8R8); break;
+    case D3DFMT_R8G8B8: set(DXGI_FORMAT_B8G8R8A8_TYPELESS, DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_B8G8R8A8_UNORM_SRGB, 3, 4, CV_RGB24); break;
+    case D3DFMT_R5G6B5: set(DXGI_FORMAT_B5G6R5_UNORM, DXGI_FORMAT_B5G6R5_UNORM, DXGI_FORMAT_UNKNOWN, 2, 2); break;
+    case D3DFMT_A1R5G5B5: set(DXGI_FORMAT_B5G5R5A1_UNORM, DXGI_FORMAT_B5G5R5A1_UNORM, DXGI_FORMAT_UNKNOWN, 2, 2); break;
+    case D3DFMT_X1R5G5B5: set(DXGI_FORMAT_B8G8R8A8_TYPELESS, DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_B8G8R8A8_UNORM_SRGB, 2, 4, CV_X1R5G5B5); break;
+    case D3DFMT_A4R4G4B4: set(DXGI_FORMAT_B8G8R8A8_TYPELESS, DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_B8G8R8A8_UNORM_SRGB, 2, 4, CV_A4R4G4B4); break;
+    case D3DFMT_X4R4G4B4: set(DXGI_FORMAT_B8G8R8A8_TYPELESS, DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_FORMAT_B8G8R8A8_UNORM_SRGB, 2, 4, CV_X4R4G4B4); break;
+    case D3DFMT_A2B10G10R10: set(DXGI_FORMAT_R10G10B10A2_UNORM, DXGI_FORMAT_R10G10B10A2_UNORM, DXGI_FORMAT_UNKNOWN, 4, 4); break;
+    case D3DFMT_A2R10G10B10: set(DXGI_FORMAT_R10G10B10A2_UNORM, DXGI_FORMAT_R10G10B10A2_UNORM, DXGI_FORMAT_UNKNOWN, 4, 4, CV_A2R10G10B10); break;
+    case D3DFMT_A8: set(DXGI_FORMAT_A8_UNORM, DXGI_FORMAT_A8_UNORM, DXGI_FORMAT_UNKNOWN, 1, 1); break;
+    case D3DFMT_L8: set(DXGI_FORMAT_R8G8B8A8_TYPELESS, DXGI_FORMAT_R8G8B8A8_UNORM, DXGI_FORMAT_R8G8B8A8_UNORM_SRGB, 1, 4, CV_L8); break;
+    case D3DFMT_A8L8: set(DXGI_FORMAT_R8G8B8A8_TYPELESS, DXGI_FORMAT_R8G8B8A8_UNORM, DXGI_FORMAT_R8G8B8A8_UNORM_SRGB, 2, 4, CV_A8L8); break;
+    case D3DFMT_L16: set(DXGI_FORMAT_R16G16B16A16_UNORM, DXGI_FORMAT_R16G16B16A16_UNORM, DXGI_FORMAT_UNKNOWN, 2, 8, CV_L16); break;
+    case D3DFMT_V8U8: set(DXGI_FORMAT_R8G8B8A8_SNORM, DXGI_FORMAT_R8G8B8A8_SNORM, DXGI_FORMAT_UNKNOWN, 2, 4, CV_V8U8); break;
+    case D3DFMT_Q8W8V8U8: set(DXGI_FORMAT_R8G8B8A8_SNORM, DXGI_FORMAT_R8G8B8A8_SNORM, DXGI_FORMAT_UNKNOWN, 4, 4); break;
+    case D3DFMT_G16R16: set(DXGI_FORMAT_R16G16B16A16_UNORM, DXGI_FORMAT_R16G16B16A16_UNORM, DXGI_FORMAT_UNKNOWN, 4, 8, CV_G16R16); break;
+    case D3DFMT_A16B16G16R16: set(DXGI_FORMAT_R16G16B16A16_UNORM, DXGI_FORMAT_R16G16B16A16_UNORM, DXGI_FORMAT_UNKNOWN, 8, 8); break;
+    case D3DFMT_R16F: set(DXGI_FORMAT_R16_FLOAT, DXGI_FORMAT_R16_FLOAT, DXGI_FORMAT_UNKNOWN, 2, 2); break;
+    case D3DFMT_G16R16F: set(DXGI_FORMAT_R16G16_FLOAT, DXGI_FORMAT_R16G16_FLOAT, DXGI_FORMAT_UNKNOWN, 4, 4); break;
+    case D3DFMT_A16B16G16R16F: set(DXGI_FORMAT_R16G16B16A16_FLOAT, DXGI_FORMAT_R16G16B16A16_FLOAT, DXGI_FORMAT_UNKNOWN, 8, 8); break;
+    case D3DFMT_R32F: set(DXGI_FORMAT_R32_FLOAT, DXGI_FORMAT_R32_FLOAT, DXGI_FORMAT_UNKNOWN, 4, 4); break;
+    case D3DFMT_G32R32F: set(DXGI_FORMAT_R32G32_FLOAT, DXGI_FORMAT_R32G32_FLOAT, DXGI_FORMAT_UNKNOWN, 8, 8); break;
+    case D3DFMT_A32B32G32R32F: set(DXGI_FORMAT_R32G32B32A32_FLOAT, DXGI_FORMAT_R32G32B32A32_FLOAT, DXGI_FORMAT_UNKNOWN, 16, 16); break;
+    case D3DFMT_DXT1: set(DXGI_FORMAT_BC1_TYPELESS, DXGI_FORMAT_BC1_UNORM, DXGI_FORMAT_BC1_UNORM_SRGB, 8, 8, CV_NONE, 4); break;
+    case D3DFMT_DXT2: case D3DFMT_DXT3: set(DXGI_FORMAT_BC2_TYPELESS, DXGI_FORMAT_BC2_UNORM, DXGI_FORMAT_BC2_UNORM_SRGB, 16, 16, CV_NONE, 4); break;
+    case D3DFMT_DXT4: case D3DFMT_DXT5: set(DXGI_FORMAT_BC3_TYPELESS, DXGI_FORMAT_BC3_UNORM, DXGI_FORMAT_BC3_UNORM_SRGB, 16, 16, CV_NONE, 4); break;
+    case MAKEFOURCC('A', 'T', 'I', '1'): set(DXGI_FORMAT_BC4_UNORM, DXGI_FORMAT_BC4_UNORM, DXGI_FORMAT_UNKNOWN, 8, 8, CV_NONE, 4); break;
+    case MAKEFOURCC('A', 'T', 'I', '2'): set(DXGI_FORMAT_BC5_UNORM, DXGI_FORMAT_BC5_UNORM, DXGI_FORMAT_UNKNOWN, 16, 16, CV_NONE, 4); break;
+    case D3DFMT_D16: case MAKEFOURCC('D', 'F', '1', '6'):
+        set(DXGI_FORMAT_R16_TYPELESS, DXGI_FORMAT_R16_UNORM, DXGI_FORMAT_UNKNOWN, 2, 2); m.dsv = DXGI_FORMAT_D16_UNORM; m.depth = true; break;
+    case D3DFMT_D24S8: case D3DFMT_D24X8: case D3DFMT_D24X4S4: case MAKEFOURCC('I', 'N', 'T', 'Z'): case MAKEFOURCC('D', 'F', '2', '4'):
+        set(DXGI_FORMAT_R24G8_TYPELESS, DXGI_FORMAT_R24_UNORM_X8_TYPELESS, DXGI_FORMAT_UNKNOWN, 4, 4); m.dsv = DXGI_FORMAT_D24_UNORM_S8_UINT; m.depth = true; break;
+    case D3DFMT_D32: case D3DFMT_D32F_LOCKABLE:
+        set(DXGI_FORMAT_R32_TYPELESS, DXGI_FORMAT_R32_FLOAT, DXGI_FORMAT_UNKNOWN, 4, 4); m.dsv = DXGI_FORMAT_D32_FLOAT; m.depth = true; break;
+    case MAKEFOURCC('N', 'U', 'L', 'L'): m.null = true; break;
+    default: break;
+    }
+    return m;
+}
+static void convertRow(Conv c, const uint8_t* s, uint8_t* d, uint32_t px) {
+    for (uint32_t i = 0; i < px; i++) {
+        switch (c) {
+        case CV_L8: d[4 * i] = d[4 * i + 1] = d[4 * i + 2] = s[i]; d[4 * i + 3] = 255; break;
+        case CV_A8L8: d[4 * i] = d[4 * i + 1] = d[4 * i + 2] = s[2 * i]; d[4 * i + 3] = s[2 * i + 1]; break;
+        case CV_L16: { uint16_t v; memcpy(&v, s + 2 * i, 2); uint16_t o[4] = {v, v, v, 65535}; memcpy(d + 8 * i, o, 8); } break;
+        case CV_RGB24: d[4 * i] = s[3 * i]; d[4 * i + 1] = s[3 * i + 1]; d[4 * i + 2] = s[3 * i + 2]; d[4 * i + 3] = 255; break;
+        case CV_X8B8G8R8: memcpy(d + 4 * i, s + 4 * i, 3); d[4 * i + 3] = 255; break;
+        case CV_A4R4G4B4: case CV_X4R4G4B4: { uint16_t v; memcpy(&v, s + 2 * i, 2);
+            d[4 * i] = (uint8_t)((v & 15) * 17); d[4 * i + 1] = (uint8_t)(((v >> 4) & 15) * 17); d[4 * i + 2] = (uint8_t)(((v >> 8) & 15) * 17);
+            d[4 * i + 3] = c == CV_A4R4G4B4 ? (uint8_t)((v >> 12) * 17) : 255; } break;
+        case CV_X1R5G5B5: { uint16_t v; memcpy(&v, s + 2 * i, 2);
+            d[4 * i] = (uint8_t)((v & 31) * 255 / 31); d[4 * i + 1] = (uint8_t)(((v >> 5) & 31) * 255 / 31); d[4 * i + 2] = (uint8_t)(((v >> 10) & 31) * 255 / 31); d[4 * i + 3] = 255; } break;
+        case CV_A2R10G10B10: { uint32_t v; memcpy(&v, s + 4 * i, 4); uint32_t r = (v >> 20) & 1023, g = (v >> 10) & 1023, b = v & 1023, a = v >> 30;
+            uint32_t o = r | (g << 10) | (b << 20) | (a << 30); memcpy(d + 4 * i, &o, 4); } break;
+        case CV_V8U8: d[4 * i] = s[2 * i]; d[4 * i + 1] = s[2 * i + 1]; d[4 * i + 2] = 127; d[4 * i + 3] = 127; break;
+        case CV_G16R16: { uint16_t o[4]; memcpy(o, s + 4 * i, 4); o[2] = o[3] = 65535; memcpy(d + 8 * i, o, 8); } break;
+        default: break;
+        }
+    }
+}
+
+static std::string texDesc(uint32_t id);
+// ------------------------------------------------------------------ resources
+struct Res {
+    uint32_t type = 0, w = 0, h = 0, d = 1, levels = 1, usage = 0, fmt = 0, pool = 0, w11 = 0, h11 = 0;
+    FmtMap fm; bool isBuf = false; uint32_t bytes = 0, ibFmt = 0, uploads = 0, copiesIn = 0;
+    std::vector<uint8_t> cpu;               // R6: CPU copy of a static buffer (null device), served by OP_READBACK
+    uint64_t upMask = 0;                    // levels that received an upload (diagnostic: sampled but never filled)
+    bool warnedNoUp = false;
+    uint32_t samples = 1;                   // MSAA surfaces (render targets / depth): no SRV, read through resolve()
+    ComPtr<ID3D11Texture2D> resolved; ComPtr<ID3D11ShaderResourceView> resolvedSrv;
+    bool rsvDirty = true;                   // written since the last resolve (draw / clear / fill / copy into it)
+    ComPtr<ID3D11Resource> tex; ComPtr<ID3D11Buffer> buf;
+    ComPtr<ID3D11ShaderResourceView> srv, srvSrgb;
+    ComPtr<ID3D11ShaderResourceView> hdSrv, hdSrvSrgb;   // texhd: BC7 replacement bound instead of srv/srvSrgb
+    uint64_t hdHash = 0; uint32_t hdNextRow = ~0u;       // texhd: running fnv1a64 over the mip 0 rows (uploads may come in pieces)
+    std::map<uint32_t, ComPtr<ID3D11RenderTargetView>> rtv, rtvSrgb;
+    std::map<uint32_t, ComPtr<ID3D11DepthStencilView>> dsv;
+    uint32_t sub(uint32_t face, uint32_t level) const { return level + face * levels; }
+};
+struct SurfRef { uint32_t res, face, level; };
+// by id: the ids count up from a small number (d3d9/ring.cpp new_id), a plain table instead of a hash map (9 % of the time in heavy battles)
+struct ResTable {
+    std::vector<std::unique_ptr<Res>> v;
+    std::unique_ptr<Res>& operator[](uint32_t id) { if (id >= v.size()) v.resize(std::max<size_t>(id + 1, v.size() * 2)); return v[id]; }
+    Res* get(uint32_t id) const { return id < v.size() ? v[id].get() : nullptr; }
+    void erase(uint32_t id) { if (id < v.size()) v[id].reset(); }
+};
+static ResTable g_res;
+static std::unordered_map<uint32_t, SurfRef> g_surf;
+static std::unordered_map<uint32_t, std::vector<D3DVERTEXELEMENT9>> g_decls;
+
+// guest64, [v] lean=1: less processor time per draw (14/12). 1 = no clock reads per record, sets that change nothing are dropped, object look-ups kept per slot, only the constants a shader reads are copied.
+// 2 = also no mirror for the r7s decoder (the x64 program sends none of its records; recordings of the 32-bit DLL need it). 0 = as before. Records go through fastRec() near routeRec.
+static uint32_t g_resGen = 1, g_rsGen = 1, g_texSlots; static bool g_vscPart, g_pscPart; static uint32_t g_vscLow = 256, g_pscLow = 256;
+static inline Res* res(uint32_t id) { return g_res.get(id); }
+struct ResSlot { uint32_t id = ~0u, gen = 0; Res* r = nullptr; };
+static inline Res* resC(uint32_t id, ResSlot& c) { if (c.id != id || c.gen != g_resGen) { c.r = res(id); c.id = id; c.gen = g_resGen; } return c.r; }
+static Res* surfRes(uint32_t sid, SurfRef* out = nullptr) {
+    auto it = g_surf.find(sid); if (it == g_surf.end()) return nullptr;
+    if (out) *out = it->second;
+    return res(it->second.res);
+}
+
+// MSAA: the game asks D3D9 for 8 samples on its back buffer, auto depth and the HDR scene surface. Count actually used:
+// min(asked, [r4] msaa via the header), lowered until D3D11 supports it for the format.
+static uint32_t g_msaaMax = 8;
+static uint32_t msaaCount(uint32_t d3d9Type, DXGI_FORMAT f) {
+    uint32_t n = d3d9Type == 1 ? 4 : d3d9Type;               // D3DMULTISAMPLE_NONMASKABLE -> 4
+    n = std::min(n, g_msaaMax);
+    while (n > 1) { UINT q = 0; if (SUCCEEDED(dev->CheckMultisampleQualityLevels(f, n, &q)) && q) break; n /= 2; }
+    return std::max(1u, n);
+}
+// New render targets and depth buffers are cleared to 0: D3D11 leaves their memory undefined (old GPU data), DXVK and
+// the D3D9 drivers give zeros. The game samples parts of some targets it never drew (07/12: colour specks on ship decks).
+static void clearNew(Res* r) {
+    if (!r->tex || r->type == RT_VOLUME) return;
+    D3D11_TEXTURE2D_DESC d; ((ID3D11Texture2D*)r->tex.Get())->GetDesc(&d);
+    const float zero[4] = {};
+    for (UINT mip = 0; mip < d.MipLevels; mip++) {
+        if (d.BindFlags & D3D11_BIND_RENDER_TARGET) {
+            D3D11_RENDER_TARGET_VIEW_DESC v{}; v.Format = r->fm.lin;
+            if (d.SampleDesc.Count > 1) v.ViewDimension = D3D11_RTV_DIMENSION_TEXTURE2DMSARRAY, v.Texture2DMSArray.ArraySize = d.ArraySize;
+            else { v.ViewDimension = D3D11_RTV_DIMENSION_TEXTURE2DARRAY; v.Texture2DArray.MipSlice = mip; v.Texture2DArray.ArraySize = d.ArraySize; }
+            ComPtr<ID3D11RenderTargetView> x; if (SUCCEEDED(dev->CreateRenderTargetView(r->tex.Get(), &v, &x))) ctx->ClearRenderTargetView(x.Get(), zero);
+        }
+        if (d.BindFlags & D3D11_BIND_DEPTH_STENCIL) {
+            D3D11_DEPTH_STENCIL_VIEW_DESC v{}; v.Format = r->fm.dsv;
+            if (d.SampleDesc.Count > 1) v.ViewDimension = D3D11_DSV_DIMENSION_TEXTURE2DMSARRAY, v.Texture2DMSArray.ArraySize = d.ArraySize;
+            else { v.ViewDimension = D3D11_DSV_DIMENSION_TEXTURE2DARRAY; v.Texture2DArray.MipSlice = mip; v.Texture2DArray.ArraySize = d.ArraySize; }
+            ComPtr<ID3D11DepthStencilView> x; if (SUCCEEDED(dev->CreateDepthStencilView(r->tex.Get(), &v, &x))) ctx->ClearDepthStencilView(x.Get(), D3D11_CLEAR_DEPTH | D3D11_CLEAR_STENCIL, 0.0f, 0);
+        }
+        if (d.SampleDesc.Count > 1) break;
+    }
+}
+static bool createTexture(uint32_t id, const TexRec& t) {
+    g_resGen++;
+    auto r = std::make_unique<Res>();
+    r->type = t.type; r->w = t.width; r->h = t.height; r->d = std::max(1u, t.depth); r->levels = std::max(1u, t.levels); r->usage = t.usage; r->fmt = t.format; r->pool = t.pool;
+    r->fm = mapFormat(t.format);
+    if (r->fm.null) { g_res[id] = std::move(r); return true; }
+    if (r->fm.res == DXGI_FORMAT_UNKNOWN) { WARN_ONCE("fmt" + std::to_string(t.format), "texture format %u (0x%08X) not supported - not mirrored", t.format, t.format); g_res[id] = std::move(r); return false; }
+    const bool rtUse = (t.usage & D3DUSAGE_RENDERTARGET) || t.type == RT_SURF_RT, dsUse = (t.usage & D3DUSAGE_DEPTHSTENCIL) || t.type == RT_SURF_DS || r->fm.depth;
+    UINT bind = D3D11_BIND_SHADER_RESOURCE;
+    if (rtUse && !r->fm.depth) { UINT sup = 0; dev->CheckFormatSupport(r->fm.lin, &sup); if (sup & D3D11_FORMAT_SUPPORT_RENDER_TARGET) bind |= D3D11_BIND_RENDER_TARGET; else WARN_ONCE("rtfmt" + std::to_string(t.format), "format %u cannot be a D3D11 render target", t.format); }
+    if (dsUse && r->fm.depth) bind |= D3D11_BIND_DEPTH_STENCIL;
+    const bool autogen = (t.usage & D3DUSAGE_AUTOGENMIPMAP) && (bind & D3D11_BIND_RENDER_TARGET);
+    r->w11 = t.width; r->h11 = t.height;
+    if (r->fm.bw == 4) { r->w11 = (r->w11 + 3) & ~3u; r->h11 = (r->h11 + 3) & ~3u; }
+    else if ((rtUse || dsUse) && t.type != RT_CUBE && t.type != RT_VOLUME && r->levels == 1 && scaleDims(t.width, t.height, r->w11, r->h11))
+        WARN_ONCE("rscale" + std::to_string(t.width) + "x" + std::to_string(t.height), "V7: render target %ux%u rendered at %ux%u", t.width, t.height, r->w11, r->h11);
+    HRESULT hr;
+    if ((t.type == RT_SURF_RT || t.type == RT_SURF_DS) && t.samples > 1 && (bind & (D3D11_BIND_RENDER_TARGET | D3D11_BIND_DEPTH_STENCIL)))
+        r->samples = msaaCount(t.samples, r->fm.depth ? r->fm.dsv : r->fm.lin);
+    if (r->samples > 1) {   // multisampled surface: render target / depth only, never sampled by the game (D3D9 rule)
+        D3D11_TEXTURE2D_DESC d{}; d.Width = r->w11; d.Height = r->h11; d.MipLevels = 1; d.ArraySize = 1; d.Format = r->fm.res;
+        d.SampleDesc.Count = r->samples; d.Usage = D3D11_USAGE_DEFAULT; d.BindFlags = bind & (D3D11_BIND_RENDER_TARGET | D3D11_BIND_DEPTH_STENCIL);
+        ComPtr<ID3D11Texture2D> x; hr = dev->CreateTexture2D(&d, nullptr, &x); r->tex = x;
+        if (FAILED(hr)) { Log("CreateTexture MSAA x%u %ux%u fmt %u failed 0x%08X", r->samples, t.width, t.height, t.format, (unsigned)hr); g_res[id] = std::move(r); return false; }
+        WARN_ONCE("msaa" + std::to_string(t.format), "MSAA x%u for %s surfaces of format %u (%ux%u, game asked %u)", r->samples, r->fm.depth ? "depth" : "render target", t.format, t.width, t.height, t.samples);
+        clearNew(r.get());
+        g_res[id] = std::move(r);
+        g_surf[id] = {id, 0, 0};
+        return true;
+    }
+    if (t.type == RT_VOLUME) {
+        D3D11_TEXTURE3D_DESC d{r->w11, r->h11, r->d, r->levels, r->fm.res, D3D11_USAGE_DEFAULT, D3D11_BIND_SHADER_RESOURCE, 0, 0};
+        ComPtr<ID3D11Texture3D> x; hr = dev->CreateTexture3D(&d, nullptr, &x); r->tex = x;
+    } else {
+        D3D11_TEXTURE2D_DESC d{}; d.Width = r->w11; d.Height = r->h11; d.MipLevels = autogen ? 0 : r->levels; d.ArraySize = t.type == RT_CUBE ? 6 : 1;
+        d.Format = r->fm.res; d.SampleDesc.Count = 1; d.Usage = D3D11_USAGE_DEFAULT; d.BindFlags = bind;
+        d.MiscFlags = (t.type == RT_CUBE ? D3D11_RESOURCE_MISC_TEXTURECUBE : 0) | (autogen ? D3D11_RESOURCE_MISC_GENERATE_MIPS : 0);
+        ComPtr<ID3D11Texture2D> x; hr = dev->CreateTexture2D(&d, nullptr, &x); r->tex = x;
+        if (SUCCEEDED(hr) && autogen) { x->GetDesc(&d); r->levels = d.MipLevels; }
+    }
+    if (FAILED(hr)) { Log("CreateTexture %ux%u fmt %u type %u failed 0x%08X", t.width, t.height, t.format, t.type, (unsigned)hr); g_res[id] = std::move(r); return false; }
+    auto mkSrv = [&](DXGI_FORMAT f, ComPtr<ID3D11ShaderResourceView>& out) {
+        if (f == DXGI_FORMAT_UNKNOWN) return;
+        D3D11_SHADER_RESOURCE_VIEW_DESC v{}; v.Format = f;
+        if (t.type == RT_VOLUME) { v.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE3D; v.Texture3D.MipLevels = (UINT)-1; }
+        else if (t.type == RT_CUBE) { v.ViewDimension = D3D11_SRV_DIMENSION_TEXTURECUBE; v.TextureCube.MipLevels = (UINT)-1; }
+        else { v.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2D; v.Texture2D.MipLevels = (UINT)-1; }
+        dev->CreateShaderResourceView(r->tex.Get(), &v, &out);
+    };
+    mkSrv(r->fm.lin, r->srv);
+    if (r->fm.srgb != DXGI_FORMAT_UNKNOWN) mkSrv(r->fm.srgb, r->srvSrgb);
+    if (bind & (D3D11_BIND_RENDER_TARGET | D3D11_BIND_DEPTH_STENCIL)) clearNew(r.get());
+    g_res[id] = std::move(r);
+    if (t.type >= RT_SURF_RT) g_surf[id] = {id, 0, 0};
+    return true;
+}
+static ID3D11RenderTargetView* rtvOf(uint32_t sid, bool srgb, Res** rOut = nullptr, uint32_t* lvOut = nullptr) {
+    SurfRef s; Res* r = surfRes(sid, &s);
+    if (rOut) *rOut = r;
+    if (lvOut) *lvOut = s.level;
+    if (!r || !r->tex || r->fm.depth || r->fm.null) return nullptr;
+    if (srgb && r->fm.srgb == DXGI_FORMAT_UNKNOWN) srgb = false;
+    auto& m = srgb ? r->rtvSrgb : r->rtv; uint32_t k = (s.face << 16) | s.level;
+    auto it = m.find(k); if (it != m.end()) return it->second.Get();
+    D3D11_RENDER_TARGET_VIEW_DESC v{}; v.Format = srgb ? r->fm.srgb : r->fm.lin;
+    if (r->samples > 1) v.ViewDimension = D3D11_RTV_DIMENSION_TEXTURE2DMS;
+    else if (r->type == RT_CUBE) { v.ViewDimension = D3D11_RTV_DIMENSION_TEXTURE2DARRAY; v.Texture2DArray.MipSlice = s.level; v.Texture2DArray.FirstArraySlice = s.face; v.Texture2DArray.ArraySize = 1; }
+    else { v.ViewDimension = D3D11_RTV_DIMENSION_TEXTURE2D; v.Texture2D.MipSlice = s.level; }
+    ComPtr<ID3D11RenderTargetView> x; if (FAILED(dev->CreateRenderTargetView(r->tex.Get(), &v, &x))) { WARN_ONCE("rtv" + std::to_string(r->fmt), "cannot create RTV for format %u", r->fmt); }
+    m[k] = x; return x.Get();
+}
+static ID3D11DepthStencilView* dsvOf(uint32_t sid, Res** rOut = nullptr) {
+    SurfRef s; Res* r = surfRes(sid, &s);
+    if (rOut) *rOut = r;
+    if (!r || !r->tex || !r->fm.depth) return nullptr;
+    uint32_t k = (s.face << 16) | s.level; auto it = r->dsv.find(k); if (it != r->dsv.end()) return it->second.Get();
+    D3D11_DEPTH_STENCIL_VIEW_DESC v{}; v.Format = r->fm.dsv;
+    if (r->samples > 1) v.ViewDimension = D3D11_DSV_DIMENSION_TEXTURE2DMS;
+    else if (r->type == RT_CUBE) { v.ViewDimension = D3D11_DSV_DIMENSION_TEXTURE2DARRAY; v.Texture2DArray.MipSlice = s.level; v.Texture2DArray.FirstArraySlice = s.face; v.Texture2DArray.ArraySize = 1; }
+    else { v.ViewDimension = D3D11_DSV_DIMENSION_TEXTURE2D; v.Texture2D.MipSlice = s.level; }
+    ComPtr<ID3D11DepthStencilView> x; dev->CreateDepthStencilView(r->tex.Get(), &v, &x);
+    r->dsv[k] = x; return x.Get();
+}
+// Single-sample copy of a resource for reading (StretchRect source, present, PNGs, probes). MSAA colour surfaces are
+// resolved into a cached texture; other resources are returned as they are. Returns false for MSAA depth (no resolve).
+static bool resolve(Res* r, ID3D11Resource** tex, ID3D11ShaderResourceView** srv) {
+    if (r->samples <= 1) { *tex = r->tex.Get(); *srv = r->srv.Get(); return true; }
+    if (r->fm.depth) return false;
+    if (!r->resolved) {
+        D3D11_TEXTURE2D_DESC d{}; d.Width = r->w11; d.Height = r->h11; d.MipLevels = 1; d.ArraySize = 1; d.Format = r->fm.res; d.SampleDesc.Count = 1;
+        d.Usage = D3D11_USAGE_DEFAULT; d.BindFlags = D3D11_BIND_SHADER_RESOURCE;
+        if (FAILED(dev->CreateTexture2D(&d, nullptr, &r->resolved))) return false;
+        D3D11_SHADER_RESOURCE_VIEW_DESC v{}; v.Format = r->fm.lin; v.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2D; v.Texture2D.MipLevels = 1;
+        dev->CreateShaderResourceView(r->resolved.Get(), &v, &r->resolvedSrv);
+        r->rsvDirty = true;
+    }
+    // resolve cache (luong V clear/copy, 07/12): the game StretchRects its x8 FP16 scene 4 times a frame, but draws into it
+    // in between, so each resolve is needed (3015 resolves, 11 cache hits on the baseline trace). Off; --v resolve_cache=1.
+    if (r->rsvDirty || !g_resolveCache) { ctx->ResolveSubresource(r->resolved.Get(), 0, r->tex.Get(), 0, r->fm.lin); r->rsvDirty = false; g_resolves++; }
+    else g_resolvesSaved++;
+    *tex = r->resolved.Get(); *srv = r->resolvedSrv.Get();
+    return true;
+}
+static void mipDims(const Res& r, uint32_t lv, uint32_t& w9, uint32_t& h9, uint32_t& w11, uint32_t& h11) {
+    w9 = std::max(1u, r.w >> lv); h9 = std::max(1u, r.h >> lv); w11 = std::max(1u, r.w11 >> lv); h11 = std::max(1u, r.h11 >> lv);
+}
+// ---- texhd (09/12): BC7 replacements of DXT1 textures. MOD\analysis\textures_hd (claude2 tex_hd_src): manifest.tsv lists
+// fnv1a64 of the D3D9 mip 0 bytes (rows of 4x4 blocks packed, no header) and a DX10 BC7 .dds (full mips, may be larger).
+// The host hashes the mip 0 rows as the game uploads them; on a match it binds the BC7 texture in place of the game's.
+// Dir: <game>\_ultra_tools\texhd (game) or MOD\analysis\textures_hd (replay / not installed). [v] texhd=1. CHUA THU in game.
+namespace thd {
+static fs::path g_dir; static bool g_loaded; static std::unordered_map<uint64_t, std::string> g_map;
+struct Hd { ComPtr<ID3D11ShaderResourceView> lin, srgb; bool failed = false; };
+static std::unordered_map<uint64_t, Hd> g_cache;
+static uint64_t g_hashed, g_hits, g_partial; static bool g_changed; static uint32_t g_loadedN; static uint64_t g_bytes;
+static void load() {
+    g_loaded = true;
+    std::vector<fs::path> dirs; if (!g_dir.empty()) dirs.push_back(g_dir); dirs.push_back(g_analysis / "textures_hd");
+    for (auto& d : dirs) {
+        FILE* f = _wfopen((d / "manifest.tsv").c_str(), L"rb"); if (!f) continue;
+        char line[2048]; int col_fnv = -1, col_file = -1;
+        while (fgets(line, sizeof line, f)) {
+            if (line[0] == '#') continue;
+            std::vector<std::string> c; std::string cur;
+            for (char* p = line; *p && *p != '\r' && *p != '\n'; p++) { if (*p == '\t') { c.push_back(cur); cur.clear(); } else cur += *p; }
+            c.push_back(cur);
+            if (col_fnv < 0) { for (int i = 0; i < (int)c.size(); i++) { if (c[i] == "fnv1a64_mip0") col_fnv = i; if (c[i] == "file_bc7") col_file = i; } continue; }
+            if (col_fnv >= (int)c.size() || col_file >= (int)c.size()) continue;
+            g_map[_strtoui64(c[col_fnv].c_str(), nullptr, 16)] = (d / c[col_file]).string();
+        }
+        fclose(f); g_dir = d;
+        Log("texhd: %zu BC7 replacements listed in %s", g_map.size(), (d / "manifest.tsv").string().c_str());
+        return;
+    }
+    Log("texhd: no manifest.tsv found (dirs: %s, %s): nothing replaced", g_dir.string().c_str(), (g_analysis / "textures_hd").string().c_str());
+}
+// DX10 .dds with BC7 (98 / 99) or BC7_TYPELESS (97), 2D, full or partial mip chain
+static bool loadDds(const std::string& path, Hd& out) {
+    FILE* f = fopen(path.c_str(), "rb"); if (!f) { Log("texhd: cannot open %s", path.c_str()); return false; }
+    std::vector<uint8_t> b; fseek(f, 0, SEEK_END); b.resize((size_t)ftell(f)); fseek(f, 0, SEEK_SET);
+    const size_t got = fread(b.data(), 1, b.size(), f); fclose(f);
+    auto u32 = [&](size_t o) { uint32_t x; memcpy(&x, &b[o], 4); return x; };
+    if (got != b.size() || b.size() < 148 || u32(0) != 0x20534444 || u32(84) != 0x30315844) { Log("texhd: %s is not a DX10 .dds", path.c_str()); return false; }
+    const uint32_t h = u32(12), w = u32(16), fmt = u32(128); uint32_t mips = std::max(1u, u32(28));
+    if (fmt < 97 || fmt > 99 || !w || !h) { Log("texhd: %s has DXGI format %u (%ux%u), expected BC7", path.c_str(), fmt, w, h); return false; }
+    std::vector<D3D11_SUBRESOURCE_DATA> sd; size_t off = 148;
+    for (uint32_t m = 0; m < mips; m++) {
+        const uint32_t mw = std::max(1u, w >> m), mh = std::max(1u, h >> m), row = ((mw + 3) / 4) * 16, rows = (mh + 3) / 4;
+        if (off + (size_t)row * rows > b.size()) { mips = m; break; }
+        sd.push_back({&b[off], row, row * rows}); off += (size_t)row * rows;
+    }
+    if (!mips) return false;
+    D3D11_TEXTURE2D_DESC d{}; d.Width = w; d.Height = h; d.MipLevels = mips; d.ArraySize = 1; d.Format = DXGI_FORMAT_BC7_TYPELESS;
+    d.SampleDesc.Count = 1; d.Usage = D3D11_USAGE_IMMUTABLE; d.BindFlags = D3D11_BIND_SHADER_RESOURCE;
+    ComPtr<ID3D11Texture2D> t; HRESULT hr = dev->CreateTexture2D(&d, sd.data(), &t);
+    if (FAILED(hr)) { Log("texhd: CreateTexture2D %ux%u BC7 %u mips failed 0x%08X (%s)", w, h, mips, (unsigned)hr, path.c_str()); return false; }
+    D3D11_SHADER_RESOURCE_VIEW_DESC v{}; v.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2D; v.Texture2D.MipLevels = (UINT)-1;
+    v.Format = DXGI_FORMAT_BC7_UNORM; dev->CreateShaderResourceView(t.Get(), &v, &out.lin);
+    v.Format = DXGI_FORMAT_BC7_UNORM_SRGB; dev->CreateShaderResourceView(t.Get(), &v, &out.srgb);
+    g_loadedN++; g_bytes += off - 148;
+    Log("texhd: loaded %s (%ux%u, %u mips, %.1f MB)", path.c_str(), w, h, mips, (off - 148) / 1048576.0);
+    return out.lin && out.srgb;
+}
+// every upload of a texture: hash the DXT1 mip 0 rows in order; when the last row arrives, look the hash up
+static void onUpload(Res* r, const UploadTexRec& u, const uint8_t* data) {
+    if (u.level != 0 || u.face != 0 || r->type != RT_TEX2D || r->fmt != (uint32_t)D3DFMT_DXT1 || r->w < 64 || r->h < 64) return;
+    const uint32_t bw = (r->w + 3) / 4, bh = (r->h + 3) / 4;
+    if (u.left != 0 || u.right != r->w || u.top != 0 || u.rowBytes != bw * 8) { r->hdNextRow = ~0u; r->hdSrv.Reset(); r->hdSrvSrgb.Reset(); g_partial++; return; }
+    if (u.firstRow == 0) { r->hdHash = 1469598103934665603ull; r->hdNextRow = 0; r->hdSrv.Reset(); r->hdSrvSrgb.Reset(); }
+    if (u.firstRow != r->hdNextRow) { r->hdNextRow = ~0u; g_partial++; return; }
+    const uint8_t* p = data; for (size_t i = 0, n = (size_t)u.rowBytes * u.rowCount; i < n; i++) { r->hdHash ^= p[i]; r->hdHash *= 1099511628211ull; }
+    r->hdNextRow += u.rowCount;
+    if (r->hdNextRow < bh) return;
+    r->hdNextRow = ~0u; g_hashed++;
+    if (!g_loaded) load();
+    auto it = g_map.find(r->hdHash); if (it == g_map.end()) return;
+    Hd& hd = g_cache[r->hdHash];
+    if (!hd.lin && !hd.failed && !loadDds(it->second, hd)) hd.failed = true;
+    if (hd.failed) return;
+    r->hdSrv = hd.lin; r->hdSrvSrgb = hd.srgb; g_hits++; g_changed = true;
+    if (g_hits <= 64) Log("texhd: texture %u (%ux%u DXT1) -> %s", u.res, r->w, r->h, it->second.c_str());
+}
+static void report() { if (g_v.texhd) Log("texhd: %llu DXT1 mip-0 uploads hashed, %llu replaced (%u BC7 files, %.1f MB), %llu partial/out-of-order uploads not hashed",
+    g_hashed, g_hits, g_loadedN, g_bytes / 1048576.0, g_partial); }
+}   // namespace thd
+static void uploadTex(const UploadTexRec& u, const uint8_t* data) {
+    Res* r = res(u.res);
+    if (!r || !r->tex || u.level >= r->levels) return;
+    if (g_v.texhd) thd::onUpload(r, u, data);
+    r->uploads++;
+    if (u.level < 64) r->upMask |= 1ull << u.level;
+    if (r->warnedNoUp && r->uploads == 1) Log("texture %u: first upload arrived after it was sampled", u.res);
+    const FmtMap& f = r->fm;
+    uint32_t w9, h9, w11, h11; mipDims(*r, u.level, w9, h9, w11, h11);
+    const uint32_t y0 = u.top + u.firstRow * f.bw, y1 = std::min(u.bottom, u.top + (u.firstRow + u.rowCount) * f.bw);
+    D3D11_BOX b{u.left, y0, u.slice, u.right == w9 ? w11 : u.right, y1 == h9 ? h11 : y1, u.slice + 1};
+    b.right = std::min(b.right, w11); b.bottom = std::min(b.bottom, h11);
+    if (b.right <= b.left || b.bottom <= b.top) return;
+    // BC: the box must cover whole 4x4 blocks even when the mip is smaller (2x2, 1x1). A box of the mip size is
+    // silently ignored by D3D11 (tested 07/12) -> those mips stayed uninitialized -> colour noise on minified
+    // textures (the 4x4 Camo texture of ship0T3).
+    if (f.bw == 4) { b.right = (b.right + 3) & ~3u; b.bottom = (b.bottom + 3) & ~3u; }
+    const uint32_t sub = r->type == RT_VOLUME ? u.level : D3D11CalcSubresource(u.level, u.face, r->levels);
+    if (f.conv == CV_NONE) { ctx->UpdateSubresource(r->tex.Get(), sub, &b, data, u.rowBytes, u.rowBytes * u.rowCount); return; }
+    const uint32_t px = u.rowBytes / f.srcBpb, dstRow = px * f.dstBpb;
+    std::vector<uint8_t> tmp((size_t)dstRow * u.rowCount);
+    for (uint32_t i = 0; i < u.rowCount; i++) convertRow(f.conv, data + (size_t)i * u.rowBytes, &tmp[(size_t)i * dstRow], px);
+    ctx->UpdateSubresource(r->tex.Get(), sub, &b, tmp.data(), dstRow, dstRow * u.rowCount);
+}
+
+// ------------------------------------------------------------------ device state (D3D9 semantics)
+static uint32_t RS[256];
+static uint32_t SS[20][16];                 // [0..15] PS samplers, [16..19] VS samplers (D3DVERTEXTEXTURESAMPLER0..3)
+static uint32_t TEX[20];
+static float VSC[256][4], PSC[256][4];
+static float CLIPPLANE[6][4];               // D3D9 SetClipPlane (clip space when shaders are used)
+static bool vscDirty = true, pscDirty = true;
+static uint32_t g_vscTop = 16, g_pscTop = 16;   // registers ever set, rounded up to 16 (only that much is copied per draw)
+static bool g_texDirty = true;                  // SetTexture / SetSamplerState / object changes since the last draw
+static uint32_t curVS, curPS, curDecl, curFVF, curIB;
+static struct { uint32_t id, off, stride; } STREAM[16];
+static uint32_t FREQ[16];
+static uint32_t RT[4], DS;
+static D3D11_VIEWPORT VP; static D3D11_RECT SCISSOR;
+static uint32_t g_bbW = 1280, g_bbH = 720;
+
+static uint32_t g_rsSet[8], g_ssSet[20];    // states the game has set since the last Reset (trace snapshots write only these)
+static void resetState(bool autoDepth) {
+    g_rsGen++; vscDirty = pscDirty = g_texDirty = true;
+    memset(g_rsSet, 0, sizeof g_rsSet); memset(g_ssSet, 0, sizeof g_ssSet);
+    memset(RS, 0, sizeof RS); memset(CLIPPLANE, 0, sizeof CLIPPLANE);
+    RS[D3DRS_ZENABLE] = autoDepth; RS[D3DRS_FILLMODE] = D3DFILL_SOLID; RS[D3DRS_ZWRITEENABLE] = 1; RS[D3DRS_SRCBLEND] = D3DBLEND_ONE; RS[D3DRS_DESTBLEND] = D3DBLEND_ZERO;
+    RS[D3DRS_CULLMODE] = D3DCULL_CCW; RS[D3DRS_ZFUNC] = D3DCMP_LESSEQUAL; RS[D3DRS_ALPHAFUNC] = D3DCMP_ALWAYS; RS[D3DRS_STENCILFAIL] = RS[D3DRS_STENCILZFAIL] = RS[D3DRS_STENCILPASS] = D3DSTENCILOP_KEEP;
+    RS[D3DRS_STENCILFUNC] = D3DCMP_ALWAYS; RS[D3DRS_STENCILMASK] = RS[D3DRS_STENCILWRITEMASK] = 0xFFFFFFFF; RS[D3DRS_COLORWRITEENABLE] = RS[D3DRS_COLORWRITEENABLE1] = RS[D3DRS_COLORWRITEENABLE2] = RS[D3DRS_COLORWRITEENABLE3] = 0xF;
+    RS[D3DRS_BLENDOP] = RS[D3DRS_BLENDOPALPHA] = D3DBLENDOP_ADD; RS[D3DRS_SRCBLENDALPHA] = D3DBLEND_ONE; RS[D3DRS_DESTBLENDALPHA] = D3DBLEND_ZERO; RS[D3DRS_BLENDFACTOR] = 0xFFFFFFFF;
+    RS[D3DRS_CCW_STENCILFAIL] = RS[D3DRS_CCW_STENCILZFAIL] = RS[D3DRS_CCW_STENCILPASS] = D3DSTENCILOP_KEEP; RS[D3DRS_CCW_STENCILFUNC] = D3DCMP_ALWAYS;
+    for (auto& s : SS) { memset(s, 0, sizeof s); s[D3DSAMP_ADDRESSU] = s[D3DSAMP_ADDRESSV] = s[D3DSAMP_ADDRESSW] = D3DTADDRESS_WRAP; s[D3DSAMP_MAGFILTER] = s[D3DSAMP_MINFILTER] = D3DTEXF_POINT; s[D3DSAMP_MAXANISOTROPY] = 1; }
+    memset(TEX, 0, sizeof TEX); memset(STREAM, 0, sizeof STREAM); for (auto& f : FREQ) f = 1;
+    curVS = curPS = curDecl = curFVF = curIB = 0;
+    RT[0] = kIdBackBuffer; RT[1] = RT[2] = RT[3] = 0; DS = autoDepth ? kIdAutoDepth : 0;
+    VP = {0, 0, (float)g_bbW, (float)g_bbH, 0, 1}; SCISSOR = {0, 0, (LONG)g_bbW, (LONG)g_bbH};
+}
+
+// ------------------------------------------------------------------ fixed GPU objects
+static ComPtr<ID3D11Buffer> cbVS, cbPS, cbFixVS, cbFixPS, zeroVB, upVB, upIB, cbBlit;
+static uint32_t upVBPos, upIBPos;
+static const uint32_t kUpBytes = 8u << 20;
+static ComPtr<ID3D11VertexShader> blitVS; static ComPtr<ID3D11PixelShader> blitPS, fillPS;
+static ComPtr<ID3D11SamplerState> sampPoint, sampLinear;
+static ComPtr<ID3D11RasterizerState> rsBlit; static ComPtr<ID3D11DepthStencilState> dsOff; static ComPtr<ID3D11BlendState> bsOff;
+static const char* kBlit = R"(
+cbuffer cb : register(b0) { float4 uvRect; float4 color; float4 z; };
+Texture2D T : register(t0); SamplerState S : register(s0);
+struct V { float4 p : SV_Position; float2 uv : TEXCOORD0; };
+V vs(uint id : SV_VertexID) { V o; float2 t = float2((id << 1) & 2, id & 2); o.p = float4(t * float2(2, -2) + float2(-1, 1), z.x, 1); o.uv = uvRect.xy + t * uvRect.zw; return o; }
+float4 ps(V i) : SV_Target { return T.Sample(S, i.uv); }
+float4 fill(V i) : SV_Target { return color; }
+)";
+// V4 post AA (own FXAA-style pass, 08/12): runs on the tonemapped LDR target right after the game's hdrfinalpass draw, so the
+// HUD drawn later stays sharp. Luma edge test -> edge orientation -> walk along the edge to both ends -> blend across it, plus a
+// sub-pixel term for single-pixel detail. cb: color.xy = 1 / target size.
+static const char* kFxaa = R"(
+cbuffer cb : register(b0) { float4 uvRect; float4 rcpf; float4 z; };
+Texture2D T : register(t0); SamplerState S : register(s0);
+struct V { float4 p : SV_Position; float2 uv : TEXCOORD0; };
+float L(float3 c) { return dot(c, float3(0.299, 0.587, 0.114)); }
+float Lt(float2 uv) { return L(T.SampleLevel(S, uv, 0).rgb); }
+float4 fxaa(V i) : SV_Target {
+    float2 uv = i.uv, px = rcpf.xy;
+    float4 cM = T.SampleLevel(S, uv, 0); float lM = L(cM.rgb);
+    float lN = Lt(uv + float2(0, -px.y)), lS = Lt(uv + float2(0, px.y)), lW = Lt(uv + float2(-px.x, 0)), lE = Lt(uv + float2(px.x, 0));
+    float lMin = min(lM, min(min(lN, lS), min(lW, lE))), lMax = max(lM, max(max(lN, lS), max(lW, lE))), range = lMax - lMin;
+    if (range < max(0.0625, lMax * 0.166)) return cM;   // edge thresholds: higher = fewer pixels touched (less texture blur)
+    float lNW = Lt(uv - px), lSE = Lt(uv + px), lNE = Lt(uv + float2(px.x, -px.y)), lSW = Lt(uv + float2(-px.x, px.y));
+    float sub = saturate(abs((2 * (lN + lS + lW + lE) + lNW + lNE + lSW + lSE) / 12 - lM) / range);
+    sub = smoothstep(0, 1, sub); sub = sub * sub * 0.5;   // sub-pixel amount 0.5 (0.75 softened texture detail too much)
+    float eH = abs(lNW + lSW - 2 * lW) + 2 * abs(lN + lS - 2 * lM) + abs(lNE + lSE - 2 * lE);
+    float eV = abs(lNW + lNE - 2 * lN) + 2 * abs(lW + lE - 2 * lM) + abs(lSW + lSE - 2 * lS);
+    bool hz = eH >= eV;
+    float l1 = hz ? lN : lW, l2 = hz ? lS : lE, g1 = l1 - lM, g2 = l2 - lM;
+    bool first = abs(g1) >= abs(g2);
+    float gs = 0.25 * max(abs(g1), abs(g2)), stepLen = hz ? px.y : px.x, lLoc;
+    if (first) { stepLen = -stepLen; lLoc = 0.5 * (l1 + lM); } else lLoc = 0.5 * (l2 + lM);
+    float2 cur = uv; if (hz) cur.y += 0.5 * stepLen; else cur.x += 0.5 * stepLen;
+    float2 off = hz ? float2(px.x, 0) : float2(0, px.y);
+    float2 u1 = cur - off, u2 = cur + off;
+    float e1 = Lt(u1) - lLoc, e2 = Lt(u2) - lLoc; bool r1 = abs(e1) >= gs, r2 = abs(e2) >= gs;
+    static const float Q[10] = {1, 1, 1, 1, 1.5, 2, 2, 2, 4, 8};
+    [unroll] for (int k = 0; k < 10; k++) {
+        if (r1 && r2) break;
+        if (!r1) { u1 -= off * Q[k]; e1 = Lt(u1) - lLoc; r1 = abs(e1) >= gs; }
+        if (!r2) { u2 += off * Q[k]; e2 = Lt(u2) - lLoc; r2 = abs(e2) >= gs; }
+    }
+    float d1 = hz ? uv.x - u1.x : uv.y - u1.y, d2 = hz ? u2.x - uv.x : u2.y - uv.y;
+    bool near1 = d1 < d2; float dmin = min(d1, d2), len = d1 + d2;
+    bool good = ((near1 ? e1 : e2) < 0) != (lM < lLoc);
+    float f = max(good ? 0.5 - dmin / len : 0, sub);
+    float2 fuv = uv; if (hz) fuv.y += f * stepLen; else fuv.x += f * stepLen;
+    return float4(T.SampleLevel(S, fuv, 0).rgb, cM.a);
+}
+)";
+static ComPtr<ID3D11PixelShader> fxaaPS;
+// V7 upscale (own, 08/12): Catmull-Rom bicubic from 9 bilinear taps, then contrast-adaptive sharpening (negative cross lobe whose
+// weight shrinks where the neighbourhood already has strong contrast, so edges do not ring). cb color: up = (src w, h, 1/w, 1/h);
+// sharpen = (1/w, 1/h, amount 0..1, 0).
+static const char* kUpscale = R"(
+cbuffer cb : register(b0) { float4 uvRect; float4 p; float4 z; };
+Texture2D T : register(t0); SamplerState S : register(s0);
+struct V { float4 p : SV_Position; float2 uv : TEXCOORD0; };
+float4 up(V i) : SV_Target {
+    float2 sp = i.uv * p.xy, tc = floor(sp - 0.5) + 0.5, f = sp - tc;
+    float2 w0 = f * (-0.5 + f * (1.0 - 0.5 * f)), w1 = 1.0 + f * f * (-2.5 + 1.5 * f), w2 = f * (0.5 + f * (2.0 - 1.5 * f)), w3 = f * f * (-0.5 + 0.5 * f);
+    float2 w12 = w1 + w2, t0 = (tc - 1) * p.zw, t3 = (tc + 2) * p.zw, t12 = (tc + w2 / w12) * p.zw;
+    float4 r = T.SampleLevel(S, float2(t0.x, t0.y), 0) * w0.x * w0.y + T.SampleLevel(S, float2(t12.x, t0.y), 0) * w12.x * w0.y + T.SampleLevel(S, float2(t3.x, t0.y), 0) * w3.x * w0.y
+             + T.SampleLevel(S, float2(t0.x, t12.y), 0) * w0.x * w12.y + T.SampleLevel(S, float2(t12.x, t12.y), 0) * w12.x * w12.y + T.SampleLevel(S, float2(t3.x, t12.y), 0) * w3.x * w12.y
+             + T.SampleLevel(S, float2(t0.x, t3.y), 0) * w0.x * w3.y + T.SampleLevel(S, float2(t12.x, t3.y), 0) * w12.x * w3.y + T.SampleLevel(S, float2(t3.x, t3.y), 0) * w3.x * w3.y;
+    return float4(saturate(r.rgb), 1);
+}
+float4 sharpen(V i) : SV_Target {
+    float2 px = p.xy;
+    float3 c = T.SampleLevel(S, i.uv, 0).rgb, n = T.SampleLevel(S, i.uv - float2(0, px.y), 0).rgb, s = T.SampleLevel(S, i.uv + float2(0, px.y), 0).rgb;
+    float3 w = T.SampleLevel(S, i.uv - float2(px.x, 0), 0).rgb, e = T.SampleLevel(S, i.uv + float2(px.x, 0), 0).rgb;
+    float3 mn = min(c, min(min(n, s), min(w, e))), mx = max(c, max(max(n, s), max(w, e)));
+    float3 amp = sqrt(saturate(min(mn, 1 - mx) / max(mx, 1e-4)));
+    float3 k = -amp * lerp(0.08, 0.2, p.z);
+    return float4(saturate((c + k * (n + s + w + e)) / (1 + 4 * k)), 1);
+}
+)";
+static ComPtr<ID3D11PixelShader> upPS, sharpPS;
+// V7 FidelityFX (MIT): bytecode compiled from ffx\v7_fsr.hlsl / v7_cas.hlsl by build.ps1 (fxc), constants in cb slot b1.
+#include "ffx/v7_easu.h"
+#include "ffx/v7_rcas.h"
+#include "ffx/v7_cas.h"
+static ComPtr<ID3D11PixelShader> easuPS, rcasPS, casPS; static ComPtr<ID3D11Buffer> cbFfx;
+static inline uint32_t fbits(float f) { uint32_t u; memcpy(&u, &f, 4); return u; }
+static uint16_t f2h(float f) {   // float -> half (RCAS/CAS packed term; only used by their 16-bit paths, kept for completeness)
+    uint32_t x = fbits(f), s = (x >> 16) & 0x8000; int e = (int)((x >> 23) & 0xFF) - 112; uint32_t m = x & 0x7FFFFF;
+    if (e <= 0) return (uint16_t)s; if (e >= 31) return (uint16_t)(s | 0x7C00);
+    return (uint16_t)(s | (e << 10) | ((m + 0x1000) >> 13));
+}
+// FsrEasuCon (ffx_fsr1.h) for viewport = input size = (iw, ih), output (ow, oh)
+static void easuCon(uint32_t c[16], float iw, float ih, float ow, float oh) {
+    c[0] = fbits(iw / ow); c[1] = fbits(ih / oh); c[2] = fbits(0.5f * iw / ow - 0.5f); c[3] = fbits(0.5f * ih / oh - 0.5f);
+    c[4] = fbits(1.f / iw); c[5] = fbits(1.f / ih); c[6] = fbits(1.f / iw); c[7] = fbits(-1.f / ih);
+    c[8] = fbits(-1.f / iw); c[9] = fbits(2.f / ih); c[10] = fbits(1.f / iw); c[11] = fbits(2.f / ih);
+    c[12] = fbits(0.f); c[13] = fbits(4.f / ih); c[14] = c[15] = 0;
+}
+static void rcasCon(uint32_t c[16], float stops) {   // FsrRcasCon
+    const float s = exp2f(-stops); memset(c, 0, 64); c[0] = fbits(s); c[1] = f2h(s) | ((uint32_t)f2h(s) << 16);
+}
+static void casCon(uint32_t c[16], float sharp) {   // CasSetup with input size = output size (sharpen only)
+    memset(c, 0, 64); c[0] = fbits(1.f); c[1] = fbits(1.f); c[2] = fbits(0.f); c[3] = fbits(0.f);
+    const float s = -1.f / (8.f + (5.f - 8.f) * std::clamp(sharp, 0.f, 1.f));
+    c[4] = fbits(s); c[5] = f2h(s); c[6] = fbits(8.f);
+}
+static bool g_v7Shown;   // the frame being presented went through a V7 pass (g_vUp[1] holds it)
+static ComPtr<ID3D11Texture2D> g_vUp[2]; static ComPtr<ID3D11ShaderResourceView> g_vUpSrv[2]; static ComPtr<ID3D11RenderTargetView> g_vUpRtv[2]; static UINT g_vUpW, g_vUpH;
+static void initFixed() {
+    auto mkcb = [](UINT n, ComPtr<ID3D11Buffer>& b) { D3D11_BUFFER_DESC d{n, D3D11_USAGE_DEFAULT, D3D11_BIND_CONSTANT_BUFFER, 0, 0, 0}; dev->CreateBuffer(&d, nullptr, &b); };
+    auto mkdyn = [](UINT n, ComPtr<ID3D11Buffer>& b) { D3D11_BUFFER_DESC d{n, D3D11_USAGE_DYNAMIC, D3D11_BIND_CONSTANT_BUFFER, D3D11_CPU_ACCESS_WRITE, 0, 0}; dev->CreateBuffer(&d, nullptr, &b); };
+    mkdyn(4096, cbVS); mkdyn(4096, cbPS); mkdyn(112, cbFixVS); mkdyn(16, cbFixPS); mkcb(48, cbBlit);   // VS cbFix: g_fix + g_clip[6]
+    { float z[16] = {}; D3D11_BUFFER_DESC d{64, D3D11_USAGE_IMMUTABLE, D3D11_BIND_VERTEX_BUFFER, 0, 0, 0}; D3D11_SUBRESOURCE_DATA s{z}; dev->CreateBuffer(&d, &s, &zeroVB); }
+    { D3D11_BUFFER_DESC d{kUpBytes, D3D11_USAGE_DYNAMIC, D3D11_BIND_VERTEX_BUFFER, D3D11_CPU_ACCESS_WRITE, 0, 0}; dev->CreateBuffer(&d, nullptr, &upVB); }
+    { D3D11_BUFFER_DESC d{kUpBytes, D3D11_USAGE_DYNAMIC, D3D11_BIND_INDEX_BUFFER, D3D11_CPU_ACCESS_WRITE, 0, 0}; dev->CreateBuffer(&d, nullptr, &upIB); }
+    std::string s = kBlit;
+    ComPtr<ID3DBlob> b, e;
+    D3DCompile(s.data(), s.size(), "blit", nullptr, nullptr, "vs", "vs_5_0", 0, 0, &b, &e); dev->CreateVertexShader(b->GetBufferPointer(), b->GetBufferSize(), nullptr, &blitVS);
+    D3DCompile(s.data(), s.size(), "blit", nullptr, nullptr, "ps", "ps_5_0", 0, 0, &b, &e); dev->CreatePixelShader(b->GetBufferPointer(), b->GetBufferSize(), nullptr, &blitPS);
+    D3DCompile(s.data(), s.size(), "blit", nullptr, nullptr, "fill", "ps_5_0", 0, 0, &b, &e); dev->CreatePixelShader(b->GetBufferPointer(), b->GetBufferSize(), nullptr, &fillPS);
+    {   std::string f = kFxaa; ComPtr<ID3DBlob> fb, fe;
+        if (SUCCEEDED(D3DCompile(f.data(), f.size(), "fxaa", nullptr, nullptr, "fxaa", "ps_5_0", D3DCOMPILE_OPTIMIZATION_LEVEL3, 0, &fb, &fe))) dev->CreatePixelShader(fb->GetBufferPointer(), fb->GetBufferSize(), nullptr, &fxaaPS);
+        else Log("fxaa compile failed: %s", fe ? (const char*)fe->GetBufferPointer() : "?"); }
+    {   std::string f = kUpscale; ComPtr<ID3DBlob> fb, fe;
+        if (SUCCEEDED(D3DCompile(f.data(), f.size(), "upscale", nullptr, nullptr, "up", "ps_5_0", D3DCOMPILE_OPTIMIZATION_LEVEL3, 0, &fb, &fe))) dev->CreatePixelShader(fb->GetBufferPointer(), fb->GetBufferSize(), nullptr, &upPS);
+        else Log("upscale compile failed: %s", fe ? (const char*)fe->GetBufferPointer() : "?");
+        fb.Reset(); fe.Reset();
+        if (SUCCEEDED(D3DCompile(f.data(), f.size(), "upscale", nullptr, nullptr, "sharpen", "ps_5_0", D3DCOMPILE_OPTIMIZATION_LEVEL3, 0, &fb, &fe))) dev->CreatePixelShader(fb->GetBufferPointer(), fb->GetBufferSize(), nullptr, &sharpPS);
+        else Log("sharpen compile failed: %s", fe ? (const char*)fe->GetBufferPointer() : "?"); }
+    {   // V7 FidelityFX (precompiled)
+        dev->CreatePixelShader(g_psEasu, sizeof g_psEasu, nullptr, &easuPS); dev->CreatePixelShader(g_psRcas, sizeof g_psRcas, nullptr, &rcasPS);
+        dev->CreatePixelShader(g_psCas, sizeof g_psCas, nullptr, &casPS); mkcb(64, cbFfx);
+        if (!easuPS || !rcasPS || !casPS) Log("V7: FidelityFX shader creation failed (easu %d rcas %d cas %d)", (int)!!easuPS, (int)!!rcasPS, (int)!!casPS); }
+    D3D11_SAMPLER_DESC sd{}; sd.AddressU = sd.AddressV = sd.AddressW = D3D11_TEXTURE_ADDRESS_CLAMP; sd.MaxLOD = D3D11_FLOAT32_MAX;
+    sd.Filter = D3D11_FILTER_MIN_MAG_MIP_POINT; dev->CreateSamplerState(&sd, &sampPoint);
+    sd.Filter = D3D11_FILTER_MIN_MAG_MIP_LINEAR; dev->CreateSamplerState(&sd, &sampLinear);
+    D3D11_RASTERIZER_DESC rd{}; rd.FillMode = D3D11_FILL_SOLID; rd.CullMode = D3D11_CULL_NONE; rd.DepthClipEnable = TRUE; rd.ScissorEnable = TRUE; dev->CreateRasterizerState(&rd, &rsBlit);
+    D3D11_DEPTH_STENCIL_DESC dd{}; dev->CreateDepthStencilState(&dd, &dsOff);
+    D3D11_BLEND_DESC bd{}; bd.RenderTarget[0].RenderTargetWriteMask = 15; dev->CreateBlendState(&bd, &bsOff);
+}
+
+// ------------------------------------------------------------------ state objects from D3D9 render/sampler states
+static std::unordered_map<std::string, ComPtr<ID3D11BlendState>> g_bs;
+static std::unordered_map<std::string, ComPtr<ID3D11DepthStencilState>> g_dss;
+static std::unordered_map<std::string, ComPtr<ID3D11RasterizerState>> g_rs;
+static std::unordered_map<std::string, ComPtr<ID3D11SamplerState>> g_samp;
+template <class... T> static std::string key(T... v) { std::string k; ((k.append((const char*)&v, sizeof v)), ...); return k; }
+
+static D3D11_BLEND blend9(uint32_t b, bool alpha) {
+    switch (b) {
+    case D3DBLEND_ZERO: return D3D11_BLEND_ZERO; case D3DBLEND_ONE: return D3D11_BLEND_ONE;
+    case D3DBLEND_SRCCOLOR: return alpha ? D3D11_BLEND_SRC_ALPHA : D3D11_BLEND_SRC_COLOR;
+    case D3DBLEND_INVSRCCOLOR: return alpha ? D3D11_BLEND_INV_SRC_ALPHA : D3D11_BLEND_INV_SRC_COLOR;
+    case D3DBLEND_SRCALPHA: return D3D11_BLEND_SRC_ALPHA; case D3DBLEND_INVSRCALPHA: return D3D11_BLEND_INV_SRC_ALPHA;
+    case D3DBLEND_DESTALPHA: return D3D11_BLEND_DEST_ALPHA; case D3DBLEND_INVDESTALPHA: return D3D11_BLEND_INV_DEST_ALPHA;
+    case D3DBLEND_DESTCOLOR: return alpha ? D3D11_BLEND_DEST_ALPHA : D3D11_BLEND_DEST_COLOR;
+    case D3DBLEND_INVDESTCOLOR: return alpha ? D3D11_BLEND_INV_DEST_ALPHA : D3D11_BLEND_INV_DEST_COLOR;
+    case D3DBLEND_SRCALPHASAT: return D3D11_BLEND_SRC_ALPHA_SAT;
+    case D3DBLEND_BLENDFACTOR: return D3D11_BLEND_BLEND_FACTOR; case D3DBLEND_INVBLENDFACTOR: return D3D11_BLEND_INV_BLEND_FACTOR;
+    default: return D3D11_BLEND_ONE;
+    }
+}
+// D3D9 driver hacks for alpha-to-coverage (NVIDIA: D3DRS_ADAPTIVETESS_Y = 'ATOC'; ATI: D3DRS_POINTSIZE = 'A2M1' on, 'A2M0'
+// off). DXVK honours both: with alpha test enabled, coverage comes from alpha instead of the test. Found 07/12 with the Pearl
+// Harbor trace: distant palm trees fade in through a coverage dither under DXVK and were solid black in DX11.
+constexpr uint32_t kFourccATOC = 0x434F5441, kFourccA2M1 = 0x314D3241, kFourccA2M0 = 0x304D3241;
+static bool g_a2m;
+static uint32_t g_rtSamples = 1;   // samples of the bound render target 0 (bindTargets)
+// V4: alpha-tested, unblended draws on an MSAA target -> sharpened alpha-to-coverage instead of the hard test (wires, leaves,
+// railings get anti-aliased edges). Only for GREATER / GREATEREQUAL, the funcs where "alpha above ref" means "opaque".
+static inline bool vA2C() {
+    const uint32_t f = RS[D3DRS_ALPHAFUNC];
+    return g_v.a2c && g_rtSamples > 1 && RS[D3DRS_ALPHATESTENABLE] && !RS[D3DRS_ALPHABLENDENABLE] && (f == D3DCMP_GREATER || f == D3DCMP_GREATEREQUAL);
+}
+static bool atocActive() { return RS[D3DRS_ALPHATESTENABLE] && (RS[D3DRS_ADAPTIVETESS_Y] == kFourccATOC || g_a2m); }
+static bool a2cActive() { return atocActive() || vA2C(); }
+static ID3D11BlendState* blendState() {
+    const uint32_t en = RS[D3DRS_ALPHABLENDENABLE], sep = RS[D3DRS_SEPARATEALPHABLENDENABLE], a2c = a2cActive() ? 1u : 0u;
+    {   // memo: same inputs as the previous call -> same object (no string key, no hash)
+        static uint32_t last[13] = {~0u}; static ID3D11BlendState* lastS;
+        const uint32_t in[13] = {en, sep, RS[D3DRS_SRCBLEND], RS[D3DRS_DESTBLEND], RS[D3DRS_BLENDOP], RS[D3DRS_SRCBLENDALPHA], RS[D3DRS_DESTBLENDALPHA], RS[D3DRS_BLENDOPALPHA],
+                                 RS[D3DRS_COLORWRITEENABLE], RS[D3DRS_COLORWRITEENABLE1], RS[D3DRS_COLORWRITEENABLE2], RS[D3DRS_COLORWRITEENABLE3], a2c};
+        if (lastS && !memcmp(in, last, sizeof in)) return lastS;
+        memcpy(last, in, sizeof in); lastS = nullptr;
+        ID3D11BlendState* s = nullptr;
+        std::string k = key(en, sep, RS[D3DRS_SRCBLEND], RS[D3DRS_DESTBLEND], RS[D3DRS_BLENDOP], RS[D3DRS_SRCBLENDALPHA], RS[D3DRS_DESTBLENDALPHA], RS[D3DRS_BLENDOPALPHA],
+                            RS[D3DRS_COLORWRITEENABLE], RS[D3DRS_COLORWRITEENABLE1], RS[D3DRS_COLORWRITEENABLE2], RS[D3DRS_COLORWRITEENABLE3], a2c);
+        auto it = g_bs.find(k); if (it != g_bs.end()) s = it->second.Get();
+        if (s) return lastS = s;
+    }
+    std::string k = key(en, sep, RS[D3DRS_SRCBLEND], RS[D3DRS_DESTBLEND], RS[D3DRS_BLENDOP], RS[D3DRS_SRCBLENDALPHA], RS[D3DRS_DESTBLENDALPHA], RS[D3DRS_BLENDOPALPHA],
+                        RS[D3DRS_COLORWRITEENABLE], RS[D3DRS_COLORWRITEENABLE1], RS[D3DRS_COLORWRITEENABLE2], RS[D3DRS_COLORWRITEENABLE3], a2c);
+    auto it = g_bs.find(k); if (it != g_bs.end()) return it->second.Get();
+    D3D11_BLEND_DESC d{}; d.IndependentBlendEnable = TRUE;
+    d.AlphaToCoverageEnable = a2c != 0;   // driver hack ATOC / A2M1 (07/12: distant palm trees fade with it under DXVK)
+    uint32_t src = RS[D3DRS_SRCBLEND], dst = RS[D3DRS_DESTBLEND];
+    if (src == D3DBLEND_BOTHSRCALPHA) { src = D3DBLEND_SRCALPHA; dst = D3DBLEND_INVSRCALPHA; }
+    if (src == D3DBLEND_BOTHINVSRCALPHA) { src = D3DBLEND_INVSRCALPHA; dst = D3DBLEND_SRCALPHA; }
+    const uint32_t masks[4] = {RS[D3DRS_COLORWRITEENABLE], RS[D3DRS_COLORWRITEENABLE1], RS[D3DRS_COLORWRITEENABLE2], RS[D3DRS_COLORWRITEENABLE3]};
+    for (int i = 0; i < 4; i++) {
+        auto& t = d.RenderTarget[i];
+        t.BlendEnable = en != 0;
+        t.SrcBlend = blend9(src, false); t.DestBlend = blend9(dst, false); t.BlendOp = (D3D11_BLEND_OP)std::clamp<uint32_t>(RS[D3DRS_BLENDOP], 1, 5);
+        if (sep) { t.SrcBlendAlpha = blend9(RS[D3DRS_SRCBLENDALPHA], true); t.DestBlendAlpha = blend9(RS[D3DRS_DESTBLENDALPHA], true); t.BlendOpAlpha = (D3D11_BLEND_OP)std::clamp<uint32_t>(RS[D3DRS_BLENDOPALPHA], 1, 5); }
+        else { t.SrcBlendAlpha = blend9(src, true); t.DestBlendAlpha = blend9(dst, true); t.BlendOpAlpha = t.BlendOp; }
+        t.RenderTargetWriteMask = (UINT8)(masks[i] & 15);
+    }
+    ComPtr<ID3D11BlendState> s; dev->CreateBlendState(&d, &s); g_bs[k] = s; return s.Get();   // memo filled on the next call
+}
+static ID3D11DepthStencilState* depthStateSlow();
+static ID3D11DepthStencilState* depthState() {
+    static uint32_t last[15] = {~0u}; static ID3D11DepthStencilState* lastS;
+    const uint32_t in[15] = {RS[D3DRS_ZENABLE], RS[D3DRS_ZWRITEENABLE], RS[D3DRS_ZFUNC], RS[D3DRS_STENCILENABLE], RS[D3DRS_STENCILFAIL], RS[D3DRS_STENCILZFAIL], RS[D3DRS_STENCILPASS],
+                             RS[D3DRS_STENCILFUNC], RS[D3DRS_STENCILMASK], RS[D3DRS_STENCILWRITEMASK], RS[D3DRS_TWOSIDEDSTENCILMODE], RS[D3DRS_CCW_STENCILFAIL],
+                             RS[D3DRS_CCW_STENCILZFAIL], RS[D3DRS_CCW_STENCILPASS], RS[D3DRS_CCW_STENCILFUNC]};
+    if (lastS && !memcmp(in, last, sizeof in)) return lastS;
+    memcpy(last, in, sizeof in);
+    lastS = depthStateSlow();
+    return lastS;
+}
+static ID3D11DepthStencilState* depthStateSlow() {
+    std::string k = key(RS[D3DRS_ZENABLE], RS[D3DRS_ZWRITEENABLE], RS[D3DRS_ZFUNC], RS[D3DRS_STENCILENABLE], RS[D3DRS_STENCILFAIL], RS[D3DRS_STENCILZFAIL], RS[D3DRS_STENCILPASS],
+                        RS[D3DRS_STENCILFUNC], RS[D3DRS_STENCILMASK], RS[D3DRS_STENCILWRITEMASK], RS[D3DRS_TWOSIDEDSTENCILMODE], RS[D3DRS_CCW_STENCILFAIL],
+                        RS[D3DRS_CCW_STENCILZFAIL], RS[D3DRS_CCW_STENCILPASS], RS[D3DRS_CCW_STENCILFUNC]);
+    auto it = g_dss.find(k); if (it != g_dss.end()) return it->second.Get();
+    D3D11_DEPTH_STENCIL_DESC d{};
+    d.DepthEnable = RS[D3DRS_ZENABLE] != 0; d.DepthWriteMask = RS[D3DRS_ZWRITEENABLE] ? D3D11_DEPTH_WRITE_MASK_ALL : D3D11_DEPTH_WRITE_MASK_ZERO;
+    d.DepthFunc = (D3D11_COMPARISON_FUNC)std::clamp<uint32_t>(RS[D3DRS_ZFUNC], 1, 8);
+    d.StencilEnable = RS[D3DRS_STENCILENABLE] != 0; d.StencilReadMask = (UINT8)RS[D3DRS_STENCILMASK]; d.StencilWriteMask = (UINT8)RS[D3DRS_STENCILWRITEMASK];
+    auto op = [](uint32_t v) { return (D3D11_STENCIL_OP)std::clamp<uint32_t>(v, 1, 8); };
+    d.FrontFace = {op(RS[D3DRS_STENCILFAIL]), op(RS[D3DRS_STENCILZFAIL]), op(RS[D3DRS_STENCILPASS]), (D3D11_COMPARISON_FUNC)std::clamp<uint32_t>(RS[D3DRS_STENCILFUNC], 1, 8)};
+    d.BackFace = RS[D3DRS_TWOSIDEDSTENCILMODE] ? D3D11_DEPTH_STENCILOP_DESC{op(RS[D3DRS_CCW_STENCILFAIL]), op(RS[D3DRS_CCW_STENCILZFAIL]), op(RS[D3DRS_CCW_STENCILPASS]),
+                                                                          (D3D11_COMPARISON_FUNC)std::clamp<uint32_t>(RS[D3DRS_CCW_STENCILFUNC], 1, 8)} : d.FrontFace;
+    ComPtr<ID3D11DepthStencilState> s; dev->CreateDepthStencilState(&d, &s); g_dss[k] = s; return s.Get();
+}
+static ID3D11RasterizerState* rasterStateSlow(uint32_t depthBits, bool shadowDbg);
+static bool isShadowAtlasDraw();
+static ID3D11RasterizerState* rasterState(uint32_t depthBits) {
+    static uint32_t last[7] = {~0u}; static ID3D11RasterizerState* lastS;
+    const bool sh = (g_v.dbgShadowBias || g_v.dbgShadowSlope > 0) && isShadowAtlasDraw();
+    const uint32_t in[7] = {RS[D3DRS_FILLMODE], RS[D3DRS_CULLMODE], RS[D3DRS_SCISSORTESTENABLE], RS[D3DRS_DEPTHBIAS], RS[D3DRS_SLOPESCALEDEPTHBIAS], depthBits, (uint32_t)sh};
+    if (lastS && !memcmp(in, last, sizeof in)) return lastS;
+    memcpy(last, in, sizeof in);
+    return lastS = rasterStateSlow(depthBits, sh);
+}
+static ID3D11RasterizerState* rasterStateSlow(uint32_t depthBits, bool shadowDbg) {
+    float bias, slope; memcpy(&bias, &RS[D3DRS_DEPTHBIAS], 4); memcpy(&slope, &RS[D3DRS_SLOPESCALEDEPTHBIAS], 4);
+    int ibias = (int)lround(bias * (float)(1u << depthBits));
+    if (shadowDbg) { ibias += g_v.dbgShadowBias; slope += g_v.dbgShadowSlope; }
+    std::string k = key(RS[D3DRS_FILLMODE], RS[D3DRS_CULLMODE], RS[D3DRS_SCISSORTESTENABLE], ibias, slope);
+    auto it = g_rs.find(k); if (it != g_rs.end()) return it->second.Get();
+    D3D11_RASTERIZER_DESC d{};
+    d.FillMode = RS[D3DRS_FILLMODE] == D3DFILL_WIREFRAME ? D3D11_FILL_WIREFRAME : D3D11_FILL_SOLID;
+    d.CullMode = RS[D3DRS_CULLMODE] == D3DCULL_CW ? D3D11_CULL_FRONT : RS[D3DRS_CULLMODE] == D3DCULL_CCW ? D3D11_CULL_BACK : D3D11_CULL_NONE;
+    d.DepthBias = ibias; d.SlopeScaledDepthBias = slope; d.DepthClipEnable = TRUE; d.ScissorEnable = RS[D3DRS_SCISSORTESTENABLE] != 0;
+    ComPtr<ID3D11RasterizerState> s; dev->CreateRasterizerState(&d, &s); g_rs[k] = s; return s.Get();
+}
+static ID3D11SamplerState* samplerStateSlow(int slot, bool cmp, uint32_t aniso);
+// V1: aniso = forced anisotropy for this draw (0 = as the game set it). Only mipmapped, linear-minified, non-comparison
+// pixel samplers are upgraded; point/no-mip samplers (UI, post, look-up tables) never are.
+static ID3D11SamplerState* samplerState(int slot, bool cmp, uint32_t aniso = 0) {   // memo per slot
+    static uint32_t last[20][12]; static ID3D11SamplerState* lastS[20];
+    const uint32_t* s = SS[slot];
+    if (aniso && (cmp || slot >= 16 || s[D3DSAMP_MIPFILTER] == D3DTEXF_NONE || s[D3DSAMP_MINFILTER] < D3DTEXF_LINEAR)) aniso = 0;
+    const uint32_t in[12] = {s[D3DSAMP_ADDRESSU], s[D3DSAMP_ADDRESSV], s[D3DSAMP_ADDRESSW], s[D3DSAMP_BORDERCOLOR], s[D3DSAMP_MAGFILTER], s[D3DSAMP_MINFILTER], s[D3DSAMP_MIPFILTER],
+                             s[D3DSAMP_MIPMAPLODBIAS], s[D3DSAMP_MAXMIPLEVEL], s[D3DSAMP_MAXANISOTROPY], (uint32_t)cmp, aniso};
+    if (lastS[slot] && !memcmp(in, last[slot], sizeof in)) return lastS[slot];
+    memcpy(last[slot], in, sizeof in);
+    return lastS[slot] = samplerStateSlow(slot, cmp, aniso);
+}
+static ID3D11SamplerState* samplerStateSlow(int slot, bool cmp, uint32_t aniso) {
+    const uint32_t* s = SS[slot];
+    std::string k = key(s[D3DSAMP_ADDRESSU], s[D3DSAMP_ADDRESSV], s[D3DSAMP_ADDRESSW], s[D3DSAMP_BORDERCOLOR], s[D3DSAMP_MAGFILTER], s[D3DSAMP_MINFILTER], s[D3DSAMP_MIPFILTER],
+                        s[D3DSAMP_MIPMAPLODBIAS], s[D3DSAMP_MAXMIPLEVEL], s[D3DSAMP_MAXANISOTROPY], cmp, aniso);
+    auto it = g_samp.find(k); if (it != g_samp.end()) return it->second.Get();
+    D3D11_SAMPLER_DESC d{};
+    auto addr = [](uint32_t a) { return (D3D11_TEXTURE_ADDRESS_MODE)std::clamp<uint32_t>(a, 1, 5); };
+    d.AddressU = addr(s[D3DSAMP_ADDRESSU]); d.AddressV = addr(s[D3DSAMP_ADDRESSV]); d.AddressW = addr(s[D3DSAMP_ADDRESSW]);
+    const uint32_t bc = s[D3DSAMP_BORDERCOLOR];
+    d.BorderColor[0] = ((bc >> 16) & 255) / 255.f; d.BorderColor[1] = ((bc >> 8) & 255) / 255.f; d.BorderColor[2] = (bc & 255) / 255.f; d.BorderColor[3] = (bc >> 24) / 255.f;
+    const uint32_t mag = s[D3DSAMP_MAGFILTER], min = s[D3DSAMP_MINFILTER], mip = s[D3DSAMP_MIPFILTER];
+    if (aniso) { d.Filter = D3D11_FILTER_ANISOTROPIC; d.MaxAnisotropy = std::clamp<uint32_t>(std::max(aniso, s[D3DSAMP_MAXANISOTROPY]), 1, 16); }
+    else if (mag == D3DTEXF_ANISOTROPIC || min == D3DTEXF_ANISOTROPIC) { d.Filter = cmp ? D3D11_FILTER_COMPARISON_ANISOTROPIC : D3D11_FILTER_ANISOTROPIC; d.MaxAnisotropy = std::clamp<uint32_t>(s[D3DSAMP_MAXANISOTROPY], 1, 16); }
+    else {
+        int f = (mip == D3DTEXF_LINEAR ? 1 : 0) | (mag >= D3DTEXF_LINEAR ? 4 : 0) | (min >= D3DTEXF_LINEAR ? 16 : 0);
+        d.Filter = (D3D11_FILTER)(f | (cmp ? 0x80 : 0));
+    }
+    float lb; memcpy(&lb, &s[D3DSAMP_MIPMAPLODBIAS], 4); d.MipLODBias = lb - (aniso ? g_v.lodbias / 10.f : 0.f);
+    // like DXVK (the game's renderer): MAXMIPLEVEL limits only mipmapped sampling; without a mip filter level 0 is used
+    d.MinLOD = mip == D3DTEXF_NONE ? 0.f : (float)s[D3DSAMP_MAXMIPLEVEL]; d.MaxLOD = mip == D3DTEXF_NONE ? 0.f : D3D11_FLOAT32_MAX;
+    d.ComparisonFunc = cmp ? D3D11_COMPARISON_LESS_EQUAL : D3D11_COMPARISON_NEVER;
+    ComPtr<ID3D11SamplerState> x; dev->CreateSamplerState(&d, &x); g_samp[k] = x; return x.Get();
+}
+
+// ------------------------------------------------------------------ input layouts
+static const char* usageName(uint32_t u) {
+    static const char* n[] = {"POSITION", "BLENDWEIGHT", "BLENDINDICES", "NORMAL", "PSIZE", "TEXCOORD", "TANGENT", "BINORMAL", "TESSFACTOR", "POSITIONT", "COLOR", "FOG", "DEPTH", "SAMPLE"};
+    return u < 14 ? n[u] : "?";
+}
+static DXGI_FORMAT declFormat(uint32_t t, const char** intType) {
+    *intType = nullptr;
+    switch (t) {
+    case D3DDECLTYPE_FLOAT1: return DXGI_FORMAT_R32_FLOAT; case D3DDECLTYPE_FLOAT2: return DXGI_FORMAT_R32G32_FLOAT;
+    case D3DDECLTYPE_FLOAT3: return DXGI_FORMAT_R32G32B32_FLOAT; case D3DDECLTYPE_FLOAT4: return DXGI_FORMAT_R32G32B32A32_FLOAT;
+    case D3DDECLTYPE_D3DCOLOR: return DXGI_FORMAT_B8G8R8A8_UNORM;
+    case D3DDECLTYPE_UBYTE4: *intType = "uint4"; return DXGI_FORMAT_R8G8B8A8_UINT;
+    case D3DDECLTYPE_SHORT2: *intType = "int4"; return DXGI_FORMAT_R16G16_SINT;
+    case D3DDECLTYPE_SHORT4: *intType = "int4"; return DXGI_FORMAT_R16G16B16A16_SINT;
+    case D3DDECLTYPE_UBYTE4N: return DXGI_FORMAT_R8G8B8A8_UNORM;
+    case D3DDECLTYPE_SHORT2N: return DXGI_FORMAT_R16G16_SNORM; case D3DDECLTYPE_SHORT4N: return DXGI_FORMAT_R16G16B16A16_SNORM;
+    case D3DDECLTYPE_USHORT2N: return DXGI_FORMAT_R16G16_UNORM; case D3DDECLTYPE_USHORT4N: return DXGI_FORMAT_R16G16B16A16_UNORM;
+    case D3DDECLTYPE_UDEC3: *intType = "uint4"; return DXGI_FORMAT_R10G10B10A2_UINT;
+    case D3DDECLTYPE_FLOAT16_2: return DXGI_FORMAT_R16G16_FLOAT; case D3DDECLTYPE_FLOAT16_4: return DXGI_FORMAT_R16G16B16A16_FLOAT;
+    default: return DXGI_FORMAT_UNKNOWN;
+    }
+}
+static std::vector<D3DVERTEXELEMENT9> fvfDecl(uint32_t fvf) {
+    std::vector<D3DVERTEXELEMENT9> e; WORD off = 0;
+    auto add = [&](BYTE type, BYTE usage, BYTE idx, WORD size) { e.push_back({0, off, type, D3DDECLMETHOD_DEFAULT, usage, idx}); off += size; };
+    switch (fvf & D3DFVF_POSITION_MASK) {
+    case D3DFVF_XYZ: add(D3DDECLTYPE_FLOAT3, D3DDECLUSAGE_POSITION, 0, 12); break;
+    case D3DFVF_XYZRHW: add(D3DDECLTYPE_FLOAT4, D3DDECLUSAGE_POSITIONT, 0, 16); break;
+    case D3DFVF_XYZW: add(D3DDECLTYPE_FLOAT4, D3DDECLUSAGE_POSITION, 0, 16); break;
+    default: if ((fvf & D3DFVF_POSITION_MASK) >= D3DFVF_XYZB1) { add(D3DDECLTYPE_FLOAT3, D3DDECLUSAGE_POSITION, 0, 12); int nb = (((fvf & D3DFVF_POSITION_MASK) - D3DFVF_XYZB1) >> 1) + 1; off += (WORD)(4 * nb); } break;
+    }
+    if (fvf & D3DFVF_NORMAL) add(D3DDECLTYPE_FLOAT3, D3DDECLUSAGE_NORMAL, 0, 12);
+    if (fvf & D3DFVF_PSIZE) add(D3DDECLTYPE_FLOAT1, D3DDECLUSAGE_PSIZE, 0, 4);
+    if (fvf & D3DFVF_DIFFUSE) add(D3DDECLTYPE_D3DCOLOR, D3DDECLUSAGE_COLOR, 0, 4);
+    if (fvf & D3DFVF_SPECULAR) add(D3DDECLTYPE_D3DCOLOR, D3DDECLUSAGE_COLOR, 1, 4);
+    const int nt = (fvf & D3DFVF_TEXCOUNT_MASK) >> D3DFVF_TEXCOUNT_SHIFT;
+    for (int i = 0; i < nt; i++) {
+        const int fmt = (fvf >> (16 + 2 * i)) & 3;   // 0 = 2 floats, 1 = 3, 2 = 4, 3 = 1
+        static const BYTE ty[4] = {D3DDECLTYPE_FLOAT2, D3DDECLTYPE_FLOAT3, D3DDECLTYPE_FLOAT4, D3DDECLTYPE_FLOAT1};
+        static const WORD sz[4] = {8, 12, 16, 4};
+        add(ty[fmt], D3DDECLUSAGE_TEXCOORD, (BYTE)i, sz[fmt]);
+    }
+    return e;
+}
+struct Layout { ComPtr<ID3D11InputLayout> il; ID3D11VertexShader* vs = nullptr; uint32_t streamMask = 0; bool zero = false; };
+static std::unordered_map<std::string, Layout> g_layouts;
+static Layout* layoutFor(Shader& vs, const std::vector<D3DVERTEXELEMENT9>& decl, uint32_t declKey, bool fvf, uint32_t instMask) {
+    std::string k = key(curVS, declKey, (uint32_t)fvf, instMask);
+    auto it = g_layouts.find(k); if (it != g_layouts.end()) return it->second.il ? &it->second : nullptr;
+    hh::CreateTimer _ct(&hh::g_createQ); ++hh::g_createLayouts;
+    Layout L; std::vector<D3D11_INPUT_ELEMENT_DESC> el; std::map<std::string, const char*> ints; std::string ikey;
+    for (auto& in : vs.inputs) {
+        const D3DVERTEXELEMENT9* m = nullptr;
+        for (auto& e : decl) if (in.sem == usageName(e.Usage) && in.idx == e.UsageIndex) { m = &e; break; }
+        if (!m && in.sem == "POSITION" && in.idx == 0) for (auto& e : decl) if (e.Usage == D3DDECLUSAGE_POSITIONT) { m = &e; break; }
+        D3D11_INPUT_ELEMENT_DESC d{in.sem.c_str(), (UINT)in.idx, DXGI_FORMAT_R32G32B32A32_FLOAT, 16, 0, D3D11_INPUT_PER_VERTEX_DATA, 0};
+        if (m) {
+            const char* it2; d.Format = declFormat(m->Type, &it2);
+            if (d.Format == DXGI_FORMAT_UNKNOWN) { WARN_ONCE("decltype" + std::to_string(m->Type), "vertex element type %u not supported", m->Type); d.Format = DXGI_FORMAT_R32G32B32A32_FLOAT; d.InputSlot = 16; d.AlignedByteOffset = 0; L.zero = true; }
+            else {
+                d.InputSlot = m->Stream; d.AlignedByteOffset = m->Offset; L.streamMask |= 1u << m->Stream;
+                if (instMask & (1u << m->Stream)) { d.InputSlotClass = D3D11_INPUT_PER_INSTANCE_DATA; d.InstanceDataStepRate = 1; }
+                if (it2) { std::string s = in.sem + std::to_string(in.idx); ints[s] = it2; ikey += s + it2; }
+            }
+        } else L.zero = true;
+        el.push_back(d);
+    }
+    ID3DBlob* blob = vs.blob.Get(); L.vs = vs.vs.Get();
+    if (!ints.empty()) L.vs = vsVariant(vs, ikey, ints, &blob);
+    if (!L.vs || !blob || FAILED(dev->CreateInputLayout(el.data(), (UINT)el.size(), blob->GetBufferPointer(), blob->GetBufferSize(), &L.il))) {
+        WARN_ONCE("il" + vs.name, "input layout failed for %s", vs.name.c_str());
+        g_layouts[k] = Layout{}; return nullptr;
+    }
+    return &(g_layouts[k] = L);
+}
+
+// ------------------------------------------------------------------ targets
+static uint32_t g_drawn, g_skipped, g_frame, g_frameDraws; static int g_dump; static bool g_dumpDirty;
+static int g_probeX = -1, g_probeY = -1; static bool g_probePending; static int g_wrgProbeX = -1, g_wrgProbeY = -1;   // DX11 09/12: probe point set by the white-rect guard   // debug pixel probe (probeAfterDraw)   // g_dump: log every command of the frame (after a capture)
+static const char* fmtName(uint32_t f) { static char b[16]; if (f > 255) { memcpy(b, &f, 4); b[4] = 0; } else sprintf_s(b, "%u", f); return b; }
+// DX11 09/12 ([v] magenta=1, default on): a texture the game bound that has no SRV in the host (unknown id, MSAA surface,
+// format not created) is drawn MAGENTA instead of black / undefined, and logged once per id with its description.
+static ID3D11ShaderResourceView* missingTexSrv(uint32_t id, int slot, const std::string& psName) {
+    static ComPtr<ID3D11ShaderResourceView> srv; static std::set<uint32_t> logged;
+    if (!srv) {
+        const uint32_t px = 0xFFFF00FFu; D3D11_TEXTURE2D_DESC d{}; d.Width = d.Height = 1; d.MipLevels = d.ArraySize = 1; d.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+        d.SampleDesc.Count = 1; d.Usage = D3D11_USAGE_IMMUTABLE; d.BindFlags = D3D11_BIND_SHADER_RESOURCE; D3D11_SUBRESOURCE_DATA sd{&px, 4, 4};
+        ComPtr<ID3D11Texture2D> t; if (SUCCEEDED(dev->CreateTexture2D(&d, &sd, &t))) dev->CreateShaderResourceView(t.Get(), nullptr, &srv);
+    }
+    if (logged.size() < 64 && logged.insert(id).second) Log("missing texture: %s bound at s%d for ps %s has no SRV here - drawn magenta", texDesc(id).c_str(), slot, psName.c_str());
+    return srv.Get();
+}
+static std::string texDesc(uint32_t id) {
+    const Res* it = res(id); if (!it) return id ? "?" + std::to_string(id) : "-";
+    const Res& r = *it; char b[128]; sprintf_s(b, "%u[%s %ux%u t%u l%u u%X p%u up%u cp%u%s]", id, fmtName(r.fmt), r.w, r.h, r.type, r.levels, r.usage, r.pool, r.uploads, r.copiesIn, r.tex ? "" : " NOGPU"); return b;
+}
+static std::map<std::string, int> g_skipWhy;
+static std::map<uint64_t, ComPtr<ID3D11DepthStencilView>> g_proxyDS;
+static void skip(const std::string& why) { g_skipped++; g_skipWhy[why]++; }
+
+static Res* g_rtW[4];                       // resources of the bound render targets (resolve cache: marked written per draw)
+static inline void markTargetsWritten() { for (Res* r : g_rtW) if (r) r->rsvDirty = true; }
+static float g_vsx = 1.f, g_vsy = 1.f;     // V7: D3D11 / D3D9 pixel ratio of the bound target (1 unless render scale is on)
+static inline D3D11_VIEWPORT scaledVP(const D3D11_VIEWPORT& v) { return {v.TopLeftX * g_vsx, v.TopLeftY * g_vsy, v.Width * g_vsx, v.Height * g_vsy, v.MinDepth, v.MaxDepth}; }
+static inline D3D11_RECT scaledRect(const D3D11_RECT& r, float sx, float sy) {
+    return {(LONG)floorf(r.left * sx), (LONG)floorf(r.top * sy), (LONG)ceilf(r.right * sx), (LONG)ceilf(r.bottom * sy)};
+}
+// B2 (r7g shadow mode): while set, draws go into copies of the bound targets (bsp_r4host_r7g.inl startRun / onD3dDraw)
+static bool g_r7Ovr; static ID3D11RenderTargetView* g_r7RtvOvr[4]; static ID3D11DepthStencilView* g_r7DsvOvr;
+static bool bindTargets(uint32_t& outW, uint32_t& outH, uint32_t& depthBits) {
+    ID3D11RenderTargetView* rtv[4] = {}; UINT n = 0; outW = outH = 0; uint32_t rtSamples = 0, out11W = 0, out11H = 0; g_rtSamples = 1;
+    const bool srgb = RS[D3DRS_SRGBWRITEENABLE] != 0;
+    for (int i = 0; i < 4; i++) {
+        g_rtW[i] = nullptr;
+        if (!RT[i]) continue;
+        Res* r; uint32_t lv; rtv[i] = rtvOf(RT[i], srgb, &r, &lv);
+        if (rtv[i]) g_rtW[i] = r;
+        if (r && (rtv[i] || r->fm.null) && !outW) {
+            outW = std::max(1u, r->w >> lv); outH = std::max(1u, r->h >> lv); rtSamples = r->samples; g_rtSamples = std::max(1u, r->samples);
+            out11W = std::max(1u, r->w11 >> lv); out11H = std::max(1u, r->h11 >> lv);
+        }
+        if (rtv[i]) n = i + 1;
+    }
+    Res* dr = nullptr; ID3D11DepthStencilView* dsv = DS ? dsvOf(DS, &dr) : nullptr;
+    depthBits = dr && dr->fm.dsv == DXGI_FORMAT_D16_UNORM ? 16 : 24;
+    if (!outW && dr) { out11W = dr->w11; out11H = dr->h11; }
+    g_vsx = outW ? (float)out11W / outW : dr && dr->w ? (float)dr->w11 / dr->w : 1.f;   // V7: D3D9 pixels -> D3D11 pixels of this target
+    g_vsy = outH ? (float)out11H / outH : dr && dr->h ? (float)dr->h11 / dr->h : 1.f;
+    if (dsv && dr && outW && (dr->w11 != out11W || dr->h11 != out11H || dr->samples != rtSamples)) {
+        // D3D11 needs equal sizes: the draws use a proxy depth of the render target's size. It is bound even when depth
+        // and stencil are off, because the game's Clear(Z|STENCIL) happens in that state and must reach the proxy
+        // (07/12: the reflection pass' proxy was never cleared -> reflection alpha wrong -> ship shadows on water missing)
+        {
+            const uint64_t k = ((uint64_t)rtSamples << 56) | ((uint64_t)out11W << 28) | out11H;   // proxy depth of the render target size / samples
+            auto& p = g_proxyDS[k];
+            if (!p) {
+                D3D11_TEXTURE2D_DESC d{}; d.Width = out11W; d.Height = out11H; d.MipLevels = 1; d.ArraySize = 1; d.Format = DXGI_FORMAT_D24_UNORM_S8_UINT; d.SampleDesc.Count = std::max(1u, rtSamples); d.BindFlags = D3D11_BIND_DEPTH_STENCIL;
+                ComPtr<ID3D11Texture2D> t; dev->CreateTexture2D(&d, nullptr, &t); dev->CreateDepthStencilView(t.Get(), nullptr, &p);
+                ctx->ClearDepthStencilView(p.Get(), D3D11_CLEAR_DEPTH | D3D11_CLEAR_STENCIL, 1, 0);
+                WARN_ONCE("proxyds" + std::to_string(k), "render target %ux%u x%u does not match its depth buffer %ux%u x%u: separate depth used (D3D11 rule)", outW, outH, rtSamples, dr->w, dr->h, dr->samples);
+            }
+            dsv = p.Get();
+        }
+    }
+    if (!outW && dr) { outW = dr->w; outH = dr->h; }
+    if (g_r7Ovr) { for (int i = 0; i < 4; i++) if (rtv[i]) rtv[i] = g_r7RtvOvr[i]; if (dsv) dsv = g_r7DsvOvr; }   // B2 shadow: same views, copied resources
+    ctx->OMSetRenderTargets(n, rtv, dsv);
+    return n || dsv;
+}
+static void applyViewport() {
+    if (g_vsx == 1.f && g_vsy == 1.f) { ctx->RSSetViewports(1, &VP); ctx->RSSetScissorRects(1, &SCISSOR); return; }
+    const D3D11_VIEWPORT v = scaledVP(VP); const D3D11_RECT s = scaledRect(SCISSOR, g_vsx, g_vsy);
+    ctx->RSSetViewports(1, &v); ctx->RSSetScissorRects(1, &s);
+}
+
+// ------------------------------------------------------------------ draw
+static D3D11_PRIMITIVE_TOPOLOGY topo(uint32_t t) {
+    switch (t) {
+    case D3DPT_POINTLIST: return D3D11_PRIMITIVE_TOPOLOGY_POINTLIST; case D3DPT_LINELIST: return D3D11_PRIMITIVE_TOPOLOGY_LINELIST;
+    case D3DPT_LINESTRIP: return D3D11_PRIMITIVE_TOPOLOGY_LINESTRIP; case D3DPT_TRIANGLELIST: return D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST;
+    case D3DPT_TRIANGLESTRIP: return D3D11_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP; default: return D3D11_PRIMITIVE_TOPOLOGY_UNDEFINED;
+    }
+}
+static uint32_t vertsFor(uint32_t t, uint32_t n) {
+    switch (t) { case D3DPT_POINTLIST: return n; case D3DPT_LINELIST: return 2 * n; case D3DPT_LINESTRIP: return n + 1; case D3DPT_TRIANGLELIST: return 3 * n; default: return n + 2; }
+}
+static uint32_t upload(ComPtr<ID3D11Buffer>& b, uint32_t& pos, const void* data, uint32_t n, uint32_t align) {
+    pos = (pos + align - 1) / align * align;
+    D3D11_MAP m = D3D11_MAP_WRITE_NO_OVERWRITE;
+    if (pos + n > kUpBytes) { pos = 0; m = D3D11_MAP_WRITE_DISCARD; }
+    D3D11_MAPPED_SUBRESOURCE ms; if (FAILED(ctx->Map(b.Get(), 0, m, 0, &ms))) return UINT32_MAX;
+    memcpy((uint8_t*)ms.pData + pos, data, n); ctx->Unmap(b.Get(), 0);
+    const uint32_t at = pos; pos += n; return at;
+}
+
+// ---- per-draw binding cache (07/12: 5 400 draws/frame in a battle cost 28 ms at ~5 us each; most of it was setting
+// every state again, string keys for the state-object maps and unbinding/rebinding 20 SRVs around each draw).
+// D3D11 calls are made only for what changed since the previous draw. invalidateBinds() after any code that binds
+// its own pipeline state (blits, clears, stretch, present, snapshots) or destroys objects.
+static struct Bound {
+    bool valid = false;
+    ID3D11VertexShader* vs; ID3D11PixelShader* ps; ID3D11InputLayout* il; D3D11_PRIMITIVE_TOPOLOGY topo;
+    ID3D11Buffer* vb[17]; UINT vst[17], vof[17];
+    ID3D11BlendState* bs; float bf[4]; ID3D11DepthStencilState* dss; UINT sref; ID3D11RasterizerState* rs;
+    ID3D11ShaderResourceView* srv[16]; ID3D11SamplerState* smp[16]; ID3D11ShaderResourceView* vsrv[4]; ID3D11SamplerState* vsmp[4];
+    ID3D11Buffer* vcb[2]; ID3D11Buffer* pcb[2]; UINT vcbFirst, pcbFirst;
+    D3D11_VIEWPORT vp; D3D11_RECT sc;
+    ID3D11Buffer* ib; DXGI_FORMAT ibFmt; UINT ibOff;
+    bool srvValid = false;                      // cleared when render targets change (D3D11 may have nulled an SRV)
+} g_b;
+static struct TargetMemo { uint32_t rt[4], ds, srgb, zen, sen; uint32_t w, h, bits; bool ok, valid; } g_tm;
+static void invalidateBinds() { g_b.valid = false; g_b.srvValid = false; g_tm.valid = false; g_b.ib = nullptr; }
+// g_tm (targets memo): same render targets / depth / sRGB / z state as the previous draw -> no rebinding at all
+
+// D3D11.1 constant buffer offsetting: the 256-register DX9 constant files go into one ring buffer written with
+// NO_OVERWRITE (no buffer renaming per draw) and are bound by offset.
+static ComPtr<ID3D11DeviceContext1> ctx1; static ComPtr<ID3D11Buffer> cbRing; static uint32_t cbRingPos; static bool g_cbOffsets;
+static uint32_t kCbRing = 16u << 20;   // env R4_CBRING_KB: smaller ring for tests (wraps often)
+static void bindIB(ID3D11Buffer* b, DXGI_FORMAT f, UINT off) {
+    if (!g_b.valid || g_b.ib != b || g_b.ibFmt != f || g_b.ibOff != off) { ctx->IASetIndexBuffer(b, f, off); g_b.ib = b; g_b.ibFmt = f; g_b.ibOff = off; }
+}
+// what the last draw bound, for quickDraw(): its constant ranges and the state it was made for
+static UINT g_vsFirst, g_psFirst, g_vsNum = 256, g_psNum = 256, g_vsHas, g_psHas;
+static uint32_t g_stateGen = 1;                                          // counts every change except constants, streams, the index buffer and draws
+static bool g_quickCall; static uint64_t g_quickDraws; static Shader *g_quickVs, *g_quickPs;
+static struct { uint32_t gen = 0; uint32_t prim; struct Layout* L; UINT vNeed, pNeed; } g_quick;
+static void writeConstants(UINT vNeed, UINT pNeed) {                      // only what the two shaders read; a change above that stays noted for a later shader
+    bool v = vscDirty || vNeed > g_vsHas || (g_vscPart && g_vscLow < vNeed), p = pscDirty || pNeed > g_psHas || (g_pscPart && g_pscLow < pNeed);
+    if (!v && !p) return;
+    D3D11_MAP m = D3D11_MAP_WRITE_NO_OVERWRITE; if (cbRingPos + (vNeed + pNeed) * 16 > kCbRing) { cbRingPos = 0; m = D3D11_MAP_WRITE_DISCARD; v = p = true; }
+    D3D11_MAPPED_SUBRESOURCE ms; if (FAILED(ctx->Map(cbRing.Get(), 0, m, 0, &ms))) return;
+    if (v) { memcpy((uint8_t*)ms.pData + cbRingPos, VSC, vNeed * 16); g_vsFirst = cbRingPos / 16; g_vsNum = g_vsHas = vNeed; cbRingPos += vNeed * 16; vscDirty = g_vscPart = false; g_vscLow = 256; }
+    if (p) { memcpy((uint8_t*)ms.pData + cbRingPos, PSC, pNeed * 16); g_psFirst = cbRingPos / 16; g_psNum = g_psHas = pNeed; cbRingPos += pNeed * 16; pscDirty = g_pscPart = false; g_pscLow = 256; }
+    ctx->Unmap(cbRing.Get(), 0);
+}
+static void bindConstants(bool all) {
+    ID3D11Buffer* b = cbRing.Get();
+    if (all || g_b.vcb[0] != b || g_b.vcbFirst != g_vsFirst) { ctx1->VSSetConstantBuffers1(0, 1, &b, &g_vsFirst, &g_vsNum); g_b.vcb[0] = b; g_b.vcbFirst = g_vsFirst; }
+    if (all || g_b.pcb[0] != b || g_b.pcbFirst != g_psFirst) { ctx1->PSSetConstantBuffers1(0, 1, &b, &g_psFirst, &g_psNum); g_b.pcb[0] = b; g_b.pcbFirst = g_psFirst; }
+}
+static void initCbRing() {
+    D3D11_FEATURE_DATA_D3D11_OPTIONS o{};
+    if (FAILED(dev->CheckFeatureSupport(D3D11_FEATURE_D3D11_OPTIONS, &o, sizeof o)) || !o.ConstantBufferOffsetting || !o.MapNoOverwriteOnDynamicConstantBuffer || FAILED(ctx.As(&ctx1))) {
+        Log("constant buffer offsetting / NO_OVERWRITE on constant buffers not available: per-draw DISCARD path"); return;
+    }
+    if (const char* e = getenv("R4_CBRING_KB")) { kCbRing = std::max(16u, (uint32_t)atoi(e)) << 10; Log("constant ring %u KB (R4_CBRING_KB)", kCbRing >> 10); }
+    D3D11_BUFFER_DESC d{kCbRing, D3D11_USAGE_DYNAMIC, D3D11_BIND_CONSTANT_BUFFER, D3D11_CPU_ACCESS_WRITE, 0, 0};
+    g_cbOffsets = SUCCEEDED(dev->CreateBuffer(&d, nullptr, &cbRing));
+}
+
+#include "bsp_r4host_wake.inl"   // ship wake S1 (namespace wakeh), used by v5::beforeDraw
+
+// ------------------------------------------------------------------ V5 ocean pass (ocean_v5=1, ban patch 09/12)
+// The game draws the sea once per frame with ocean_vertexsampler0T3 (or ocean0*): that PS is replaced by PS_OceanV5, which
+// redoes the game's steps (ship reflection RT, shadow + wake foam, sky cube, refraction + depth, fog, water mask, HDR encode)
+// and changes the shading (Fresnel with roughness, roughness over distance, dark water body + per-channel absorption, crest SSS,
+// GGX sun, Jacobian foam). Extra inputs, bound only for that draw: b2 = cbV5, t12 = the game's 64x64 wave tile (the HeightMap
+// of oceanheightmapgen), t13 = slope / J / foam (CS_SurfaceV5, once per frame, ping-pong for the foam decay), s12 = linear wrap.
+namespace v5 {
+struct Cb { float scatter[4], sss[4], absorb[4], rough[4], foam[4], tile[4], sun[4], sunCol[4], haze[4], mix[4], foam2[4], ext[4]; };   // ext: V5.1 (cbV5.v5Ext); foam2: DX11 10/12
+static_assert(sizeof(Cb) == 192, "cbV5");
+struct Preset { float scatter[4], sss[4], absorb[4], rough[4], foam[3], haze[4], skyGain, sunSpec, sunMax, csBias, csScale, csDecay, foamCov, specRough; };
+// MOD\migrate\ocean\v5_proto\README.md (presets): 1 deep Pacific, 2 tropical coast, 3 overcast. absorb.w = share of the game's grey C28.x
+static const Preset kPreset[3] = {
+    {{0.f, 0.006f, 0.030f, 1.f}, {0.09f, 0.50f, 0.46f, 1.0f}, {0.340f, 0.0565f, 0.0092f, 0.5f}, {0.07f, 0.32f, 3000.f, 0.0204f}, {1.0f, 0.55f, 0.85f}, {1.f, 7000.f, 1.f, 700.f}, 0.92f, 1.2f, 4.f, 0.35f, 2.0f, 0.6f, 0.040f, 0.11f},
+    {{0.f, 0.018f, 0.035f, 1.f}, {0.10f, 0.62f, 0.52f, 1.2f}, {0.45f, 0.090f, 0.060f, 0.5f},     {0.06f, 0.28f, 3000.f, 0.0204f}, {0.6f, 0.60f, 0.85f}, {1.f, 6000.f, 1.f, 500.f}, 0.92f, 1.2f, 4.f, 0.30f, 2.0f, 0.7f, 0.025f, 0.10f},
+    {{0.004f, 0.016f, 0.020f, 1.f}, {0.12f, 0.40f, 0.36f, 0.5f}, {0.40f, 0.10f, 0.08f, 0.5f},    {0.12f, 0.42f, 2200.f, 0.0204f}, {1.0f, 0.55f, 0.80f}, {1.f, 2600.f, 1.f, 600.f}, 0.85f, 0.4f, 2.f, 0.40f, 1.6f, 0.4f, 0.040f, 0.16f},   // V5.1: p3 = default since DX11 09/12 -> foam cover kept at 4% like p1 (user has not seen Jacobian foam yet)
+};
+static ComPtr<ID3D11ComputeShader> cs; static ComPtr<ID3D11Buffer> cb, csCb; static ComPtr<ID3D11SamplerState> smp;
+static ComPtr<ID3D11Texture2D> surf[2]; static ComPtr<ID3D11ShaderResourceView> surfSrv[2]; static ComPtr<ID3D11UnorderedAccessView> surfUav[2];
+static int cur = 0; static bool ready = false, failed = false;
+static uint32_t tileId = 0, lastCsFrame = ~0u, draws = 0, csRuns = 0, noTile = 0;
+static float tileL = 0.f, waveScale[3] = {}, simTime = 0.f;
+// V5.1 automatic foam threshold: every 30 CS runs the newest slope/J/foam tile (mip 0) is copied to a staging texture and read
+// back without waiting (D3D11_MAP_FLAG_DO_NOT_WAIT) a few frames later. A feedback loop keeps the share of the tile with
+// foam > 0.25 (foam lasts 1/decay s, so it covers more than the J seeds) at foamCov: seed share covSeed is scaled by
+// sqrt(target / measured), bias = the J value below which covSeed of the tile lies, scale = 1 / (bias - J at covSeed/10).
+static bool syncReadback;   // replay (--bench): wait for the read-back, so the foam threshold changes at the same frame every run (OCEAN-64 09/12)
+static ComPtr<ID3D11Texture2D> stage; static bool stagePending = false; static uint32_t stageFrame = 0, autoN = 0;
+static float autoBias = -1.f, autoScale = 2.f, jP[5] = {}, covSeed = -1.f, foamFrac = 0.f;   // jP = J at 0.1 / 1 / 5 / 50 / 99 %
+static float h2f(uint16_t h) { uint32_t s = (h & 0x8000u) << 16, e = (h >> 10) & 31, m = h & 1023, b;
+    if (e == 0) { if (!m) b = s; else { float f = m / 16777216.f; return s ? -f : f; } } else if (e == 31) b = s | 0x7F800000u | (m << 13);
+    else b = s | ((e + 112) << 23) | (m << 13); float f; memcpy(&f, &b, 4); return f; }
+static void autoFoam(float cov) {
+    if (!stage) { D3D11_TEXTURE2D_DESC td{64, 64, 1, 1, DXGI_FORMAT_R16G16B16A16_FLOAT, {1, 0}, D3D11_USAGE_STAGING, 0, D3D11_CPU_ACCESS_READ, 0};
+        if (FAILED(dev->CreateTexture2D(&td, nullptr, &stage))) { WARN_ONCE("v5stage", "V5 ocean pass: staging texture failed: fixed foam bias"); return; } }
+    if (stagePending && g_frame - stageFrame >= 2) {
+        D3D11_MAPPED_SUBRESOURCE ms;
+        if (SUCCEEDED(ctx->Map(stage.Get(), 0, D3D11_MAP_READ, syncReadback ? 0 : D3D11_MAP_FLAG_DO_NOT_WAIT, &ms))) {
+            std::vector<float> j; j.reserve(4096); int nf = 0;
+            for (int y = 0; y < 64; y++) { const uint16_t* r = (const uint16_t*)((const uint8_t*)ms.pData + y * ms.RowPitch);
+                for (int x = 0; x < 64; x++) { const float v = h2f(r[x * 4 + 2]); j.push_back(v == v ? v : 1.f); nf += h2f(r[x * 4 + 3]) > 0.25f; } }
+            foamFrac = nf / 4096.f;
+            ctx->Unmap(stage.Get(), 0); stagePending = false;
+            std::sort(j.begin(), j.end());
+            auto q = [&](float f) { return j[std::clamp((int)(f * 4095.f + 0.5f), 0, 4095)]; };
+            jP[0] = q(0.001f); jP[1] = q(0.01f); jP[2] = q(0.05f); jP[3] = q(0.5f); jP[4] = q(0.99f);
+            if (jP[4] - jP[0] < 0.01f) {   // flat tile (no spectrum yet, e.g. native64 before its real one): nothing to calibrate on;
+                autoN = 0; covSeed = -1.f;    // a threshold taken here sits at J = 1 and floods the first real waves with foam (10/12)
+                if (!stagePending && csRuns % 30 == 1) { ctx->CopySubresourceRegion(stage.Get(), 0, 0, 0, 0, surf[cur].Get(), 0, nullptr); stagePending = true; stageFrame = g_frame; }
+                return;
+            }
+            if (covSeed < 0.f) covSeed = cov * 0.3f;
+            else covSeed = std::clamp(covSeed * std::clamp(sqrtf(cov / std::max(foamFrac, cov * 0.1f)), 0.5f, 2.f), 0.0005f, cov);
+            const float b = q(covSeed), lo = q(covSeed * 0.1f), sc = 1.f / std::max(b - lo, 0.03f);
+            const float old = autoBias;
+            if (!autoN) { autoBias = b; autoScale = sc; } else { autoBias += (b - autoBias) * 0.5f; autoScale += (sc - autoScale) * 0.5f; }
+            if (autoN++ < 4 || autoN % 8 == 0 || fabsf(old - autoBias) > 0.02f)   // every 8th: the steady state shows in the log too
+                Log("V5 ocean pass: wave tile J p0.1 %.3f p1 %.3f p5 %.3f p50 %.3f p99 %.3f, foam %.1f%% of tile (target %.1f%%) -> seeds %.2f%%, bias %.3f scale %.2f",
+                    jP[0], jP[1], jP[2], jP[3], jP[4], foamFrac * 100.f, cov * 100.f, covSeed * 100.f, autoBias, autoScale);
+        } else if (g_frame - stageFrame > 30) stagePending = false;   // never ready: try again
+    }
+    if (!stagePending && csRuns % 30 == 1) { ctx->CopySubresourceRegion(stage.Get(), 0, 0, 0, 0, surf[cur].Get(), 0, nullptr); stagePending = true; stageFrame = g_frame; }
+}
+static bool init() {
+    if (ready || failed) return ready;
+    failed = true;
+    if (FAILED(dev->CreateComputeShader(g_csSurfaceV5, sizeof g_csSurfaceV5, nullptr, &cs))) { Log("V5 ocean pass: CreateComputeShader failed"); return false; }
+    D3D11_BUFFER_DESC bd{sizeof(Cb), D3D11_USAGE_DYNAMIC, D3D11_BIND_CONSTANT_BUFFER, D3D11_CPU_ACCESS_WRITE, 0, 0};
+    if (FAILED(dev->CreateBuffer(&bd, nullptr, &cb))) return false;
+    bd.ByteWidth = 32; if (FAILED(dev->CreateBuffer(&bd, nullptr, &csCb))) return false;
+    D3D11_SAMPLER_DESC sd{D3D11_FILTER_MIN_MAG_MIP_LINEAR, D3D11_TEXTURE_ADDRESS_WRAP, D3D11_TEXTURE_ADDRESS_WRAP, D3D11_TEXTURE_ADDRESS_WRAP, 0, 1, D3D11_COMPARISON_NEVER, {0, 0, 0, 0}, 0, D3D11_FLOAT32_MAX};
+    if (FAILED(dev->CreateSamplerState(&sd, &smp))) return false;
+    for (int i = 0; i < 2; i++) {
+        D3D11_TEXTURE2D_DESC td{64, 64, 7, 1, DXGI_FORMAT_R16G16B16A16_FLOAT, {1, 0}, D3D11_USAGE_DEFAULT, D3D11_BIND_SHADER_RESOURCE | D3D11_BIND_UNORDERED_ACCESS | D3D11_BIND_RENDER_TARGET, 0, D3D11_RESOURCE_MISC_GENERATE_MIPS};
+        if (FAILED(dev->CreateTexture2D(&td, nullptr, &surf[i])) || FAILED(dev->CreateShaderResourceView(surf[i].Get(), nullptr, &surfSrv[i]))) return false;
+        D3D11_UNORDERED_ACCESS_VIEW_DESC ud{}; ud.Format = td.Format; ud.ViewDimension = D3D11_UAV_DIMENSION_TEXTURE2D; ud.Texture2D.MipSlice = 0;
+        if (FAILED(dev->CreateUnorderedAccessView(surf[i].Get(), &ud, &surfUav[i]))) return false;
+        const float z[4] = {0, 0, 1, 0}; ctx->ClearUnorderedAccessViewFloat(surfUav[i].Get(), z);
+    }
+    failed = false; ready = true;
+    Log("V5 ocean pass: ready (CS %zu bytes, PS %zu bytes)", sizeof g_csSurfaceV5, sizeof g_psOceanV5);
+    return true;
+}
+// oceanheightmapgen draw: HeightMap (s0) = the 64x64 tile, VS c81.x = cLayerScale (tile period, m), PS c77 = cWaveScale
+static unsigned g_v5Draws = 0;   // ocean-64 10/12: V5 ocean draws with PS_OceanV5 (BSPCHECK at exit)
+static void onHeightGen() {
+    if (VSC[81][0] != tileL || memcmp(waveScale, PSC[77], 12)) {   // (the game swaps two tiles every frame: log scale changes only)
+        Res* r = res(TEX[0]);
+        Log("V5 ocean pass: wave tile %s, cLayerScale %g (VS c81 %g %g %g %g), cEyePos c82 %g %g %g, cWaveScale %g %g %g %g",
+            texDesc(TEX[0]).c_str(), VSC[81][0], VSC[81][0], VSC[81][1], VSC[81][2], VSC[81][3], VSC[82][0], VSC[82][1], VSC[82][2], PSC[77][0], PSC[77][1], PSC[77][2], PSC[77][3]);
+        if (r && (r->w != 64 || r->h != 64)) WARN_ONCE("v5tile", "V5 ocean pass: wave tile is %ux%u, not 64x64: foam off", r->w, r->h);
+    }
+    tileId = TEX[0]; tileL = VSC[81][0]; memcpy(waveScale, PSC[77], 12);
+}
+static void beforeDraw() {
+    if (!init()) return;
+    ++g_v5Draws;
+    const Preset& P = kPreset[g_v.oceanV5Preset - 1];
+    Res* t = tileId ? res(tileId) : nullptr;
+    const bool tileOk = t && t->srv && t->w == 64 && t->h == 64 && tileL > 0.f;
+    if (!tileOk) noTile++;
+    float dt = PSC[34][0];   // cElapsedTime = seconds since the previous frame (log 09/12: 0.0167..0.0173)
+    if (!(dt >= 0.f && dt < 0.5f)) dt = 0.f;
+    if (tileOk && lastCsFrame != g_frame) {   // once per frame: slope / J / foam of the tile (+ foam decay from the previous one)
+        lastCsFrame = g_frame; simTime += dt;
+        const float cov = g_v.oceanV5FoamCov >= 0 ? g_v.oceanV5FoamCov / 1000.f : P.foamCov;
+        const bool useAuto = g_v.oceanV5Foam < 0 && cov > 0.f && autoN > 0;   // autoN, not autoBias >= 0: the J threshold is negative on a folding sea
+        const float bias = g_v.oceanV5Foam >= 0 ? g_v.oceanV5Foam / 100.f : (cov <= 0.f ? -1.f : (useAuto ? autoBias : P.csBias));
+        const float c[8] = {waveScale[0], waveScale[1], waveScale[2], tileL, dt, bias, useAuto ? autoScale : P.csScale, P.csDecay};
+        D3D11_MAPPED_SUBRESOURCE ms; if (SUCCEEDED(ctx->Map(csCb.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &ms))) { memcpy(ms.pData, c, sizeof c); ctx->Unmap(csCb.Get(), 0); }
+        ID3D11ShaderResourceView* nul[2] = {};
+        ctx->PSSetShaderResources(12, 2, nul); g_b.srv[12] = g_b.srv[13] = nullptr;
+        ID3D11ShaderResourceView* in[2] = {t->srv.Get(), surfSrv[cur].Get()};
+        ctx->CSSetShader(cs.Get(), nullptr, 0); ctx->CSSetConstantBuffers(0, 1, csCb.GetAddressOf());
+        ctx->CSSetShaderResources(0, 2, in); ctx->CSSetUnorderedAccessViews(0, 1, surfUav[cur ^ 1].GetAddressOf(), nullptr);
+        ctx->Dispatch(8, 8, 1);
+        ID3D11UnorderedAccessView* nu = nullptr; ctx->CSSetUnorderedAccessViews(0, 1, &nu, nullptr); ctx->CSSetShaderResources(0, 2, nul); ctx->CSSetShader(nullptr, nullptr, 0);
+        ctx->GenerateMips(surfSrv[cur ^ 1].Get());
+        cur ^= 1; csRuns++;
+        if (g_v.oceanV5Foam < 0 && (g_v.oceanV5FoamCov >= 0 ? g_v.oceanV5FoamCov / 1000.f : P.foamCov) > 0.f)
+            autoFoam(g_v.oceanV5FoamCov >= 0 ? g_v.oceanV5FoamCov / 1000.f : P.foamCov);
+    }
+    Cb c{};
+    memcpy(c.scatter, P.scatter, 16); memcpy(c.sss, P.sss, 16); memcpy(c.absorb, P.absorb, 16); memcpy(c.rough, P.rough, 16);
+    c.foam[0] = P.foam[0]; c.foam[1] = P.foam[1]; c.foam[2] = P.foam[2]; c.foam[3] = tileOk ? 1.f : 0.f;
+    c.tile[0] = tileL; c.tile[1] = tileL > 0.f ? 1.f / tileL : 0.f; c.tile[2] = P.skyGain; c.tile[3] = (waveScale[1] < 0.f ? -1.f : 1.f) / 0.46f;
+    {   // sun: cDirLightWorldSpaceDir c52 = direction TO the sun (building0F3: Phong with reflect(-c52, N)), cDirLightDiffuseColor c44;
+        // the last values the game set (the ocean PS does not use them; the passes before it set c52/c44 for the world)
+        float L[3] = {PSC[52][0], PSC[52][1], PSC[52][2]}; const float n = sqrtf(L[0] * L[0] + L[1] * L[1] + L[2] * L[2]);
+        if (n > 1e-4f) { c.sun[0] = L[0] / n; c.sun[1] = L[1] / n; c.sun[2] = L[2] / n; } else { c.sun[0] = 0.f; c.sun[1] = 0.5f; c.sun[2] = 0.866f; }
+        c.sun[3] = P.sunSpec * g_v.oceanV5Sun / 100.f; memcpy(c.sunCol, PSC[44], 12); c.sunCol[3] = P.sunMax;
+    }
+    memcpy(c.haze, P.haze, 16); c.haze[0] = g_v.oceanV5Haze ? 1.f : 0.f;
+    c.mix[0] = g_v.oceanV5Mix / 100.f; c.mix[1] = simTime; c.mix[2] = (float)g_v.oceanV5Dbg; c.mix[3] = g_v.oceanV5Macro / 100.f;
+    c.foam2[0] = g_v.oceanV5Foam2 ? 1.f : 0.f; c.foam2[1] = 0.45f; c.foam2[2] = 1.5f; c.foam2[3] = 0.7f;   // on, uv warp (tiles), edge softness, inner texture
+    c.ext[0] = g_v.oceanV5SunVis ? 1.f : 0.f; c.ext[1] = P.specRough; c.ext[2] = 0.4f; c.ext[3] = 170.f;   // sunvis, sun roughness floor, cube lod x roughness, foam mid-scale (m)
+    D3D11_MAPPED_SUBRESOURCE ms; if (SUCCEEDED(ctx->Map(cb.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &ms))) { memcpy(ms.pData, &c, sizeof c); ctx->Unmap(cb.Get(), 0); }
+    ctx->PSSetConstantBuffers(2, 1, cb.GetAddressOf());
+    ID3D11ShaderResourceView* srv[2] = {tileOk ? t->srv.Get() : nullptr, surfSrv[cur].Get()};
+    ctx->PSSetShaderResources(12, 2, srv); g_b.srv[12] = srv[0]; g_b.srv[13] = srv[1];
+    ctx->PSSetSamplers(12, 1, smp.GetAddressOf()); g_b.smp[12] = smp.Get();
+    g_texDirty = true;   // the next draw rebinds the game's t12/t13/s12 if it uses them
+    wakeh::beforeOcean(PSC[6]);   // ship wake S1: other PS + b3, only with ocean_v5_wake=1 and ships (else nothing)
+    if (draws++ < 2) Log("V5 ocean pass: draw %u frame %u: sun dir %.3f %.3f %.3f col %.3f %.3f %.3f | C6 eye %.1f %.1f %.1f, C28 %g, C34 %g %g, C74 %.3f %.3f %.3f, C87 %.3f %.3f %.3f, C89 %g %g %g, C90 %g %g %g %g, C91 %g %g %g %g, tile %s",
+        draws, g_frame, c.sun[0], c.sun[1], c.sun[2], c.sunCol[0], c.sunCol[1], c.sunCol[2], PSC[6][0], PSC[6][1], PSC[6][2], PSC[28][0], PSC[34][0], PSC[34][1],
+        PSC[74][0], PSC[74][1], PSC[74][2], PSC[87][0], PSC[87][1], PSC[87][2], PSC[89][0], PSC[89][1], PSC[89][2], PSC[90][0], PSC[90][1], PSC[90][2], PSC[90][3],
+        PSC[91][0], PSC[91][1], PSC[91][2], PSC[91][3], tileOk ? "ok" : "missing (no foam / SSS height)");
+}
+static void summary() { if (g_v.oceanV5) Log("V5 ocean pass: %u ocean draws, CS %u runs, %u draws without the wave tile, foam bias %s %.3f scale %.2f (%u readbacks; J p1 %.3f p50 %.3f)",
+    draws, csRuns, noTile, autoN ? "auto" : "preset", autoBias, autoScale, autoN, jP[1], jP[3]);
+    if (g_v.oceanV5 && autoN) Log("V5 ocean pass: foam %.1f%% of the wave tile at the last readback (seeds %.2f%%)", foamFrac * 100.f, covSeed * 100.f); }
+}   // namespace v5
+
+// profile of prepareDraw sections (QPC ticks), logged with the 10 s statistics
+static long long g_seg[6]; static uint32_t g_segN;
+static inline long long qpc() { LARGE_INTEGER q; QueryPerformanceCounter(&q); return q.QuadPart; }
+// common part of every draw: shaders, layout, states, constants, textures. upStride != 0: stream 0 = UP data.
+// [v] nan_watch=N (DX11 12/12, diagnosis, default 0 = off): ALL-ON USN21 has no 3D world and NaN matrices on the compass. Which draw
+// and frame gets the first NaN, and is the view itself NaN? At most N lines, see nanWatchDraw. Read-only.
+static void nanWatchDraw(const Shader& vs, const Shader& ps);
+static bool prepareDraw(uint32_t primType, uint32_t upStride, uint32_t upOffset, uint32_t& instances) {
+    instances = 1;
+    const bool clock = !g_lean; const long long q0 = clock ? qpc() : 0;
+    const D3D11_PRIMITIVE_TOPOLOGY tp = topo(primType);
+    if (tp == D3D11_PRIMITIVE_TOPOLOGY_UNDEFINED) { skip("triangle fan"); return false; }
+    static uint32_t mVS = ~0u, mPS = ~0u; static Shader *pVS, *pPS;           // shader lookups (memo reset by g_shaderGen)
+    static uint32_t mGen = ~0u;
+    if (mGen != g_shaderGen) { mGen = g_shaderGen; mVS = mPS = ~0u; }
+    if (curVS != mVS) { auto it = g_shaders.find(curVS); pVS = it == g_shaders.end() ? nullptr : &it->second; mVS = curVS; }
+    if (curPS != mPS) { auto it = g_shaders.find(curPS); pPS = it == g_shaders.end() ? nullptr : &it->second; mPS = curPS; }
+    if (!pVS || !pPS) { skip(curVS && curPS ? "shader not created" : "fixed function (no shader)"); return false; }
+    Shader& vs = *pVS; Shader& ps = *pPS;
+    if (!prepareShader(vs)) { skip("vs " + (vs.name.empty() ? std::string("not in shaders.bin") : vs.name)); return false; }
+    if (!prepareShader(ps)) { skip("ps " + (ps.name.empty() ? std::string("not in shaders.bin") : ps.name)); return false; }
+    uint32_t instMask = 0;
+    if (!upStride && (FREQ[0] & D3DSTREAMSOURCE_INDEXEDDATA)) {
+        instances = std::max(1u, FREQ[0] & 0x3FFFFFFF);
+        for (int s = 1; s < 16; s++) if (FREQ[s] & D3DSTREAMSOURCE_INSTANCEDATA) instMask |= 1u << s;
+    }
+    static uint32_t lk[5] = {~0u}; static Layout* lL;                          // layout memo
+    const uint32_t lkey[5] = {curVS, curDecl, curFVF, instMask, mGen};
+    Layout* L;
+    if (!memcmp(lk, lkey, sizeof lk)) L = lL;
+    else {
+        std::vector<D3DVERTEXELEMENT9> fv; const std::vector<D3DVERTEXELEMENT9>* decl;
+        if (curDecl) { auto d = g_decls.find(curDecl); if (d == g_decls.end()) { skip("unknown declaration"); return false; } decl = &d->second; }
+        else if (curFVF) { fv = fvfDecl(curFVF); decl = &fv; }
+        else { skip("no vertex declaration"); return false; }
+        L = layoutFor(vs, *decl, curDecl ? curDecl : curFVF, !curDecl, instMask);
+        memcpy(lk, lkey, sizeof lk); lL = L;
+    }
+    if (!L) { skip("input layout"); return false; }
+    const long long q1 = clock ? qpc() : 0;
+    uint32_t W, Hh, depthBits;
+    {
+        const uint32_t srgb = RS[D3DRS_SRGBWRITEENABLE] != 0, zen = RS[D3DRS_ZENABLE] != 0, sen = RS[D3DRS_STENCILENABLE] != 0;
+        if (g_tm.valid && g_b.valid && !memcmp(g_tm.rt, RT, sizeof RT) && g_tm.ds == DS && g_tm.srgb == srgb && g_tm.zen == zen && g_tm.sen == sen) {
+            W = g_tm.w; Hh = g_tm.h; depthBits = g_tm.bits;
+            if (!g_tm.ok) { skip("no render target"); return false; }
+        } else {
+            const bool ok = bindTargets(W, Hh, depthBits);
+            memcpy(g_tm.rt, RT, sizeof RT); g_tm.ds = DS; g_tm.srgb = srgb; g_tm.zen = zen; g_tm.sen = sen;
+            g_tm.w = W; g_tm.h = Hh; g_tm.bits = depthBits; g_tm.ok = ok; g_tm.valid = true;
+            g_b.srvValid = false;                                              // D3D11 unbinds SRVs that became outputs
+            if (!ok) { skip("no render target"); return false; }
+        }
+    }
+    markTargetsWritten();
+    const long long q2 = clock ? qpc() : 0;
+    const bool all = !g_b.valid;
+    {   // V7: viewport / scissor in the target's D3D11 pixels (identical to VP / SCISSOR without render scale); memo on the scaled values
+        const D3D11_VIEWPORT v = (g_vsx == 1.f && g_vsy == 1.f) ? VP : scaledVP(VP);
+        const D3D11_RECT s = (g_vsx == 1.f && g_vsy == 1.f) ? SCISSOR : scaledRect(SCISSOR, g_vsx, g_vsy);
+        if (all || memcmp(&g_b.vp, &v, sizeof v)) { ctx->RSSetViewports(1, &v); g_b.vp = v; }
+        if (all || memcmp(&g_b.sc, &s, sizeof s)) { ctx->RSSetScissorRects(1, &s); g_b.sc = s; }
+    }
+    if (all || g_b.il != L->il.Get()) { ctx->IASetInputLayout(L->il.Get()); g_b.il = L->il.Get(); }
+    if (all || g_b.topo != tp) { ctx->IASetPrimitiveTopology(tp); g_b.topo = tp; }
+    for (int s = 0; s < 16; s++) if (L->streamMask & (1u << s)) {
+        ID3D11Buffer* b; UINT st, of;
+        if (upStride && s == 0) { b = upVB.Get(); st = upStride; of = upOffset; }
+        else {
+            static ResSlot kept[16]; Res* r = resC(STREAM[s].id, kept[s]);
+            b = r ? r->buf.Get() : nullptr; st = STREAM[s].stride; of = STREAM[s].off;
+            if (!b) { skip("vertex buffer missing"); return false; }
+            // diagnostic (DX11 12/12, USN21 white box), same idea as the texture one below: drawn before any upload reached the host
+            if (!r->uploads && !r->warnedNoUp) {
+                r->warnedNoUp = true; static uint32_t shown;
+                if (++shown <= 100) Log("UNWRITTEN VB %u (%u bytes, usage %X) drawn, frame %u, stream %d stride %u off %u, vs %s ps %s%s", STREAM[s].id, r->bytes, r->usage,
+                                        g_frame, s, st, of, vs.name.c_str(), ps.name.c_str(), shown == 100 ? " (last line shown)" : "");
+            }
+        }
+        if (all || g_b.vb[s] != b || g_b.vst[s] != st || g_b.vof[s] != of) { ctx->IASetVertexBuffers(s, 1, &b, &st, &of); g_b.vb[s] = b; g_b.vst[s] = st; g_b.vof[s] = of; }
+    }
+    if (L->zero && (all || g_b.vb[16] != zeroVB.Get())) { UINT st = 0, of = 0; ctx->IASetVertexBuffers(16, 1, zeroVB.GetAddressOf(), &st, &of); g_b.vb[16] = zeroVB.Get(); }
+    if (all || g_b.vs != L->vs) { ctx->VSSetShader(L->vs, nullptr, 0); g_b.vs = L->vs; }
+    if (all || g_b.ps != ps.ps.Get()) { ctx->PSSetShader(ps.ps.Get(), nullptr, 0); g_b.ps = ps.ps.Get(); }
+    auto cbWrite = [](ID3D11Buffer* b, const void* p, size_t n) {   // dynamic constant buffer: rename, never stall
+        D3D11_MAPPED_SUBRESOURCE ms; if (SUCCEEDED(ctx->Map(b, 0, D3D11_MAP_WRITE_DISCARD, 0, &ms))) { memcpy(ms.pData, p, n); ctx->Unmap(b, 0); }
+    };
+    float dofSave[2]; const bool dofOff = !g_v.dof && ps.name.rfind("hdrfinalpass_dof", 0) == 0;   // [v] dof=0: sharp final pass
+    if (dofOff) { dofSave[0] = PSC[81][2]; dofSave[1] = PSC[82][0]; PSC[81][2] = PSC[82][0] = 0.f; pscDirty = true; g_pscTop = std::max(g_pscTop, 96u); }
+    if (g_cbOffsets) {
+        // registers the game never set read as 0 beyond the bound range (D3D11.1 rule), which is their value anyway
+        if (g_lean) {                                                          // only what the two shaders read; a change above that stays noted for a later shader
+            writeConstants(std::min(g_vscTop, vs.top), std::min(g_pscTop, ps.top));
+        } else if (vscDirty || pscDirty) {   // one map for both files, only the used registers; offsets in 16-constant units
+            const uint32_t vb = g_vscTop * 16, pb = g_pscTop * 16;
+            D3D11_MAP m = D3D11_MAP_WRITE_NO_OVERWRITE;
+            // wrap: DISCARD drops the whole ring, so BOTH files must be written again (07/12: only the dirty one was ->
+            // the other stage read discarded memory after every wrap: smeared geometry / colour streaks in battles)
+            if (cbRingPos + vb + pb > kCbRing) { cbRingPos = 0; m = D3D11_MAP_WRITE_DISCARD; vscDirty = pscDirty = true; }
+            D3D11_MAPPED_SUBRESOURCE ms;
+            if (SUCCEEDED(ctx->Map(cbRing.Get(), 0, m, 0, &ms))) {
+                if (vscDirty) { memcpy((uint8_t*)ms.pData + cbRingPos, VSC, vb); g_vsFirst = cbRingPos / 16; g_vsNum = g_vscTop; cbRingPos += vb; }
+                if (pscDirty) { memcpy((uint8_t*)ms.pData + cbRingPos, PSC, pb); g_psFirst = cbRingPos / 16; g_psNum = g_pscTop; cbRingPos += pb; }
+                ctx->Unmap(cbRing.Get(), 0);
+                vscDirty = pscDirty = false;
+            }
+        }
+        bindConstants(all);
+    } else {
+        if (vscDirty) { cbWrite(cbVS.Get(), VSC, sizeof VSC); vscDirty = false; }
+        if (pscDirty) { cbWrite(cbPS.Get(), PSC, sizeof PSC); pscDirty = false; }
+        if (all || g_b.vcb[0] != cbVS.Get()) { ctx->VSSetConstantBuffers(0, 1, cbVS.GetAddressOf()); g_b.vcb[0] = cbVS.Get(); }
+        if (all || g_b.pcb[0] != cbPS.Get()) { ctx->PSSetConstantBuffers(0, 1, cbPS.GetAddressOf()); g_b.pcb[0] = cbPS.Get(); }
+    }
+    if (dofOff) { PSC[81][2] = dofSave[0]; PSC[82][0] = dofSave[1]; pscDirty = true; WARN_ONCE("dofoff", "V: hdrfinalpass_dof drawn sharp (dof=0)"); }   // uploaded already: the next draw gets the game's values back
+    // D3D9 samples pixel centres at integer viewport coordinates, D3D11 at +0.5: move geometry half a pixel right/down
+    float fixVS[28] = {VP.Width > 0 ? 1.f / (VP.Width * g_vsx) : 0.f, VP.Height > 0 ? -1.f / (VP.Height * g_vsy) : 0.f, 0, 0};   // in D3D11 pixels (V7)
+    for (int i = 0; i < 6; i++) if (RS[D3DRS_CLIPPLANEENABLE] & (1u << i)) memcpy(&fixVS[4 + 4 * i], CLIPPLANE[i], 16);   // off = 0 plane
+    // alpha test, except when the alpha-to-coverage driver hack replaces it (as DXVK and the D3D9 drivers do)
+    const bool sharpA2C = !atocActive() && vA2C();   // V4: shader writes alpha = coverage around ref instead of discarding
+    const float fixPS[4] = {RS[D3DRS_ALPHATESTENABLE] && !atocActive() ? (float)RS[D3DRS_ALPHAFUNC] : 0.f, (RS[D3DRS_ALPHAREF] & 255) / 255.f, sharpA2C ? 1.f : 0.f, 0};
+    {   // only when changed
+        static float lastVS[28], lastPS[4]; static bool init;
+        if (!init || memcmp(lastVS, fixVS, sizeof fixVS)) { cbWrite(cbFixVS.Get(), fixVS, sizeof fixVS); memcpy(lastVS, fixVS, sizeof fixVS); }
+        if (!init || memcmp(lastPS, fixPS, sizeof fixPS)) { cbWrite(cbFixPS.Get(), fixPS, sizeof fixPS); memcpy(lastPS, fixPS, sizeof fixPS); }
+        init = true;
+    }
+    if (all || g_b.vcb[1] != cbFixVS.Get()) { ctx->VSSetConstantBuffers(1, 1, cbFixVS.GetAddressOf()); g_b.vcb[1] = cbFixVS.Get(); }
+    if (all || g_b.pcb[1] != cbFixPS.Get()) { ctx->PSSetConstantBuffers(1, 1, cbFixPS.GetAddressOf()); g_b.pcb[1] = cbFixPS.Get(); }
+    const long long q3 = clock ? qpc() : 0;
+    if (wrg::g_recTex) wrg::noteDraw(ps.name.c_str());   // DX11 09/12: white-rect guard, GUI textures of the frame after an event
+    if (wrg::g_attrOn) wrg::attrNote(ps.name.c_str());   // DX11 12/12: white-rect guard, which draw turns a SMALL block white (HUD art or not)
+    if (g_nanWatch > 0) nanWatchDraw(vs, ps);
+    const bool srvAll = all || !g_b.srvValid;
+    static uint32_t lastPsCmp = ~0u, lastVsCmp = ~0u, lastAniso = ~0u;
+    const uint32_t aniso = g_v.aniso && vAnisoPass(ps.pass) ? g_v.aniso : 0;   // V1
+    const bool texAll = srvAll || g_texDirty || !g_lean || ps.cmpMask != lastPsCmp || vs.cmpMask != lastVsCmp || aniso != lastAniso; const uint32_t texSlots = g_texSlots;
+    if (srvAll || g_texDirty || texSlots || ps.cmpMask != lastPsCmp || vs.cmpMask != lastVsCmp || aniso != lastAniso) {
+    lastPsCmp = ps.cmpMask; lastVsCmp = vs.cmpMask; lastAniso = aniso; g_texDirty = false; g_texSlots = 0; static ResSlot texKept[20];
+    for (int i = 0; i < 16; i++) {
+        if (!texAll && !(texSlots >> i & 1)) continue;
+        Res* r = TEX[i] ? resC(TEX[i], texKept[i]) : nullptr;
+        ID3D11ShaderResourceView* v = !r ? nullptr : r->hdSrv ? (SS[i][D3DSAMP_SRGBTEXTURE] ? r->hdSrvSrgb.Get() : r->hdSrv.Get())
+                                    : ((SS[i][D3DSAMP_SRGBTEXTURE] && r->srvSrgb) ? r->srvSrgb.Get() : r->srv.Get());
+        if (TEX[i] && !v && g_v.magenta) v = missingTexSrv(TEX[i], i, ps.name);   // DX11 09/12: bound by the game, nothing to sample here
+        ID3D11SamplerState* sm = samplerState(i, (ps.cmpMask >> i) & 1, aniso);
+        if (srvAll || g_b.srv[i] != v) { ctx->PSSetShaderResources(i, 1, &v); g_b.srv[i] = v; }
+        if (all || g_b.smp[i] != sm) { ctx->PSSetSamplers(i, 1, &sm); g_b.smp[i] = sm; }
+        // diagnostic: a texture that is not a render target, sampled while some of its levels never got data
+        // (D3D11 memory of such levels is undefined -> colour noise; seen 07/12 on a cruiser's stern)
+        if (r && r->tex && !r->copiesIn && !r->warnedNoUp && !(r->usage & (D3DUSAGE_RENDERTARGET | D3DUSAGE_DEPTHSTENCIL)) && r->type <= RT_VOLUME) {
+            const uint32_t lv = (r->usage & D3DUSAGE_AUTOGENMIPMAP) ? 1 : std::min(r->levels, 63u);
+            const uint64_t full = (1ull << lv) - 1;
+            if ((r->upMask & full) != full) {
+                r->warnedNoUp = true;
+                Log("texture %s sampled (s%d, ps %s) with levels never uploaded: mask %llX", texDesc(TEX[i]).c_str(), i, ps.name.c_str(), (unsigned long long)r->upMask);
+            }
+        }
+    }
+    for (int i = 0; i < 4; i++) {
+        static const bool noVsTex = getenv("R4_NO_VS_TEX") != nullptr;   // debug: vertex textures off
+        if (!texAll && !(texSlots >> (16 + i) & 1)) continue;
+        Res* r = TEX[16 + i] && !noVsTex ? resC(TEX[16 + i], texKept[16 + i]) : nullptr; ID3D11ShaderResourceView* v = r ? r->srv.Get() : nullptr;
+        ID3D11SamplerState* sm = samplerState(16 + i, (vs.cmpMask >> i) & 1);
+        if (srvAll || g_b.vsrv[i] != v) { ctx->VSSetShaderResources(i, 1, &v); g_b.vsrv[i] = v; }
+        if (all || g_b.vsmp[i] != sm) { ctx->VSSetSamplers(i, 1, &sm); g_b.vsmp[i] = sm; }
+    }
+    }
+    g_b.srvValid = true;
+    const long long q4 = clock ? qpc() : 0;
+    static uint32_t rsDone, rsDepth; if (!g_lean || all || rsDone != g_rsGen || rsDepth != depthBits) { rsDone = g_rsGen; rsDepth = depthBits;   // blend, depth and raster state follow from the render states alone
+    float bf[4] = {((RS[D3DRS_BLENDFACTOR] >> 16) & 255) / 255.f, ((RS[D3DRS_BLENDFACTOR] >> 8) & 255) / 255.f, (RS[D3DRS_BLENDFACTOR] & 255) / 255.f, (RS[D3DRS_BLENDFACTOR] >> 24) / 255.f};
+    ID3D11BlendState* bs = blendState(); ID3D11DepthStencilState* dss = depthState(); ID3D11RasterizerState* rst = rasterState(depthBits);
+    const UINT sref = RS[D3DRS_STENCILREF] & 255;
+    if (all || g_b.bs != bs || memcmp(g_b.bf, bf, sizeof bf)) { ctx->OMSetBlendState(bs, bf, 0xFFFFFFFF); g_b.bs = bs; memcpy(g_b.bf, bf, sizeof bf); }
+    if (all || g_b.dss != dss || g_b.sref != sref) { ctx->OMSetDepthStencilState(dss, sref); g_b.dss = dss; g_b.sref = sref; }
+    if (all || g_b.rs != rst) { ctx->RSSetState(rst); g_b.rs = rst; }
+    }
+    g_b.valid = true;
+    g_quick = {g_stateGen, primType, L, std::min(g_vscTop, vs.top), std::min(g_pscTop, ps.top)}; g_quickVs = &vs; g_quickPs = &ps; if (upStride || instances != 1 || dofOff || g_dump || wrg::g_recTex || wrg::g_attrOn || g_nanWatch > 0 || !g_cbOffsets || !g_lean || g_gpuProf) g_quick.gen = 0;
+    const long long q5 = clock ? qpc() : 0;
+    g_seg[0] += q1 - q0; g_seg[1] += q2 - q1; g_seg[2] += q3 - q2; g_seg[3] += q4 - q3; g_seg[4] += q5 - q4; g_segN++;
+    g_drawn++; g_frameDraws++;
+    if (g_dump == 1) { g_dumpDirty = true; g_probePending = g_probeX >= 0; }
+    if (g_dump) {
+        std::string tx; for (int i = 0; i < 20; i++) if (TEX[i]) tx += " s" + std::to_string(i) + "=" + texDesc(TEX[i]) + (SS[i < 20 ? i : 0][D3DSAMP_SRGBTEXTURE] ? "srgb" : "");
+        { float db, sb; memcpy(&db, &RS[D3DRS_DEPTHBIAS], 4); memcpy(&sb, &RS[D3DRS_SLOPESCALEDEPTHBIAS], 4);
+          Log("  draw %u zfunc %u bias %g slope %g depthBits %u stencil %u (func %u ref %u mask %X wmask %X fail %u zfail %u pass %u 2side %u) clipplanes %X", g_frameDraws, RS[D3DRS_ZFUNC], db, sb, depthBits, RS[D3DRS_STENCILENABLE],
+              RS[D3DRS_STENCILFUNC], RS[D3DRS_STENCILREF], RS[D3DRS_STENCILMASK], RS[D3DRS_STENCILWRITEMASK], RS[D3DRS_STENCILFAIL], RS[D3DRS_STENCILZFAIL], RS[D3DRS_STENCILPASS], RS[D3DRS_TWOSIDEDSTENCILMODE], RS[D3DRS_CLIPPLANEENABLE]); }
+        Log("  draw %u prim %u vs %s ps %s rt0 %s ds %s vp %.0f,%.0f %.0fx%.0f blend %u(%u,%u) z %u/%u cull %u atest %u/%u srgbw %u cw %X%s",
+            g_frameDraws, primType, vs.name.c_str(), ps.name.c_str(), texDesc(surfRes(RT[0]) ? g_surf[RT[0]].res : 0).c_str(), texDesc(surfRes(DS) ? g_surf[DS].res : 0).c_str(),
+            VP.TopLeftX, VP.TopLeftY, VP.Width, VP.Height, RS[D3DRS_ALPHABLENDENABLE], RS[D3DRS_SRCBLEND], RS[D3DRS_DESTBLEND], RS[D3DRS_ZENABLE], RS[D3DRS_ZWRITEENABLE],
+            RS[D3DRS_CULLMODE], RS[D3DRS_ALPHATESTENABLE], RS[D3DRS_ALPHAREF], RS[D3DRS_SRGBWRITEENABLE], RS[D3DRS_COLORWRITEENABLE], tx.c_str());
+        {   // samplers (08/12, blurry carrier deck): D3D9 filters min/mag/mip, max aniso, LOD bias, max mip level + the host's V1 aniso
+            std::string sm; const uint32_t an = g_v.aniso && vAnisoPass(ps.pass) ? g_v.aniso : 0;
+            for (int i = 0; i < 16; i++) if (TEX[i]) { float lb; memcpy(&lb, &SS[i][D3DSAMP_MIPMAPLODBIAS], 4); char b[96];
+                sprintf_s(b, " s%d=f%u/%u/%u a%u lb%g mml%u", i, SS[i][D3DSAMP_MINFILTER], SS[i][D3DSAMP_MAGFILTER], SS[i][D3DSAMP_MIPFILTER], SS[i][D3DSAMP_MAXANISOTROPY], lb, SS[i][D3DSAMP_MAXMIPLEVEL]); sm += b; }
+            Log("  draw %u samplers: pass %u host aniso %u%s", g_frameDraws, ps.pass, an, sm.c_str());
+        }
+        if (vs.name.rfind("gui", 0) == 0) {   // DX11 09/12 21:00 (B21: the white box = draw of guicursor0T3 on the back buffer): GUI draws of a
+            // dump frame also log the constants their VS/PS read (c15-18 view-proj, c77+ world / element scale+offset / colour), the
+            // vertex declaration and the first vertices of stream 0 read back from the GPU buffer -> geometry vs constants vs colour.
+            auto f4 = [](const float* v) { char b[80]; sprintf_s(b, "(%g %g %g %g)", v[0], v[1], v[2], v[3]); return std::string(b); };
+            std::string k = " vs c15-18"; for (int r = 15; r < 19; r++) k += f4(VSC[r]);
+            k += " c77-88"; for (int r = 77; r < 89; r++) k += f4(VSC[r]);
+            k += " | ps c77-81"; for (int r = 77; r < 82; r++) k += f4(PSC[r]);
+            Log("  draw %u gui consts%s", g_frameDraws, k.c_str());
+            std::string dl; auto dc = g_decls.find(curDecl);
+            if (dc != g_decls.end()) for (const auto& e : dc->second) { char b[64]; sprintf_s(b, " [s%u +%u t%u u%u/%u]", e.Stream, e.Offset, e.Type, e.Usage, e.UsageIndex); dl += b; }
+            else { char b[32]; sprintf_s(b, " fvf %X", curFVF); dl = b; }
+            std::string vx; Res* vb = res(STREAM[0].id);
+            if (vb && vb->buf && STREAM[0].stride && STREAM[0].off < vb->bytes) {
+                const uint32_t n = std::min<uint32_t>(vb->bytes - STREAM[0].off, std::min<uint32_t>(8u, (vb->bytes - STREAM[0].off) / STREAM[0].stride) * STREAM[0].stride);
+                D3D11_BUFFER_DESC bd{}; bd.ByteWidth = (n + 15) & ~15u; bd.Usage = D3D11_USAGE_STAGING; bd.CPUAccessFlags = D3D11_CPU_ACCESS_READ;
+                ComPtr<ID3D11Buffer> st;
+                if (n && SUCCEEDED(dev->CreateBuffer(&bd, nullptr, &st))) {
+                    D3D11_BOX bx{STREAM[0].off, 0, 0, STREAM[0].off + n, 1, 1}; ctx->CopySubresourceRegion(st.Get(), 0, 0, 0, 0, vb->buf.Get(), 0, &bx);
+                    D3D11_MAPPED_SUBRESOURCE ms;
+                    if (SUCCEEDED(ctx->Map(st.Get(), 0, D3D11_MAP_READ, 0, &ms))) {
+                        const uint8_t* q = (const uint8_t*)ms.pData;
+                        for (uint32_t v = 0; v * STREAM[0].stride < n; v++) {
+                            vx += " v" + std::to_string(v) + ":";
+                            for (uint32_t w = 0; w + 4 <= STREAM[0].stride && w < 32; w += 4) { uint32_t x; float f; memcpy(&x, q + v * STREAM[0].stride + w, 4); memcpy(&f, &x, 4); char b[40]; sprintf_s(b, (std::fabs(f) < 1e7f && std::fabs(f) > 1e-7f) || x == 0 ? " %g" : " %08X", f, x); if (!((std::fabs(f) < 1e7f && std::fabs(f) > 1e-7f) || x == 0)) sprintf_s(b, " %08X", x); vx += b; }
+                        }
+                        ctx->Unmap(st.Get(), 0);
+                    }
+                }
+            }
+            Log("  draw %u gui decl%s | vb %u (%u bytes, usage %X) off %u stride %u:%s", g_frameDraws, dl.c_str(), STREAM[0].id, vb ? vb->bytes : 0, vb ? vb->usage : 0, STREAM[0].off, STREAM[0].stride, vx.c_str());
+        }
+    }
+    if (g_v.aa == 1 && ps.name.rfind("hdrfinalpass", 0) == 0) g_aaPending = true;   // V4: FXAA on this target after the draw
+    if (ps.v5 == 1) v5::beforeDraw(); else if (ps.v5 == 2) v5::onHeightGen();   // V5 ocean pass (ocean_v5=1 only)
+    return true;
+}
+static void unbindInputs() { ID3D11ShaderResourceView* z[16] = {}; ctx->PSSetShaderResources(0, 16, z); ctx->VSSetShaderResources(0, 4, z); g_b.srvValid = false; }
+
+// ------------------------------------------------------------------ clear / blit
+static void fsQuad(ID3D11PixelShader* ps, ID3D11ShaderResourceView* srv, ID3D11SamplerState* smp, const float uv[4], const float color[4], float z) {
+    float cb[12] = {uv[0], uv[1], uv[2], uv[3], color[0], color[1], color[2], color[3], z, 0, 0, 0};
+    ctx->UpdateSubresource(cbBlit.Get(), 0, nullptr, cb, 0, 0);
+    ctx->IASetInputLayout(nullptr); ctx->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+    ctx->VSSetShader(blitVS.Get(), nullptr, 0); ctx->PSSetShader(ps, nullptr, 0);
+    ctx->VSSetConstantBuffers(0, 1, cbBlit.GetAddressOf()); ctx->PSSetConstantBuffers(0, 1, cbBlit.GetAddressOf());
+    ctx->PSSetShaderResources(0, 1, &srv); ctx->PSSetSamplers(0, 1, &smp);
+    ctx->RSSetState(rsBlit.Get());
+    ctx->Draw(3, 0);
+    unbindInputs();
+}
+// Debug (dump frame after F11): PNG of a render target's current content, converted to BGRA8 (floats clamp to 0..1).
+// Written to <analysis>\r4_dump\NNN_r<id>_f<d3dfmt>_<w>x<h>.png in the order the targets are left.
+static int g_dumpShot;
+static std::string g_dumpDir;
+static std::vector<uint32_t> g_probeTex;     // r4_probe.txt "tex <id>": resources saved at the end of the dump frame
+static void snapshotTarget(uint32_t surfId, uint32_t resId = 0, const char* toPath = nullptr) {
+    SurfRef s{resId, 0, 0}; Res* r = resId ? res(resId) : surfRes(surfId, &s);
+    if (resId) g_surf[0xFFFFFFF0u] = s, surfId = 0xFFFFFFF0u;   // label for the file name
+    ID3D11Resource* rtex = nullptr; ID3D11ShaderResourceView* rsrv = nullptr;
+    if (!r || r->type == RT_SURF_DS || r->type == RT_CUBE || r->type == RT_VOLUME || (!toPath && g_dumpShot >= 80) || !resolve(r, &rtex, &rsrv) || !rsrv) return;
+    const UINT w = std::max(1u, r->w >> s.level), h = std::max(1u, r->h >> s.level);
+    D3D11_TEXTURE2D_DESC td{w, h, 1, 1, DXGI_FORMAT_B8G8R8A8_UNORM, {1, 0}, D3D11_USAGE_DEFAULT, D3D11_BIND_RENDER_TARGET, 0, 0};
+    ComPtr<ID3D11Texture2D> t; ComPtr<ID3D11RenderTargetView> v;
+    if (FAILED(dev->CreateTexture2D(&td, nullptr, &t)) || FAILED(dev->CreateRenderTargetView(t.Get(), nullptr, &v))) return;
+    ID3D11RenderTargetView* vv = v.Get(); ctx->OMSetRenderTargets(1, &vv, nullptr);
+    ctx->OMSetBlendState(bsOff.Get(), nullptr, 0xFFFFFFFF); ctx->OMSetDepthStencilState(dsOff.Get(), 0);
+    D3D11_VIEWPORT vp{0, 0, (float)w, (float)h, 0, 1}; ctx->RSSetViewports(1, &vp); D3D11_RECT sc{0, 0, (LONG)w, (LONG)h}; ctx->RSSetScissorRects(1, &sc);
+    const float uv[4] = {0, 0, 1, 1}, col[4] = {};
+    fsQuad(blitPS.Get(), rsrv, sampPoint.Get(), uv, col, 0);
+    td.Usage = D3D11_USAGE_STAGING; td.BindFlags = 0; td.CPUAccessFlags = D3D11_CPU_ACCESS_READ;
+    ComPtr<ID3D11Texture2D> stg; if (FAILED(dev->CreateTexture2D(&td, nullptr, &stg))) return;
+    ctx->CopyResource(stg.Get(), t.Get());
+    D3D11_MAPPED_SUBRESOURCE ms; if (FAILED(ctx->Map(stg.Get(), 0, D3D11_MAP_READ, 0, &ms))) return;
+    std::vector<uint8_t> px((size_t)w * h * 4);
+    const bool alphaView = toPath && strstr(toPath, "_alpha");   // replay debugging: the alpha channel as grey
+    for (UINT y = 0; y < h; y++) {
+        memcpy(&px[(size_t)y * w * 4], (uint8_t*)ms.pData + (size_t)y * ms.RowPitch, w * 4);
+        for (UINT x = 0; x < w; x++) { uint8_t* q = &px[((size_t)y * w + x) * 4]; if (alphaView) q[0] = q[1] = q[2] = q[3]; q[3] = 255; }
+    }
+    ctx->Unmap(stg.Get(), 0);
+    if (g_dumpDir.empty()) { g_dumpDir = (g_out / "r4_dump").string(); std::error_code ec; fs::create_directories(g_dumpDir, ec); }
+    char p[MAX_PATH]; sprintf_s(p, "%s\\%06u_%03d_r%u_f%u_%ux%u.png", g_dumpDir.c_str(), g_frame, g_dumpShot++, g_surf.count(surfId) ? g_surf[surfId].res : surfId, r->fmt, w, h);
+    if (toPath) strcpy_s(p, toPath);
+    ComPtr<IWICImagingFactory> f; if (FAILED(CoCreateInstance(CLSID_WICImagingFactory, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&f)))) return;
+    std::string ps(p); std::wstring wp(ps.begin(), ps.end());
+    DeleteFileW(wp.c_str());   // 13/12: copies of the game share files by hard link: a new file, never a write into the shared one
+    ComPtr<IWICStream> st; f->CreateStream(&st); if (FAILED(st->InitializeFromFilename(wp.c_str(), GENERIC_WRITE))) return;
+    ComPtr<IWICBitmapEncoder> enc; f->CreateEncoder(GUID_ContainerFormatPng, nullptr, &enc); enc->Initialize(st.Get(), WICBitmapEncoderNoCache);
+    ComPtr<IWICBitmapFrameEncode> fr; enc->CreateNewFrame(&fr, nullptr); fr->Initialize(nullptr); fr->SetSize(w, h);
+    WICPixelFormatGUID pf = GUID_WICPixelFormat32bppBGRA; fr->SetPixelFormat(&pf);
+    fr->WritePixels(h, w * 4, (UINT)px.size(), px.data()); fr->Commit(); enc->Commit();
+    Log("  snapshot %s", p);
+}
+// Debug (dump frame): <analysis>\r4_probe.txt = "x y" -> after every draw, log the pixel (x, y) of render target 0 when
+// it changed. Finds the draw that writes a wrong pixel.
+static std::string g_probeLast; static uint32_t g_probeRT;
+static void probeLoad() {
+    g_probeX = g_probeY = -1; g_probeLast.clear(); g_probeRT = 0; g_probeTex.clear();
+    std::ifstream f(g_out / "r4_probe.txt"); int x, y; if (f >> x >> y) { g_probeX = x; g_probeY = y; Log("  probe pixel %d,%d", x, y); }
+    else if (g_wrgProbeX >= 0) { g_probeX = g_wrgProbeX; g_probeY = g_wrgProbeY; Log("  probe pixel %d,%d (inside the white box of the white-rect guard; back-buffer pixels)", g_probeX, g_probeY); }
+    f.clear(); std::string w; uint32_t id;
+    while (f >> w >> id) if (w == "tex") g_probeTex.push_back(id);
+}
+static float half2f(uint16_t h) {
+    const uint32_t s = (h >> 15) & 1, e = (h >> 10) & 31, m = h & 1023;
+    float v = e == 0 ? std::ldexp((float)m, -24) : e == 31 ? (m ? NAN : INFINITY) : std::ldexp((float)(m | 1024), (int)e - 25);
+    return s ? -v : v;
+}
+static void probeAfterDraw(const char* what) {
+    g_probePending = false;
+    SurfRef s; Res* r = surfRes(RT[0], &s);
+    if (!r || !r->tex || r->type == RT_CUBE || r->type == RT_VOLUME) return;
+    const UINT w = std::max(1u, r->w >> s.level), h = std::max(1u, r->h >> s.level);
+    if (g_probeX < 0 || (UINT)g_probeX >= w || (UINT)g_probeY >= h) return;
+    D3D11_TEXTURE2D_DESC td; ((ID3D11Texture2D*)r->tex.Get())->GetDesc(&td);
+    td.Width = td.Height = 1; td.MipLevels = td.ArraySize = 1; td.SampleDesc = {1, 0}; td.Usage = D3D11_USAGE_STAGING; td.BindFlags = 0; td.CPUAccessFlags = D3D11_CPU_ACCESS_READ; td.MiscFlags = 0;
+    ComPtr<ID3D11Texture2D> stg; if (FAILED(dev->CreateTexture2D(&td, nullptr, &stg))) return;
+    D3D11_BOX b{(UINT)g_probeX, (UINT)g_probeY, 0, (UINT)g_probeX + 1, (UINT)g_probeY + 1, 1};
+    ID3D11Resource* rtex = nullptr; ID3D11ShaderResourceView* rsrv = nullptr; if (!resolve(r, &rtex, &rsrv)) return;
+    ctx->CopySubresourceRegion(stg.Get(), 0, 0, 0, 0, rtex, D3D11CalcSubresource(s.level, s.face, r->levels), &b);
+    D3D11_MAPPED_SUBRESOURCE ms; if (FAILED(ctx->Map(stg.Get(), 0, D3D11_MAP_READ, 0, &ms))) return;
+    char v[96]; const uint8_t* p = (const uint8_t*)ms.pData;
+    if (r->fmt == D3DFMT_A16B16G16R16F) { const uint16_t* q = (const uint16_t*)p; sprintf_s(v, "rgba %.3f %.3f %.3f %.3f", half2f(q[0]), half2f(q[1]), half2f(q[2]), half2f(q[3])); }
+    else sprintf_s(v, "raw %02X %02X %02X %02X (b g r a for 8888)", p[0], p[1], p[2], p[3]);
+    ctx->Unmap(stg.Get(), 0);
+    const std::string cur = std::to_string(RT[0]) + v;
+    if (cur != g_probeLast || g_probeRT != RT[0]) Log("  probe after %s %u -> rt %u (fmt %u): %s", what, g_frameDraws, g_surf[RT[0]].res, r->fmt, v);
+    g_probeLast = cur; g_probeRT = RT[0];
+}
+static void argb(uint32_t c, float o[4]) { o[0] = ((c >> 16) & 255) / 255.f; o[1] = ((c >> 8) & 255) / 255.f; o[2] = (c & 255) / 255.f; o[3] = (c >> 24) / 255.f; }
+
+static void doClear(const ClearRec& c, const int32_t* rects) {
+    uint32_t W, Hh, depthBits;
+    // sRGB write applies to Clear too (DXVK, the game's own renderer, clears through the sRGB view; fuzz test 07/12)
+    const bool any = bindTargets(W, Hh, depthBits);
+    g_tm.valid = false;   // targets rebound here: the draw cache re-checks (g_rtW now matches this binding anyway)
+    if (!any) return;
+    markTargetsWritten();
+    float col[4]; argb(c.color, col);
+    const bool full = !c.count && VP.TopLeftX == 0 && VP.TopLeftY == 0 && (uint32_t)VP.Width == W && (uint32_t)VP.Height == Hh && !RS[D3DRS_SCISSORTESTENABLE];
+    ID3D11RenderTargetView* rtv[4] = {}; ID3D11DepthStencilView* dsv = nullptr;
+    ctx->OMGetRenderTargets(4, rtv, &dsv);
+    if (g_dump) Log("  clear flags %u color %08X z %g stencil %u rects %u rt0 %s ds %s (%ux%u, dsv %s) full %d", c.flags, c.color, c.z, c.stencil, c.count,
+                    texDesc(surfRes(RT[0]) ? g_surf[RT[0]].res : 0).c_str(), texDesc(surfRes(DS) ? g_surf[DS].res : 0).c_str(), W, Hh, dsv ? "bound" : "NONE", (int)full);
+    if (full) {
+        if (c.flags & D3DCLEAR_TARGET) for (auto* v : rtv) if (v) ctx->ClearRenderTargetView(v, col);
+        if (dsv && (c.flags & (D3DCLEAR_ZBUFFER | D3DCLEAR_STENCIL)))
+            ctx->ClearDepthStencilView(dsv, ((c.flags & D3DCLEAR_ZBUFFER) ? D3D11_CLEAR_DEPTH : 0) | ((c.flags & D3DCLEAR_STENCIL) ? D3D11_CLEAR_STENCIL : 0), c.z, (UINT8)c.stencil);
+    } else {   // partial clear: quad limited by viewport, scissor and rects
+        D3D11_BLEND_DESC bd{}; for (int i = 0; i < 4; i++) bd.RenderTarget[i].RenderTargetWriteMask = (c.flags & D3DCLEAR_TARGET) ? 15 : 0;
+        ComPtr<ID3D11BlendState> bs; dev->CreateBlendState(&bd, &bs);
+        D3D11_DEPTH_STENCIL_DESC dd{}; dd.DepthEnable = (c.flags & D3DCLEAR_ZBUFFER) != 0; dd.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ALL; dd.DepthFunc = D3D11_COMPARISON_ALWAYS;
+        dd.StencilEnable = (c.flags & D3DCLEAR_STENCIL) != 0; dd.StencilReadMask = dd.StencilWriteMask = 0xFF;
+        dd.FrontFace = dd.BackFace = {D3D11_STENCIL_OP_REPLACE, D3D11_STENCIL_OP_REPLACE, D3D11_STENCIL_OP_REPLACE, D3D11_COMPARISON_ALWAYS};
+        ComPtr<ID3D11DepthStencilState> ds; dev->CreateDepthStencilState(&dd, &ds);
+        ctx->OMSetBlendState(bs.Get(), nullptr, 0xFFFFFFFF); ctx->OMSetDepthStencilState(ds.Get(), c.stencil & 255);
+        D3D11_VIEWPORT vp = scaledVP(VP); vp.MinDepth = 0; vp.MaxDepth = 1; ctx->RSSetViewports(1, &vp);   // V7: D3D11 pixels
+        std::vector<D3D11_RECT> rs;
+        D3D11_RECT v{(LONG)VP.TopLeftX, (LONG)VP.TopLeftY, (LONG)(VP.TopLeftX + VP.Width), (LONG)(VP.TopLeftY + VP.Height)};
+        if (RS[D3DRS_SCISSORTESTENABLE]) { v.left = std::max(v.left, SCISSOR.left); v.top = std::max(v.top, SCISSOR.top); v.right = std::min(v.right, SCISSOR.right); v.bottom = std::min(v.bottom, SCISSOR.bottom); }
+        if (!c.count) rs.push_back(v);
+        for (uint32_t i = 0; i < c.count; i++) rs.push_back({std::max<LONG>(v.left, rects[4 * i]), std::max<LONG>(v.top, rects[4 * i + 1]), std::min<LONG>(v.right, rects[4 * i + 2]), std::min<LONG>(v.bottom, rects[4 * i + 3])});
+        const float uv[4] = {0, 0, 1, 1};
+        for (auto& r : rs) { if (r.right <= r.left || r.bottom <= r.top) continue; const D3D11_RECT s = scaledRect(r, g_vsx, g_vsy); ctx->RSSetScissorRects(1, &s); fsQuad(fillPS.Get(), nullptr, sampPoint.Get(), uv, col, c.z); }
+    }
+    for (auto* v : rtv) if (v) v->Release();
+    if (dsv) dsv->Release();
+}
+static void colorFill(uint32_t sid, const int32_t* rect, uint32_t color) {
+    Res* r; uint32_t lv; ID3D11RenderTargetView* v = rtvOf(sid, false, &r, &lv);
+    if (!v) return;
+    r->rsvDirty = true;
+    float col[4]; argb(color, col);
+    if (!rect) { ctx->ClearRenderTargetView(v, col); return; }
+    ctx->OMSetRenderTargets(1, &v, nullptr); ctx->OMSetBlendState(bsOff.Get(), nullptr, 0xFFFFFFFF); ctx->OMSetDepthStencilState(dsOff.Get(), 0);
+    D3D11_VIEWPORT vp{0, 0, (float)std::max(1u, r->w11 >> lv), (float)std::max(1u, r->h11 >> lv), 0, 1}; ctx->RSSetViewports(1, &vp);
+    const D3D11_RECT sc = scaledRect({rect[0], rect[1], rect[2], rect[3]}, r->w ? (float)r->w11 / r->w : 1.f, r->h ? (float)r->h11 / r->h : 1.f); ctx->RSSetScissorRects(1, &sc);
+    const float uv[4] = {0, 0, 1, 1}; fsQuad(fillPS.Get(), nullptr, sampPoint.Get(), uv, col, 0);
+}
+static void stretch(const StretchRec& s) {
+    SurfRef a, b; Res* ra = surfRes(s.src, &a); Res* rb = surfRes(s.dst, &b);
+    if (!ra || !rb || !ra->tex || !rb->tex) { WARN_ONCE("stretchmiss", "StretchRect with unknown surface(s) %u -> %u", s.src, s.dst); return; }
+    rb->rsvDirty = true;
+    const uint32_t aw = std::max(1u, ra->w >> a.level), ah = std::max(1u, ra->h >> a.level), bw = std::max(1u, rb->w >> b.level), bh = std::max(1u, rb->h >> b.level);
+    int32_t sr[4] = {0, 0, (int32_t)aw, (int32_t)ah}, dr[4] = {0, 0, (int32_t)bw, (int32_t)bh};
+    if (s.hasSrc) memcpy(sr, s.srcRect, 16);
+    if (s.hasDst) memcpy(dr, s.dstRect, 16);
+    // V7: from here on everything is in D3D11 pixels of each surface (same numbers without render scale)
+    const uint32_t aw11 = std::max(1u, ra->w11 >> a.level), ah11 = std::max(1u, ra->h11 >> a.level), bw11 = std::max(1u, rb->w11 >> b.level), bh11 = std::max(1u, rb->h11 >> b.level);
+    const bool scaledAny = aw11 != aw || ah11 != ah || bw11 != bw || bh11 != bh;
+    if (scaledAny && ra->fm.bw == 1 && rb->fm.bw == 1) {
+        auto sc4 = [](int32_t* q, float fx, float fy) { q[0] = (int32_t)lroundf(q[0] * fx); q[1] = (int32_t)lroundf(q[1] * fy); q[2] = (int32_t)lroundf(q[2] * fx); q[3] = (int32_t)lroundf(q[3] * fy); };
+        sc4(sr, (float)aw11 / aw, (float)ah11 / ah); sc4(dr, (float)bw11 / bw, (float)bh11 / bh);
+    }
+    const uint32_t aw9 = aw, ah9 = ah; (void)aw9; (void)ah9;
+    const uint32_t awD = scaledAny ? aw11 : aw, ahD = scaledAny ? ah11 : ah;
+    const bool sameSize = sr[2] - sr[0] == dr[2] - dr[0] && sr[3] - sr[1] == dr[3] - dr[1];
+    const bool whole = sameSize && sr[0] == 0 && sr[1] == 0 && (uint32_t)sr[2] == awD && (uint32_t)sr[3] == ahD && dr[0] == 0 && dr[1] == 0;
+    {   // inventory of the kinds of StretchRect the game does (luong V clear/copy work), once per kind
+        char k[160]; sprintf_s(k, "stretch res%u fmt%u %ux%u x%u lv%u -> res%u fmt%u %ux%u x%u lv%u rect %d,%d-%d,%d -> %d,%d-%d,%d filter %u", g_surf[s.src].res, ra->fmt, aw, ah, ra->samples, a.level,
+                      g_surf[s.dst].res, rb->fmt, bw, bh, rb->samples, b.level, sr[0], sr[1], sr[2], sr[3], dr[0], dr[1], dr[2], dr[3], s.filter);
+        WARN_ONCE(k, "%s", k);
+    }
+    // MSAA -> MSAA of the same kind: whole-surface copy only (D3D11 rule)
+    if (ra->samples > 1 && rb->samples == ra->samples && whole && ra->fm.res == rb->fm.res) { ctx->CopySubresourceRegion(rb->tex.Get(), 0, 0, 0, 0, ra->tex.Get(), 0, nullptr); return; }
+    // MSAA source (the game's scene resolve, 5886 -> texture): resolve first, then copy / scale from the resolved copy
+    ID3D11Resource* srcTex = ra->tex.Get(); ID3D11ShaderResourceView* srcSrv = nullptr;
+    if (ra->samples > 1 && rb->samples == 1 && whole && ra->fm.res == rb->fm.res && !rb->fm.depth && !ra->fm.depth && rb->w11 == ra->w11 && rb->h11 == ra->h11 && g_directResolve) {
+        // luong V clear/copy: resolve straight into the destination (saves the copy out of the resolve texture, 1080p FP16 = 16 MB r+w)
+        ctx->ResolveSubresource(rb->tex.Get(), D3D11CalcSubresource(b.level, b.face, rb->levels), ra->tex.Get(), 0, ra->fm.lin); g_resolves++; return;
+    }
+    if (ra->samples > 1) {
+        if (!resolve(ra, &srcTex, &srcSrv)) { WARN_ONCE("stretchmsdepth", "StretchRect from a multisampled depth surface not mirrored"); return; }
+        if (rb->samples == 1 && whole && ra->fm.res == rb->fm.res && !rb->fm.depth && rb->w11 == ra->w11 && rb->h11 == ra->h11) {
+            ctx->CopySubresourceRegion(rb->tex.Get(), D3D11CalcSubresource(b.level, b.face, rb->levels), 0, 0, 0, srcTex, 0, nullptr); return;
+        }
+    }
+    if (ra->fm.depth || rb->fm.depth || (sameSize && ra->fm.res == rb->fm.res && rb->samples == 1)) {
+        if (!sameSize || ra->fm.res != rb->fm.res || rb->samples != 1) { WARN_ONCE("stretchdepth", "depth StretchRect with scaling/format/MSAA change not mirrored"); return; }
+        D3D11_BOX box{(UINT)sr[0], (UINT)sr[1], 0, (UINT)sr[2], (UINT)sr[3], 1};
+        ctx->CopySubresourceRegion(rb->tex.Get(), D3D11CalcSubresource(b.level, b.face, rb->levels), dr[0], dr[1], 0, srcTex, ra->samples > 1 ? 0 : D3D11CalcSubresource(a.level, a.face, ra->levels), &box);
+        return;
+    }
+    ID3D11RenderTargetView* v = rtvOf(s.dst, false);
+    if (!v || (!ra->srv && !srcSrv)) return;
+    ctx->OMSetRenderTargets(1, &v, nullptr); ctx->OMSetBlendState(bsOff.Get(), nullptr, 0xFFFFFFFF); ctx->OMSetDepthStencilState(dsOff.Get(), 0);
+    D3D11_VIEWPORT vp{(float)dr[0], (float)dr[1], (float)(dr[2] - dr[0]), (float)(dr[3] - dr[1]), 0, 1}; ctx->RSSetViewports(1, &vp);
+    D3D11_RECT sc{dr[0], dr[1], dr[2], dr[3]}; ctx->RSSetScissorRects(1, &sc);
+    const float uv[4] = {sr[0] / (float)awD, sr[1] / (float)ahD, (sr[2] - sr[0]) / (float)awD, (sr[3] - sr[1]) / (float)ahD}, col[4] = {};
+    // the blit samples mip "a.level" only when the SRV starts there: use a single-mip view
+    ComPtr<ID3D11ShaderResourceView> one;
+    D3D11_SHADER_RESOURCE_VIEW_DESC sv{}; sv.Format = ra->fm.lin;
+    if (ra->type == RT_CUBE) { sv.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2DARRAY; sv.Texture2DArray.MostDetailedMip = a.level; sv.Texture2DArray.MipLevels = 1; sv.Texture2DArray.FirstArraySlice = a.face; sv.Texture2DArray.ArraySize = 1; }
+    else { sv.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2D; sv.Texture2D.MostDetailedMip = a.level; sv.Texture2D.MipLevels = 1; }
+    if (ra->type == RT_CUBE) { WARN_ONCE("stretchcube", "StretchRect from a cube face not mirrored"); return; }
+    if (!srcSrv) { dev->CreateShaderResourceView(ra->tex.Get(), &sv, &one); srcSrv = one.Get(); }
+    fsQuad(blitPS.Get(), srcSrv, s.filter >= D3DTEXF_LINEAR ? sampLinear.Get() : sampPoint.Get(), uv, col, 0);
+}
+// V4 post AA ([v] aa=fxaa): copy the hdrfinalpass target, then run kFxaa from the copy back into it (same encoding both ways).
+static ComPtr<ID3D11Texture2D> g_aaTmp; static ComPtr<ID3D11ShaderResourceView> g_aaTmpSrv; static D3D11_TEXTURE2D_DESC g_aaDesc{};
+static void postAA() {
+    if (!fxaaPS) return;
+    SurfRef s; Res* r = surfRes(RT[0], &s);
+    if (!r || !r->tex || r->samples > 1 || r->type == RT_CUBE || r->type == RT_VOLUME) { WARN_ONCE("aatarget", "post AA: hdrfinalpass target not a plain 2D texture, skipped"); return; }
+    D3D11_TEXTURE2D_DESC d; static_cast<ID3D11Texture2D*>(r->tex.Get())->GetDesc(&d);
+    const UINT w = std::max(1u, d.Width >> s.level), h = std::max(1u, d.Height >> s.level);
+    if (!g_aaTmp || g_aaDesc.Width != w || g_aaDesc.Height != h || g_aaDesc.Format != d.Format) {
+        D3D11_TEXTURE2D_DESC t{w, h, 1, 1, d.Format, {1, 0}, D3D11_USAGE_DEFAULT, D3D11_BIND_SHADER_RESOURCE, 0, 0};
+        g_aaTmp.Reset(); g_aaTmpSrv.Reset();
+        if (FAILED(dev->CreateTexture2D(&t, nullptr, &g_aaTmp))) { WARN_ONCE("aatmp", "post AA: cannot create the copy texture"); return; }
+        D3D11_SHADER_RESOURCE_VIEW_DESC v{}; v.Format = r->fm.lin; v.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2D; v.Texture2D.MipLevels = 1;
+        dev->CreateShaderResourceView(g_aaTmp.Get(), &v, &g_aaTmpSrv); g_aaDesc = t;
+        Log("post AA: FXAA-style pass on %ux%u (format %u)", w, h, (unsigned)d.Format);
+    }
+    ctx->CopySubresourceRegion(g_aaTmp.Get(), 0, 0, 0, 0, r->tex.Get(), D3D11CalcSubresource(s.level, s.face, r->levels), nullptr);
+    ID3D11RenderTargetView* v = rtvOf(RT[0], false); if (!v || !g_aaTmpSrv) return;
+    ctx->OMSetRenderTargets(1, &v, nullptr); ctx->OMSetBlendState(bsOff.Get(), nullptr, 0xFFFFFFFF); ctx->OMSetDepthStencilState(dsOff.Get(), 0);
+    D3D11_VIEWPORT vp{0, 0, (float)w, (float)h, 0, 1}; ctx->RSSetViewports(1, &vp); D3D11_RECT sc{0, 0, (LONG)w, (LONG)h}; ctx->RSSetScissorRects(1, &sc);
+    const float uv[4] = {0, 0, 1, 1}, rc[4] = {1.f / w, 1.f / h, 0, 0};
+    fsQuad(fxaaPS.Get(), g_aaTmpSrv.Get(), sampLinear.Get(), uv, rc, 0);
+    invalidateBinds();
+}
+static void updateSurface(const UpdateSurfRec& u) {
+    SurfRef a, b; Res* ra = surfRes(u.src, &a); Res* rb = surfRes(u.dst, &b);
+    if (g_once["updsurf"]++ < 30) Log("UpdateSurface %u(res %u l%u) -> %u(res %u l%u) rect %u point %u", u.src, ra ? a.res : 0, a.level, u.dst, rb ? b.res : 0, b.level, u.hasRect, u.hasPoint);
+    if (!ra || !rb || !ra->tex || !rb->tex) return;
+    rb->copiesIn++;
+    const uint32_t aw = std::max(1u, ra->w11 >> a.level), ah = std::max(1u, ra->h11 >> a.level);
+    D3D11_BOX box{0, 0, 0, aw, ah, 1};
+    if (u.hasRect) box = {(UINT)u.rect[0], (UINT)u.rect[1], 0, (UINT)u.rect[2], (UINT)u.rect[3], 1};
+    ctx->CopySubresourceRegion(rb->tex.Get(), D3D11CalcSubresource(b.level, b.face, rb->levels), u.hasPoint ? u.point[0] : box.left, u.hasPoint ? u.point[1] : box.top, 0,
+                               ra->tex.Get(), D3D11CalcSubresource(a.level, a.face, ra->levels), &box);
+}
+static void updateTexture(uint32_t src, uint32_t dst) {
+    Res* a = res(src); Res* b = res(dst);
+    if (g_once["updtex"]++ < 30) Log("UpdateTexture %s -> %s", texDesc(src).c_str(), texDesc(dst).c_str());
+    if (!a || !b || !a->tex || !b->tex || a->fm.res != b->fm.res) return;
+    b->copiesIn++;
+    uint32_t off = 0; while (off < a->levels && (a->w >> off) > b->w) off++;     // D3D9 matches levels by size
+    const uint32_t faces = a->type == RT_CUBE ? 6 : 1;
+    for (uint32_t f = 0; f < faces; f++)
+        for (uint32_t l = 0; l < b->levels && l + off < a->levels; l++)
+            ctx->CopySubresourceRegion(b->tex.Get(), a->type == RT_VOLUME ? l : D3D11CalcSubresource(l, f, b->levels), 0, 0, 0, a->tex.Get(),
+                                       a->type == RT_VOLUME ? l + off : D3D11CalcSubresource(l + off, f, a->levels), nullptr);
+}
+
+// ------------------------------------------------------------------ window / present
+static HWND g_wnd; static ComPtr<IDXGISwapChain> g_sc; static ComPtr<ID3D11RenderTargetView> g_scRTV;
+static std::string g_capturePath; static bool g_saveNext, g_quit, g_benchMode, g_benchVsync;
+// R5: presentMode 1 = our window is a CHILD of the game's device window (another process) and covers its client area.
+// It is disabled (mouse goes to the game) and never activated, so the game keeps focus and input.
+static bool g_presentMode, g_presentFailed; static HWND g_gameWnd; static RECT g_parentRC;
+static R4Header* H; static uint8_t* g_data;
+static HWND g_ownTop;   // x64_s2s3_1312: BSP.exe's top-level window: the swap chain is made on it directly (no child window, the UI thread owns it)
+static uint8_t* g_rbView; static uint32_t g_rbServed;   // R6 read-back mapping (null device only)
+static UINT g_scFlags;                                   // swap chain flags (P-a: DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING when supported)
+static void resizeSwap() {
+    if (!g_sc) return;
+    g_scRTV.Reset(); ctx->OMSetRenderTargets(0, nullptr, nullptr);
+    g_sc->ResizeBuffers(0, 0, 0, DXGI_FORMAT_UNKNOWN, g_scFlags);   // flags must match the creation flags (ALLOW_TEARING)
+    ComPtr<ID3D11Texture2D> bb; g_sc->GetBuffer(0, IID_PPV_ARGS(&bb)); dev->CreateRenderTargetView(bb.Get(), nullptr, &g_scRTV);
+}
+static LRESULT CALLBACK wndProc(HWND h, UINT m, WPARAM w, LPARAM l) {
+    switch (m) {
+    case WM_SIZE: if (dev) resizeSwap(); return 0;
+    case WM_KEYDOWN:
+        if (w == 'S') g_saveNext = true;
+        if (w == 'F') { Log("stats: frame %u, draws %u, skipped %u", g_frame, g_drawn, g_skipped); for (auto& s : g_skipWhy) Log("  skip %-50s %d", s.first.c_str(), s.second); }
+        return 0;
+    case WM_CLOSE: g_quit = true; return 0;
+    case WM_NCHITTEST: if (g_presentMode) return HTTRANSPARENT; break;
+    case WM_MOUSEACTIVATE: return MA_NOACTIVATE;
+    case WM_ERASEBKGND: return 1;
+    }
+    return DefWindowProcW(h, m, w, l);
+}
+static bool createSwap() {
+    ComPtr<IDXGIDevice> dd; dev.As(&dd); ComPtr<IDXGIAdapter> ad; dd->GetAdapter(&ad); ComPtr<IDXGIFactory> f; ad->GetParent(IID_PPV_ARGS(&f));
+    DXGI_SWAP_CHAIN_DESC sd{}; sd.BufferCount = 2; sd.BufferDesc.Format = DXGI_FORMAT_B8G8R8A8_UNORM; sd.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT; sd.OutputWindow = g_wnd;
+    sd.SampleDesc.Count = 1; sd.Windowed = TRUE; sd.SwapEffect = DXGI_SWAP_EFFECT_FLIP_DISCARD;
+    {   // P-a: tearing allowed when presenting without vsync (sync=0 / bench): no compositor wait, lowest latency on VRR screens
+        ComPtr<IDXGIFactory5> f5; BOOL tear = FALSE;
+        if (!getenv("R4_NO_TEARING") && SUCCEEDED(f.As(&f5)) && SUCCEEDED(f5->CheckFeatureSupport(DXGI_FEATURE_PRESENT_ALLOW_TEARING, &tear, sizeof tear)) && tear) g_scFlags = DXGI_SWAP_CHAIN_FLAG_ALLOW_TEARING;
+        sd.Flags = g_scFlags;
+        WARN_ONCE("tearing", "present: tearing %s", g_scFlags ? "supported (used when sync interval is 0)" : "not supported by the system");
+    }
+    HRESULT hr = f->CreateSwapChain(dev.Get(), &sd, &g_sc);
+    if (FAILED(hr)) { Log("CreateSwapChain failed 0x%08lX", (unsigned long)hr); return false; }
+    f->MakeWindowAssociation(g_wnd, DXGI_MWA_NO_ALT_ENTER | DXGI_MWA_NO_WINDOW_CHANGES);
+    resizeSwap();
+    return true;
+}
+static void registerClass() {
+    static bool done; if (done) return; done = true;
+    WNDCLASSW wc{}; wc.lpfnWndProc = wndProc; wc.hInstance = GetModuleHandleW(nullptr); wc.lpszClassName = L"bsp_r4host"; wc.hCursor = nullptr;
+    RegisterClassW(&wc);
+}
+// R5: child window over the game's client area. Returns false -> caller falls back to the mirror window.
+static bool createChildWindow() {
+    if (!g_gameWnd || !IsWindow(g_gameWnd)) { Log("present: game window %p not valid", (void*)g_gameWnd); return false; }
+    registerClass();
+    GetClientRect(g_gameWnd, &g_parentRC);
+    g_wnd = CreateWindowExW(WS_EX_NOPARENTNOTIFY | WS_EX_NOACTIVATE, L"bsp_r4host", L"bsp_r4host", WS_CHILD | WS_DISABLED | WS_CLIPSIBLINGS,
+                            0, 0, std::max<LONG>(1, g_parentRC.right), std::max<LONG>(1, g_parentRC.bottom), g_gameWnd, nullptr, GetModuleHandleW(nullptr), nullptr);
+    if (!g_wnd) { Log("present: CreateWindowEx(child of %p) failed %lu", (void*)g_gameWnd, GetLastError()); return false; }
+    if (!createSwap()) { DestroyWindow(g_wnd); g_wnd = nullptr; return false; }
+    SetWindowPos(g_wnd, HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
+    Log("present: child window %p in game window %p (%ldx%ld)", (void*)g_wnd, (void*)g_gameWnd, g_parentRC.right, g_parentRC.bottom);
+    return true;
+}
+static void createWindow() {
+    registerClass();
+    int w = (int)g_bbW, h = (int)g_bbH; while (w > 1280) { w /= 2; h /= 2; }
+    RECT r{0, 0, w, h}; AdjustWindowRect(&r, WS_OVERLAPPEDWINDOW, FALSE);
+    g_wnd = CreateWindowExW(WS_EX_NOACTIVATE, L"bsp_r4host", L"BSP R4 shadow (DX11, 64-bit)  S = PNG  F = stats", WS_OVERLAPPEDWINDOW, g_benchMode ? -4000 : 40, g_benchMode ? -4000 : 40, r.right - r.left, r.bottom - r.top, nullptr, nullptr, GetModuleHandleW(nullptr), nullptr);
+    ShowWindow(g_wnd, SW_SHOWNOACTIVATE);   // the game may be fullscreen: taking the focus would minimise it
+    createSwap();
+}
+static bool savePNG(Res* r, const std::string& path) {
+    ID3D11Resource* rtex = nullptr; ID3D11ShaderResourceView* rsrv = nullptr;
+    if (!r || !r->tex || !resolve(r, &rtex, &rsrv)) return false;
+    if (g_v7Shown && g_vUp[1]) rtex = g_vUp[1].Get();   // V7: save the upscaled / sharpened frame (what the player sees)
+    D3D11_TEXTURE2D_DESC td; ((ID3D11Texture2D*)rtex)->GetDesc(&td);
+    td.Format = r->fm.lin; td.Usage = D3D11_USAGE_STAGING; td.BindFlags = 0; td.CPUAccessFlags = D3D11_CPU_ACCESS_READ; td.MiscFlags = 0; td.MipLevels = 1; td.ArraySize = 1; td.SampleDesc = {1, 0};
+    if (td.Format != DXGI_FORMAT_B8G8R8A8_UNORM && td.Format != DXGI_FORMAT_B8G8R8X8_UNORM) { Log("PNG: back buffer format %d not BGRA8", td.Format); return false; }
+    td.Format = r->fm.res;
+    ComPtr<ID3D11Texture2D> stg; if (FAILED(dev->CreateTexture2D(&td, nullptr, &stg))) return false;
+    ctx->CopySubresourceRegion(stg.Get(), 0, 0, 0, 0, rtex, 0, nullptr);
+    D3D11_MAPPED_SUBRESOURCE ms; if (FAILED(ctx->Map(stg.Get(), 0, D3D11_MAP_READ, 0, &ms))) return false;
+    std::vector<uint8_t> px((size_t)td.Width * td.Height * 4);
+    for (UINT y = 0; y < td.Height; y++) { memcpy(&px[(size_t)y * td.Width * 4], (uint8_t*)ms.pData + (size_t)y * ms.RowPitch, td.Width * 4); for (UINT x = 0; x < td.Width; x++) px[((size_t)y * td.Width + x) * 4 + 3] = 255; }
+    ctx->Unmap(stg.Get(), 0);
+    ComPtr<IWICImagingFactory> f; if (FAILED(CoCreateInstance(CLSID_WICImagingFactory, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&f)))) return false;
+    std::wstring wp(path.begin(), path.end());
+    DeleteFileW(wp.c_str());   // 13/12: copies of the game share files by hard link: a new file, never a write into the shared one
+    ComPtr<IWICStream> st; f->CreateStream(&st); if (FAILED(st->InitializeFromFilename(wp.c_str(), GENERIC_WRITE))) return false;
+    ComPtr<IWICBitmapEncoder> enc; f->CreateEncoder(GUID_ContainerFormatPng, nullptr, &enc); enc->Initialize(st.Get(), WICBitmapEncoderNoCache);
+    ComPtr<IWICBitmapFrameEncode> fr; enc->CreateNewFrame(&fr, nullptr); fr->Initialize(nullptr); fr->SetSize(td.Width, td.Height);
+    WICPixelFormatGUID pf = GUID_WICPixelFormat32bppBGRA; fr->SetPixelFormat(&pf);
+    fr->WritePixels(td.Height, td.Width * 4, (UINT)px.size(), px.data()); fr->Commit(); enc->Commit();
+    return true;
+}
+// V7: back buffer rendered at render scale -> full size: Catmull-Rom upscale into g_vUp[0], sharpen into g_vUp[1]
+static bool v7Targets(Res* bb, UINT W, UINT Hh) {
+    if (!g_vUp[0] || g_vUpW != W || g_vUpH != Hh) {
+        for (int i = 0; i < 2; i++) {
+            D3D11_TEXTURE2D_DESC d{W, Hh, 1, 1, bb->fm.res, {1, 0}, D3D11_USAGE_DEFAULT, D3D11_BIND_SHADER_RESOURCE | D3D11_BIND_RENDER_TARGET, 0, 0};
+            g_vUp[i].Reset(); g_vUpSrv[i].Reset(); g_vUpRtv[i].Reset();
+            if (FAILED(dev->CreateTexture2D(&d, nullptr, &g_vUp[i]))) return false;
+            D3D11_SHADER_RESOURCE_VIEW_DESC sv{}; sv.Format = bb->fm.lin; sv.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2D; sv.Texture2D.MipLevels = 1;
+            D3D11_RENDER_TARGET_VIEW_DESC rv{}; rv.Format = bb->fm.lin; rv.ViewDimension = D3D11_RTV_DIMENSION_TEXTURE2D;
+            dev->CreateShaderResourceView(g_vUp[i].Get(), &sv, &g_vUpSrv[i]); dev->CreateRenderTargetView(g_vUp[i].Get(), &rv, &g_vUpRtv[i]);
+        }
+        g_vUpW = W; g_vUpH = Hh;
+        if (bb->w11 != W) Log("V7: upscale %ux%u -> %ux%u, sharpen %.2f (%s)", bb->w11, bb->h11, W, Hh, g_vSharp, g_v.upscaler ? "FSR1 EASU+RCAS" : "own");
+        else Log("V7: CAS %d at %ux%u", g_v.cas, W, Hh);
+    }
+    ctx->OMSetBlendState(bsOff.Get(), nullptr, 0xFFFFFFFF); ctx->OMSetDepthStencilState(dsOff.Get(), 0);
+    D3D11_VIEWPORT vp{0, 0, (float)W, (float)Hh, 0, 1}; ctx->RSSetViewports(1, &vp); D3D11_RECT sc{0, 0, (LONG)W, (LONG)Hh}; ctx->RSSetScissorRects(1, &sc);
+    return true;
+}
+static void ffxPass(ID3D11PixelShader* ps, int dst, ID3D11ShaderResourceView* src, const uint32_t con[16]) {
+    ctx->UpdateSubresource(cbFfx.Get(), 0, nullptr, con, 0, 0); ctx->PSSetConstantBuffers(1, 1, cbFfx.GetAddressOf());
+    ID3D11RenderTargetView* v = g_vUpRtv[dst].Get(); ctx->OMSetRenderTargets(1, &v, nullptr);
+    const float uv[4] = {0, 0, 1, 1}, c[4] = {}; fsQuad(ps, src, sampLinear.Get(), uv, c, 0);
+    ID3D11Buffer* none = nullptr; ctx->PSSetConstantBuffers(1, 1, &none);
+}
+// V7 CAS at native size (no render scale): back buffer -> g_vUp[1]
+static ID3D11ShaderResourceView* v7Cas(Res* bb) {
+    ID3D11Resource* t = nullptr; ID3D11ShaderResourceView* src = nullptr;
+    if (!casPS || !cbFfx || !resolve(bb, &t, &src) || !src || !v7Targets(bb, bb->w11, bb->h11)) return nullptr;
+    uint32_t con[16]; casCon(con, g_v.cas / 100.f); ffxPass(casPS.Get(), 1, src, con);
+    invalidateBinds();
+    return g_vUpSrv[1].Get();
+}
+static ID3D11ShaderResourceView* v7Upscale(Res* bb) {
+    ID3D11Resource* t = nullptr; ID3D11ShaderResourceView* src = nullptr;
+    if (g_v.upscaler == 1 && easuPS && rcasPS && cbFfx) {
+        if (!resolve(bb, &t, &src) || !src || !v7Targets(bb, bb->w, bb->h)) return nullptr;
+        uint32_t con[16]; easuCon(con, (float)bb->w11, (float)bb->h11, (float)bb->w, (float)bb->h); ffxPass(easuPS.Get(), 0, src, con);
+        rcasCon(con, (1.f - g_vSharp) * 2.f); ffxPass(rcasPS.Get(), 1, g_vUpSrv[0].Get(), con);
+        invalidateBinds();
+        return g_vUpSrv[1].Get();
+    }
+    if (!upPS || !sharpPS || !resolve(bb, &t, &src) || !src) return nullptr;
+    const UINT W = bb->w, Hh = bb->h;
+    if (!g_vUp[0] || g_vUpW != W || g_vUpH != Hh) {
+        for (int i = 0; i < 2; i++) {
+            D3D11_TEXTURE2D_DESC d{W, Hh, 1, 1, bb->fm.res, {1, 0}, D3D11_USAGE_DEFAULT, D3D11_BIND_SHADER_RESOURCE | D3D11_BIND_RENDER_TARGET, 0, 0};
+            g_vUp[i].Reset(); g_vUpSrv[i].Reset(); g_vUpRtv[i].Reset();
+            if (FAILED(dev->CreateTexture2D(&d, nullptr, &g_vUp[i]))) return nullptr;
+            D3D11_SHADER_RESOURCE_VIEW_DESC sv{}; sv.Format = bb->fm.lin; sv.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2D; sv.Texture2D.MipLevels = 1;
+            D3D11_RENDER_TARGET_VIEW_DESC rv{}; rv.Format = bb->fm.lin; rv.ViewDimension = D3D11_RTV_DIMENSION_TEXTURE2D;
+            dev->CreateShaderResourceView(g_vUp[i].Get(), &sv, &g_vUpSrv[i]); dev->CreateRenderTargetView(g_vUp[i].Get(), &rv, &g_vUpRtv[i]);
+        }
+        g_vUpW = W; g_vUpH = Hh; Log("V7: upscale %ux%u -> %ux%u, sharpen %.2f", bb->w11, bb->h11, W, Hh, g_vSharp);
+    }
+    ctx->OMSetBlendState(bsOff.Get(), nullptr, 0xFFFFFFFF); ctx->OMSetDepthStencilState(dsOff.Get(), 0);
+    D3D11_VIEWPORT vp{0, 0, (float)W, (float)Hh, 0, 1}; ctx->RSSetViewports(1, &vp); D3D11_RECT sc{0, 0, (LONG)W, (LONG)Hh}; ctx->RSSetScissorRects(1, &sc);
+    const float uv[4] = {0, 0, 1, 1};
+    ID3D11RenderTargetView* v0 = g_vUpRtv[0].Get(); ctx->OMSetRenderTargets(1, &v0, nullptr);
+    const float pu[4] = {(float)bb->w11, (float)bb->h11, 1.f / bb->w11, 1.f / bb->h11}; fsQuad(upPS.Get(), src, sampLinear.Get(), uv, pu, 0);
+    ID3D11RenderTargetView* v1 = g_vUpRtv[1].Get(); ctx->OMSetRenderTargets(1, &v1, nullptr);
+    const float ps[4] = {1.f / W, 1.f / Hh, g_vSharp, 0}; fsQuad(sharpPS.Get(), g_vUpSrv[0].Get(), sampPoint.Get(), uv, ps, 0);
+    invalidateBinds();
+    return g_vUpSrv[1].Get();
+}
+// DX11 09/12 17:20 (L: p99 for B16D vs B17T): interval between the game's frame ends as the host sees them (= the game's
+// frame pacing in the null-device mode: the host's Present paces it). Every 600 frames and at exit:
+// "frametime: p50 .. p95 .. p99 .. max .. ms over N frames" (session line starts "frametime session:").
+namespace hh { static void onFrame(float ms); }
+// on-screen line: bsp_r4host_perf.inl (own process) or overlay_lib.inl (x64 program)
+namespace r4perfh { void frameStart(); void beforePresent(ID3D11RenderTargetView* rtv, int W, int H); void afterPresent(long long q0); long long now(); void shutdown(); }
+// DX11 13/12: OP_DESTROY is the first op that sends the batched buffer uploads (upFlush), so "op5" time is not release time alone.
+// One line per 3600 frames: both parts, ms per frame.
+namespace dsplit {
+long long flush, erase; uint32_t n, frames;
+long long now() { LARGE_INTEGER t; QueryPerformanceCounter(&t); return t.QuadPart; }
+void tick() {
+    if (++frames < 3600) return;
+    LARGE_INTEGER f; QueryPerformanceFrequency(&f); const double k = 1000.0 / f.QuadPart / frames;
+    Log("destroy split: %.2f destroys/frame, sending waiting uploads %.3f ms/frame, releasing %.3f ms/frame (%u frames)", double(n) / frames, flush * k, erase * k, frames);
+    flush = erase = 0; n = frames = 0;
+}
+}
+namespace ftime {
+std::vector<float> win, all; long long last;
+void line(const char* tag, std::vector<float> v) {
+    if (v.size() < 10) return; std::sort(v.begin(), v.end()); auto q = [&](double f) { return v[std::min(v.size() - 1, (size_t)(f * v.size()))]; };
+    double sum = 0; for (float x : v) sum += x;
+    Log("frametime%s: avg %.2f p50 %.2f p95 %.2f p99 %.2f max %.2f ms over %zu frames (%.1f fps)", tag, sum / v.size(), q(.5), q(.95), q(.99), v.back(), v.size(), 1000.0 * v.size() / sum);
+}
+void tick() {
+    LARGE_INTEGER t, f; QueryPerformanceCounter(&t); QueryPerformanceFrequency(&f);
+    if (last) { const float ms = float(1000.0 * (t.QuadPart - last) / f.QuadPart); hh::onFrame(ms); if (ms < 2000.f) { win.push_back(ms); all.push_back(ms); } }
+    last = t.QuadPart;
+    if (win.size() >= 600) { line("", win); win.clear(); }
+}
+void summary() { line(" session", all); }
+}
+static void presentFrame(bool dropped) {
+    Res* bb = res(kIdBackBuffer);
+    ftime::tick();
+    dsplit::tick();
+    r4perfh::frameStart();
+    ID3D11ShaderResourceView* v7Out = nullptr;
+    {   // only for frames that are shown or captured (present_every > 1 skips the others)
+        const uint32_t ev = std::max(1u, (uint32_t)H->presentEvery);
+        const bool shown = !(ev > 1 && H->hostPresenting && (g_frame % ev) != 0);
+        if (bb && bb->tex && bb->w11 != bb->w && !dropped && (shown || !g_capturePath.empty() || g_saveNext)) { gpuMark(P_PRESENT); v7Out = v7Upscale(bb); }
+        else if (bb && bb->tex && g_v.cas > 0 && !dropped && (shown || !g_capturePath.empty() || g_saveNext)) { gpuMark(P_PRESENT); v7Out = v7Cas(bb); }
+        g_v7Shown = v7Out != nullptr;
+    }
+    if (wrg::g_every) {   // DX11 09/12: white-rect guard on the finished frame (also in replays, which may not present)
+        ID3D11ShaderResourceView* ws = nullptr; ID3D11Resource* wt = nullptr;
+        if (bb && bb->tex && !dropped && g_frame % (uint32_t)wrg::g_every == 0 && !v7Out) resolve(bb, &wt, &ws);
+        wrg::onPresent(bb, v7Out ? v7Out : ws);
+    }
+    if (!g_capturePath.empty()) { Log("capture -> %s : %s", g_capturePath.c_str(), savePNG(bb, g_capturePath) ? "ok" : "FAILED"); g_capturePath.clear(); }
+    if (g_saveNext) { g_saveNext = false; char p[64]; sprintf_s(p, "r4_frame_%05u.png", g_frame); Log("saved %s : %d", p, savePNG(bb, p)); }
+    const HWND gw = (HWND)(intptr_t)(int32_t)H->gameWindow;   // USER handle: sign-extend the 32 significant bits
+    if (g_ownTop) {   // x64_s2s3_1312: BSP.exe's own window; its size is looked at once per frame
+        if (!g_sc && !g_presentFailed) {
+            g_wnd = g_ownTop; g_gameWnd = gw; GetClientRect(g_wnd, &g_parentRC);
+            if (!createSwap()) { g_presentFailed = true; g_quit = true; Log("present: no swap chain on BSP.exe's window: stop"); }
+            else Log("present: BSP.exe window %p (%ldx%ld)", (void*)g_wnd, g_parentRC.right, g_parentRC.bottom);
+        } else if (!dropped) {
+            RECT pr; GetClientRect(g_wnd, &pr);
+            if ((pr.right != g_parentRC.right || pr.bottom != g_parentRC.bottom) && pr.right > 0 && pr.bottom > 0) {
+                g_parentRC = pr; resizeSwap(); Log("present: window client area %ldx%ld", pr.right, pr.bottom);
+            }
+        }
+        if (dropped) { g_frame++; g_frameDraws = 0; return; }
+    } else if (g_presentMode && g_wnd && gw != g_gameWnd) {         // device window changed (Reset): move to the new one
+        Log("present: game window changed %p -> %p", (void*)g_gameWnd, (void*)gw);
+        H->hostPresenting = 0; g_scRTV.Reset(); g_sc.Reset(); DestroyWindow(g_wnd); g_wnd = nullptr;
+    }
+    if (!g_wnd) {
+        g_gameWnd = gw;
+        if (g_presentMode && !g_presentFailed && !createChildWindow()) { g_presentFailed = true; g_presentMode = false; Log("present: falling back to the mirror window; the game keeps drawing itself"); }
+        if (!g_wnd) createWindow();
+    }
+    if (g_presentMode && !g_ownTop) {
+        if (dropped) { g_frame++; g_frameDraws = 0; return; }  // draws of this frame were not recorded: keep showing the last one
+        RECT pr; GetClientRect(g_gameWnd, &pr);
+        if ((pr.right != g_parentRC.right || pr.bottom != g_parentRC.bottom) && pr.right > 0 && pr.bottom > 0) {
+            g_parentRC = pr;
+            SetWindowPos(g_wnd, nullptr, 0, 0, pr.right, pr.bottom, SWP_NOZORDER | SWP_NOACTIVATE);   // WM_SIZE -> resizeSwap
+            Log("present: game client area %ldx%ld", pr.right, pr.bottom);
+        }
+    }
+    // speed-up: [r4] present_every=N shows 1 of N frames (every record was still processed; the game waits on
+    // framesConsumed, not on presents). Captures above still see every frame.
+    const uint32_t every = std::max(1u, (uint32_t)H->presentEvery);
+    if (every > 1 && H->hostPresenting && (g_frame % every) != 0) { g_frame++; g_frameDraws = 0; return; }
+    ID3D11Resource* bbTex = nullptr; ID3D11ShaderResourceView* bbSrv = nullptr;
+    gpuMark(P_PRESENT);
+    if (bb && bb->tex && g_scRTV && resolve(bb, &bbTex, &bbSrv) && bbSrv) {
+        RECT cr; GetClientRect(g_wnd, &cr);
+        ID3D11RenderTargetView* v = g_scRTV.Get(); ctx->OMSetRenderTargets(1, &v, nullptr);
+        ctx->OMSetBlendState(bsOff.Get(), nullptr, 0xFFFFFFFF); ctx->OMSetDepthStencilState(dsOff.Get(), 0);
+        D3D11_VIEWPORT vp{0, 0, (float)std::max<LONG>(1, cr.right), (float)std::max<LONG>(1, cr.bottom), 0, 1}; ctx->RSSetViewports(1, &vp);
+        D3D11_RECT sc{0, 0, cr.right, cr.bottom}; ctx->RSSetScissorRects(1, &sc);
+        const float uv[4] = {0, 0, 1, 1}, col[4] = {};
+        fsQuad(blitPS.Get(), v7Out ? v7Out : bbSrv, sampLinear.Get(), uv, col, 0);
+        r4perfh::beforePresent(v, (int)cr.right, (int)cr.bottom);   // perf panel over the blit (restores the state it touches)
+        // R5: the game's D3D9 Present waits for vsync. R5b null device: nothing else does, the host's Present paces the game.
+        const UINT interval = H->nullDevice ? std::min(4u, (uint32_t)H->syncInterval) : g_benchVsync ? 1 : 0;
+        const long long pq0 = r4perfh::now();
+        const HRESULT hr = g_sc->Present(interval, interval == 0 && g_scFlags ? DXGI_PRESENT_ALLOW_TEARING : 0);
+        r4perfh::afterPresent(pq0);
+        if (g_presentMode) {
+            if (SUCCEEDED(hr)) {
+                if (!H->hostPresenting) Log("present: frame %u shown in the game window", g_frame);
+                H->framesPresented = H->framesPresented + 1; MemoryBarrier(); H->hostPresenting = 1;
+            } else {
+                Log("present: Present failed 0x%08lX - the game draws itself again", (unsigned long)hr); H->hostPresenting = 0;
+                if (hr == DXGI_ERROR_DEVICE_REMOVED || hr == DXGI_ERROR_DEVICE_RESET) g_quit = true;
+            }
+        }
+    }
+    if (r7post::g_mode) r7post::onFrameEnd();
+    g_frame++; g_frameDraws = 0;
+}
+
+// ------------------------------------------------------------------ R7.1: shadow caster cull in the host (no engine hook)
+// Draws into the shadow atlas (square RT >= 1024, pixel shader of the shadow pass) are bounded on the CPU: box of the
+// positions in the static VB (CPU copy, R6 / kept when shadow_cull is on), decoded like the VS does (v0 * cVtxElemScale +
+// cVtxElemOffset), through cWorldMat and cViewProjMat (registers from vs_regs.tsv, make_vs_regs.ps1). A caster whose box
+// lies outside the cascade viewport, or covers fewer than N texels, is not drawn. Skinned (indexed) shaders are never culled.
+struct VsRegs { int world = -1, vp = -1, scale = -1, offset = -1; bool skinned = false; bool moved = false; float pad = 0.f; };
+static std::unordered_map<std::string, VsRegs> g_vsRegs;
+// DX11 09/12: vertex shaders that move the mesh with the camera (asm: "add rN.xz, rN, c6" = cWorldSpaceEyePos after
+// cWorldMat): fogsurface* (fog sheet follows the eye, y = eye.y - 3800), oceanshadow_vsampler4*, skybox*. Their box is
+// not cWorldMat * mesh box, so they are never bounded (scene cull counted 216-401 false near/far culls of fogsurface3T3).
+static bool camRelativeVs(const std::string& n) {
+    for (const char* p : {"fogsurface", "oceanshadow_vsampler", "skybox"}) if (!n.compare(0, strlen(p), p)) return true;
+    return false;
+}
+// review B1 09/12: VS whose clip position is NOT "VB position * cWorldMat * cViewProjMat" (MOD\migrate\shfx\out\sm5), so the
+// VB box does not bound what is drawn. moved = never culled (billboards expanded in the VS, eye-relative sky / fog, wind,
+// custom paths). pad = the VS moves a vertex by at most this much (units of the decoded position): grow the box. The pass
+// filter of scull alone is not enough: fogsurface and bush are "world", and reflection passes keep sky / cloud / particle.
+static void vsRegsMoves(const std::string& name, VsRegs& r) {
+    static const char* kMoved[] = {"bush", "fogsurface", "skybox", "cloud", "shadow_static_cloud", "particle", "ocean", "rain", "lightning", "3dlightning",
+                                   "thunder", "traceline", "beam", "rope", "airfield", "mapmodel", "map_textured", "watertracer", "waterspray", "waterflowdist", "seaweed", "coral"};
+    static const struct { const char* prefix; float pad; } kPad[] = {{"foliage", 0.2f}, {"pimpdecal", 0.1f}, {"shipwindow", 0.3f}, {"shipnumber", 2.f}, {"waterflow", 2.f}, {"shore", 5.f}};
+    for (const char* m : kMoved) if (name.rfind(m, 0) == 0) r.moved = true;
+    for (const auto& p : kPad) if (name.rfind(p.prefix, 0) == 0) r.pad = p.pad;
+}
+struct BoxCache { float mn[4], mx[4]; bool ok; };
+static std::unordered_map<uint64_t, BoxCache> g_boxes;
+static uint64_t g_shadowCulled, g_shadowTested;
+static void loadVsRegs() {
+    std::ifstream f(g_analysis / "shaders_bin" / "vs_regs.tsv"); std::string line; int n = 0;
+    while (std::getline(f, line)) {
+        std::istringstream s(line); std::string name; VsRegs r;
+        if (!(s >> name >> r.world >> r.vp >> r.scale >> r.offset)) continue;
+        r.skinned = name.find("indexed") != std::string::npos || name.find("skined") != std::string::npos;
+        vsRegsMoves(name, r);
+        g_vsRegs[name] = r; n++;
+    }
+    Log("R7.1: vs_regs %d vertex shaders%s", n, n ? "" : " (vs_regs.tsv missing: run make_vs_regs.ps1; shadow cull off)");
+}
+
+// ------------------------------------------------------------------ P-b: batched buffer uploads
+// The game sends ~440 buffer uploads per frame (2.2 MB, avg 5 KB; mostly its 16 MB dynamic VB). One UpdateSubresource each
+// cost ~3 us of host CPU (Zuiryu: 1.85 ms/frame). Instead: memcpy into one DYNAMIC staging ring that stays mapped while
+// uploads arrive back to back, then before the next GPU-using command Unmap and issue the copies in order (GPU timeline
+// order is the same as before). Large uploads (> 256 KB) still go through UpdateSubresource. --v up_batch=0 turns it off.
+static ComPtr<ID3D11Buffer> g_upRing; static uint8_t* g_upMap; static uint32_t g_upPos;
+struct PendingCopy { ID3D11Buffer* dst; uint32_t dstOff, srcOff, bytes; };
+static std::vector<PendingCopy> g_upPending; static uint64_t g_upBatched;
+static constexpr uint32_t kUpRing = 8u << 20, kUpMaxBatch = 256u << 10;
+static void upFlush() {
+    if (!g_upMap) return;
+    ctx->Unmap(g_upRing.Get(), 0); g_upMap = nullptr;
+    for (const PendingCopy& c : g_upPending) { D3D11_BOX box{c.srcOff, 0, 0, c.srcOff + c.bytes, 1, 1}; ctx->CopySubresourceRegion(c.dst, 0, c.dstOff, 0, 0, g_upRing.Get(), 0, &box); }
+    g_upPending.clear();
+}
+static bool upBatch(ID3D11Buffer* dst, uint32_t off, const uint8_t* data, uint32_t bytes) {
+    if (!g_upBatch || bytes == 0 || bytes > kUpMaxBatch) return false;
+    if (!g_upRing) { D3D11_BUFFER_DESC d{kUpRing, D3D11_USAGE_DYNAMIC, D3D11_BIND_VERTEX_BUFFER, D3D11_CPU_ACCESS_WRITE, 0, 0}; if (FAILED(dev->CreateBuffer(&d, nullptr, &g_upRing))) { g_upBatch = false; return false; } g_upPos = kUpRing; }
+    if (g_upMap && !g_upPending.empty()) {   // the game fills its dynamic VB front to back: extend the previous copy when contiguous
+        PendingCopy& l = g_upPending.back();
+        if (l.dst == dst && l.dstOff + l.bytes == off && l.srcOff + l.bytes == g_upPos && g_upPos + bytes <= kUpRing) {
+            memcpy(g_upMap + g_upPos, data, bytes); l.bytes += bytes; g_upPos += bytes; g_upBatched++; return true;
+        }
+    }
+    const uint32_t at = (g_upPos + 15) & ~15u;
+    D3D11_MAP m = D3D11_MAP_WRITE_NO_OVERWRITE; uint32_t pos = at;
+    if (at + bytes > kUpRing) { upFlush(); m = D3D11_MAP_WRITE_DISCARD; pos = 0; }   // wrap: earlier copies are queued, the driver renames
+    if (!g_upMap || m == D3D11_MAP_WRITE_DISCARD) {
+        if (g_upMap) upFlush();
+        D3D11_MAPPED_SUBRESOURCE ms; if (FAILED(ctx->Map(g_upRing.Get(), 0, m, 0, &ms))) return false;
+        g_upMap = static_cast<uint8_t*>(ms.pData);
+    }
+    memcpy(g_upMap + pos, data, bytes); g_upPending.push_back({dst, off, pos, bytes}); g_upPos = pos + bytes; g_upBatched++;
+    return true;
+}
+
+// R7.1 decode of one position component set (D3D9 declaration types; missing components default to 0,0,0,1)
+static bool decodePos(uint32_t type, const uint8_t* p, float o[4]) {
+    o[0] = o[1] = o[2] = 0; o[3] = 1;
+    switch (type) {
+    case D3DDECLTYPE_FLOAT1: memcpy(o, p, 4); return true; case D3DDECLTYPE_FLOAT2: memcpy(o, p, 8); return true;
+    case D3DDECLTYPE_FLOAT3: memcpy(o, p, 12); return true; case D3DDECLTYPE_FLOAT4: memcpy(o, p, 16); return true;
+    case D3DDECLTYPE_SHORT2: { const int16_t* s = (const int16_t*)p; o[0] = s[0]; o[1] = s[1]; return true; }
+    case D3DDECLTYPE_SHORT4: { const int16_t* s = (const int16_t*)p; for (int i = 0; i < 4; i++) o[i] = s[i]; return true; }
+    case D3DDECLTYPE_SHORT2N: { const int16_t* s = (const int16_t*)p; o[0] = s[0] / 32767.f; o[1] = s[1] / 32767.f; return true; }
+    case D3DDECLTYPE_SHORT4N: { const int16_t* s = (const int16_t*)p; for (int i = 0; i < 4; i++) o[i] = s[i] / 32767.f; return true; }
+    case D3DDECLTYPE_UBYTE4: for (int i = 0; i < 4; i++) o[i] = p[i]; return true;
+    case D3DDECLTYPE_UBYTE4N: for (int i = 0; i < 4; i++) o[i] = p[i] / 255.f; return true;
+    case D3DDECLTYPE_FLOAT16_2: { const uint16_t* h = (const uint16_t*)p; o[0] = half2f(h[0]); o[1] = half2f(h[1]); return true; }
+    case D3DDECLTYPE_FLOAT16_4: { const uint16_t* h = (const uint16_t*)p; for (int i = 0; i < 4; i++) o[i] = half2f(h[i]); return true; }
+    default: return false;
+    }
+}
+// a draw into the square shadow atlas with a shadow-pass PS (debug shadow_off / shadow_bias)
+static bool isShadowAtlasDraw() {
+    SurfRef sr; Res* rt = surfRes(RT[0], &sr);
+    if (!rt || rt->w != rt->h || rt->w < 1024 || rt->w == g_scaleRefW) return false;
+    auto ps = g_shaders.find(curPS); return ps != g_shaders.end() && ps->second.pass == P_SHADOW;
+}
+// box of the positions a DrawIndexed reads from the static VB (CPU copy), decoded like the VS does (v0 * cVtxElemScale +
+// cVtxElemOffset); false when it cannot be bounded (no declaration / position, instanced stream, no CPU copy).
+// bytes decodePos reads for a position element (review B1: a fixed 16 dropped the last vertices of a buffer from the box)
+static uint32_t posBytes(uint32_t type) {
+    switch (type) {
+    case D3DDECLTYPE_FLOAT1: case D3DDECLTYPE_SHORT2: case D3DDECLTYPE_SHORT2N: case D3DDECLTYPE_UBYTE4: case D3DDECLTYPE_UBYTE4N: case D3DDECLTYPE_FLOAT16_2: return 4;
+    case D3DDECLTYPE_FLOAT2: case D3DDECLTYPE_SHORT4: case D3DDECLTYPE_SHORT4N: case D3DDECLTYPE_FLOAT16_4: return 8;
+    case D3DDECLTYPE_FLOAT3: return 12;
+    default: return 16;
+    }
+}
+// per vertex shader (L's review): (a) first draw with ANY non-finite register, stale ones included; (b) first draw whose OWN
+// view-projection / world rows are not finite, logged even after (a); (c) nanWatchReport: a scene shader (known view-projection)
+// that stopped drawing for 30 frames, with its last frame and the eye then. A NaN camera makes the ENGINE cull everything, so
+// "no shader had a NaN view" does not clear the camera: look at the eye just before the scene draws stop.
+struct NanSeen { uint64_t draws = 0; uint32_t lastFrame = 0, vp = 0; float eye[3] = {}; bool any = false, own = false, stopped = false; };
+static std::unordered_map<std::string, NanSeen> g_nanSeen; static int g_nanLines;
+static bool nanLine() { if (++g_nanLines <= g_nanWatch) return true; if (g_nanLines == g_nanWatch + 1) Log("nan watch: line limit %d reached", g_nanWatch); return false; }
+static bool nanRow(uint32_t r) { for (int i = 0; i < 4; i++) if (!std::isfinite(VSC[r & 255][i])) return true; return false; }
+// (d) camera trace (L 12/12: compare the first intro frames, the short burst of full scene and just after it). MAIN VIEW only: by the
+// pixel shader class and a viewport of the back buffer size (shadow / reflection maps have their own camera); rt0 is in the line. Per frame: the view-projection of the first
+// world / underwater draw (else the first ocean draw) with known registers, the eye c6 (can be stale) and the eye solved from the
+// view-projection itself (x = y = w = 0), and the number of world + underwater draws. Logged: the first 8 scene frames, 5 frames before ..
+// 5 after each crossing of 50 draws, and where frames without any world draw in the main view start and end.
+struct CamFrame { uint32_t frame = ~0u, scene = 0, rt = 0; int src = 0; char vs[40] = {}; float eye[3] = {}, vp[16] = {}; };
+static void camLog(const char* why, const CamFrame& c) {
+    static int n; if (++n > 600) { if (n == 601) Log("cam trace: line limit 600 reached"); return; }
+    const float* m = c.vp;
+    if (!c.src) { Log("cam trace %s: frame %u, %u world draws, no main-view world / ocean draw with known registers", why, c.frame, c.scene); return; }
+    const double a[3][4] = {{m[0], m[1], m[2], -m[3]}, {m[4], m[5], m[6], -m[7]}, {m[12], m[13], m[14], -m[15]}};
+    auto det = [&](int p, int q, int r) { return a[0][p] * (a[1][q] * a[2][r] - a[1][r] * a[2][q]) - a[0][q] * (a[1][p] * a[2][r] - a[1][r] * a[2][p]) + a[0][r] * (a[1][p] * a[2][q] - a[1][q] * a[2][p]); };
+    const double d = det(0, 1, 2);   // 0 (orthographic) or NaN: the solved eye prints as inf / nan
+    Log("cam trace %s: frame %u, %u world draws, eye from vp (%g %g %g), c6 (%g %g %g), rt0 %u, %s %s, vp (%g %g %g %g)(%g %g %g %g)(%g %g %g %g)(%g %g %g %g)", why, c.frame, c.scene, det(3, 1, 2) / d, det(0, 3, 2) / d, det(0, 1, 3) / d,
+        c.eye[0], c.eye[1], c.eye[2], c.rt, c.src == 2 ? "world" : "ocean", c.vs, m[0], m[1], m[2], m[3], m[4], m[5], m[6], m[7], m[8], m[9], m[10], m[11], m[12], m[13], m[14], m[15]);
+}
+static void camTrace(const Shader& vs, const Shader& ps) {
+    static CamFrame cur, past[5]; static int first = 8, after = 0; static bool full = false, seen = false, gap = false;
+    if (cur.frame != g_frame) {
+        if (cur.frame != ~0u) {                                        // the previous frame with draws is complete
+            const bool now = cur.scene >= 50, any = cur.scene || cur.src;
+            if (now != full) { for (auto& c : past) if (c.frame != ~0u) camLog("before", c); camLog(now ? "FULL" : "LOST", cur); full = now; after = 5; }
+            else if (after > 0) { --after; camLog("after", cur); }
+            else if (first > 0 && any) camLog("first", cur);
+            if (first > 0 && any) --first;
+            seen |= cur.scene > 0;
+            if (seen && (cur.scene == 0) != gap) { gap = !gap; camLog(gap ? "GAP starts (no world draw)" : "GAP ends", cur); }
+            for (int i = 0; i < 4; i++) past[i] = past[i + 1];
+            past[4] = cur;
+        }
+        cur = CamFrame(); cur.frame = g_frame;
+    }
+    const int src = ps.pass == P_WORLD || ps.pass == P_UNDERWATER ? 2 : ps.pass == P_OCEAN ? 1 : 0;
+    if (!src) return;
+    if (VP.Width != (float)g_bbW || VP.Height != (float)g_bbH) return;
+    if (src == 2) ++cur.scene;
+    if (src <= cur.src) return;
+    auto rg = g_vsRegs.find(vs.name); if (rg == g_vsRegs.end() || rg->second.vp < 0 || rg->second.vp > 252) return;
+    cur.src = src; cur.rt = RT[0]; strncpy_s(cur.vs, vs.name.c_str(), _TRUNCATE); memcpy(cur.eye, VSC[6], 12); memcpy(cur.vp, VSC[rg->second.vp], 64);
+}
+static void nanWatchDraw(const Shader& vs, const Shader& ps) {
+    camTrace(vs, ps);
+    NanSeen& S = g_nanSeen[vs.name]; ++S.draws;
+    auto rg = g_vsRegs.find(vs.name); const bool known = rg != g_vsRegs.end();
+    auto rowsBad = [&](int b) { if (b < 0) return false; bool n = false; for (int i = 0; i < 4; i++) n |= nanRow((uint32_t)b + i); return n; };
+    const bool vpBad = known && rowsBad(rg->second.vp), wBad = known && rowsBad(rg->second.world);
+    if (known && rg->second.vp >= 0) {
+        S.vp = 1; if (S.stopped) { S.stopped = false; if (nanLine()) Log("nan watch: vs %s draws again, frame %u, eye c6 (%g %g %g)", vs.name.c_str(), g_frame, VSC[6][0], VSC[6][1], VSC[6][2]); }
+        S.lastFrame = g_frame; memcpy(S.eye, VSC[6], 12);
+    }
+    if ((vpBad || wBad) && !S.own) {
+        S.own = true;
+        if (nanLine()) Log("nan watch OWN: frame %u draw %u vs %s ps %s rt0 %u: view-projection c%d %s, world c%d %s; eye c6 (%g %g %g); %llu earlier draws of this shader", g_frame, g_frameDraws, vs.name.c_str(), ps.name.c_str(), RT[0],
+            rg->second.vp, vpBad ? "NaN" : "ok", rg->second.world, wBad ? "NaN" : "ok", VSC[6][0], VSC[6][1], VSC[6][2], (unsigned long long)(S.draws - 1));
+    }
+    if (S.any) return;
+    const uint32_t top = std::min<uint32_t>(g_vscTop, 256);
+    uint32_t first = 0; while (first < top && !nanRow(first)) ++first;
+    if (first == top) return;
+    S.any = true; if (!nanLine()) return;
+    std::string k; for (uint32_t r = first; r < top && k.size() < 160; r++) if (nanRow(r)) { uint32_t e = r; while (e + 1 < top && nanRow(e + 1)) ++e; k += " c" + std::to_string(r) + (e > r ? "-" + std::to_string(e) : ""); r = e; }
+    Log("nan watch any: frame %u draw %u vs %s ps %s rt0 %u: not finite%s (may be stale); own registers %s; eye c6 (%g %g %g); %llu earlier draws were finite", g_frame, g_frameDraws, vs.name.c_str(), ps.name.c_str(), RT[0],
+        k.c_str(), !known ? "unknown" : vpBad || wBad ? "NaN, see OWN" : "ok", VSC[6][0], VSC[6][1], VSC[6][2], (unsigned long long)(S.draws - 1));
+}
+static void nanWatchReport() {   // every 10 s with the frame line
+    for (auto& [n, S] : g_nanSeen) if (S.vp && !S.stopped && g_frame > S.lastFrame + 30) {
+        S.stopped = true;
+        if (nanLine()) Log("nan watch STOPPED: vs %s last drew in frame %u (now %u), %llu draws, eye c6 then (%g %g %g)", n.c_str(), S.lastFrame, g_frame, (unsigned long long)S.draws, S.eye[0], S.eye[1], S.eye[2]);
+    }
+    Log("nan watch: frame %u, eye c6 now (%g %g %g), %d lines", g_frame, VSC[6][0], VSC[6][1], VSC[6][2], g_nanLines);
+}
+static bool drawBox(const DrawIdxRec& d, const VsRegs& R, float lo[4], float hi[4]) {
+    auto dc = g_decls.find(curDecl); if (!curDecl || dc == g_decls.end()) return false;
+    const D3DVERTEXELEMENT9* pe = nullptr; for (auto& e : dc->second) if (e.Usage == D3DDECLUSAGE_POSITION && e.UsageIndex == 0) { pe = &e; break; }
+    if (!pe || pe->Stream >= 16 || (FREQ[pe->Stream] & 0xC0000000u)) return false;       // instanced streams: no
+    Res* vb = res(STREAM[pe->Stream].id); if (!vb || vb->cpu.empty() || !STREAM[pe->Stream].stride) return false;
+    const uint32_t stride = STREAM[pe->Stream].stride, first = (uint32_t)std::max(0, d.baseVertex + (int)d.minIndex);
+    uint64_t k = fnv(&d, sizeof d); const uint32_t kk[5] = {STREAM[pe->Stream].id, STREAM[pe->Stream].off, stride, (uint32_t)pe->Offset | ((uint32_t)pe->Type << 16), vb->uploads};
+    k ^= fnv(kk, sizeof kk) * 31;
+    auto it = g_boxes.find(k);
+    if (it == g_boxes.end()) {
+        BoxCache b{{1e30f, 1e30f, 1e30f, 1e30f}, {-1e30f, -1e30f, -1e30f, -1e30f}, false};
+        const size_t base = (size_t)STREAM[pe->Stream].off + pe->Offset;
+        for (uint32_t i = 0; i < d.numVertices; i++) {
+            const size_t at = base + (size_t)(first + i) * stride; if (at + posBytes(pe->Type) > vb->cpu.size()) break;
+            float v[4]; if (!decodePos(pe->Type, vb->cpu.data() + at, v)) break;
+            for (int c = 0; c < 4; c++) { b.mn[c] = std::min(b.mn[c], v[c]); b.mx[c] = std::max(b.mx[c], v[c]); }
+            b.ok = true;
+        }
+        if (g_boxes.size() > 200000) g_boxes.clear();
+        it = g_boxes.emplace(k, b).first;
+    }
+    if (!it->second.ok) return false;
+    for (int c = 0; c < 4; c++) {   // v0 * scale + offset, per component
+        const float s = R.scale >= 0 ? VSC[R.scale][c] : 1.f, o = R.offset >= 0 ? VSC[R.offset][c] : 0.f;
+        const float a = it->second.mn[c] * s + o, b2 = it->second.mx[c] * s + o; lo[c] = std::min(a, b2); hi[c] = std::max(a, b2);
+        if (c < 3) { lo[c] -= R.pad; hi[c] += R.pad; }
+    }
+    return true;
+}
+// clip-space position of box corner `corner` (bit 0 x, bit 1 y, bit 2 z) through cWorldMat (if any) and cViewProjMat
+static void cornerClip(const VsRegs& R, const float lo[4], const float hi[4], int corner, float c4[4]) {
+    const float p[4] = {corner & 1 ? hi[0] : lo[0], corner & 2 ? hi[1] : lo[1], corner & 4 ? hi[2] : lo[2], 0.5f * (lo[3] + hi[3])};
+    float w[4]; for (int i = 0; i < 4; i++) w[i] = R.world >= 0 ? p[0] * VSC[R.world + i][0] + p[1] * VSC[R.world + i][1] + p[2] * VSC[R.world + i][2] + p[3] * VSC[R.world + i][3] : p[i];
+    for (int i = 0; i < 4; i++) c4[i] = w[0] * VSC[R.vp + i][0] + w[1] * VSC[R.vp + i][1] + w[2] * VSC[R.vp + i][2] + w[3] * VSC[R.vp + i][3];
+}
+// true = do not draw (caster outside the cascade or smaller than g_v.shadowMinPx texels)
+static bool shadowCullDraw(const DrawIdxRec& d) {
+    if (!isShadowAtlasDraw()) return false;                                               // the shadow atlas only
+    auto vs = g_shaders.find(curVS); if (vs == g_shaders.end()) return false;
+    auto rg = g_vsRegs.find(vs->second.name); if (rg == g_vsRegs.end() || rg->second.skinned || rg->second.moved || rg->second.vp < 0 || camRelativeVs(vs->second.name)) return false;
+    const VsRegs& R = rg->second;
+    float lo[4], hi[4]; if (!drawBox(d, R, lo, hi)) return false;
+    g_shadowTested++;
+    float nx0 = 1e30f, nx1 = -1e30f, ny0 = 1e30f, ny1 = -1e30f;
+    for (int corner = 0; corner < 8; corner++) {
+        float c4[4]; cornerClip(R, lo, hi, corner, c4);
+        if (c4[3] <= 1e-6f) return false;   // behind a perspective eye: keep (shadow cascades are orthographic)
+        const float x = c4[0] / c4[3], y = c4[1] / c4[3];
+        nx0 = std::min(nx0, x); nx1 = std::max(nx1, x); ny0 = std::min(ny0, y); ny1 = std::max(ny1, y);
+    }
+    if (nx1 < -1.f || nx0 > 1.f || ny1 < -1.f || ny0 > 1.f) return true;             // outside this cascade's viewport
+    const float px = std::max((nx1 - nx0) * 0.5f * VP.Width, (ny1 - ny0) * 0.5f * VP.Height);
+    return px < g_v.shadowMinPx;                                                         // sub-texel caster
+}
+
+// ------------------------------------------------------------------ B1 R7.3/R7.4: scene cull (scull) of engine draws
+// Every D3D9 DrawIndexed that is paired with an engine record (EOP_DRAW from the DLL, or SD_ENGINE of a SOP_DRAW) is bounded
+// like R7.1 does (static VB box -> cWorldMat -> cViewProjMat) and tested against the current target: all 8 corners outside one
+// clip plane (x/y with a 2 pixel guard, z < 0, z > w) = frustum / near-far; smaller than scene_cull_px pixels (shadow atlas:
+// scene_cull_shadow_px texels) = size; nearest corner farther than scene_cull_dist (perspective w) = distance. Draws that
+// cannot be bounded (skinned VS, instanced / dynamic VB, no vs_regs entry, post / HUD / particle / sky / ocean pass) are drawn.
+// scene_cull=1 (shadow): everything is drawn; a would-be-culled draw is wrapped in an occlusion query and a culled draw that
+// still passed depth / stencil for >= 1 sample is a "false cull" (per reason and per VS, logged). scene_cull=2: not drawn.
+namespace scull {
+enum Why : uint8_t { W_NONE, W_FRUSTUM, W_NEARFAR, W_DIST, W_SIZE, W_COUNT };
+static const char* kWhy[W_COUNT] = {"-", "frustum", "near/far", "distance", "size"};
+static bool g_paired;   // the current D3D9 draw has an equal engine record (r7h::onD3d)
+static uint64_t g_seen, g_tested, g_culled[W_COUNT], g_cullPrims[W_COUNT], g_falseN[W_COUNT], g_falseSamples[W_COUNT], g_queried, g_noQuery, g_shadowSeen, g_shadowCulled;
+struct Pending { ID3D11Query* q; uint8_t why; std::string vs; };
+static std::vector<ComPtr<ID3D11Query>> g_pool; static std::vector<ID3D11Query*> g_free;
+static std::vector<Pending> g_cur; static std::deque<std::vector<Pending>> g_frames;
+static std::map<std::string, std::pair<uint64_t, uint64_t>> g_falseByVs, g_sizeByVs;   // VS -> (false culls, samples); size: sub-pixel threshold, lossy by design
+static constexpr uint32_t kMaxQueriesPerFrame = 16384;
+static std::string g_lastVs;
+
+static float g_px;
+static Why test(const DrawIdxRec& d) {
+    g_seen++;
+    auto ps = g_shaders.find(curPS); if (ps == g_shaders.end()) return W_NONE;
+    const uint8_t pass = ps->second.pass;
+    if (pass == P_POST || pass == P_HUD || pass == P_CLEAR || pass == P_PRESENT || pass == P_PARTICLE || pass == P_SKY || pass == P_OCEAN) return W_NONE;
+    for (int s = 0; s < 16; s++) if (FREQ[s] & 0xC0000000u) return W_NONE;               // hardware instancing: per-instance transforms
+    auto vs = g_shaders.find(curVS); if (vs == g_shaders.end()) return W_NONE;
+    auto rg = g_vsRegs.find(vs->second.name); if (rg == g_vsRegs.end() || rg->second.skinned || rg->second.moved || rg->second.vp < 0 || camRelativeVs(vs->second.name)) return W_NONE;
+    const VsRegs& R = rg->second;
+    float lo[4], hi[4]; if (!drawBox(d, R, lo, hi)) return W_NONE;
+    g_tested++;
+    const bool shadow = isShadowAtlasDraw(); g_shadowSeen += shadow;
+    const float gx = 1.f + 4.f / std::max(1.f, VP.Width), gy = 1.f + 4.f / std::max(1.f, VP.Height);   // 2 pixel guard band
+    int outL = 0, outR = 0, outB = 0, outT = 0, outN = 0, outF = 0; bool front = true; float minW = 1e30f, maxW = -1e30f;
+    float nx0 = 1e30f, nx1 = -1e30f, ny0 = 1e30f, ny1 = -1e30f;
+    for (int corner = 0; corner < 8; corner++) {
+        float c[4]; cornerClip(R, lo, hi, corner, c);
+        const float aw = std::fabs(c[3]);
+        outL += c[0] < -gx * aw; outR += c[0] > gx * aw; outB += c[1] < -gy * aw; outT += c[1] > gy * aw;
+        outN += c[2] < -1e-5f * aw; outF += c[2] > c[3] * (1.f + 1e-5f) && c[3] > 0;
+        if (!(c[3] > 1e-6f)) { front = false; continue; }   // also NaN
+        minW = std::min(minW, c[3]); maxW = std::max(maxW, c[3]);
+        const float x = c[0] / c[3], y = c[1] / c[3];
+        nx0 = std::min(nx0, x); nx1 = std::max(nx1, x); ny0 = std::min(ny0, y); ny1 = std::max(ny1, y);
+    }
+    // x/y planes are only exact for corners in front of the eye (w > 0); behind it the signs flip, so require front
+    if (front && (outL == 8 || outR == 8 || outB == 8 || outT == 8)) return W_FRUSTUM;
+    if (outN == 8 || outF == 8) return W_NEARFAR;
+    if (!front) return W_NONE;
+    const bool persp = maxW - minW > 1e-4f * maxW || std::fabs(minW - 1.f) > 1e-4f;
+    if (!shadow && persp && g_v.sceneCullDist > 0 && minW > g_v.sceneCullDist) return W_DIST;
+    const float minPx = shadow ? g_v.sceneCullShadowPx : g_v.sceneCullPx;
+    if (minPx > 0) {
+        const float px = std::max((std::min(nx1, 1.f) - std::max(nx0, -1.f)) * 0.5f * VP.Width, (std::min(ny1, 1.f) - std::max(ny0, -1.f)) * 0.5f * VP.Height);
+        g_px = px; if (px < minPx) return W_SIZE;
+    }
+    return W_NONE;
+}
+// [v] cull_stat=1: how large the draws of each kind of target are (size of the box in pixels / texels), written at the end
+static std::map<std::string, std::array<uint64_t, 10>> g_sizes;
+static void stat(const DrawIdxRec& d) {
+    const float a = g_v.sceneCullPx, b = g_v.sceneCullShadowPx; g_v.sceneCullPx = g_v.sceneCullShadowPx = 1e-9f; g_px = -1; const Why w = test(d); g_v.sceneCullPx = a; g_v.sceneCullShadowPx = b;
+    char k[80]; auto ps = g_shaders.find(curPS); sprintf_s(k, "pass %d %.0fx%.0f at %.0f,%.0f", ps == g_shaders.end() ? -1 : ps->second.pass, VP.Width, VP.Height, VP.TopLeftX, VP.TopLeftY); auto& n = g_sizes[k];
+    ++n[w == W_FRUSTUM || w == W_NEARFAR ? 1 : g_px < 0 ? 0 : g_px < 0.5f ? 2 : g_px < 1 ? 3 : g_px < 1.5f ? 4 : g_px < 2 ? 5 : g_px < 3 ? 6 : g_px < 4 ? 7 : g_px < 8 ? 8 : 9];
+}
+static void statReport() { if (g_v.cullStat) for (auto& [k, n] : g_sizes) { uint64_t all = 0; for (auto v : n) all += v; const double f = std::max(1u, g_frame); if (all / f > 5) Log("size of draws, %s: %.0f a frame | unknown %.0f outside %.0f | <0.5 %.0f <1 %.0f <1.5 %.0f <2 %.0f <3 %.0f <4 %.0f <8 %.0f more %.0f", k.c_str(), all / f, n[0] / f, n[1] / f, n[2] / f, n[3] / f, n[4] / f, n[5] / f, n[6] / f, n[7] / f, n[8] / f, n[9] / f); } }
+static void counted(Why w, const DrawIdxRec& d) { g_culled[w]++; g_cullPrims[w] += d.primCount; g_shadowCulled += isShadowAtlasDraw(); }
+// shadow mode: open an occlusion query around the draw that would have been culled (nullptr = over the per-frame limit)
+static ID3D11Query* begin(Why w) {
+    if (g_cur.size() >= kMaxQueriesPerFrame) { g_noQuery++; return nullptr; }
+    if (g_free.empty()) {
+        D3D11_QUERY_DESC qd{D3D11_QUERY_OCCLUSION, 0}; ComPtr<ID3D11Query> q;
+        if (FAILED(dev->CreateQuery(&qd, &q))) { g_noQuery++; return nullptr; }
+        g_pool.push_back(q); g_free.push_back(q.Get());
+    }
+    ID3D11Query* q = g_free.back(); g_free.pop_back();
+    auto vs = g_shaders.find(curVS);
+    g_cur.push_back({q, (uint8_t)w, vs != g_shaders.end() ? vs->second.name : std::string("?")});
+    ctx->Begin(q); g_queried++;
+    return q;
+}
+static void end(ID3D11Query* q) { ctx->End(q); }
+static void resolve(std::vector<Pending>& v) {
+    for (Pending& p : v) {
+        UINT64 n = 0; HRESULT hr;
+        while ((hr = ctx->GetData(p.q, &n, sizeof n, 0)) == S_FALSE) YieldProcessor();
+        if (hr == S_OK && n) { g_falseN[p.why]++; g_falseSamples[p.why] += n; auto& e = (p.why == W_SIZE ? g_sizeByVs : g_falseByVs)[p.vs]; e.first++; e.second += n; }
+        g_free.push_back(p.q);
+    }
+    v.clear();
+}
+// at OP_FRAME_END: queries are read two frames later (no stall on the frame just submitted); flush = all of them
+static void frameEnd(bool flush) {
+    if (!g_cur.empty() || flush) { g_frames.push_back(std::move(g_cur)); g_cur.clear(); }
+    while (!g_frames.empty() && (flush || g_frames.size() > 2)) { resolve(g_frames.front()); g_frames.pop_front(); }
+}
+static void summary() {
+    if (!g_v.sceneCull || !g_seen) return;
+    uint64_t all = 0, allP = 0; std::string s;
+    for (int w = 1; w < W_COUNT; w++) { all += g_culled[w]; allP += g_cullPrims[w]; if (g_culled[w]) { char b[160]; sprintf_s(b, "  %s %llu (%llu prims)", kWhy[w], g_culled[w], g_cullPrims[w]); s += b; } }
+    Log("scene cull %s: %llu engine draws, %llu bounded, %llu %s (%.1f%% of engine draws; shadow atlas %llu of %llu):%s", g_v.sceneCull == 2 ? "replace" : "shadow",
+        g_seen, g_tested, all, g_v.sceneCull == 2 ? "not drawn" : "would be culled", 100.0 * all / g_seen, g_shadowCulled, g_shadowSeen, s.c_str());
+    if (g_v.sceneCull == 1) {
+        std::string f; for (int w = 1; w < W_COUNT; w++) if (g_culled[w]) { char b[160]; sprintf_s(b, "  %s %llu/%llu (%llu samples)", kWhy[w], g_falseN[w], g_culled[w], g_falseSamples[w]); f += b; }
+        Log("scene cull shadow: false culls (culled draw with >= 1 visible sample) per reason:%s; %llu queries, %llu draws over the query limit", f.c_str(), g_queried, g_noQuery);
+        std::vector<std::pair<uint64_t, std::string>> t; for (auto& [n, e] : g_falseByVs) t.push_back({e.first, n});
+        std::sort(t.rbegin(), t.rend());
+        for (size_t i = 0; i < t.size() && i < 8; i++) Log("  false culls VS %-40s %llu draws, %llu samples", t[i].second.c_str(), t[i].first, g_falseByVs[t[i].second].second);
+        t.clear(); for (auto& [n, e] : g_sizeByVs) t.push_back({e.first, n}); std::sort(t.rbegin(), t.rend());
+        for (size_t i = 0; i < t.size() && i < 4; i++) Log("  size culls with samples (below the px threshold, lossy by design) VS %-32s %llu draws, %llu samples (%.2f per draw)",
+                                                     t[i].second.c_str(), t[i].first, g_sizeByVs[t[i].second].second, (double)g_sizeByVs[t[i].second].second / t[i].first);
+    }
+}
+}  // namespace scull
+
+// ------------------------------------------------------------------ command dispatch
+static void onReset(const ResetRec& r) {
+    g_bbW = std::max(1u, r.bbWidth); g_bbH = std::max(1u, r.bbHeight); g_scaleRefW = g_bbW; g_scaleRefH = g_bbH;
+    g_resGen++; for (uint32_t id : {kIdBackBuffer, kIdAutoDepth}) { g_res.erase(id); g_surf.erase(id); }
+    TexRec bb{kIdBackBuffer, RT_SURF_RT, g_bbW, g_bbH, 1, 1, D3DUSAGE_RENDERTARGET, r.bbFormat ? r.bbFormat : (uint32_t)D3DFMT_X8R8G8B8, D3DPOOL_DEFAULT, r.msaa};
+    if (!createTexture(kIdBackBuffer, bb)) { bb.format = D3DFMT_X8R8G8B8; createTexture(kIdBackBuffer, bb); }
+    if (r.autoDepth) { TexRec ds{kIdAutoDepth, RT_SURF_DS, g_bbW, g_bbH, 1, 1, D3DUSAGE_DEPTHSTENCIL, r.autoDepthFormat, D3DPOOL_DEFAULT, r.msaa}; createTexture(kIdAutoDepth, ds); }
+    g_proxyDS.clear();
+    resetState(r.autoDepth != 0);
+    Res* rb = res(kIdBackBuffer);
+    Log("reset: back buffer %ux%u fmt %u, auto depth %u fmt %u, msaa %u (host x%u)", g_bbW, g_bbH, r.bbFormat, r.autoDepth, r.autoDepthFormat, r.msaa, rb ? rb->samples : 0);
+}
+
+// ------------------------------------------------------------------ trace (MIGRATE_MAP 6.10): benchmark recording
+// --trace <file|auto>: the host keeps a CPU shadow of everything that defines the scene (resources and their uploads,
+// buffer contents, shaders, declarations, last Reset). When a segment starts ("trace start" note = F9 in the game, or
+// --trace-start <frame>), it writes a SNAPSHOT (the shadow + the complete current device state, as ordinary r4
+// records) and then every record it consumes for --trace-frames frames. The file therefore replays on its own:
+// through the D3D9 replayer (reference picture) and through this host (bsp_r4replay.exe feeds it a ring).
+// File: "BSPT" header, then chunks [u32 rawBytes][u32 packedBytes][XPRESS_HUFF data]; raw = whole r4 records.
+struct TraceHeader { uint32_t magic, version, ringVersion, headerBytes, startFrame, frames, bbW, bbH; uint64_t rawBytes, packedBytes; uint32_t reserved[4]; };
+static_assert(sizeof(TraceHeader) == 64, "TraceHeader");
+static bool g_traceOn, g_traceRec, g_traceStartReq; static std::string g_traceArg; static uint32_t g_traceFrames = 1800, g_traceLeft; static int64_t g_traceStartFrame = -1;
+static FILE* g_tf; static std::string g_tracePath; static TraceHeader g_th;
+static std::vector<uint8_t> g_tchunk;
+static COMPRESSOR_HANDLE g_tcomp;
+struct TexShadow { TexRec rec; std::vector<std::vector<uint8_t>> ups; };   // upload records (whole records)
+static std::map<uint32_t, TexShadow> g_shTex;
+struct BufShadow { BufRec rec; std::vector<uint8_t> bytes; };
+static std::map<uint32_t, BufShadow> g_shBuf;
+static std::map<uint32_t, std::vector<uint8_t>> g_shShader, g_shDecl;      // whole records
+static std::map<uint32_t, SurfRec> g_shSurf;
+static ResetRec g_shReset; static bool g_shHaveReset;
+static void traceFlush() {
+    if (!g_tf || g_tchunk.empty()) return;
+    SIZE_T need = 0; std::vector<uint8_t> out(g_tchunk.size() + g_tchunk.size() / 8 + 4096);
+    if (!Compress(g_tcomp, g_tchunk.data(), g_tchunk.size(), out.data(), out.size(), &need)) { Log("trace: compress failed %lu", GetLastError()); need = 0; }
+    uint32_t hdr[2] = {(uint32_t)g_tchunk.size(), (uint32_t)need};
+    if (!need) { hdr[1] = 0; fwrite(hdr, 8, 1, g_tf); fwrite(g_tchunk.data(), 1, g_tchunk.size(), g_tf); g_th.packedBytes += g_tchunk.size() + 8; }   // stored
+    else { fwrite(hdr, 8, 1, g_tf); fwrite(out.data(), 1, need, g_tf); g_th.packedBytes += need + 8; }
+    g_th.rawBytes += g_tchunk.size(); g_tchunk.clear();
+}
+static void traceAppend(const void* rec, uint32_t bytes) {
+    const uint8_t* b = (const uint8_t*)rec;
+    g_tchunk.insert(g_tchunk.end(), b, b + bytes);
+    if (g_tchunk.size() >= (8u << 20)) traceFlush();
+}
+static void traceEmit(uint16_t op, const void* payload, uint32_t bytes) {
+    const uint32_t size = AlignUp((uint32_t)sizeof(Rec) + bytes);
+    std::vector<uint8_t> r(size, 0); Rec h{op, 0, size}; memcpy(r.data(), &h, sizeof h); if (bytes) memcpy(r.data() + sizeof h, payload, bytes);
+    traceAppend(r.data(), size);
+}
+static void traceEmitU(uint16_t op, std::initializer_list<uint32_t> v) { traceEmit(op, v.begin(), (uint32_t)(v.size() * 4)); }
+// keep the shadow current (always while --trace is given)
+static void traceObserve(const Rec* rec) {
+    const uint8_t* p = (const uint8_t*)(rec + 1); const uint32_t* u = (const uint32_t*)p;
+    switch (rec->op) {
+    case OP_RESET: g_shReset = *(const ResetRec*)p; g_shHaveReset = true; g_shTex.erase(kIdBackBuffer); g_shTex.erase(kIdAutoDepth); break;
+    case OP_CREATE_TEX: { auto& t = *(const TexRec*)p; g_shTex[t.id] = TexShadow{t, {}}; } break;
+    case OP_UPLOAD_TEX: {
+        auto& up = *(const UploadTexRec*)p; auto it = g_shTex.find(up.res); if (it == g_shTex.end()) break;
+        auto& v = it->second.ups;
+        // drop older uploads of the same subresource region that this one covers completely
+        const uint32_t y0 = up.firstRow, y1 = up.firstRow + up.rowCount;   // rows in block units
+        v.erase(std::remove_if(v.begin(), v.end(), [&](const std::vector<uint8_t>& o) {
+            auto& q = *(const UploadTexRec*)(o.data() + sizeof(Rec));
+            return q.face == up.face && q.level == up.level && q.slice == up.slice && q.left >= up.left && q.right <= up.right && q.top == up.top && q.bottom == up.bottom &&
+                   q.firstRow >= y0 && q.firstRow + q.rowCount <= y1;
+        }), v.end());
+        if (v.size() < 4096) v.emplace_back((const uint8_t*)rec, (const uint8_t*)rec + rec->size);
+    } break;
+    case OP_CREATE_BUF: { auto& b = *(const BufRec*)p; g_shBuf[b.id] = BufShadow{b, std::vector<uint8_t>(b.bytes)}; } break;
+    case OP_UPLOAD_BUF: {
+        auto& b = *(const UploadBufRec*)p; auto it = g_shBuf.find(b.id);
+        if (it != g_shBuf.end() && b.offset < it->second.bytes.size()) memcpy(it->second.bytes.data() + b.offset, p + sizeof(UploadBufRec), std::min<size_t>(b.bytes, it->second.bytes.size() - b.offset));
+    } break;
+    case OP_CREATE_SHADER: g_shShader[((const ShaderRec*)p)->id].assign((const uint8_t*)rec, (const uint8_t*)rec + rec->size); break;
+    case OP_CREATE_DECL: g_shDecl[((const DeclRec*)p)->id].assign((const uint8_t*)rec, (const uint8_t*)rec + rec->size); break;
+    case OP_SURFACE: { auto& s = *(const SurfRec*)p; g_shSurf[s.surf] = s; } break;
+    case OP_DESTROY: { const bool tex = g_shTex.erase(u[0]) != 0; g_shBuf.erase(u[0]); g_shShader.erase(u[0]); g_shDecl.erase(u[0]); g_shSurf.erase(u[0]);
+        if (!tex) break; }   // DX11 13/12: only textures have surfaces; the scan ran for every destroyed buffer (0.2 ms each, 1-2 ms per frame)
+        for (auto it = g_shSurf.begin(); it != g_shSurf.end();) it = it->second.res == u[0] ? g_shSurf.erase(it) : std::next(it); break;
+    default: break;
+    }
+}
+static void ocTraceSnapshot();
+static void traceBegin() {
+    if (g_traceArg == "auto" || g_traceArg.empty()) {
+        SYSTEMTIME t; GetLocalTime(&t); char n[64]; sprintf_s(n, "%04d%02d%02d_%02d%02d%02d_f%u.bsptrace", t.wYear, t.wMonth, t.wDay, t.wHour, t.wMinute, t.wSecond, g_frame);
+        fs::path d = g_out / "r5trace"; std::error_code ec; fs::create_directories(d, ec); g_tracePath = (d / n).string();
+    } else g_tracePath = g_traceArg;
+    if (fopen_s(&g_tf, g_tracePath.c_str(), "wb") || !g_tf) { Log("trace: cannot create %s", g_tracePath.c_str()); g_traceOn = false; return; }
+    if (!g_tcomp && !CreateCompressor(COMPRESS_ALGORITHM_XPRESS_HUFF, nullptr, &g_tcomp)) { Log("trace: no compressor %lu", GetLastError()); fclose(g_tf); g_tf = nullptr; g_traceOn = false; return; }
+    g_th = {}; g_th.magic = 0x54505342; g_th.version = 1; g_th.ringVersion = kVersion; g_th.headerBytes = sizeof g_th; g_th.startFrame = g_frame; g_th.bbW = g_bbW; g_th.bbH = g_bbH;
+    fwrite(&g_th, sizeof g_th, 1, g_tf);
+    // ---- snapshot: objects (ids kept), then the full device state
+    if (g_shHaveReset) traceEmit(OP_RESET, &g_shReset, sizeof g_shReset);
+    for (auto& [id, t] : g_shTex) { if (id < kFirstId) continue; traceEmit(OP_CREATE_TEX, &t.rec, sizeof t.rec); for (auto& r : t.ups) traceAppend(r.data(), (uint32_t)r.size()); }
+    for (auto& [id, s] : g_shSurf) traceEmit(OP_SURFACE, &s, sizeof s);
+    for (auto& [id, b] : g_shBuf) {
+        traceEmit(OP_CREATE_BUF, &b.rec, sizeof b.rec);
+        for (uint32_t off = 0; off < b.bytes.size(); off += 4u << 20) {
+            const uint32_t n = std::min<uint32_t>(4u << 20, (uint32_t)b.bytes.size() - off);
+            std::vector<uint8_t> pl(sizeof(UploadBufRec) + n); UploadBufRec h{id, off, n, 0}; memcpy(pl.data(), &h, sizeof h); memcpy(pl.data() + sizeof h, b.bytes.data() + off, n);
+            traceEmit(OP_UPLOAD_BUF, pl.data(), (uint32_t)pl.size());
+        }
+    }
+    for (auto& [id, r] : g_shShader) traceAppend(r.data(), (uint32_t)r.size());
+    for (auto& [id, r] : g_shDecl) traceAppend(r.data(), (uint32_t)r.size());
+    ocTraceSnapshot();   // R9 ocean spectra
+    // only states the game set: the others keep the D3D9 defaults of the replay device (07/12: writing the host's zero
+    // for MULTISAMPLEMASK made every MSAA draw of the D3D9 reference replay invisible)
+    for (uint32_t i = 0; i < 256; i++) if (g_rsSet[i >> 5] & (1u << (i & 31))) traceEmitU(OP_SET_RS, {i, RS[i]});
+    for (uint32_t s = 0; s < 20; s++) {
+        const uint32_t smp = s < 16 ? s : D3DVERTEXTEXTURESAMPLER0 + (s - 16);
+        for (uint32_t t = 1; t < 14; t++) if (g_ssSet[s] & (1u << t)) traceEmitU(OP_SET_SS, {smp, t, SS[s][t]});
+        traceEmitU(OP_SET_TEX, {smp, TEX[s]});
+    }
+    { std::vector<uint8_t> pl(8 + 4096); uint32_t h[2] = {0, 256}; memcpy(pl.data(), h, 8); memcpy(pl.data() + 8, VSC, 4096); traceEmit(OP_SET_VSC, pl.data(), (uint32_t)pl.size());
+      memcpy(pl.data() + 8, PSC, 4096); traceEmit(OP_SET_PSC, pl.data(), (uint32_t)pl.size()); }
+    traceEmitU(OP_SET_VS, {curVS}); traceEmitU(OP_SET_PS, {curPS});
+    if (curDecl) traceEmitU(OP_SET_DECL, {curDecl}); else traceEmitU(OP_SET_FVF, {curFVF});
+    for (uint32_t s = 0; s < 16; s++) { traceEmitU(OP_SET_STREAM, {s, STREAM[s].id, STREAM[s].off, STREAM[s].stride}); traceEmitU(OP_SET_FREQ, {s, FREQ[s]}); }
+    traceEmitU(OP_SET_INDICES, {curIB});
+    for (uint32_t i = 0; i < 4; i++) traceEmitU(OP_SET_RT, {i, RT[i]});
+    traceEmitU(OP_SET_DS, {DS});
+    { uint32_t v[6] = {(uint32_t)VP.TopLeftX, (uint32_t)VP.TopLeftY, (uint32_t)VP.Width, (uint32_t)VP.Height}; memcpy(&v[4], &VP.MinDepth, 4); memcpy(&v[5], &VP.MaxDepth, 4); traceEmit(OP_VIEWPORT, v, 24); }
+    { int32_t r[4] = {SCISSOR.left, SCISSOR.top, SCISSOR.right, SCISSOR.bottom}; traceEmit(OP_SCISSOR, r, 16); }
+    for (uint32_t i = 0; i < 6; i++) { uint8_t pl[20]; memcpy(pl, &i, 4); memcpy(pl + 4, CLIPPLANE[i], 16); traceEmit(OP_CLIPPLANE, pl, 20); }
+    traceFlush();
+    g_traceRec = true; g_traceLeft = g_traceFrames; g_traceStartReq = false;
+    Log("trace: recording %u frames from frame %u -> %s (snapshot %.1f MB raw, %.1f MB packed)", g_traceFrames, g_frame, g_tracePath.c_str(), g_th.rawBytes / 1048576.0, g_th.packedBytes / 1048576.0);
+}
+// r7_synth_check=2 (DX11 10/12): second trace, same format ("BSPT" + XPRESS_HUFF chunks of whole records), its own buffer
+// and compressor; header startFrame = [v] r7_synth_check_frame0 (the original trace's start, e.g. 1762) so gopdump --frame N
+// means the same frame in both files. Path: <out>\r5trace\synthcheck_f<frame0>.bsptrace.
+static FILE* g_scf; static TraceHeader g_sch; static std::vector<uint8_t> g_scChunk; static COMPRESSOR_HANDLE g_scComp;
+static void scFlush() {
+    if (!g_scf || g_scChunk.empty()) return;
+    SIZE_T need = 0; std::vector<uint8_t> out(g_scChunk.size() + g_scChunk.size() / 8 + 4096);
+    if (!Compress(g_scComp, g_scChunk.data(), g_scChunk.size(), out.data(), out.size(), &need)) need = 0;
+    uint32_t hdr[2] = {(uint32_t)g_scChunk.size(), (uint32_t)need}; fwrite(hdr, 8, 1, g_scf);
+    if (need) { fwrite(out.data(), 1, need, g_scf); g_sch.packedBytes += need + 8; } else { fwrite(g_scChunk.data(), 1, g_scChunk.size(), g_scf); g_sch.packedBytes += g_scChunk.size() + 8; }
+    g_sch.rawBytes += g_scChunk.size(); g_scChunk.clear();
+}
+static void scAppend(const void* rec, uint32_t bytes) {
+    const uint8_t* b = (const uint8_t*)rec; g_scChunk.insert(g_scChunk.end(), b, b + bytes);
+    if (((const Rec*)rec)->op == OP_FRAME_END) g_sch.frames++;
+    if (g_scChunk.size() >= (8u << 20)) scFlush();
+}
+static void scOpen() {
+    if (g_scLevel < 2 || g_scf) return;
+    char n[64]; sprintf_s(n, "synthcheck_f%u.bsptrace", g_scFrame0);
+    fs::path d = g_out / "r5trace"; std::error_code ec; fs::create_directories(d, ec); const std::string path = (d / n).string();
+    if (fopen_s(&g_scf, path.c_str(), "wb") || !g_scf) { Log("r7g synth-check: cannot create %s", path.c_str()); g_scf = nullptr; return; }
+    if (!g_scComp && !CreateCompressor(COMPRESS_ALGORITHM_XPRESS_HUFF, nullptr, &g_scComp)) { fclose(g_scf); g_scf = nullptr; return; }
+    g_sch = {}; g_sch.magic = 0x54505342; g_sch.version = 1; g_sch.ringVersion = kVersion; g_sch.headerBytes = sizeof g_sch; g_sch.startFrame = g_scFrame0;
+    fwrite(&g_sch, sizeof g_sch, 1, g_scf);
+    r7gh::g_scOut = scAppend;
+    Log("r7g synth-check: second trace -> %s", path.c_str());
+}
+static void scClose() {
+    if (!g_scf) return;
+    scFlush(); g_sch.bbW = g_bbW; g_sch.bbH = g_bbH;
+    fseek(g_scf, 0, SEEK_SET); fwrite(&g_sch, sizeof g_sch, 1, g_scf); fclose(g_scf); g_scf = nullptr; r7gh::g_scOut = nullptr;
+    Log("r7g synth-check: second trace done, %u frames, %.1f MB raw", g_sch.frames, g_sch.rawBytes / 1048576.0);
+}
+static void traceEnd() {
+    if (!g_tf) return;
+    traceFlush();
+    g_th.frames = g_traceFrames - g_traceLeft;
+    fseek(g_tf, 0, SEEK_SET); fwrite(&g_th, sizeof g_th, 1, g_tf); fclose(g_tf); g_tf = nullptr; g_traceRec = false;
+    Log("trace: done, %u frames, %.1f MB raw, %.1f MB packed: %s", g_th.frames, g_th.rawBytes / 1048576.0, g_th.packedBytes / 1048576.0, g_tracePath.c_str());
+}
+// ---- R9/V5 ocean, step B1 (shadow; MOD\migrate\ocean\RENDER_HOST.md): the DLL sends the spectrum (0x180) once per sim
+// and the Advance time (0x181) every Ocean_Update, before that frame's upload of the height texture (64x64, 7 mips,
+// A16B16G16R16F). The host advances + packs with bspocean (bit-exact with 0xB95D30 / 0xB9D7B0 / 0xBA5030) and compares
+// every byte with the game's OP_UPLOAD_TEX of that texture. Nothing is drawn differently; the log says how many bytes differ.
+// B2 (replace) will fill the texture itself when the time record carries OCEAN_DLL_SKIPPED_UPLOAD.
+namespace oc {
+struct Ocean { BspoHost* h = nullptr; uint32_t gen = 0; float hs = 1.f; float ext[4] = {}; std::vector<uint8_t> specRec; bool filled = false; };
+// B2 ext mailbox (ocean_ipc.h v3 OceanExtMailbox) in R4Header.reserved at offset 104 (ocean-64 proposal 08/12; L confirms the
+// offset in r4_ipc.h). Seqlock, the host is the only writer: seq odd -> data -> seq even. owned = 1 once the host has packed and
+// written the texture of oceanId; the DLL may then skip its upload (OCEAN_DLL_SKIPPED_UPLOAD) and max-merges ext into field+104..+110.
+struct OceanExtMailbox { volatile uint32_t owned, seq, oceanId; volatile float ext[4]; };
+static_assert(sizeof(OceanExtMailbox) == 28, "OceanExtMailbox");
+constexpr uint32_t kMboxOffset = 104;
+static_assert(kMboxOffset >= offsetof(R4Header, reserved) && kMboxOffset + sizeof(OceanExtMailbox) <= sizeof(R4Header), "mailbox inside reserved");
+OceanExtMailbox* mbox() { return H ? (OceanExtMailbox*)((uint8_t*)H + kMboxOffset) : nullptr; }
+void mboxWrite(uint32_t id, const float e[4], bool owned) {
+    OceanExtMailbox* m = mbox(); if (!m) return;
+    m->seq = m->seq + 1; MemoryBarrier(); m->oceanId = id; for (int k = 0; k < 4; k++) m->ext[k] = e[k]; MemoryBarrier(); m->seq = m->seq + 1;
+    m->owned = owned ? 1u : 0u;
+}
+void mboxDisown() { if (OceanExtMailbox* m = mbox()) m->owned = 0; }
+std::map<uint32_t, Ocean> g_oc;
+std::vector<float> g_h(BSPO_GRID_FLOATS), g_d(BSPO_GRID_FLOATS);
+std::vector<uint16_t> g_pack(BSPO_HOST_MIP_TEXELS * 4);
+uint32_t g_expTex = 0, g_expMask = 0, g_expFrame = 0;   // texture expected this frame, mip levels not yet seen (bit per level)
+uint64_t g_frames, g_levelsCmp, g_bytesCmp, g_bytesDiff, g_texDiff, g_levelsMissing, g_noSpec;
+uint64_t g_filled, g_upDropped; uint32_t g_fillTex;   // B2: frames the host wrote the texture itself, game uploads of it ignored (ocean_b2 test)
+double g_usAdv, g_usPack; uint32_t g_logged; DWORD g_lastLog;
+uint32_t mipOff(uint32_t lv) { uint32_t o = 0; for (uint32_t k = 0; k < lv; k++) o += (64u >> k) * (64u >> k); return o; }
+double usSince(LARGE_INTEGER a) { LARGE_INTEGER b, f; QueryPerformanceCounter(&b); QueryPerformanceFrequency(&f); return double(b.QuadPart - a.QuadPart) * 1e6 / double(f.QuadPart); }
+// ocean64_1412 B3 stage 9 (CHUA THU): snapshot mapping made by the DLL ([ocean] snap=1|2), the host only opens it (retry every 2 s)
+static_assert(BSPO_GRID_FLOATS == oceansnap::kGridFloats, "ocean snap grid size");
+oceansnap::Header* g_snap = nullptr; DWORD g_snapTry = 0; bool g_snapTried = false, g_snapMissLogged = false;
+// finish9_sea_1412 (CHUA THU): early worker. The DLL ([ocean] snap_early=1) posts the exact Advance time as soon as the frame's
+// game clock is final; this thread computes that grid with its own BspoHost (one handle per thread) and writes a KIND_EARLY slot.
+// REMOVE_OLD: only this thread writes slots (the ring thread's guessed EXACT / PREDICTED slots are gone); g_snapLock kept for clarity.
+SRWLOCK g_snapLock = SRWLOCK_INIT, g_wSpecLock = SRWLOCK_INIT;
+struct WSpec { BspoHost* h = nullptr; uint32_t gen = 0; };
+std::map<uint32_t, WSpec> g_wSpec;   // worker copies of the spectra (under g_wSpecLock)
+HANDLE g_snapEv = nullptr, g_snapThread = nullptr; volatile LONG g_snapStop = 0;
+std::vector<float> g_wh(BSPO_GRID_FLOATS), g_wd(BSPO_GRID_FLOATS);
+uint32_t g_wRefLogged;
+void snapWrite(uint32_t oceanId, uint32_t gen, uint32_t fpu, float time, uint32_t frame, uint32_t kind, const float* h, const float* d, uint32_t us) {
+    AcquireSRWLockExclusive(&g_snapLock);
+    oceansnap::Write(g_snap, oceanId, gen, fpu, time, frame, kind, h, d, us);
+    ReleaseSRWLockExclusive(&g_snapLock);
+}
+void wRefuse(const char* why, const oceansnap::Req& q) {
+    g_snap->reqRefused = g_snap->reqRefused + 1;
+    if (g_wRefLogged < 40) { g_wRefLogged++; Log("ocean snap worker: request refused #%u (%s): ocean %u gen %u fpu %u time %.6f frame %u source %u", g_wRefLogged, why, q.oceanId, q.gen, q.fpu, (double)oceansnap::FromBits(q.timeBits), q.frame, q.source); }
+}
+DWORD WINAPI snapWorker(void*) {
+    uint32_t rd = g_snap->reqWrite;   // requests posted before the worker started are stale
+    uint32_t lastOcean = 0, lastGen = 0, lastFpu = 9, lastTime = 0;
+    g_snap->reqRead = rd; g_snap->workerUp = 1;
+    Log("ocean snap worker: running (early requests, event + spin)");
+    while (!g_snapStop) {
+        if (rd == g_snap->reqWrite) {   // short spin first (the DLL usually posts 1..2 requests back to back), then sleep on the event
+            bool got = false;
+            for (int k = 0; k < 2000 && !got; k++) { YieldProcessor(); got = rd != g_snap->reqWrite; }
+            if (!got) WaitForSingleObject(g_snapEv, 100);
+            continue;
+        }
+        if (g_snap->reqWrite - rd > oceansnap::kReqs) rd = g_snap->reqWrite - oceansnap::kReqs;   // overrun: oldest lost
+        oceansnap::Req q{};
+        g_snap->reqBusy = rd + 1;
+        if (!oceansnap::Take(g_snap, rd, q)) wRefuse("torn / overwritten", q);
+        else if (q.oceanId == lastOcean && q.gen == lastGen && q.fpu == lastFpu && q.timeBits == lastTime) g_snap->reqDup = g_snap->reqDup + 1;
+        else {
+            LARGE_INTEGER q0; QueryPerformanceCounter(&q0);
+            AcquireSRWLockShared(&g_wSpecLock);
+            auto it = g_wSpec.find(q.oceanId);
+            const bool ok = it != g_wSpec.end() && it->second.h && it->second.gen == q.gen;
+            if (ok) bspo_host_advance(it->second.h, oceansnap::FromBits(q.timeBits), (int)q.fpu, g_wh.data(), g_wd.data(), nullptr);
+            const bool noSpec = it == g_wSpec.end() || !it->second.h;
+            ReleaseSRWLockShared(&g_wSpecLock);
+            if (!ok) wRefuse(noSpec ? "no spectrum yet" : "spectrum gen differs", q);
+            else {
+                snapWrite(q.oceanId, q.gen, q.fpu, oceansnap::FromBits(q.timeBits), q.frame, oceansnap::KIND_EARLY, g_wh.data(), g_wd.data(), (uint32_t)usSince(q0));
+                g_snap->reqDone = g_snap->reqDone + 1;
+                lastOcean = q.oceanId; lastGen = q.gen; lastFpu = q.fpu; lastTime = q.timeBits;
+            }
+        }
+        rd++; MemoryBarrier(); g_snap->reqRead = rd; g_snap->reqBusy = 0;
+    }
+    g_snap->workerUp = 0;
+    return 0;
+}
+void wSpecSet(uint32_t id, uint32_t gen, const float* f) {   // ring thread: copy of the spectrum for the worker
+    AcquireSRWLockExclusive(&g_wSpecLock);
+    WSpec& w = g_wSpec[id];
+    if (w.h) bspo_host_set_spectrum(w.h, f, f + kOceanInitFloats, f + kOceanInitFloats + kOceanCellFloats);
+    else w.h = bspo_host_create(f, f + kOceanInitFloats, f + kOceanInitFloats + kOceanCellFloats);
+    w.gen = gen;
+    ReleaseSRWLockExclusive(&g_wSpecLock);
+}
+void wSpecDrop(uint32_t id) {
+    AcquireSRWLockExclusive(&g_wSpecLock);
+    auto it = g_wSpec.find(id); if (it != g_wSpec.end()) { if (it->second.h) bspo_host_destroy(it->second.h); g_wSpec.erase(it); }
+    ReleaseSRWLockExclusive(&g_wSpecLock);
+}
+void snapWorkerStart() {
+    char en[64]; oceansnap::EventName(en, sizeof en, H->gamePid);
+    g_snapEv = OpenEventA(SYNCHRONIZE, FALSE, en);
+    if (!g_snapEv) { Log("ocean snap worker: event %s not found (DLL older than v2?) - no early slots", en); return; }
+    for (auto& [id, o] : g_oc)   // spectra that came before the mapping was opened
+        if (o.specRec.size() >= sizeof(Rec) + sizeof(OceanSpectrumRec) + 4u * (kOceanInitFloats + 2 * kOceanCellFloats))
+            wSpecSet(id, o.gen, (const float*)(o.specRec.data() + sizeof(Rec) + sizeof(OceanSpectrumRec)));
+    g_snapThread = CreateThread(nullptr, 0, snapWorker, nullptr, 0, nullptr);
+    if (!g_snapThread) { Log("ocean snap worker: CreateThread failed %lu", GetLastError()); return; }
+    SetThreadPriority(g_snapThread, THREAD_PRIORITY_ABOVE_NORMAL);
+}
+void snapTry() {
+    if (g_snap || !H || !H->gamePid) return;
+    const DWORD now = GetTickCount();
+    if (g_snapTried && now - g_snapTry < 2000) return;
+    g_snapTried = true; g_snapTry = now;
+    char nm[64]; oceansnap::MapName(nm, sizeof nm, H->gamePid);
+    HANDLE m = OpenFileMappingA(FILE_MAP_ALL_ACCESS, FALSE, nm);
+    if (!m) { if (!g_snapMissLogged) { g_snapMissLogged = true; Log("ocean snap: mapping %s not found (DLL [ocean] snap=0?), retrying every 2 s", nm); } return; }
+    void* v = MapViewOfFile(m, FILE_MAP_ALL_ACCESS, 0, 0, oceansnap::kMappingBytes);
+    CloseHandle(m);   // the view keeps the section alive
+    if (!v) { if (!g_snapMissLogged) { g_snapMissLogged = true; Log("ocean snap: MapViewOfFile %s failed (%lu)", nm, GetLastError()); } return; }
+    g_snap = (oceansnap::Header*)v;
+    if (g_snap->magic != oceansnap::kMagic || g_snap->version != oceansnap::kVersion) {   // finish9_sea_1412: the DLL makes the header (v2)
+        Log("ocean snap: mapping %s has magic %08X version %u (host wants v%u) - not used", nm, g_snap->magic, g_snap->version, oceansnap::kVersion);
+        UnmapViewOfFile(v); g_snap = nullptr; return; }
+    oceansnap::Init(g_snap, GetCurrentProcessId());
+    Log("ocean snap: mapping %s open (B3 stage 9, v%u, DLL early mode %u)", nm, oceansnap::kVersion, g_snap->dllEarly);
+    snapWorkerStart();   // finish9_sea_1412
+}
+void summary(bool force) {
+    if (!g_frames || (!force && GetTickCount() - g_lastLog < 10000)) return;
+    g_lastLog = GetTickCount();
+    Log("ocean B1: %llu frames, %llu mip uploads compared (%llu bytes): %llu bytes / %llu texels differ, %llu levels never uploaded, %llu times without spectrum; host advance %.1f us, pack %.1f us per frame; B2 host-filled %llu frames (game uploads ignored %llu)",
+        g_frames, g_levelsCmp, g_bytesCmp, g_bytesDiff, g_texDiff, g_levelsMissing, g_noSpec, g_usAdv / g_frames, g_usPack / g_frames, g_filled, g_upDropped);
+    if (g_snap) Log("ocean snap: early worker %s: %u requests posted, %u computed, %u duplicates, %u refused",   // B3 stage 9 (CHUA THU)
+                    g_snap->workerUp ? "up" : "down", g_snap->reqWrite, g_snap->reqDone, g_snap->reqDup, g_snap->reqRefused);   // finish9_sea_1412
+}
+void op(const Rec* r) {
+    const uint8_t* p = (const uint8_t*)(r + 1); const uint32_t n = r->size - (uint32_t)sizeof(Rec);
+    if (r->op == OP_OCEAN_SPECTRUM && n >= sizeof(OceanSpectrumRec)) {
+        auto& s = *(const OceanSpectrumRec*)p;
+        snapTry();   // ocean64_1412 B3 stage 9 (CHUA THU)
+        if (s.initialFloats != kOceanInitFloats || s.freqFloats != kOceanCellFloats || s.weightFloats != kOceanCellFloats ||
+            n < sizeof s + 4u * (kOceanInitFloats + 2 * kOceanCellFloats)) { WARN_ONCE("ocspec", "ocean: spectrum record with unexpected layout (%u/%u/%u floats, %u bytes)", s.initialFloats, s.freqFloats, s.weightFloats, n); return; }
+        const float* f = (const float*)(p + sizeof s);
+        Ocean& o = g_oc[s.oceanId];
+        if (o.h) bspo_host_set_spectrum(o.h, f, f + kOceanInitFloats, f + kOceanInitFloats + kOceanCellFloats);
+        else o.h = bspo_host_create(f, f + kOceanInitFloats, f + kOceanInitFloats + kOceanCellFloats);
+        o.gen = s.gen; o.hs = s.heightScale; o.specRec.assign((const uint8_t*)r, (const uint8_t*)r + r->size); o.filled = false; mboxDisown();   // new spectrum: not owned until packed + written
+        if (g_snapThread) wSpecSet(s.oceanId, s.gen, f);   // finish9_sea_1412: the early worker gets its own copy
+        Log("ocean: spectrum of ocean %u gen %u (height scale %g, textures %u / %u)", s.oceanId, s.gen, s.heightScale, s.texRes[0], s.texRes[1]);
+    } else if (r->op == OP_OCEAN_TIME && n >= sizeof(OceanTimeRec)) {
+        auto& t = *(const OceanTimeRec*)p;
+        snapTry();   // ocean64_1412 B3 stage 9 (CHUA THU)
+        if (g_expMask) g_levelsMissing += __popcnt(g_expMask);
+        g_expMask = 0;
+        auto it = g_oc.find(t.oceanId); if (it == g_oc.end() || !it->second.h) { g_noSpec++; return; }
+        Ocean& o = it->second;
+        LARGE_INTEGER q0; QueryPerformanceCounter(&q0);
+        const uint32_t fpu = ((t.cwX87 >> 8) & 3) == 0 ? 1 : 0;
+        bspo_host_advance(o.h, t.time, fpu, g_h.data(), g_d.data(), nullptr);
+        const double usAdv = usSince(q0);
+        g_usAdv += usAdv; QueryPerformanceCounter(&q0);
+        float hsT; memcpy(&hsT, (const uint8_t*)&t + 28, 4);   // ocean_ipc v3: heightScale at +28 when flag 8 (OCEAN_TIME_HAS_SCALE)
+        bspo_host_pack(o.h, g_h.data(), g_d.data(), g_pack.data(), o.ext, (t.flags & 8) ? hsT : o.hs);
+        g_usPack += usSince(q0);
+        g_frames++; g_expFrame = t.frame;
+        // B2: the host writes this frame's texture when the DLL skipped its upload (or ocean_b2 test), and once per spectrum anyway
+        // so it can claim ownership (owned = 1); in that case the game's upload follows with the same bits and is still compared.
+        const bool skipped = (t.flags & OCEAN_DLL_SKIPPED_UPLOAD) || g_v.oceanB2;
+        if (skipped || !o.filled) {
+            for (uint32_t lv = 0; lv < 7; lv++) { const uint32_t w = 64u >> lv; const UploadTexRec u{t.texRes, 0, lv, 0, 0, 0, w, w, w * 8, 0, w, 0};
+                uploadTex(u, (const uint8_t*)(g_pack.data() + 4 * mipOff(lv))); }
+            o.filled = true; if (skipped) g_filled++;
+        }
+        if (skipped) { g_fillTex = t.texRes; g_expMask = 0; } else { g_fillTex = 0; g_expTex = t.texRes; g_expMask = 0x7F; }
+        mboxWrite(t.oceanId, o.ext, o.filled);
+        summary(false);
+    } else if (r->op == OP_OCEAN_DROP && n >= sizeof(OceanDropRec)) {
+        auto it = g_oc.find(((const OceanDropRec*)p)->oceanId);
+        if (it != g_oc.end()) { if (it->second.h) bspo_host_destroy(it->second.h); g_oc.erase(it); }
+        if (g_snapThread) wSpecDrop(((const OceanDropRec*)p)->oceanId);   // finish9_sea_1412
+        mboxDisown();
+        g_expMask = 0;
+    }
+}
+// called for every OP_UPLOAD_TEX: compares the rows with the packed texels when it is this frame's ocean texture
+void checkUpload(const UploadTexRec& up, const uint8_t* rows) {
+    if (!g_expMask || up.res != g_expTex || up.level > 6) return;
+    const uint32_t w = 64u >> up.level;
+    if (up.rowBytes != w * 8 || up.left != 0 || up.right != w) { WARN_ONCE("ocrows", "ocean: upload of level %u is %u..%u x rows of %u bytes (expected full rows of %u)", up.level, up.left, up.right, up.rowBytes, w * 8); return; }
+    const uint16_t* exp = g_pack.data() + 4 * mipOff(up.level);
+    for (uint32_t i = 0; i < up.rowCount; i++) {
+        const uint32_t y = up.firstRow + i; if (y >= w) break;
+        const uint16_t* got = (const uint16_t*)(rows + (size_t)i * up.rowBytes); const uint16_t* e = exp + 4 * (size_t)y * w;
+        g_bytesCmp += up.rowBytes;
+        if (!memcmp(got, e, up.rowBytes)) continue;
+        for (uint32_t x = 0; x < w; x++) {
+            if (!memcmp(got + 4 * x, e + 4 * x, 8)) continue;
+            g_texDiff++; for (int c = 0; c < 4; c++) g_bytesDiff += (got[4 * x + c] != e[4 * x + c]) * 2;
+            if (g_logged < 12) { g_logged++; Log("ocean B1: frame %u level %u texel %u,%u game %04X %04X %04X %04X host %04X %04X %04X %04X", g_expFrame, up.level, x, y,
+                got[4 * x], got[4 * x + 1], got[4 * x + 2], got[4 * x + 3], e[4 * x], e[4 * x + 1], e[4 * x + 2], e[4 * x + 3]); }
+        }
+    }
+    if (up.firstRow + up.rowCount >= w) { g_expMask &= ~(1u << up.level); g_levelsCmp++; }
+}
+}  // namespace oc
+// ---- R7.2 S0 (sprint B1): engine-level draw records (r7_ipc.h, DLL [r7] shadow=1). Each EOP_DRAW comes before the D3D9
+// records of its draw; it is paired with the next OP_DRAW / OP_DRAW_IDX and the draw parameters are compared. The host also
+// keeps the engine draw list of the frame: pass / material keys, mesh = (vb, ib, start, count) of the D3D9 binding, and
+// whether the world matrix can be read (cWorldMat register of the VS, vs_regs.tsv). Log every 10 s; nothing is drawn from it.
+namespace r7h {
+r7::E_Draw g_pend; bool g_have, g_regs;
+uint64_t g_eng, g_match, g_mismatch, g_engOrphan, g_d3dOrphan, g_upDraws, g_withWorld, g_fPrim, g_fIdx, g_fStart, g_fCount, g_fMin, g_fNum;
+uint32_t g_logged; DWORD g_last;
+std::unordered_map<uint64_t, uint32_t> g_mesh; std::set<uint32_t> g_pass, g_mat;
+uint64_t g_catDraws[P_COUNT + 1], g_catBad[P_COUNT + 1]; std::set<uint64_t> g_catMesh[P_COUNT + 1];   // B2/B15/B16: per pass class
+const char* kCat[P_COUNT + 1] = {"world", "ocean", "sky", "particle", "shadow", "reflect", "underwater", "post", "hud", "clear", "misc", "present", "?"};
+void summary(bool force) {
+    if (!g_eng || (!force && GetTickCount() - g_last < 10000)) return;
+    g_last = GetTickCount();
+    Log("r7 S0: %llu engine draws: %llu paired and equal, %llu paired with differences (prim %llu, indexed %llu, start %llu, count %llu, minVertex %llu, numVertices %llu), %llu engine draws without D3D9 draw, %llu D3D9 draws without engine record (+%llu UP draws); engine list: %zu meshes, %zu passes, %zu materials, world matrix readable for %llu draws",
+        g_eng, g_match, g_mismatch, g_fPrim, g_fIdx, g_fStart, g_fCount, g_fMin, g_fNum, g_engOrphan, g_d3dOrphan, g_upDraws, g_mesh.size(), g_pass.size(), g_mat.size(), g_withWorld);
+    std::string c; for (int i = 0; i <= P_COUNT; i++) if (g_catDraws[i]) { char b[96]; sprintf_s(b, "  %s %llu/%llu bad/%zu meshes", kCat[i], g_catDraws[i], g_catBad[i], g_catMesh[i].size()); c += b; }
+    Log("r7 S0 by pass class (draws/differences/meshes):%s", c.c_str());
+    Log("COMP r7.s0 mode=shadow calls=%llu fallback=0 bad=%llu", g_match, g_mismatch);   // MOD/native/COMP_LINE.md (host log)
+    scull::summary();
+}
+void onEngine(const Rec* r) {
+    if (r->op != r7::EOP_DRAW || r->size < sizeof(Rec) + sizeof(r7::E_Draw)) return;
+    if (g_have) g_engOrphan++;
+    memcpy(&g_pend, r + 1, sizeof g_pend); g_have = true; g_eng++;
+    if (!g_regs) { g_regs = true; if (g_vsRegs.empty()) loadVsRegs(); }
+}
+// type = D3DPRIMITIVETYPE; d = indexed params or nullptr; start / count for DrawPrimitive
+void onD3d(uint32_t type, const DrawIdxRec* d, uint32_t start, uint32_t count) {
+    scull::g_paired = false;
+    if (!g_have) { if (g_eng) g_d3dOrphan++; return; }
+    g_have = false;
+    const r7::E_Draw& e = g_pend;
+    const bool fi = (e.indexed != 0) != (d != nullptr), fp = e.prim != type;
+    const bool fs = (d ? d->startIndex : start) != e.startIndex, fc = (d ? d->primCount : count) != e.primCount;
+    const bool fm = d && d->minIndex != e.minVertex, fn = d && d->numVertices != e.numVertices;
+    g_fIdx += fi; g_fPrim += fp; g_fStart += fs; g_fCount += fc; g_fMin += fm; g_fNum += fn;
+    if (fi || fp || fs || fc || fm || fn) {
+        g_mismatch++;
+        if (g_logged < 10) { g_logged++; Log("r7 S0: frame %u engine draw %u (pass %08X) %s prim %u start %u count %u min %u num %u  vs D3D9 %s prim %u start %u count %u min %u num %u", g_frame, e.seq, e.passId,
+            e.indexed ? "idx" : "seq", e.prim, e.startIndex, e.primCount, e.minVertex, e.numVertices, d ? "idx" : "seq", type, d ? d->startIndex : start, d ? d->primCount : count, d ? d->minIndex : 0, d ? d->numVertices : 0); }
+    } else { g_match++; scull::g_paired = d != nullptr; }   // scene cull: only indexed draws equal to their engine record
+    const uint64_t key = ((uint64_t)STREAM[0].id << 40) ^ ((uint64_t)(d ? curIB : 0) << 20) ^ ((uint64_t)e.startIndex << 8) ^ e.primCount;
+    g_mesh[key]++; g_pass.insert(e.passId); if (e.material) g_mat.insert(e.material);
+    { auto ps = g_shaders.find(curPS); const int cat = ps == g_shaders.end() || ps->second.pass >= P_COUNT ? P_COUNT : ps->second.pass;
+      g_catDraws[cat]++; g_catBad[cat] += (fi || fp || fs || fc || fm || fn); if (g_catMesh[cat].size() < 100000) g_catMesh[cat].insert(key); }
+    auto vs = g_shaders.find(curVS);
+    if (vs != g_shaders.end()) { auto rg = g_vsRegs.find(vs->second.name); if (rg != g_vsRegs.end() && rg->second.world >= 0) g_withWorld++; }
+    summary(false);
+}
+}  // namespace r7h
+// B2 (09/12): the two D3D9 draw kinds as functions, so the r7g path can issue the same draw from an engine op
+#include "gpu_detail.inl"   // guest64: labels of the GPU time stamps
+static void execDraw(uint32_t prim, uint32_t start, uint32_t count) {
+    if (g_v.dbgShadowOff && isShadowAtlasDraw()) return;
+    gpuDraw(curPS);
+    uint32_t inst; if (!prepareDraw(prim, 0, 0, inst)) return;
+    ctx->Draw(vertsFor(prim, count), start);
+}
+// The usual case in a battle: since the last draw only constants, streams and the index buffer changed. Everything else is bound already.
+static bool quickDraw(const DrawIdxRec& d, Res* ib) {
+    if (g_quick.gen != g_stateGen || g_quick.prim != d.type || !g_b.valid || !g_b.srvValid || !g_tm.valid || g_texDirty || g_texSlots || g_v.cullStat || g_v.sceneCull && g_v.cullAll || g_v.shadowCull || g_v.dbgShadowOff) return false;
+    if (g_vscTop > g_quick.vNeed || g_pscTop > g_quick.pNeed) { g_quick.vNeed = std::min(g_vscTop, g_quickVs->top); g_quick.pNeed = std::min(g_pscTop, g_quickPs->top); }
+    const Layout* L = g_quick.L; static ResSlot kept[16];
+    for (uint32_t m = L->streamMask & 0xFFFF; m; m &= m - 1) {
+        const uint32_t s = (uint32_t)_tzcnt_u32(m); const Res* r = resC(STREAM[s].id, kept[s]); if (!r || !r->buf || !r->uploads) return false;
+        ID3D11Buffer* b = r->buf.Get(); const UINT st = STREAM[s].stride, of = STREAM[s].off;
+        if (g_b.vb[s] != b || g_b.vst[s] != st || g_b.vof[s] != of) { ctx->IASetVertexBuffers(s, 1, &b, &st, &of); g_b.vb[s] = b; g_b.vst[s] = st; g_b.vof[s] = of; }
+    }
+    writeConstants(g_quick.vNeed, g_quick.pNeed); bindConstants(false); markTargetsWritten(); g_drawn++; g_frameDraws++; g_segN++; g_quickDraws++;
+    bindIB(ib->buf.Get(), ib->ibFmt == D3DFMT_INDEX32 ? DXGI_FORMAT_R32_UINT : DXGI_FORMAT_R16_UINT, 0); ctx->DrawIndexed(vertsFor(d.type, d.primCount), d.startIndex, d.baseVertex); return true;
+}
+static void execDrawIdx(const DrawIdxRec& d) {
+    static ResSlot kept; Res* ib = resC(curIB, kept);
+    if (!ib || !ib->buf) { skip("index buffer missing"); return; }
+    if (g_quickCall && quickDraw(d, ib)) return;
+    if (g_v.shadowCull && shadowCullDraw(d)) { g_shadowCulled++; return; }   // R7.1
+    scull::Why sw = scull::W_NONE;   // B1 scene cull: engine draws only
+    if (g_v.cullStat) scull::stat(d);
+    if (g_v.sceneCull && (scull::g_paired || g_v.cullAll)) { scull::g_paired = false; sw = scull::test(d); if (sw) { scull::counted(sw, d); if (g_v.sceneCull == 2) return; } }
+    if (g_v.dbgShadowOff && isShadowAtlasDraw()) return;
+    gpuDraw(curPS);
+    uint32_t inst; if (!prepareDraw(d.type, 0, 0, inst)) return;
+    bindIB(ib->buf.Get(), ib->ibFmt == D3DFMT_INDEX32 ? DXGI_FORMAT_R32_UINT : DXGI_FORMAT_R16_UINT, 0);
+    ID3D11Query* sq = sw ? scull::begin(sw) : nullptr;
+    if (inst > 1) ctx->DrawIndexedInstanced(vertsFor(d.type, d.primCount), inst, d.startIndex, d.baseVertex, 0);
+    else ctx->DrawIndexed(vertsFor(d.type, d.primCount), d.startIndex, d.baseVertex);
+    if (sq) scull::end(sq);
+}
+#include "bsp_r4host_post.inl"  // R7.4b post chain (owner OCEAN-64), asked by r7gh::onD3dDraw for G_POST in replace mode
+#include "bsp_r4host_r7g.inl"   // B2 render passes: r7gh (engine group ops, shadow / replace)
+#include "bsp_r4host_wrg.inl"   // white-rect guard (exact-white solid box on the shown frame -> log, dump, r7g replace off)
+#include "bsp_r4host_fp.inl"    // frame packet (OP_FP_FRAME / OP_FP_RANGE / OP_FP_CASCADE; parallel_frame_1312, render64_e2_1312), CHUA THU
+static void ocTraceSnapshot() { for (auto& [id, o] : oc::g_oc) if (!o.specRec.empty()) traceAppend(o.specRec.data(), (uint32_t)o.specRec.size()); }
+static void r7sSummary();
+static void dispatch(const Rec* rec) {
+    const uint8_t* p = (const uint8_t*)(rec + 1);
+    const uint32_t* u = (const uint32_t*)p;
+    if (g_traceOn) { traceObserve(rec); if (g_traceRec && rec->op != OP_WRAP && rec->op != OP_NOTE && rec->op != OP_READBACK) traceAppend(rec, rec->size); }
+    if (fphost::g_live) fphost::onDispatch(rec);   // frame packet open: templates / compare at old-way draws, slot release at frame end
+    if (r7h::g_eng) switch (rec->op) {   // R7.2 S0: pair with the engine record
+        case OP_DRAW_IDX: { auto& d = *(const DrawIdxRec*)p; r7h::onD3d(d.type, &d, 0, 0); } break;
+        case OP_DRAW: r7h::onD3d(u[0], nullptr, u[1], u[2]); break;
+        case OP_DRAW_UP: case OP_DRAW_IDX_UP: r7h::g_upDraws++; break;
+        default: break;
+    }
+    switch (rec->op) {   // ops that bind their own pipeline state or replace objects: the draw binding cache restarts
+    case OP_SET_RS: case OP_SET_SS: case OP_SET_TEX: case OP_SET_RT: case OP_SET_DS: case OP_VIEWPORT: case OP_SCISSOR: case OP_SET_VSC:
+    case OP_SET_PSC: case OP_SET_VS: case OP_SET_PS: case OP_SET_DECL: case OP_SET_FVF: case OP_SET_STREAM: case OP_SET_FREQ: case OP_SET_INDICES:
+    case OP_DRAW: case OP_DRAW_IDX: case OP_DRAW_UP: case OP_DRAW_IDX_UP: case OP_UPLOAD_TEX: case OP_UPLOAD_BUF: case OP_CREATE_BUF:
+    case OP_CREATE_DECL: case OP_CLIPPLANE: case OP_NOTE: case OP_SURFACE: case OP_WRAP: case OP_READBACK: break;
+    default: invalidateBinds(); break;
+    }
+    if (rec->op == OP_SET_TEX || rec->op == OP_SET_SS || rec->op == OP_DESTROY || rec->op == OP_CREATE_TEX || rec->op == OP_RESET) g_texDirty = true;
+    if (g_upMap) switch (rec->op) {   // P-b: batched uploads reach the GPU before anything that may use or free a buffer
+        case OP_UPLOAD_BUF: case OP_SET_RS: case OP_SET_SS: case OP_SET_TEX: case OP_SET_RT: case OP_SET_DS: case OP_VIEWPORT: case OP_SCISSOR: case OP_SET_VSC:
+        case OP_SET_PSC: case OP_SET_VS: case OP_SET_PS: case OP_SET_DECL: case OP_SET_FVF: case OP_SET_STREAM: case OP_SET_FREQ: case OP_SET_INDICES:
+        case OP_CLIPPLANE: case OP_WRAP: case OP_READBACK: break;
+        default: if (rec->op == OP_DESTROY) { const long long t0 = dsplit::now(); upFlush(); dsplit::flush += dsplit::now() - t0; } else upFlush(); break;
+    }
+    if (r7gh::g_on) switch (rec->op) {   // B2: ops that write targets outside the group's draws end a shadow run
+        case OP_SET_RT: case OP_SET_DS: case OP_CLEAR: case OP_STRETCH: case OP_UPDATE_SURF: case OP_UPDATE_TEX: case OP_COLORFILL: case OP_GEN_MIPS:
+        case OP_FRAME_END: case OP_RESET: case OP_DESTROY: case OP_DRAW_UP: case OP_DRAW_IDX_UP: case OP_CREATE_TEX: r7gh::boundary(); break;
+        default: break;
+    }
+    // speed tests ([r4] present_every N > 1, [v] skip_hidden=1 default on): frames that will not be shown skip their GPU work
+    // (draws, clears, copies); uploads, state and read-backs still run, so the next shown frame is complete except for effects
+    // that accumulate over frames (adaptation, foam). Captures and traces are not affected (traces record the stream).
+    if (g_v.skipHidden && H->presentEvery > 1 && H->hostPresenting && (g_frame % H->presentEvery) != 0 && g_capturePath.empty() && !g_dump) {
+        switch (rec->op) {
+        case OP_DRAW: case OP_DRAW_IDX: case OP_DRAW_UP: case OP_DRAW_IDX_UP: case OP_CLEAR: case OP_STRETCH: case OP_COLORFILL: case OP_GEN_MIPS:
+            g_hiddenSkipped++; if (rec->op == OP_DRAW_UP || rec->op == OP_DRAW_IDX_UP) STREAM[0] = {0, 0, 0}; if (rec->op == OP_DRAW_IDX_UP) curIB = 0; return;
+        default: break;
+        }
+    }
+    if (g_dump && rec->op != OP_DRAW && rec->op != OP_DRAW_IDX && rec->op != OP_DRAW_UP && rec->op != OP_DRAW_IDX_UP && rec->op != OP_SET_VSC && rec->op != OP_SET_PSC && rec->op != OP_SET_RS && rec->op != OP_SET_SS)
+        Log("  op %u size %u  %08X %08X %08X %08X", rec->op, rec->size, rec->size > 8 ? u[0] : 0, rec->size > 12 ? u[1] : 0, rec->size > 16 ? u[2] : 0, rec->size > 20 ? u[3] : 0);
+    switch (rec->op) {
+    case OP_WRAP: break;
+    case OP_FRAME_END:
+        if (g_dump == 1) { snapshotTarget(RT[0]); snapshotTarget(kIdBackBuffer); for (uint32_t t : g_probeTex) snapshotTarget(0, t); g_dumpDirty = false; }
+        if (g_dump && !--g_dump) Log("---- end of dump"); { const uint32_t fr = g_frame; presentFrame(rec->size >= sizeof(Rec) + 8 && u[1] != 0); gpuFrameEnd(fr); } H->framesConsumed = g_frame;
+        if (g_v.sceneCull == 1) scull::frameEnd(false);
+        fphost::frameEndIdle();   // frame packet not open yet: try again (an older DLL never makes it)
+        if (g_benchMode && g_frame % 100 == 0) { oc::summary(true); r7h::summary(true); r7sSummary(); thd::report(); }   // replay runs are short: totals every 100 frames
+        if (g_benchMode && r7gh::g_on && (g_frame % 100 == 0 || g_frame % 30 == 29)) r7gh::summary(true);   // B2: replay kills the host at the end
+        if (g_traceRec) { if (--g_traceLeft == 0) traceEnd(); }
+        else if (g_traceOn && (g_traceStartReq || (g_traceStartFrame >= 0 && (int64_t)g_frame >= g_traceStartFrame))) { g_traceStartFrame = -1; traceBegin(); } if (g_dump == 2) { g_dump = 1; g_dumpShot = 0; g_dumpDirty = false; Log("---- dump of frame %u", g_frame); probeLoad(); } break;
+    case OP_RESET: for (Res*& w : g_rtW) w = nullptr; onReset(*(const ResetRec*)p); break;
+    case OP_CREATE_TEX: { auto& t = *(const TexRec*)p; createTexture(t.id, t); } break;
+    case OP_DESTROY: { const long long t0 = dsplit::now();
+        g_shaderGen++; g_resGen++; for (Res*& w : g_rtW) w = nullptr; g_res.erase(u[0]); g_surf.erase(u[0]); g_shaders.erase(u[0]); g_decls.erase(u[0]);
+        dsplit::erase += dsplit::now() - t0; dsplit::n++; } break;
+    case OP_SURFACE: { auto& s = *(const SurfRec*)p; g_surf[s.surf] = {s.res, s.face, s.level}; } break;
+    case OP_UPLOAD_TEX: if (oc::g_expMask) oc::checkUpload(*(const UploadTexRec*)p, p + sizeof(UploadTexRec));
+        if (g_v.oceanB2 && oc::g_fillTex && ((const UploadTexRec*)p)->res == oc::g_fillTex) { oc::g_upDropped++; break; }
+        uploadTex(*(const UploadTexRec*)p, p + sizeof(UploadTexRec)); if (thd::g_changed) { thd::g_changed = false; g_texDirty = true; } break;
+    case OP_CREATE_BUF: {
+        auto& b = *(const BufRec*)p; auto r = std::make_unique<Res>(); r->isBuf = true; r->bytes = b.bytes; r->ibFmt = b.format; r->usage = b.usage;
+        D3D11_BUFFER_DESC d{(b.bytes + 15) & ~15u, D3D11_USAGE_DEFAULT, (UINT)(b.kind ? D3D11_BIND_INDEX_BUFFER : D3D11_BIND_VERTEX_BUFFER), 0, 0, 0};
+        // DX11 12/12 (USN21 full-screen white on main): zero-filled like the null device's CPU copy. Without initial data a buffer
+        // the game creates and draws but never locks holds whatever the driver left there (another panel's quad, an index list).
+        static std::vector<uint8_t> zeros; if (zeros.size() < d.ByteWidth) zeros.resize(d.ByteWidth, 0);
+        const D3D11_SUBRESOURCE_DATA zi{zeros.data(), 0, 0};
+        if (FAILED(dev->CreateBuffer(&d, d.ByteWidth ? &zi : nullptr, &r->buf))) Log("CreateBuffer %u bytes failed", b.bytes);
+        if ((g_rbView || g_v.shadowCull || g_v.sceneCull) && !(b.usage & D3DUSAGE_DYNAMIC)) r->cpu.assign(b.bytes, 0);   // R6 read-back / R7.1 caster bounds
+        g_res[b.id] = std::move(r); g_resGen++;
+    } break;
+    case OP_UPLOAD_BUF: {
+        auto& b = *(const UploadBufRec*)p; Res* r = res(b.id);
+        if (r && ++r->uploads == 1 && r->warnedNoUp) Log("UNWRITTEN VB %u: first upload arrived AFTER it was drawn (frame %u, %u+%u bytes)", b.id, g_frame, b.offset, b.bytes);
+        if (r && r->buf && !upBatch(r->buf.Get(), b.offset, p + sizeof(UploadBufRec), b.bytes)) {
+            upFlush();   // keep the order with the batched copies queued before this one
+            D3D11_BOX box{b.offset, 0, 0, b.offset + b.bytes, 1, 1}; ctx->UpdateSubresource(r->buf.Get(), 0, &box, p + sizeof(UploadBufRec), 0, 0);
+        }
+        if (r && b.offset < r->cpu.size()) memcpy(r->cpu.data() + b.offset, p + sizeof(UploadBufRec), std::min<size_t>(b.bytes, r->cpu.size() - b.offset));
+    } break;
+    case OP_READBACK: {   // R6: copy the bytes for the game, then publish the request as done (the game is waiting)
+        auto& q = *(const ReadbackRec*)p; Res* r = res(q.id); uint32_t st = 0;
+        if (g_rbView && r && q.bytes <= kReadbackBytes && (uint64_t)q.offset + q.bytes <= r->cpu.size()) { memcpy(g_rbView, r->cpu.data() + q.offset, q.bytes); st = 1; }
+        else WARN_ONCE("rbfail", "read-back of buffer %u (%u+%u) not available (cpu copy %u bytes)", q.id, q.offset, q.bytes, r ? (unsigned)r->cpu.size() : 0u);
+        ++g_rbServed; H->rbStatus = st; H->rbBytes = q.bytes; MemoryBarrier(); H->rbDone = q.seq;
+    } break;
+    case OP_CREATE_SHADER: {
+        auto& s = *(const ShaderRec*)p; Shader sh; sh.stage = s.stage;
+        const uint8_t* bc = p + sizeof(ShaderRec);
+        fph::ScanShaderReads(reinterpret_cast<const uint32_t*>(bc), s.bytes / 4, sh.fpRead);   // one pass over the tokens (frame packet compare)
+        if (sh.fpRead.known) { uint32_t t = 0; for (uint32_t i = 0; i < 256; i++) if (sh.fpRead.consts.Has(i)) t = i + 1; sh.top = std::max(16u, (t + 15) & ~15u); }
+        auto it = g_shaderByHash.find(fnv(bc, s.bytes));
+        if (it != g_shaderByHash.end()) { sh.name = it->second; auto pp = g_passByName.find(sh.name); if (pp != g_passByName.end()) sh.pass = pp->second; }
+        else {
+            char nm[64]; sprintf_s(nm, "%016llx.%s", (unsigned long long)fnv(bc, s.bytes), s.stage ? "pso" : "vso");
+            fs::path dir = g_out / "r4_unknown_shaders"; std::error_code ec; fs::create_directories(dir, ec);
+            std::ofstream(dir / nm, std::ios::binary).write((const char*)bc, s.bytes);
+            WARN_ONCE(std::string("unk") + nm, "shader not in shaders.bin (%u bytes) saved as r4_unknown_shaders\\%s", s.bytes, nm);
+        }
+        g_shaders[s.id] = std::move(sh); g_shaderGen++;
+    } break;
+    case OP_CREATE_DECL: { auto& d = *(const DeclRec*)p; auto* e = (const D3DVERTEXELEMENT9*)(p + sizeof(DeclRec)); g_decls[d.id].assign(e, e + d.count); } break;
+    case OP_SET_RS:
+        if (u[0] == D3DRS_POINTSIZE && (u[1] == kFourccA2M1 || u[1] == kFourccA2M0)) {   // ATI driver hack: a command, not a point size
+            g_rsGen++; g_a2m = u[1] == kFourccA2M1; WARN_ONCE("a2m", "game uses the alpha-to-coverage driver hack (POINTSIZE = A2M1/A2M0)"); break;
+        }
+        if (u[0] == D3DRS_ADAPTIVETESS_Y && u[1] == kFourccATOC) WARN_ONCE("atoc", "game uses the alpha-to-coverage driver hack (ADAPTIVETESS_Y = ATOC)");
+        if (u[0] < 256) { g_rsGen++; RS[u[0]] = u[1]; g_rsSet[u[0] >> 5] |= 1u << (u[0] & 31); } break;
+    case OP_SET_SS: { uint32_t s = u[0] >= D3DVERTEXTEXTURESAMPLER0 ? 16 + (u[0] - D3DVERTEXTEXTURESAMPLER0) : u[0]; if (s < 20 && u[1] < 16) { SS[s][u[1]] = u[2]; g_ssSet[s] |= 1u << u[1]; } } break;
+    case OP_SET_TEX: { uint32_t s = u[0] >= D3DVERTEXTEXTURESAMPLER0 ? 16 + (u[0] - D3DVERTEXTEXTURESAMPLER0) : u[0]; if (s < 20) TEX[s] = u[1]; } break;
+    case OP_SET_RT:
+        if (u[0] < 4) {
+            if (u[0] == 0 && g_dump == 1 && g_dumpDirty && RT[0] != u[1]) { snapshotTarget(RT[0]); g_dumpDirty = false; }
+            RT[u[0]] = u[1];
+            if (u[0] == 0) {                       // D3D9: SetRenderTarget(0) resets viewport and scissor to the whole target
+                SurfRef s; Res* r = surfRes(u[1], &s);
+                if (r) { const float w = (float)std::max(1u, r->w >> s.level), h = (float)std::max(1u, r->h >> s.level); VP = {0, 0, w, h, 0, 1}; SCISSOR = {0, 0, (LONG)w, (LONG)h}; }
+            }
+        }
+        break;
+    case OP_SET_DS: DS = u[0]; break;
+    case OP_VIEWPORT: { float z[2]; memcpy(z, p + 16, 8); VP = {(float)u[0], (float)u[1], (float)u[2], (float)u[3], z[0], z[1]}; } break;
+    case OP_SCISSOR: { const int32_t* r = (const int32_t*)p; SCISSOR = {r[0], r[1], r[2], r[3]}; } break;
+    case OP_CLEAR: { gpuMark(P_CLEAR); auto& c = *(const ClearRec*)p; doClear(c, (const int32_t*)(p + sizeof(ClearRec))); } break;
+    case OP_SET_VSC: if (u[0] < 256) { const uint32_t n = std::min(u[1], 256 - u[0]); memcpy(VSC[u[0]], p + 8, n * 16); vscDirty = true; g_vscTop = std::max(g_vscTop, (u[0] + n + 15) & ~15u);
+        if (g_v.dbgShadowZBias > 0)   // debug: receivers compare z = row 2 of cShadowMapMat0..3 (c53/57/61/65) -> pull the reference towards the light
+            for (uint32_t r = 55; r <= 67; r += 4) if (r >= u[0] && r < u[0] + n) VSC[r][3] -= g_v.dbgShadowZBias; } break;
+    case OP_SET_PSC: if (u[0] < 256) { const uint32_t n = std::min(u[1], 256 - u[0]); memcpy(PSC[u[0]], p + 8, n * 16); pscDirty = true; g_pscTop = std::max(g_pscTop, (u[0] + n + 15) & ~15u); } break;
+    case OP_SET_VS: curVS = u[0]; break;
+    case OP_SET_PS: curPS = u[0]; break;
+    case OP_SET_DECL: curDecl = u[0]; if (u[0]) curFVF = 0; break;
+    case OP_SET_FVF: curFVF = u[0]; curDecl = 0; break;
+    case OP_SET_STREAM: if (u[0] < 16) STREAM[u[0]] = {u[1], u[2], u[3]}; break;
+    case OP_SET_FREQ: if (u[0] < 16) FREQ[u[0]] = u[1]; break;
+    case OP_SET_INDICES: curIB = u[0]; break;
+    case OP_DRAW:
+        if (r7gh::g_on && r7gh::onD3dDraw(nullptr, u[0], u[1], u[2], &execDrawIdx, &execDraw)) break;   // B2: drawn from the engine op
+        execDraw(u[0], u[1], u[2]); break;
+    case OP_DRAW_IDX: {
+        auto& d = *(const DrawIdxRec*)p;
+        if (r7gh::g_on && r7gh::onD3dDraw(&d, d.type, 0, 0, &execDrawIdx, &execDraw)) break;
+        execDrawIdx(d);
+    } break;
+    case OP_DRAW_UP: {
+        const uint32_t type = u[0], n = u[1], stride = u[2], vb = u[3];
+        gpuDraw(curPS);
+        const uint8_t* vdata = p + 16; std::vector<uint8_t> fan;
+        uint32_t t = type, cnt = vertsFor(type, n);
+        if (type == D3DPT_TRIANGLEFAN) {         // expand to a list
+            fan.resize((size_t)n * 3 * stride);
+            for (uint32_t i = 0; i < n; i++) { memcpy(&fan[(3 * i) * stride], vdata, stride); memcpy(&fan[(3 * i + 1) * stride], vdata + (i + 1) * stride, stride); memcpy(&fan[(3 * i + 2) * stride], vdata + (i + 2) * stride, stride); }
+            vdata = fan.data(); t = D3DPT_TRIANGLELIST; cnt = 3 * n;
+        }
+        const uint32_t bytes = type == D3DPT_TRIANGLEFAN ? (uint32_t)fan.size() : vb;
+        const uint32_t at = upload(upVB, upVBPos, vdata, bytes, stride ? stride : 4);
+        uint32_t inst;
+        if (at != UINT32_MAX && stride && prepareDraw(t, stride, at, inst)) ctx->Draw(cnt, 0);
+        STREAM[0] = {0, 0, 0};                     // D3D9: UP draws leave stream 0 unset
+    } break;
+    case OP_DRAW_IDX_UP: {
+        auto& d = *(const DrawIdxUpRec*)p; const uint8_t* idx = p + sizeof(DrawIdxUpRec); const uint8_t* vd = idx + AlignUp(d.ibytes);
+        if (d.type == D3DPT_TRIANGLEFAN) { skip("indexed UP triangle fan"); break; }
+        gpuDraw(curPS);
+        const uint32_t va = upload(upVB, upVBPos, vd, d.vbytes, d.stride ? d.stride : 4), ia = upload(upIB, upIBPos, idx, d.ibytes, 4);
+        uint32_t inst;
+        if (va != UINT32_MAX && ia != UINT32_MAX && d.stride && prepareDraw(d.type, d.stride, va, inst)) {
+            bindIB(upIB.Get(), d.indexFormat == D3DFMT_INDEX32 ? DXGI_FORMAT_R32_UINT : DXGI_FORMAT_R16_UINT, ia);
+            ctx->DrawIndexed(vertsFor(d.type, d.primCount), 0, 0);
+        }
+        STREAM[0] = {0, 0, 0}; curIB = 0;
+    } break;
+    case OP_STRETCH: gpuMark(P_MISC); stretch(*(const StretchRec*)p); break;
+    case OP_UPDATE_SURF: gpuMark(P_MISC); updateSurface(*(const UpdateSurfRec*)p); break;
+    case OP_UPDATE_TEX: gpuMark(P_MISC); updateTexture(u[0], u[1]); break;
+    case OP_COLORFILL: gpuMark(P_MISC); colorFill(u[0], u[1] ? (const int32_t*)(u + 2) : nullptr, u[6]); break;
+    case OP_GEN_MIPS: { Res* r = res(u[0]); if (r && r->srv) ctx->GenerateMips(r->srv.Get()); } break;
+    case OP_CLIPPLANE: if (u[0] < 6) memcpy(CLIPPLANE[u[0]], p + 4, 16); break;
+    case OP_NOTE: {
+        std::string s((const char*)p, strnlen((const char*)p, rec->size - sizeof(Rec)));
+        if (s.rfind("capture ", 0) == 0) { g_capturePath = s.substr(8); if (!g_dump && !g_benchMode) g_dump = 3; }
+        else if (s.rfind("snaptex ", 0) == 0) { invalidateBinds(); char pth[MAX_PATH]{}; unsigned id = 0; if (sscanf_s(s.c_str() + 8, "%u %259[^\n]", &id, pth, (unsigned)sizeof pth) == 2) snapshotTarget(0, id, pth); }
+        else if (s.rfind("gpuprof ", 0) == 0) { if (s == "gpuprof end") gpuFlush(true); else gpuOpen(s.substr(8)); }
+        else if (s == "dump") { g_dump = 1; g_dumpShot = 0; g_dumpDirty = false; Log("---- dump of frame %u", g_frame); probeLoad(); }
+        else if (s.rfind("snaprt ", 0) == 0) { invalidateBinds(); snapshotTarget(RT[0], 0, s.c_str() + 7); }
+        else if (s.rfind("trace on ", 0) == 0) { char pth[MAX_PATH]{}; unsigned n = 0; if (sscanf_s(s.c_str() + 9, "%u %259[^\n]", &n, pth, (unsigned)sizeof pth) == 2) { g_traceOn = true; g_traceFrames = n; g_traceArg = pth; } }
+        else if (s == "trace start") { if (g_traceOn && !g_traceRec) { g_traceStartReq = true; Log("trace: start requested by the game (F9)"); } else Log("trace: start key ignored (%s)", g_traceOn ? "already recording" : "host started without --trace"); }
+        else Log("game: %s", s.c_str());
+    } break;
+    default: WARN_ONCE("op" + std::to_string(rec->op), "unknown op %u", rec->op); break;
+    }
+    if (g_probePending) probeAfterDraw("draw");
+    if (wrg::g_attrPending) wrg::attrAfterDraw();
+    if (g_aaPending) { g_aaPending = false; postAA(); }
+}
+
+// ------------------------------------------------------------------ main
+static long long g_opTime[OP_COUNT]; static uint32_t g_opCount[OP_COUNT], g_profFrame0;   // CPU profile per op
+#include "hitch_host_frame.inl"
+#ifndef BSP_R4_LIB
+#include "bsp_r4host_perf.inl"   // claude3 perf_overlay (needs g_opTime above)
+#else
+#include "overlay_lib.inl"
+#endif
+static void precompileAll() {
+    fs::path dir = g_analysis / "shaders_sm5"; int ok = 0, bad = 0; std::error_code ec;
+    for (auto& e : fs::directory_iterator(dir, ec)) {
+        std::string n = e.path().filename().string();
+        if (n.size() < 9 || n.substr(n.size() - 5) != ".hlsl") continue;
+        bool ps = n.find(".pso.") != std::string::npos;
+        if (compileCached(n, ps ? "ps_5_0" : "vs_5_0")) ok++; else bad++;
+        if ((ok + bad) % 200 == 0) Log("  %d ...", ok + bad);
+    }
+    Log("precompile: %d ok, %d failed", ok, bad);
+}
+
+// ---- B1 R7.3: static meshes by id (r7s_ipc.h). The DLL ([r7] scene=1) sends SOP_MESH_DEF once per mesh and SOP_DRAW per draw
+// (mesh id + only the constants the host does not have, CB cache per pass / material); the decoder expands each SOP_DRAW
+// back into the D3D9 records the host would have received (binding diff, SET_VSC / SET_PSC spans, EOP_DRAW, DRAW_IDX), so
+// everything below (R7.1/R7.2, scene cull, captures, traces) sees the same stream. Ring D3D9 records go through observe().
+struct R7sHostSink : r7s::DecSink {
+    void rec(const Rec* r) override {
+        if (r->op >= r7::EOP_FIRST && r->op < r7::EOP_LAST_) { if (g_traceRec) traceAppend(r, r->size); r7h::onEngine(r); return; }
+        LARGE_INTEGER q0, q1; QueryPerformanceCounter(&q0);
+        dispatch(r);
+        QueryPerformanceCounter(&q1); g_opTime[r->op] += q1.QuadPart - q0.QuadPart; g_opCount[r->op]++;
+    }
+};
+static R7sHostSink g_r7sSink; static r7s::Decoder g_r7sDec; static uint64_t g_r7sRecs, g_r7sBytes;
+static void r7sSummary() {
+    if (!g_r7sRecs) return;
+    if (g_r7sDec.stateRecs) Log("r7.4a state: %llu D3D9 state records from SD_STATE (key blocks + explicit entries)", (unsigned long long)g_r7sDec.stateRecs);
+    Log("r7.3 scene: %llu SOP records (%.1f MB): %llu draws expanded into %llu records, %llu mesh defs, %llu resets, %llu errors",
+        g_r7sRecs, g_r7sBytes / 1048576.0, g_r7sDec.draws, g_r7sDec.expandedRecs, g_r7sDec.meshDefs, g_r7sDec.resets, g_r7sDec.errors);
+    Log("COMP r7.scene.host mode=replace calls=%llu fallback=0 bad=%llu", (unsigned long long)g_r7sDec.draws, (unsigned long long)g_r7sDec.errors);
+}
+// ---- one record of any kind (D3D9 records, ocean V5, r7g group ops, r7 / r7s scene records). The ring loop of main() and
+// the in-process lib (BSP_R4_LIB, native64 N3, 09/12) both go through here, so the lib renders exactly what the host does.
+static void routeRecInner(const Rec* r);
+#include "bsp_r4host_pt.inl"   // particles64_1412: particle records -> vertices
+static inline void afterDraw() { if (g_probePending) probeAfterDraw("draw"); if (wrg::g_attrPending) wrg::attrAfterDraw(); if (g_aaPending) { g_aaPending = false; postAA(); } }
+// the records a battle consists of; false = dispatch() does it (everything rare, and all of them while a recording, a dump or an engine-record mode runs)
+static bool fastRec(const Rec* r) {
+    if (g_traceOn || g_dump || fphost::g_live || r7gh::g_on || g_v.skipHidden && H->presentEvery > 1) return false;
+    const uint8_t* p = (const uint8_t*)(r + 1); const uint32_t* u = (const uint32_t*)p;
+    switch (r->op) {
+    case OP_SET_RS: if (u[0] >= 256 || u[0] == D3DRS_POINTSIZE || u[0] == D3DRS_ADAPTIVETESS_Y) return false; if (RS[u[0]] != u[1]) { RS[u[0]] = u[1]; g_rsGen++; g_stateGen++; } g_rsSet[u[0] >> 5] |= 1u << (u[0] & 31); break;
+    case OP_SET_SS: { const uint32_t s = u[0] >= D3DVERTEXTEXTURESAMPLER0 ? 16 + (u[0] - D3DVERTEXTEXTURESAMPLER0) : u[0]; if (s < 20 && u[1] < 16) { if (SS[s][u[1]] != u[2]) { SS[s][u[1]] = u[2]; g_texSlots |= 1u << s; } g_ssSet[s] |= 1u << u[1]; } } break;
+    case OP_SET_TEX: { const uint32_t s = u[0] >= D3DVERTEXTEXTURESAMPLER0 ? 16 + (u[0] - D3DVERTEXTEXTURESAMPLER0) : u[0]; if (s < 20 && TEX[s] != u[1]) { TEX[s] = u[1]; g_texSlots |= 1u << s; } } break;
+    case OP_SET_VSC: {
+        if (u[0] >= 256) break; const uint32_t n = std::min(u[1], 256 - u[0]); if (!memcmp(VSC[u[0]], p + 8, n * 16)) break;
+        memcpy(VSC[u[0]], p + 8, n * 16); g_vscPart = true; g_vscLow = std::min(g_vscLow, u[0]); g_vscTop = std::max(g_vscTop, (u[0] + n + 15) & ~15u);
+        if (g_v.dbgShadowZBias > 0) for (uint32_t k = 55; k <= 67; k += 4) if (k >= u[0] && k < u[0] + n) VSC[k][3] -= g_v.dbgShadowZBias;
+    } break;
+    case OP_SET_PSC: { if (u[0] >= 256) break; const uint32_t n = std::min(u[1], 256 - u[0]); if (!memcmp(PSC[u[0]], p + 8, n * 16)) break; memcpy(PSC[u[0]], p + 8, n * 16); g_pscPart = true; g_pscLow = std::min(g_pscLow, u[0]); g_pscTop = std::max(g_pscTop, (u[0] + n + 15) & ~15u); } break;
+    case OP_SET_VS: if (curVS != u[0]) { curVS = u[0]; g_stateGen++; } break;
+    case OP_SET_PS: if (curPS != u[0]) { curPS = u[0]; g_stateGen++; } break;
+    case OP_SET_DECL: g_stateGen += curDecl != u[0] || u[0] && curFVF; curDecl = u[0]; if (u[0]) curFVF = 0; break;
+    case OP_SET_FVF: g_stateGen++; curFVF = u[0]; curDecl = 0; break;
+    case OP_SET_STREAM: if (u[0] < 16) STREAM[u[0]] = {u[1], u[2], u[3]}; break;
+    case OP_SET_FREQ: if (u[0] < 16 && FREQ[u[0]] != u[1]) { FREQ[u[0]] = u[1]; g_stateGen++; } break;
+    case OP_SET_INDICES: curIB = u[0]; break;
+    case OP_DRAW_IDX: if (r7h::g_eng) return false; upFlush(); g_quickCall = true; execDrawIdx(*(const DrawIdxRec*)p); g_quickCall = false; afterDraw(); break;
+    case OP_DRAW: if (r7h::g_eng) return false; upFlush(); execDraw(u[0], u[1], u[2]); afterDraw(); break;
+    default: return false;
+    }
+    if (g_lean < 2) g_r7sDec.observe(r); ++g_opCount[r->op]; return true;
+}
+static void routeRec(const Rec* r) {
+    if (g_lean && !g_scLevel && r->op < OP_COUNT && fastRec(r)) return;
+    if (g_scLevel >= 2 && !g_scf) scOpen();
+    routeRecInner(r);   // synth's ops for a draw are written while it is handled, so they land before the draw record
+    if (g_scf && !((r->op == r7g::GOP_SYS || r->op == r7g::GOP_DRAW) && !(r->flags & r7g::GF_SYNTH))) scAppend(r, r->size);
+}
+static void routeRecInner(const Rec* r) {
+    g_stateGen++;
+    if (r->op >= OP_OCEAN_SPECTRUM && r->op <= OP_OCEAN_DROP) {   // R9/V5 ocean records (B1 shadow)
+        if (g_traceRec) traceAppend(r, r->size);
+        oc::op(r); return;
+    }
+    if (r->op >= r7g::GOP_FIRST && r->op < r7g::GOP_LAST_) {   // B2 engine group ops (r7g_ipc.h)
+        if (g_traceRec) traceAppend(r, r->size);
+        r7gh::onEngine(r); return;
+    }
+    if (r->op >= r7::EOP_FIRST && r->op < r7::EOP_LAST_) {   // R7.2 engine-level records (S0: shadow EOP_DRAW)
+        if (g_traceRec) traceAppend(r, r->size);
+        r7h::onEngine(r); return;
+    }
+    if (r7s::Decoder::handles(r->op)) {   // B1 R7.3 static mesh by id: expanded to D3D9 records + EOP_DRAW
+        g_r7sRecs++; g_r7sBytes += r->size;
+        g_r7sDec.expand(r); return;
+    }
+    if (r->op >= OP_COUNT) {   // a newer DLL's record (R7 engine-level ops 0x100..): skip it by its size, keep going
+        if (r->op == fp::OP_FP_RANGE || r->op == fp::OP_FP_FRAME || r->op == fp::OP_FP_CASCADE) {   // frame packet (bsp_r4host_fp.inl); traced like the other ops
+            if (g_traceRec) traceAppend(r, r->size);
+            fphost::onRecord(r); return;
+        }
+        if (r->op == pt::OP_PT_DEF || r->op == pt::OP_PT_QUADS) { pthost::onRecord(r); return; }
+        if (r->op == wake::OP_SHIP_WAKE) { if (g_traceRec) traceAppend(r, r->size); wakeh::onRecord(r); return; }   // ship wake S0   // becomes an OP_UPLOAD_BUF (traces hold that one)
+        WARN_ONCE("op" + std::to_string(r->op), "unknown record op 0x%X (%u bytes) skipped: DLL newer than this host?", r->op, r->size);
+        return;
+    }
+    LARGE_INTEGER q0, q1; QueryPerformanceCounter(&q0);
+    g_r7sDec.observe(r);   // R7.3: binding mirror of the decoder = what the host has
+    dispatch(r);
+    QueryPerformanceCounter(&q1); g_opTime[r->op] += q1.QuadPart - q0.QuadPart; g_opCount[r->op]++;
+}
+
+// device + tables + [v] options (main and the lib). ext: share the caller's device (its immediate context then carries
+// this renderer's state between Submit calls: the caller must set its own state again before it draws).
+static bool hostInitDevice(const std::string& vArg, ID3D11Device* ext) {
+    if (ext) { dev = ext; ext->GetImmediateContext(&ctx); Log("device: the caller's (shared)"); }
+    else {
+        D3D_FEATURE_LEVEL fl = D3D_FEATURE_LEVEL_11_0;
+        if (FAILED(D3D11CreateDevice(nullptr, D3D_DRIVER_TYPE_HARDWARE, nullptr, D3D11_CREATE_DEVICE_BGRA_SUPPORT, &fl, 1, D3D11_SDK_VERSION, &dev, nullptr, &ctx))) { Log("D3D11CreateDevice failed"); return false; }
+        // DX11 10/12: dxgi.dll must be the system one (a wrapper next to the game exe = log it and stop, never die silently)
+        wchar_t dp[MAX_PATH] = {}, sys[MAX_PATH] = {};
+        if (HMODULE dm = GetModuleHandleW(L"dxgi.dll")) GetModuleFileNameW(dm, dp, MAX_PATH);
+        GetSystemDirectoryW(sys, MAX_PATH);
+        const fs::path dpp(dp);
+        Log("dxgi=%ls", dp[0] ? dp : L"(not loaded)");
+        if (!dp[0] || _wcsicmp(dpp.parent_path().c_str(), sys) != 0) { Log("dxgi.dll is not the System32 one (%ls): stop, the DLL falls back to D3D9", dp); return false; }
+    }
+    loadShaderDB(); loadPassMap(); initFixed(); initCbRing(); resetState(true);
+    if (hh::g_prewarmOn) hh::prewarmStart();
+    if (!vArg.empty()) parseV(vArg);
+    if (g_v.shadowCull || g_v.cullAll || g_v.cullStat) loadVsRegs();
+    return true;
+}
+
+// end of a session: summaries to the log (main and the lib)
+static void hostExit() {
+    pthost::logLine(true);
+    fphost::exitSummary();   // frame packet: BSPCHECK fp_host_* line, hostOpen = 0, caps bit cleared
+    if (g_traceRec) traceEnd();
+    scClose();
+    if (g_gpuProf) { gpuFlush(true); if (g_gpuOverflow) Log("gpuprof: %u stamps over the %u/frame limit (charged to the previous pass)", g_gpuOverflow, kGpuMaxStamps); }
+    H->hostPresenting = 0; MemoryBarrier(); H->hostReady = 0;
+    r7post::summary();
+    wrg::summary();
+    ftime::summary(); scull::statReport(); if (g_lean) Log("lean: %llu of %u draws took the quick way", (unsigned long long)g_quickDraws, g_drawn);
+    r7gh::summary(true);   // B2 (own line: keeps the next lines identical to upstream / ocean_v5)
+    hh::prewarmStop();
+    if (g_wnd && !g_ownTop) DestroyWindow(g_wnd);
+    Log("exit: frames %u, draws %u, skipped %u, presented into game %u", g_frame, g_drawn, g_skipped, H->framesPresented);
+    {   // L 10/12 (coordinator / DX11 / ocean-64): one key=value line for the pipeline's numeric checks (BSPCHECK)
+        uint64_t fb = 0; for (int g = 1; g < r7g::G_COUNT; g++) fb += r7gh::g_st[g].fallback;
+        Log("BSPCHECK host_frames=%u host_draws=%u host_skipped=%u presented=%u shaders_classified=%d r7_fallback=%llu synth_draws=%llu synth_check_draws=%llu synth_differ=%llu white_rect=%llu white_small=%llu ocean_v5_on=%d ocean_v5_draws=%u ocean_v5_ps_bytes=%zu",
+            g_frame, g_drawn, g_skipped, H->framesPresented, r7gh::g_classified, (unsigned long long)fb, (unsigned long long)r7gh::g_synthOps,
+            (unsigned long long)r7gh::g_scDraws, (unsigned long long)(r7gh::g_scDraws - r7gh::g_scEqual), (unsigned long long)wrg::g_events,
+            (unsigned long long)wrg::g_smallEvents, int(g_v.oceanV5), v5::g_v5Draws, sizeof g_psOceanV5);
+    }
+    for (auto& s : g_skipWhy) Log("  skip %-50s %d", s.first.c_str(), s.second);
+    if (g_v.sceneCull == 1) scull::frameEnd(true);
+    oc::summary(true); r7h::summary(true); r7sSummary(); thd::report(); v5::summary(); wakeh::summary();
+}
+
+#ifndef BSP_R4_LIB
+// the whole host program. bsp_r4host.exe: main() below. BSP.exe in mode s2 (x64_s2s3_1312): a thread calls it, lib/bsp_r4ring.h
+static int hostMain(int argc, char** argv) {
+    uint32_t pid = 0; bool pre = false, analysisArg = false; std::string vArg;
+    for (int i = 1; i < argc; i++) {
+        std::string a = argv[i];
+        if (a == "--pid" && i + 1 < argc) pid = (uint32_t)strtoul(argv[++i], nullptr, 10);
+        else if (a == "--analysis" && i + 1 < argc) { g_analysis = argv[++i]; analysisArg = true; }
+        else if (a == "--precompile") pre = true;
+        else if (a == "--trace" && i + 1 < argc) { g_traceOn = true; g_traceArg = argv[++i]; }
+        else if (a == "--trace-frames" && i + 1 < argc) g_traceFrames = std::max(1u, (uint32_t)strtoul(argv[++i], nullptr, 10));
+        else if (a == "--trace-start" && i + 1 < argc) g_traceStartFrame = _strtoi64(argv[++i], nullptr, 10);
+        else if (a == "--bench") { g_benchMode = true; v5::syncReadback = true; }            // replay of a trace: no dumps after captures, own window off screen
+        else if (a == "--vsync") g_benchVsync = true;
+        else if (a == "--gpuprof" && i + 1 < argc) g_gpuCsvPath = argv[++i];   // "auto" = <host dir>\gpuprof_<game pid>.csv
+        else if (a == "--v" && i + 1 < argc) vArg = argv[++i];                 // luong V options
+    }
+    CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+    char exe[MAX_PATH]; GetModuleFileNameA(nullptr, exe, MAX_PATH);
+    fs::path exeDir = fs::path(exe).parent_path();
+    pickAnalysisDir(exeDir, analysisArg);   // before the releases\ adjustment below: the folder the exe really is in
+    pickOutDir();
+    if (exeDir.parent_path().filename() == "releases") exeDir = exeDir.parent_path().parent_path();   // frozen r4host\releases\<stamp>\ build: log where the tools look
+    fs::path logp = exeDir / "bsp_r4host.log";
+    g_logf = _wfsopen(logp.c_str(), L"ab", _SH_DENYNO);
+    Log("---- bsp_r4host start pid=%u analysis=%s (%s) out=%s (%s)", pid, g_analysis.string().c_str(), g_analysisFrom, g_out.string().c_str(), g_outFrom);
+    if (pre) { precompileAll(); return 0; }
+    if (!pid) { Log("usage: bsp_r4host --pid <game pid> | --precompile"); return 2; }
+    char nm[64];
+    sprintf_s(nm, "Local\\bsp_r4_ring_%u", pid);
+    HANDLE map = OpenFileMappingA(FILE_MAP_ALL_ACCESS, FALSE, nm);
+    if (!map) { Log("cannot open %s (%lu)", nm, GetLastError()); return 1; }
+    auto* base = (uint8_t*)MapViewOfFile(map, FILE_MAP_ALL_ACCESS, 0, 0, 0);
+    H = (R4Header*)base;
+    if (!base || H->magic != kMagic || H->version != kVersion) { Log("bad shared header"); return 1; }
+    g_data = base + H->headerBytes;
+    const uint32_t size = H->dataBytes, mask = size - 1;
+    sprintf_s(nm, "Local\\bsp_r4_data_%u", pid); HANDLE evData = OpenEventA(SYNCHRONIZE, FALSE, nm);
+    sprintf_s(nm, "Local\\bsp_r4_space_%u", pid); HANDLE evSpace = OpenEventA(EVENT_MODIFY_STATE, FALSE, nm);
+    HANDLE game = OpenProcess(SYNCHRONIZE | PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid);   // DX11 11/12: + query, for the exit code
+    {   // [v] keys the DLL does not pass on: the host reads them from bsp_ultra.ini next to the game exe (no DLL rebuild per option)
+        //   shadow_zbias=N  receiver shadow bias N/10000 (08/12: 20 removes the self-shadow acne on the Burke, user approved)
+        char gexe[MAX_PATH] = {}; DWORD gn = MAX_PATH;
+        if (HANDLE q = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid)) { QueryFullProcessImageNameA(q, 0, gexe, &gn); CloseHandle(q); }
+        if (gexe[0]) {
+            const std::string ini = (fs::path(gexe).parent_path() / "bsp_ultra.ini").string();
+            hh::readIni(ini);
+            //   08/12 18:25: also V7 (scale, sharp, upscaler, cas), deck blur (lodbias, dof), shipmetal, shadow_cull: the DLL
+            //   passes only preset/aniso/soft/tonemap/a2c/msaa/aa, so these did nothing in the game before (replay passes --v itself)
+            thd::g_dir = fs::path(gexe).parent_path() / "_ultra_tools" / "texhd";
+            // [v] host keys + [r7] groups through the shared reader (shared4_vini.h: same keys, order and parsing as native64;
+            // [r7] values parsed by the DLL's rule r7g::ParseMode). Same log lines as before, one per entry taken
+            const std::string hostV = r4vini::R4VHostPart(ini.c_str(), [&](const char* k, int x, const char* raw) {
+                if (raw) Log("r7g: from %s: [r7] %s=%s", ini.c_str(), k, raw); else Log("V: from %s: %s=%d", ini.c_str(), k, x); });
+            if (!hostV.empty()) vArg += (vArg.empty() ? "" : ",") + hostV;
+        }
+    }
+    if (!hostInitDevice(vArg, nullptr)) return 1;
+    if (!g_gpuCsvPath.empty()) gpuOpen(g_gpuCsvPath == "auto" ? (exeDir / ("gpuprof_" + std::to_string(pid) + ".csv")).string() : g_gpuCsvPath);
+    g_presentMode = H->presentMode == 1; H->hostPresenting = 0; g_msaaMax = std::max(1u, (uint32_t)H->msaaMax);
+    r4perfh::init(pid);   // claude3 perf_overlay: [perf] of bsp_ultra.ini
+    if (g_v.msaa) { g_msaaMax = std::min(g_msaaMax, std::max(1u, g_v.msaa)); Log("V: MSAA capped at x%u", g_msaaMax); }
+    if (H->nullDevice) {   // R6: read-back channel for static buffers the DLL freed (created by the game side before the host starts)
+        sprintf_s(nm, "Local\\bsp_r4_rb_%u", pid);
+        if (HANDLE rb = OpenFileMappingA(FILE_MAP_ALL_ACCESS, FALSE, nm)) g_rbView = (uint8_t*)MapViewOfFile(rb, FILE_MAP_ALL_ACCESS, 0, 0, kReadbackBytes);
+        H->hostReadback = g_rbView ? 1u : 0u;
+        Log("read-back channel %s", g_rbView ? "on (CPU copies of static buffers kept)" : "not available (game DLL without R6 read-back)");
+    }
+    g_r7sDec.init(&g_r7sSink);
+    if (g_v.oceanV5Wake) H->reserved[r7s::kHostCapsIndex] |= wake::kHostCapShipWake;   // ship wake: the module sends its list only to a host that draws it
+    H->reserved[r7s::kHostCapsIndex] |= r7s::kHostCapR7s | r7s::kHostCapState | pt::kHostCapParticles;   // R7.3: this host expands SOP_* (r7s_ipc.h handshake); R7.4a (DX11 09/12): + SD_STATE material state
+    fphost::tryOpen();   // frame packet: + fp::kHostCapFramePacket only when the DLL made "Local\bsp_fp_<pid>" (retried at frame ends)
+    H->hostPid = GetCurrentProcessId(); MemoryBarrier(); H->hostReady = 1;
+    Log("attached to game pid %u, ring %u MB, %s", pid, size >> 20, H->nullDevice ? "NULL DEVICE: the only renderer, present into the game window (R5b)" :
+        g_presentMode ? "PRESENT into the game window (R5)" : "mirror window (R4)");
+    uint32_t rpos = H->readPos, lastPub = rpos; DWORD lastStat = GetTickCount();
+    while (!g_quit) {
+        MSG m; while (PeekMessageW(&m, nullptr, 0, 0, PM_REMOVE)) { TranslateMessage(&m); DispatchMessageW(&m); }
+        const uint32_t w = H->writePos; MemoryBarrier();
+        if (rpos == w) {
+            if (game && WaitForSingleObject(game, 0) != WAIT_TIMEOUT) {
+                DWORD code = 0; const BOOL ok = GetExitCodeProcess(game, &code);   // 1 = the exe's own unhandled filter (0x4255C0), 3 = its watchdog (0x4258D0)
+                if (ok) Log("game exited, exit code %lu (0x%08lX)", code, code); else Log("game exited (exit code unknown, error %lu)", GetLastError());
+                break;
+            }
+            WaitForSingleObject(evData, 10); continue;
+        }
+        const DWORD t0 = GetTickCount();
+        while (rpos != w && GetTickCount() - t0 < 30) {
+            const Rec* r = (const Rec*)(g_data + (rpos & mask));
+            if (r->size < sizeof(Rec) || (r->size & 7) || r->op == 0 || r->size > size) { Log("ring corrupt at %u (op %u size %u) - stopping", rpos, r->op, r->size); g_quit = true; break; }
+            routeRec(r);   // N3 (09/12): shared with the in-process lib (BSP_R4_LIB)
+            rpos += r->size;
+            if (rpos - lastPub > (1u << 20) || r->op == OP_FRAME_END) { MemoryBarrier(); H->readPos = rpos; lastPub = rpos; SetEvent(evSpace); }
+        }
+        MemoryBarrier(); H->readPos = rpos; lastPub = rpos; SetEvent(evSpace);
+        if (GetTickCount() - lastStat > 10000) {
+            lastStat = GetTickCount(); if (g_nanWatch > 0) nanWatchReport(); Log("frame %u, draws %u (last frame %u), skipped %u, game frames %u dropped %u%s", g_frame, g_drawn, g_frameDraws, g_skipped, H->framesProduced, H->framesDropped,
+                                           g_hiddenSkipped ? (", GPU ops of hidden frames skipped " + std::to_string(g_hiddenSkipped)).c_str() : "");
+            r7gh::summary(false);
+            if (g_v.shadowCull) Log("  R7.1 shadow cull: %llu of %llu tested casters culled (%zu boxes cached)", (unsigned long long)g_shadowCulled, (unsigned long long)g_shadowTested, g_boxes.size());
+            // CPU profile of the last window: ms per frame spent in each op (top 6)
+            LARGE_INTEGER fq; QueryPerformanceFrequency(&fq);
+            const uint32_t frames = std::max(1u, g_frame - g_profFrame0); g_profFrame0 = g_frame;
+            std::vector<std::pair<long long, int>> v; long long tot = 0;
+            for (int i = 0; i < OP_COUNT; i++) { if (g_opTime[i]) v.push_back({g_opTime[i], i}); tot += g_opTime[i]; }
+            std::sort(v.rbegin(), v.rend());
+            std::string s; for (size_t i = 0; i < v.size() && i < 6; i++) { char b[64]; sprintf_s(b, "  op%d %.2fms/%u", v[i].second, 1000.0 * v[i].first / fq.QuadPart / frames, g_opCount[v[i].second] / frames); s += b; }
+            Log("  cpu %.2f ms/frame over %u frames:%s", 1000.0 * tot / fq.QuadPart / frames, frames, s.c_str());
+            if (g_segN) { const double k = 1e6 / fq.QuadPart / g_segN;
+                Log("  prepareDraw us/draw: shaders+layout %.2f, targets %.2f, ia/vs/ps/cb %.2f, textures %.2f, om %.2f", g_seg[0] * k, g_seg[1] * k, g_seg[2] * k, g_seg[3] * k, g_seg[4] * k); }
+            memset(g_seg, 0, sizeof g_seg); g_segN = 0;
+            if (g_gpuProf && g_gpuWinN) {   // GPU ms per frame by pass over the window
+                std::string s; for (int i = 0; i < P_COUNT; i++) if (g_gpuWin[i] / g_gpuWinN >= 0.005) { char b[48]; sprintf_s(b, "  %s %.2f", kPassName[i], g_gpuWin[i] / g_gpuWinN); s += b; }
+                Log("  gpu %.2f ms/frame over %u frames:%s%s  (MSAA resolves %u, cached %u)", g_gpuWin[P_COUNT] / g_gpuWinN, g_gpuWinN, s.c_str(), g_gpuDisjoint ? "  (disjoint frames dropped)" : "", g_resolves, g_resolvesSaved);
+                if (g_gpuCsv) fflush(g_gpuCsv);
+                memset(g_gpuWin, 0, sizeof g_gpuWin); g_gpuWinN = 0;
+            }
+            memset(g_opTime, 0, sizeof g_opTime); memset(g_opCount, 0, sizeof g_opCount);
+        }
+    }
+    r4perfh::shutdown();
+    hostExit();
+    return 0;
+}
+#ifdef BSP_R4_RINGLIB
+#include "lib/bsp_r4ring_impl.inl"
+#else
+int main(int argc, char** argv) {
+    SetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_SYSTEM32);   // before any d3d11 / d3dcompiler call (see the delay-load note at the top)
+    SetProcessDPIAware();   // R5: sizes of the game window in real pixels
+    return hostMain(argc, argv);
+}
+#endif
+#else
+#include "lib/bsp_r4lib_impl.inl"   // N3: in-process API (lib/bsp_r4lib.h), no ring, no IPC
+#endif

@@ -1,0 +1,294 @@
+// strings.cpp - the functions of the game's string. A string owns a block of length + 1 bytes of the small block pool.
+#include "containers.h"
+#include <cmath>
+#include <cstdio>
+#include <cstdlib>
+
+namespace game {
+void String::resize(s32 newLength, bool keepText) {
+    newLength = std::max(newLength, 0);                                   // the game took a negative length for 4 billion
+    if (newLength == length) return;
+    if (newLength == 0) {
+        destroy();
+        construct();
+        return;
+    }
+    char* block = static_cast<char*>(poolAllocate(static_cast<u32>(newLength) + 1));
+    if (keepText && characters) std::memcpy(block, characters.get(), static_cast<size_t>(std::min(length, newLength)));
+    destroy();
+    block[newLength] = 0;
+    length = newLength;
+    setRef(characters, block);
+}
+void String::assign(std::string_view from) {
+    const s32 size = static_cast<s32>(from.size());
+    if (characters && from.data() >= characters.get() && from.data() <= characters.get() + length) {                      // a part of this string
+        std::memmove(characters.get(), from.data(), from.size());
+        resize(size, true);
+        return;
+    }
+    resize(size, false);
+    if (size > 0) std::memcpy(characters.get(), from.data(), from.size());
+}
+void String::append(std::string_view from) {
+    if (from.empty()) return;
+    const s32 before = length, size = static_cast<s32>(from.size());
+    const bool ownText = characters && from.data() >= characters.get() && from.data() < characters.get() + length;
+    const size_t at = ownText ? static_cast<size_t>(from.data() - characters.get()) : 0;
+    resize(before + size, true);
+    std::memcpy(characters.get() + before, ownText ? characters.get() + at : from.data(), from.size());
+}
+void String::appendNumber(s32 value) { append(NumberText(value)); }
+void String::appendNumber(float value) { append(NumberText(value)); }
+void String::erase(s32 at, s32 count) {
+    if (static_cast<u32>(at) >= static_cast<u32>(length) || count <= 0) return;
+    count = std::min(count, length - at);
+    std::memmove(characters.get() + at, characters.get() + at + count, static_cast<size_t>(length - at - count));
+    resize(length - count, true);
+}
+
+int compareNames(const char* a, const char* b) { return _stricmp(a, b); }
+
+NumberText::NumberText(s32 value) : length(std::snprintf(text, sizeof text, "%d", value)) {}
+NumberText::NumberText(u32 value) : length(std::snprintf(text, sizeof text, "%u", value)) {}
+// "%f" as the game's old runtime prints it: 17 digits, then zeros; the middle between two texts goes away from zero (today's runtimes take the even digit)
+NumberText::NumberText(float value) {
+    constexpr int kDigits = 17, kBehindPoint = 6;
+    char all[32];
+    std::snprintf(all, sizeof all, "%+.*e", kDigits - 1, static_cast<double>(value));                                      // "+1.2345678901234567e+01"
+    if (!std::isfinite(value)) {
+        length = std::snprintf(text, sizeof text, "%f", static_cast<double>(value));
+        return;
+    }
+    char digits[kDigits + 2] = "0";                                       // a 0 in front takes the carry
+    digits[1] = all[1];
+    std::memcpy(digits + 2, all + 3, kDigits - 1);
+    const int whole = std::atoi(all + kDigits + 3) + 2;                   // how many of them stand in front of the point
+    const int kept = whole + kBehindPoint;
+    if (kept >= 0 && kept <= kDigits && digits[kept] >= '5') {
+        int i = kept - 1;
+        for (; i >= 0 && digits[i] == '9'; --i) digits[i] = '0';
+        if (i >= 0) ++digits[i];
+    }
+    const auto digit = [&](int i) { return i >= 0 && i <= kDigits && i < kept ? digits[i] : '0'; };
+    char* to = text;
+    if (all[0] == '-') *to++ = '-';
+    const int first = whole > 1 && digit(0) == '0' ? 1 : 0;               // at least one digit in front of the point
+    for (int i = std::min(first, whole - 1); i < whole; ++i) *to++ = digit(i);
+    *to++ = '.';
+    for (int i = whole; i < kept; ++i) *to++ = digit(i);
+    *to = 0;
+    length = static_cast<s32>(to - text);
+}
+
+// ---- the replaced functions
+namespace {
+constexpr s32 kNotFound = -1;
+
+// the game often hands a text that may be missing
+std::string_view viewOf(const char* text) { return text ? std::string_view(text) : std::string_view(); }
+
+String* initialize(String* s) { s->construct(); return s; }
+const char* textOf(String* s) { return s->text(); }
+void resize(String* s, s32 length, bool keepText) { s->resize(length, keepText); }
+void destroy(String* s) { s->destroy(); }
+String* assignText(String* s, const char* from) { s->assign(viewOf(from)); return s; }
+String* assignString(String* s, const String* from) { s->assign(from->view()); return s; }
+String* constructText(String* s, const char* from) { s->construct(viewOf(from)); return s; }
+String* constructCopy(String* s, const String* from) { s->construct(s == from ? std::string_view() : from->view()); return s; }
+String* constructInteger(String* s, s32 value) { s->construct(NumberText(value)); return s; }
+String* constructUnsigned(String* s, u32 value) { s->construct(NumberText(value)); return s; }
+String* constructFloat(String* s, float value) { s->construct(NumberText(value)); return s; }
+String* constructWide(String* s, const u16* from) {                       // only the low byte of each character
+    s->construct();
+    s32 length = 0;
+    while (from && from[length] != 0) ++length;
+    s->resize(length, false);
+    for (s32 i = 0; i < length; ++i) s->characters[i] = static_cast<char>(from[i]);
+    return s;
+}
+void append(String* s, const String* more) { s->append(more->view()); }
+void appendInteger(String* s, s32 value) { s->appendNumber(value); }
+void appendFloat(String* s, float value) { s->appendNumber(value); }
+void erase(String* s, s32 at, s32 count) { s->erase(at, count); }
+
+// out = raw memory of the caller, and never the string itself
+String* joined(String* out, std::string_view a, std::string_view b) {
+    out->construct();
+    out->resize(static_cast<s32>(a.size() + b.size()), false);
+    if (!a.empty()) std::memcpy(out->characters.get(), a.data(), a.size());
+    if (!b.empty()) std::memcpy(out->characters.get() + a.size(), b.data(), b.size());
+    return out;
+}
+String* concat(String* s, String* out, const String* more) { return joined(out, s->view(), more->view()); }
+String* concatInteger(String* s, String* out, s32 value) { return joined(out, s->view(), NumberText(value)); }
+String* concatFloat(String* s, String* out, float value) { return joined(out, s->view(), NumberText(value)); }
+String* concatPrefix(String* out, const char* prefix, const String* more) { return joined(out, viewOf(prefix), more->view()); }
+String* substring(String* s, String* out, s32 at, s32 count) {
+    const std::string_view all = s->view();
+    if (at < 0) {
+        count += at;
+        at = 0;
+    }
+    out->construct(static_cast<size_t>(at) < all.size() && count > 0 ? all.substr(static_cast<size_t>(at), static_cast<size_t>(count)) : std::string_view());
+    return out;
+}
+char* duplicate(const char* from) {                                       // on the heap, for callers that keep a plain text
+    if (!from) return nullptr;
+    const u32 bytes = static_cast<u32>(std::strlen(from)) + 1;
+    return static_cast<char*>(std::memcpy(allocate(bytes), from, bytes));
+}
+
+bool equalsText(String* s, const char* other) { return sameName(*s, other); }
+bool equals(String* s, const String* other) { return sameName(*s, *other); }
+bool differs(String* s, const String* other) { return compareNames(*s, *other) != 0; }
+bool isBefore(const String* a, const String* b) { return compareNames(*a, *b) < 0; }
+bool hasAt(String* s, const String* part, u32 at) {
+    if (!s->characters || at > static_cast<u32>(s->length)) return false;
+    const char* text = s->characters.get() + at;                          // up to the 0, not by length: the game has names with a 0 inside
+    const char* wanted = part->text();
+    while (*text && *text == *wanted) ++text, ++wanted;
+    return *wanted == 0;
+}
+s32 toInteger(String* s) { return std::atol(s->text()); }
+
+s32 findLast(String* s, const String* part, u32 from) {                   // place 0 is never looked at: callers search for something behind a name
+    const std::string_view all = s->view();
+    if (!s->characters || !part->characters) return kNotFound;
+    const size_t at = all.substr(0, std::min<size_t>(from, all.size())).rfind(part->view());
+    return at == std::string_view::npos || at == 0 ? kNotFound : static_cast<s32>(at);
+}
+s32 findLastOf(String* s, const char* set, s32 from) {
+    if (s->isEmpty() || !set || from < 0) return kNotFound;
+    return static_cast<s32>(s->view().find_last_of(set, static_cast<size_t>(from)));
+}
+s32 findFirstOf(String* s, const char* set, s32 from) {
+    from = std::max(from, 0);
+    if (!s->characters || s->isEmpty() || !set || from > s->length) return kNotFound;
+    const s32 at = from + static_cast<s32>(std::strcspn(s->characters.get() + from, set));                                     // a 0 inside the text ends the search, too
+    return at == s->length ? kNotFound : at;
+}
+void replaceCharacter(String* s, char old, char now, s32 from) {
+    for (s32 i = std::max(from, 0); s->characters && i < s->length; ++i)
+        if (s->characters[i] == old) s->characters[i] = now;
+}
+void trimRight(String* s, const char* set) {                              // the first character always stays
+    if (!set || !*set || !s->characters || s->isEmpty()) return;
+    const size_t last = s->view().find_last_not_of(set, std::string_view::npos, std::strlen(set) + 1);                         // zeros at the end go, too
+    s->resize(last == std::string_view::npos ? 1 : static_cast<s32>(last) + 1, true);
+}
+void trimLeft(String* s, const char* set) {
+    if (!set || s->isEmpty()) return;
+    s->erase(0, static_cast<s32>(std::min(s->view().find_first_not_of(set), s->view().size())));
+}
+void lowercase(String* s) {
+    for (s32 i = 0; s->characters && i < s->length; ++i)
+        if (s->characters[i] >= 'A' && s->characters[i] <= 'Z') s->characters[i] += 'a' - 'A';
+}
+void replaceParts(String* s, const String* old, const String* now, s32 most) {                                            // most 0 or below = all of them
+    if (old->isEmpty()) return;                                           // the game never came back from here
+    for (size_t at = 0; (at = s->view().find(old->view(), at)) != std::string_view::npos;) {
+        OwnedString whole;
+        whole.resize(s->length - old->length + now->length, false);
+        char* to = whole.characters.get();
+        const std::string_view before = s->view().substr(0, at), behind = s->view().substr(at + static_cast<size_t>(old->length));
+        if (to) {
+            to = std::copy(before.begin(), before.end(), to);
+            to = std::copy(now->view().begin(), now->view().end(), to);
+            std::copy(behind.begin(), behind.end(), to);
+        }
+        std::swap(static_cast<String&>(whole), *s);
+        at += static_cast<size_t>(now->length);
+        if (--most == 0) return;
+    }
+}
+
+// ---- strings inside larger objects, destroyed by functions of their own
+template <int OFFSET> void destroyAt(u8* object) { reinterpret_cast<String*>(object + OFFSET)->destroy(); }
+void destroyWideAt8(u8* object) {
+    const String& wide = *reinterpret_cast<String*>(object + 8);          // two bytes a character
+    if (wide.characters) poolRelease(wide.characters.get(), 2 * static_cast<u32>(wide.length) + 2);
+}
+void destroyPair(String* pair) {
+    pair[1].destroy();
+    pair[0].destroy();
+}
+
+// ---- text builder
+TextBuilder* constructBuilder(TextBuilder* b) {
+    b->text.construct();
+    b->integerFormat.construct("%d");
+    b->floatFormat.construct("%.3f");
+    return b;
+}
+void destroyBuilder(TextBuilder* b) {
+    b->floatFormat.destroy();
+    b->integerFormat.destroy();
+    b->text.destroy();
+}
+template <class T> TextBuilder* appendFormatted(TextBuilder* b, const String& format, T value) {
+    char text[512];
+    const int length = std::snprintf(text, sizeof text, format.text(), value);
+    if (length > 0) b->text.append({text, std::min<size_t>(static_cast<size_t>(length), sizeof text - 1)});
+    return b;
+}
+TextBuilder* buildString(TextBuilder* b, const String* more) { b->text.append(more->view()); return b; }
+TextBuilder* buildText(TextBuilder* b, const char* more) { b->text.append(viewOf(more)); return b; }
+TextBuilder* buildInteger(TextBuilder* b, s32 value) { return appendFormatted(b, b->integerFormat, value); }
+TextBuilder* buildFloat(TextBuilder* b, float value) { return appendFormatted(b, b->floatFormat, static_cast<double>(value)); }
+
+x32::Rep rows[] = {
+    {0x415270, "shared_strings", "initialize", GAME_MEMBER(initialize)},
+    {0x419CA0, "shared_strings", "textOf", GAME_MEMBER(textOf)},
+    {0x41DD40, "shared_strings", "resize", GAME_MEMBER(resize)},
+    {0x41DD20, "shared_strings", "destroy", GAME_MEMBER(destroy)},
+    {0x431F40, "shared_strings", "destroyArgument", GAME_STDCALL(destroy)},
+    {0x41E350, "shared_strings", "assignText", GAME_MEMBER(assignText)},
+    {0x425F40, "shared_strings", "assignString", GAME_MEMBER(assignString)},
+    {0x41E870, "shared_strings", "constructText", GAME_MEMBER(constructText)},
+    {0x426060, "shared_strings", "constructCopy", GAME_MEMBER(constructCopy)},
+    {0x4260B0, "shared_strings", "constructInteger", GAME_MEMBER(constructInteger)},
+    {0x711370, "shared_strings", "constructUnsigned", GAME_MEMBER(constructUnsigned)},
+    {0x43BDF0, "shared_strings", "constructFloat", GAME_MEMBER(constructFloat)},
+    {0x436630, "shared_strings", "constructWide", GAME_MEMBER(constructWide)},
+    {0x425E10, "shared_strings", "append", GAME_MEMBER(append)},
+    {0x4CACA0, "shared_strings", "appendInteger", GAME_MEMBER(appendInteger)},
+    {0x781740, "shared_strings", "appendFloat", GAME_MEMBER(appendFloat)},
+    {0x5558F0, "shared_strings", "erase", GAME_MEMBER(erase)},
+    {0x4261A0, "shared_strings", "concat", GAME_MEMBER(concat)},
+    {0x4263B0, "shared_strings", "concatInteger", GAME_MEMBER(concatInteger)},
+    {0x6AF2B0, "shared_strings", "concatFloat", GAME_MEMBER(concatFloat)},
+    {0x43C130, "shared_strings", "concatPrefix", GAME_REGISTERS(concatPrefix)},
+    {0x469840, "shared_strings", "substring", GAME_MEMBER(substring)},
+    {0x438E40, "shared_strings", "duplicate", GAME_MEMBER(duplicate)},
+    {0x425850, "shared_strings", "equalsText", GAME_MEMBER(equalsText)},
+    {0x435C40, "shared_strings", "equals", GAME_MEMBER(equals)},
+    {0x449AF0, "shared_strings", "differs", GAME_MEMBER(differs)},
+    {0x443D00, "shared_strings", "isBefore", GAME_STDCALL(isBefore)},
+    {0x43E9A0, "shared_strings", "hasAt", GAME_MEMBER(hasAt)},
+    {0x425BD0, "shared_strings", "toInteger", GAME_MEMBER(toInteger)},
+    {0x467CF0, "shared_strings", "findLast", GAME_MEMBER(findLast)},
+    {0x4BCB80, "shared_strings", "findLastOf", GAME_MEMBER(findLastOf)},
+    {0x5B69B0, "shared_strings", "findFirstOf", GAME_MEMBER(findFirstOf)},
+    {0x4259F0, "shared_strings", "replaceCharacter", GAME_MEMBER(replaceCharacter)},
+    {0x584110, "shared_strings", "trimRight", GAME_MEMBER(trimRight)},
+    {0x585EB0, "shared_strings", "trimLeft", GAME_MEMBER(trimLeft)},
+    {0x4CAD40, "shared_strings", "replaceParts", GAME_MEMBER(replaceParts)},
+    {0x4204A0, "shared_strings", "destroyAt4", GAME_STDCALL(destroyAt<4>)},
+    {0x43BAE0, "shared_strings", "destroyAt8", GAME_MEMBER(destroyAt<8>)},
+    {0x43D090, "shared_strings", "destroyArgumentAt8", GAME_STDCALL(destroyAt<8>)},
+    {0x4CE690, "shared_strings", "destroyWideAt8", GAME_STDCALL(destroyWideAt8)},
+    {0x4BCC00, "shared_strings", "lowercase", GAME_MEMBER(lowercase)},
+    {0x61F210, "shared_strings", "destroyPair", GAME_MEMBER(destroyPair)},
+    {0x4264A0, "shared_strings", "constructBuilder", GAME_MEMBER(constructBuilder)},
+    {0x426500, "shared_strings", "constructBuilderToo", GAME_MEMBER(constructBuilder)},
+    {0x425F80, "shared_strings", "destroyBuilder", GAME_MEMBER(destroyBuilder)},
+    {0xBD1A20, "shared_strings", "buildString", GAME_MEMBER(buildString)},
+    {0xBD1A60, "shared_strings", "buildText", GAME_MEMBER(buildText)},
+    {0xBD1BB0, "shared_strings", "buildInteger", GAME_MEMBER(buildInteger)},
+    {0xBD1CA0, "shared_strings", "buildUnsigned", GAME_MEMBER(buildInteger)},
+    {0xBD1D90, "shared_strings", "buildFloat", GAME_MEMBER(buildFloat)},
+};
+const bool installed = install(rows);
+}  // namespace
+}  // namespace game

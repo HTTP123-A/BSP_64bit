@@ -1,0 +1,80 @@
+// languages.cpp - finds the language files. A modder who wants another language adds its file to kShipped.
+#include "languages.h"
+
+namespace mission {
+namespace {
+// the game's reader of words in a text file
+class Scanner {
+public:
+    explicit Scanner(const String& file) {
+        const String copy = [&file] { String text; text.construct(file.view()); return text; }();
+        call(calls::kOpenScanner, data_, {copy.length, copy.characters.address, 0});                                            // the game ends the copy
+    }
+    ~Scanner() { call(calls::kEndScanner, data_); }
+    Scanner(const Scanner&) = delete;
+    Scanner& operator=(const Scanner&) = delete;
+    const String& name() const { return field<String>(0x81C); }
+    bool isAtEnd() const { return field<u8>(0x806) || (field<u8>(1) == 0 && field<u8>(0) == 0); }                              // no word, and no empty text in quotes
+    const char* peek() { return call<const char*>(calls::kPeekWord, data_); }
+    void take() { call(calls::kTakeWord, data_); }
+    const char* text() {
+        u8 isFine = 0;
+        const char* text = call<const char*>(calls::kScanText, data_, {&isFine});
+        return text ? text : "";
+    }
+private:
+    template <class T> const T& field(u32 at) const { return *reinterpret_cast<const T*>(data_ + at); }
+    alignas(8) u8 data_[0x828];
+};
+bool isShipped(std::string_view file) {
+    static constexpr std::string_view kShipped[] = {"lockit/french.lng", "lockit/italian.lng", "lockit/german.lng", "lockit/spanish.lng", "lockit/englishauthentic.lng"};
+    if (file == "lockit/english.lng") return true;
+    for (std::string_view name : kShipped) if (file.starts_with(name)) return true;
+    return false;
+}
+void readLanguage(Scanner& file, Language& language) {
+    struct Entry { const char* word; String Language::* text; };
+    static constexpr Entry kEntries[] = {{"lanfile", &Language::textFile}, {"lockit_id", &Language::id}, {"voice_dir", &Language::voiceFolder}, {"fontpath", &Language::fontFolder}};
+    for (file.peek(); !file.isAtEnd(); file.peek()) {
+        const std::string word = file.peek();
+        file.take();                                                      // the game waits for ever at a word that it does not know
+        for (const Entry& entry : kEntries) if (game::compareNames(word.c_str(), entry.word) == 0) {
+            (language.*entry.text).assign(file.text());
+            break;
+        }
+    }
+}
+}  // namespace
+
+void findLanguages() {
+    if (languages().count != 0) return;
+    List<String> files;
+    const OwnedString folder("lockit"), end(".lng");
+    call(calls::kListFiles, game::global<Ref<void>>(calls::kFileSystem).get(), {&files, &folder, &end, 0});
+    for (const String& name : files) {
+        Scanner file(name);
+        struct HintsOwner { u32 unknown00[2]; u32 allowsAll; };           // ?
+        if (call<HintsOwner*>(calls::kHintsOwner, 0)->allowsAll == 0 && !isShipped(file.name().view())) continue;
+        Language language{};
+        readLanguage(file, language);
+        languages().append(language);
+        game::Element<Language>::end(language);
+    }
+    files.destroy();
+}
+
+namespace {
+using Languages = game::Array<Language>;
+Language* constructLanguage(Language* to, const Language* from) { game::Element<Language>::copy(*to, *from); return to; }
+void reserveLanguages(Languages* list, s32 count) { list->reserve(count); }
+void appendLanguage(Languages* list, const Language* language) { list->append(*language); }
+
+x32::Rep rows[] = {
+    {0x8D7BC0, "mission_languages", "findLanguages", GAME_CDECL(findLanguages)},
+    {0x8D5890, "mission_languages", "constructLanguage", GAME_MEMBER(constructLanguage)},
+    {0x8D59C0, "mission_languages", "reserveLanguages", GAME_MEMBER(reserveLanguages)},
+    {0x8D6AF0, "mission_languages", "appendLanguage", GAME_MEMBER(appendLanguage)},
+};
+const bool installed = game::install(rows);
+}  // namespace
+}  // namespace mission

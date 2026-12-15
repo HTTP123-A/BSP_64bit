@@ -1,0 +1,212 @@
+// xshared7ad030t_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xshared7ad030t_calls.h"
+#include "../auto/plain_support.h"
+
+namespace game::xshared7ad030t {
+namespace {
+// 7AD030
+// to be polished: plain form, because: plain form asked for
+void enter_7AD030(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &esi = c.esi, &edi = c.edi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4), &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8);
+    word4 = esi;
+    esi = ecx;
+    ecx = memory<u32>(esi + 8);
+    { const u32 result = u32(ecx); zero = result == 0; }
+    word8 = edi;
+    edi = arg1;
+    if (zero) goto at7AD04B;
+    eax = memory<u32>(esi + 0xC);
+    eax -= ecx;
+    eax = u32(s32(eax) >> 2);
+    if (edi < eax) goto at7AD05B;
+at7AD04B:
+    enter(c, entry - 8, 0xBF6713u, 0x7AD050u);  // LIBCRT_unmatched_00bf6713
+    eax = memory<u32>(esi + 8);
+    eax = memory<u32>(eax + edi * 4);
+    edi = word8;
+    esi = word4;
+    c.esp = entry + 8; return;
+at7AD05B:
+    eax = memory<u32>(ecx + edi * 4);
+    edi = word8;
+    esi = word4;
+    c.esp = entry + 8; return;
+}
+
+// 8D5150
+// to be polished: plain form, because: plain form asked for
+void enter_8D5150(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    u32& esp = c.esp;
+    bool zero = false;
+    push(c, 0xFFFFFFFFu);
+    push(c, 0xCA2FC0u);
+    eax = memory<u32>(x32::g_fs);
+    push(c, eax);
+    memory<u32>(x32::g_fs) = esp;
+    esp -= 0x118u;
+    push(c, ebx);
+    push(c, ebp);
+    push(c, esi);
+    push(c, edi);
+    push(c, 1);
+    push(c, 5);
+    eax = esp + 0x2C;
+    ebx = 0;
+    push(c, eax);
+    push(c, ebx);
+    memory<u32>(esp + 0x140) = ebx;
+    memory<u32>(esp + 0x30) = ebx;
+    enter(c, esp, memory<u32>(0xCE22F0u), 0x8D518Cu);
+    push(c, 1);
+    push(c, 0x17u);
+    ecx = esp + 0x20;
+    memory<u32>(esp + 0x20) = ebx;
+    memory<u32>(esp + 0x24) = ebx;
+    enter(c, esp, 0x41DD40u, 0x8D51A1u);  // NativeString_Resize
+    eax = memory<u32>(esp + 0x1C);
+    if (eax == ebx) goto at8D51BF;
+    ecx = memory<u32>(esp + 0x18);
+    ecx += 1;
+    push(c, ecx);
+    push(c, 0xD15AF0u);
+    push(c, eax);
+    enter(c, esp, 0xBF7680u, 0x8D51BCu);  // _memcpy
+    esp += 0xCu;
+at8D51BF:
+    eax = esp + 0x24;
+    memory<u32>(esp + 0x130) = 1;
+    memory<u32>(esp + 0x10) = ebx;
+    memory<u32>(esp + 0x14) = ebx;
+    edx = eax + 1;
+    esp = esp;
+at8D51E0:
+    setLow(ecx, memory<u8>(eax));
+    eax += 1;
+    if (u8(ecx) != 0) goto at8D51E0;
+    eax -= edx;
+    push(c, 1);
+    push(c, eax);
+    ecx = esp + 0x18;
+    enter(c, esp, 0x41DD40u, 0x8D51F7u);  // NativeString_Resize
+    esi = memory<u32>(esp + 0x14);
+    { const u32 left = esi, right = ebx, result = u32(left - right); zero = result == 0; }
+    edi = memory<u32>(esp + 0x10);
+    if (zero) goto at8D5215;
+    edx = edi + 1;
+    push(c, edx);
+    eax = esp + 0x28;
+    push(c, eax);
+    push(c, esi);
+    enter(c, esp, 0xBF7680u, 0x8D5212u);  // _memcpy
+    esp += 0xCu;
+at8D5215:
+    ebp = memory<u32>(esp + 0x138);
+    ecx = esp + 0x18;
+    push(c, ecx);
+    push(c, ebp);
+    ecx = esp + 0x18;
+    memory<u8>(esp + 0x138) = u8(2);
+    enter(c, esp, 0x4261A0u, 0x8D5233u);  // NativeString_Concat
+    { const u32 left = esi, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x20) = 1;
+    memory<u8>(esp + 0x130) = u8(1);
+    if (zero) goto at8D525A;
+    push(c, 1);
+    eax = edi + 1;
+    push(c, eax);
+    push(c, esi);
+    enter(c, esp, 0x419CC0u, 0x8D5253u);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, 0xBD1510u, 0x8D525Au);  // SizedStoragePool_ReturnBlock
+at8D525A:
+    ecx = memory<u32>(esp + 0x1C);
+    { const u32 left = ecx, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u8>(esp + 0x130) = u8(0);
+    if (zero) goto at8D5281;
+    eax = memory<u32>(esp + 0x18);
+    push(c, 1);
+    eax += 1;
+    push(c, eax);
+    push(c, ecx);
+    enter(c, esp, 0x419CC0u, 0x8D527Au);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, 0xBD1510u, 0x8D5281u);  // SizedStoragePool_ReturnBlock
+at8D5281:
+    eax = memory<u32>(ebp + 4);
+    if (eax != ebx) goto at8D528D;
+    eax = 0xF88A3Cu;
+at8D528D:
+    push(c, ebx);
+    push(c, eax);
+    enter(c, esp, memory<u32>(0xCE227Cu), 0x8D5295u);
+    push(c, 1);
+    push(c, 0xCu);
+    ecx = esp + 0x18;
+    memory<u32>(esp + 0x18) = ebx;
+    memory<u32>(esp + 0x1C) = ebx;
+    enter(c, esp, 0x41DD40u, 0x8D52AAu);  // NativeString_Resize
+    esi = memory<u32>(esp + 0x14);
+    { const u32 left = esi, right = ebx, result = u32(left - right); zero = result == 0; }
+    edi = memory<u32>(esp + 0x10);
+    if (zero) goto at8D52C8;
+    edx = edi + 1;
+    push(c, edx);
+    push(c, 0xD15AE0u);
+    push(c, esi);
+    enter(c, esp, 0xBF7680u, 0x8D52C5u);  // _memcpy
+    esp += 0xCu;
+at8D52C8:
+    { const u32 left = edi, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u32>(esp + 0x130) = 3;
+    if (zero) goto at8D52F9;
+    ebx = memory<u32>(ebp);
+    push(c, 1);
+    eax = ebx + edi;
+    push(c, eax);
+    ecx = ebp;
+    enter(c, esp, 0x41DD40u, 0x8D52E7u);  // NativeString_Resize
+    ecx = memory<u32>(ebp + 4);
+    push(c, edi);
+    ecx += ebx;
+    push(c, esi);
+    push(c, ecx);
+    enter(c, esp, 0xBF7680u, 0x8D52F4u);  // _memcpy
+    esp += 0xCu;
+    ebx = 0;
+at8D52F9:
+    { const u32 left = esi, right = ebx, result = u32(left - right); zero = result == 0; }
+    memory<u8>(esp + 0x130) = u8(0);
+    if (zero) goto at8D5318;
+    push(c, 1);
+    edi += 1;
+    push(c, edi);
+    push(c, esi);
+    enter(c, esp, 0x419CC0u, 0x8D5311u);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, esp, 0xBD1510u, 0x8D5318u);  // SizedStoragePool_ReturnBlock
+at8D5318:
+    ecx = memory<u32>(esp + 0x128);
+    edi = pop(c);
+    esi = pop(c);
+    eax = ebp;
+    ebp = pop(c);
+    ebx = pop(c);
+    memory<u32>(x32::g_fs) = ecx;
+    esp += 0x124u;
+    c.esp = esp + 8; return;
+}
+
+x32::Rep rows[] = {
+    {0x7AD030, "auto_mixed", "sub_7AD030", enter_7AD030},
+    {0x8D5150, "auto_mixed", "Settings_BuildOptionsPath", enter_8D5150},
+};
+const bool installed = install(rows);
+}  // namespace
+}

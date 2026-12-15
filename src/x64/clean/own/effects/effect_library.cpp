@@ -1,0 +1,301 @@
+// effect_library.cpp - the kinds of effects, read from the Lua table "Effects" when they are first wanted, and the particle files that stay loaded.
+//   Effects = { [12] = { Name = "Explosion", { Type = "Particle", ... }, smoke = { Type = "Particle", ... } }, ... }
+#include "../mission/script_value.h"
+#include "effect_parts.h"
+
+namespace effects {
+using mission::ScriptGlobals;
+using mission::ScriptValue;
+namespace {
+constexpr u32 kEffectKindTable = 0xD0DA58, kEffectKindsTable = 0xD0DA64, kSoundKindTable = 0xD0DA18, kLoadedFilesTable = 0xD0DAF0;
+
+// ---- reading one kind
+struct SoundKind : PartKind { u32 unknown20, unknown24, unknown28; u8 unknown2C[0x10]; };
+static_assert(sizeof(SoundKind) == 0x3C);
+PartKind* constructSound(void* memory) {
+    auto* kind = static_cast<SoundKind*>(memory);
+    kind->construct(kSoundKindTable);
+    kind->unknown20 = kind->unknown24 = kind->unknown28 = 0;
+    return kind;
+}
+PartKind* newPartKind(const char* type) {                                 // null: there is no such type
+    struct Made { const char* type; u32 bytes, constructor, partAt; };    // partAt: where the PartKind stands in the object
+    static constexpr Made all[] = {
+        {"Particle", 0x34, 0x86BC80, 0}, {"Tracer", 0xA0, 0x86B8B0, 0x80}, {"WaterTracer", 0xC4, 0x86BCC0, 0}, {"Shake", 0x2C, 0x86BD30, 0}, {"Flare", 0x34, 0x86BD70, 0},
+        {"ThunderStorm", 0x58, 0x86FEC0, 0}, {"Waterdrops", 0x4C, 0x86BDC0, 0}, {"ConstRumble", 0x30, 0x86CF90, 0}, {"SlopeRumble", 0x30, 0x86CFE0, 0},
+        {"SquareRumble", 0x40, 0x86D030, 0}, {"Light", 0x48, 0x86BE00, 0}, {"Splash", 0x2C, 0x86BE40, 0}};
+    if (compareNames(type, "Sound") == 0) return constructSound(allocate(sizeof(SoundKind)));
+    for (const Made& made : all)
+        if (compareNames(type, made.type) == 0) return reinterpret_cast<PartKind*>(call<u8*>(made.constructor, allocate(made.bytes)) + made.partAt);
+    return nullptr;
+}
+bool isPart(const ScriptValue& key) {                                     // the other fields describe the whole effect
+    if (!key.is(ScriptValue::kText)) return true;
+    for (const char* name : {"Name", "Type", "Comment"})
+        if (compareNames(key.text(), name) == 0) return false;
+    return true;
+}
+void readEffectKind(EffectKind* kind, const ScriptValue* table) {
+    constexpr int kRead = 5;
+    table->forEach([kind](const ScriptValue& key, const ScriptValue& value) {
+        if (!isPart(key)) return;
+        const ScriptValue type(value, "Type"), platform(value, "Platform");
+        const bool isForThisMachine = !platform.is(ScriptValue::kYesNo) || platform.yesNo();
+        if (!isForThisMachine) return;
+        PartKind* part = newPartKind(type.text());
+        if (!part) return;
+        callVirtual(part, kRead, {&value});
+        if (key.is(ScriptValue::kText)) part->name.assign(key.text());
+        Counted<PartKind> one;
+        setRef(one, part);
+        if (kind->parts.count == kind->parts.capacity) kind->parts.reserve(2 * kind->parts.capacity);
+        kind->parts.append(one);
+        _InterlockedDecrement(reinterpret_cast<long*>(&part->users));     // now only the list uses it
+    });
+}
+
+// ---- all kinds, by number
+struct NumberedKind { s32 number; Ref<EffectKind> kind; };
+struct ByNumber {
+    bool operator()(const NumberedKind& a, const NumberedKind& b) const { return a.number < b.number; }
+    bool operator()(const NumberedKind& a, s32 b) const { return a.number < b; }
+    bool operator()(s32 a, const NumberedKind& b) const { return a < b.number; }
+};
+struct EffectKinds { u32 table; Tree<NumberedKind> kinds; };              // knows them as long as somebody uses them
+EffectKind* newEffectKind(const ScriptValue& table, s32 number) {
+    constexpr int kRead = 2;
+    const ScriptValue name(table, "Name");
+    const OwnedString nameText(name.text());
+    auto* kind = static_cast<EffectKind*>(allocate(sizeof(EffectKind)));
+    std::memset(static_cast<void*>(kind), 0, sizeof(*kind));
+    kind->table = kEffectKindTable;
+    kind->users = 1;
+    callVirtual(kind, kRead, {&table});
+    call(0x86B870, kind, {number, &nameText});
+    return kind;
+}
+void tellMissing(s32 number) {                                            // in the log of the game, at most a few lines
+    static int told = 0;
+    if (told++ < 20) x32::glog("effects: number %d is wanted, but nobody kept it and the table Effects is gone: no effect", number);
+}
+Ref<EffectKind>* effectKind(EffectKinds* all, Ref<EffectKind>* out, s32 number, bool isSure) {                               // the caller becomes one of its users
+    out->address = 0;
+    if (number < 1) return out;
+    if (auto* found = all->kinds.find(number, ByNumber()); found != all->kinds.endNode()) {
+        *out = found->value.kind;
+        _InterlockedIncrement(reinterpret_cast<long*>(&(*out)->users));
+        return out;
+    }
+    const ScriptGlobals globals;
+    const ScriptValue effects(globals, "Effects");
+    if (!effects.is(ScriptValue::kTable)) {                               // the game removes the table after loading. It asks the missing table and stops
+        tellMissing(number);
+        return out;
+    }
+    const ScriptValue entry(effects, mission::ScriptKey(number));
+    if (!isSure && !entry.is(ScriptValue::kTable)) return out;
+    NumberedKind made{number, {}};
+    setRef(made.kind, newEffectKind(entry, number));
+    all->kinds.insert(made, ByNumber());
+    *out = made.kind;
+    return out;
+}
+void tellUnused(s32 number) {                                             // IJN01 on 15 Dec 2026: the splashes of falling pieces were wanted again after their last user had gone
+    static int told = 0;
+    if ((number == 9 || number == 52) && told++ < 20) x32::glog("effects: number %d has no user left", number);
+}
+void destroyEffectKind(EffectKind* kind) {
+    tellUnused(kind->number);
+    kind->table = kEffectKindTable;
+    auto& all = call<EffectKinds*>(calls::kEffectKinds, 0)->kinds;
+    if (auto* found = all.find(kind->number, ByNumber()); found != all.endNode()) all.erase(found);
+    kind->name.destroy();
+    kind->parts.resize(0);
+    release(kind->parts.items.get());
+    call(calls::kEndCounted, kind);
+}
+EffectKinds* constructKinds(EffectKinds* all) {
+    all->table = kEffectKindsTable;
+    all->kinds.construct();
+    return all;
+}
+void destroyKinds(EffectKinds* all) {
+    constexpr u32 kTheKinds = 0xF87664;
+    all->kinds.destroy();
+    all->kinds.count = 0;
+    global<u32>(kTheKinds) = 0;
+    all->table = calls::kSingletonTable;
+}
+
+// ---- numbers by name
+struct NamedNumber { String name; s32 number; };
+struct ByName {
+    bool operator()(const NamedNumber& a, const NamedNumber& b) const { return compareNames(a.name, b.name) < 0; }
+    bool operator()(const NamedNumber& a, const String& b) const { return compareNames(a.name, b) < 0; }
+    bool operator()(const String& a, const NamedNumber& b) const { return compareNames(a, b.name) < 0; }
+};
+Tree<NamedNumber>& namedNumbers() {                                       // filled once, at the first question
+    constexpr u32 kTree = 0xF87670, kIsMade = 0xF8767C;
+    auto& tree = global<Tree<NamedNumber>>(kTree);
+    if (!(global<u32>(kIsMade) & 1)) {
+        global<u32>(kIsMade) |= 1;
+        tree.construct();
+    }
+    if (!tree.isEmpty()) return tree;
+    const ScriptGlobals globals;
+    const ScriptValue effects(globals, "Effects");
+    effects.forEach([&tree](const ScriptValue& key, const ScriptValue& value) {
+        if (!key.is(ScriptValue::kNumber)) return;
+        const ScriptValue name(value, "Name");
+        if (!name.is(ScriptValue::kText)) return;
+        NamedNumber one;
+        one.name.construct(name.text());
+        one.number = static_cast<s32>(key.number());
+        bool isNew;
+        auto* node = tree.insert(one, ByName(), &isNew);
+        if (isNew) node->value = one;                                     // the tree keeps the text
+        else one.name.destroy();
+    });
+    return tree;
+}
+s32 numberOfEffect(void*, const String* name) {                           // 0: no such effect
+    auto& tree = namedNumbers();
+    auto* found = tree.find(*name, ByName());
+    return found == tree.endNode() ? 0 : found->value.number;
+}
+
+// ---- loaded files: each may be known by several names
+struct FileDate { u32 words[5]; };
+struct LoadedFile {
+    String path;
+    List<String> names;
+    FileDate date;
+    Ref<void> object;
+    void construct(std::string_view itsPath) {
+        path.construct(itsPath);
+        names.construct();
+        date = {};
+        object.address = 0;
+    }
+    void copyTo(LoadedFile& raw) const {
+        raw.construct(path.view());
+        for (const String& name : names) raw.names.append(name);
+        raw.date = date;
+        raw.object = object;
+    }
+    void destroy() {
+        names.clear();
+        release(names.head.get());
+        path.destroy();
+    }
+    bool isKnownAs(const String& name) const {
+        for (const String& own : names) if (sameName(own, name)) return true;
+        return false;
+    }
+    bool isFirstName(const String& name) const { return !names.isEmpty() && sameName(*names.begin(), name); }
+};
+static_assert(sizeof(LoadedFile) == 0x2C);
+FIELD_AT(LoadedFile, names, 8); FIELD_AT(LoadedFile, date, 0x14); FIELD_AT(LoadedFile, object, 0x28);
+using LoadedFileArray = Array<LoadedFile>;
+void appendFile(LoadedFileArray* files, const LoadedFile* file) {
+    constexpr s32 kFewest = 64;
+    if (files->count == files->capacity) files->reserve(std::max(2 * files->capacity, kFewest));
+    file->copyTo((*files)[files->count]);
+    ++files->count;
+}
+void resizeFiles(LoadedFileArray* files, s32 wanted) {
+    wanted = std::max(wanted, 0);
+    if (wanted > files->capacity) files->reserve(wanted);
+    for (; files->count < wanted; ++files->count) (*files)[files->count].construct("");
+    while (files->count > wanted) (*files)[--files->count].destroy();
+}
+LoadedFile* copyFile(LoadedFile* to, const LoadedFile* from) { from->copyTo(*to); return to; }
+
+struct SimplePath : OwnedString {                                         // the same file has the same path
+    explicit SimplePath(const String& name) : OwnedString(name.view()) { call(calls::kNormalizePath, this); }
+};
+struct FileLibrary {                                                      // what the files become is the business of the virtual functions
+    enum { kFullPath = 1, kLoad, kUse, kForget };                         // (out path, name, how) (path, how) -> object; (object) -> object; (object)
+    u32 table;
+    LoadedFileArray files;
+    u32 use(u32 object) { return callVirtual(this, kUse, {object}); }
+    u32 find(const String& name) const {
+        for (const LoadedFile& file : files) if (file.object && file.isKnownAs(name)) return file.object.address;
+        return 0;
+    }
+    LoadedFile* fileOf(const String& path) const {
+        for (LoadedFile& file : files) if (file.isFirstName(path)) return &file;
+        return nullptr;
+    }
+    u32 load(const String& path, const String& name, u32 how) {
+        LoadedFile file;
+        const u32 object = callVirtual(this, kLoad, {&path, how});
+        file.construct(path.view());
+        file.names.append(path);
+        FileDate date;
+        file.date = *call<FileDate*>(calls::kFileDate, global<Ref<void>>(calls::kFileSystem).get(), {&date, &path});
+        if (!sameName(path, name)) file.names.append(name);
+        file.object.address = object;
+        appendFile(&files, &file);
+        file.destroy();
+        return object;
+    }
+    void clear() {
+        while (files.count > 0) {
+            callVirtual(this, kForget, {files[files.count - 1].object});
+            if (files.count > 0) files[--files.count].destroy();
+        }
+    }
+};
+u32 acquireFile(FileLibrary* library, const String* wanted, u32 how, bool isUsed, bool mayLoad) {
+    call(calls::kPumpMessages, global<Ref<void>>(calls::kSystem));                                        // loading may take long: Windows must not think the program hangs
+    const SimplePath name(*wanted);
+    if (const u32 object = library->find(name)) return library->use(object);
+    String fullPath;
+    callVirtual(library, FileLibrary::kFullPath, {&fullPath, &name, how});
+    const SimplePath path(fullPath);
+    fullPath.destroy();
+    if (LoadedFile* file = sameName(path, name) ? nullptr : library->fileOf(path)) {
+        file->names.append(name);
+        if (file->object) return library->use(file->object.address);
+    }
+    if (!mayLoad) return 0;
+    const u32 object = library->load(path, name, how);
+    return isUsed && object ? library->use(object) : object;
+}
+void forgetFile(FileLibrary* library, const String* wanted) {
+    const SimplePath name(*wanted);
+    LoadedFileArray& files = library->files;
+    for (s32 i = 0; i < files.count; ++i) {
+        if (!files[i].isKnownAs(name)) continue;
+        files[i].destroy();
+        --files.count;
+        if (i != files.count) std::memcpy(static_cast<void*>(&files[i]), &files[files.count], sizeof(LoadedFile));          // the last one takes the place
+        return;
+    }
+}
+void clearFiles(FileLibrary* library) { library->clear(); }
+void destroyFiles(FileLibrary* library) {
+    library->table = kLoadedFilesTable;                                   // the owner has cleared it: from here on nobody can end the objects
+    resizeFiles(&library->files, 0);
+    release(library->files.items.get());
+}
+
+x32::Rep rows[] = {
+    {0x86FE20, "effect_library", "destroyKinds", GAME_MEMBER(destroyKinds)},
+    {0x86FF50, "effect_library", "copyFile", GAME_MEMBER(copyFile)},
+    {0x8700E0, "effect_library", "effectKind", GAME_MEMBER(effectKind)},
+    {0x870370, "effect_library", "constructKinds", GAME_MEMBER(constructKinds)},
+    {0x870400, "effect_library", "readEffectKind", GAME_MEMBER(readEffectKind)},
+    {0x870AC0, "effect_library", "appendFile", GAME_MEMBER(appendFile)},
+    {0x870B30, "effect_library", "resizeFiles", GAME_MEMBER(resizeFiles)},
+    {0x870D00, "effect_library", "destroyEffectKind", GAME_MEMBER(destroyEffectKind)},
+    {0x870DD0, "effect_library", "acquireFile", GAME_MEMBER(acquireFile)},
+    {0x871310, "effect_library", "clearFiles", GAME_MEMBER(clearFiles)},
+    {0x871480, "effect_library", "destroyFiles", GAME_MEMBER(destroyFiles)},
+    {0x8714E0, "effect_library", "forgetFile", GAME_MEMBER(forgetFile)},
+    {0x871750, "effect_library", "numberOfEffect", GAME_MEMBER(numberOfEffect)},
+};
+const bool installed = install(rows);
+}  // namespace
+}  // namespace effects

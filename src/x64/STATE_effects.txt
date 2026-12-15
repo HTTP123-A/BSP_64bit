@@ -1,0 +1,21 @@
+Lane effects_camera (worktree effects64), state 14.12.2026
+Tested equal to the exe (switch, default 0): particle_curves 28, particle_text 4 (UNTESTED: loadText AF5850, and B003A0 in particle_looks or particle_curves), particle_files 30, particle_looks 43,
+  particle_states 20, particle_draw 2, particle_births 21, particle_layers 30.
+  effect_list 20, effect_part_kinds 36, effect_running_parts 29 (groups effect_list effect_part_kinds effect_running).
+Tests: python -B clean/tests/linux/ub.py "bash groups.sh GROUP..." (Ubuntu, folder fn_effects); groups: effect_curves effect_text effect_systems effect_emitters
+  effect_kinds effect_parts effect_begins effect_tracers effect_draws effect_births effect_stores effect_layers effect_models.
+Argument counts: python -B tests/argcount/clean.py --own <full path of clean/own/effects>.
+Behaviour changes: clean/changes/effects_clean.tsv.
+Next: 86xxxx Lua loading, clouds, drops, lightning, fog; after that camera and input (list: out/cam.txt).
+14.12. 23:00: added effect_library, particle_tracers, weather_lightning (10), weather_clouds (9): tests equal, MSVC compiles. reg.sh not run, nothing run in the game.
+Next: rain drops on the camera (BC1150..BC2340, generated text read), fog, rain 8023B0, then camera. Night rule 9: no full MSVC builds, only out/msvc1.py FILE once before handing over.
+14.12. 23:40, resting on the coordinator's word. Head of effects_camera holds train3 (37b2a15) + weather_drops (16) + camera_node (25) + repair: constructCurve 00AFF9B0 returns its object.
+Checks before a hand-over: clean/tests/no_object.py, out/voids.py (functions of ours that return nothing although the exe gives back an object; slow, result in out/voids.txt), tests/argcount/clean.py --own, out/msvc1.py FILE (result in out/msvc.txt).
+Generator (autocpp_effects): effects 172 equal / 96 weak / 95 untested; camera 178 equal / 80 weak / 72 untested. OLD core, all off, only partly read by me. Next: git merge autocpp (bc3af69), put the rows of weather_* and camera_node into SKIP of subjects/effects.py and camera.py, run again.
+By hand next: fog B84C40..B84FD0 (read, simple), rain 8023B0, cloud loading BC43D0/BC47D0/BC54F0, movie camera 7A91A0. Own tests with a stub: let the stub write down its object (ecx).
+15.12.: CORRECTION by aaa7830f9b88e89b1: all "equal" results of the generator (run.py) are NOT valid, its judge compared whole numbers and pointers in memory with tolerance. The numbers 172 / 178 above prove nothing. Hand over nothing that only run.py tested. Do NOT merge autocpp until they write that the repaired judge is ready; then one new run.
+My own tests are not affected (words and pointers are compared exactly), but the limit for numbers below 1 was too wide (0.001 to 0.005 absolute): now 2e-5, all groups repeated, 0 different (inverse matrix 00B70510: 1e-3, rounding). effectByNumber, idOfEffect, destroyLoadedSystem moved to group effect_stand_ins: since effect_library exists they had no usable case.
+15.12.: return values (list autotrain\obj\returns.txt): startSlots 009236A0 gives back its block; startFromCone / Sphere / Area 00B03B60 00B02CE0 00B01EC0 the velocity pointer (their caller was not found). Read and cleared, eax is only scratch and the callers overwrite it: 00BC66B0 00BC64C0 00B05550 00AF9F00 00AFB3A0 00AFE1A0 00AFA370 00AFA4E0. curves, particle_births, effect_library compiled with MSVC.
+15.12. 01:00 IJN01 stop (Lua error in effectByNumber, 3 of 3 runs with effects modules on, about 95 s): the exe runs "Effects=nil" after loading (00869D20); 00447B80 asks for effect 9 or 52 when a piece hits the water; nobody holds it any more. CAUSE NOT FOUND. Checked by reading: counts in createAt / createOn / findEffect, all allocation sizes. 10,000 lookups in a row: Lua height and users unchanged (six functions). Lookup is safe now and tells the number in the log, also when 9 or 52 loses its last user. ad7c runs the game.
+
+endTracer 00B0A840 called table slot 1 of the bullet's look instead of slot 0 (delete): repaired. Likely cause of the IJN01 stop, NOT yet proven in the game. The old test had the same wrong slot and the exe's failing rounds were dropped in silence: harness now prints ONLYEXE for such rounds; all 25 effects, weather and camera groups: no such line left.

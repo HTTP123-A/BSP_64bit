@@ -1,0 +1,27 @@
+// by hand: fix_scene, 15.12.2026; the judge: proven
+#include "h991610_calls.h"
+
+namespace game::h991610 {
+namespace {
+// 991610
+// std::basic_ios<char>::widen
+char function_991610(s32 ios, s32 letter) {
+    Locale locale{};
+    Facet* letters = exe::std_use_facet(exe::function_98DD80(ios, &locale));
+    if (Facet* all = locale.all.get()) {                                  // the locale lets go of its facets
+        Lock lock{};
+        exe::function_BF5993(&lock, 0);
+        if (all->users != 0 && all->users < 0xFFFFFFFFu) --all->users;
+        const bool unused = all->users == 0;
+        exe::function_BF59B4(&lock);
+        if (unused) callVirtual(all, 0, {1});
+    }
+    return callVirtual<char>(letters, 6, {letter});
+}
+
+x32::Rep rows[] = {
+    {0x991610, "auto_scene", "function_991610", GAME_MEMBER(function_991610)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

@@ -1,0 +1,151 @@
+// neighbours.cpp - which other planes are near: whom a pilot may shoot at, whom he must not hit, who flies in his way.
+#include "air_base.h"
+
+namespace game::planes {
+namespace {
+constexpr s32 kFlyingUnit = 6, kWarPlane = 15;                               // ? kinds
+struct WatchedUnits {                                                        // forgets a unit by itself when that one ends
+    u8 watcher[0x14];
+    Array<Ref<Unit>> units;
+    bool holds(const Unit* u) const { return std::any_of(units.begin(), units.end(), [u](const auto& one) { return one.get() == u; }); }
+    void removeAt(s32 i) {
+        unwatch(units[i].get(), this);
+        units[i] = units[units.count - 1];
+        --units.count;
+    }
+    void clear() { call(calls::kStopAllWatches, this); units.count = 0; }
+};
+struct Neighbours {
+    union {
+        FIELD(0x04, Ref<u8>, owner);
+        FIELD(0x1C, WatchedUnits, near);                                     // all that fly
+        FIELD(0x3C, WatchedUnits, enemies);
+        FIELD(0x5C, WatchedUnits, friends);
+        FIELD(0x7C, float, sinceRefresh);
+        FIELD(0x80, float, sinceFriendCheck);
+        FIELD(0x84, float, sinceSearch);
+        FIELD(0x88, float, refreshEvery);                                    // seconds
+        FIELD(0x8C, float, searchEvery);
+        FIELD(0x90, float, friendCheckEvery);
+        FIELD(0x94, float, fireRadiusSquare);
+        FIELD(0x9C, u8, targetWatch);
+        FIELD(0xB0, Ref<Unit>, target);
+        FIELD(0xB8, float, widest);                                          // how far aside a target may be: share of the distance
+        FIELD(0xBC, float, farthest);
+        FIELD(0xC0, float, narrow);
+        FIELD(0xC4, float, best);                                            // distance it likes best
+        FIELD(0xC8, u8, friendInFire);
+    };
+    Unit* self() const { return owner ? at<Ref<Unit>>(owner.get(), 0x28).get() : nullptr; }
+    void aim(Unit* next) {
+        if (target.get() == next) return;
+        if (target) unwatch(target.get(), &targetWatch);
+        setRef(target, next);
+        if (next) watch(next, &targetWatch);
+    }
+};
+AT(Neighbours, near.units, 0x30); AT(Neighbours, enemies.units, 0x50); AT(Neighbours, friends.units, 0x70);
+
+Vec3 seenFrom(const Unit* self, const Unit* other) { const Vec3 place = placeOf(other); return worldInverse(self).pose().toWorld(place); }
+
+bool friendInLineOfFire(Neighbours* n) {                                     // looked up from time to time, remembered in between
+    if (n->sinceFriendCheck <= n->friendCheckEvery) return n->friendInFire;
+    n->friendInFire = 0;
+    n->sinceFriendCheck -= n->friendCheckEvery;
+    const Unit* self = n->self();
+    for (const auto& one : n->friends.units) {
+        if (!one || !isKind(one.get(), kWarPlane) || one->removed) continue;
+        if (!self) break;
+        const Vec3 local = seenFrom(self, one.get());
+        if (local.z > 1.0f && local.x * local.x + local.y * local.y < n->fireRadiusSquare) { n->friendInFire = 1; break; }
+    }
+    return n->friendInFire;
+}
+float score(const Neighbours* n, const Unit* u) {                            // 1 = straight ahead at the best distance
+    constexpr float kNever = -999.0f;
+    if (!u || !u->isActive()) return kNever;
+    const Unit* self = n->self();
+    if (!self) return 0.0f;
+    const Vec3 local = seenFrom(self, u);
+    if (!(local.z > 1.0f) || !(local.z < n->farthest)) return 0.0f;
+    const float aside = local.x / local.z, above = local.y / local.z, off = aside * aside + above * above, most = n->widest * n->widest;
+    if (!(off < most)) return 0.0f;
+    const float full = std::min(n->widest * 0.5f, n->narrow * 0.75f);
+    const float byDistance = local.z > n->best ? interpolateClamped(n->farthest, 0.4f, n->best, 1.0f, local.z) : interpolateClamped(1.0f, 0.0f, n->best, 1.0f, local.z);
+    const float value = interpolateClamped(most, 0.0f, full * full, 1.0f, off) * byDistance;
+    const Vec3 way = placeOf(u) - placeOf(self);
+    if (!(way.y > 0.0f)) return value;
+    const float steep = way.y / std::max(flatLength(way), 1.0f);             // it is hard to climb after somebody
+    return interpolateClamped(0.3f, 1.0f, 2.0f, 0.2f, steep) * value;
+}
+Unit* findTarget(Neighbours* n, float widest, float narrow, float farthest, float best, float least, const Squadron* onlyOf, float chance) {
+    if (n->sinceSearch <= n->searchEvery) return n->target.get();
+    n->sinceSearch -= n->searchEvery;
+    n->aim(nullptr);
+    n->widest = widest; n->farthest = farthest; n->narrow = narrow; n->best = best;
+    Unit* found = nullptr;
+    for (const auto& one : n->enemies.units) {
+        if (!one->isActive() || (onlyOf && static_cast<const Plane*>(one.get())->squadron.get() != onlyOf)) continue;
+        float value = callFloat(calls::kScoreTarget, n, {one.get()});
+        if (value > 0.0f && chance > 0.0f) value += callFloat(calls::kRandom, 1, {0.0f, chance});
+        if (value > least) { least = value; found = one.get(); }
+    }
+    n->aim(found);
+    return n->target.get();
+}
+bool isWayBlocked(const Neighbours* n, const Unit* except, const Vec3* from) {                        // does another plane fly between the place and this plane? Seen from above
+    const Unit* self = n->self();
+    if (!self) return false;
+    const Vec3 way = placeOf(self) - *from;
+    const float length = flatLength(way);
+    for (const auto& one : n->near.units) {
+        if (!one || one.get() == except || !isKind(one.get(), kFlyingUnit)) continue;
+        const Vec3 to = placeOf(one.get()) - *from;
+        if (!(to.x * way.x + to.z * way.z > 0.0f)) continue;
+        const float aside = (to.x * way.z - to.z * way.x) / length, size = at<float>(static_cast<const Plane*>(one.get())->cls.get(), 0xA0);
+        if (aside * aside < size * size * 0.22f) return true;
+    }
+    return false;
+}
+void refresh(Neighbours* n) {                                                // some seconds of flight are kept in reserve, so that it need not be done in each step
+    const Unit* self = n->self();
+    if (!self) { n->friends.clear(); n->enemies.clear(); n->near.clear(); return; }
+    constexpr float kFast = 180.0f;                                          // metres per second
+    const float nearRange = (n->refreshEvery + 3.0f) * kFast, friendRange = std::max(nearRange, 500.0f), enemyRange = std::max(nearRange, 1200.0f);
+    const Vec3 here = placeOf(self);
+    const auto square = [here](const Unit* u) { const Vec3 way = placeOf(u) - here; return dot(way, way); };
+    const auto dropFar = [&](WatchedUnits& list, float range) {
+        for (s32 i = 0; i < list.units.count;) if (range * range <= square(list.units[i].get())) list.removeAt(i); else ++i;
+    };
+    dropFar(n->friends, friendRange);
+    dropFar(n->enemies, enemyRange);
+    dropFar(n->near, nearRange);
+    for (Unit* u : at<ai::UnitChain>(at<Ref<u8>>(theGame(), 0x19CC).get(), 0x54)) {
+        if (!u || u == self || (!isKind(u, kFlyingUnit) && !isKind(u, kWarPlane)) || n->near.holds(u) || n->enemies.holds(u) || n->friends.holds(u)) continue;
+        const float distance = square(u);
+        if (!(distance < enemyRange * enemyRange)) continue;
+        if (isKind(u, kWarPlane)) {
+            if (u->side != self->side) call(calls::kWatchNeighbour, &n->enemies, {u});
+            else if (distance < friendRange * friendRange) call(calls::kWatchNeighbour, &n->friends, {u});
+        }
+        if (distance < nearRange * nearRange) call(calls::kWatchNeighbour, &n->near, {u});
+    }
+}
+void step(Neighbours* n, float seconds) {
+    n->sinceRefresh += seconds;
+    n->sinceSearch += seconds;
+    n->sinceFriendCheck += seconds;
+    if (n->sinceRefresh < n->refreshEvery) return;
+    call(calls::kRefreshNeighbours, n);
+    n->sinceRefresh -= n->refreshEvery;
+}
+void forgetTarget(Neighbours* n) { n->aim(nullptr); }
+
+x32::Rep rows[] = {
+    {0x7DEDB0, "planes_neighbours", "friendInLineOfFire", GAME_MEMBER(friendInLineOfFire)}, {0x7DEEC0, "planes_neighbours", "score", GAME_MEMBER(score)}, {0x7DF360, "planes_neighbours", "isWayBlocked", GAME_MEMBER(isWayBlocked)},
+    {0x7E11D0, "planes_neighbours", "refresh", GAME_MEMBER(refresh)}, {0x7E2010, "planes_neighbours", "step", GAME_MEMBER(step)}, {0x7E2070, "planes_neighbours", "forgetTarget", GAME_MEMBER(forgetTarget)},
+    {0x7E2090, "planes_neighbours", "findTarget", GAME_MEMBER(findTarget)},
+};
+const bool installed = game::install(rows);
+}  // namespace
+}  // namespace game::planes

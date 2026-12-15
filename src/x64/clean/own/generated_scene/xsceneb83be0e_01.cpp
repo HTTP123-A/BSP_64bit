@@ -1,0 +1,371 @@
+// xsceneb83be0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xsceneb83be0e_calls.h"
+
+namespace game::xsceneb83be0e {
+namespace {
+// B83BE0
+void SceneRegistry_ClearAndReset(SceneRegistry* self) {
+    auto* child_4 = self->field_4.field_4.get();
+    auto* child_0 = child_4->field_0.get();
+    auto* object = &self->field_4;
+    child_4->field_0.address = addressOf(child_4);
+    auto* child_42 = object->field_4.get();
+    child_42->field_4.address = addressOf(child_42);
+    object->field_8 = 0;
+    if (child_0 != object->field_4.get()) {
+        for (;;) {
+            auto* child_02 = child_0->field_0.get();
+            exe::free(child_0);
+            if (child_02 == object->field_4.get()) break;
+            child_0 = child_02;
+        }
+    }
+    Object_3 local{};
+    local.field_4.address = object->field_4.address;
+    local.field_0.address = addressOf(object);
+    exe::SceneRegistry_AssignBucketBoundaries(advance(self, 16), 9, &local);
+    self->field_20 = 1;
+    self->field_24 = 1;
+}
+
+// B83C50
+// to polish: 2 places without a name
+SceneResource* SceneResource_Construct(SceneResource* self, String* string) {
+    self->onZero = kTable_LogicalTextureBase;
+    Object_7 local{};
+    at<s32>(&local.field_2, 2) = addressOf(self);
+    self->field_4 = 1;
+    auto* string2 = &self->field_8;
+    self->onZero = kTable_SceneResource;
+    string2->length = 0;
+    string2->characters.address = 0;
+    string2->assign(*string);
+    self->field_10 = 0;
+    exe::SceneRegistry_Construct(&self->field_14, advance(&local.field_2, 1), &local.field_2);
+    auto* allocate2 = as<AmbientLight>(allocate(152u));
+    Object_9* construct{};
+    if (!allocate2) {
+        construct = nullptr;
+    }
+    else {
+        construct = exe::AmbientLight_Construct(allocate2);
+    }
+    exe::SceneResource_SetAmbientLight(self, construct);
+    letGo(construct);
+    return self;
+}
+
+// B83E50
+s32 SceneRegistry_EraseKey(SceneRegistry* self, s32 arg1) {
+    s32 local2{};
+    local2 = arg1;
+    Object_10 local{};
+    exe::SceneRegistry_EqualRange(self, &local, local2);
+    const s32 value_C = local.field_C;
+    const s32 value_8 = local.field_8;
+    const s32 value_4 = local.field_4;
+    local2 = 0;
+    exe::SceneRegistry_CountIteratorRange(local.field_0, value_4, value_8, value_C, &local2);
+    exe::SceneRegistry_EraseRange(self, &local, local.field_0, value_4, value_8, value_C);
+    return local2;
+}
+
+// B869C0
+void InitializeSceneResource(InitializeSceneResource_2* self) {
+    if (g_109020C != 0) return;
+    g_109020C = 1;
+    self->field_8 = kText_cSceneResource;
+    exe::TypeInfo_InitializeRoot(0x109DB84u);
+    self->typeId_4.address = g_109DB84.address;
+    auto* counterSingleton = exe::TypeId_GetCounterSingleton(0);
+    const s32 value_4 = counterSingleton->field_4;
+    counterSingleton->field_4 = value_4 + 1;
+    self->field_0 = value_4;
+}
+
+// B86A00
+void FallbackResourceType_InitializeDescriptor(FallbackResourceType* self) {
+    if (g_109020D != 0) return;
+    g_109020D = 1;
+    self->field_C = kText_cNullSceneResource;
+    if (g_109020C == 0) {
+        g_109020C = 1;
+        g_1090218 = kText_cSceneResource;
+        exe::TypeInfo_InitializeRoot(0x109DB84u);
+        g_1090214.address = g_109DB84.address;
+        auto* counterSingleton = exe::TypeId_GetCounterSingleton(0);
+        const s32 value_4 = counterSingleton->field_4;
+        counterSingleton->field_4 = value_4 + 1;
+        g_1090210 = value_4;
+    }
+    self->field_4 = g_1090210;
+    auto* typeId = g_1090214.get();
+    self->typeId_8.address = addressOf(typeId);
+    auto* counterSingleton2 = exe::TypeId_GetCounterSingleton(typeId);
+    const s32 value_42 = counterSingleton2->field_4;
+    counterSingleton2->field_4 = value_42 + 1;
+    self->field_0 = value_42;
+}
+
+// B86AE0
+ResourceInterface* ResourceInterface_ScalarDelete(ResourceInterface* self, u32 arg1) {
+    self->field_0 = kTable_ResourceInterface;
+    if (arg1 & 1) exe::free(self);
+    return self;
+}
+
+// B886B0
+void function_B886B0() {
+    CharacterString characterString{};
+    characterString.field_18 = 15;
+    characterString.field_14 = 0;
+    characterString.field_4 = 0;
+    exe::CharacterString_AssignCounted(&characterString, kText_vector_T_too_long, 18);
+    struct { Logic_error_std part; u8 rest[36]; } logic_error_std_{};
+    Logic_error_std& logic_error_std = logic_error_std_.part;
+    exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
+    logic_error_std.field_0 = kTable_length_error_std;
+    exe::throwException(&logic_error_std, 0xd83f98);
+    return;
+}
+
+// B88DE0
+// to polish: block left with break, long
+Object_20* function_B88DE0(Out_of_range_std* self, Object_20* object, s32 arg2, ResourceInstanceTypeTree* resourceInstanceTypeTree) {
+    Object_21& local = argumentObject<Object_21>(2);
+    auto* resourceInstanceTypeTree_4 = local.resourceInstanceTypeTree_4.get();
+    CharacterString characterString{};
+    struct { Logic_error_std part; u8 rest[36]; } logic_error_std_{};
+    Logic_error_std& logic_error_std = logic_error_std_.part;
+    if (resourceInstanceTypeTree_4->field_21 != 0) {
+        characterString.field_18 = 15;
+        characterString.field_14 = 0;
+        characterString.field_4 = 0;
+        exe::CharacterString_AssignCounted(&characterString, kText_invalid_map_set_T_iterator, 27);
+        resourceInstanceTypeTree_4 = exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
+        logic_error_std.field_0 = kTable_out_of_range_std;
+        exe::throwException(&logic_error_std, 0xd863a8);
+    }
+    ResourceInstanceTypeTree* resourceInstanceTypeTree_8{};
+    ResourceInstanceTypeTree* resourceInstanceTypeTree_43{};
+    do {
+        exe::STL_ResourceInstanceTypeTree_IteratorIncrement(&local);
+        auto* resourceInstanceTypeTree_0 = resourceInstanceTypeTree_4->resourceInstanceTypeTree_0.get();
+        if (resourceInstanceTypeTree_0->field_21 == 0) {
+            if (resourceInstanceTypeTree_4->resourceInstanceTypeTree_8->field_21 == 0) {
+                auto* resourceInstanceTypeTree_42 = local.resourceInstanceTypeTree_4.get();
+                resourceInstanceTypeTree_8 = resourceInstanceTypeTree_42->resourceInstanceTypeTree_8.get();
+                if (resourceInstanceTypeTree_42 != resourceInstanceTypeTree_4) {
+                    resourceInstanceTypeTree_0->resourceInstanceTypeTree_4.address = addressOf(resourceInstanceTypeTree_42);
+                    resourceInstanceTypeTree_42->resourceInstanceTypeTree_0.address = resourceInstanceTypeTree_4->resourceInstanceTypeTree_0.address;
+                    if (resourceInstanceTypeTree_42 == resourceInstanceTypeTree_4->resourceInstanceTypeTree_8.get()) {
+                        resourceInstanceTypeTree_43 = resourceInstanceTypeTree_42;
+                    }
+                    else {
+                        resourceInstanceTypeTree_43 = resourceInstanceTypeTree_42->resourceInstanceTypeTree_4.get();
+                        if (resourceInstanceTypeTree_8->field_21 == 0) {
+                            resourceInstanceTypeTree_8->resourceInstanceTypeTree_4.address = addressOf(resourceInstanceTypeTree_43);
+                        }
+                        resourceInstanceTypeTree_43->resourceInstanceTypeTree_0.address = addressOf(resourceInstanceTypeTree_8);
+                        resourceInstanceTypeTree_42->resourceInstanceTypeTree_8.address = resourceInstanceTypeTree_4->resourceInstanceTypeTree_8.address;
+                        resourceInstanceTypeTree_4->resourceInstanceTypeTree_8->resourceInstanceTypeTree_4.address = addressOf(resourceInstanceTypeTree_42);
+                    }
+                    auto* child_4 = self->field_4.get();
+                    if (child_4->resourceInstanceTypeTree_4.get() == resourceInstanceTypeTree_4) {
+                        child_4->resourceInstanceTypeTree_4.address = addressOf(resourceInstanceTypeTree_42);
+                    }
+                    else {
+                        auto* resourceInstanceTypeTree_44 = resourceInstanceTypeTree_4->resourceInstanceTypeTree_4.get();
+                        if (resourceInstanceTypeTree_44->resourceInstanceTypeTree_0.get() == resourceInstanceTypeTree_4) {
+                            resourceInstanceTypeTree_44->resourceInstanceTypeTree_0.address = addressOf(resourceInstanceTypeTree_42);
+                        }
+                        else {
+                            resourceInstanceTypeTree_44->resourceInstanceTypeTree_8.address = addressOf(resourceInstanceTypeTree_42);
+                        }
+                    }
+                    resourceInstanceTypeTree_42->resourceInstanceTypeTree_4.address = resourceInstanceTypeTree_4->resourceInstanceTypeTree_4.address;
+                    const s32 value_20 = resourceInstanceTypeTree_42->field_20;
+                    resourceInstanceTypeTree_42->field_20 = resourceInstanceTypeTree_4->field_20;
+                    resourceInstanceTypeTree_4->field_20 = u8(value_20);
+                    break;
+                }
+            }
+            else {
+                resourceInstanceTypeTree_8 = resourceInstanceTypeTree_0;
+            }
+        }
+        else {
+            resourceInstanceTypeTree_8 = resourceInstanceTypeTree_4->resourceInstanceTypeTree_8.get();
+        }
+        resourceInstanceTypeTree_43 = resourceInstanceTypeTree_4->resourceInstanceTypeTree_4.get();
+        if (resourceInstanceTypeTree_8->field_21 == 0) {
+            resourceInstanceTypeTree_8->resourceInstanceTypeTree_4.address = addressOf(resourceInstanceTypeTree_43);
+        }
+        auto* child_42 = self->field_4.get();
+        if (child_42->resourceInstanceTypeTree_4.get() == resourceInstanceTypeTree_4) {
+            child_42->resourceInstanceTypeTree_4.address = addressOf(resourceInstanceTypeTree_8);
+        }
+        else if (resourceInstanceTypeTree_43->resourceInstanceTypeTree_0.get() == resourceInstanceTypeTree_4) {
+            resourceInstanceTypeTree_43->resourceInstanceTypeTree_0.address = addressOf(resourceInstanceTypeTree_8);
+        }
+        else {
+            resourceInstanceTypeTree_43->resourceInstanceTypeTree_8.address = addressOf(resourceInstanceTypeTree_8);
+        }
+        auto* child_43 = self->field_4.get();
+        if (child_43->resourceInstanceTypeTree_0.get() == resourceInstanceTypeTree_4) {
+            ResourceInstanceTypeTree* result{};
+            if (resourceInstanceTypeTree_8->field_21 == 0) {
+                result = exe::function_B86E10(resourceInstanceTypeTree_8);
+            }
+            else {
+                result = resourceInstanceTypeTree_43;
+            }
+            child_43->resourceInstanceTypeTree_0.address = addressOf(result);
+        }
+        auto* child_44 = self->field_4.get();
+        if (child_44->resourceInstanceTypeTree_8.get() == resourceInstanceTypeTree_4) {
+            if (resourceInstanceTypeTree_8->field_21 == 0) {
+                child_44->resourceInstanceTypeTree_8.address = addressOf(exe::ResourceInstanceTypeTree_Maximum(resourceInstanceTypeTree_8));
+            }
+            else {
+                child_44->resourceInstanceTypeTree_8.address = addressOf(resourceInstanceTypeTree_43);
+            }
+        }
+    } while (false);
+    if (resourceInstanceTypeTree_4->field_20 == 1) {
+        if (resourceInstanceTypeTree_8 == self->field_4->resourceInstanceTypeTree_4.get()) {
+            resourceInstanceTypeTree_8->field_20 = 1;
+        }
+        else {
+            bool leave = false;
+            ResourceInstanceTypeTree* resourceInstanceTypeTree_02{};
+            while (resourceInstanceTypeTree_8->field_20 == 1) {
+                do {
+                    resourceInstanceTypeTree_02 = resourceInstanceTypeTree_43->resourceInstanceTypeTree_0.get();
+                    if (resourceInstanceTypeTree_8 == resourceInstanceTypeTree_02) {
+                        resourceInstanceTypeTree_02 = resourceInstanceTypeTree_43->resourceInstanceTypeTree_8.get();
+                        if (resourceInstanceTypeTree_02->field_20 == 0) {
+                            resourceInstanceTypeTree_02->field_20 = 1;
+                            resourceInstanceTypeTree_43->field_20 = 0;
+                            exe::STL_ResourceInstanceTypeTree_RotateLeft(self, resourceInstanceTypeTree_43);
+                            resourceInstanceTypeTree_02 = resourceInstanceTypeTree_43->resourceInstanceTypeTree_8.get();
+                        }
+                        if (resourceInstanceTypeTree_02->field_21 != 0) break;
+                        if (resourceInstanceTypeTree_02->resourceInstanceTypeTree_0->field_20 != 1 || resourceInstanceTypeTree_02->resourceInstanceTypeTree_8->field_20 != 1) {
+                            if (resourceInstanceTypeTree_02->resourceInstanceTypeTree_8->field_20 == 1) {
+                                resourceInstanceTypeTree_02->resourceInstanceTypeTree_0->field_20 = 1;
+                                resourceInstanceTypeTree_02->field_20 = 0;
+                                exe::ResourceInstanceTypeTree_RotateLeft(self, resourceInstanceTypeTree_02);
+                                resourceInstanceTypeTree_02 = resourceInstanceTypeTree_43->resourceInstanceTypeTree_8.get();
+                            }
+                            resourceInstanceTypeTree_02->field_20 = resourceInstanceTypeTree_43->field_20;
+                            resourceInstanceTypeTree_43->field_20 = 1;
+                            resourceInstanceTypeTree_02->resourceInstanceTypeTree_8->field_20 = 1;
+                            exe::STL_ResourceInstanceTypeTree_RotateLeft(self, resourceInstanceTypeTree_43);
+                            resourceInstanceTypeTree_8->field_20 = 1;
+                            leave = true;
+                            break;
+                        }
+                    }
+                    else {
+                        if (resourceInstanceTypeTree_02->field_20 == 0) {
+                            resourceInstanceTypeTree_02->field_20 = 1;
+                            resourceInstanceTypeTree_43->field_20 = 0;
+                            exe::ResourceInstanceTypeTree_RotateLeft(self, resourceInstanceTypeTree_43);
+                            resourceInstanceTypeTree_02 = resourceInstanceTypeTree_43->resourceInstanceTypeTree_0.get();
+                        }
+                        if (resourceInstanceTypeTree_02->field_21 != 0) break;
+                        if (resourceInstanceTypeTree_02->resourceInstanceTypeTree_8->field_20 != 1 || resourceInstanceTypeTree_02->resourceInstanceTypeTree_0->field_20 != 1) {
+                            if (resourceInstanceTypeTree_02->resourceInstanceTypeTree_0->field_20 == 1) {
+                                resourceInstanceTypeTree_02->resourceInstanceTypeTree_8->field_20 = 1;
+                                resourceInstanceTypeTree_02->field_20 = 0;
+                                exe::STL_ResourceInstanceTypeTree_RotateLeft(self, resourceInstanceTypeTree_02);
+                                resourceInstanceTypeTree_02 = resourceInstanceTypeTree_43->resourceInstanceTypeTree_0.get();
+                            }
+                            resourceInstanceTypeTree_02->field_20 = resourceInstanceTypeTree_43->field_20;
+                            resourceInstanceTypeTree_43->field_20 = 1;
+                            resourceInstanceTypeTree_02->resourceInstanceTypeTree_0->field_20 = 1;
+                            exe::ResourceInstanceTypeTree_RotateLeft(self, resourceInstanceTypeTree_43);
+                            resourceInstanceTypeTree_8->field_20 = 1;
+                            leave = true;
+                            break;
+                        }
+                    }
+                    resourceInstanceTypeTree_02->field_20 = 0;
+                } while (false);
+                if (leave) break;
+                auto* resourceInstanceTypeTree_45 = resourceInstanceTypeTree_43->resourceInstanceTypeTree_4.get();
+                if (resourceInstanceTypeTree_43 == self->field_4->resourceInstanceTypeTree_4.get()) {
+                    resourceInstanceTypeTree_8 = resourceInstanceTypeTree_43;
+                    resourceInstanceTypeTree_8->field_20 = 1;
+                    leave = true;
+                    break;
+                }
+                resourceInstanceTypeTree_8 = resourceInstanceTypeTree_43;
+                resourceInstanceTypeTree_43 = resourceInstanceTypeTree_45;
+            }
+            if (!leave) resourceInstanceTypeTree_8->field_20 = 1;
+        }
+    }
+    const s32 value_14 = resourceInstanceTypeTree_4->field_14;
+    if (value_14 != 0) exe::free(value_14);
+    resourceInstanceTypeTree_4->field_14 = 0;
+    resourceInstanceTypeTree_4->field_18 = 0;
+    resourceInstanceTypeTree_4->field_1C = 0;
+    exe::free(resourceInstanceTypeTree_4);
+    const s32 value_8 = self->field_8;
+    if (value_8 != 0) self->field_8 = value_8 - 1;
+    auto* resourceInstanceTypeTree_46 = local.resourceInstanceTypeTree_4.get();
+    object->field_0 = local.field_0;
+    object->resourceInstanceTypeTree_4.address = addressOf(resourceInstanceTypeTree_46);
+    return object;
+}
+
+// B8A1B0
+float SkinItem_GetScalar(SkinItem* self) {
+    return self->field_28;
+}
+
+// B8F8C0
+Group* Group_DeletingDestructor(Group* self, s32 extra, u32 arg1) {
+    exe::Group_Destroy(self, extra);
+    if (arg1 & 1) exe::GroupPool_ReturnRawSlot(0x10902F4u, self);
+    return self;
+}
+
+// B915A0
+BoneModel* BoneModel_ScalarDelete(BoneModel* self, s32 extra, u32 arg1) {
+    exe::BoneModel_Destruct(self, extra);
+    if (arg1 & 1) exe::Mit_PoolAllocator_400_32_Free(0x1090390u, self);
+    return self;
+}
+
+// B916C0
+SkinModel* SkinModel_ScalarDelete(SkinModel* self, u32 arg1) {
+    exe::SkinModel_Destruct(self);
+    if (arg1 & 1) exe::Mit_PoolAllocator_404_32_Free(0x1090358u, self);
+    return self;
+}
+
+// ---- functions whose arguments come in registers
+void enter_B8F8C0(Cpu& c) { enterPrivate(c, 1, [&] { return Group_DeletingDestructor(incoming<Group*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<u32>(c, 0)); }); }
+void enter_B915A0(Cpu& c) { enterPrivate(c, 1, [&] { return BoneModel_ScalarDelete(incoming<BoneModel*>(c.ecx), incoming<s32>(c.ebx), incomingArgument<u32>(c, 0)); }); }
+
+x32::Rep rows[] = {
+    {0xB83BE0, "auto_scene", "SceneRegistry_ClearAndReset", GAME_MEMBER(SceneRegistry_ClearAndReset)},
+    {0xB83C50, "auto_scene", "SceneResource_Construct", GAME_MEMBER(SceneResource_Construct)},
+    {0xB83E50, "auto_scene", "SceneRegistry_EraseKey", GAME_MEMBER(SceneRegistry_EraseKey)},
+    {0xB869C0, "auto_scene", "InitializeSceneResource", GAME_MEMBER(InitializeSceneResource)},
+    {0xB86A00, "auto_scene", "FallbackResourceType_InitializeDescriptor", GAME_MEMBER(FallbackResourceType_InitializeDescriptor)},
+    {0xB86AE0, "auto_scene", "ResourceInterface_ScalarDelete", GAME_MEMBER(ResourceInterface_ScalarDelete)},
+    {0xB886B0, "auto_scene", "function_B886B0", GAME_STDCALL(function_B886B0)},
+    {0xB88DE0, "auto_scene", "function_B88DE0", GAME_MEMBER(function_B88DE0)},
+    {0xB8A1B0, "auto_scene", "SkinItem_GetScalar", GAME_MEMBER(SkinItem_GetScalar)},
+    {0xB8F8C0, "auto_scene", "Group_DeletingDestructor", enter_B8F8C0},
+    {0xB915A0, "auto_scene", "BoneModel_ScalarDelete", enter_B915A0},
+    {0xB916C0, "auto_scene", "SkinModel_ScalarDelete", GAME_MEMBER(SkinModel_ScalarDelete)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

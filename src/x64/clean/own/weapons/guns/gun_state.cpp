@@ -1,0 +1,125 @@
+// gun_state.cpp - the state of one gun: its barrels, its kind, the order for its next shot, what happens when it fails or comes back.
+#include "guns_types.h"
+
+namespace weapons::guns {
+namespace {
+// ---- barrels
+s32 readiestBarrel(const Gun* gun) {
+    s32 best = 0;
+    for (s32 i = 1; i < gun->barrelCount; ++i) if (gun->reloadLeft.get()[i] < gun->reloadLeft.get()[best]) best = i;
+    return best;
+}
+s32 barrelsReadyWithin(const Gun* gun, float seconds) {
+    s32 ready = 0;
+    for (s32 i = 0; i < gun->barrelCount; ++i) ready += gun->reloadLeft.get()[i] <= seconds;
+    return ready;
+}
+s32 nextReadyBarrel(const Gun* gun, s32 from) {                           // from itself when none is ready
+    if (from < 0) return from;                                            // the game read in front of the barrels
+    for (s32 i = 0; i < gun->barrelCount; ++i) {
+        const s32 barrel = (from + i) % gun->barrelCount;
+        if (gun->reloadLeft.get()[barrel] <= 0.0f) return barrel;
+    }
+    return from;
+}
+float shortestReload(const Gun* gun) {
+    float shortest = 3600.0f;
+    for (s32 i = 0; i < gun->barrelCount; ++i) shortest = std::min(shortest, gun->reloadLeft.get()[i]);
+    return shortest;
+}
+bool hasAmmunitionLoaded(const Gun* gun) {
+    for (s32 i = 0; i < gun->barrelCount; ++i) if (gun->reloadLeft.get()[i] < kNever) return true;
+    return false;
+}
+s32 muzzlesGiven(const GunClass* cls) { return cls->muzzles.size(); }
+s32 muzzleCount(const GunClass* cls) { return std::max(cls->muzzles.size(), 1); }                                                 // none given: one in the middle
+
+// ---- kinds
+s32 isArtillery(const Gun* gun) {
+    const s32 c = gun->cls->category;
+    return c == kLightArtillery || c == kMediumArtillery || c == kHeavyArtillery || c == kDualPurpose;
+}
+s32 isAntiAir(const Gun* gun) {
+    const s32 c = gun->cls->category;
+    return c == kMachineGun || c == kFlak || c == kDualPurpose;
+}
+// two switches of the class go to the model of the gun and all its parts
+void applyNodeFlags(Gun* gun) {
+    Node* root = gun->yawNode.get();
+    if (!root) return;
+    const auto apply = [root](u32 flag, bool on) {
+        root->flags = on ? root->flags | flag : root->flags & ~flag;
+        for (Node* part = root->firstChild.get(); part; part = part->next.get()) call(on ? calls::kSetNodeFlags : calls::kClearNodeFlags, part, {flag});
+    };
+    apply(4, gun->cls->nodeFlag4 != 0);
+    apply(2, gun->cls->nodeFlag2 != 0);
+}
+
+// ---- changes
+void setShotOrder(Gun* gun, void* order) {                                // the gun owns it
+    if (!order) return;
+    if (gun->shotOrder) callVirtual(gun->shotOrder.get(), 0, {1});
+    setRef(gun->shotOrder, order);
+}
+void releaseTrigger(Gun* gun) {                                           // the player leaves the gun
+    callVirtual(gun, 0x154 / 4, {0, 8});
+    callVirtual(gun, 0x1E8 / 4, {0});
+    call(calls::kForgetTarget, gun);
+}
+void stopFiringEffects(Gun* gun) {
+    if (Effect* effect = gun->steadyFire.get()) {
+        call(calls::kStopEffect, effect);
+        effect->isEnding = 1;
+        gun->steadyFire.set(nullptr);
+    }
+    if (gun->hasLoopedEffect) {
+        call(calls::kStopLoopedEffect, gun->ammunition.get(), {gun});
+        gun->hasLoopedEffect = 0;
+    }
+}
+struct Failure { u8 unknown00[0x10]; };
+void takeFailure(Gun* gun, const void* message) {
+    constexpr s32 kDestroyed = 0x68;
+    if (callVirtual<bool>(message, 3, {kDestroyed})) {
+        gun->isDestroyed = 1;
+        s32 worst = 0;                                                    // the last of the list = nothing works any more
+        if (gun->failures) worst = std::max(reinterpret_cast<const Vector<Failure>*>(gun->failures.get() + 0x168)->size() - 1, 0);
+        callVirtual(gun, 0x1B4 / 4, {worst});
+    }
+    if (gun->isOperational()) return;
+    stopFiringEffects(gun);
+    rebuildGunLists(gun->unit.get());
+}
+void startWorking(Gun* gun) {
+    call(calls::kDeviceIsActive, gun);
+    Unit* unit = gun->unit.get();
+    if (!unit) return;
+    if (unit->isDead || unit->isDying) call(calls::kRemoveGun, unit, {gun});
+    else rebuildGunLists(unit);
+}
+// planes ask their list of neighbours for a target
+void* findTarget(const Unit* unit, float a, float b, float c, float d, float e, u32 f, float g) {
+    return unit->neighbours ? call<void*>(calls::kFindAmongNeighbours, unit->neighbours.get(), {a, b, c, d, e, f, g}) : nullptr;
+}
+
+x32::Rep rows[] = {
+    {0x5459B0, "weapon_gun_state", "isArtillery", GAME_MEMBER(isArtillery)},
+    {0x6FDD70, "weapon_gun_state", "muzzlesGiven", GAME_MEMBER(muzzlesGiven)},
+    {0x727C30, "weapon_gun_state", "readiestBarrel", GAME_MEMBER(readiestBarrel)},
+    {0x727D70, "weapon_gun_state", "barrelsReadyWithin", GAME_MEMBER(barrelsReadyWithin)},
+    {0x728A90, "weapon_gun_state", "isAntiAir", GAME_MEMBER(isAntiAir)},
+    {0x729700, "weapon_gun_state", "applyNodeFlags", GAME_MEMBER(applyNodeFlags)},
+    {0x7298D0, "weapon_gun_state", "nextReadyBarrel", GAME_MEMBER(nextReadyBarrel)},
+    {0x729920, "weapon_gun_state", "shortestReload", GAME_MEMBER(shortestReload)},
+    {0x729A40, "weapon_gun_state", "hasAmmunitionLoaded", GAME_MEMBER(hasAmmunitionLoaded)},
+    {0x729F70, "weapon_gun_state", "releaseTrigger", GAME_MEMBER(releaseTrigger)},
+    {0x729FA0, "weapon_gun_state", "startWorking", GAME_MEMBER(startWorking)},
+    {0x72AB80, "weapon_gun_state", "muzzleCount", GAME_MEMBER(muzzleCount)},
+    {0x72AC20, "weapon_gun_state", "setShotOrder", GAME_MEMBER(setShotOrder)},
+    {0x72B4C0, "weapon_gun_state", "stopFiringEffects", GAME_MEMBER(stopFiringEffects)},
+    {0x72B5A0, "weapon_gun_state", "takeFailure", GAME_MEMBER(takeFailure)},
+    {0x7B96F0, "weapon_gun_state", "findTarget", GAME_MEMBER(findTarget)},
+};
+const bool installed = game::install(rows);
+}  // namespace
+}  // namespace weapons::guns

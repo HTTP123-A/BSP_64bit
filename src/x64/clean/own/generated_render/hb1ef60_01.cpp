@@ -1,0 +1,29 @@
+// by hand: fix_scene, 15.12.2026; the judge: proven
+#include "hb1ef60_calls.h"
+
+namespace game::hb1ef60 {
+namespace {
+// B1EF60
+// texts that stand at a place of the world, for a screen of 1024 x 768; every text lives one picture
+void RenderCommandQueue_DrawWorldLabels(RenderCommandQueue* self, Camera* camera) {
+    for (s32 i = 0; camera && i < self->labels.count; ++i) {
+        const WorldLabel& label = self->labels.items[i];
+        Vec4 place{label.place.x, label.place.y, label.place.z, 1.0f};
+        Vec4 seen{};
+        exe::Vector4f_Transform(&place, &seen, exe::Camera_GetViewProjectionMatrix(camera));
+        const bool visible = seen.x >= -seen.w && seen.w >= seen.x && seen.y >= -seen.w && seen.w >= seen.y && seen.z >= 0.0f && seen.w >= seen.z;
+        if (!visible) continue;
+        const float x = float(seen.x / seen.w) * 0.5f + 0.5f;
+        const float y = 0.5f - float(seen.y / seen.w) * 0.5f;
+        const u32 text = label.text.characters ? label.text.characters.address : 0xF8D448u;
+        exe::DiagnosticSink_Print(exe::DiagnosticSink_GetOrCreate(), float(u32(x * 1024.0f)), float(u32(y * 768.0f)), 0xCE3A30 /* "%s" */, text);
+    }
+    exe::RenderQueueRows_Resize(&self->labels, 0);
+}
+
+x32::Rep rows[] = {
+    {0xB1EF60, "auto_render", "RenderCommandQueue_DrawWorldLabels", GAME_MEMBER(RenderCommandQueue_DrawWorldLabels)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

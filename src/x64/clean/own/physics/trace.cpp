@@ -1,0 +1,110 @@
+// trace.cpp - where a shot or a line of sight meets a thing of the battle. A node holds the box of a thing and its parts; a part knows how to look itself up.
+#include "node.h"
+#include "../shared/geometry.h"
+
+namespace game::physics {
+namespace {
+constexpr u32 kTraceParts = 0x98AC20;                                     // bool (Node, start, end, hit, flags, 0)
+constexpr int kMeetsSphere = 1, kMeetsWay = 0x3C / 4;                     // functions in the tables of a part and of a drawn thing
+constexpr s32 kThing = 10;
+constexpr u32 kNodeInLand = 0x1E4, kMeetAll = 0x723840;                   // the second: of the solids of a unit part
+constexpr u32 kNodeTable = 0xCE89E8;
+
+struct Hit {
+    Ref<void> thing;
+    u32 unused;
+    Vec3 place;
+    u8 unused2[0x30 - 0x14];
+    s32 kind, part;
+};
+static_assert(offsetof(Hit, part) == 0x34);
+struct Shot { Vec3 start, direction; float length; };
+struct Part { Ref<u32> table; Box box; };
+
+// Derived objects contain their part somewhere inside
+template <u32 OFFSET, class T = void> T* field(void* object) { return reinterpret_cast<Ref<T>*>(static_cast<u8*>(object) + OFFSET)->get(); }
+template <u32 OFFSET> const Matrix& matrix(void* object) { return *reinterpret_cast<const Matrix*>(static_cast<u8*>(object) + OFFSET); }
+
+bool tell(Hit& hit, void* thing, Vec3 place) {
+    setRef(hit.thing, thing);
+    hit.place = place;
+    hit.kind = kThing;
+    hit.part = -1;
+    return true;
+}
+
+bool meetsSphere(const Node* node, const Vec3* middle, float radius, u32, u32 found) {
+    const Vec3 reach{radius, radius, radius};
+    if (!node->box.touches({*middle - reach, *middle + reach})) return false;
+    bool isMet = false;
+    for (s32 i = 0; i < node->partCount; ++i) isMet |= callVirtual<bool>(node->parts[i].get(), kMeetsSphere, {middle, radius, found});                          // all of them: each adds to the list
+    return isMet;
+}
+bool meetsWay(const Node* node, const Vec3* start, const Vec3* end, u32 hit, u32 flags) {
+    Vec3 place;
+    if (!enterBox(node->box, {*start, *end}, place)) return false;
+    return call<bool>(kTraceParts, node, {start, end, hit, flags, 0});
+}
+bool drawnThingMeetsShot(void* thing, const Shot* shot, Hit* hit) {
+    void* drawn = field<0x3D0>(thing);
+    const Vec3 end = shot->start + shot->direction * shot->length;
+    Vec3 place;
+    return drawn && callVirtual<bool>(drawn, kMeetsWay, {&shot->start, &end, &place}) && tell(*hit, thing, place);
+}
+constexpr u32 kPartInThing = 0x344, kPartInFallen = 0x1A4;
+bool drawnPartMeetsWay(u8* part, const Vec3* start, const Vec3* end, Hit* hit) {
+    void* drawn = field<0x8C>(part);
+    Vec3 place;
+    return drawn && callVirtual<bool>(drawn, kMeetsWay, {start, end, &place}) && tell(*hit, part - kPartInThing, place);
+}
+bool fallenPartMeetsWay(u8* part, const Vec3* start, const Vec3* end, Hit* hit) {                                                                               // the box of its body
+    const Pose toLocal = matrix<0xB0>(part).pose(), toWorld = matrix<0x70>(part).pose();
+    Vec3 place;
+    if (!enterBox(field<0x1B0, Body>(part)->box, {toLocal.toWorld(*start), toLocal.toWorld(*end)}, place)) return false;
+    return tell(*hit, part - kPartInFallen, toWorld.toWorld(place));
+}
+void* nodeOfLand(void* land) { return land ? static_cast<u8*>(land) + kNodeInLand : nullptr; }
+void partMeetsAll(const u32* part, u32 found) { if (part[9]) call(kMeetAll, part[9], {found}); }
+void boxOfNode(const Node* node, Vec3* low, Vec3* high) {
+    *low = node->box.low;
+    *high = node->box.high;
+}
+Node* startNode(Node* node) {                                             // the box is empty, no parts, in no list
+    const u32 table = *reinterpret_cast<u32*>(node);
+    std::memset(static_cast<void*>(node), 0, offsetof(Node, parts));
+    auto* words = reinterpret_cast<u32*>(node);
+    words[0] = table;
+    words[1] = ~0u;
+    for (int link : {5, 8, 11, 14}) words[link] = addressOf(node);        // four places in the tree of the battle
+    node->partCount = 0;
+    setRef(node->cells.items, allocateArray<u32>(2));
+    node->cells.count = node->isFarOut = 0;
+    node->cells.capacity = 2;
+    node->local = emptyBox();
+    node->lastSearch = ~0u;
+    node->isInTree = 0;
+    return node;
+}
+void endNode(Node* node) {
+    node->table = kNodeTable;
+    release(node->cells.items.get());
+}
+void setBox(Part* part, const Vec3* low, const Vec3* high) { part->box = {*low, *high}; }
+}  // namespace
+
+static x32::Rep rows[] = {
+    {0x98AAE0, "physics_trace", "node_meets_sphere", GAME_MEMBER(meetsSphere)},
+    {0x98B9C0, "physics_trace", "node_meets_way", GAME_MEMBER(meetsWay)},
+    {0x98A8E0, "physics_trace", "box_of_node", GAME_MEMBER(boxOfNode)},
+    {0x4E6480, "physics_trace", "start_node", GAME_MEMBER(startNode)},
+    {0x4E6570, "physics_trace", "end_node", GAME_MEMBER(endNode)},
+    {0x4F1390, "physics_trace", "node_of_land", GAME_MEMBER(nodeOfLand)},
+    {0x70F710, "physics_trace", "part_meets_all", GAME_MEMBER(partMeetsAll)},
+    {0x98AAB0, "physics_trace", "set_box", GAME_MEMBER(setBox)},
+    {0x87FEC0, "physics_trace", "thing_meets_shot", GAME_MEMBER(drawnThingMeetsShot)},
+    {0x87FF80, "physics_trace", "part_meets_way", GAME_MEMBER(drawnPartMeetsWay)},
+    {0x929B80, "physics_trace", "fallen_part_meets_way", GAME_MEMBER(fallenPartMeetsWay)},
+};
+static const bool registered = install(rows);
+extern "C" int x64_keep_physics_trace() { return registered; }
+}  // namespace game::physics

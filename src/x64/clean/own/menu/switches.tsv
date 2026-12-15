@@ -1,0 +1,79 @@
+# menu, hand-written. on = equal to the exe with at least 80 % of the branch sides reached (judged again 15 Dec: whole numbers and pointers must be the same to the bit), or tested with worlds made in clean/tests/writer/menu_*_test.cpp (branch sides not counted there)
+menu_hud_screens	on	76 of 85 functions tested that way, the others are off below
+menu_icons_texts	on	37 of 45 functions tested that way, the others are off below
+menu_listbox	on	22 of 23 functions tested that way, the others are off below
+menu_marker_drawing	on	2 of 2 functions tested that way, the others are off below
+menu_markers	on	10 of 10 functions tested that way, the others are off below
+menu_menu_screens	on	73 of 84 functions tested that way, the others are off below
+menu_screens	on	142 of 150 functions tested that way, the others are off below
+menu_shape_drawing	on	6 of 6 functions tested that way, the others are off below
+menu_shapes	on	25 of 31 functions tested that way, the others are off below
+menu_story	on	8 of 8 functions tested that way, the others are off below
+menu_text_lines	on	4 of 4 functions tested that way, the others are off below
+menu_widget_basics	on	34 of 40 functions tested that way, the others are off below
+menu_widget_classes	on	143 of 154 functions tested that way, the others are off below
+menu_widget_models	on	1 of 4 functions tested that way, the others are off below
+menu_widget_update	on	5 of 5 functions tested that way, the others are off below
+004F71A0	off	destroyScreen: equal, but only 75% of the branch sides reached
+004F83B0	off	commitPages: equal, but only 25% of the branch sides reached
+004F89D0	off	movieDefaultEnd: equal, but only 50% of the branch sides reached
+00532D70	off	promptActivated: equal, but only 50% of the branch sides reached
+00565E00	off	limboUpdate: equal, but only 75% of the branch sides reached
+00588460	off	speechDone: equal, but only 50% of the branch sides reached
+005EFCB0	off	defaultsAnswer: equal, but only 75% of the branch sides reached
+005EFCF0	off	revertVideo: equal, but only 50% of the branch sides reached
+005F5B90	off	applyAnswer: equal, but only 75% of the branch sides reached
+005F6FB0	off	commitAnswer: equal, but only 25% of the branch sides reached
+005F7020	off	optionsExit: equal, but only 50% of the branch sides reached
+00648930	off	rootEnsureSelectable: equal, but only 50% of the branch sides reached
+00685060	off	logoMovieDone: equal, but only 50% of the branch sides reached
+0068A330	off	destroyWatching: equal, but only 50% of the branch sides reached
+0068A420	off	destroyWatching: equal, but only 50% of the branch sides reached
+0068A4F0	off	destroyWatching: equal, but only 50% of the branch sides reached
+0068A5F0	off	destroyWatching: equal, but only 50% of the branch sides reached
+0068A910	off	destroyCommonOverlay: equal, but only 50% of the branch sides reached
+0068AA90	off	requestSceneAfterPick: equal, but only 50% of the branch sides reached
+008E4660	off	powerupRefreshIfShown: equal, but only 75% of the branch sides reached
+00AA1F20	off	iconStateAt: equal, but only 50% of the branch sides reached
+00AA4650	off	languageChanged: equal, but only 33% of the branch sides reached
+00AA86B0	off	setScaleOfTree: equal, but only 25% of the branch sides reached
+00AA8E40	off	pauseFilms: equal, but only 14% of the branch sides reached
+00AA8EC0	off	setHitArea: equal, but only 40% of the branch sides reached
+00AAC820	off	filmBindTextures: equal, but only 75% of the branch sides reached
+00AB1F60	off	iconSetPivot: equal, but only 67% of the branch sides reached
+00AB6D30	off	textTakesCharacter: equal, but only 50% of the branch sides reached
+00AB8530	off	ensureSections: equal, but only 68% of the branch sides reached
+00AB8910	off	ensureCursor: equal, but only 58% of the branch sides reached
+00ACBBF0	off	gridDestroy: equal, but only 0% of the branch sides reached
+00ACCB90	off	loadModel: equal, but only 38% of the branch sides reached
+00ACF0C0	off	frameStateSize: equal, but only 50% of the branch sides reached
+00ACF1D0	off	framePlace: equal, but only 67% of the branch sides reached
+005EA720	off	registerNetworkMainMenu: no made-up input returned
+0060D390	off	waitEnter: no made-up input returned
+00A9E130	off	destroyList: no made-up input returned
+00AC4D30	off	layerWrite: no made-up input returned
+00549620	off	setHelpVariant: differs in some made-up cases, most of them impossible objects; not decided
+00AA8B00	off	entryOf: differs in some made-up cases, most of them impossible objects; not decided
+00AAE320	off	filmSetFile: differs in some made-up cases, most of them impossible objects; not decided
+00AB27A0	off	iconStateSize: differs in some made-up cases, most of them impossible objects; not decided
+00AB4630	off	iconSetShader: differs in some made-up cases, most of them impossible objects; not decided
+00AC2F40	off	fadeStep: differs in some made-up cases, most of them impossible objects; not decided
+00AC57E0	off	layerSetName: differs in some made-up cases, most of them impossible objects; not decided
+00AC7870	off	barSetValue: differs in some made-up cases, most of them impossible objects; not decided
+00ACA0B0	off	gridConstructed: equal, but only 50% of the branch sides reached
+00519020	off	pulseParts: not judged with the exact comparison: the test takes too long
+005212E0	off	gunViewExit: not judged with the exact comparison: the test takes too long
+0058F560	off	mainExit: not judged with the exact comparison: the test takes too long
+00650810	off	periscopeExit: not judged with the exact comparison: the test takes too long
+0067C0A0	off	overlayExit: not judged with the exact comparison: the test takes too long
+00AA1D50	off	deleteFrom<0xAD2DC0, 0xAD3420>: not judged with the exact comparison: the test takes too long
+00AA38F0	off	deleteFrom<0xAC5480, 0xAC4C40>: not judged with the exact comparison: the test takes too long
+00AA3D10	off	deleteFrom<0xAAC530, 0xAABD60>: not judged with the exact comparison: the test takes too long
+00AAC530	off	destroyButton: not judged with the exact comparison: the test takes too long
+00ABE010	off	deleteInto<0xABDE90, 0xF8BE5C, 0xABC410>: not judged with the exact comparison: the test takes too long
+00ABF590	off	deleteInto<0xABF4F0, 0xF8BEAC, 0xABEC40>: not judged with the exact comparison: the test takes too long
+00AC2CA0	off	deleteLine: not judged with the exact comparison: the test takes too long
+00AC73E0	off	deleteInto<kDestroyWidget, 0xF8BFA0, 0xAC7260, kGroupTable>: not judged with the exact comparison: the test takes too long
+00AC8210	off	deleteInto<kDestroyWidget, 0xF8C004, 0xAC80A0, kScrollbarTable>: not judged with the exact comparison: the test takes too long
+00ACC880	off	deleteInto<0xACC7B0, 0xF8C09C, 0xACC050>: not judged with the exact comparison: the test takes too long
+00ACE620	off	deleteInto<kDestroyWidget, 0xF8C13C, 0xACE4A0, kClipTable>: not judged with the exact comparison: the test takes too long

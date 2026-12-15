@@ -1,0 +1,86 @@
+{
+  "_about": "The one list of tools for the Battlestations Pacific 64-bit port. tools/setup/setup.ps1 reads it; docs/INSTALL_GUIDE.md and its 'What you need' table must match it. Sizes and minutes are rough estimates for a typical broadband line and SSD. modes: which setup mode checks/installs the tool. required=false: checked and reported, installed only with -IncludeOptional.",
+  "schema": 1,
+  "tools": [
+    {
+      "id": "vcredist_x64",
+      "name": "Microsoft Visual C++ 2015-2022 Redistributable (x64)",
+      "modes": ["Player"],
+      "required": false,
+      "used_for": "Not needed by the current build: boot.exe, bsp_r4.dll, bink64.dll and the launcher are linked with the static C runtime (/MT). Listed so a player can see it is not missing anything; install only if a later build says so.",
+      "check": { "type": "vcredist", "min_version": "14.30" },
+      "winget": { "id": "Microsoft.VCRedist.2015+.x64", "scope": "machine" },
+      "fallback": { "url": "https://aka.ms/vs/17/release/vc_redist.x64.exe", "sha256": null, "signer": "Microsoft Corporation", "args": "/install /quiet /norestart" },
+      "page": "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist",
+      "needs_admin": true,
+      "download_mb": 25, "install_mb": 60, "minutes": 2
+    },
+    {
+      "id": "vs_buildtools",
+      "name": "Build Tools for Visual Studio 2022 (C++ x64/x86 build tools v143 + Windows 11 SDK 10.0.26100)",
+      "modes": ["Builder"],
+      "required": true,
+      "used_for": "cl, link, ml64 (program, renderer, launcher), vcvars32.bat (32-bit patch stubs, tools/lifter/patches/image.py), fxc.exe from the SDK (ocean shaders). Tested with MSVC 14.44.35207 and SDK 10.0.26100.0. Must be in the default folder below (image.py looks there); Community/Professional editions are not used.",
+      "install_path": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools",
+      "vsconfig": "bsp64.vsconfig",
+      "components": [
+        "Microsoft.VisualStudio.Workload.VCTools",
+        "Microsoft.VisualStudio.Component.VC.Tools.x86.x64",
+        "Microsoft.VisualStudio.Component.Windows11SDK.26100"
+      ],
+      "check": { "type": "vs_buildtools", "min_version": "17.0", "max_version": "18.0", "sdk_min": "10.0.26100.0" },
+      "winget": { "id": "Microsoft.VisualStudio.2022.BuildTools", "scope": "machine" },
+      "fallback": { "url": "https://aka.ms/vs/17/release/vs_buildtools.exe", "sha256": null, "signer": "Microsoft Corporation" },
+      "page": "https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2022",
+      "needs_admin": true,
+      "download_mb": 2500, "install_mb": 7500, "minutes": 30
+    },
+    {
+      "id": "python",
+      "name": "Python 3.12 (64-bit, with the py launcher, on PATH for this user)",
+      "modes": ["Builder"],
+      "required": true,
+      "used_for": "build.py, the translator tools/lifter, tools/*.py. Tested with 3.12.10. Any 3.12 or newer works.",
+      "check": { "type": "python", "min_version": "3.12" },
+      "winget": { "id": "Python.Python.3.12", "scope": "user", "override": "/quiet InstallAllUsers=0 PrependPath=1 Include_launcher=1 Include_test=0" },
+      "fallback": { "url": "https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe", "sha256": null, "signer": "Python Software Foundation", "args": "/quiet InstallAllUsers=0 PrependPath=1 Include_launcher=1 Include_test=0" },
+      "page": "https://www.python.org/downloads/windows/",
+      "needs_admin": false,
+      "download_mb": 26, "install_mb": 110, "minutes": 3
+    },
+    {
+      "id": "python_packages",
+      "name": "Python packages of the build (tools/setup/requirements.txt: capstone 5.x)",
+      "modes": ["Builder"],
+      "required": true,
+      "used_for": "capstone disassembles the game's program for the translator (tools/lifter, patches/image.py). It is the only package outside the standard library that the build imports. numpy (tools/build/player.py compare step), unicorn and Pillow (tests under src/x64) are not needed to build.",
+      "requirements": "requirements.txt",
+      "packages": [ { "name": "capstone", "min_version": "5.0", "max_version": "6.0", "tested": "5.0.7" } ],
+      "check": { "type": "python_packages" },
+      "page": "https://pypi.org/project/capstone/",
+      "needs_admin": false,
+      "download_mb": 3, "install_mb": 15, "minutes": 1
+    },
+    {
+      "id": "git",
+      "name": "Git for Windows",
+      "modes": ["Builder"],
+      "required": true,
+      "used_for": "clone and update the source; build.py writes the commit of a build into out/stamps/built; package.py writes git describe into bin/build.txt.",
+      "check": { "type": "command", "command": "git", "args": ["--version"], "regex": "(\\d+\\.\\d+(\\.\\d+)?)", "min_version": "2.30" },
+      "winget": { "id": "Git.Git", "scope": "machine" },
+      "fallback": null,
+      "page": "https://git-scm.com/download/win",
+      "needs_admin": true,
+      "download_mb": 70, "install_mb": 350, "minutes": 3
+    }
+  ],
+  "disk_gb": {
+    "Player": { "target": 1, "note": "the package is about 0.2 GB; the game data stays in the installed game folder (read only)" },
+    "Builder": { "target": 40, "system_extra_if_vs_missing": 8, "note": "assets 25 GB + out (build files) several GB on the drive of the repository; Visual Studio Build Tools about 7.5 GB on the system drive" }
+  },
+  "game_data": {
+    "Player": { "what": "the installed original game folder (the one with movies, sound, models)", "dirs": ["movies", "sound", "models", "interface", "universe", "scripts"], "steam_subdir": "steamapps\\common\\Battlestations Pacific", "default_paths": ["C:\\Program Files (x86)\\Steam\\steamapps\\common\\Battlestations Pacific", "C:\\Program Files\\Steam\\steamapps\\common\\Battlestations Pacific", "C:\\Program Files (x86)\\Eidos\\Battlestations Pacific", "C:\\Program Files (x86)\\Square Enix\\Battlestations Pacific", "C:\\Games\\Battlestations Pacific"] },
+    "Builder": { "what": "the folder assets\\ of the repository, copied from a PC that has the game", "files": ["layout.tsv", "ref\\bsp_hybrid.exe", "shaders\\shfx_report.csv"], "dirs": ["shaders\\shaders_sm5", "shaders\\shaders_bin"] }
+  }
+}

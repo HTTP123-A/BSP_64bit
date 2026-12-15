@@ -1,0 +1,9 @@
+007ED0D0	planes_squadron	safe	addPlane: an eighth plane is not taken, the game wrote behind the list	own/planes/squadron.cpp	planes_squadron	closed
+007ED010	planes_squadron	safe	questions to a squadron without planes get an empty answer, the game read address 0	own/planes/squadron.cpp	planes_squadron	closed
+007C2810	planes_control	safe	record of what was last sent to a machine: new memory is filled with 0, the game left what lay there	own/planes/plane_control.cpp	planes_control	closed
+007D8020	planes_steering	safe	share of the speed that goes sideways: 0 for a plane that stands, the game divided by 0	own/planes/flight_controller.cpp	planes_steering	closed
+006CA5D0	planes_base	safe	planes of the stock item behind the last one: 0, the game read the memory of the list head	own/planes/air_base.cpp	planes_base	closed
+007E1C60	planes_engines	safe	propellers whose model lacks a part: nothing is turned, the game read address 0	own/planes/engines.cpp	planes_engines	closed
+007F3820	planes_flock	safe	name of a squadron with more than five planes: the planes behind the fifth get a name, too	own/planes/squadron_world.cpp	planes_flock	closed
+006D2560	planes_airfield	safe	health of an airfield without hangars: 0, the game divided 0 by 0	own/planes/airfield.cpp	planes_airfield	closed
+006C7B10	planes_landing	safe	more planes taken out of the stock than there are and no slot to empty: goes on, the game looked for ever	own/planes/landing_order.cpp	planes_landing	closed

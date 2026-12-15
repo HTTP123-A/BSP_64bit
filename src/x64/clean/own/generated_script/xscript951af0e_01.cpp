@@ -1,0 +1,44 @@
+// xscript951af0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xscript951af0e_calls.h"
+
+namespace game::xscript951af0e {
+namespace {
+// 951AF0
+VehicleClass* VehicleClass_ConstructFighter(VehicleClass* self) {
+    exe::plane_class_construct_base(self);
+    self->vtable = kTable_VehicleClass;
+    self->field_6C = kTable_VehicleClass_;
+    return self;
+}
+
+// 951F30
+void thunk_BSP_MissionEntity_SetPartyRaceLuaMirror(Battleship* self, s32 arg1, s32 arg2, s32 arg3) {
+    exe::MissionEntity_SetPartyRaceLuaMirror(self, arg1, arg2, arg3);
+}
+
+// 9588A0
+// to polish: 5 places without a name
+Object_3* copy_14(float* to, float* to2, Object_3* object) {
+    auto* string = as<String>(advance(object, 8));
+    auto* string2 = as<String>(to + 2);
+    for (; to != to2; to += 5) {
+        object->field_0 = *to;
+        at<float>(string, -4) = at<float>(string2, -4);
+        string->assign(*string2);
+        at<s32>(string, 8) = at<s32>(string2, 8);
+        object = advance(object, 20);
+        string = advance(string, 20);
+        string2 = advance(string2, 20);
+    }
+    return object;
+}
+
+x32::Rep rows[] = {
+    {0x951AF0, "auto_script", "VehicleClass_ConstructFighter", GAME_MEMBER(VehicleClass_ConstructFighter)},
+    {0x951F30, "auto_script", "thunk_BSP_MissionEntity_SetPartyRaceLuaMirror", GAME_MEMBER(thunk_BSP_MissionEntity_SetPartyRaceLuaMirror)},
+    {0x9588A0, "auto_script", "copy_14", GAME_CDECL(copy_14)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

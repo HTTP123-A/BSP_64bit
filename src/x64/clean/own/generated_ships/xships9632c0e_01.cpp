@@ -1,0 +1,53 @@
+// xships9632c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xships9632c0e_calls.h"
+
+namespace game::xships9632c0e {
+namespace {
+// 9632C0
+void function_9632C0(Object_1* self) {
+    auto* shipIdleRecord_4 = self->shipIdleRecord_4.get();
+    if (shipIdleRecord_4) {
+        auto* shipIdleRecord_8 = self->shipIdleRecord_8.get();
+        for (; shipIdleRecord_4 != shipIdleRecord_8; shipIdleRecord_4 += 7) exe::ShipIdleRecord_Destruct(shipIdleRecord_4);
+        exe::free(self->shipIdleRecord_4);
+    }
+    self->shipIdleRecord_4.address = 0;
+    self->shipIdleRecord_8.address = 0;
+    self->field_C = 0;
+}
+
+// 963310
+void thunk_STL_inst(Object_3* self) {
+    auto* shipIdleRecord_4 = self->shipIdleRecord_4.get();
+    if (shipIdleRecord_4) {
+        auto* shipIdleRecord_8 = self->shipIdleRecord_8.get();
+        for (; shipIdleRecord_4 != shipIdleRecord_8; shipIdleRecord_4 += 7) exe::ShipIdleRecord_Destruct(shipIdleRecord_4);
+        exe::free(self->shipIdleRecord_4);
+    }
+    self->shipIdleRecord_4.address = 0;
+    self->shipIdleRecord_8.address = 0;
+    self->field_C = 0;
+}
+
+// 963320
+void function_963320(Object_4* self) {
+    auto* trafficRecord_4 = self->trafficRecord_4.get();
+    if (trafficRecord_4) {
+        auto* trafficRecord_8 = self->trafficRecord_8.get();
+        for (; trafficRecord_4 != trafficRecord_8; trafficRecord_4 += 20) exe::TrafficRecord_Destruct(trafficRecord_4);
+        exe::free(self->trafficRecord_4);
+    }
+    self->trafficRecord_4.address = 0;
+    self->trafficRecord_8.address = 0;
+    self->field_C = 0;
+}
+
+x32::Rep rows[] = {
+    {0x9632C0, "auto_ships", "function_9632C0", GAME_MEMBER(function_9632C0)},
+    {0x963310, "auto_ships", "thunk_STL_inst", GAME_MEMBER(thunk_STL_inst)},
+    {0x963320, "auto_ships", "function_963320", GAME_MEMBER(function_963320)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

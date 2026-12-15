@@ -1,0 +1,14 @@
+// xships803b80e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#pragma once
+#include "xships803b80e_types.h"
+
+namespace game::xships803b80e {
+constexpr u32 kTable_SessionMessage97 = 0xD02D1C;   // table of functions
+inline Ref<Object_3>& g_E188A8 = global<Ref<Object_3>>(0xE188A8);
+inline float& g_F874B8 = global<float>(0xF874B8);
+namespace exe {
+inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return call<s32>(0x75B430, self, {a1}); }
+inline s32 Entity_SendMessageToPeer(Word self, Word a1, Word a2) { return call<s32>(0x779FC0, self, {a1, a2}); }
+}
+}

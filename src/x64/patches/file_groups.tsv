@@ -1,0 +1,28 @@
+# names of the patches inside bsp_hybrid.exe: address ranges (first changed byte) -> name, what it does. gen_patches.py compares bsp_hybrid.exe with the original byte by byte; a change outside these ranges stops it
+WAVEROLL	4EC1AA 4EC1D0 4ECA9E CE1980 CE19C0 CE1B70	ships roll and pitch with the waves
+HEEL	933AA7 CE1202 CE1220	ships heel when they turn (older model)
+ALTHUD	609DA7	height shown by the plane HUD
+WPNCYCLE6	60ABF0 7C0DC9 7C0E19	weapon groups of jets on keys 1 2 3
+AFTERBURN2	60AF2B	jet flame while boosting
+RUDDER_LAG	64AAD0 811890 834ED7	rudder turns with a delay
+RAYGUARD	70A777 CE1680	flag cloth: no crash without a buffer
+WINGSWEEP2	7C6ACF	swing wings
+CEILJET	7DBE34	ceiling of jets
+PT_RUDDER3 / RADAR3	834816 8350BD CE1400 CE1E00 CE1FC0	third rudder, turning radar antennas
+WAKE_STOP	872B3F	wake does not break when a ship stops for a moment
+AAMAIM	8BE3DA	aiming text of the player's jet
+GUNAIM	8BE743 CE1600	scripts give a gun its angle
+OPTFIX	8D8272 8D85DB 8D860A CE1700	settings file: values out of range
+AFFINITY	8F8402	main thread not tied to CPU 0
+LAYERGUARD	991F09 B3247A CE18C0	graphics driver and layer checks at start
+JETLAND	9B08B6 9B1205 9B1D40 9B1DCE 9B1FDF 9B2C49	AI landing speed limit of jets
+EXITFIX	A3FA02	no crash in the old Live service at exit
+EXE_SPEED	AF1C21 BF857A	faster copy of tracer vertices, faster fmod
+TRACER_RAM	AF276B AF30FE CE1D40	tracer vertices through normal memory
+PARTICLE_CAP	AF63CE B06B40 B0954D	particle buffers never overfilled
+INSTGUARD	B556F0 B55780 CE1780	instance records never overfilled
+LUASLOT_C	B669F1 B66A2E B66BD0 B66C00 B66DE0 B66F5F B66FCE B67025 B6711E B67163 B6723D B67284 B676D4 B6778E B678B3	no limit of 50 script value places
+SPLASH_CAP	B9E3F0	water rings never overfilled
+LUA_MALLOC	BD11F7 BD1627	script memory through the C heap
+BORDERLESS	BEC017 BED04C CE1840	window without border
+CACHEGUARD	CE1C00	checks an address before it writes there

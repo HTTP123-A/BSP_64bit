@@ -1,0 +1,34 @@
+// xshared95b9c0b_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xshared95b9c0b_calls.h"
+#include "../auto/plain_support.h"
+
+namespace game::xshared95b9c0b {
+namespace {
+// 95B9C0
+// to be polished: plain form, because: plain form asked for
+void enter_95B9C0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &esi = c.esi;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4);
+    word4 = esi;
+    esi = ecx;
+    if (esi != 0) goto at95B9CB;
+    eax = 0;
+    esi = word4;
+    c.esp = entry + 4; return;
+at95B9CB:
+    enter(c, entry - 4, 0x437F50u, 0x95B9D0u);  // VehicleClassRegistry_GetSingleton
+    ecx = memory<u32>(esi + 0x70);
+    eax = memory<u32>(eax + ecx * 4 + 0x2010);
+    esi = word4;
+    c.esp = entry + 4; return;
+}
+
+x32::Rep rows[] = {
+    {0x95B9C0, "auto_mixed", "VehicleClass_GetRegistryId", enter_95B9C0},
+};
+const bool installed = install(rows);
+}  // namespace
+}

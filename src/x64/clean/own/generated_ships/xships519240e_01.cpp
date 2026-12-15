@@ -1,0 +1,45 @@
+// xships519240e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xships519240e_calls.h"
+
+namespace game::xships519240e {
+namespace {
+// 519240
+void ShipCamera_Destruct(ShipCamera* self, s32 extra) {
+    exe::TargetObserver_Destruct(&self->field_3B0);
+    exe::CameraMover_DestructBase(self, extra);
+}
+
+// 519290
+ShipCamera* ShipCamera_ConstructBase(ShipCamera* self) {
+    exe::CameraMover_ConstructBase(self);
+    self->base = kTable_ShipCamera;
+    self->field_10 = kTable_ShipCamera_;
+    self->field_24 = kTable_ShipCamera__;
+    self->field_170 = kTable_ShipCamera___;
+    self->field_3B4 = 0;
+    self->field_3B8 = 0;
+    self->field_3BC = 0;
+    self->field_3C4 = 0;
+    self->field_3C0 = 1;
+    self->field_3B0.vtable = kTable_FrontEndManager;
+    self->field_3EC = -1.553343f;
+    self->field_3F0 = 1.553343f;
+    self->field_39C = 0.2f;
+    self->field_3D4 = 0.0f;
+    self->field_3E8 = 0;
+    self->field_3D8 = 0;
+    self->field_3DC = 1.0f;
+    return self;
+}
+
+// ---- functions whose arguments come in registers
+void enter_519240(Cpu& c) { enterPrivate(c, 0, [&] { return ShipCamera_Destruct(incoming<ShipCamera*>(c.ecx), incoming<s32>(c.ebx)); }); }
+
+x32::Rep rows[] = {
+    {0x519240, "auto_ships", "ShipCamera_Destruct", enter_519240},
+    {0x519290, "auto_ships", "ShipCamera_ConstructBase", GAME_MEMBER(ShipCamera_ConstructBase)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

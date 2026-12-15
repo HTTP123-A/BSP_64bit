@@ -1,0 +1,59 @@
+// xships6ea870e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xships6ea870e_calls.h"
+
+namespace game::xships6ea870e {
+namespace {
+// 6EA870
+DummySubmarineClass* DummySubmarineClass_Construct(DummySubmarineClass* self) {
+    exe::BulletClass_Construct(self);
+    self->field_D4 = 0;
+    self->field_0 = kTable_DummySubmarineClass;
+    self->field_8 = 14;
+    return self;
+}
+
+// 6EA8A0
+s32 function_6EA8A0() {
+    return kText_MDummySubmarine;
+}
+
+// 6F1EE0
+void Object764_EnterCriticalSection(Object764* self) {
+    auto* child_764 = self->field_764.get();
+    call(imported(kImport_EnterCriticalSection), 0, {child_764});
+    ++child_764->field_18;
+}
+
+// 6F1F00
+void Object764_LeaveCriticalSection(Object764* self) {
+    auto* child_764 = self->field_764.get();
+    --child_764->field_18;
+    call(imported(kImport_LeaveCriticalSection), 0, {child_764});
+}
+
+// 6F22B0
+float Math_MinFloatInt(Math* self, float x1) {
+    const float x = float(s32(addressOf(self)));
+    if (!(x > x1)) return x;
+    return x1;
+}
+
+// 6F22F0
+float Math_MaxFloatInt(Math* self, float x1) {
+    const float x = float(s32(addressOf(self)));
+    if (!(x1 > x)) return x;
+    return x1;
+}
+
+x32::Rep rows[] = {
+    {0x6EA870, "auto_ships", "DummySubmarineClass_Construct", GAME_MEMBER(DummySubmarineClass_Construct)},
+    {0x6EA8A0, "auto_ships", "function_6EA8A0", GAME_STDCALL(function_6EA8A0)},
+    {0x6F1EE0, "auto_ships", "Object764_EnterCriticalSection", GAME_MEMBER(Object764_EnterCriticalSection)},
+    {0x6F1F00, "auto_ships", "Object764_LeaveCriticalSection", GAME_MEMBER(Object764_LeaveCriticalSection)},
+    {0x6F22B0, "auto_ships", "Math_MinFloatInt", GAME_MEMBER(Math_MinFloatInt)},
+    {0x6F22F0, "auto_ships", "Math_MaxFloatInt", GAME_MEMBER(Math_MaxFloatInt)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

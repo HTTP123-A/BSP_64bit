@@ -1,0 +1,150 @@
+// shapes.cpp - the solids of a body: made from a description, each knows its box in the axes of the body.
+#include "physics.h"
+#include "physics_calls.h"
+#include "physics_entry.h"
+
+namespace game::physics {
+namespace {
+constexpr float kMargin = 0.02f;                                          // boxes are this much larger than the shape
+
+void finish(Shape& shape, const Box& box) {
+    shape.box = box;
+    updateBox(shape.body.get());
+}
+Vec3 withMargin(Vec3 half) { return half + Vec3{kMargin, kMargin, kMargin}; }
+
+void measureBall(Ball* ball) {
+    const Vec3 reach = withMargin({ball->radius, ball->radius, ball->radius});
+    finish(*ball, {ball->local.place - reach, ball->local.place + reach});
+}
+void measureBrick(Brick* brick) { finish(*brick, boxInWorld(boxAround(withMargin(brick->half)), brick->local)); }
+void measureCylinder(Cylinder* c) { finish(*c, boxInWorld(boxAround(withMargin({c->radius, c->halfHeight, c->radius})), c->local)); }
+void measureHull(HullShape* shape) {
+    const Box& points = shape->hull->box;
+    const Vec3 margin = withMargin({});
+    finish(*shape, boxInWorld({points.low - margin, points.high + margin}, shape->local));
+}
+void measureTerrain(Terrain* t) {
+    float low = FLT_MAX, high = -FLT_MAX;
+    for (s32 i = 0; i < t->columns * t->rows; ++i) {
+        low = std::min(low, t->height(i));
+        high = std::max(high, t->height(i));
+    }
+    finish(*t, {{0.0f, low, 0.0f}, {static_cast<float>(t->columns - 1) * t->stepX, high, static_cast<float>(t->rows - 1) * t->stepZ}});
+}
+
+template <class T> T* startShape(void* memory, u32 table, Body* body, const ShapeDescription& d) {
+    T* shape = static_cast<T*>(std::memset(memory, 0, sizeof(T)));
+    shape->table.address = table;
+    setRef(shape->body, body);
+    shape->kind = d.kind;
+    shape->restitution = d.restitution;
+    shape->friction = d.friction;
+    shape->group = d.group;
+    shape->mask = d.mask;
+    return shape;
+}
+Pose poseAlong(Vec3 axis, Vec3 place) {                                   // up = the axis; the other two do not matter for a round thing
+    const Vec3 up = unit(axis);
+    const bool isFront = std::fabs(up.x) + std::fabs(up.y) < 1e-6f;
+    const Vec3 right = unit(cross(up, isFront ? Vec3{1.0f, 0.0f, 0.0f} : Vec3{0.0f, 0.0f, 1.0f}));
+    return {{right, up, cross(right, up)}, place};
+}
+
+Ball* makeBall(void* memory, Body* body, const BallDescription& d) {
+    Ball* ball = startShape<Ball>(memory, calls::kBallTable, body, d);
+    ball->local = {{{1.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f}, {0.0f, 0.0f, 1.0f}}, d.middle};
+    ball->radius = d.radius;
+    measureBall(ball);
+    return ball;
+}
+Brick* makeBrick(void* memory, Body* body, const BrickDescription& d) {
+    Brick* brick = startShape<Brick>(memory, calls::kBrickTable, body, d);
+    brick->local = d.pose;
+    brick->half = d.half;
+    measureBrick(brick);
+    return brick;
+}
+Cylinder* makeCylinder(void* memory, Body* body, const CylinderDescription& d) {
+    Cylinder* cylinder = startShape<Cylinder>(memory, calls::kCylinderTable, body, d);
+    cylinder->local = poseAlong(d.axis, d.middle);
+    cylinder->halfHeight = d.halfHeight;
+    cylinder->radius = d.radius;
+    measureCylinder(cylinder);
+    return cylinder;
+}
+HullShape* makeHull(void* memory, Body* body, const HullDescription& d) {
+    HullShape* shape = startShape<HullShape>(memory, calls::kHullTable, body, d);
+    shape->local = d.pose;
+    shape->hull = *d.hull.get();
+    measureHull(shape);
+    return shape;
+}
+Terrain* makeTerrain(void* memory, Body* body, const TerrainDescription& d) {
+    Terrain* terrain = startShape<Terrain>(memory, calls::kTerrainTable, body, d);
+    terrain->local = d.pose;
+    terrain->cells = d.cells;
+    terrain->kind_ = d.cellKind;
+    terrain->columns = d.columns;
+    terrain->rows = d.rows;
+    terrain->stepX = d.stepX;
+    terrain->stepZ = d.stepZ;
+    terrain->scale = d.parts != 0.0f ? 1.0f / d.parts : 0.0f;
+    terrain->lowest = d.lowest;
+    measureTerrain(terrain);
+    return terrain;
+}
+Shape* makeShape(Body* body, const ShapeDescription& d) {
+    switch (d.kind) {
+    case ShapeKind::ball: return makeBall(allocate(sizeof(Ball)), body, static_cast<const BallDescription&>(d));
+    case ShapeKind::box: return makeBrick(allocate(sizeof(Brick)), body, static_cast<const BrickDescription&>(d));
+    case ShapeKind::cylinder: return makeCylinder(allocate(sizeof(Cylinder)), body, static_cast<const CylinderDescription&>(d));
+    case ShapeKind::hull: return makeHull(allocate(sizeof(HullShape)), body, static_cast<const HullDescription&>(d));
+    case ShapeKind::terrain: return makeTerrain(allocate(sizeof(Terrain)), body, static_cast<const TerrainDescription&>(d));
+    default: return nullptr;
+    }
+}
+}  // namespace
+
+Shape* attachShape(Body* body, const ShapeDescription& d) {
+    Shape* before = body->firstShape.get();
+    Shape* shape = makeShape(body, d);
+    if (!shape) return nullptr;
+    setRef(shape->next, before);
+    if (before) setRef(before->previous, shape);
+    setRef(body->firstShape, shape);
+    updateBox(body);
+    if (!before) enterBroadPhase(body, body->world->collisions.get());
+    return shape;
+}
+
+static Shape* attachEntry(const ShapeDescription& d, Body* body) { return attachShape(body, d); }
+static Ball* ballEntry(Body* body, void* memory, const BallDescription& d) { return makeBall(memory, body, d); }
+static Brick* brickEntry(Body* body, void* memory, const BrickDescription& d) { return makeBrick(memory, body, d); }
+static HullShape* hullEntry(Body* body, void* memory, const HullDescription& d) { return makeHull(memory, body, d); }
+static Terrain* terrainEntry(Body* body, void* memory, const TerrainDescription& d) { return makeTerrain(memory, body, d); }
+static Cylinder* cylinderEntry(const CylinderDescription& d, void* memory, Body* body) { return makeCylinder(memory, body, d); }
+
+static void* deleteShape(void* shape, u32 flags) {
+    if (flags & 1) release(shape);
+    return shape;
+}
+
+static x32::Rep rows[] = {
+    {0x4062C0, "physics", "delete_hull", GAME_MEMBER(deleteShape)},
+    {0x403C60, "physics", "delete_terrain", GAME_MEMBER(deleteShape)},
+    {0xC5C940, "physics", "attach_shape", PHYSICS_ENTRY(&attachEntry, In::ecx, In::edx)},
+    {0xC585B0, "physics", "make_ball", PHYSICS_ENTRY(&ballEntry, In::ecx)},
+    {0xC57B90, "physics", "make_brick", PHYSICS_ENTRY(&brickEntry, In::ecx)},
+    {0xC582E0, "physics", "make_cylinder", PHYSICS_ENTRY(&cylinderEntry, In::edi)},
+    {0xC57F50, "physics", "make_hull", PHYSICS_ENTRY(&hullEntry, In::ecx)},
+    {0xC58840, "physics", "make_terrain", PHYSICS_ENTRY(&terrainEntry, In::ecx)},
+    {0xC58520, "physics", "measure_ball", GAME_MEMBER(measureBall)},
+    {0xC57880, "physics", "measure_brick", GAME_MEMBER(measureBrick)},
+    {0xC57FF0, "physics", "measure_cylinder", GAME_MEMBER(measureCylinder)},
+    {0xC57C40, "physics", "measure_hull", GAME_MEMBER(measureHull)},
+    {0xC58690, "physics", "measure_terrain", GAME_MEMBER(measureTerrain)},
+};
+static const bool registered = install(rows);
+extern "C" int x64_keep_physics_shapes() { return registered; }
+}  // namespace game::physics

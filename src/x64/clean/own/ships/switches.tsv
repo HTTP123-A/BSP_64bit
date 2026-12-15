@@ -1,0 +1,21 @@
+ship_repair	on	tested equal to the exe, 60 made-up rounds per function
+ship_damage	on	tested equal
+ship_leaks	on	tested equal
+ship_helm	on	tested equal
+ship_failures	on	tested equal, except on purpose: "Periscope" only for submarines
+ship_life	on	tested equal
+ship_submarine	on	tested equal
+ship_families	on	tested equal
+ship_unit_basics	on	tested equal
+ship_turning	on	tested equal
+ship_mother_ship	on	tested equal
+ship_landing	on	tested equal
+ship_buildings	on	tested equal
+ship_sight	on	tested equal
+ship_reports	on	tested equal; 805430: in round 0 our side of the test called the hand-written 694AF0 of shared_observers instead of the note taker, the other 43 rounds are equal
+ship_body	on	tested equal
+ship_motion	on	tested equal: 825F20 the step of every ship (400 rounds), 855420 the step of a submarine
+ship_updates	on	tested equal: frames of submarine, landing ship, fort (400 rounds each)
+ship_hits	on	tested equal: 826F10 a ship is hit
+ship_setup	on	tested equal, except 955420
+00955420	off	initModel: untested, no made-up object gets through

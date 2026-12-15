@@ -1,0 +1,208 @@
+// xmenuaad9a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xmenuaad9a0e_calls.h"
+
+namespace game::xmenuaad9a0e {
+namespace {
+// AAD9A0
+void GuiMovie_DescribeProperties(GuiMovie* self, Object_2* object) {
+    exe::GuiWidget_DescribeProperties(self, object);
+    s32 secondPair = self->secondPair;
+    Object_4 local{};
+    local.field_0 = 0;
+    local.field_4 = 0xce3a0c;
+    TaggedValue taggedValue{};
+    taggedValue.tag = 0;
+    if (secondPair == 0) secondPair = 0xf8bd94;
+    taggedValue.value = secondPair;
+    if (!exe::TaggedValue_Equals(&taggedValue, &local)) {
+        callVirtual(object, 3, {0, kText_MovieName, taggedValue.tag, taggedValue.value});
+    }
+}
+
+// AADF40
+void GuiMovie_Update(GuiMovie* self, float x1) {
+    exe::GuiWidget_Update(self, x1);
+    exe::GuiMovie_BindVideoTextures(self);
+    callVirtual(self->source.get(), 11);
+    auto* source = self->source.get();
+    if (source->field_4 != 0) {
+        if (!callVirtual<bool>(source, 8)) {
+            exe::GuiMovie_UpdateSubtitles(self);
+        }
+        else if (self->field_F8 != 0) {
+            callVirtual(self->source.get(), 4);
+            call(u32(self->field_F8), self);
+        }
+    }
+}
+
+// AAE0C0
+// to polish: 9 places without a name
+String* function_AAE0C0(String* string, String* string2, String* string3) {
+    if (string != string2) {
+        for (;;) {
+            string3->assign(*string);
+            auto* string4 = advance(string, 20);
+            at<float>(string3, 8) = at<float>(string, 8);
+            string3 = advance(string3, 20);
+            at<float>(string3, -8) = at<float>(string4, -8);
+            at<u8>(string3, -4) = at<u8>(string4, -4);
+            at<u8>(string3, -3) = at<u8>(string4, -3);
+            if (string4 == string2) break;
+            string = string4;
+        }
+    }
+    return string3;
+}
+
+// AAE130
+// to polish: 15 places without a name
+String* function_AAE130(String* string, String* string2, String* string3) {
+    if (string != string2) {
+        for (;;) {
+            string3->assign(*string);
+            auto* string4 = advance(string, 36);
+            at<float>(string3, 8) = at<float>(string, 8);
+            string3 = advance(string3, 36);
+            at<float>(string3, -24) = at<float>(string4, -24);
+            at<float>(string3, -20) = at<float>(string4, -20);
+            at<float>(string3, -16) = at<float>(string4, -16);
+            at<s32>(string3, -12) = at<s32>(string4, -12);
+            at<u8>(string3, -8) = at<u8>(string4, -8);
+            at<float>(string3, -4) = at<float>(string4, -4);
+            if (string4 == string2) break;
+            string = string4;
+        }
+    }
+    return string3;
+}
+
+// AAE230
+// to polish: 8 places without a name
+String* function_AAE230(String* string, String* string2, String* string3) {
+    if (string != string2) {
+        do {
+            string2 = advance(string2, -20);
+            string3 = advance(string3, -20);
+            string3->assign(*string2);
+            at<float>(string3, 8) = at<float>(string2, 8);
+            at<float>(string3, 12) = at<float>(string2, 12);
+            at<u8>(string3, 16) = at<u8>(string2, 16);
+            at<u8>(string3, 17) = at<u8>(string2, 17);
+        } while (string2 != string);
+    }
+    return string3;
+}
+
+// AAE2A0
+// to polish: 14 places without a name
+String* function_AAE2A0(String* string, String* string2, String* string3) {
+    if (string != string2) {
+        do {
+            string2 = advance(string2, -36);
+            string3 = advance(string3, -36);
+            string3->assign(*string2);
+            at<float>(string3, 8) = at<float>(string2, 8);
+            at<float>(string3, 12) = at<float>(string2, 12);
+            at<float>(string3, 16) = at<float>(string2, 16);
+            at<float>(string3, 20) = at<float>(string2, 20);
+            at<s32>(string3, 24) = at<s32>(string2, 24);
+            at<u8>(string3, 28) = at<u8>(string2, 28);
+            at<float>(string3, 32) = at<float>(string2, 32);
+        } while (string2 != string);
+    }
+    return string3;
+}
+
+// AAE3F0
+// to polish: 7 places without a name
+GuiStringRecord24* GuiStringRecord24_CopyConstruct(GuiStringRecord24* self, String* string) {
+    self->field_0 = 0;
+    self->field_4 = 0;
+    as<String>(self)->assign(*string);
+    self->field_8 = at<float>(string, 8);
+    self->field_C = at<float>(string, 12);
+    self->field_10 = at<float>(string, 16);
+    self->field_14 = at<float>(string, 20);
+    self->field_18 = at<s32>(string, 24);
+    self->field_1C = at<u8>(string, 28);
+    self->field_20 = at<float>(string, 32);
+    return self;
+}
+
+// AAE520
+// to polish: 8 places without a name
+void function_AAE520(String* string, String* string2, String* string3) {
+    while (string != string2) {
+        string->assign(*string3);
+        string = advance(string, 20);
+        at<float>(string, -12) = at<float>(string3, 8);
+        at<float>(string, -8) = at<float>(string3, 12);
+        at<u8>(string, -4) = at<u8>(string3, 16);
+        at<u8>(string, -3) = at<u8>(string3, 17);
+    }
+}
+
+// AAE580
+// to polish: 14 places without a name
+void function_AAE580(String* string, String* string2, String* string3) {
+    while (string != string2) {
+        string->assign(*string3);
+        string = advance(string, 36);
+        at<float>(string, -28) = at<float>(string3, 8);
+        at<float>(string, -24) = at<float>(string3, 12);
+        at<float>(string, -20) = at<float>(string3, 16);
+        at<float>(string, -16) = at<float>(string3, 20);
+        at<s32>(string, -12) = at<s32>(string3, 24);
+        at<u8>(string, -8) = at<u8>(string3, 28);
+        at<float>(string, -4) = at<float>(string3, 32);
+    }
+}
+
+// AAE5F0
+s32 function_AAE5F0(String* string, String* string2, String* string3) {
+    exe::function_AAE230(string, string2, string3);
+    const s32 value = s32(addressOf(string2) - addressOf(string)) / 20;
+    return s32(addressOf(string3)) - value * 20;
+}
+
+// AAE650
+s32 function_AAE650(String* string, String* string2, String* string3) {
+    exe::function_AAE2A0(string, string2, string3);
+    const s32 value = s32(addressOf(string2) - addressOf(string)) / 36;
+    return s32(addressOf(string3)) - value * 36;
+}
+
+// AAEB60
+void function_AAEB60() {
+    CharacterString characterString{};
+    characterString.field_18 = 15;
+    characterString.field_14 = 0;
+    characterString.field_4 = 0;
+    exe::CharacterString_AssignCounted(&characterString, kText_vector_T_too_long, 18);
+    struct { Logic_error_std part; u8 rest[36]; } logic_error_std_{};
+    Logic_error_std& logic_error_std = logic_error_std_.part;
+    exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
+    logic_error_std.field_0 = kTable_length_error_std;
+    exe::throwException(&logic_error_std, 0xd83f98);
+    return;
+}
+
+x32::Rep rows[] = {
+    {0xAAD9A0, "auto_menu", "GuiMovie_DescribeProperties", GAME_MEMBER(GuiMovie_DescribeProperties)},
+    {0xAADF40, "auto_menu", "GuiMovie_Update", GAME_MEMBER(GuiMovie_Update)},
+    {0xAAE0C0, "auto_menu", "function_AAE0C0", GAME_CDECL(function_AAE0C0)},
+    {0xAAE130, "auto_menu", "function_AAE130", GAME_CDECL(function_AAE130)},
+    {0xAAE230, "auto_menu", "function_AAE230", GAME_CDECL(function_AAE230)},
+    {0xAAE2A0, "auto_menu", "function_AAE2A0", GAME_CDECL(function_AAE2A0)},
+    {0xAAE3F0, "auto_menu", "GuiStringRecord24_CopyConstruct", GAME_MEMBER(GuiStringRecord24_CopyConstruct)},
+    {0xAAE520, "auto_menu", "function_AAE520", GAME_CDECL(function_AAE520)},
+    {0xAAE580, "auto_menu", "function_AAE580", GAME_CDECL(function_AAE580)},
+    {0xAAE5F0, "auto_menu", "function_AAE5F0", GAME_CDECL(function_AAE5F0)},
+    {0xAAE650, "auto_menu", "function_AAE650", GAME_CDECL(function_AAE650)},
+    {0xAAEB60, "auto_menu", "function_AAEB60", GAME_STDCALL(function_AAEB60)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

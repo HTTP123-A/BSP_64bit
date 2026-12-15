@@ -1,0 +1,29 @@
+0053C510	intended	statistics removed
+00BE34D0	intended	statistics removed
+00BE3640	intended	statistics removed
+00BE3660	intended	statistics removed
+00649860	intended	one flag byte of the HUD holds rubbish in the exe, too
+009329C0	intended	heel law HEEL2: turning moment only
+00936DC0	intended	heel law HEEL2: turning moment only
+00937440	intended	heel law HEEL2: turning moment only
+00937630	intended	heel law HEEL2: turning moment only
+00A7AF10	intended	sound channel: other order of the queries
+00867680	intended	freed object is emptied
+004E6480	intended	unused fields set
+0078FD70	intended	caller's unused words
+007D9C80	intended	NaN of the exe replaced by 0
+00905340	look	result register differs: do callers read it?
+00B67700	look	result register differs: do callers read it?
+00B6E0A0	look	result register differs: do callers read it?
+006BF720	look	array grows by another rule (exe 2n+2)
+00B04990	intended	rotation in place
+00B66FA0	intended	rubbish half of a script value
+00B9D7B0	artefact	compressed picture, buffers of Direct3D made up by the test
+00B9DC20	artefact	buffers of Direct3D made up by the test
+00BA5030	artefact	address of a local given to Direct3D
+00BE3150	artefact	starts a thread
+00C53010	intended	caller's frame gets less written
+0071EBF0	intended	static object at another place
+009D9150	artefact	copies a local that was never set
+00A823F0	artefact	sound calls: stack words of the stand-in unknown
+00A83450	artefact	sound calls: stack words of the stand-in unknown

@@ -1,0 +1,189 @@
+// world.cpp - the step of the simulation, and bodies that come and go.
+#include "physics.h"
+#include "physics_calls.h"
+#include "physics_entry.h"
+
+namespace game::physics {
+namespace {
+constexpr float kShortestStep = 5e-5f;                                    // seconds
+constexpr s32 kStepsBeforeSleep = 20;
+
+void callEngine(u32 function, In place, const void* object, std::initializer_list<Word> arguments) {
+    Cpu& c = cpu();
+    u32& r = registerOf(c, place);
+    const u32 before = r;
+    r = addressOf(object);
+    call(function, 0, arguments);
+    r = before;
+}
+float inverse(float v) { return v > 0.0f ? 1.0f / v : 0.0f; }
+
+void releaseStorage(Body* body) {                                         // what belongs to a body beside its shapes
+    dropManifolds(body);
+    if (!body->is(kFixed)) body->world->motions.giveBack(body->motion.get());
+    release(body->manifolds.items.get());
+    body->manifolds = {};
+}
+void startMotion(Motion& motion, const BodyDescription& d) {
+    Motion fresh{};
+    fresh.previous = motion.previous;
+    fresh.next = motion.next;
+    fresh.hasNoSpin = d.hasNoSpin;
+    fresh.before = d.pose;
+    fresh.speed = d.speed;
+    fresh.spin = d.spin;
+    fresh.topSpeed = d.topSpeed;
+    fresh.topSpin = d.topSpin;
+    fresh.speedDamping = d.speedDamping;
+    fresh.spinDamping = d.spinDamping;
+    fresh.inverseMass = inverse(d.mass);
+    fresh.inverseInertia = {inverse(d.inertia.x), inverse(d.inertia.y), inverse(d.inertia.z)};
+    motion = fresh;
+}
+void startBody(Body* body, const BodyDescription& d) {
+    if (!(d.flags & kFixed)) startMotion(*body->motion.get(), d);
+    Body fresh{};
+    fresh.world = body->world;
+    fresh.motion = body->motion;
+    fresh.previous = body->previous;
+    fresh.next = body->next;
+    fresh.pose = d.pose;
+    fresh.flags = d.flags;
+    fresh.stepsToSleep = kStepsBeforeSleep;
+    fresh.listener = d.listener;
+    fresh.owner = d.owner;
+    *body = fresh;
+}
+void removeBody(World* world, Body* body) {
+    if (body->proxy) removeProxy(*world->collisions->broadPhase.get(), body->proxy.get());
+    body->flags &= ~static_cast<u32>(kHasProxy);
+    body->proxy.address = 0;
+    for (Shape* shape = body->firstShape.get(); shape;) {
+        Shape* next = shape->next.get();
+        callVirtual(shape, 1, {1});
+        shape = next;
+    }
+    body->firstShape.address = 0;
+    releaseStorage(body);
+    (body->is(kFixed) ? world->fixed : world->movable).giveBack(body);
+}
+}  // namespace
+
+void updateBox(Body* body) {
+    body->box = emptyBox();
+    for (Shape* shape = body->firstShape.get(); shape; shape = shape->next.get()) body->box.add(shape->box);
+    if (!body->is(kHasProxy)) return;
+    body->proxy->box = boxInWorld(body->box, body->pose);
+    moveProxy(*body->world->collisions->broadPhase.get(), body->proxy.get());
+}
+void enterBroadPhase(Body* body, CollisionSystem* system) {
+    body->flags |= kHasProxy;
+    setRef(body->proxy, addProxy(*system->broadPhase.get(), body, boxInWorld(body->box, body->pose), body->is(kFixed)));
+}
+
+void oneStep(World* world, float step) {
+    callEngine(calls::kMoveSpeeds, In::esi, world, {step});
+    collide(*world->collisions.get());
+    makeGroups(world->groups);
+    for (s32 i = 0; i < world->groups.count; ++i) solveGroup(*world, world->groups.items[i], step);
+    callEngine(calls::kMovePlaces, In::ebx, world, {step});
+    sleepGroups(world->groups);
+}
+
+void simulate(World* world, float seconds) {
+    ++world->stepNumber;
+    removeLeaving(world);
+    for (Body& body : world->movable) body.motion->before = body.pose;
+    float left = seconds + world->timeLeft;
+    s32 steps = world->mostSteps;
+    for (; steps > 0 && left > world->step; --steps) {
+        oneStep(world, world->step);
+        left -= world->step;
+    }
+    if (steps > 0 && left > kShortestStep) oneStep(world, left);
+    world->timeLeft = 0.0f;                                               // what did not fit into the steps is lost: the game slows down
+}
+
+Body* createBody(World* world, const BodyDescription* d) {
+    const bool isFixed = (d->flags & kFixed) != 0;
+    Body* body = (isFixed ? world->fixed : world->movable).take();
+    setRef(body->world, world);
+    setRef(body->motion, isFixed ? world->motions.head.next.get() : world->motions.take());
+    startBody(body, *d);
+    for (const Ref<void>& shape : d->shapes) attachShape(body, *static_cast<const ShapeDescription*>(shape.get()));
+    return body;
+}
+void leave(World* world, Body* body) {
+    Ref<Body> reference;
+    setRef(reference, body);
+    appendPacked(world->leaving, reference);
+}
+void removeLeaving(World* world) {
+    for (s32 i = 0; i < world->leaving.count; ++i) removeBody(world, world->leaving[i].get());
+    world->leaving.count = 0;
+}
+
+void clearWorld(World* world) {
+    for (Pool<Body>* bodies : {&world->fixed, &world->movable})
+        while (bodies->count > 0) removeBody(world, bodies->head.next.get());
+    world->leaving.count = 0;
+}
+
+// ---- small changes to a body; speed and force wake it
+static void wake(Body* body) { body->flags &= ~static_cast<u32>(kResting | kAsleep); }
+void setSpeed(Body* body, const Vec3* speed) {
+    body->motion->speed = *speed;
+    wake(body);
+}
+static void setSpin(Body* body, const Vec3* spin) {
+    body->motion->spin = *spin;
+    wake(body);
+}
+static void addForce(Body* body, const Vec3* force) {
+    body->motion->force += *force;
+    wake(body);
+}
+static void addTorque(Body* body, const Vec3* torque) {
+    body->motion->torque += *torque;
+    wake(body);
+}
+static void setSpeedDamping(Body* body, float damping) { body->motion->speedDamping = damping; }
+static void setSpinDamping(Body* body, float damping) { body->motion->spinDamping = damping; }
+void setMass(Body* body, float mass) { body->motion->inverseMass = inverse(mass); }
+static float massOf(const Body* body) { return body->is(kFixed) ? 0.0f : inverse(body->motion->inverseMass); }
+void setInertia(Body* body, const Vec3* inertia) { body->motion->inverseInertia = {inverse(inertia->x), inverse(inertia->y), inverse(inertia->z)}; }
+static void setBox(Body* body, const Vec3* low, const Vec3* high) { body->box = {*low, *high}; }
+static Shape* firstShapeOf(const Body* body) { return body->firstShape.get(); }
+static void boxOf(const Body* body, Vec3* low, Vec3* high) {
+    *low = body->box.low;
+    *high = body->box.high;
+}
+static void initBody(Body* body, const BodyDescription* d) { startBody(body, *d); }
+
+static x32::Rep rows[] = {
+    {0xC5C540, "physics", "simulate", GAME_MEMBER(simulate)},
+    {0xC5BB30, "physics", "one_step", GAME_STDCALL(oneStep)},
+    {0xC5D580, "physics", "create_body", GAME_MEMBER(createBody)},
+    {0xC43CA0, "physics", "start_body", PHYSICS_ENTRY(&initBody, In::eax, In::edx)},
+    {0xC34F70, "physics", "leave", GAME_MEMBER(leave)},
+    {0xC4D980, "physics", "remove_leaving", GAME_MEMBER(removeLeaving)},
+    {0xC43C00, "physics", "release_storage", GAME_STDCALL(releaseStorage)},
+    {0xC55FC0, "physics", "update_box", PHYSICS_ENTRY(&updateBox, In::esi)},
+    {0xC4DAA0, "physics", "clear_world", PHYSICS_ENTRY(&clearWorld, In::ebx)},
+    {0xC37E50, "physics", "set_speed", GAME_MEMBER(setSpeed)},
+    {0xC37E20, "physics", "set_spin", GAME_MEMBER(setSpin)},
+    {0xC35360, "physics", "add_force", GAME_MEMBER(addForce)},
+    {0xC35330, "physics", "add_torque", GAME_MEMBER(addTorque)},
+    {0xC37E00, "physics", "set_speed_damping", GAME_MEMBER(setSpeedDamping)},
+    {0xC37DE0, "physics", "set_spin_damping", GAME_MEMBER(setSpinDamping)},
+    {0xC37F40, "physics", "set_mass", GAME_MEMBER(setMass)},
+    {0xC31FC0, "physics", "mass", GAME_MEMBER(massOf)},
+    {0xC37E70, "physics", "set_inertia", GAME_MEMBER(setInertia)},
+    {0xC31DC0, "physics", "first_shape", GAME_MEMBER(firstShapeOf)},
+    {0xC31F90, "physics", "box", GAME_MEMBER(boxOf)},
+    {0xC31F60, "physics", "set_box", GAME_MEMBER(setBox)},
+    {0xC50470, "physics", "enter_broad_phase", PHYSICS_ENTRY(&enterBroadPhase, In::esi)},
+};
+static const bool registered = install(rows);
+extern "C" int x64_keep_physics_world() { return registered; }
+}  // namespace game::physics

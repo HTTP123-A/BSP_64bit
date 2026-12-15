@@ -1,0 +1,5 @@
+va	name	entry	kind	ret_n	stack_args	regs_in	result	keeps_besides_ebx_esi_edi_ebp	naked	clean_version	calls_per_s	in_flight	source
+006E1300	BSP_BombProjectile_TickAdvance	bal::bomb_tick_6e1300	hand	4	float	ecx	-			weapon64	188	not hooked today	modules/ballistic/src/bal_core.h
+006E6490	BSP_Projectile_TickAdvance	bal::bullet_tick_6e6490	hand	4	float	ecx	-			weapon64	1985	not hooked today	modules/ballistic/src/bal_core.h
+0084C430	BSP_Projectile_SweepStepSegment	bal::sweep_84c430	hand	44	float,float,float,float,float,float,u32,u32,u32,u32,u32		-			weapon64	1994	not hooked today	modules/ballistic/src/bal_core.h
+00857480	BSP_TorpedoProjectile_StepMotion	bal::torpedo_swim_857480	hand	4	float	ecx	?			weapon64	0	not hooked today	modules/ballistic/src/bal_core.h

@@ -1,0 +1,26 @@
+SHIPS - state when the work stopped for the usage limit (14 Dec 2026)
+
+Done: 271 functions behind 15 switches ship_* (all 0). Batch 1 (commit aefef4a, 254 functions): 252 equal, 2 differ on purpose (failure "Periscope" only for submarines).
+ship_reports (17 functions): equal (the one different round of 805430 comes from the test, see switches.tsv). All 15 modules compile with MSVC.
+The rest goes through the generator, lane agents\sub\autocpp_ships (subjects/ships.py, names/ships.tsv), result clean/own/auto_ships.
+
+Left: tests/ships/tools/rest.txt (562 lines: address, instructions, name) minus the 17 of reports.cpp.
+Not to be written (library, network, logs, compiler clean-up): DYN_ConvexHull_* and C3xxxx-C5xxxx (physics library), named_row_*, vector20_*, insert_n_*, other STL helpers,
+  ...SendCreateMessage..., 92E5B0 92F2E0 803E40 (network corrections), 8050E0-like element destructors, 74EB20 74EB80 816990 80E240 74A5A0.
+
+Second night, 14 Dec 23:30: body.cpp, motion.cpp, updates.cpp, hits.cpp, setup.cpp (19 functions, the ones that run most) are written and equal, except 955420 initModel = untested, off.
+NOT VALID: the generator counts in the next line (and those of planes). run.py compared whole numbers and pointers in memory as floats with tolerance (aaa7830f9b88e89b1, 15 Dec). Hand over nothing from it, merge no new core until he writes; then judge again.
+The hand-written functions are not affected: tests/ships compares whole numbers and pointers exactly. Its limits: floats may differ by 0.002 (below 1) or 0.2 % (above), only the first 60 changed words are compared, writes outside the test objects and heap/stack pointers are not seen.
+Generator (lane autocpp_ships, first run with the old core): ships 1a 129, 1b 15, weak 99, untested 117, wrong 17, not compiled 2, not written 68. I have read the 129 functions of class 1a.
+  NOT handed over: the old core wrote void where an object is given back. Before use: git merge autocpp (bc3af69) in autocpp_ships, delete clean/own/auto_ships/ships_*, put the addresses of body/motion/updates/hits/setup into SKIP of subjects/ships.py, run again
+  (bash obj/auto/queue.sh ships waits for the other runs of the lane), keep "RESULT NOT KNOWN" off.
+Read but not written: 819CC0 (damage look: guns off, smokes end, effects), 746320 7465E0 747170 (fires and end of a fort), 7482B0 8509F0 (static bodies).
+Test: noteSlot needs the right number of arguments per slot (kThingSlots), else the stack of the exe drifts and the result looks like a difference.
+  In round 0 our side can call the hand-written version of a function that also has a note taker: one different round 0 means nothing.
+
+Then: big ship functions 853630 853E10 819CC0 818340 822C20 8206F0 8255B0; landing ships 74A-74B; forts 745-748; mother ship 7593D0 6CFAF0 6D07B0;
+  shipyards 843-849; 82D-82F ship classes; 84E-851 stationary; 6FF8-6FFA dummies; recon rest 803-808 96x 97x; repair zones 809; landing troops 48-4A; cameras 42C-42F; HUD ship screens 64-65.
+
+Tools (tests/ships/tools): u.sh "FILTER" 20 = build and run on the Ubuntu machine (its output path points to the session's scratch folder: change if that is gone);
+  r.sh ADDR.. = dense machine code (uses h.py);  edt.py = ed(file,(old,new)..) and reg('name') = add a switch;  rd.py ADDR:COUNT[:f] = data of the exe.
+New file of types: add it to `heads` in make_cases.py.

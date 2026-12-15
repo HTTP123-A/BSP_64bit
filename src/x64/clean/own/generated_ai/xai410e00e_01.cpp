@@ -1,0 +1,144 @@
+// xai410e00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xai410e00e_calls.h"
+
+namespace game::xai410e00e {
+namespace {
+// 410E00
+void TimeFreqPair_Write(TimeFreqPair* self, s32 arg1, s32 arg2, Object_2* object) {
+    ArchiveWriterRef& archiveWriterRef = argumentObject<ArchiveWriterRef>(1);
+    callVirtual(archiveWriterRef.field_8.get(), 3, {0, kText_freq, 2, self->field_0});
+    callVirtual(archiveWriterRef.field_8.get(), 3, {0, kText_time, 2, self->field_4});
+    exe::ArchiveWriterRef_Destroy(&archiveWriterRef);
+}
+
+// 410FE0
+void BotStatePairs_Fill(BotStatePairs* self, s32 i, Object_5* object, u32, u32, u32) {
+    for (; i != 0; --i) {
+        if (self) {
+            self->field_0 = object->field_0;
+            self->field_4 = object->field_4;
+        }
+        self = advance(self, 8);
+    }
+}
+
+// 4112E0
+// to polish: 4 places without a name
+void BotStatePairs_ShiftBackward(Object_6* object, Object_6* object2, s32 arg3) {
+    if (object != object2) {
+        Object_7* object3 = pointer<Object_7>(arg3 - s32(addressOf(object2)));
+        for (;;) {
+            auto* object4 = advance(object2, -8);
+            at<s32>(object3, s32(addressOf(object4))) = at<s32>(object2, -8);
+            at<s32>(object3, s32(addressOf(object4)) + 4) = object4->field_4;
+            if (object4 == object) break;
+            object2 = object4;
+        }
+    }
+}
+
+// 411350
+s32 BotStateRegistry_IndexOf(BotStateRegistry* self, s32 arg1) {
+    auto* object = &self->field_4;
+    auto* child_4 = object->field_4.get();
+    for (;;) {
+        auto* child_8 = object->field_8.get();
+        if (child_4 == child_8) return -1;
+        child_4 = advance(child_4, 8);
+    }
+}
+
+// 4113C0
+s32 BotStateRegistry_FindName(BotStateRegistry* self, s32 arg1) {
+    auto* object = &self->field_4;
+    auto* child_4 = object->field_4.get();
+    for (;;) {
+        auto* child_8 = object->field_8.get();
+        if (child_4 == child_8) return 0;
+        if (child_4->field_4 == arg1) return child_4->field_0;
+        child_4 = advance(child_4, 8);
+    }
+}
+
+// 411430
+s32 BotStateRegistry_NameOrUndefined(BotStateRegistry* self, s32 arg1) {
+    const s32 name = exe::BotStateRegistry_FindName(self, arg1);
+    if (name != 0) return name;
+    return kText_undefined_state_name;
+}
+
+// 411450
+void BotStateRegistry_WriteCurrent(BotStateRegistry* self, Object_11* slot, Object_12* archive) {
+    callVirtual(archive, 3, {0, kText_stateIndex, 1, exe::BotStateRegistry_IndexOf(self, slot->field_4)});
+}
+
+// 411550
+Object_15* std_logic_error_what(Logic_error_std* self) {
+    if (u32(self->field_C.field_18) < 16u) return as<Object_15>(&self->field_C.field_4);
+    return pointer<Object_15>(at<s32>(&self->field_C, 4));
+}
+
+// 411560
+Logic_error_std* function_411560(Logic_error_std* self, u32 arg1) {
+    self->field_0 = kTable_logic_error_std;
+    if (u32(self->field_C.field_18) >= 16u) exe::free(at<s32>(&self->field_C, 4));
+    self->field_C.field_18 = 15;
+    self->field_C.field_14 = 0;
+    self->field_C.field_4 = 0;
+    exe::AllocatorExceptionBase_Cleanup(self);
+    if (arg1 & 1) exe::free(self);
+    return self;
+}
+
+// 4116D0
+void BotStateRegistry_Destroy(BotStateRegistry* self) {
+    self->profileWord00 = kTable_BotStateRegistry;
+    auto* child_4 = self->field_4.field_4.get();
+    if (child_4) exe::free(child_4);
+    self->field_4.field_4.address = 0;
+    self->field_4.field_8.address = 0;
+    self->field_10 = 0;
+}
+
+// 411810
+BotStateRegistry* BotStateRegistry_ScalarDelete(BotStateRegistry* self, u32 arg1) {
+    self->profileWord00 = kTable_BotStateRegistry;
+    auto* child_4 = self->field_4.field_4.get();
+    if (child_4) exe::free(child_4);
+    self->field_4.field_4.address = 0;
+    self->field_4.field_8.address = 0;
+    self->field_10 = 0;
+    if (arg1 & 1) exe::free(self);
+    return self;
+}
+
+// 4118D0
+Logic_error_std* NativeLegacyLogicError_Copy(Logic_error_std* self, s32 arg1) {
+    exe::exception(self, arg1);
+    auto* legacySboString = &self->field_C;
+    self->field_0 = kTable_logic_error_std;
+    legacySboString->field_18 = 15;
+    legacySboString->field_14 = 0;
+    legacySboString->field_4 = 0;
+    exe::LegacySboString_AssignSubstring(legacySboString, arg1 + 12, 0, -1);
+    return self;
+}
+
+x32::Rep rows[] = {
+    {0x410E00, "auto_ai", "TimeFreqPair_Write", GAME_MEMBER(TimeFreqPair_Write)},
+    {0x410FE0, "auto_ai", "BotStatePairs_Fill", GAME_REGISTERS(BotStatePairs_Fill)},
+    {0x4112E0, "auto_ai", "BotStatePairs_ShiftBackward", GAME_CDECL(BotStatePairs_ShiftBackward)},
+    {0x411350, "auto_ai", "BotStateRegistry_IndexOf", GAME_MEMBER(BotStateRegistry_IndexOf)},
+    {0x4113C0, "auto_ai", "BotStateRegistry_FindName", GAME_MEMBER(BotStateRegistry_FindName)},
+    {0x411430, "auto_ai", "BotStateRegistry_NameOrUndefined", GAME_MEMBER(BotStateRegistry_NameOrUndefined)},
+    {0x411450, "auto_ai", "BotStateRegistry_WriteCurrent", GAME_MEMBER(BotStateRegistry_WriteCurrent)},
+    {0x411550, "auto_ai", "std_logic_error_what", GAME_MEMBER(std_logic_error_what)},
+    {0x411560, "auto_ai", "function_411560", GAME_MEMBER(function_411560)},
+    {0x4116D0, "auto_ai", "BotStateRegistry_Destroy", GAME_MEMBER(BotStateRegistry_Destroy)},
+    {0x411810, "auto_ai", "BotStateRegistry_ScalarDelete", GAME_MEMBER(BotStateRegistry_ScalarDelete)},
+    {0x4118D0, "auto_ai", "NativeLegacyLogicError_Copy", GAME_MEMBER(NativeLegacyLogicError_Copy)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

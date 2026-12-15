@@ -1,0 +1,16 @@
+#pragma once
+#include "h6b89f0_types.h"
+
+namespace game::h6b89f0 {
+
+namespace exe {
+inline s32 function_A673D0(Word self) { return call<s32>(0xA673D0, self); }
+inline s32 function_A673E0(Word self, Word edx_) { return callRegisters<s32>(0xA673E0, self, edx_); }
+inline s32 function_A67810(Word self, Word edx_, Word a1) { return callRegisters<s32>(0xA67810, self, edx_, {a1}); }
+inline s32 function_A680E0(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0xA680E0, self, edx_, {a1, a2}); }
+inline s32 function_A6A160(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0xA6A160, self, edx_, {a1, a2}); }
+inline s32 NativeString_AssignCString(Word self, Word a1) { return call<s32>(0x41E350, self, {a1}); }
+inline s32 LuaVariantVectorHolder_Reset(Word self, Word a1) { return call<s32>(0x6B89C0, self, {a1}); }
+inline s32 MissionLua_CollectStackResults(Word self, Word a1, Word a2) { return call<s32>(0x887220, self, {a1, a2}); }
+}
+}

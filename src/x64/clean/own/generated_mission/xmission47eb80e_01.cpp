@@ -1,0 +1,195 @@
+// xmission47eb80e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xmission47eb80e_calls.h"
+
+namespace game::xmission47eb80e {
+namespace {
+// 47EB80
+s32 function_47EB80(Bad_alloc_std* self) {
+    if (!self) {
+        self = nullptr;
+    }
+    else if (0xFFFFFFFFu / addressOf(self) < 76u) {
+        s32 local{};
+        local = 0;
+        struct { Exception_std part; u8 rest[8]; } exception_std_{};
+        Exception_std& exception_std = exception_std_.part;
+        exe::exception(&exception_std, &local);
+        exception_std.field_0 = kTable_bad_alloc_std;
+        exe::throwException(&exception_std, 0xe03cc0);
+        return {};
+    }
+    return addressOf(allocate(u32(s32(addressOf(self)) * 76)));
+}
+
+// 484230
+Record4C* function_484230(s32 value, s32 extra, Record4C* record4C, u32, u32, u32) {
+    for (; value != extra; value += 76) {
+        if (record4C) exe::Record4C_Copy(record4C, value);
+        record4C = advance(record4C, 76);
+    }
+    return record4C;
+}
+
+// 486980
+void function_486980(Record4C* record4C, Record4C* record4C2, s32 arg3) {
+    for (; record4C != record4C2; record4C = advance(record4C, 76)) exe::Record4C_CopyAssign(record4C, arg3);
+}
+
+// 486C60
+void function_486C60(Record4C* self, s32 i, s32 arg1, u32, u32, u32) {
+    for (; i != 0; --i) {
+        if (self) exe::Record4C_Copy(self, arg1);
+        self = advance(self, 76);
+    }
+}
+
+// 48D370
+void* function_48D370(u32 value, Record4C* record4C, s32 arg2, s32 arg3) {
+    exe::function_486C60(record4C, arg2, arg3, value, arg3, value & 0xFFFFFF00u);
+    return as<void>(advance(record4C, arg2 * 76));
+}
+
+// 48E190
+Object_5* function_48E190(Object_4* self, Object_5* object, Object_4* object2, s32 arg3, Object_4* object3, s32 arg5) {
+    if (arg3 != arg5) self->field_8 = exe::STL_Record4CRange_Copy(arg5, self->field_8, arg3);
+    object->field_4 = arg3;
+    object->field_0.address = addressOf(object2);
+    return object;
+}
+
+// 490470
+void function_490470() {
+    CharacterString characterString{};
+    characterString.field_18 = 15;
+    characterString.field_14 = 0;
+    characterString.field_4 = 0;
+    exe::CharacterString_AssignCounted(&characterString, kText_vector_T_too_long, 18);
+    struct { Logic_error_std part; u8 rest[36]; } logic_error_std_{};
+    Logic_error_std& logic_error_std = logic_error_std_.part;
+    exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
+    logic_error_std.field_0 = kTable_length_error_std;
+    exe::throwException(&logic_error_std, 0xd83f98);
+    return;
+}
+
+// 495E20
+void function_495E20(Object_4* self, u32 arg1, Object_4* object, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11, s32 arg12, s32 arg13, s32 arg14, s32 arg15, s32 arg16, s32 arg17, s32 arg18, s32 arg19, s32 arg20) {
+    Object_5& local = argumentObject<Object_5>(2);
+    const s32 value_4 = self->field_4;
+    u32 value{};
+    if (value_4 == 0) {
+        value = 0u;
+    }
+    else {
+        const u32 value2 = (self->field_8 - value_4) / 76;
+        value = value2;
+    }
+    if (value < arg1) {
+        s32 value3{};
+        if (value_4 == 0) {
+            value3 = 0;
+        }
+        else {
+            const s32 value4 = (self->field_8 - value_4) / 76;
+            value3 = value4;
+        }
+        const s32 value_8 = self->field_8;
+        exe::STL_Vector_InsertN_Record4C(self, self, value_8, s32(arg1) - value3, &local);
+        return;
+    }
+    if (value_4 != 0) {
+        const s32 value_82 = self->field_8;
+        const u32 value5 = (value_82 - value_4) / 76;
+        if (arg1 < value5) {
+            const s32 value_42 = self->field_4;
+            const s32 value6 = s32(arg1 * 76) + value_42;
+            local.field_4 = value_42;
+            exe::function_48E190(self, &local, self, value6, self, value_82);
+        }
+    }
+}
+
+// 49F2D0
+s32 function_49F2D0(Object_8* self, s32 value) {
+    const s32 value_8 = self->field_8;
+    Object_9 local{};
+    local.field_0.address = 0;
+    local.field_4 = value_8;
+    local.field_8 = 0;
+    local.field_0.address = addressOf(self);
+    const s32 value_0 = self->field_0;
+    if (value_0 != 0) exe::STL_BitIterator_Advance(&local, value_0);
+    u32 local2[3]{};
+    return exe::function_49E150(self, local2, local.field_0, local.field_4, local.field_8, value);
+}
+
+// 4A9AC0
+void GameClassRegistry_ClearGlobals(GameClassRegistry* self) {
+    auto* singleton = exe::GameClassRegistry_GetSingleton(self);
+    auto* child_4 = singleton->field_4.field_4.get();
+    auto* child_0 = child_4->field_0.get();
+    auto* child_02 = &singleton->field_4;
+    Object_11 local{};
+    local.field_4.address = addressOf(child_0);
+    local.field_0.address = addressOf(child_02);
+    for (;;) {
+        auto* singleton2 = exe::GameClassRegistry_GetSingleton(0);
+        auto* child_42 = singleton2->field_4.field_4.get();
+        if (child_0 == child_42) break;
+        auto* child_14 = child_0->field_14.get();
+        if (child_14) {
+            callVirtual(child_14, 0, {1});
+            child_0->field_14.address = 0;
+        }
+        child_0->field_14.address = 0;
+        exe::STL_ClassKeyTree_IncrementIterator(&local);
+        child_0 = local.field_4.get();
+        child_02 = local.field_0.get();
+    }
+    auto* singleton3 = exe::GameClassRegistry_GetSingleton(0);
+    auto* object = &singleton3->field_4;
+    exe::STL_ClassKeyTree_DestroySubtree(object, singleton3->field_4.field_4->field_4);
+    auto* child_43 = object->field_4.get();
+    child_43->field_4.address = addressOf(child_43);
+    auto* child_44 = object->field_4.get();
+    object->field_8 = 0;
+    child_44->field_0.address = addressOf(child_44);
+    auto* child_45 = object->field_4.get();
+    child_45->field_8.address = addressOf(child_45);
+    exe::STL_CheckedClassWordVector_Resize(0xE1875Cu, 0, 0);
+    exe::STL_CheckedFloatVector_Resize(0xE1876Cu, 0, 0);
+    exe::STL_CheckedFloatVector_Resize(0xE1879Cu, 0, 0);
+    exe::STL_CheckedDwordVector_Resize(0xE1878Cu, 0, 0);
+    exe::STL_CheckedDwordVector_Resize(0xE187ACu, 0, 0);
+    exe::STL_CheckedFloatVector_Resize(0xE1877Cu, 0, 0);
+}
+
+// 4B4740
+void Game_SetLocalPlayerSlot(Game* self, s32 slot) {
+    self->localPlayer = slot;
+}
+
+// 4B4750
+void* MissionScoring_GetCommitRecord(MissionScoring* self) {
+    auto* child_21A0 = self->field_21A0.get();
+    return as<void>(advance(child_21A0, child_21A0->field_1424 * 644 + 4));
+}
+
+x32::Rep rows[] = {
+    {0x47EB80, "auto_mission", "function_47EB80", GAME_MEMBER(function_47EB80)},
+    {0x484230, "auto_mission", "function_484230", GAME_REGISTERS(function_484230)},
+    {0x486980, "auto_mission", "function_486980", GAME_CDECL(function_486980)},
+    {0x486C60, "auto_mission", "function_486C60", GAME_REGISTERS(function_486C60)},
+    {0x48D370, "auto_mission", "function_48D370", GAME_MEMBER(function_48D370)},
+    {0x48E190, "auto_mission", "function_48E190", GAME_MEMBER(function_48E190)},
+    {0x490470, "auto_mission", "function_490470", GAME_STDCALL(function_490470)},
+    {0x495E20, "auto_mission", "function_495E20", GAME_MEMBER(function_495E20)},
+    {0x49F2D0, "auto_mission", "function_49F2D0", GAME_MEMBER(function_49F2D0)},
+    {0x4A9AC0, "auto_mission", "GameClassRegistry_ClearGlobals", GAME_MEMBER(GameClassRegistry_ClearGlobals)},
+    {0x4B4740, "auto_mission", "Game_SetLocalPlayerSlot", GAME_MEMBER(Game_SetLocalPlayerSlot)},
+    {0x4B4750, "auto_mission", "MissionScoring_GetCommitRecord", GAME_MEMBER(MissionScoring_GetCommitRecord)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

@@ -1,0 +1,1536 @@
+// xai9ddcc0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xai9ddcc0e_calls.h"
+
+namespace game::xai9ddcc0e {
+namespace {
+// 9DDCC0
+void ShipAiDebug_Draw(ShipAiDebug* self) {
+    DebugDraw debugDraw2{};
+    debugDraw2.field_0 = 1.0f;
+    debugDraw2.field_4 = 1.0f;
+    debugDraw2.field_8 = 1.0f;
+    debugDraw2.field_C = 1.0f;
+    if (!(g_F8A700 & 1)) {
+        global<u32>(0xF8A700) |= 1;
+        g_F8A6F0 = 1.0f;
+        g_F8A6F4 = 1.0f;
+        g_F8A6F8 = 0.0f;
+        g_F8A6FC = 1.0f;
+    }
+    DebugDraw debugDraw{};
+    debugDraw.field_0 = self->field_18C;
+    const float x_190 = self->field_190;
+    debugDraw.field_4 = 0.0f;
+    debugDraw.field_8 = x_190;
+    exe::DebugDraw_WireSphereMarker(&debugDraw, 0xF8A6F0u, 5.0f, &debugDraw2, 1);
+    debugDraw2.field_0 = 1.0f;
+    debugDraw2.field_4 = 1.0f;
+    debugDraw2.field_8 = 1.0f;
+    debugDraw2.field_C = 1.0f;
+    if (!(g_F8A700 & 1)) {
+        global<u32>(0xF8A700) |= 1;
+        g_F8A6F0 = 1.0f;
+        g_F8A6F4 = 1.0f;
+        g_F8A6F8 = 0.0f;
+        g_F8A6FC = 1.0f;
+    }
+    debugDraw.field_0 = self->field_194;
+    debugDraw.field_4 = 0.0f;
+    debugDraw.field_8 = self->field_198;
+    exe::DebugDraw_WireSphereMarker(&debugDraw, 0xF8A6F0u, 5.0f, &debugDraw2, 1);
+    auto* child_3FC = self->field_3FC.get();
+    if (child_3FC) {
+        const s32 global_E0E300 = g_E0E300;
+        if (global_E0E300 < 0 || child_3FC->field_174 == global_E0E300) {
+            auto* shipAiDebug = self->field_2FC == 0 ? self->shipAiDebug_2F4.get() : self->shipAiDebug_2F8.get();
+            exe::ShipAiDebug_DrawPlan(shipAiDebug);
+            if (!(g_F8A6EC & 1)) {
+                global<u32>(0xF8A6EC) |= 1;
+                g_F8A6DC = 0.0f;
+                g_F8A6E0 = 1.0f;
+                g_F8A6E4 = 1.0f;
+                g_F8A6E8 = 1.0f;
+            }
+            const float x_3C8 = self->field_3C8;
+            debugDraw.field_4 = 1.0f;
+            debugDraw2.field_0 = self->field_18C;
+            debugDraw2.field_4 = 5.0f;
+            const float x_1902 = self->field_190;
+            debugDraw.field_0 = 0.0f;
+            debugDraw.field_8 = 0.0f;
+            debugDraw2.field_8 = x_1902;
+            exe::DebugDraw_CircleAroundAxis(&debugDraw2, &debugDraw, x_3C8, 0xF8A6DCu, 64);
+            if (!(g_F8A6EC & 1)) {
+                global<u32>(0xF8A6EC) |= 1;
+                g_F8A6DC = 0.0f;
+                g_F8A6E0 = 1.0f;
+                g_F8A6E4 = 1.0f;
+                g_F8A6E8 = 1.0f;
+            }
+            const float x_3C82 = self->field_3C8;
+            debugDraw2.field_4 = 1.0f;
+            debugDraw.field_0 = self->field_194;
+            debugDraw.field_4 = 5.0f;
+            const float x_198 = self->field_198;
+            debugDraw2.field_0 = 0.0f;
+            debugDraw2.field_8 = 0.0f;
+            debugDraw.field_8 = x_198;
+            exe::DebugDraw_CircleAroundAxis(&debugDraw, &debugDraw2, x_3C82, 0xF8A6DCu, 64);
+            if (!(g_F8A6B0 & 1)) {
+                global<u32>(0xF8A6B0) |= 1;
+                g_F8A6A0 = 1.0f;
+                g_F8A6A4 = 0.0f;
+                g_F8A6A8 = 0.0f;
+                g_F8A6AC = 1.0f;
+            }
+            exe::AvoidZoneDebug_DrawSelectedSegments(&self->field_A3C, 0xF8A6A0u);
+            if (!(g_F8A700 & 1)) {
+                global<u32>(0xF8A700) |= 1;
+                g_F8A6F0 = 1.0f;
+                g_F8A6F4 = 1.0f;
+                g_F8A6F8 = 0.0f;
+                g_F8A6FC = 1.0f;
+            }
+            exe::AvoidZoneDebug_DrawSelectedSegments(&self->field_A5C, 0xF8A6F0u);
+            if (self->field_A90 != 0) {
+                auto* colourRecordA = exe::ShipAiDebug_ColourRecordA();
+                exe::DebugDraw_WireSphereMarker(&self->field_A94, exe::ShipAiDebug_ColourRecordB(), 5.0f, colourRecordA, 1);
+            }
+            auto* p = &self->field_608;
+            for (s32 i = 0; i < self->field_604; ++i) exe::ShipAiDebug_DrawBoxLines(p[i]);
+        }
+    }
+}
+
+// 9DE2F0
+void ShipAi_RebuildHullGeometry(ShipAi* self, s32 extra) {
+    auto* entityPose_3FC = self->entityPose_3FC.get();
+    const s32 worldValid = entityPose_3FC->worldValid;
+    Vector3f vector3f{};
+    vector3f.field_0 = 0.0f;
+    vector3f.field_4 = 0.0f;
+    vector3f.field_8 = bitsOf(self->field_3E4);
+    if (worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_3FC, extra);
+    Vec3 place{};
+    const s32 transformAffinePoint = exe::Vector3f_TransformAffinePoint(&vector3f, &place, &entityPose_3FC->world);
+    self->field_174 = place.x;
+    self->field_178 = place.z;
+    auto* entityPose_3FC2 = self->entityPose_3FC.get();
+    const s32 worldValid2 = entityPose_3FC2->worldValid;
+    vector3f.field_8 = bitsOf(-0.0f - self->field_3E4);
+    if (worldValid2 == 0) exe::EntityPose_RefreshWorld(entityPose_3FC2, transformAffinePoint);
+    const s32 transformAffinePoint2 = exe::Vector3f_TransformAffinePoint(&vector3f, &place, &entityPose_3FC2->world);
+    self->field_17C = place.x;
+    self->field_180 = place.z;
+    auto* entityPose_3FC3 = self->entityPose_3FC.get();
+    if (entityPose_3FC3->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose_3FC3, transformAffinePoint2);
+    const float x_104 = entityPose_3FC3->field_104;
+    self->field_184 = entityPose_3FC3->field_FC;
+    self->field_188 = x_104;
+    auto* vector2f = &self->field_1AC;
+    vector3f.field_0 = self->field_174 - self->field_184;
+    vector3f.field_4 = self->field_178 - self->field_188;
+    vector2f->field_0 = vector3f.field_0;
+    vector2f->field_4 = vector3f.field_4;
+    vector3f.field_0 = exe::Vector2f_ReciprocalLength(vector2f);
+    const float x_0 = vector3f.field_0;
+    vector3f.field_0 = vector2f->field_0 * x_0;
+    vector3f.field_4 = x_0 * vector2f->field_4;
+    vector2f->field_0 = vector3f.field_0;
+    vector2f->field_4 = vector3f.field_4;
+    const float x_02 = vector2f->field_0;
+    self->field_19C = -0.0f - self->field_1AC.field_4;
+    self->field_1A0 = x_02;
+    self->field_1A4 = -0.0f - self->field_19C;
+    self->field_1A8 = -0.0f - self->field_1A0;
+    vector3f.field_0 = floatOf(self->field_1AC.field_C);
+    const float x_03 = vector3f.field_0;
+    vector3f.field_0 = self->field_19C * x_03;
+    vector3f.field_4 = x_03 * self->field_1A0;
+    self->field_18C = vector3f.field_0;
+    self->field_190 = vector3f.field_4;
+    vector3f.field_0 = self->field_184 - self->field_18C;
+    vector3f.field_4 = self->field_188 - self->field_190;
+    self->field_194 = vector3f.field_0;
+    self->field_198 = vector3f.field_4;
+    self->field_18C += self->field_184;
+    self->field_190 = self->field_188 + self->field_190;
+    if (callVirtual<s32>(self->entityPose_3FC.get(), 8) == 0) {
+        self->field_1AC.field_10 = 5e+01f;
+        self->field_1AC.field_14 = -1e+01f;
+        return;
+    }
+    exe::CollisionNode_CopyCachedWorldBounds(callVirtual<CollisionNode*>(self->entityPose_3FC.get(), 8), &vector3f, &place);
+    self->field_1AC.field_10 = place.y;
+    self->field_1AC.field_14 = vector3f.field_4;
+}
+
+// 9DFCB0
+ShipAi* ShipAi_NavigationBlockSeedDefaults(ShipAi* self) {
+    self->deadline158.field_0 = 0.0f;
+    self->value14c = 0.0f;
+    self->value170 = 0.0f;
+    self->navigation = 0;
+    self->turnBudget08 = 0;
+    self->field_4 = 0.0f;
+    at<u8>(self, 32) = 1;
+    at<float>(self, 68) = 0.0f;
+    self->field_3C = bitsOf(0.0f);
+    self->field_40 = 0.0f;
+    self->field_38 = 0;
+    self->field_30 = 0.0f;
+    self->field_34 = 0;
+    self->items_46[10] = 1;
+    exe::function_9DBDF0(advance(self, 96));
+    self->field_164 = 0.0f;
+    self->field_178 = 0.0f;
+    self->field_16C = 0.0f;
+    self->field_168 = bitsOf(0.0f);
+    self->field_160 = 0.0f;
+    self->field_170 = 0.0f;
+    part<u8>(self->field_174, 0) = 0;
+    self->field_184 = 1.0f;
+    self->field_180 = 1.0f;
+    self->field_17C = 1e+03f;
+    self->field_188 = 0.0f;
+    self->field_18C = 0.0f;
+    self->field_190 = -1.0f;
+    self->field_1AC.field_14 = -1.0f;
+    self->field_1AC.field_10 = -1.0f;
+    self->field_1AC.field_4 = 0.0f;
+    self->field_1A4 = 0.0f;
+    self->field_19C = 0.0f;
+    self->field_1AC.field_C = bitsOf(0.0f);
+    self->field_198 = 0.0f;
+    part<u8>(self->field_1A0, 0) = 1;
+    self->field_1AC.field_0 = 0.0f;
+    self->field_1AC.field_8 = 0.0f;
+    part<u8>(self->field_1A8, 0) = 0;
+    self->field_1AC.field_18 = 0;
+    self->field_1AC.field_19 = 0;
+    self->field_1AC.field_1A = 0;
+    self->field_1D0 = 0.0f;
+    self->field_1D4 = 0.0f;
+    self->field_1D8 = 0.0f;
+    self->field_1DC = 0.0f;
+    self->field_1E0 = 1;
+    self->field_1E1 = 0;
+    self->field_1E2 = 0;
+    self->field_1EC = 0.0f;
+    self->field_1F0 = 0.0f;
+    self->field_1F4 = 0.0f;
+    self->field_1F8 = 0.0f;
+    self->field_1FC = 1;
+    self->field_1FD = 0;
+    self->field_1FE = 0;
+    self->field_20C = 0.15f;
+    self->field_200 = 1e+01f;
+    self->field_214 = 1e+02f;
+    self->field_210 = 1e+02f;
+    self->field_204 = 4e+02f;
+    self->field_208 = 4e+02f;
+    self->field_220 = 5e+01f;
+    self->field_218 = 4e+02f;
+    self->field_21C = 1e+03f;
+    return self;
+}
+
+// 9E0130
+void Unknown_Dtor(Unknown* self) {
+    self->vtable = kTable_ShipAi;
+    auto* p = &self->field_404;
+    for (s32 i = 0; i < self->field_400; ++i) {
+        const s32 p2 = p[i];
+        if (p2 != 0) {
+            exe::ObservedOwnerBase_Destroy(p2 + 76);
+            exe::ShipAiPathNode_ObserverDestructBody(p2 + 52);
+            exe::free(p2);
+            p[i] = 0;
+        }
+    }
+    auto* p3 = &self->field_608;
+    for (s32 j = 0; j < self->field_604; ++j) {
+        const s32 p32 = p3[j];
+        if (p32 != 0) {
+            pointer<CallbackOwner>(p32)->field_0 = kTable_ObservedOwnerBase;
+            const s32 value_14 = pointer<CallbackOwner>(p32)->field_14;
+            if (value_14 != 0) exe::Observer_UnregisterPair(value_14, p32);
+            exe::CallbackOwner_Destroy(p32);
+            exe::free(p32);
+            p3[j] = 0;
+        }
+    }
+    exe::AvoidZoneSegmentList_Clear(&self->field_A7C);
+    exe::AvoidZoneSegmentList_Clear(&self->field_A5C);
+    exe::AvoidZoneSegmentList_Clear(&self->field_A3C);
+    exe::destroyArray(&self->field_224, 104, 2, kFunction_ShipAiPathPlan_DestructBody);
+}
+
+// 9E0270
+void ShipAi_HullPreStep(ShipAi* self, u32) {
+    auto* entityPose_3FC = self->entityPose_3FC.get();
+    self->field_168 = entityPose_3FC->shipClass_538->field_570;
+    float referenceSpeed = exe::UnitInstance_GetReferenceSpeed(entityPose_3FC);
+    if (1.4f > referenceSpeed) referenceSpeed = 1.4f;
+    self->field_3C4 = referenceSpeed;
+    exe::ShipAi_RebuildHullGeometry(self);
+    const float result = exe::Unit_TurnCircleRadiusAtThrottle(self->entityPose_3FC, 0.5f);
+    auto* object = as<Object_17>(advance(&self->field_808, 16));
+    const float x = result * 2.5f;
+    s32 value = 0;
+    do {
+        const bool yes = value == 0;
+        const float x2 = self->entityPose_3FC->field_9CC / 2.2f;
+        const float x3 = self->field_3E4 / 1e+01f;
+        at<u8>(object, -16) = yes;
+        at<float>(object, -12) = result;
+        object->field_0 = x2;
+        at<float>(object, -4) = x3;
+        const float x4 = self->entityPose_3FC->field_9CC * 0.25f;
+        const float x_3E4 = self->field_3E4;
+        object->field_1C = yes;
+        object->field_20 = x;
+        object->field_2C = x4;
+        object->field_28 = x_3E4 / 5.0f;
+        const float x5 = self->entityPose_3FC->field_9CC / 2.2f;
+        const float x6 = self->field_3E4 * 0.5f;
+        object->field_48 = yes;
+        object->field_4C = -1.0f;
+        object->field_58 = x5;
+        object->field_54 = x6;
+        const float x7 = -self->entityPose_3FC->field_9CC / 2.2f;
+        const float x8 = self->field_3E4 * 0.5f;
+        object->field_74 = yes;
+        object->field_78 = -1.0f;
+        object->field_84 = x7;
+        object->field_80 = x8;
+        const float x9 = -self->entityPose_3FC->field_9CC * 0.25f;
+        const float x_3E42 = self->field_3E4;
+        object->field_A0 = yes;
+        object->field_A4 = x;
+        object->field_B0 = x9;
+        object->field_AC = x_3E42 / 5.0f;
+        const float x10 = -self->entityPose_3FC->field_9CC / 2.2f;
+        const float x11 = self->field_3E4 / 1e+01f;
+        object->field_CC = yes;
+        object->field_D0 = result;
+        object->field_DC = x10;
+        ++value;
+        object->field_D8 = x11;
+        object = advance(object, 264);
+    } while (value < 2);
+    auto* shipAi = as<ShipAi>(&self->field_4);
+    self->field_3EA = 0;
+    self->field_3E9 = 0;
+    self->field_3E8 = 0;
+    if (part<u8>(shipAi->field_40, 1) == 0) {
+        part<u8>(shipAi->field_40, 1) = 1;
+        std::memset(shipAi, 0, 65u);
+    }
+}
+
+// 9E04E0
+// to polish: block left with break, long
+void ShipAi_BuildThrottleCostProfile(ShipAi* self, float x1) {
+    callVirtualFloat(self->entityPose_3FC.get(), 20);
+    auto* entityPose_3FC = self->entityPose_3FC.get();
+    const float x = entityPose_3FC->field_9CC / 1.5f;
+    auto* unitController_1018 = entityPose_3FC->unitController_1018.get();
+    Object_19 local2{};
+    local2.field_0 = self->field_3C4;
+    local2.field_64 = x;
+    local2.field_20 = exe::UnitController_GetBodyAxisSpeed(unitController_1018);
+    local2.field_2C = self->entityPose_3FC->shipClass_538->field_504;
+    self->field_34C = 0.0f;
+    self->field_350 = 0.0f;
+    const float x_354 = self->field_354;
+    local2.field_8 = 0;
+    local2.field_14 = 0;
+    local2.field_4 = 0;
+    Object_18 local{};
+    local.field_0 = x_354;
+    if (x_354 >= 0.0f) self->field_354 = local.field_0 - x1;
+    const s32 value_400 = self->items_400[0];
+    local.field_C = 0.0f;
+    if (value_400 > 0) {
+        s32 value = 0;
+        float x_14{};
+        float x_2C{};
+        EntityPose* entityPose_3FC2{};
+        float x2{};
+        float x_8{};
+        float x_C{};
+        float x_0{};
+        float x_4{};
+        float x_142{};
+        float x3{};
+        float x_34{};
+        float x_82{};
+        float x_143{};
+        float x4{};
+        float x5{};
+        float x6{};
+        float x_C2{};
+        float x_20{};
+        float x_83{};
+        float x_202{};
+        s32 value2{};
+        EntityPose* entityPose_3FC3{};
+        float x_2C2{};
+        float x_02{};
+        float x7{};
+        float x_84{};
+        float x_144{};
+        ShipClass* shipClass_538{};
+        float result{};
+        float x_203{};
+        s32 value_C{};
+        float x_10{};
+        bool leave{};
+        s32 value_4002{};
+        float x8{};
+        float x_03{};
+        float x9{};
+        float x_145{};
+        EntityPose* entityPose_3FC4{};
+        float x_04{};
+        float x_85{};
+        float x_C3{};
+        float x_42{};
+        float x_C4{};
+        float x_43{};
+        float x10{};
+        float x_44{};
+        float x_204{};
+        float x_18{};
+        float x11{};
+        bool leave2{};
+        float x_45{};
+        do {
+            const u32 value_404 = self->items_404[value];
+            pointer<ShipAi>(value_404)->deadline158.field_0 -= x1;
+            const u32 value_4042 = self->items_404[value];
+            if (!(0.0f > pointer<ShipAi>(value_4042)->deadline158.field_0) && s32(pointer<ShipAi>(value_4042)->items_46[30]) == 0 && (part<s32>(pointer<ShipAi>(value_4042)->items_46, 26) != 0 || part<s32>(pointer<ShipAi>(value_4042)->items_46, 2) != 0)) {
+                Object_21* object = pointer<Object_21>(part<s32>(pointer<ShipAi>(value_4042)->items_46, 2));
+                if ((!object || object->field_488 >= pointer<ShipAi>(value_4042)->value170) && exe::ShipAi_TorpedoAvoidanceAllowed(self)) {
+                    const u32 value_4043 = self->items_404[value];
+                    exe::ShipAi_RefreshContactTrack_Provisional(value_4043);
+                    const s32 value3 = at<s32>(pointer<ShipAi>(value_4043), 32);
+                    local.field_24 = exe::Math_SubtractWrappedAngle(callVirtualFloat(self->entityPose_3FC.get(), 20), value3);
+                    const float x_24 = local.field_24;
+                    const float x12 = -0.0f - pointer<ShipAi>(value_4043)->flag3e8;
+                    local.field_0 = x_24;
+                    const float classReference168 = pointer<ShipAi>(value_4043)->classReference168;
+                    local.field_18 = x12;
+                    local.field_1C = classReference168;
+                    const float x_242 = local.field_24;
+                    const float x13 = pointer<ShipAi>(value_4043)->sectors - self->field_184;
+                    local2.field_C = floatOf(bitsOf(local.field_0) & 0x7FFFFFFFu);
+                    local2.field_24 = x13;
+                    local2.field_28 = pointer<ShipAi>(value_4043)->field_30 - self->field_188;
+                    local.field_4 = local2.field_28 * local.field_1C + local2.field_24 * local.field_18;
+                    float x_05{};
+                    if (x_242 > 1.0f) {
+                        x_05 = 0.0f;
+                    }
+                    else if (-1.0f > x_242) {
+                        x_05 = 3.1415927f;
+                    }
+                    else {
+                        local.field_0 = std::acos(x_24);
+                        local.field_0 = local.field_0;
+                        x_05 = local.field_0;
+                    }
+                    do {
+                        local2.field_38 = x_05;
+                        entityPose_3FC3 = self->entityPose_3FC.get();
+                        local.field_0 = floatOf(bitsOf(local2.field_38) & 0x7FFFFFFFu);
+                        result = exe::Unit_TurnCircleRadiusAtThrottle(entityPose_3FC3, 0.75f);
+                        entityPose_3FC4 = self->entityPose_3FC.get();
+                        x_C3 = local2.field_C;
+                        x_43 = local.field_4;
+                        local.field_20 = result * (1.0f - local.field_0);
+                        local2.field_10 = entityPose_3FC4->field_9CC + 2e+01f;
+                        x_10 = local2.field_10;
+                        leave = false;
+                        if (x_C3 > 0.13962634f && 3.0019665f > x_C3) {
+                            x9 = self->field_1A0 * local2.field_28 + local2.field_24 * self->field_19C;
+                            local.field_C = x9;
+                            if (!(local.field_C > 0.0f) || !(local.field_24 > 0.0f)) {
+                                x_C = local.field_C;
+                                if (!(0.0f > x_C) || !(0.0f > local.field_24)) {
+                                    local2.field_18 = float(std::sin(double(local.field_24)));
+                                    local2.field_58 = x_C;
+                                    local.field_0 = floatOf(bitsOf(local2.field_58) & 0x7FFFFFFFu);
+                                    local2.field_4C = local2.field_18;
+                                    local.field_0 -= local2.field_64;
+                                    local.field_10 = floatOf(bitsOf(local2.field_4C) & 0x7FFFFFFFu);
+                                    local.field_0 /= local.field_10;
+                                    local.field_8 = local.field_0 - pointer<ShipAi>(value_4043)->field_4;
+                                    x_84 = local.field_8;
+                                    if (0.0f > x_84) {
+                                        local.field_8 = 0.0f;
+                                        x_84 = local.field_8;
+                                    }
+                                    if (!(pointer<ShipAi>(value_4043)->value14c > x_84)) {
+                                        leave = true;
+                                        break;
+                                    }
+                                    x8 = x_84 / pointer<ShipAi>(value_4043)->deadline158.field_4;
+                                    local2.field_70.field_0 = 1.0f;
+                                    local.field_0 = x8;
+                                    local2.field_34 = exe::Math_MaxFloatByRef(&local2.field_70, &local);
+                                    local2.field_30 = float(std::cos(double(local.field_24)));
+                                    x_18 = local2.field_18;
+                                    entityPose_3FC2 = self->entityPose_3FC.get();
+                                    local.field_0 = local.field_C / x_18;
+                                    x5 = self->field_1AC.field_4 * local2.field_28;
+                                    x7 = local2.field_24 * self->field_1AC.field_0;
+                                    local.field_10 = floatOf(bitsOf(local.field_0) & 0x7FFFFFFFu);
+                                    shipClass_538 = entityPose_3FC2->shipClass_538.get();
+                                    local.field_0 = x5 + x7;
+                                    local.field_10 = local.field_0 + local.field_10 * local2.field_30;
+                                    local.field_0 = floatOf(pointer<ShipAi>(value_4043)->turnBudget08) / x_18;
+                                    x3 = shipClass_538->length * 0.6f;
+                                    local.field_0 = floatOf(bitsOf(local.field_0) & 0x7FFFFFFFu);
+                                    local.field_0 = x3 + local.field_0 + 1e+01f;
+                                    local.field_14 = local.field_0 + local.field_10;
+                                    x_145 = local.field_14;
+                                    x_34 = local2.field_34;
+                                    local.field_C = x_145 / x_34;
+                                    x_C4 = local.field_C;
+                                    if (x_C4 > 0.0f) {
+                                        x_204 = local2.field_20;
+                                        if (x_C4 > x_204) {
+                                            x_2C = local2.field_2C;
+                                            local.field_14 = (x_34 * x_2C + x_204) * -2.0f;
+                                            x_143 = local.field_14;
+                                            local.field_8 = x_204 * x_204 + x_2C * (x_145 + x_145);
+                                            local.field_8 = x_143 * x_143 - local.field_8 * 4.0f;
+                                            x_85 = local.field_8;
+                                            if (!(0.0f > x_85)) {
+                                                local.field_8 = std::sqrt(x_85);
+                                                local.field_8 = local.field_8;
+                                                local.field_14 = -local.field_14;
+                                                x_14 = local.field_14;
+                                                x_8 = local.field_8;
+                                                local.field_14 = (x_14 - x_8) * 0.5f;
+                                                local.field_8 = (x_14 + x_8) * 0.5f;
+                                                if (local.field_14 > local.field_C) {
+                                                    local.field_C = local.field_14;
+                                                    x_C4 = local.field_C;
+                                                    x_34 = local2.field_34;
+                                                }
+                                                else {
+                                                    local.field_C = local.field_8;
+                                                    x_C4 = local.field_C;
+                                                    x_34 = local2.field_34;
+                                                }
+                                            }
+                                        }
+                                    }
+                                    local.field_C = x_C4 / local2.field_0;
+                                    local.field_0 = local.field_10 - local.field_0;
+                                    x_0 = local.field_0;
+                                    local.field_8 = x_0 / x_34;
+                                    x_82 = local.field_8;
+                                    if (0.0f > x_82) {
+                                        x_20 = local2.field_20;
+                                        if (x_20 > x_82) {
+                                            x_2C2 = local2.field_2C;
+                                            local.field_0 = (x_34 * x_2C2 - x_20) * -2.0f;
+                                            x_04 = local.field_0;
+                                            local.field_10 = x_20 * x_20 - x_2C2 * (x_0 + x_0);
+                                            local.field_14 = x_04 * x_04 - local.field_10 * 4.0f;
+                                            x_142 = local.field_14;
+                                            if (!(0.0f > x_142)) {
+                                                local.field_10 = std::sqrt(x_142);
+                                                local.field_14 = local.field_10;
+                                                local.field_0 = -local.field_0;
+                                                x_02 = local.field_0;
+                                                x_144 = local.field_14;
+                                                local.field_0 = (x_02 - x_144) * -0.5f;
+                                                local.field_10 = (x_02 + x_144) * -0.5f;
+                                                if (local.field_8 > local.field_0) {
+                                                    local.field_8 = local.field_0;
+                                                    x_82 = local.field_8;
+                                                }
+                                                else {
+                                                    local.field_8 = local.field_10;
+                                                    x_82 = local.field_8;
+                                                }
+                                            }
+                                        }
+                                    }
+                                    x_C2 = local.field_C;
+                                    local.field_8 = x_82 / local2.field_0;
+                                    if (!(x_C2 > -2.0f)) {
+                                        leave = true;
+                                        break;
+                                    }
+                                    x_83 = local.field_8;
+                                    if (!(2.0f > x_83)) {
+                                        leave = true;
+                                        break;
+                                    }
+                                    if (!(x_C2 > 1.0f)) {
+                                        ++local2.field_4;
+                                        value_C = bitsOf(local.field_C);
+                                        if (!(-0.5f > x_83)) {
+                                            exe::ShipAi_MarkThrottleBandBlocked(self, local.field_8, value_C);
+                                            leave = true;
+                                            break;
+                                        }
+                                        exe::ShipAi_MarkThrottleBandBlocked(self, -2.0f, value_C);
+                                        if (!(local.field_C > 0.85f)) {
+                                            leave = true;
+                                            break;
+                                        }
+                                        x_43 = local.field_4;
+                                        x_10 = local2.field_10;
+                                        value2 = 1;
+                                        break;
+                                    }
+                                    if (!(-0.5f > x_83)) {
+                                        ++local2.field_4;
+                                        exe::ShipAi_MarkThrottleBandBlocked(self, local.field_8, 2.0f);
+                                        leave = true;
+                                        break;
+                                    }
+                                    x_43 = local.field_4;
+                                    local.field_0 = local.field_C - 1.0f;
+                                    x_03 = local.field_0;
+                                    local.field_0 = (local.field_8 + 0.5f) * -2.0f;
+                                    x_10 = local2.field_10;
+                                    if (!(local.field_0 > x_03)) {
+                                        ++local2.field_14;
+                                        value2 = 1;
+                                        break;
+                                    }
+                                    ++local2.field_8;
+                                    value2 = 0;
+                                    break;
+                                }
+                            }
+                            pointer<ShipAi>(value_4043)->items_46[30] = 1;
+                            leave = true;
+                        }
+                        else {
+                            local2.field_1C = bitsOf(x_43);
+                            local.field_0 = floatOf(local2.field_1C & 0x7FFFFFFFu);
+                            if (2e+01f + x_10 > local.field_0) {
+                                value2 = 0;
+                            }
+                            else {
+                                leave = true;
+                            }
+                        }
+                    } while (false);
+                    if (!leave) {
+                        do {
+                            leave2 = false;
+                            if (local2.field_C > 1.5707964f) {
+                                if (local2.field_C > 3.0019665f) {
+                                    if (!(x_43 >= 0.0f)) {
+                                        self->field_34C = local.field_18 + self->field_34C;
+                                        self->field_350 += local.field_1C;
+                                        leave2 = true;
+                                        break;
+                                    }
+                                    local2.field_3C = -local.field_18;
+                                    local2.field_40 = -local.field_1C;
+                                    self->field_34C = local2.field_3C + self->field_34C;
+                                    self->field_350 += local2.field_40;
+                                    leave2 = true;
+                                    break;
+                                }
+                                x_203 = local.field_20;
+                                if (!(0.0f > local.field_24)) {
+                                    local.field_4 = x_203 + local.field_4;
+                                    x11 = u8(value2) == 0 ? 0.0f : -(3e+01f + x_10);
+                                    x_44 = local.field_4;
+                                    if (!(x11 > x_44) && x_10 + 3e+01f > x_44) {
+                                        x6 = self->field_34C + local.field_18;
+                                        break;
+                                    }
+                                    local2.field_50 = pointer<ShipAi>(value_4043)->classReference168 * -2.0f;
+                                    local2.field_54 = -2.0f * pointer<ShipAi>(value_4043)->flag3e8;
+                                    self->field_34C += local2.field_50;
+                                    self->field_350 = local2.field_54 + self->field_350;
+                                    leave2 = true;
+                                    break;
+                                }
+                                local.field_4 = x_203 - local.field_4;
+                                x4 = u8(value2) == 0 ? 0.0f : -(3e+01f + x_10);
+                                x_4 = local.field_4;
+                                if (x4 > x_4 || !(x_10 + 3e+01f > x_4)) {
+                                    local2.field_44 = pointer<ShipAi>(value_4043)->classReference168 * -2.0f;
+                                    local2.field_48 = -2.0f * pointer<ShipAi>(value_4043)->flag3e8;
+                                    self->field_34C = local2.field_44 + self->field_34C;
+                                    self->field_350 = local2.field_48 + self->field_350;
+                                    leave2 = true;
+                                    break;
+                                }
+                            }
+                            else if (0.13962634f > local2.field_C) {
+                                if (x_43 >= 0.0f) {
+                                    local2.field_5C = -local.field_18;
+                                    local2.field_60 = -local.field_1C;
+                                    self->field_34C = local2.field_5C + self->field_34C;
+                                    self->field_350 = local2.field_60 + self->field_350;
+                                    leave2 = true;
+                                    break;
+                                }
+                            }
+                            else {
+                                x_202 = local.field_20;
+                                if (0.0f > local.field_24) {
+                                    local.field_4 = x_202 - local.field_4;
+                                    x2 = u8(value2) == 0 ? 0.0f : -(3e+01f + x_10);
+                                    x_45 = local.field_4;
+                                    if (x2 > x_45 || !(x_10 + 3e+01f > x_45)) {
+                                        local2.field_68 = pointer<ShipAi>(value_4043)->classReference168 * 2.0f;
+                                        local2.field_6C = 2.0f * pointer<ShipAi>(value_4043)->flag3e8;
+                                        self->field_34C = local2.field_68 + self->field_34C;
+                                        self->field_350 = local2.field_6C + self->field_350;
+                                        leave2 = true;
+                                        break;
+                                    }
+                                }
+                                else {
+                                    local.field_4 = x_202 + local.field_4;
+                                    x10 = u8(value2) == 0 ? 0.0f : -(3e+01f + x_10);
+                                    x_42 = local.field_4;
+                                    if (x10 > x_42 || !(x_10 + 3e+01f > x_42)) {
+                                        local2.field_70.field_4 = pointer<ShipAi>(value_4043)->classReference168 * 2.0f;
+                                        local2.field_78 = 2.0f * pointer<ShipAi>(value_4043)->flag3e8;
+                                        self->field_34C += local2.field_70.field_4;
+                                        self->field_350 = local2.field_78 + self->field_350;
+                                        leave2 = true;
+                                        break;
+                                    }
+                                }
+                            }
+                            x6 = local.field_18 + self->field_34C;
+                        } while (false);
+                        if (!leave2) {
+                            self->field_34C = x6;
+                            self->field_350 = local.field_1C + self->field_350;
+                        }
+                    }
+                }
+            }
+            else {
+                local.field_0 = floatOf(value_4042);
+                if (value_4042 != 0u) {
+                    const s32 value4 = value_4042 + 76;
+                    local.field_10 = floatOf(value4);
+                    pointer<CallbackOwner>(value4)->field_0 = kTable_ObservedOwnerBase;
+                    const s32 value_14 = pointer<CallbackOwner>(value4)->field_14;
+                    if (value_14 != 0) exe::Observer_UnregisterPair(value_14, value4);
+                    exe::CallbackOwner_Destroy(value4);
+                    const u32 value5 = value_4042 + 52;
+                    local.field_0 = floatOf(value5);
+                    pointer<ShipAi>(value5)->turnBudget08 = kTable_ShipAiPathNode;
+                    const s32 value_0 = bitsOf(pointer<ShipAi>(value5)->deadline158.field_0);
+                    if (value_0 != 0) exe::Observer_UnregisterPair(value_0, value5);
+                    exe::CallbackOwner_Destroy(value5);
+                    exe::free(value_4042);
+                }
+                const s32 value_4003 = self->items_400[0];
+                const s32 value_C2 = bitsOf(local.field_C);
+                if (value_C2 >= value_4003 - 1) {
+                    self->items_404[value_C2] = 0u;
+                }
+                else {
+                    self->items_404[value_C2] = at<s32>(self, value_4003 * 4 + 1024);
+                }
+                --self->items_400[0];
+                value = value_C2 - 1;
+                local.field_C = floatOf(value);
+            }
+            ++value;
+            value_4002 = self->items_400[0];
+            local.field_C = floatOf(value);
+        } while (value < value_4002);
+        const s32 value_142 = local2.field_14;
+        const s32 value_8 = local2.field_8;
+        if (value_142 != 0 || value_8 != 0) {
+            s32 value6{};
+            ShipAi* shipAi{};
+            float x14{};
+            do {
+                local2.field_0 = local2.field_20 / local2.field_0;
+                if (local2.field_4 == 0) {
+                    local2.field_1C = value_8 - value_142;
+                    shipAi = as<ShipAi>(&self->field_4);
+                    if (!(local2.field_0 >= float(local2.field_1C) * 0.25f)) break;
+                }
+                else {
+                    shipAi = as<ShipAi>(&self->field_4);
+                    exe::ShipAi_SnapThrottleToProfile(shipAi, value_8, &local2, -1.0f, 1.0f);
+                    if (!(local2.field_0 >= 0.0f)) break;
+                }
+                x14 = -2.0f;
+                value6 = 0x3f7ae148;
+                exe::ShipAi_AddThrottleProfileBand(shipAi, x14, value6, 10);
+                return;
+            } while (false);
+            x14 = -0.48f;
+            value6 = 0x40000000;
+            exe::ShipAi_AddThrottleProfileBand(shipAi, x14, value6, 10);
+        }
+    }
+}
+
+// 9E2F10
+void ShipAiGoalMember_OnObservedReleased(ShipAi* self, s32 extra, Object_22* object) {
+    const s32 value_0 = bitsOf(self->deadline158.field_0);
+    if (pointer<Observer>(value_0)->field_C8 == 0) exe::EntityPose_RefreshWorld(value_0, extra);
+    auto* vector3f = as<Vector3f>(&self->deadline158.field_4);
+    Vec3 place{};
+    exe::Vector3f_TransformAffinePoint(vector3f, &place, value_0 + 204);
+    vector3f->field_0 = place.x;
+    vector3f->field_4 = place.y;
+    vector3f->field_8 = bitsOf(place.z);
+    part<u8>(self->classReference168, 0) = 1;
+    const s32 result = callVirtual<s32>(object, 1);
+    if (result == s32(bitsOf(self->deadline158.field_0))) {
+        self->deadline158.field_0 = 0.0f;
+        exe::Observer_UnregisterPair(result, self);
+    }
+}
+
+// 9E3330
+// to polish: block left with break, long
+void ShipAiPathSearch_ExpandEdge(s32 value, float x1, s32 arg2) {
+    s32 local2{};
+    local2 = arg2;
+    s32 local22 = local2;
+    Object_24 local{};
+    float x_8{};
+    s32 value_8{};
+    float x_4{};
+    s32 value_C{};
+    float x_82{};
+    float x_42{};
+    float x_83{};
+    float x_43{};
+    s32 value_C2{};
+    s32 value_82{};
+    s32 value_0{};
+    float x_84{};
+    s32 local23{};
+    float x_44{};
+    for (;;) {
+        if (bitsOf(pointer<ShipAiPathSearch>(value)->field_18.field_8) == 0u && pointer<ShipAiPathSearch>(value)->field_18.field_C == 0) {
+            return;
+        }
+        ++local22;
+        exe::ShipAiPathNode_DecideDirection(value);
+        if (pointer<ShipAiPathSearch>(value)->field_4 == -1) {
+            if (pointer<ShipAiPathSearch>(value)->field_18.field_19 != 0) {
+                value = bitsOf(pointer<ShipAiPathSearch>(value)->field_18.field_8);
+                continue;
+            }
+            local2 = 0;
+            local.field_0 = 0;
+            if (!exe::ShipAiPathSearch_ProbeEdge(value, -1, &local, &local2, x1) || local22 >= 150) {
+                pointer<ShipAiPathSearch>(value)->field_18.field_19 = 1;
+                return;
+            }
+            do {
+                local23 = local2;
+                if (local23 != 0) {
+                    value_8 = bitsOf(pointer<ShipAiPathSearch>(value)->field_18.field_8);
+                    if (pointer<ShipAiPathNode>(local23)->zone != pointer<ShipAiPathSearch>(value_8)->field_8 || pointer<ShipAiPathNode>(local23)->corner != pointer<ShipAiPathSearch>(value_8)->field_C) {
+                        local.field_4 = pointer<ShipAiPathSearch>(value)->field_18.field_0 - pointer<ShipAiPathNode>(local23)->place.field_0;
+                        local.field_8 = pointer<ShipAiPathSearch>(value)->field_18.field_4 - pointer<ShipAiPathNode>(local23)->place.field_4;
+                        x_84 = local.field_8;
+                        x_44 = local.field_4;
+                        if (!(25.0f > x_84 * x_84 + x_44 * x_44)) break;
+                    }
+                    callVirtual(pointer<void>(local23), 0, {1});
+                    local23 = 0;
+                }
+            } while (false);
+            do {
+                value_0 = local.field_0;
+                if (value_0 != 0) {
+                    value_82 = bitsOf(pointer<ShipAiPathSearch>(value)->field_18.field_8);
+                    if (pointer<ShipAiPathNode>(value_0)->zone != pointer<ShipAiPathSearch>(value_82)->field_8 || pointer<ShipAiPathNode>(value_0)->corner != pointer<ShipAiPathSearch>(value_82)->field_C) {
+                        local.field_4 = pointer<ShipAiPathSearch>(value)->field_18.field_0 - pointer<ShipAiPathNode>(value_0)->place.field_0;
+                        local.field_8 = pointer<ShipAiPathSearch>(value)->field_18.field_4 - pointer<ShipAiPathNode>(value_0)->place.field_4;
+                        x_83 = local.field_8;
+                        x_43 = local.field_4;
+                        if (!(25.0f > x_83 * x_83 + x_43 * x_43)) break;
+                    }
+                    callVirtual(pointer<void>(value_0), 0, {1});
+                    value_0 = 0;
+                }
+                if (local23 == 0) {
+                    pointer<ShipAiPathSearch>(value)->field_18.field_19 = 1;
+                    return;
+                }
+            } while (false);
+            at<s32>(pointer<u8>(bitsOf(pointer<ShipAiPathSearch>(value)->field_18.field_8)), 40) = 0;
+            if (local23 == 0) {
+                exe::ShipAiPathNode_LinkNext(value_0, pointer<ShipAiPathSearch>(value)->field_18.field_8);
+                exe::ShipAiPathNode_LinkNext(value, value_0);
+                return;
+            }
+            if (value_0 == 0) {
+                exe::ShipAiPathNode_LinkNext(local23, pointer<ShipAiPathSearch>(value)->field_18.field_8);
+                exe::ShipAiPathNode_LinkNext(value, local23);
+                return;
+            }
+            if (at<s32>(pointer<u8>(bitsOf(pointer<ShipAiPathSearch>(value)->field_18.field_8)), 44) != 0) {
+                auto* allocate2 = as<ShipAiPathNode>(allocate(84u));
+                s32 init{};
+                if (!allocate2) {
+                    init = 0;
+                }
+                else {
+                    const s32 value_83 = bitsOf(pointer<ShipAiPathSearch>(value)->field_18.field_8);
+                    init = exe::ShipAiPathNode_Init(allocate2, value_83 + 24, pointer<ShipAiPathSearch>(value_83)->field_40);
+                }
+                exe::ShipAiPathNode_LinkNext(init, pointer<ShipAiPathSearch>(value)->field_18.field_8);
+                pointer<ShipAiPathSearch>(value)->field_18.field_8 = floatOf(init);
+            }
+            exe::ShipAiPathNode_LinkAlt(value_0, pointer<ShipAiPathSearch>(value)->field_18.field_8);
+            exe::ShipAiPathNode_LinkNext(local23, pointer<ShipAiPathSearch>(value)->field_18.field_8);
+            if (pointer<ShipAiPathSearch>(value)->field_18.field_C != 0) {
+                auto* allocate3 = as<ShipAiPathNode>(allocate(84u));
+                s32 init2{};
+                if (!allocate3) {
+                    init2 = 0;
+                }
+                else {
+                    init2 = exe::ShipAiPathNode_Init(allocate3, value + 24, pointer<ShipAiPathSearch>(value)->field_40);
+                }
+                exe::ShipAiPathNode_LinkNext(init2, value_0);
+                exe::ShipAiPathNode_LinkAlt(init2, local23);
+                exe::ShipAiPathNode_LinkNext(value, init2);
+                return;
+            }
+        }
+        else {
+            if (pointer<ShipAiPathSearch>(value)->field_18.field_1A != 0) {
+                value = pointer<ShipAiPathSearch>(value)->field_18.field_C;
+                continue;
+            }
+            local2 = 0;
+            local.field_0 = 0;
+            if (!exe::ShipAiPathSearch_ProbeEdge(value, 1, &local, &local2, x1) || local22 >= 150) {
+                pointer<ShipAiPathSearch>(value)->field_18.field_1A = 1;
+                return;
+            }
+            do {
+                local23 = local2;
+                if (local23 != 0) {
+                    value_C2 = pointer<ShipAiPathSearch>(value)->field_18.field_C;
+                    if (pointer<ShipAiPathNode>(local23)->zone != pointer<ShipAiPathSearch>(value_C2)->field_8 || pointer<ShipAiPathNode>(local23)->corner != pointer<ShipAiPathSearch>(value_C2)->field_C) {
+                        local.field_4 = pointer<ShipAiPathSearch>(value)->field_18.field_0 - pointer<ShipAiPathNode>(local23)->place.field_0;
+                        local.field_8 = pointer<ShipAiPathSearch>(value)->field_18.field_4 - pointer<ShipAiPathNode>(local23)->place.field_4;
+                        x_82 = local.field_8;
+                        x_42 = local.field_4;
+                        if (!(25.0f > x_82 * x_82 + x_42 * x_42)) break;
+                    }
+                    callVirtual(pointer<void>(local23), 0, {1});
+                    local23 = 0;
+                }
+            } while (false);
+            do {
+                value_0 = local.field_0;
+                if (value_0 != 0) {
+                    value_C = pointer<ShipAiPathSearch>(value)->field_18.field_C;
+                    if (pointer<ShipAiPathNode>(value_0)->zone != pointer<ShipAiPathSearch>(value_C)->field_8 || pointer<ShipAiPathNode>(value_0)->corner != pointer<ShipAiPathSearch>(value_C)->field_C) {
+                        local.field_4 = pointer<ShipAiPathSearch>(value)->field_18.field_0 - pointer<ShipAiPathNode>(value_0)->place.field_0;
+                        local.field_8 = pointer<ShipAiPathSearch>(value)->field_18.field_4 - pointer<ShipAiPathNode>(value_0)->place.field_4;
+                        x_8 = local.field_8;
+                        x_4 = local.field_4;
+                        if (!(25.0f > x_8 * x_8 + x_4 * x_4)) break;
+                    }
+                    callVirtual(pointer<void>(value_0), 0, {1});
+                    value_0 = 0;
+                }
+                if (local23 == 0) {
+                    pointer<ShipAiPathSearch>(value)->field_18.field_1A = 1;
+                    return;
+                }
+            } while (false);
+            at<s32>(pointer<u8>(pointer<ShipAiPathSearch>(value)->field_18.field_C), 44) = 0;
+            if (local23 == 0) {
+                exe::ShipAiPathNode_LinkAlt(value_0, pointer<ShipAiPathSearch>(value)->field_18.field_C);
+                exe::ShipAiPathNode_LinkAlt(value, value_0);
+                return;
+            }
+            if (value_0 == 0) {
+                exe::ShipAiPathNode_LinkAlt(local23, pointer<ShipAiPathSearch>(value)->field_18.field_C);
+                exe::ShipAiPathNode_LinkAlt(value, local23);
+                return;
+            }
+            if (at<s32>(pointer<u8>(pointer<ShipAiPathSearch>(value)->field_18.field_C), 40) != 0) {
+                auto* allocate4 = as<ShipAiPathNode>(allocate(84u));
+                s32 init3{};
+                if (!allocate4) {
+                    init3 = 0;
+                }
+                else {
+                    const s32 value_C3 = pointer<ShipAiPathSearch>(value)->field_18.field_C;
+                    init3 = exe::ShipAiPathNode_Init(allocate4, value_C3 + 24, pointer<ShipAiPathSearch>(value_C3)->field_40);
+                }
+                exe::ShipAiPathNode_LinkAlt(init3, pointer<ShipAiPathSearch>(value)->field_18.field_C);
+                pointer<ShipAiPathSearch>(value)->field_18.field_C = init3;
+            }
+            exe::ShipAiPathNode_LinkAlt(value_0, pointer<ShipAiPathSearch>(value)->field_18.field_C);
+            exe::ShipAiPathNode_LinkNext(local23, pointer<ShipAiPathSearch>(value)->field_18.field_C);
+            if (bitsOf(pointer<ShipAiPathSearch>(value)->field_18.field_8) != 0u) {
+                auto* allocate5 = as<ShipAiPathNode>(allocate(84u));
+                s32 init4{};
+                if (!allocate5) {
+                    init4 = 0;
+                }
+                else {
+                    init4 = exe::ShipAiPathNode_Init(allocate5, value + 24, pointer<ShipAiPathSearch>(value)->field_40);
+                }
+                exe::ShipAiPathNode_LinkNext(init4, value_0);
+                exe::ShipAiPathNode_LinkAlt(init4, local23);
+                exe::ShipAiPathNode_LinkAlt(value, init4);
+                return;
+            }
+        }
+        exe::ShipAiPathNode_LinkNext(value, value_0);
+        exe::ShipAiPathNode_LinkAlt(value, local23);
+        return;
+    }
+}
+
+// 9E3780
+// to polish: 15 places without a name, block left with break
+u8 ShipAi_RequestPathPlan(ShipAi* self, Vector2f* vector2f, Object_29* object, s32 arg3, s32 arg4) {
+    Math& math = argumentObject<Math>(3);
+    if (at<s32>(self, 28) == 2) return 0;
+    const s32 value_0 = bitsOf(math.field_0);
+    Vector2f vector2f2{};
+    for (;;) {
+        const s32 value = at<s32>(self, 28);
+        if (value == 0) break;
+        if (self->field_38 != value_0) return 0;
+        if (value > 3) {
+            const s32 value2 = at<s32>(self, 32);
+            if (value2 != 0) {
+                auto* shipAiPathNode_8 = pointer<ShipAiPathNode>(value2)->place.shipAiPathNode_8.get();
+                if (shipAiPathNode_8) {
+                    vector2f2.field_10 = object->field_0 - self->field_40;
+                    vector2f2.field_14 = object->field_4 - at<float>(self, 68);
+                    const float x_14 = vector2f2.field_14;
+                    const float x_10 = vector2f2.field_10;
+                    if (!(self->value170 > x_14 * x_14 + x_10 * x_10)) return 0;
+                    auto* math2 = &self->deadline158;
+                    s32 value3{};
+                    if (0.0f >= self->deadline158.field_0) {
+                        vector2f2.field_10 = vector2f->field_0 - pointer<ShipAiPathNode>(value2)->place.field_0;
+                        vector2f2.field_14 = vector2f->field_4 - pointer<ShipAiPathNode>(value2)->place.field_4;
+                        vector2f2.field_8 = shipAiPathNode_8->place.field_0 - pointer<ShipAiPathNode>(value2)->place.field_0;
+                        vector2f2.field_C = bitsOf(shipAiPathNode_8->place.field_4 - pointer<ShipAiPathNode>(value2)->place.field_4);
+                        vector2f2.field_0 = vector2f2.field_8;
+                        vector2f2.field_4 = floatOf(vector2f2.field_C);
+                        const float x_142 = vector2f2.field_14;
+                        const float x_102 = vector2f2.field_10;
+                        const float value14c = self->value14c;
+                        math.field_0 = x_142 * x_142 + x_102 * x_102;
+                        if (math.field_0 > value14c) {
+                            const s32 value_3C = self->field_3C;
+                            math2->field_0 = 1.5f;
+                            if (value_3C != 0) {
+                                math.field_0 = 1e+02f;
+                                const float minFloatByRef = exe::Math_MinFloatByRef(&math, value_3C + 2504);
+                                math.field_0 = minFloatByRef / pointer<Object_30>(value_3C)->field_538->field_500;
+                                math2->field_0 = exe::Math_MinFloatByRef(math2, &math);
+                            }
+                            math.field_0 = exe::Vector2f_LengthWithCutoff(&vector2f2);
+                            const float x_0 = math.field_0;
+                            vector2f2.field_0 = vector2f2.field_8 / x_0;
+                            vector2f2.field_4 = floatOf(vector2f2.field_C) / x_0;
+                            const float x_4 = vector2f2.field_4;
+                            const float x_02 = vector2f2.field_0;
+                            math.field_0 = x_4 * vector2f2.field_14 + x_02 * vector2f2.field_10;
+                            const float x_03 = math.field_0;
+                            if (!(x_03 > 0.0f)) {
+                                value3 = 0;
+                                return u8(value3);
+                            }
+                            vector2f2.field_10 = x_02 * x_03;
+                            vector2f2.field_14 = x_4 * x_03;
+                            vector2f2.field_8 = vector2f2.field_10 + pointer<ShipAiPathNode>(value2)->place.field_0;
+                            vector2f2.field_C = bitsOf(pointer<ShipAiPathNode>(value2)->place.field_4 + vector2f2.field_14);
+                            vector2f2.field_10 = vector2f->field_0 - vector2f2.field_8;
+                            vector2f2.field_14 = vector2f->field_4 - floatOf(vector2f2.field_C);
+                            const float x_143 = vector2f2.field_14;
+                            const float x_103 = vector2f2.field_10;
+                            math.field_0 = x_143 * x_143 + x_103 * x_103;
+                            if (math.field_0 > value14c) return 0;
+                        }
+                    }
+                    value3 = 1;
+                    return u8(value3);
+                }
+            }
+            exe::ShipAiPathPlan_Reset(self);
+            return 1;
+        }
+        if (bitsOf(self->classReference168) != 0u) {
+            vector2f2.field_10 = object->field_0 - self->field_40;
+            vector2f2.field_14 = object->field_4 - at<float>(self, 68);
+            const float x_144 = vector2f2.field_14;
+            const float x_104 = vector2f2.field_10;
+            if (!(self->value170 > x_144 * x_144 + x_104 * x_104)) return 0;
+            return 1;
+        }
+        exe::ShipAiPathPlan_Reset(self);
+        if (at<s32>(self, 28) == 2) return 0;
+    }
+    do {
+        const float x_42 = object->field_4;
+        vector2f2.field_10 = vector2f->field_0;
+        vector2f2.field_14 = vector2f->field_4;
+        const float x_04 = object->field_0;
+        self->field_40 = x_04;
+        at<float>(self, 68) = object->field_4;
+        self->field_38 = value_0;
+        vector2f2.field_0 = x_04;
+        vector2f2.field_4 = x_42;
+        self->field_30 = 1e+07f;
+        at<s32>(self, 28) = 1;
+        auto* singleton = exe::AvoidZoneManager_GetSingleton(0);
+        auto* zoneContainingPoint = exe::AvoidZoneManager_ZoneContainingPoint(singleton, &vector2f2, self->field_38);
+        float lengthWithCutoff{};
+        if (!zoneContainingPoint) {
+            auto* singleton2 = exe::AvoidZoneManager_GetSingleton(0);
+            auto* groupForLayerOrBelow = exe::AvoidZoneManager_GroupForLayerOrBelow(singleton2, self->field_38);
+            if (!groupForLayerOrBelow) break;
+            exe::AvoidZoneGroup_NearestBoundaryPoint(groupForLayerOrBelow, &vector2f2.field_8, &vector2f2, 0x47c35000, 1.0f);
+            at<float>(&vector2f2, 24) = vector2f2.field_8 - vector2f2.field_0;
+            vector2f2.field_1C = floatOf(vector2f2.field_C) - vector2f2.field_4;
+            lengthWithCutoff = exe::Vector2f_LengthWithCutoff(&vector2f2.field_18);
+            if (!(lengthWithCutoff >= 1.0f)) break;
+        }
+        else {
+            auto* pushPointOutside = exe::AvoidZone_PushPointOutside(zoneContainingPoint, &vector2f2.field_18, &vector2f2, 1e+01f, 1);
+            vector2f2.field_0 = pushPointOutside->field_0;
+            vector2f2.field_4 = pushPointOutside->field_4;
+            lengthWithCutoff = 0.0f;
+        }
+        self->field_30 = lengthWithCutoff;
+    } while (false);
+    auto* singleton3 = exe::AvoidZoneManager_GetSingleton(0);
+    auto* zoneContainingPoint2 = exe::AvoidZoneManager_ZoneContainingPoint(singleton3, vector2f, self->field_38);
+    if (zoneContainingPoint2) {
+        auto* pushPointOutside2 = exe::AvoidZone_PushPointOutside(zoneContainingPoint2, &vector2f2.field_18, vector2f, 5.0f, 1);
+        vector2f2.field_10 = pushPointOutside2->field_0;
+        vector2f2.field_14 = pushPointOutside2->field_4;
+    }
+    auto* allocate2 = as<ShipAiPathNode>(allocate(84u));
+    s32 init{};
+    if (!allocate2) {
+        init = 0;
+    }
+    else {
+        init = exe::ShipAiPathNode_Init(allocate2, &vector2f2.field_10, self->field_38);
+    }
+    at<s32>(self, 32) = init;
+    auto* allocate3 = as<ShipAiPathNode>(allocate(84u));
+    s32 init2{};
+    if (!allocate3) {
+        init2 = 0;
+    }
+    else {
+        init2 = exe::ShipAiPathNode_Init(allocate3, &vector2f2, self->field_38);
+    }
+    self->classReference168 = floatOf(init2);
+    exe::ShipAiPathNode_LinkNext(at<s32>(self, 32), init2);
+    const float result = callVirtualFloat(pointer<void>(self->field_3C), 20);
+    const s32 value4 = at<s32>(self, 32);
+    pointer<ShipAiPathNode>(value4)->seed = result;
+    pointer<ShipAiPathNode>(value4)->isStart = 1;
+    return 1;
+}
+
+// 9E3C00
+// to polish: block left with break, long
+void ShipAiPathPlan_NextPathPoint(ShipAiPathPlan* self, Object_37* object) {
+    self->field_60 = object->field_0;
+    self->field_64 = object->field_4;
+    self->field_4C = 1.0f;
+    self->field_50 = object->field_0;
+    self->field_54 = object->field_4;
+    object->shipAiPathNode_1C.address = 0;
+    object->field_18.address = 0;
+    if (!self->first) {
+        self->value2c4 = 0;
+        object->field_8 = object->field_0;
+        object->field_C = object->field_4;
+        object->field_21 = 0;
+        object->field_20 = 0;
+        object->field_10 = object->field_0;
+        object->field_14 = object->field_4;
+        return;
+    }
+    object->field_21 = 1;
+    s32 i = self->value2c4;
+    auto* first = self->first.get();
+    ShipAiPathNode* shipAiPathNode_8{};
+    float x{};
+    ShipAiPathNode* shipAiPathNode_C{};
+    float x2{};
+    for (; i > 0; --i) {
+        do {
+            if (first->choice == 0) {
+                shipAiPathNode_8 = first->place.shipAiPathNode_8.get();
+                if (!shipAiPathNode_8) {
+                    first->choice = first->place.shipAiPathNode_C.address != 0;
+                }
+                else {
+                    shipAiPathNode_C = first->place.shipAiPathNode_C.get();
+                    if (shipAiPathNode_C) {
+                        x = first->nextPenalty + first->nextLength + shipAiPathNode_8->costBehind;
+                        x2 = first->otherPenalty + first->otherLength + shipAiPathNode_C->costBehind;
+                        if (!(x2 >= x)) {
+                            first->choice = 1;
+                            break;
+                        }
+                    }
+                    first->choice = -1;
+                }
+            }
+        } while (false);
+        auto* shipAiPathNode_C2 = first->place.shipAiPathNode_C.get();
+        if (shipAiPathNode_C2 && first->choice == 1) {
+            first = shipAiPathNode_C2;
+        }
+        else {
+            auto* shipAiPathNode_82 = first->place.shipAiPathNode_8.get();
+            first = shipAiPathNode_82 && first->choice == -1 ? shipAiPathNode_82 : nullptr;
+        }
+    }
+    ShipAiPathNode* shipAiPathNode_C3{};
+    ShipAiPathNode* shipAiPathNode_C4{};
+    do {
+        exe::ShipAiPathNode_DecideDirection(first);
+        shipAiPathNode_C3 = first->place.shipAiPathNode_C.get();
+        if (!shipAiPathNode_C3 || first->choice != 1) {
+            shipAiPathNode_C3 = first->place.shipAiPathNode_8.get();
+            if (!shipAiPathNode_C3 || first->choice != -1) {
+                shipAiPathNode_C3 = nullptr;
+                shipAiPathNode_C4 = nullptr;
+                break;
+            }
+        }
+        if (!shipAiPathNode_C3) {
+            shipAiPathNode_C4 = nullptr;
+        }
+        else {
+            exe::ShipAiPathNode_DecideDirection(shipAiPathNode_C3);
+            shipAiPathNode_C4 = shipAiPathNode_C3->place.shipAiPathNode_C.get();
+            if (!shipAiPathNode_C4 || shipAiPathNode_C3->choice != 1) {
+                shipAiPathNode_C4 = shipAiPathNode_C3->place.shipAiPathNode_8.get();
+                if (!shipAiPathNode_C4 || shipAiPathNode_C3->choice != -1) shipAiPathNode_C4 = nullptr;
+            }
+        }
+    } while (false);
+    if (!shipAiPathNode_C4) {
+        object->field_20 = 1;
+        if (!shipAiPathNode_C3) {
+            object->field_8 = object->field_0;
+            object->field_C = object->field_4;
+            object->shipAiPathNode_1C.address = addressOf(shipAiPathNode_C3);
+            return;
+        }
+        shipAiPathNode_C4 = shipAiPathNode_C3;
+    }
+    else {
+        object->field_20 = 0;
+    }
+    auto* cornerRecord = shipAiPathNode_C3->cornerRecord.get();
+    if (!cornerRecord) cornerRecord = &shipAiPathNode_C3->place;
+    Object_38 local{};
+    local.field_0 = cornerRecord->field_0;
+    local.field_4 = cornerRecord->field_4;
+    Object_39 local2{};
+    if (shipAiPathNode_C3->cornerRecord) {
+        auto* child_3C = self->field_3C.get();
+        const float turnLimitAt = exe::UnitAiOrder_TurnLimitAt(advance(child_3C, child_3C->field_B40 * 84 + 2712), &local);
+        auto* object2 = &shipAiPathNode_C3->cornerRecord->field_10;
+        local2.field_8 = turnLimitAt * object2->field_0;
+        local2.field_C = turnLimitAt * object2->field_4;
+        local.field_0 = local2.field_8 + local.field_0;
+        local.field_4 = local2.field_C + local.field_4;
+    }
+    const float x_0 = local.field_0;
+    local2.field_0 = object->field_0;
+    local2.field_4 = object->field_4;
+    auto* object3 = &shipAiPathNode_C4->place;
+    Vector2f vector2f{};
+    vector2f.field_0 = x_0 - first->place.field_0;
+    const float x_4 = local.field_4;
+    vector2f.field_4 = x_4 - first->place.field_4;
+    local2.field_8 = object3->field_0 - x_0;
+    local2.field_C = object3->field_4 - x_4;
+    const float x3 = x_0 - local2.field_0;
+    const float x4 = x_4 - local2.field_4;
+    const float x5 = x3 * x3 + x4 * x4;
+    const float x6 = !(x5 > 1e-10) ? 0.0f : std::sqrt(x5);
+    const float x7 = exe::ShipClass_GetTurnRadius(self->field_3C->shipClass_538) * 1.5f;
+    float x8 = self->field_3C->field_9C8 * 0.75f;
+    const float x_02 = vector2f.field_0;
+    const float x_42 = vector2f.field_4;
+    const float x9 = x_02 * x_02 + x_42 * x_42;
+    const float x10 = !(x9 > 1e-10) ? 0.0f : std::sqrt(x9);
+    const float x_8 = local2.field_8;
+    const float x_C = local2.field_C;
+    const float x11 = x_8 * x_8 + x_C * x_C;
+    float x12 = !(x11 > 1e-10) ? 0.0f : std::sqrt(x11);
+    float x_14{};
+    s32 value{};
+    if ((shipAiPathNode_C3->place.shipAiPathNode_8 || shipAiPathNode_C3->place.shipAiPathNode_C) && !(1.0f > x12)) {
+        const float x_03 = local.field_0;
+        object->field_20 = 0;
+        object->field_10 = x_03;
+        const float x_04 = vector2f.field_0;
+        const float x13 = -x10;
+        object->field_14 = local.field_4;
+        const float x14 = x_04 / x13;
+        local2.field_10 = x14;
+        const float x15 = vector2f.field_4 / x13;
+        local2.field_14 = x15;
+        vector2f.field_0 = x14 + local2.field_8 / x12;
+        vector2f.field_4 = x15 + local2.field_C / x12;
+        const float lengthWithCutoff = exe::Vector2f_LengthWithCutoff(&vector2f);
+        if (1e-06f > lengthWithCutoff) {
+            float x_82{};
+            if (s8(shipAiPathNode_C3->side) >= 0) {
+                vector2f.field_0 = -0.0f - local2.field_C;
+                x_82 = local2.field_8;
+            }
+            else {
+                vector2f.field_0 = local2.field_C;
+                x_82 = -0.0f - local2.field_8;
+            }
+            vector2f.field_4 = x_82;
+        }
+        else {
+            x12 = lengthWithCutoff;
+        }
+        float x_05{};
+        float x_43{};
+        do {
+            const s32 value_20 = object->field_20;
+            vector2f.field_0 /= x12;
+            vector2f.field_4 /= x12;
+            x_43 = vector2f.field_4;
+            x_05 = vector2f.field_0;
+            if (value_20 == 0) {
+                local2.field_18.centre = -local2.field_C;
+                const float centre = local2.field_18.centre;
+                const float x_83 = local2.field_8;
+                const float x16 = (local2.field_4 - shipAiPathNode_C3->place.field_4) * x_83 + (local2.field_0 - shipAiPathNode_C3->place.field_0) * centre;
+                if (-1.0f > x16 * (x_83 * x_43 + centre * x_05)) {
+                    value = 1;
+                    break;
+                }
+            }
+            value = 0;
+        } while (false);
+        vector2f.field_0 = x_05 * x7;
+        local2.field_20 = x7;
+        vector2f.field_4 = x_43 * x7;
+        local2.field_8 = local.field_0 + vector2f.field_0;
+        local2.field_C = local.field_4 + vector2f.field_4;
+        const float x_84 = local2.field_8;
+        local2.field_10 = x_84;
+        const float x_C2 = local2.field_C;
+        local2.field_14 = x_C2;
+        self->field_64 = x_C2;
+        self->field_60 = x_84;
+        self->field_4C = x7;
+        local2.field_18.centre = x_84;
+        local2.field_1C = x_C2;
+        exe::Circle2f_TangentPointPair(&local2.field_18, &local2, &local2.field_10, &vector2f);
+        if (s8(shipAiPathNode_C3->side) < 0) {
+            local2.field_10 = vector2f.field_0;
+            local2.field_14 = vector2f.field_4;
+        }
+        local2.field_8 = local2.field_10 - local2.field_0;
+        x_14 = local2.field_14;
+    }
+    else {
+        const float x_06 = local.field_0;
+        object->field_20 = 1;
+        local2.field_8 = x_06 - local2.field_0;
+        x_14 = local.field_4;
+        value = 0;
+    }
+    auto* shipAiPathNode_83 = shipAiPathNode_C3->place.shipAiPathNode_8.get();
+    local2.field_C = x_14 - local2.field_4;
+    vector2f.field_0 = local2.field_8;
+    vector2f.field_4 = local2.field_C;
+    if (!shipAiPathNode_83 && !shipAiPathNode_C3->place.shipAiPathNode_C) {
+        if (x8 > x6) x8 = x6;
+    }
+    else if (x7 > x6 || u8(value) != 0) {
+        auto* singleton = exe::AvoidZoneManager_GetSingleton(0);
+        if (!exe::AvoidZoneManager_SegmentHitPoint(singleton, self->field_38, &local2, object3, &local2.field_10)) ++self->value2c4;
+    }
+    if (object->field_20 == 0) {
+        const s32 side = shipAiPathNode_C3->side;
+        auto* shipAiPathNode = s8(side) <= 0 ? pointer<ShipAiPathNode>(u8(side) != 0) : pointer<ShipAiPathNode>(0x2);
+        object->shipAiPathNode_1C.address = addressOf(shipAiPathNode);
+        object->field_18.address = shipAiPathNode_C3->cornerRecord.address;
+    }
+    const float x_07 = vector2f.field_0;
+    const float x_44 = vector2f.field_4;
+    const float x17 = x_07 * x_07 + x_44 * x_44;
+    float x18 = !(x17 > 1e-10) ? 0.0f : std::sqrt(x17);
+    if (0.1f > x18) x18 = 0.1f;
+    if (x6 > x8) x8 = x6;
+    const float x19 = x8 / x18;
+    vector2f.field_0 = x19 * vector2f.field_0;
+    vector2f.field_4 = x19 * vector2f.field_4;
+    vector2f.field_0 += local2.field_0;
+    vector2f.field_4 += local2.field_4;
+    const float x_08 = vector2f.field_0;
+    self->field_50 = x_08;
+    const float x_45 = vector2f.field_4;
+    self->field_54 = x_45;
+    object->field_C = x_45;
+    object->field_8 = x_08;
+}
+
+// 9E4330
+ShipAi* ShipAi_NavigationBlockConstruct(ShipAi* self, EntityPose* ship) {
+    auto* shipAi = as<ShipAi>(&self->field_4);
+    self->turnBudget08 = kTable_ShipAi;
+    part<u8>(shipAi->field_40, 1) = 1;
+    std::memset(shipAi, 0, 65u);
+    auto* object = as<Object_7>(self->items_46);
+    object->field_100 = 1;
+    std::memset(object, 0, 256u);
+    self->field_148 = 0.0f;
+    self->field_14C = 0.0f;
+    self->field_170 = 0.0f;
+    part<u8>(self->field_160, 0) = 0;
+    self->field_164 = 0.0f;
+    self->field_168 = 0;
+    self->field_15C = 1e+11f;
+    self->field_158 = 1e+11f;
+    exe::ShipAi_NavigationBlockSeedDefaults(&self->field_1AC.field_18);
+    self->field_3EA = 0;
+    self->field_3E9 = 0;
+    self->field_3E8 = 0;
+    auto* object2 = &self->field_808;
+    s32 value = 11;
+    for (;;) {
+        object2->field_14 = 0;
+        object2->field_0 = 1;
+        object2->field_24 = 0;
+        object2 = advance(object2, 44);
+        const s32 value2 = value - 1;
+        if (value - 1 < 0) break;
+        value = value2;
+    }
+    self->field_A3C = 0;
+    self->field_A40 = 0;
+    self->field_A38 = -1;
+    self->field_A24 = 1;
+    self->field_A5C = 0;
+    self->field_A60 = 0;
+    self->field_A58 = -1;
+    self->field_A44 = 1;
+    self->field_A7C = 0;
+    self->field_A80 = 0;
+    self->field_A78 = -1;
+    self->field_A64 = 1;
+    self->field_A1C = 0;
+    self->field_A20 = -1.0f;
+    self->field_A18 = 0;
+    self->field_A90 = 0;
+    self->entityPose_3FC.address = addressOf(ship);
+    EntityPose* entityPose{};
+    if (ship && callVirtual<bool>(ship, 23, {8})) {
+        entityPose = ship;
+    }
+    else {
+        entityPose = nullptr;
+    }
+    self->entityPose_3F8.address = addressOf(entityPose);
+    self->field_168 = ship->shipClass_538->field_570;
+    const float result = exe::ShipClass_TurnCircleRadiusAtThrottle(self->entityPose_3FC->shipClass_538, 1.0f);
+    auto* entityPose_3FC = self->entityPose_3FC.get();
+    self->field_3C8 = result;
+    self->field_3E4 = entityPose_3FC->field_9C8 * 0.45f;
+    float x = entityPose_3FC->shipClass_538->topSpeed * 1.5f;
+    const float x2 = entityPose_3FC->field_9C8 * 0.4f;
+    if (x2 > x) x = x2;
+    self->field_3D4 = x;
+    self->field_3D8 = 1.5f * x;
+    const float result2 = exe::ShipClass_TurnCircleRadiusAtThrottle(entityPose_3FC->shipClass_538, 0x3f666666);
+    auto* entityPose_3FC2 = self->entityPose_3FC.get();
+    self->field_3CC = result2;
+    float x_4F8 = entityPose_3FC2->shipClass_538->field_4F8;
+    if (0.06981317f > x_4F8) x_4F8 = 0.06981317f;
+    const float x_3C8 = self->field_3C8;
+    self->field_3D0 = x_4F8;
+    float x3 = x_3C8 + x_3C8;
+    self->field_340 = x3;
+    self->field_1AC.field_8 = self->field_3E4 / (result2 * 1.5f);
+    const float x_9C8 = entityPose_3FC2->field_9C8;
+    self->entityPose_260.address = addressOf(entityPose_3FC2);
+    self->field_1AC.field_C = bitsOf(std::sqrt(result2 * result2 - x_9C8 * x_9C8 * 0.25f));
+    self->entityPose_2C8.address = addressOf(entityPose_3FC2);
+    if (2.5e+02f > x3) x3 = 2.5e+02f;
+    self->field_318 = x3;
+    self->items_400[0] = 0u;
+    self->items_404[128] = 0u;
+    self->field_148 = -exe::Random_UniformFloatRange(0, 0, 1.0f);
+    self->field_A84 = 0.0f;
+    self->field_A88 = 0.0f;
+    self->field_A8C = 0.0f;
+    self->field_3F0 = 3;
+    self->field_3EC = 1;
+    self->field_3F4 = 1;
+    self->field_3F5 = 0;
+    exe::ShipAi_HullPreStep(self, 1);
+    return self;
+}
+
+// 9E4920
+ShipAiSubAttack* function_9E4920(ShipAiSubAttack* self, u32 arg1) {
+    exe::ShipAiObserverMember_DestructBody(&self->seeded);
+    self->intervalC8 = kTable_Vt00D056D0;
+    if (arg1 & 1) exe::free(self);
+    return self;
+}
+
+// ---- functions whose arguments come in registers
+void enter_9DE2F0(Cpu& c) { enterPrivate(c, 0, [&] { return ShipAi_RebuildHullGeometry(incoming<ShipAi*>(c.ecx), incoming<s32>(c.eax)); }); }
+void enter_9E2F10(Cpu& c) { enterPrivate(c, 1, [&] { return ShipAiGoalMember_OnObservedReleased(incoming<ShipAi*>(c.ecx), incoming<s32>(c.eax), incomingArgument<Object_22*>(c, 0)); }); }
+
+x32::Rep rows[] = {
+    {0x9DDCC0, "auto_ai", "ShipAiDebug_Draw", GAME_MEMBER(ShipAiDebug_Draw)},
+    {0x9DE2F0, "auto_ai", "ShipAi_RebuildHullGeometry", enter_9DE2F0},
+    {0x9DFCB0, "auto_ai", "ShipAi_NavigationBlockSeedDefaults", GAME_MEMBER(ShipAi_NavigationBlockSeedDefaults)},
+    {0x9E0130, "auto_ai", "Unknown_Dtor", GAME_MEMBER(Unknown_Dtor)},
+    {0x9E0270, "auto_ai", "ShipAi_HullPreStep", GAME_MEMBER(ShipAi_HullPreStep)},
+    {0x9E04E0, "auto_ai", "ShipAi_BuildThrottleCostProfile", GAME_MEMBER(ShipAi_BuildThrottleCostProfile)},
+    {0x9E2F10, "auto_ai", "ShipAiGoalMember_OnObservedReleased", enter_9E2F10},
+    {0x9E3330, "auto_ai", "ShipAiPathSearch_ExpandEdge", GAME_MEMBER(ShipAiPathSearch_ExpandEdge)},
+    {0x9E3780, "auto_ai", "ShipAi_RequestPathPlan", GAME_MEMBER(ShipAi_RequestPathPlan)},
+    {0x9E3C00, "auto_ai", "ShipAiPathPlan_NextPathPoint", GAME_MEMBER(ShipAiPathPlan_NextPathPoint)},
+    {0x9E4330, "auto_ai", "ShipAi_NavigationBlockConstruct", GAME_MEMBER(ShipAi_NavigationBlockConstruct)},
+    {0x9E4920, "auto_ai", "function_9E4920", GAME_MEMBER(function_9E4920)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

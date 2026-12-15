@@ -1,0 +1,22 @@
+// xnetwork8dcbf0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#pragma once
+#include "xnetwork8dcbf0e_types.h"
+
+namespace game::xnetwork8dcbf0e {
+constexpr u32 kTable_SessionMessage59 = 0xD1608C;   // table of functions
+constexpr u32 kTable_SessionMessage60 = 0xD160A0;   // table of functions
+constexpr u32 kTable_SessionMessage61 = 0xD160B4;   // table of functions
+constexpr u32 kTable_SessionMessageRoot = 0xCE4974;   // table of functions
+namespace exe {
+inline s32 BitCursor_ReadUnsignedByte(Word self, Word a1, Word a2) { return call<s32>(0x428C70, self, {a1, a2}); }
+inline s32 BitCursor_ReadBoolean(Word self, Word a1) { return call<s32>(0x428D70, self, {a1}); }
+inline s32 BitCursor_WriteByteBits(Word self, Word a1, Word a2) { return call<s32>(0x428FF0, self, {a1, a2}); }
+inline s32 BitCursor_WriteBoolean(Word self, Word a1) { return call<s32>(0x4290B0, self, {a1}); }
+inline s32 BitCursor_ReadNumericFloatArray(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<s32>(0x4294F0, self, {a1, a2, a3, a4, a5, a6}); }
+inline s32 BitCursor_WriteNumericFloatArray(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<s32>(0x429790, self, {a1, a2, a3, a4, a5, a6}); }
+inline s32 BitCursor_WriteOwnedString(Word self, Word a1) { return call<s32>(0x429AC0, self, {a1}); }
+inline s32 BitCursor_ReadOwnedString(Word self, Word a1) { return call<s32>(0x429F20, self, {a1}); }
+inline s32 SessionMessage_ConstructBase(Word self, Word a1) { return call<s32>(0x75B430, self, {a1}); }
+}
+}

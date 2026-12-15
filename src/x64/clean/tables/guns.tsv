@@ -1,0 +1,17 @@
+va	name	entry	kind	ret_n	stack_args	regs_in	result	keeps_besides_ebx_esi_edi_ebp	naked	clean_version	calls_per_s	in_flight	source
+00438B10	BSP_Math_SubtractWrappedAngle	guns32_sub_wrapped_438b10	hand	8	float,float		st0	eax,ecx,edx,xmm			25232	hooked	modules/guns/src/guns_game32.cpp
+006FE0D0	BSP_MSTGun_Tick	guns32_mstgun_tick_6fe0d0	hand	4	float	ecx	?				0	hooked	modules/guns/src/guns_game32.cpp
+0070C210	BSP_FlakProjectile_Detonate	guns32_flak_detonate_70c210	hand	4	unused	ecx	-				1	hooked	modules/guns/src/guns_game32.cpp
+0070C370	BSP_FlakProjectile_TickAdvance	guns32_flak_tick_70c370	hand	4	float	ecx	?			weapon64	27	hooked	modules/guns/src/guns_game32.cpp
+00727E30	BSP_Gun_FireIfReady	guns32_fire_if_ready_727e30	hand	0		ecx	al				238	hooked	modules/guns/src/guns_game32.cpp
+0072AD40	BSP_Gun_AgePendingTimers	guns32_age_pending_72ad40	hand	4	float	ecx	-	ecx,xmm			0	hooked	modules/guns/src/guns_game32.cpp
+0072D130	BSP_Gun_FixedStepTick	guns32_fixed_step_72d130	hand	4	float	ecx	-				30633	hooked	modules/guns/src/guns_game32.cpp
+00730160	BSP_Gun_Fire	guns32_gun_fire_730160	hand	12	unused,unused,unused	ecx	?			weapon64	97	hooked	modules/guns/src/guns_game32.cpp
+0084C4E0	BSP_STGun_FireIfReady	guns32_stgun_fire_if_ready_84c4e0	hand	0		ecx	?				119	hooked	modules/guns/src/guns_game32.cpp
+0084C5B0	BSP_TurningGun_FixedStepTickWithFireSync	guns32_turning_fixed_step_84c5b0	hand	4	float	ecx	-				18746	hooked	modules/guns/src/guns_game32.cpp
+0085A270	BSP_TurningGun_Update	guns32_update_85a270	hand	4	float	ecx,edi	?				0	hooked	modules/guns/src/guns_game32.cpp
+0085AD80	BSP_TurningGun_StepAim	guns32_step_aim_85ad80	hand	4	float	ecx	?			weapon64	175678	hooked	modules/guns/src/guns_game32.cpp
+008FB8D0	BSP_Math_SolveInterceptTime	guns32_intercept_time_8fb8d0	hand	16	float,float,u32,float	ecx,edx	eax				0	hooked	modules/guns/src/guns_game32.cpp
+008FBB00	BSP_Math_SolveInterceptPoint	guns32_intercept_point_8fbb00	hand	12	float,float,u32	ecx,edx	al			weapon64	0	hooked	modules/guns/src/guns_game32.cpp
+00901C20	BSP_GunBot_InterceptSolution	guns32_intercept_solution_901c20	hand	16	float,unused,u32,u32	ecx,edx	-			weapon64	1866	hooked	modules/guns/src/guns_game32.cpp
+00902920	BSP_GunBot_LeadAimTick	guns32_lead_aim_tick_902920	hand	4	float	ecx	?			weapon64	27569	hooked	modules/guns/src/guns_game32.cpp

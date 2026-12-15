@@ -1,0 +1,109 @@
+// landing_ship.cpp - a landing craft: it asks the nearest base of the enemy for a place on the beach, lowers its ramp, lets the soldiers out and leaves the game.
+#include "site_types.h"
+
+namespace ships {
+namespace {
+constexpr u32 kVehiclePart = 0x310;
+bool isGuestNow() { return theGame()->sessionMode == 2; }
+
+// ---- the place on the beach
+enum Refusal : s32 { kHasPlace = -8, kBaseIsFull = -4, kAccepted = 1 };      // below -4: no base near enough
+s32 askForLanding(LandingShip* ship) {
+    if (ship->landingPlace) return kHasPlace;
+    s32 reason = 0;
+    Unit* const base = fastcall<Unit*, 0x6F2C30>(&ship->place(), static_cast<u32>(ship->side), 2, &reason);
+    if (!base) return reason - 8;
+    auto* const place = thiscall<LandingPlace*, 0x6F2A50>(base, ship);
+    if (!place) return kBaseIsFull;
+    setRef(ship->landingPlace, place);
+    u32 message[16];
+    send(ship, *thiscall<const Message*, 0x749D90>(message, place, base), kToAll);
+    return kAccepted;
+}
+struct MoveTarget { u8 unknown00, hasPlace, unknown02[2]; Ref<Unit> unit; Vec3 place; float unknown14; };
+void beginLanding(LandingShip* ship, Unit* landingPlace, Unit* base) {
+    constexpr float kSecondsPerCraft = 1.5f;                                 // they land one after the other
+    auto* const lock = reinterpret_cast<const Ref<game::Lock>*>(reinterpret_cast<const u8*>(base) + 0x764)->get();
+    const game::Guard guard(lock);
+    setRef(ship->landingBase, base);
+    ship->landingPlace.address = game::addressOf(landingPlace);
+    thiscall<void, 0x6AC490>(landingPlace, ship);
+    ship->landingDelay = (static_cast<float>(ship->number) + randomBetween(0.0f, 0.75f)) * kSecondsPerCraft;
+    thiscall<void, 0x4A4520>(reinterpret_cast<const Ref<void>*>(reinterpret_cast<const u8*>(theGame()) + 0x21D0)->get(), landingPlace, base, ship);       // the soldiers
+    if (isGuestNow()) return;
+    const MoveTarget target{0, 1, {}, {}, landingPlace->place(), 0.0f};
+    constexpr u32 kMoveCommand = 0xE08FA0;
+    thiscall<void, 0x77D600>(ship, kMoveCommand, &target, 1);
+}
+struct LandingEntry { Ref<u8> unit, unknown04, otherUnit; };
+void leaveLandingPlace(const u8* place) {                                    // its craft is gone: the soldiers of every entry stop
+    auto* const soldiers = reinterpret_cast<const Ref<void>*>(reinterpret_cast<const u8*>(theGame()) + 0x21D0)->get();
+    if (!soldiers) return;
+    struct Node { Ref<Node> next, previous; Ref<LandingEntry> entry; };
+    const Node* const end = reinterpret_cast<const Ref<Node>*>(place + 0x200)->get();
+    for (const Node* node = end->next.get(); node != end;) {
+        const Node* const next = node->next.get();
+        u8* const unit = node->entry->unit ? node->entry->unit.get() : node->entry->otherUnit.get();
+        thiscall<void, 0x48CB30>(soldiers, unit ? unit + 0x1E4 : nullptr);
+        node = next;
+    }
+}
+void isWrecked(LandingShip* ship) {
+    if (ship->landingPlace) thiscall<void, 0x6AC550>(ship->landingPlace.get());
+    thiscall<void, 0x824B60>(ship);
+}
+
+// ---- on the beach
+void lowerRamp(LandingShip* ship) {
+    struct Node { union { FIELD(0x5C, u8, freshness); FIELD(0x120, Vec3, worldPlace); }; };
+    ship->rampIsDown = ship->standsStill = 1;
+    auto* const node = reinterpret_cast<Node*>(ship->ramps->node.get());
+    if (!(node->freshness & 2)) thiscall<void, 0xB6DB70>(node);
+    ship->rampPlace = node->worldPlace;
+    ship->standPose = ship->placeInParent;
+}
+void showPlace(u8* vehiclePart, float seconds) {
+    auto* const ship = reinterpret_cast<LandingShip*>(vehiclePart - kVehiclePart);
+    if (!ship->standsStill) return thiscall<void, 0x811AB0>(vehiclePart, seconds);
+    ship->placeInParent = ship->standPose;                                   // the waves do not move it
+    ship->worldIsFresh = ship->inverseIsFresh = 0;
+    for (Unit* part = ship->firstPart.get(); part; part = part->nextPart.get()) forgetPose(part);
+}
+void move(u8* vehiclePart, float seconds) {                                  // as a ship, and then: its soldiers fight the base
+    thiscall<void, 0x825F20>(vehiclePart, seconds);
+    auto* const ship = reinterpret_cast<LandingShip*>(vehiclePart - kVehiclePart);
+    if (isGuestNow()) return;
+    constexpr DeathWay kVanishes{2};
+    if (ship->isDead) { if (ship->isFinished) kill(ship, kVanishes); return; }
+    Unit* const base = ship->landingBase.get();
+    if (!base) return;
+    if (base->side == ship->side) return kill(ship, kVanishes);              // the base is taken
+    if (!ship->rampIsDown || fastcall<s32, 0x803CE0>(reinterpret_cast<const void*>(static_cast<uintptr_t>(ship->side)), game::addressOf(base)) != kEnemy) return;
+    const s32 strength = *reinterpret_cast<const s32*>(reinterpret_cast<const u8*>(ship->shipClass.get()) + 0x80C);
+    const float perSecond = static_cast<float>(strength) - static_cast<Living*>(base)->armour;
+    if (perSecond > 0.0f) damage(base, perSecond * seconds);
+}
+void finishLanding(LandingShip* ship) {                                      // thisTable[ship].LandingFinished = true
+    const game::Guard guard(unitsLock());
+    const game::OwnedString key("LandingFinished");
+    {
+        lua_cpp::LuaValue self;
+        thiscall<void, 0xB673A0>(thiscall<const void*, 0x927B40>(ship, static_cast<lua_cpp::LuaObject*>(&self)), &key, 1);
+    }
+    ship->isFinished = 1;
+    if (events()) thiscall<void, 0x986820>(events(), ship);
+}
+
+x32::Rep rows[] = {
+    {0x74A4C0, "ship_landing", "askForLanding", GAME_MEMBER(askForLanding)},
+    {0x74A990, "ship_landing", "beginLanding", GAME_MEMBER(beginLanding)},
+    {0x6AC550, "ship_landing", "leaveLandingPlace", GAME_MEMBER(leaveLandingPlace)},
+    {0x7497F0, "ship_landing", "isWrecked", GAME_MEMBER(isWrecked)},
+    {0x74A420, "ship_landing", "lowerRamp", GAME_MEMBER(lowerRamp)},
+    {0x74AC30, "ship_landing", "showPlace", GAME_MEMBER(showPlace)},
+    {0x749B20, "ship_landing", "move", GAME_MEMBER(move)},
+    {0x74AD90, "ship_landing", "finishLanding", GAME_MEMBER(finishLanding)},
+};
+const bool installed = game::install(rows);
+}  // namespace
+}  // namespace ships

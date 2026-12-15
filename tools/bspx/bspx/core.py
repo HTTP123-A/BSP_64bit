@@ -51,6 +51,7 @@ P = {
     'run_py': j(SRC, 'tools', 'run.py'),
     'translated_py': j(SRC, 'tools', 'translated.py'),
     'setup_ps1': j(SRC, 'tools', 'setup', 'setup.ps1'),
+    'build_game_ps1': j(SRC, 'tools', 'setup', 'build_game.ps1'),   # the old setup.ps1 (build + place game data), 16/12
     'local_json': j(SRC, 'local.json'),
     'game': j(SRC, 'out', 'game'),
     'replace_ini': j(SRC, 'out', 'game', 'bin', 'clean', 'replace.ini'),
@@ -77,6 +78,10 @@ P = {
     'tools_mmod': j(MOD, 'tools_mmod'),
     'mmodtool': j(MOD, 'migrate', 'mmod', 'mmodtool.exe'),
 }
+
+
+if not os.path.isfile(P['farm_hosts']) and os.path.isfile(os.path.expanduser('~/bsp_ci/farm/hosts.json')):
+    P['farm_hosts'] = os.path.expanduser('~/bsp_ci/farm/hosts.json')     # Linux queue host: the live copy (numbers only are read)
 
 
 def local_settings():
@@ -186,7 +191,14 @@ class Ctx:
             log.say('note: host %s allows idle priority only' % self.host)
             prio = 'idle'
         self.priority = prio
-        self.mem_gb = caps.get('gb')
+        mem = getattr(args, 'mem_gb', None)
+        if mem is not None and mem <= 0:
+            mem = None
+        if caps.get('gb') and (mem is None or mem > caps['gb']):
+            if mem is not None:
+                log.say('note: --mem-gb %s is above the cap of %s, using %s' % (mem, self.host, caps['gb']))
+            mem = caps['gb']
+        self.mem_gb = mem          # enforced in run(): Windows job object for the whole tree, Linux RLIMIT_AS per process
 
     def threads_or(self, default):
         n = self.threads if self.threads is not None else default
@@ -218,6 +230,9 @@ def game_state():
     except (OSError, subprocess.TimeoutExpired) as e:
         return 'unknown', str(e)
     out = r.stdout.decode('utf-8', 'replace').strip()
+    err = r.stderr.decode('utf-8', 'replace').strip()
+    if r.returncode == 1 and err:     # a crash of playing.py (e.g. no local.json in a worktree) also exits 1: that is NOT "closed"
+        return 'unknown', 'playing.py failed: ' + err.splitlines()[-1][:160]
     if r.returncode == 1:
         return 'closed', out
     if r.returncode == 0:
@@ -247,7 +262,7 @@ def run(ctx, cmd, cwd=None, env=None, what=None, writes_game=False):
     if ctx.threads is not None:
         e['BSPX_THREADS'] = str(ctx.threads)
     if ctx.mem_gb:
-        e['BSPX_MEM_GB'] = str(ctx.mem_gb)
+        e['BSPX_MEM_GB'] = str(ctx.mem_gb)          # informative; the cap itself is enforced below
     if env:
         e.update(env)
     extra = ' '.join('%s=%s' % kv for kv in (env or {}).items())
@@ -256,15 +271,35 @@ def run(ctx, cmd, cwd=None, env=None, what=None, writes_game=False):
     if ctx.dry:
         return 0
     kw = {}
+    jb = None
+    mem_mb = int(ctx.mem_gb * 1024) if ctx.mem_gb else None
+    use_job = IS_WIN and (mem_mb or ctx.priority == 'idle')   # only then: a job also ends whatever the child left running
     if IS_WIN:
-        kw['creationflags'] = CREATE_NO_WINDOW | (IDLE_PRIORITY_CLASS if ctx.priority == 'idle' else NORMAL_PRIORITY_CLASS)
-    elif ctx.priority == 'idle':
-        kw['preexec_fn'] = lambda: os.nice(19)
+        # CREATE_SUSPENDED when a job object is used: the child is put into the job before its first instruction
+        kw['creationflags'] = CREATE_NO_WINDOW | (IDLE_PRIORITY_CLASS if ctx.priority == 'idle' else NORMAL_PRIORITY_CLASS) | (0x4 if use_job else 0)
+    else:
+        kw['preexec_fn'] = _linux_limits(ctx.priority == 'idle', mem_mb)
     try:
         p = subprocess.Popen(cmd, cwd=cwd, env=e, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, **kw)
     except OSError as ex:
         ctx.log.say('error: cannot start: %s' % ex)
         return 127
+    if use_job:
+        from . import winproc
+        try:
+            jb = winproc.job(mem_mb, winproc.IDLE if ctx.priority == 'idle' else None)
+            winproc.assign_and_resume(jb, p)
+        except OSError as ex:
+            ctx.log.say('error: job object: %s' % ex)
+            try:
+                p.kill()
+            except OSError:
+                pass
+            return 127
+        if mem_mb:
+            ctx.log.write('job object: whole tree capped at %d MB' % mem_mb)
+    elif mem_mb:
+        ctx.log.write('ulimit: address space of every process capped at %d MB' % mem_mb)
     for raw in iter(p.stdout.readline, b''):
         try:
             line = raw.decode('utf-8')
@@ -274,8 +309,27 @@ def run(ctx, cmd, cwd=None, env=None, what=None, writes_game=False):
         sys.stdout.flush()
         ctx.log.write(line.rstrip('\r\n'))
     rc = p.wait()
+    if jb:
+        from . import winproc
+        pk = winproc.peak_mb(jb)
+        winproc.close(jb)                                   # KILL_ON_JOB_CLOSE: nothing it started stays behind
+        if pk is not None:
+            ctx.log.write('job peak memory %d MB' % pk)
     ctx.log.say('exit %d' % rc)
     return rc
+
+
+def _linux_limits(idle, mem_mb):
+    """preexec_fn for Linux: nice 19 for idle, and `ulimit -v` (RLIMIT_AS) when a memory cap is set. RLIMIT_AS is per process
+    (each child inherits the same cap); there is no tree-wide cap without cgroups, which need more than a plain user."""
+    def f():
+        if idle:
+            os.nice(19 - os.nice(0))
+        if mem_mb:
+            import resource
+            m = int(mem_mb) << 20
+            resource.setrlimit(resource.RLIMIT_AS, (m, m))
+    return f
 
 
 def py(script, *args):

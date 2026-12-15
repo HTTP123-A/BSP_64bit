@@ -1,0 +1,47 @@
+// xships82e5a0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xships82e5a0e_calls.h"
+
+namespace game::xships82e5a0e {
+namespace {
+// 82E5A0
+ShipIdleRecord* ShipIdleRecord_CopyConstruct(ShipIdleRecord* self, Object_2* object) {
+    exe::STL_Tree_CopyConstruct(self, object);
+    exe::STL_Tree_CopyConstruct_49DEC0(&self->field_C, advance(object, 12));
+    self->field_18 = object->field_18;
+    return self;
+}
+
+// 82E990
+void function_82E990(Object_3* self, u32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+    Object_5& local2 = argumentObject<Object_5>(2);
+    const s32 value_4 = self->field_4;
+    const u32 value = value_4 != 0 ? u32(self->field_8 - value_4 >> 4) : 0u;
+    if (value >= arg1) {
+        if (value_4 != 0) {
+            const s32 value_8 = self->field_8;
+            if (arg1 < u32(value_8 - value_4 >> 4)) {
+                const s32 value_42 = self->field_4;
+                const s32 value2 = s32(arg1 * 16) + value_42;
+                Object_4 local{};
+                local.field_4 = value_42;
+                exe::function_82DD80(self, &local, self, value2, self, value_8);
+            }
+        }
+    }
+    else {
+        const s32 value3 = value_4 == 0 ? 0 : self->field_8 - value_4 >> 4;
+        const s32 value_82 = self->field_8;
+        exe::STL_Vector_InsertN(self, self, value_82, s32(arg1) - value3, &local2);
+    }
+    const s32 value_43 = local2.field_4;
+    if (value_43 != 0) exe::free(value_43);
+}
+
+x32::Rep rows[] = {
+    {0x82E5A0, "auto_ships", "ShipIdleRecord_CopyConstruct", GAME_MEMBER(ShipIdleRecord_CopyConstruct)},
+    {0x82E990, "auto_ships", "function_82E990", GAME_MEMBER(function_82E990)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

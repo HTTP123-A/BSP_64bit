@@ -1,0 +1,21 @@
+// xscene8f4f00e_types.h - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#pragma once
+#include "../auto/auto_support.h"
+
+namespace game::xscene8f4f00e {
+#pragma pack(push, 1)
+struct EnumTable;
+struct EnumRegistry;
+
+struct EnumTable {
+    s32 field_0;
+};
+static_assert(sizeof(EnumTable) == 0x4);
+struct EnumRegistry {
+    s32 field_0;
+    EnumTable field_4;
+};
+static_assert(sizeof(EnumRegistry) == 0x8);
+#pragma pack(pop)
+}

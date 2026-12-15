@@ -1,0 +1,16 @@
+// by hand: fix_network, 15.12.2026; the judge: proven
+#include "h84da20_calls.h"
+
+namespace game::h84da20 {
+namespace {
+// 84DA20
+s32 function_84DA20(PlaneSquadronCommandBlock* self, Object_2* object) {
+    return callVirtual<s32>(object, 0, {self});
+}
+
+x32::Rep rows[] = {
+    {0x84DA20, "auto_planes", "function_84DA20", GAME_MEMBER(function_84DA20)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

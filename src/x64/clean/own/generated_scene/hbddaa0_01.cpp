@@ -1,0 +1,29 @@
+// by hand: fix_scene, 15.12.2026; the judge: weak
+#include "hbddaa0_calls.h"
+
+namespace game::hbddaa0 {
+namespace {
+// BDDAA0
+// tries all prefixes (folders) that are known for the extension
+bool VFS_TryExtensionPrefixes(VFS* self, String* found, const String* name, const String* extension) {
+    ExtensionIndex* index = &self->extensions;
+    const IndexNode* last = exe::VFS_ExtensionPrefixUpperBound(index, extension);
+    IndexIterator place{};
+    place.node.address = addressOf(exe::PhysicalDirectory_LowerBoundIndexedName(index, extension));
+    place.index.address = addressOf(index);
+    for (; place.node.get() != last && place.node.get() != index->end.get(); exe::PhysicalDirectory_AdvanceIndexIterator(&place)) {
+        OwnedString candidate;
+        candidate.assign(place.node->prefix);
+        if (!exe::VFS_TryConstructedCandidate(self, &candidate, name, extension)) continue;
+        found->assign(candidate);
+        return true;
+    }
+    return false;
+}
+
+x32::Rep rows[] = {
+    {0xBDDAA0, "auto_scene", "VFS_TryExtensionPrefixes", GAME_MEMBER(VFS_TryExtensionPrefixes)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

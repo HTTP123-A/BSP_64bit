@@ -1,0 +1,42 @@
+JUDGE REPAIRED, RESULTS OF nearestPoint AND commandGoal (15/12)
+  nearestPoint 4F4B50 and commandGoal 9DBCC0 gave nothing back; the game reads the address of the answer in eax (41AEA0, 9F1420). Repaired in ffa6ff1. test::gameCaller in the harness runs a game function over our versions.
+  The random test (ai_linux.py test) took 0 and 1, or two pointers, as equal. Now only real floats may differ, and the judge is built from today's fn_tools/ora. OLD RANDOM NUMBERS BELOW ARE NOT VALID.
+  New: ai_ships 71 of 106 equal, ai_targets 16 of 18, ai_rules 126 of 172. All others but 4 are equal in their made-up battle (9E9190, 9F3090, 9E9EB0: known last digit; A18570: a jump, the random test pops nothing for it).
+  Random test gives no answer for 10 functions of submarine tubes and depth charges (the search for inputs takes too long); made-up battles cover them.
+
+AI lane, state 14/12/2026, 23:30. Two branches: ai_clean (hand-written; master = TRAIN3 is merged) and autocpp_ai (generator lane, folder agents\sub\autocpp_ai).
+
+HAND-WRITTEN: ai_rules, ai_ships, ai_targets = on in clean/own/ai/switches.tsv. No code changed since TRAIN3.
+  The 12 different ones of ai_ships, the crash 9E9BC0 and 9F3240 are examined: no real fault found (values no game state has, padding bytes, extra calls without effect, last digit at a limit).
+  NOT RUN: register test (reg.sh), full MSVC build after the merge (stopped by rule 9; 19 of 26 entries compiled; ai_clean_flight did not find its source in gen_src\dll\features, reason not examined).
+  SETTLED: A1EEF0, A25B90 and A26510 (planSiege, 20 of 400) differed after the merge because of the TEST only. The new tests/writer/harness.cpp puts our replacements in front of the stand-ins, on our side only,
+    so the notes of the stand-ins were missing there. Old harness + new code (shared code of B4): 21 of 21 equal; new harness + old code: the same differences. Repaired with hasStandIn (harness, stage).
+    Two new tests with the real functions behind (695870, A08420): equal. Full stage after it: only the five known last-digit cases differ.
+  ai_rules: a recording of USN15, IJN11, IJN01 had no call of it (a1d8b). The campaign flights say little about the planners; a skirmish (island capture, siege ...) is needed.
+  9D6B40: two callers pass fixed limits inside -1.5..1.5; the third (9F4878) passes the result of 9EC7C0, whose upper limit is not followed to the end.
+GENERATOR, first complete run, old core, 1139 functions: 319 equal + 72 equal to polish, 213 weak, 272 untested, 24 wrong, 239 not written. Report obj/auto/ai_report1.txt, text obj/auto/run1_out.
+  NOTHING of it is read, committed or handed over. Old core: some constructors were written as void ("result not known"), so run again with the new core before use.
+  Plug-in autocpp/subjects/ai.py: class tree, types of fields, parts (plan of a pilot task, links of an approach), PilotBot functions that really belong to PilotPlan / PilotLinks / ChanceGun.
+  Helpers in autocpp/subjects/ai_tools (paths inside point to the session scratch folder): go.sh = names + dry run of all functions + table of fields without a name; sh.py VA = one function.
+  OPEN FAULT in the plug-in: parts of objects and objects on the stack take a wrong class (example 9FADA0: error vector becomes a BotTaskPullUp). trace.py shows which function joins them. Solve or switch off
+  the patches merge/embed before the next run.py. The tests do not see this: only the names are wrong.
+NEXT: 1. that fault; 2. python autocpp/run.py ai (J=3); 3. read class 1, name, move the good ones, switch on; 4. by hand: the list below.
+
+OLDER STATE (before TRAIN3)
+AI lane, state 14/12/2026 evening. Branch ai_clean, all work committed. Switches ai_rules, ai_ships, ai_targets = 0 (off). Nothing played in the game.
+
+DONE SINCE THE LAST REPORT (83 functions)
+  submarine_attack.cpp 21, captain_moves.cpp 6, captain_landing.cpp 2, captain_attacks.cpp 14, gun_ring.cpp 11, captain_gun_fight.cpp 10,
+  path_nodes.cpp +1 (9D5AE0), all switch ai_ships; squadron_targets.cpp 18, switch ai_targets. 9E5DA0 is inside scoreGuns and has no row.
+TESTS (tests/ai_linux.py build | stage [GROUP [NAME]] | test MODULE; Ubuntu only)
+  Made-up battles, not equal: 9E9190, 9F3090 (1 round each, sum of threats exactly at the limit 1), 9F3240 (3 of 1479, not examined one by one; first is a heading exactly opposite),
+  9E9EB0 (2 of 1500, last digit), A243D0 (2 of 800, last digit). The rest equal.
+  Random states ai_ships 106: 74 equal, 19 nocase, 12 diff, 1 crash (9E9BC0). ai_targets 18: 15 equal, 1 nocase, 2 crash (9F7010, 9F7480: the exe asks for the base twice, ours once).
+  MSVC build of the ten changed entries: ok. argcount: 2 remarks on own/ai, 1 old one checked, the other (path slot 1, 2 words) follows the asm of 9E59C0.
+  NOT RUN: the register test of weapons64 (reg.sh). Only a check for double addresses was made.
+NEXT
+  1. 9F1BC0 look (1269 instr, still called as a game function), 9E3C00 next path point (PathLeg has 24h bytes).
+  2. obstacles 9D7AF0-9D8A30 9D80C0 9D8CE0 9DCEB0 9DD010 9DD540 9EAE20 9EAFC0 9EB660 9EC280 9EC770; path search 9E3040-9E3780 9D9E50 9EC680 9ED3E0;
+     brain 9DC2E0 9DE2F0 9DE5B0 9E0270 9E04E0 9ECA20 9ED6B0 9EF230 9EF350 9EF910 9F0100 9F0AD0-9F1420 9F3D00-9F3F80 9F4D10 9F4DA0 9F50E0; constructors.
+  3. pilot tasks 99xxxx-9D4xxx, gunner bots 6DE 72B 8FB-8FF, target search, avoid zones, parameter tables.
+  Helpers in the session scratch folder ...\scratchpad\ai: dump.py VA.., r.sh VA:LO:HI (short asm), list.tsv.

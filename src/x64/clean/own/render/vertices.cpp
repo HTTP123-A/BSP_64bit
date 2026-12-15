@@ -1,0 +1,82 @@
+// vertices.cpp - reading one point of a vertex stream, whatever way its numbers are packed.
+#include "render_calls.h"
+
+namespace game::render {
+namespace {
+enum NumberType : s32 {                                                   // as Direct3D 9 counts them
+    kFloat2 = 1, kFloat3 = 2, kColour = 4, kBytes = 5, kShort2 = 6, kShort4 = 7, kByteParts = 8, kShort2Parts = 9, kShort4Parts = 10,
+    kWord2Parts = 11, kWord4Parts = 12, kThreeInOne = 13, kHalf2 = 15, kHalf4 = 16
+};
+struct Place { s32 offset, type, range; };
+struct Range { Vec4 size, start; };                                       // packed numbers fill a range of their own
+struct Stream {
+    u32 table; s32 users; Ref<u8> bytes; u32 stride; Place position, normal, picture; s32 colourAt, partAt[4];
+    u8 a[0x50 - 0x48]; Ref<Range> ranges;                                 // none: plain floats
+};
+AT(Stream, position, 0x10); AT(Stream, picture, 0x28); AT(Stream, colourAt, 0x34); AT(Stream, ranges, 0x50);
+
+const u8* numbersAt(const Stream& s, const Place& place, u32 point) { return s.bytes.get() + s.stride * point + place.offset; }
+template <class T> T numberAt(const u8* bytes, int i) { T number; std::memcpy(&number, bytes + static_cast<size_t>(i) * sizeof(T), sizeof(T)); return number; }
+template <class T> Vec3 three(const u8* bytes, float whole) {
+    return {static_cast<float>(numberAt<T>(bytes, 0)) / whole, static_cast<float>(numberAt<T>(bytes, 1)) / whole, static_cast<float>(numberAt<T>(bytes, 2)) / whole};
+}
+float fromHalf(u16 half) {
+    const int exponent = half >> 10 & 31, part = half & 1023;
+    const float size = exponent == 0 ? std::ldexp(static_cast<float>(part), -24) : std::ldexp(static_cast<float>(part + 1024), exponent - 25);
+    return half & 0x8000 ? -size : size;
+}
+Vec3 threeInOne(u32 packed) { return {static_cast<float>(packed & 0x1FF), static_cast<float>(packed >> 10 & 0x1FF), static_cast<float>(packed >> 20 & 0x1FF)}; }       // the game reads 9 of 10 bits
+Vec3 unpack(const u8* bytes, s32 type) {
+    constexpr float kByte = 255, kShort = 32767, kWord = 65535;
+    switch (type) {
+        case kFloat3: case kFloat2: return three<float>(bytes, 1);
+        case kBytes: return three<u8>(bytes, 1);
+        case kColour: case kByteParts: return three<u8>(bytes, kByte);
+        case kShort2: case kShort4: return three<s16>(bytes, 1);
+        case kShort2Parts: case kShort4Parts: return three<s16>(bytes, kShort);
+        case kWord2Parts: case kWord4Parts: return three<u16>(bytes, kWord);
+        case kThreeInOne: return threeInOne(numberAt<u32>(bytes, 0));
+        case kHalf2: case kHalf4: return {fromHalf(numberAt<u16>(bytes, 0)), fromHalf(numberAt<u16>(bytes, 1)), fromHalf(numberAt<u16>(bytes, 2))};
+        default: return {0, 0, 0};
+    }
+}
+Vec3 readThree(const Stream& s, const Place& place, u32 point) {
+    const u8* bytes = numbersAt(s, place, point);
+    if (!s.ranges) return numberAt<Vec3>(bytes, 0);
+    const Range& range = s.ranges[place.range];
+    const Vec3 part = unpack(bytes, place.type);
+    return {range.size.x * part.x + range.start.x, range.size.y * part.y + range.start.y, range.size.z * part.z + range.start.z};
+}
+Vec3* readPosition(Stream* self, Vec3* out, u32 point) { *out = readThree(*self, self->position, point); return out; }
+Vec3* readNormal(Stream* self, Vec3* out, u32 point) { *out = readThree(*self, self->normal, point); return out; }
+Vec2* readPicturePlace(Stream* self, Vec2* out, u32 point) {
+    const u8* bytes = numbersAt(*self, self->picture, point);
+    if (!self->ranges) {
+        *out = numberAt<Vec2>(bytes, 0);
+    } else {
+        const Range& range = self->ranges[self->picture.range];
+        const Vec3 part = unpack(bytes, self->picture.type);
+        *out = {range.size.x * part.x + range.start.x, range.size.y * part.y + range.start.y};
+    }
+    return out;
+}
+struct Colour { u8 blue, green, red, alpha; };
+Colour* readColour(Stream* self, Colour* out, u32 point) {
+    const u8* bytes = self->bytes.get() + self->stride * point;
+    if (self->colourAt >= 0) { std::memcpy(out, bytes + self->colourAt, sizeof(Colour)); return out; }
+    const auto part = [&](int i) { return static_cast<u8>(static_cast<int>(numberAt<float>(bytes + self->partAt[i], 0) * 255)); };                        // red, green, blue, alpha
+    *out = {part(2), part(1), part(0), part(3)};
+    return out;
+}
+void unpackThreeInOne(u32 packed, Vec3* out) { *out = threeInOne(packed); }
+
+x32::Rep rows[] = {
+    {0x4768D0, "render_vertices", "readPosition", GAME_MEMBER(readPosition)},
+    {0x70FDB0, "render_vertices", "readNormal", GAME_MEMBER(readNormal)},
+    {0x7100A0, "render_vertices", "readPicturePlace", GAME_MEMBER(readPicturePlace)},
+    {0x476180, "render_vertices", "readColour", GAME_MEMBER(readColour)},
+    {0x475F80, "render_vertices", "unpackThreeInOne", GAME_STDCALL(unpackThreeInOne)},
+};
+const bool installed = install(rows);
+}  // namespace
+}  // namespace game::render

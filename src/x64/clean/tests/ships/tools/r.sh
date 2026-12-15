@@ -1,0 +1,1 @@
+python h.py "$@" | grep -v "^ABI: ret 0; args: none" | sed 's/CALL bf6713 bf6713; //g; s/KERNEL32!//g; s/CriticalSection/CS/g; s/InterlockedIncrement/INC/g; s/InterlockedDecrement/DEC/g; s/ {/{/g; s/; /;/g; s/^  */ /' 

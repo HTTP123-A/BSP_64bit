@@ -1,0 +1,25 @@
+// xnetwork763a80_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#pragma once
+#include "xnetwork763a80_types.h"
+
+namespace game::xnetwork763a80 {
+constexpr u32 kTable_NetEntityCreateMessage = 0xD03720;   // table of functions
+constexpr u32 kTable_SessionMessageRoot = 0xCE4974;   // table of functions
+namespace exe {
+inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
+inline s32 free_BF6989(Word a1) { return call<s32>(0xBF6989, 0, {a1}); }
+inline s32 BitCursor_ReadUnsignedByte(Word self, Word a1, Word a2) { return call<s32>(0x428C70, self, {a1, a2}); }
+inline s32 BitCursor_ReadSignedDword(Word self, Word a1, Word a2) { return call<s32>(0x428D30, self, {a1, a2}); }
+inline s32 BitCursor_ReadBoolean(Word self, Word a1) { return call<s32>(0x428D70, self, {a1}); }
+inline s32 BitCursor_ReadWordBits(Word self, Word a1, Word a2) { return call<s32>(0x428E30, self, {a1, a2}); }
+inline s32 BitCursor_WriteByteBits(Word self, Word a1, Word a2) { return call<s32>(0x428FF0, self, {a1, a2}); }
+inline s32 BitCursor_WriteBoolean(Word self, Word a1) { return call<s32>(0x4290B0, self, {a1}); }
+inline s32 BitCursor_WriteWordBits(Word self, Word a1, Word a2) { return call<s32>(0x429120, self, {a1, a2}); }
+inline s32 BitCursor_ReadNumericFloat(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x4293F0, self, {a1, a2, a3, a4, a5}); }
+inline s32 BitCursor_ReadNumericFloatArray(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<s32>(0x4294F0, self, {a1, a2, a3, a4, a5, a6}); }
+inline s32 BitCursor_WriteNumericFloatArray(Word self, Word a1, Word a2, Word a3, Word a4, Word a5, Word a6) { return call<s32>(0x429790, self, {a1, a2, a3, a4, a5, a6}); }
+inline s32 BitCursor_WriteOwnedString(Word self, Word a1) { return call<s32>(0x429AC0, self, {a1}); }
+inline s32 BitCursor_ReadOwnedString(Word self, Word a1) { return call<s32>(0x429F20, self, {a1}); }
+}
+}

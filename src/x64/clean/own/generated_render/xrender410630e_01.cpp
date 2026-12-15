@@ -1,0 +1,132 @@
+// xrender410630e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xrender410630e_calls.h"
+#include "../auto/plain_support.h"
+
+namespace game::xrender410630e {
+namespace {
+// 410630
+void ArchiveReaderRef_Destroy(ArchiveReaderRef* self) {
+    self->field_0 = kTable_ArchiveReaderRef;
+    auto* child_4 = self->field_4.get();
+    --*child_4;
+    auto* child_42 = self->field_4.get();
+    if (*child_42 == 0) {
+        exe::free_BF65AC(child_42);
+        callVirtual(self->field_8.get(), 2);
+    }
+    self->field_0 = kTable_LuaReader;
+}
+
+// 4106A0
+s32 ArchiveReaderRef_ForwardSlot04(ArchiveReaderRef* self, s32 arg1, s32 arg2) {
+    return callVirtual<s32>(self->field_8.get(), 1, {arg1, arg2});
+}
+
+// 4106C0
+// to be polished: plain form, because: jump at the end, arguments unknown
+void enter_4106C0(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx;
+    const u32 entry = c.esp;
+    ecx = memory<u32>(ecx + 8);
+    eax = memory<u32>(ecx);
+    edx = memory<u32>(eax + 8);
+    { leaveTo(c, entry, edx); return; }
+}
+
+// 410700
+s32 ArchiveReaderRef_ForwardSlot10(ArchiveReaderRef* self, s32 arg1, s32 arg2, s32 arg3, s32 arg4, u32, u32) {
+    return callVirtual<s32>(self->field_8.get(), 4, {arg1, arg2, arg3, arg4});
+}
+
+// BEC240
+void RenderEntryArray_Destroy(RenderEntryArray* self) {
+    exe::free(self->field_0);
+}
+
+// BEC3B0
+s32 Win32Platform_WindowProcThunk(s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    return callInterface<s32>(g_109CF04.get(), 10, {arg1, arg2, arg3, arg4});
+}
+
+// BEC3E0
+void RenderEntryArray_ReallocateUnlessUsedCountMatches(RenderEntryArray* self, s32 arg1) {
+    if (self->field_4 == arg1) return;
+    self->field_4 = 0;
+    self->field_8 = 0;
+    exe::free(self->field_0);
+    if (arg1 != 0) {
+        s32 new_ = exe::operator_new((highProductUnsigned(u32(arg1), 40u) != 0u ? -1 : 0) | arg1 * 40);
+        if (new_ == 0) {
+            new_ = 0;
+        }
+        else {
+            exe::vector_constructor_iterator(new_, 40, arg1, kFunction_RenderEntry_Initialize);
+        }
+        self->field_0 = new_;
+    }
+    self->field_8 = arg1;
+}
+
+// BEC870
+RenderEntryCache* RenderEntryCache_Construct(RenderEntryCache* self) {
+    exe::RenderEntryCacheBase_RegisterSingleton(self);
+    self->field_0 = kTable_RenderEntryCache;
+    self->field_4 = 0;
+    if (self->field_8 != 0) {
+        self->field_8 = 0;
+        self->field_C = 0;
+        exe::free(self->field_4);
+        self->field_C = 0;
+    }
+    self->field_10.field_0 = exe::CriticalSection_Create();
+    return self;
+}
+
+// BEC910
+RenderEntryCache* RenderEntryCache_ScalarDelete(RenderEntryCache* self, u32 arg1) {
+    self->field_0 = kTable_RenderEntryCache;
+    exe::CriticalSection_DestroyOwned(&self->field_10);
+    exe::free(self->field_4);
+    exe::RenderEntryCacheBase_UnregisterSingleton(self);
+    if (arg1 & 1) exe::free_BF65AC(self);
+    return self;
+}
+
+// BF02F0
+void StructuredReader_ReadRawBytesDebitActual(StructuredReader* self, s32 arg1, s32 arg2, s32* to) {
+    Object_5& local = argumentObject<Object_5>(2);
+    callVirtual(self->field_0.get(), 9, {arg1, local.field_0, &local});
+    auto* child_4 = local.field_4.get();
+    *child_4 -= local.field_0;
+}
+
+// C302A0
+void TextureSource_SetTime(CausticsTextureSource* self, s32 arg1) {
+    const u32 value_14 = self->field_14;
+    if (value_14 != 0u) {
+        const float x = floatOf(arg1) / (1e+03f / self->shoreWaveTextureSource2);
+        u32 local{};
+        local = u16(arg1) | 0xC00u;
+        local = u32(s64(x));
+        self->shoreWaveTextureSource1 = local % value_14;
+    }
+}
+
+x32::Rep rows[] = {
+    {0x410630, "auto_render", "ArchiveReaderRef_Destroy", GAME_MEMBER(ArchiveReaderRef_Destroy)},
+    {0x4106A0, "auto_render", "ArchiveReaderRef_ForwardSlot04", GAME_MEMBER(ArchiveReaderRef_ForwardSlot04)},
+    {0x4106C0, "auto_render", "ArchiveReaderRef_ForwardSlot08", enter_4106C0},
+    {0x410700, "auto_render", "ArchiveReaderRef_ForwardSlot10", GAME_MEMBER(ArchiveReaderRef_ForwardSlot10)},
+    {0xBEC240, "auto_render", "RenderEntryArray_Destroy", GAME_MEMBER(RenderEntryArray_Destroy)},
+    {0xBEC3B0, "auto_render", "Win32Platform_WindowProcThunk", GAME_STDCALL(Win32Platform_WindowProcThunk)},
+    {0xBEC3E0, "auto_render", "RenderEntryArray_ReallocateUnlessUsedCountMatches", GAME_MEMBER(RenderEntryArray_ReallocateUnlessUsedCountMatches)},
+    {0xBEC870, "auto_render", "RenderEntryCache_Construct", GAME_MEMBER(RenderEntryCache_Construct)},
+    {0xBEC910, "auto_render", "RenderEntryCache_ScalarDelete", GAME_MEMBER(RenderEntryCache_ScalarDelete)},
+    {0xBF02F0, "auto_render", "StructuredReader_ReadRawBytesDebitActual", GAME_MEMBER(StructuredReader_ReadRawBytesDebitActual)},
+    {0xC302A0, "auto_render", "TextureSource_SetTime", GAME_MEMBER(TextureSource_SetTime)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

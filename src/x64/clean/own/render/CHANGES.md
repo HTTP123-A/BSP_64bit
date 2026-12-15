@@ -1,0 +1,12 @@
+# own/render: where it differs from the game on purpose
+- lights.cpp: lists grow from 4 instead of 1 (shared Array); the order in the lists is the same.
+- pools.cpp, batches.cpp: no difference meant.
+- batches.cpp, switch render_sort: entries that count as equal stay in the order they came (std::stable_sort); the sort of the game mixes them. The other steps of that sort (B1C8C0 B1C910 B1CF80 B1D020 B1D280 B1D6A0) are then not called any more.
+- vertices.cpp: all ways to pack numbers work for places, normals and picture places; the game leaves some out and then uses what lay on the stack. Its reading of three numbers in one word looked at a wrong place and is corrected.
+- debug_lines.cpp: an arrow of no length draws only its line.
+- card.cpp, setGammaRamp: one of the 256 steps may be 1/65535 brighter or darker (the power function of today's library). The test compares in steps of 8/65535.
+- card.cpp, endPicture: no stop in a debugger when it is called from within itself.
+- scene_render.cpp, switch render_scene: each list of entries is sorted once for a command. The game sorts the solid list 2 times and the clear list 4 times for a picture of the world (one sort before each pass), on other threads when both lists are long. What the order depends on (order of the effect, texture, group, distance: B51DF0, B51AB0, B51B00) is set when the entry is made and no pass changes it, so the later sorts could only exchange equal entries. No jobs are started.
+- batches.cpp: the keys are read once for each entry, then only keys are compared.
+- Entries with equal keys (batches.cpp, render_batches and render_sort): they stay in the order they came. The game does the same up to 32 entries (its sort then puts them in one by one, tested); in longer lists it exchanges equal ones, and every other entry that comes or goes can change how. Ours does not depend on the other entries, so equal things cannot change places from picture to picture as long as they come in the same order.
+- order_check.cpp, switch render_scene_check (with render_scene=1 render_sort=0): writes to the log every 300 pictures how many keys, lists and places changed between the passes, where the sort of the game puts other entries (with another key: must be 0), and how often equal neighbours changed places since the last picture.

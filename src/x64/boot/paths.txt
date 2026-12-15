@@ -1,0 +1,5 @@
+exe=obj\bsp_guest.exe
+base=C:\BSP\BSP_Source\out\game
+overlay=game
+limit=120
+args=skipLogos skipTitle

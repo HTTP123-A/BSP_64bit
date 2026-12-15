@@ -1,0 +1,72 @@
+// by hand: fix_menu, 15.12.2026; the judge: proven
+#include "h7d03a0_calls.h"
+
+namespace game::h7d03a0 {
+namespace {
+// this part is not from the game: the exe jumps here to the code of our mod at 1252476
+void modForget(const void* unit) {
+    if (g_modOn == 0 || g_modUnit != addressOf(unit)) return;
+    exe::Mod_unitGone();
+    g_modUnit = 0;
+    g_modState = 0;
+    g_modFlag = 0;
+}
+
+void destroyList(PlaneUnitInstance* self, List& list) {
+    if (list.first) {
+        exe::STL_DestroyRange(list.first, list.last, &list, self);
+        exe::free(list.first);
+    }
+    list.first = 0;
+    list.last = 0;
+    list.end = 0;
+}
+
+// 7D03A0
+void PlaneUnitInstance_Destruct(PlaneUnitInstance* self) {
+    modForget(self);
+    self->table = 0xD05F20;
+    self->table_10 = 0xD05F08;
+    self->table_24 = 0xD05F00;
+    self->table_170 = 0xD05EFC;
+    self->table_1E4 = 0xD05EF4;
+    self->table_310 = 0xD05EDC;
+    self->table_38C = 0xD05ED8;
+    self->shotTable = 0xD06130;
+    if (self->body) {
+        exe::DYN_QueueBodyRelease_Provisional(g_E188A8->physics, self->body);
+        self->body = 0;
+    }
+    if (const u32 slot = self->effectSlot) {
+        exe::PlaneEffectSlot_Destruct(slot);
+        exe::free(slot);
+        self->effectSlot = 0;
+    }
+    if (auto* part = self->part.get()) {
+        letGo(part);
+        self->part.address = 0;
+    }
+    for (s32 kind = 0; kind < 4; ++kind) {
+        s32& count = self->blockCounts[kind];
+        while (count > 0) {
+            --count;
+            exe::free(self->blocks[kind][count]);
+        }
+    }
+    exe::PlaneFxComponent_Destruct(&self->effectComponent);
+    exe::OwnedPtrHolder_Destruct(&self->ownedHolder);
+    exe::destroyArray(self->places, sizeof(self->places[0]), 4, 0x7C3680);
+    destroyList(self, self->secondList);
+    destroyList(self, self->firstList);
+    exe::LiveEffectReferences_Resize(&self->effects, 0);
+    exe::free2(self->effects);
+    exe::ProjectileShot_Destruct(&self->shotTable);
+    exe::UnitGameObject_Destruct(self);
+}
+
+x32::Rep rows[] = {
+    {0x7D03A0, "auto_planes", "PlaneUnitInstance_Destruct", GAME_MEMBER(PlaneUnitInstance_Destruct)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

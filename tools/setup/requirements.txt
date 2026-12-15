@@ -1,0 +1,4 @@
+# Python packages the BUILD needs (tools/setup/setup.ps1 -Mode Builder installs them with: py -3 -m pip install --user -r requirements.txt).
+# Keep in step with tools.json (id python_packages). Tested: capstone 5.0.7.
+# Not needed to build: numpy (tools/build/player.py compare step), unicorn, Pillow (tests under src/x64).
+capstone>=5.0,<6

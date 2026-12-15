@@ -1,0 +1,20 @@
+script_orders	off	no unexplained difference in the repaired Linux test, sweep read (STATE.txt), not all functions judged, 44 functions
+script_planes	off	no unexplained difference in the repaired Linux test, sweep read (STATE.txt), not all functions judged, 35 functions
+script_ships	off	no unexplained difference in the repaired Linux test, sweep read (STATE.txt), not all functions judged, 26 functions
+script_units	off	no unexplained difference in the repaired Linux test, sweep read (STATE.txt), not all functions judged, 56 functions
+script_bases	off	no unexplained difference in the repaired Linux test, sweep read (STATE.txt), not all functions judged, 30 functions
+script_world	off	no unexplained difference in the repaired Linux test, sweep read (STATE.txt), not all functions judged, 25 functions
+script_placing	off	no unexplained difference in the repaired Linux test, sweep read (STATE.txt), not all functions judged, 36 functions
+script_mission	off	no unexplained difference in the repaired Linux test, sweep read (STATE.txt), not all functions judged, 29 functions
+script_camera	off	no unexplained difference in the repaired Linux test, sweep read (STATE.txt), not all functions judged, 21 functions
+script_scoring	off	no unexplained difference in the repaired Linux test, sweep read (STATE.txt), not all functions judged, 28 functions
+script_objectives	off	no unexplained difference in the repaired Linux test, sweep read (STATE.txt), not all functions judged, 13 functions
+script_devices	off	no unexplained difference in the repaired Linux test, sweep read (STATE.txt), not all functions judged, 27 functions
+script_screens	off	no unexplained difference in the repaired Linux test, sweep read (STATE.txt), not all functions judged, 41 functions
+script_setup	off	no unexplained difference in the repaired Linux test, sweep read (STATE.txt), not all functions judged, 37 functions
+008CC850	off	Loading_Start: overran the stack, crash in JM16; repaired, but a stand-in hides the call that overran: not tested
+008C6990	off	RemoveListener: crash when USN19 is left, the warnings may be gone then; repaired by a null check, a case without warnings is not tested
+00898490	off	ClearThink: no usable test case yet
+script_spawning	off	6 functions, no unexplained difference in the repaired Linux test; branch coverage not measured
+script_lua_values	off	54 functions, none differs, 20 of them without a usable case in the Linux test; branch coverage not measured (night rule 3), never in a game
+script_lua_reader	off	12 functions, none differs, 2 without a usable case, 2 not called by the test; branch coverage not measured (night rule 3), never in a game

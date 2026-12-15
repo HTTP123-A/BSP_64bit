@@ -1,0 +1,17 @@
+// by hand: fix_scene, 15.12.2026; the judge: proven
+#include "h43d410_calls.h"
+
+namespace game::h43d410 {
+namespace {
+// 43D410
+// destroys the items from first to last
+void function_43D410(NamedItem* first, NamedItem* last, u32, u32) {
+    for (; first != last; ++first) first->name.destroy();
+}
+
+x32::Rep rows[] = {
+    {0x43D410, "auto_scene", "function_43D410", GAME_REGISTERS(function_43D410)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

@@ -1,0 +1,69 @@
+// xscriptb662f0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xscriptb662f0e_calls.h"
+
+namespace game::xscriptb662f0e {
+namespace {
+// B662F0
+u8 LuaReference_GetBooleanOrDefault(LuaReference* self, s32 arg1) {
+    const s32 value_4 = self->field_4;
+    if (value_4 != 0 && value_4 == 2 && exe::function_A675A0(self->field_0->field_4, self->field_8) == 1) {
+        return exe::function_A677E0(self->field_0->field_4, self->field_8) != 0;
+    }
+    return u8(arg1);
+}
+
+// B66330
+float LuaReference_GetFloatOrDefault(LuaReference* self, float fallback) {
+    const s32 value_4 = self->field_4;
+    if (value_4 != 0 && value_4 == 2 && exe::function_A675A0(self->field_0->field_4, self->field_8) == 3) {
+        return exe::lua_tonumber(self->field_0->field_4, self->field_8);
+    }
+    return fallback;
+}
+
+// B66380
+s32 LuaReference_GetIntegerOrDefault(LuaReference* self, s32 fallback) {
+    const s32 value_4 = self->field_4;
+    if (value_4 != 0 && value_4 == 2 && exe::function_A675A0(self->field_0->field_4, self->field_8) == 3) {
+        return s32(exe::lua_tonumber(self->field_0->field_4, self->field_8));
+    }
+    return fallback;
+}
+
+// B66420
+bool LuaObject_IsUnbound(Object_3* object) {
+    return object->field_4 == 0;
+}
+
+// B667D0
+void LuaFundamentals_DestroySingletonBase(LuaFundamentals* self) {
+    g_108FF1C = 0;
+    self->vtable00 = kText_A;
+}
+
+// B66B80
+LuaFundamentals* LuaFundamentals_ScalarDeletingDestructor(LuaFundamentals* self, u32 arg1) {
+    self->vtable00 = kTable_LuaFundamentals;
+    const s32 value_4 = self->field_4;
+    if (value_4 != 0) {
+        exe::free(value_4);
+        self->field_4 = 0;
+    }
+    g_108FF1C = 0;
+    self->vtable00 = kText_A;
+    if (arg1 & 1) exe::free_BF65AC(self);
+    return self;
+}
+
+x32::Rep rows[] = {
+    {0xB662F0, "auto_script", "LuaReference_GetBooleanOrDefault", GAME_MEMBER(LuaReference_GetBooleanOrDefault)},
+    {0xB66330, "auto_script", "LuaReference_GetFloatOrDefault", GAME_MEMBER(LuaReference_GetFloatOrDefault)},
+    {0xB66380, "auto_script", "LuaReference_GetIntegerOrDefault", GAME_MEMBER(LuaReference_GetIntegerOrDefault)},
+    {0xB66420, "auto_script", "LuaObject_IsUnbound", GAME_STDCALL(LuaObject_IsUnbound)},
+    {0xB667D0, "auto_script", "LuaFundamentals_DestroySingletonBase", GAME_MEMBER(LuaFundamentals_DestroySingletonBase)},
+    {0xB66B80, "auto_script", "LuaFundamentals_ScalarDeletingDestructor", GAME_MEMBER(LuaFundamentals_ScalarDeletingDestructor)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

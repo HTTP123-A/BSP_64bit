@@ -1,0 +1,250 @@
+// xsounda782e0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xsounda782e0e_calls.h"
+#include "../auto/plain_support.h"
+
+namespace game::xsounda782e0e {
+namespace {
+// A782E0
+void MusicDirector_SelectRowAndStoreName(MusicDirector* self, String* string) {
+    exe::SoundStream_SelectRow(self->soundStream_4, string);
+    auto* string2 = &self->field_8;
+    string2->assign(*string);
+}
+
+// A78330
+// to polish: block left with break
+void StreamedDialogManager_SetChannelVolumeByName(StreamedDialogManager* self, Object_3* object, float x2) {
+    String string{};
+    s32 value{};
+    u32 value2{};
+    do {
+        string.length = 0;
+        auto* soundStream_4 = self->soundStream_4.get();
+        if (!soundStream_4) {
+            value2 = 0u;
+        }
+        else {
+            if (exe::NativeString_EqualsInsensitive(exe::SoundStream_CopyName(soundStream_4, &string), object)) {
+                value2 = 1u;
+                value = 1;
+                break;
+            }
+            value2 = 1u;
+        }
+        value = 0;
+    } while (false);
+    if (value2 & 1) string.destroy();
+    if (u8(value) != 0) {
+        const float result = callVirtualFloat(self, 0 /* ScalarDelete */);
+        exe::SoundStream_SetGain(self->soundStream_4, result * x2);
+        return;
+    }
+    if (self->field_4C != 0 && exe::NativeString_EqualsInsensitive(&self->field_10, object)) self->field_24 = x2;
+}
+
+// A783F0
+void LogicalDialog_Start(LogicalDialog* self) {
+    if (self->field_4C == 0) {
+        auto* soundStream_4 = self->soundStream_4.get();
+        String string2{};
+        s32 value_20{};
+        if (soundStream_4) {
+            value_20 = soundStream_4->field_20;
+            if (value_20 == 0 || value_20 == 3) {
+                auto* copyName = exe::SoundStream_CopyName(soundStream_4, &string2);
+                auto* characters = copyName->characters.get();
+                if (!characters) characters = pointer<char>(0xF8BBD0);
+                exe::function_4254B0(characters, kText_Restarting_s, characters);
+                string2.destroy();
+                exe::SoundStream_Start(self->soundStream_4, &self->field_8);
+                return;
+            }
+        }
+        exe::function_4254B0_1(value_20, kText_StartPending_nothing_to_do);
+        return;
+    }
+    s32 value_14 = self->field_14;
+    auto* logicalDialogConfiguration = &self->field_10;
+    if (value_14 == 0) value_14 = 0xf8bbd0;
+    exe::function_4254B0(value_14, kText_Start_pending_s, value_14);
+    self->field_4C = 0;
+    auto* soundStream_42 = self->soundStream_4.get();
+    if (soundStream_42) {
+        letGo(soundStream_42);
+        self->soundStream_4.address = 0;
+    }
+    auto* allocate2 = as<SoundStream>(allocate(84u));
+    String string{};
+    Ref<Object_9> local{};
+    SoundStream* construct{};
+    if (!allocate2) {
+        construct = nullptr;
+    }
+    else {
+        local.address = 0;
+        auto* child_28 = self->field_28.get();
+        if (child_28) {
+            local.address = addressOf(child_28);
+            hold(child_28);
+        }
+        exe::NativeString_CopyConstruct(&string, logicalDialogConfiguration);
+        construct = exe::SoundStream_Construct(allocate2, string.length, string.characters, local);
+    }
+    auto* string3 = &self->field_18;
+    self->soundStream_4.address = addressOf(construct);
+    exe::SoundStream_Start(construct, string3);
+    auto* string4 = &self->field_8;
+    string4->assign(*string3);
+    s32 recordByName{};
+    if (string3->length == 0) {
+        recordByName = 0;
+    }
+    else {
+        recordByName = exe::DialogTable_FindRecordByName(self->soundStream_4->dialogTable_3C, string3);
+    }
+    exe::SoundStream_SetRowGain(self->soundStream_4, recordByName, self->field_24);
+    exe::LogicalDialogConfiguration_ClearReferences(logicalDialogConfiguration);
+}
+
+// A78620
+// to be polished: plain form, because: plain form asked for
+void enter_A78620(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &esi = c.esi;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
+    u32 &word14 = memory<u32>(entry - 0x14), &word18 = memory<u32>(entry - 0x18);
+    wordC = esi;
+    esi = ecx;
+    eax = memory<u32>(esi + 0xC);
+    if (memory<u32>(eax + 4) == 0) goto atA78684;
+    ecx = entry - 8;
+    word10 = ecx;
+    ecx = memory<u32>(eax + 4);
+    enter(c, entry - 0x10, 0xA77FF0u, 0xA7863Cu);  // SoundStream_CopyName
+    eax = memory<u32>(eax + 4);
+    if (eax != 0) goto atA78648;
+    eax = 0xF8BBD0u;
+atA78648:
+    word10 = eax;
+    word14 = 0xD58EACu;  // "cMusicManager::EndDialogStream %s"
+    enter(c, entry - 0x14, 0x4254B0u, 0xA78653u);
+    ecx = word4;
+    if (ecx == 0) goto atA78675;
+    eax = word8;
+    word10 = 1;
+    eax += 1;
+    word14 = eax;
+    word18 = ecx;
+    enter(c, entry - 0x18, 0x419CC0u, 0xA7866Eu);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, entry - 0x18, 0xBD1510u, 0xA78675u);  // SizedStoragePool_ReturnBlock
+atA78675:
+    edx = memory<u32>(esi + 0xC);
+    ecx = memory<u32>(edx + 4);
+    esi = wordC;
+    { leaveTo(c, entry, 0xA86F40u); return; }  // SoundStream_RequestStop
+atA78684:
+    esi = wordC;
+    c.esp = entry + 4; return;
+}
+
+// A786F0
+void StreamedDialogManager_RequestMusic(StreamedDialogManager* self, Object_3* object, Object_10* object2, float x3) {
+    s32 value_4 = object->field_4;
+    if (value_4 == 0) value_4 = 0xf8bbd0;
+    exe::function_4254B0_3(value_4, kText_New_music_requested_s_at_d, value_4, self->field_50);
+    s32 global_CE2220{};
+    String* string{};
+    if (x3 > 0.0f) {
+        self->field_2C = x3;
+        exe::LogicalDialogRecord_Assign(&self->field_30, object);
+        auto* child_48 = self->field_48.get();
+        global_CE2220 = g_CE2220;
+        if (child_48 != object2) {
+            self->field_48.address = addressOf(object2);
+            hold(object2);
+            if (child_48 && call<s32>(u32(global_CE2220), 0, {&child_48->field_4}) == 0) callVirtual(child_48, 0);
+        }
+        self->field_4D = 1;
+        self->field_4C = 0;
+        string = &self->field_10;
+    }
+    else {
+        self->field_2C = 0.0f;
+        exe::LogicalDialogRecord_Assign(&self->field_10, object);
+        auto* child_28 = self->field_28.get();
+        global_CE2220 = g_CE2220;
+        if (child_28 != object2) {
+            self->field_28.address = addressOf(object2);
+            hold(object2);
+            if (child_28 && call<s32>(u32(global_CE2220), 0, {&child_28->field_4}) == 0) callVirtual(child_28, 0);
+        }
+        self->field_4D = 0;
+        self->field_4C = 1;
+        string = as<String>(&self->field_30);
+    }
+    exe::LogicalDialogConfiguration_ClearReferences(string);
+    if (object2 && call<s32>(u32(global_CE2220), 0, {&object2->field_4}) == 0) callVirtual(object2, 0);
+}
+
+// A788A0
+// to polish: 6 places without a name, block left with break
+void MusicDirector_SetLevel(MusicDirector* self, s32 arg1) {
+    String string{};
+    string.length = 0;
+    if (self->field_208 == arg1) return;
+    const s32 value_210 = self->field_210;
+    self->field_208 = arg1;
+    SoundStream* soundStream = pointer<SoundStream>(at<s32>(pointer<u8>(self->field_8.length), 4));
+    const s32 value = (arg1 + value_210 * 8 + value_210) * 3;
+    auto* object = as<Object_3>(advance(self, value * 8 + 16));
+    if (at<s32>(self, value * 8 + 16) == 0) {
+        exe::function_4254B0_3(value, kText_MUSIC_NOT_FOUND_d_d, value_210, arg1);
+        return;
+    }
+    u32 value2{};
+    s32 value3{};
+    do {
+        if (!soundStream) {
+            value2 = 0u;
+        }
+        else {
+            if (exe::NativeString_EqualsInsensitive(exe::SoundStream_CopyName(soundStream, &string), object)) {
+                value2 = 1u;
+                value3 = 1;
+                break;
+            }
+            value2 = 1u;
+        }
+        value3 = 0;
+    } while (false);
+    if (value2 & 1) string.destroy();
+    if (u8(value3) != 0) {
+        exe::MusicDirector_SelectRowAndStoreName(self->field_8.length, &object->field_8);
+        return;
+    }
+    const s32 value4 = self->field_210 * 9 + self->field_208;
+    Object_11 local{};
+    local.field_4 = 0.0f;
+    local.field_0.address = 0;
+    Object_10* object2 = pointer<Object_10>(at<s32>(self, value4 * 4 + 448));
+    if (object2) {
+        local.field_0.address = addressOf(object2);
+        hold(object2);
+    }
+    exe::StreamedDialogManager_RequestMusic(self->field_8.length, object, local.field_0, local.field_4);
+}
+
+x32::Rep rows[] = {
+    {0xA782E0, "auto_sound", "MusicDirector_SelectRowAndStoreName", GAME_MEMBER(MusicDirector_SelectRowAndStoreName)},
+    {0xA78330, "auto_sound", "StreamedDialogManager_SetChannelVolumeByName", GAME_MEMBER(StreamedDialogManager_SetChannelVolumeByName)},
+    {0xA783F0, "auto_sound", "LogicalDialog_Start", GAME_MEMBER(LogicalDialog_Start)},
+    {0xA78620, "auto_sound", "StreamedDialogManager_EndDialogStream", enter_A78620},
+    {0xA786F0, "auto_sound", "StreamedDialogManager_RequestMusic", GAME_MEMBER(StreamedDialogManager_RequestMusic)},
+    {0xA788A0, "auto_sound", "MusicDirector_SetLevel", GAME_MEMBER(MusicDirector_SetLevel)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

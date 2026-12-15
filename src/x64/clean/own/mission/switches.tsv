@@ -1,0 +1,50 @@
+# mission: key, on/off, text. Sides = branch sides of the exe function that the tests reach (mission_cpp\cover.sh); below 80 % the function stays off by its address
+mission_achievements	on	1 functions equal; was on in TRAIN3
+mission_archive_text	on	13 functions equal; copies of 9 real save files: all 8 profiles read and written back byte for byte the same (the name line aside: the game knows the name from elsewhere)
+00BD4F30	off	openPart (writing): equal, but only 50 % of the sides reached
+mission_awards	off	1 functions equal; one function, waits for a look in the menu
+mission_checkpoint	on	12 functions equal; made-up states only: there is no real checkpoint file in the backups
+mission_debriefing	on	2 functions equal; never ran in a battle
+00626930	off	startFresh: equal, but only 54 % of the sides reached
+mission_flow	off	16 functions equal; tested, but it loads, ends and restarts missions: try it alone first
+mission_languages	on	4 functions equal; never ran in the game; unknown words in .lng files are skipped, the exe waits for ever
+008D5890	off	constructLanguage: equal, but only 75 % of the sides reached
+mission_objectives	on	27 functions equal; was on in TRAIN2 and TRAIN3
+008DD1C0	off	Set::deleteObjectives: equal, but only 71 % of the sides reached
+008DF1E0	off	Set::forgetUnit: equal, but only 70 % of the sides reached
+mission_powerups	on	19 functions equal; never ran in a battle
+008E7120	off	copyParty: equal, but only 75 % of the sides reached
+008EA0C0	off	listReady: equal, but only 75 % of the sides reached
+mission_profile	on	14 functions equal; was on in TRAIN2 and TRAIN3
+007FEFC0	off	Profile::destructAndDelete: equal, but only 50 % of the sides reached
+007F8CA0	off	Profile::hasSaveName: equal, but only 66 % of the sides reached
+007F93F0	off	Profile::hasNewUnlock: equal, but only 69 % of the sides reached
+mission_profile_archive	on	7 functions equal; copies of 9 real save files: all 8 profiles read and written back byte for byte the same (the name line aside: the game knows the name from elsewhere)
+mission_progress	on	7 functions equal; was on in TRAIN2 and TRAIN3
+0090C560	off	MissionProgress::isCompleted: equal, but only 60 % of the sides reached
+mission_score_archive	on	2 functions equal; was on in TRAIN2 and TRAIN3
+mission_score_points	on	3 functions equal; was on in TRAIN2 and TRAIN3
+00914390	off	ScoreRecord::countTotals: equal, but only 60 % of the sides reached
+00911E80	off	ScoreRecord::countBadges: equal, but only 54 % of the sides reached
+mission_score_record	on	8 functions equal; was on in TRAIN2 and TRAIN3
+mission_scoring	on	27 functions equal; was on in TRAIN2 and TRAIN3
+0090C950	off	Scoring::commandScore: equal, but only 60 % of the sides reached
+mission_scoring_combat	on	3 functions equal; was on in TRAIN2 and TRAIN3
+mission_script_state	off	3 functions equal; decodeScripts reaches 62 %
+mission_settings	on	3 functions equal; was on in TRAIN2 and TRAIN3
+mission_settings_load	on	4 functions equal; never ran in the game; an empty options.txt counts as a first start
+mission_storage	on	18 functions equal; copies of 9 real save files: unpacked and packed again byte for byte the same
+00BD3500	off	Storage::dropBlock: equal, but only 50 % of the sides reached
+00BD3EC0	off	Storage::loadFile: equal, but only 65 % of the sides reached
+mission_storage_files	on	23 functions equal; copies of 9 real save files: unpacked and packed again byte for byte the same
+00BEB610	off	destructAndDelete: equal, but only 50 % of the sides reached
+00BEBD90	off	listPlayers: equal, but only 68 % of the sides reached
+00BEACB0	off	writeFile: equal, but only 62 % of the sides reached
+00BEAF70	off	Storage::setValid: equal, but only 60 % of the sides reached
+00BD37B0	off	Storage::writeFile: equal, but only 75 % of the sides reached
+mission_warnings	on	28 functions equal; never ran in a battle; the functions that are not replaced (update, dispatch) call these
+00975340	off	UnitWarning::constructExit: equal, but only 72 % of the sides reached
+00976CB0	off	reportText: equal, but only 77 % of the sides reached
+00980D30	off	Warnings::removeListener: equal, but only 70 % of the sides reached
+0097B8C0	off	collect: equal, but only 64 % of the sides reached
+metrics_off	off	4 functions: no statistics for the publisher's server; never ran in the game. no_statistics (own/no_online.cpp) does the same and also keeps the worker thread from being made

@@ -1,0 +1,15 @@
+// xscriptb672f0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#pragma once
+#include "xscriptb672f0e_types.h"
+
+namespace game::xscriptb672f0e {
+
+namespace exe {
+inline s32 lua_checkstack(Word self, Word edx_) { return callRegisters<s32>(0xA672F0, self, edx_); }
+inline s32 function_A679D0(Word self, Word a1, Word a2) { return call<s32>(0xA679D0, self, {a1, a2}); }
+inline s32 function_A67A10(Word self, Word edx_, Word a1) { return callRegisters<s32>(0xA67A10, self, edx_, {a1}); }
+inline s32 function_A67BC0(Word self, Word edx_) { return callRegisters<s32>(0xA67BC0, self, edx_); }
+inline s32 function_A67E10(Word self, Word edx_) { return callRegisters<s32>(0xA67E10, self, edx_); }
+}
+}

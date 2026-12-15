@@ -1,0 +1,223 @@
+// xsharedbbc4e0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xsharedbbc4e0e_calls.h"
+
+namespace game::xsharedbbc4e0e {
+namespace {
+// BBC4E0
+void ProceduralFactorySlot_DestroyAndClear(ProceduralFactorySlot* self) {
+    auto* child_0 = self->field_0.get();
+    if (child_0) {
+        callVirtual(child_0, 0, {1});
+        self->field_0.address = 0;
+    }
+}
+
+// BBC520
+void ProceduralFactoryTable_Destroy(ProceduralFactoryTable* self) {
+    auto* child_C = self->field_C.get();
+    if (child_C) {
+        callVirtual(child_C, 0, {1});
+        self->field_C.address = 0;
+    }
+    auto* child_8 = self->field_8.get();
+    if (child_8) {
+        callVirtual(child_8, 0, {1});
+        self->field_8.address = 0;
+    }
+    auto* child_4 = self->field_4.get();
+    if (child_4) {
+        callVirtual(child_4, 0, {1});
+        self->field_4.address = 0;
+    }
+    auto* child_0 = self->field_0.get();
+    if (child_0) {
+        callVirtual(child_0, 0, {1});
+        self->field_0.address = 0;
+    }
+}
+
+// BBC5D0
+void GlobalObject_Destroy_01090900() {
+    auto* proceduralFactoryTable = g_1090900.get();
+    if (proceduralFactoryTable) {
+        exe::ProceduralFactoryTable_Destroy(proceduralFactoryTable);
+        exe::free(proceduralFactoryTable);
+    }
+}
+
+// BC6490
+RefCountedRecord* function_BC6490(RefCountedRecord* self, u32 arg1) {
+    self->slot08 = kTable_RefCountedRecord;
+    exe::function_BC7A50(self);
+    if (arg1 & 1) exe::free(self);
+    return self;
+}
+
+// BC7A50
+void function_BC7A50(RefCountedBase* self) {
+    self->field_0 = kTable_RefCountedBase;
+    exe::RefCounted_DestroyBase(self);
+}
+
+// BC7B80
+RefCountedBase* function_BC7B80(RefCountedBase* self, u32 arg1) {
+    self->field_0 = kTable_RefCountedBase;
+    exe::RefCounted_DestroyBase(self);
+    if (arg1 & 1) exe::free(self);
+    return self;
+}
+
+// BCFCA0
+void SingletonLifetime_Unregister(SingletonLifetime* self, s32 arg1) {
+    if (arg1 != 0 && exe::PointerVector_Count(self) != 0u) {
+        u32 value = 0u;
+        do {
+            auto* child_4 = self->field_4.get();
+            if (child_4[s32(value)] == arg1) {
+                self->field_4.get()[s32(value)] = 0;
+                return;
+            }
+            ++value;
+        } while (value < exe::PointerVector_Count(self));
+    }
+}
+
+// BD0C30
+void SingletonLifetime_Register(SingletonLifetime* self, s32 arg1) {
+    s32 local{};
+    local = arg1;
+    if (local != 0) exe::PointerVector_Append(self, &local);
+}
+
+// BD11F0
+// to polish: 10 places without a name
+void* GameAllocator_AllocateBlock(GameAllocator* self, s32 arg1) {
+    if (arg1 != 0) return pointer<void>(exe::malloc(arg1));
+    auto* object = &self->field_B89A98;
+    call(imported(kImport_EnterCriticalSection), 0, {object});
+    ++object->field_18;
+    const s32 value = arg1 * 4 + 0x200204;
+    const s32 value2 = at<s32>(self, arg1 * 4 + 0x200004);
+    if (value2 == s32((at<s32>(self, value + 4) + 1) & 0x7FFFFu)) {
+        const s32 value_B89A94 = self->field_B89A94;
+        self->field_B89A94 = s32((arg1 + 3) & 0xFFFFFFFCu) + value_B89A94;
+        --object->field_18;
+        call(imported(kImport_LeaveCriticalSection), 0, {object});
+        return as<void>(&self->items_200414[value_B89A94]);
+    }
+    --self->items_200204[130];
+    const s32 value3 = at<s32>(self, value + 4);
+    void* p = pointer<void>(at<s32>(self, value3 * 4 + 4));
+    at<s32>(self, value + 4) = (value3 - 1) & 0x7FFFFu;
+    --object->field_18;
+    call(imported(kImport_LeaveCriticalSection), 0, {object});
+    return p;
+}
+
+// BD13A0
+void GameAllocator_PushFreeBlock(GameAllocator* self, s32* to, s32 arg2) {
+    s32 to2 = *to;
+    const s32 value = (self->items_200204[arg2] + 1) & 0x7FFFFu;
+    self->items_200204[arg2] = value;
+    s32 value2 = (arg2 + 1) % 129;
+    if (value2 == arg2) {
+        value2 = arg2;
+    }
+    else {
+        s32 value3 = arg2;
+        bool leave{};
+        for (;;) {
+            const s32 value_200000 = self->items_200000[value2];
+            leave = false;
+            if (self->items_200204[value3] != value_200000) break;
+            if (value_200000 != s32((self->items_200204[value2] + 1) & 0x7FFFFu)) {
+                const s32 value_0 = self->items_0[value_200000];
+                self->items_0[value_200000] = to2;
+                to2 = value_0;
+            }
+            const s32 value4 = (self->items_200000[value2] + 1) & 0x7FFFFu;
+            self->items_200000[value2] = value4;
+            const s32 value5 = (self->items_200204[value2] + 1) & 0x7FFFFu;
+            self->items_200204[value2] = value5;
+            const s32 value6 = (value2 + 1) % 129;
+            if (value6 == arg2) {
+                leave = true;
+                break;
+            }
+            value3 = value2;
+            value2 = value6;
+        }
+        if (!leave) value2 = value3;
+    }
+    self->items_0[self->items_200204[value2]] = to2;
+    ++self->items_200204[129];
+    const s32 value_200204 = self->items_200204[129];
+    if (value_200204 > self->items_200204[130]) self->items_200204[130] = value_200204;
+}
+
+// BD15D0
+void GameAllocator_Destroy(GameAllocator* self) {
+    self->items_0[0] = kTable_GameAllocator;
+    auto* object = &self->field_B89A98;
+    g_1090AA4 = 1;
+    if (object->field_18 > 0) {
+        const s32 global_CE2210 = g_CE2210;
+        do {
+            --object->field_18;
+            call(u32(global_CE2210), 0, {object});
+        } while (object->field_18 > 0);
+    }
+    call(imported(kImport_DeleteCriticalSection), 0, {object});
+    g_1090AAC = 0;
+    self->items_0[0] = kText_A;
+}
+
+// BD1680
+s32 GameAllocator_GetSingleton() {
+    const s32 global_1090AAC = g_1090AAC;
+    if (global_1090AAC != 0) return global_1090AAC;
+    auto* manager = exe::SingletonLifetime_GetManager();
+    auto* child_10 = manager->field_10.get();
+    if (child_10) {
+        call(imported(kImport_EnterCriticalSection), 0, {child_10});
+        ++child_10->field_18;
+    }
+    if (g_1090AAC == 0) {
+        auto* allocate2 = as<GameAllocator>(allocate(0xB89AB4u));
+        s32 construct{};
+        if (!allocate2) {
+            construct = 0;
+        }
+        else {
+            construct = exe::GameAllocator_Construct(allocate2);
+        }
+        g_1090AAC = construct;
+        auto* manager2 = exe::SingletonLifetime_GetManager();
+        exe::SingletonLifetime_Register(manager2, g_1090AAC);
+    }
+    if (child_10) {
+        --child_10->field_18;
+        call(imported(kImport_LeaveCriticalSection), 0, {child_10});
+    }
+    const s32 global_1090AAC2 = g_1090AAC;
+    return global_1090AAC2;
+}
+
+x32::Rep rows[] = {
+    {0xBBC4E0, "auto_mixed", "ProceduralFactorySlot_DestroyAndClear", GAME_MEMBER(ProceduralFactorySlot_DestroyAndClear)},
+    {0xBBC520, "auto_mixed", "ProceduralFactoryTable_Destroy", GAME_MEMBER(ProceduralFactoryTable_Destroy)},
+    {0xBBC5D0, "auto_mixed", "GlobalObject_Destroy_01090900", GAME_STDCALL(GlobalObject_Destroy_01090900)},
+    {0xBC6490, "auto_mixed", "function_BC6490", GAME_MEMBER(function_BC6490)},
+    {0xBC7A50, "auto_mixed", "function_BC7A50", GAME_MEMBER(function_BC7A50)},
+    {0xBC7B80, "auto_mixed", "function_BC7B80", GAME_MEMBER(function_BC7B80)},
+    {0xBCFCA0, "auto_mixed", "SingletonLifetime_Unregister", GAME_MEMBER(SingletonLifetime_Unregister)},
+    {0xBD0C30, "auto_mixed", "SingletonLifetime_Register", GAME_MEMBER(SingletonLifetime_Register)},
+    {0xBD11F0, "auto_mixed", "GameAllocator_AllocateBlock", GAME_MEMBER(GameAllocator_AllocateBlock)},
+    {0xBD13A0, "auto_mixed", "GameAllocator_PushFreeBlock", GAME_MEMBER(GameAllocator_PushFreeBlock)},
+    {0xBD15D0, "auto_mixed", "GameAllocator_Destroy", GAME_MEMBER(GameAllocator_Destroy)},
+    {0xBD1680, "auto_mixed", "GameAllocator_GetSingleton", GAME_STDCALL(GameAllocator_GetSingleton)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

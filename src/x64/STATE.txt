@@ -1,0 +1,26 @@
+STATE of the scene lane (world_motion), branch "scene", worktree MOD\agents\sub\scene64. Written 15 Dec, stopped on request (less usage).
+
+HANDED OVER: a772dca (828 functions, in T4); 4dbeeed is merged into train3 (f2ece9f), not compiled there yet. This commit adds 160 (988 in all): ground (terrain_heights, terrain_tree), bushes and trees (foliage), lines against triangles (hits),
+  places / parents / lights of nodes (node_places), camera (camera), and rows for types, pools and deleting (simple_rows.inc, pool_rows.inc).
+SWITCHES: clean/own/scene/switches.tsv. New: scene_terrain, scene_terrain_tree, scene_foliage, scene_hits, scene_places, scene_camera, all on. scene_texture_files on needs texture_files off.
+HEADERS: camera.h (Camera, PlaneSet), mesh.h (Mesh, Section), nodes.h (SceneNode now has users, inverseWorld, shownTo, lighting; Scene), terrain.h, foliage.h.
+
+CHECKED on the Ubuntu machine: all 37 groups equal with the exe on made-up states. argcount: nothing wrong in the new files (releaseNode slot 0 is listed, the exe passes no argument there).
+  MSVC: the 14 changed modules compile (no link, no full build). scene_node_file, scene_resource_manager and others that only include changed headers were checked with g++ alone.
+NOT CHECKED: nothing of the new 160 has run in the game. Branch coverage was not measured for the hand-written files. reg.sh cannot be built here (bsp_lift_lab.h is missing): the train must run it.
+DIFFERENT from the exe on purpose: a camera whose eye is its target gets a matrix of zeros instead of NaN; the older ones as before (flat textures do not keep their file; cube textures have their
+  height; names with '\'; growing bone lists keep their nodes; null resources and missing animators do not end the program).
+LEFT OUT because nobody calls them: B65560 B65660 B65AC0 B65C30 B65140 B6D400 B6D440 B6D630 B6D6D0 B6DA00 B6DDF0 B6DE40 B6E240 B6FC70 B6FFC0 B70320 B70550 B705D0 B70760 B714D0 B719E0 B71A30 B71D10
+  B72000 B72080 B725A0 B74530 B8F590 B8FC30 B8FC70 B8FE50 B91570 B91580 B917B0, and the curve helpers B75450-B75C10 (animation.cpp does it itself).
+
+GENERATOR LANE: MOD\agents\sub\autocpp_scene. subjects/scene.py is ready (SKIP holds all own addresses). Two faults of the core stopped the first full run; repaired in autocpp bc3af69.
+  Nothing of it is committed or handed over, no result of the full run exists. WAIT: its owner (aaa7830f) found that run.py compared whole numbers and pointers in memory with float tolerance, so every "equal" so far is invalid.
+  Do not merge a new core before he writes that the judge is repaired. Then: git merge autocpp, take FUNCTIONS and the SKIP of 8F67B0 out of the plug-in, J=2 python autocpp/run.py scene (about 65 min).
+
+LOD LEVELS above 4: clean/own/shared/mesh_levels.h keeps them; drawMesh must use game::levelsOf(&mesh): obj/hot_scene_levels.diff, given to a0f46, its behaviour is not tested.
+
+NEXT: 1. drawing of models B748E0, B90490, B91A50 (a0f46: free, they are ours) and quad tree B91D70. clean\own\hot_scene.cpp calls B748E0 by address (kDrawMeshNode): keep the row at that address.
+  gen_src\modules\fast_scene\src has an older B748E0 (DrawObject): its row must be off when ours is on. 2. B4C8D0 and keeping the meshes that are made anew every frame. 3. 98AC20 (collision line),
+  481090 (seen from the camera), Lua files B65E20-B65F80, B6D0A0-B6D3C0. 4. rest of foliage AD7030-AD9AC0, AE0A50, AE1E10, AE2450, AE4C20-AE84E0 and ground ADB980-AED400.
+  5. vectors B97560-B989F0, names B79740-B79B00, scene file 46xxxx / 8D8xxx, traffic 48-49xxxx, command buildings 6Fxxxx, landscape 87F-883.
+TOOLS: obj/tools (copies of the scripts in %TEMP%): cmp.sh GROUP... = send, build, compare on Ubuntu; lst.py, l.sh = listing; all2.txt + node_places node_shapes cameras terrain_* foliage_* hits = all groups.

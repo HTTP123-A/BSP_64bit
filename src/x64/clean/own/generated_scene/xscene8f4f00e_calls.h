@@ -1,0 +1,12 @@
+// xscene8f4f00e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#pragma once
+#include "xscene8f4f00e_types.h"
+
+namespace game::xscene8f4f00e {
+constexpr u32 kTable_CG = 0xCE7514;   // table of functions
+constexpr u32 kText_M = 0xCE78BC;   // " &M"
+namespace exe {
+inline s32 EnumTable_ClearCEnums(Word self) { return call<s32>(0x4D0760, self); }
+}
+}

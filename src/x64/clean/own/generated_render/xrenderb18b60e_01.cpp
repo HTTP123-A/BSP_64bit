@@ -1,0 +1,204 @@
+// xrenderb18b60e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xrenderb18b60e_calls.h"
+#include "../auto/plain_support.h"
+
+namespace game::xrenderb18b60e {
+namespace {
+// B18B60
+Material* Material_CloneConstruct(Material* self, Object_3* object) {
+    self->vtable = kTable_LogicalTextureBase;
+    self->references = 1;
+    self->vtable = kTable_Material;
+    self->actualPhysicalTypeIds0109dc30.address = 0;
+    part<u16>(self->firstTexture, 36) = 0;
+    self->firstTexture[0].address = 0;
+    self->firstTexture[1].address = 0;
+    self->firstTexture[2].address = 0;
+    self->firstTexture[3].address = 0;
+    self->firstTexture[4].address = 0;
+    self->firstTexture[5].address = 0;
+    self->firstTexture[6].address = 0;
+    self->firstTexture[7].address = 0;
+    self->firstTexture[8].address = 0;
+    exe::LightingRecord_Initialize(&self->colour);
+    self->shader.address = 0;
+    self->parameterCount = 0;
+    self->field_10D = 0;
+    self->field_10C = 0;
+    self->field_8 = object->field_8;
+    auto* child_C = object->field_C.get();
+    self->actualPhysicalTypeIds0109dc30.address = addressOf(child_C);
+    const s32 value_10D = object->field_10D;
+    self->field_10D = u8(value_10D);
+    if (u8(value_10D) != 0 && child_C) hold(child_C);
+    auto* p = &object->field_10;
+    for (s32 i = 0; i < s16(object->field_34); ++i) {
+        auto* p2 = p[i].get();
+        if (u32(i) >= u32(s16(part<u16>(self->firstTexture, 36)))) part<u16>(self->firstTexture, 36) = u16(i + 1);
+        auto* firstTexture = self->firstTexture[i].get();
+        if (firstTexture != p2) {
+            self->firstTexture[i].address = addressOf(p2);
+            hold(p2);
+            if (firstTexture && call<s32>(imported(kImport_InterlockedDecrement), 0, {&firstTexture->field_4}) == 0) {
+                callVirtual(firstTexture, 0);
+            }
+        }
+    }
+    self->field_10C = 1;
+    std::memcpy(&self->colour, &object->field_38, 68u);
+    auto* shader = self->shader.get();
+    auto* child_7C = object->field_7C.get();
+    if (shader != child_7C) {
+        self->shader.address = addressOf(child_7C);
+        hold(child_7C);
+        if (shader && call<s32>(imported(kImport_InterlockedDecrement), 0, {&shader->field_4}) == 0) callVirtual(shader, 0);
+    }
+    self->field_104 = object->field_104;
+    self->field_108 = object->field_108;
+    return self;
+}
+
+// B18FB0
+// to polish: 2 places without a name
+String* MaterialEffect_SetTextureName(MaterialEffect* self, String* string, String* string2) {
+    if (addressOf(string) >= u32(s16(self->field_94))) self->field_94 = addressOf(advance(string, 1));
+    auto* string3 = as<String>(advance(self, s32(addressOf(string)) * 8 + 60));
+    if (string3 == string2) return string;
+    auto* resize = exe::NativeString_Resize(string3, string2->length, 1);
+    if (string2->length == 0) return resize;
+    auto* memcpy = as<String>(std::memcpy(string3->characters.get(), string2->characters.get(), u32(string3->length)));
+    return memcpy;
+}
+
+// B19210
+void Material_SetShaderAndClearParameters(Material* self, Object_6* shader) {
+    auto* shader2 = self->shader.get();
+    if (shader2 != shader) {
+        self->shader.address = addressOf(shader);
+        hold(shader);
+        if (shader2 && call<s32>(imported(kImport_InterlockedDecrement), 0, {&shader2->field_4}) == 0) callVirtual(shader2, 0);
+    }
+    auto* shader3 = self->shader.get();
+    if (shader3) shader3->field_B4 = 1;
+    auto* p = &self->parameters;
+    for (s32 i = 0; i < self->parameterCount; ++i) {
+        auto* p2 = p[i].get();
+        if (p2) {
+            p2->destroy();
+            exe::ReturnNative88BytePoolSlot(0xF8D3E4u, p2);
+        }
+    }
+    self->parameterCount = 0;
+}
+
+// B19980
+TextureResourceBase* TextureResourceBase_Construct(TextureResourceBase* self) {
+    self->field_0 = kTable_LogicalTextureBase;
+    self->field_4 = 1;
+    self->field_0 = kTable_TextureResourceBase;
+    return self;
+}
+
+// B19A60
+void TextureSourceRegistry_ClearAllChildren(TextureSourceRegistry* self) {
+    auto* child_8 = self->field_8.get();
+    if (child_8 != advance(child_8, self->field_C * 44)) {
+        do {
+            callVirtual(child_8->field_28.get(), 10);
+            child_8 = advance(child_8, 44);
+        } while (child_8 != advance(self->field_8.get(), self->field_C * 44));
+    }
+}
+
+// B19C70
+void TypeInfo_InitializeShaderDataSource(TypeInfo* self) {
+    if (g_F8D424 != 0) return;
+    g_F8D424 = 1;
+    self->name = kText_cShaderDataSource;
+    exe::TypeInfo_InitializeRoot(&g_109DB84);
+    self->rootId = g_109DB84.id;
+    auto* counterSingleton = exe::TypeId_GetCounterSingleton(0);
+    const s32 value_4 = counterSingleton->field_4;
+    counterSingleton->field_4 = value_4 + 1;
+    self->id = value_4;
+}
+
+// B1B4D0
+s32 load_native_sampler_with_default_options(s32 value, String* string) {
+    String string2{};
+    string2.length = 0;
+    string2.characters.address = 0;
+    String* resize{};
+    char* characters{};
+    if (&string2 == string) {
+        resize = &string2;
+        characters = nullptr;
+    }
+    else {
+        resize = exe::NativeString_Resize(&string2, string->length, 1);
+        characters = string2.characters.get();
+        if (string->length != 0) resize = as<String>(std::memcpy(characters, string->characters.get(), u32(string2.length)));
+    }
+    exe::String_LowercaseAscii(&string2, resize);
+    String string3{};
+    string3.construct(pointer<char>(kText_Default));
+    const s32 cache = exe::load_native_sampler_cache(value + 4, &string2, &string3, 1, 1);
+    string3.destroy();
+    if (characters) {
+        SizedStoragePool* sizedStoragePool = pointer<SizedStoragePool>(string2.length + 1);
+        auto* singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool);
+        exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, sizedStoragePool, 1);
+    }
+    return cache;
+}
+
+// B1BF70
+// to be polished: plain form, because: jump at the end, arguments unknown
+void enter_B1BF70(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx;
+    const u32 entry = c.esp;
+    u32 &arg1 = memory<u32>(entry + 4);
+    ecx = arg1;
+    eax = memory<u32>(ecx);
+    edx = memory<u32>(ecx + 8);
+    eax = memory<u32>(eax + 0xC);
+    arg1 = edx;
+    { leaveTo(c, entry, eax); return; }
+}
+
+// B1C3A0
+void RenderBatchLock_UnwindBase(RenderBatchLock* self) {
+    g_109DBBC = 0;
+    self->field_0 = kText_A;
+}
+
+// B1C3C0
+void RenderCommandQueueBase_DestroyBody(RenderCommandQueueBase* self) {
+    g_F8D440 = 0;
+    self->field_0 = kText_A;
+}
+
+// B1C610
+void RenderLabelLock_DestroyBase(RenderLabelLock* self) {
+    g_F8D43C = 0;
+    self->field_0 = kText_A;
+}
+
+x32::Rep rows[] = {
+    {0xB18B60, "auto_render", "Material_CloneConstruct", GAME_MEMBER(Material_CloneConstruct)},
+    {0xB18FB0, "auto_render", "MaterialEffect_SetTextureName", GAME_MEMBER(MaterialEffect_SetTextureName)},
+    {0xB19210, "auto_render", "Material_SetShaderAndClearParameters", GAME_MEMBER(Material_SetShaderAndClearParameters)},
+    {0xB19980, "auto_render", "TextureResourceBase_Construct", GAME_MEMBER(TextureResourceBase_Construct)},
+    {0xB19A60, "auto_render", "TextureSourceRegistry_ClearAllChildren", GAME_MEMBER(TextureSourceRegistry_ClearAllChildren)},
+    {0xB19C70, "auto_render", "TypeInfo_InitializeShaderDataSource", GAME_MEMBER(TypeInfo_InitializeShaderDataSource)},
+    {0xB1B4D0, "auto_render", "load_native_sampler_with_default_options", GAME_MEMBER(load_native_sampler_with_default_options)},
+    {0xB1BF70, "auto_render", "RenderBatchPreparationJob_Invoke", enter_B1BF70},
+    {0xB1C3A0, "auto_render", "RenderBatchLock_UnwindBase", GAME_MEMBER(RenderBatchLock_UnwindBase)},
+    {0xB1C3C0, "auto_render", "RenderCommandQueueBase_DestroyBody", GAME_MEMBER(RenderCommandQueueBase_DestroyBody)},
+    {0xB1C610, "auto_render", "RenderLabelLock_DestroyBase", GAME_MEMBER(RenderLabelLock_DestroyBase)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

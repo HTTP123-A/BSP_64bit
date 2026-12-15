@@ -1,0 +1,143 @@
+// xscenebe79c0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xscenebe79c0e_calls.h"
+
+namespace game::xscenebe79c0e {
+namespace {
+// BE79C0
+void EraseNativeFileStorePendingName(BSP* self, s32 arg1) {
+    s32 local2{};
+    local2 = arg1;
+    const s32 local22 = local2;
+    auto* result = exe::UpperBoundNativeFileStorePendingName(self, local22);
+    const s32 result2 = exe::LowerBoundNativeFileStorePendingName(self, local22);
+    local2 = 0;
+    exe::DistanceNativeFileStorePendingIterators(self, result2, self, result, &local2);
+    u32 local[2]{};
+    exe::FileStorePendingTree_EraseRange(self, local, self, result2, self, result);
+}
+
+// BE7AB0
+void FileStore_CacheFromVFS(FileStore* self, s32 arg1, s32 arg2) {
+    auto* result = callVirtual<Stream*>(g_109CEEC.get(), 1, {arg1, arg2});
+    auto* convertToMemory = exe::Stream_ConvertToMemory(result);
+    exe::FileStore_AddFile(self, arg1, convertToMemory);
+    const s32 global_CE2220 = g_CE2220;
+    if (convertToMemory && call<s32>(u32(global_CE2220), 0, {advance(convertToMemory, 4)}) == 0) callVirtual(convertToMemory, 0);
+    if (result && call<s32>(u32(global_CE2220), 0, {&result->actual}) == 0) callVirtual(result, 0);
+}
+
+// BE7B20
+void FileStore_CompletePendingRequestAdapter(FileStore* self, s32 arg1, s32 arg2, s32 arg3) {
+    auto* singleton = exe::FileStoreFactory_GetSingleton(self);
+    exe::FileStore_CompletePendingRequest(singleton->fileStore_8, arg2, arg3, arg1);
+}
+
+// BE7BF0
+void FileStore_Destroy(FileStore* self) {
+    self->field_0 = kTable_FileStore;
+    exe::FileStore_ClearStore(self);
+    auto* child_4 = self->field_20.field_4.get();
+    auto* fileStorePendingTree = &self->field_20;
+    u32 local[2]{};
+    exe::FileStorePendingTree_EraseRange(fileStorePendingTree, local, fileStorePendingTree, *child_4, fileStorePendingTree, child_4);
+    exe::free(fileStorePendingTree->field_4);
+    fileStorePendingTree->field_4.address = 0;
+    fileStorePendingTree->field_8 = 0;
+    auto* child_42 = self->field_14.field_4.get();
+    auto* fileStoreResidentTree = &self->field_14;
+    exe::FileStoreResidentTree_EraseRange(fileStoreResidentTree, local, fileStoreResidentTree, *child_42, fileStoreResidentTree, child_42);
+    exe::free(fileStoreResidentTree->field_4);
+    fileStoreResidentTree->field_4.address = 0;
+    fileStoreResidentTree->field_8 = 0;
+    exe::FileProviderBase_Destroy(self);
+}
+
+// BE80B0
+s32 FileStoreFactory_GetOrCreate(FileStoreFactory* self) {
+    const s32 value_8 = self->field_8;
+    if (value_8 != 0) return value_8;
+    auto* allocate2 = as<FileStore>(allocate(44u));
+    if (!allocate2) {
+        self->field_8 = 0;
+        return 0;
+    }
+    const s32 construct = exe::FileStore_Construct(allocate2);
+    self->field_8 = construct;
+    return construct;
+}
+
+// BE8120
+s32 FileStoreFactory_Create(FileStoreFactory* self, String* string, u32) {
+    if (string->length != 0 && exe::NativeString_EqualsCStringInsensitive(string, kText_filestore)) {
+        return exe::FileStoreFactory_GetOrCreate(self);
+    }
+    return 0;
+}
+
+// BE99D0
+float StructuredNode_ReadFloat(StructuredNode* self) {
+    auto* streams = self->streams.get();
+    return exe::StreamWrapper_ReadFloatAndAccount(streams->streamWrapper_8, &streams->field_20);
+}
+
+// BE9A20
+void StructuredNode_ReadRawBytes(StructuredNode* self, s32 arg1, s32 arg2) {
+    auto* streams = self->streams.get();
+    exe::StructuredReader_ReadRawBytesDebitActual(streams->streamWrapper_8, arg1, arg2, &streams->field_20);
+}
+
+// BE9A40
+void StructuredNode_ReadControlWord(StructuredNode* self) {
+    auto* streams = self->streams.get();
+    auto* streamWrapper_8 = streams->streamWrapper_8.get();
+    streamWrapper_8->field_64 = exe::StreamReader_ReadDwordAndDebit(streamWrapper_8, &streams->field_20);
+}
+
+// BE9A60
+StructuredNodeHandle* StructuredNodeHandle_ReadFloat(StructuredNodeHandle* self, float* to) {
+    auto* child_0 = self->field_0.get();
+    *to = exe::StreamWrapper_ReadFloatAndAccount(child_0->streamWrapper_8, &child_0->field_20);
+    return self;
+}
+
+// BE9B20
+s32 StructuredNode_GetControlWord(StructuredNode* self) {
+    return self->streams->streamWrapper_8->field_64;
+}
+
+// BE9C40
+void StructuredNode_SkipAndDetach(StructuredNode* self) {
+    auto* streams = self->streams.get();
+    auto* child_C = streams->field_C.get();
+    if (child_C) child_C->field_20 -= streams->field_1C;
+    const s32 value_20 = streams->field_20;
+    if (value_20 != 0) {
+        auto* streamWrapper_8 = streams->streamWrapper_8.get();
+        s32 local{};
+        local = 0;
+        exe::StreamReader_SkipRelative(streamWrapper_8, value_20, &local);
+        streams->field_20 = 0;
+    }
+    auto* streamWrapper_82 = streams->streamWrapper_8.get();
+    --streamWrapper_82->field_60;
+    streams->streamWrapper_8.address = 0;
+}
+
+x32::Rep rows[] = {
+    {0xBE79C0, "auto_scene", "EraseNativeFileStorePendingName", GAME_MEMBER(EraseNativeFileStorePendingName)},
+    {0xBE7AB0, "auto_scene", "FileStore_CacheFromVFS", GAME_MEMBER(FileStore_CacheFromVFS)},
+    {0xBE7B20, "auto_scene", "FileStore_CompletePendingRequestAdapter", GAME_MEMBER(FileStore_CompletePendingRequestAdapter)},
+    {0xBE7BF0, "auto_scene", "FileStore_Destroy", GAME_MEMBER(FileStore_Destroy)},
+    {0xBE80B0, "auto_scene", "FileStoreFactory_GetOrCreate", GAME_MEMBER(FileStoreFactory_GetOrCreate)},
+    {0xBE8120, "auto_scene", "FileStoreFactory_Create", GAME_MEMBER(FileStoreFactory_Create)},
+    {0xBE99D0, "auto_scene", "StructuredNode_ReadFloat", GAME_MEMBER(StructuredNode_ReadFloat)},
+    {0xBE9A20, "auto_scene", "StructuredNode_ReadRawBytes", GAME_MEMBER(StructuredNode_ReadRawBytes)},
+    {0xBE9A40, "auto_scene", "StructuredNode_ReadControlWord", GAME_MEMBER(StructuredNode_ReadControlWord)},
+    {0xBE9A60, "auto_scene", "StructuredNodeHandle_ReadFloat", GAME_MEMBER(StructuredNodeHandle_ReadFloat)},
+    {0xBE9B20, "auto_scene", "StructuredNode_GetControlWord", GAME_MEMBER(StructuredNode_GetControlWord)},
+    {0xBE9C40, "auto_scene", "StructuredNode_SkipAndDetach", GAME_MEMBER(StructuredNode_SkipAndDetach)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

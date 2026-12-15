@@ -1,0 +1,130 @@
+state	kind	va	who	source	note
+open	change	00BECF3E	MOUSE	patches/changes.tsv	mouse pointer stays inside the window while the game has hidden it. belongs to the window of the 64-bit program (imports/imp_user32.cpp, owner: helper A)
+open	change	00A6AA00	ULTRA	patches/changes.tsv	Lua table Ultra (MslGuide, SamStep, AamStep, TorpStep, CIWSControl, SubControl ...). scripts ask "if Ultra.x" and use their own Lua version without it: same rules, slower, not bit equal. Needs a clean luaL_register + modules msl, luasys
+clean:motion_ships	change	009329C0	HEEL2	patches/changes.tsv	heel of a turning ship: model HEEL2 ([heel] model=1) and wave roll that fades when a submarine dives. clean/own/motion.cpp (all four ship kinds), or module shipphys (surface ships). Switched off, the older HEEL + WAVEROLL of the exe file run
+clean:motion_ships	change	009329C0	WAVEROLL_RACE	patches/changes.tsv	our own WAVEROLL code (00CE19C0) keeps scratch words that all job threads share: now and then one ship gets another one's wave for a step. the C++ has no shared scratch words. Switched off, it is as in the 32-bit game
+image	code bytes	008F841F	args	patches/image	the real command line instead of "cachedload"
+image	code bytes	00A40F5E	args	patches/image	no second process for the old Live service (AlterBSP did this)
+image	code bytes	00B1BFC7	drawlist	patches/image	append to the draw records: never beyond the limit
+image	code bytes	00B1E464	drawlist	patches/image	same
+image	code bytes	00B2B4BB	drawlist	patches/image	same
+image	code bytes	00B2BACE	drawlist	patches/image	same
+image	code bytes	00B2C1A0	drawlist	patches/image	same
+image	code bytes	00B4F342	drawlist	patches/image	same
+image	code bytes	00B4F4B1	drawlist	patches/image	same
+image	code bytes	00B73076	drawlist	patches/image	same
+image	code bytes	00B730DE	drawlist	patches/image	same
+image	code bytes	00B73189	drawlist	patches/image	same
+image	code bytes	00B731ED	drawlist	patches/image	same
+image	code bytes	00BED20F	drawlist	patches/image	draw records per frame: 10,000 -> drawlist_cap (+ 1 spare place)
+image	code bytes	0060AF2B	engine_fx	patches/image	flame by throttle, airspeed for the propeller, shake with boost
+image	code bytes	007D30C2	engine_fx	patches/image	effects 900..903 are loaded with the plane classes
+image	code bytes	007EB6D2	engine_fx	patches/image	propeller speed also by airspeed
+image	code bytes	00BEC1F7	engine_fx	patches/image	camera shake, once per frame on the main thread
+image	code bytes	0122FA30	engine_fx	patches/image	afterburner asks our flag instead of the boost byte
+image	code bytes	0122FA48	engine_fx	patches/image	same
+image	code bytes	008C6AE7	exitfix	patches/image	Lua RemoveListener while the game closes
+image	code bytes	005B9BA0	fade	patches/image	a fade to black asked for again goes on instead of starting over
+image	code bytes	007B9590	flame	patches/image	same, plane removed by the event list
+image	code bytes	007D03A0	flame	patches/image	the flames go with their plane
+image	code bytes	0122F9C0	flame	patches/image	afterburner slots taken over by another screen: the old flames are released
+image	code bytes	0122FC05	fx_guard	patches/image	afterburner without its effect in this mission
+image	code bytes	012519E0	jetland	patches/image	AI landing speed limit also for fast planes without jet engines, at most cap_max
+image	code bytes	00980D9B	listener	patches/image	Lua RemoveListener of a listener that does not exist
+image	code bytes	007309A4	recoil	patches/image	a gun without recoil records fires without recoil instead of ending the game
+image	code bytes	008A7C24	safepos	patches/image	same: the test before the first read
+image	code bytes	00E0BB84	safepos	patches/image	Lua GetPosition of a freed unit = nil
+image	code bytes	00D5770C	sandbox	patches/image	os.execute blocked
+image	code bytes	00D57714	sandbox	patches/image	os.exit blocked
+image	code bytes	00D578DC	sandbox	patches/image	io.popen blocked
+image	code bytes	00D79844	sandbox	patches/image	package.loadlib blocked
+image	code bytes	0042C61D	scale_offset	patches/image	binoculars do not move the camera forward
+image	code bytes	0051E800	scale_zoom	patches/image	binocular zoom: value at which they are lowered
+image	code bytes	0051EC0D	scale_zoom	patches/image	binocular zoom: limit in the shared stepper
+image	code bytes	0051EC26	scale_zoom	patches/image	binocular zoom: step in the shared stepper
+image	code bytes	0051EFDF	scale_zoom	patches/image	binocular zoom: the binoculars' own call of the stepper
+image	code bytes	00548602	scale_zoom	patches/image	binocular zoom: full zoom at once
+shim	change	00CE23F8	D3DXHANDLES	patches/changes.tsv	shader constant handles above 2 GB. d3d9/d3dx.cpp makes its own constant table, handles are guest addresses
+shim	change	00CE22F0	DOCS	patches/changes.tsv	Documents folder with letters outside the ANSI code page (Vietnamese OneDrive path): the title screen never ends. imports/imp_system.cpp asks the Unicode function and gives a name the exe can use (ansi_folder)
+shim	change	00000000	X87MAIN	patches/changes.tsv	Direct3D 9's CreateDevice sets the main thread to 24 bits. d3d9/facade.cpp sets c.cw = 007F
+file	exe file	008BE3DA	AAMAIM	bsp_hybrid.exe	aiming text of the player's jet [BSP_LuaBinding_GetPlayerActWeapon]
+file	exe file	008F8402	AFFINITY	bsp_hybrid.exe	main thread not tied to CPU 0 [BSP_WinMain]
+file	exe file	0060AF2B	AFTERBURN2	bsp_hybrid.exe	jet flame while boosting [BSP_HudPlaneEffectsScreen_Update]
+file	exe file	00609DA7	ALTHUD	bsp_hybrid.exe	height shown by the plane HUD [BSP_HudPlaneScreen_UpdateInstruments]
+file	exe file	00BEC017	BORDERLESS	bsp_hybrid.exe	window without border [BSP_Win32Platform_ApplyWindowMode]
+file	exe file	00BED04C	BORDERLESS	bsp_hybrid.exe	window without border [BSP_Win32Platform_CreateWindowAndDevice]
+file	exe file	00CE1840	BORDERLESS	bsp_hybrid.exe	window without border [BSP_Static_DestroyPhysicalProviderPool]
+file	exe file	00CE1C00	CACHEGUARD	bsp_hybrid.exe	checks an address before it writes there [BSP_Static_DestroyPhysicalProviderPool]
+file	exe file	007DBE34	CEILJET	bsp_hybrid.exe	ceiling of jets [BSP_PlaneFlight_CoreLaw]
+file	exe file	00AF1C21	EXE_SPEED	bsp_hybrid.exe	faster copy of tracer vertices, faster fmod [BSP_NativeTracelineVertex_Copy]
+file	exe file	00BF857A	EXE_SPEED	bsp_hybrid.exe	faster copy of tracer vertices, faster fmod [LIBCRT_fmod]
+file	exe file	00A3FA02	EXITFIX	bsp_hybrid.exe	no crash in the old Live service at exit [BSP_XLiveManager_Destroy]
+file	exe file	008BE743	GUNAIM	bsp_hybrid.exe	scripts give a gun its angle [BSP_LuaBinding_GunForceFireWithAngle]
+file	exe file	00CE1600	GUNAIM	bsp_hybrid.exe	scripts give a gun its angle [BSP_Static_DestroyPhysicalProviderPool]
+file	exe file	00933AA7	HEEL	bsp_hybrid.exe	ships heel when they turn (older model) [BSP_UnitController_ApplyHydroForces]
+file	exe file	00CE1202	HEEL	bsp_hybrid.exe	ships heel when they turn (older model) [BSP_Static_DestroyPhysicalProviderPool]
+file	exe file	00CE1220	HEEL	bsp_hybrid.exe	ships heel when they turn (older model) [BSP_Static_DestroyPhysicalProviderPool]
+file	exe file	00B556F0	INSTGUARD	bsp_hybrid.exe	instance records never overfilled [BSP_WriteNativeGenericInstance]
+file	exe file	00B55780	INSTGUARD	bsp_hybrid.exe	instance records never overfilled [BSP_BuildingInstanceGenerator_WriteRecord]
+file	exe file	00CE1780	INSTGUARD	bsp_hybrid.exe	instance records never overfilled [BSP_Static_DestroyPhysicalProviderPool]
+file	exe file	009B08B6	JETLAND	bsp_hybrid.exe	AI landing speed limit of jets [BSP_BotStateLandLine_Tick]
+file	exe file	009B1205	JETLAND	bsp_hybrid.exe	AI landing speed limit of jets [BSP_BotStateLandStandby_Tick]
+file	exe file	009B1D40	JETLAND	bsp_hybrid.exe	AI landing speed limit of jets [BSP_BotStateLandBegin_Steer]
+file	exe file	009B1DCE	JETLAND	bsp_hybrid.exe	AI landing speed limit of jets [BSP_BotStateLandBegin_Tick]
+file	exe file	009B1FDF	JETLAND	bsp_hybrid.exe	AI landing speed limit of jets [BSP_BotStateLandFinal_Tick]
+file	exe file	009B2C49	JETLAND	bsp_hybrid.exe	AI landing speed limit of jets [BSP_PlaneBot_ApproachBaseStep]
+file	exe file	00991F09	LAYERGUARD	bsp_hybrid.exe	graphics driver and layer checks at start [BSP_Hardware_QueryDisplayDriverVersion]
+file	exe file	00B3247A	LAYERGUARD	bsp_hybrid.exe	graphics driver and layer checks at start [BSP_D3D9Renderer_Construct]
+file	exe file	00CE18C0	LAYERGUARD	bsp_hybrid.exe	graphics driver and layer checks at start [BSP_Static_DestroyPhysicalProviderPool]
+file	exe file	00B669F1	LUASLOT_C	bsp_hybrid.exe	no limit of 50 script value places [BSP_LuaStateOwner_Panic]
+file	exe file	00B66A2E	LUASLOT_C	bsp_hybrid.exe	no limit of 50 script value places [BSP_LuaStateOwner_Panic]
+file	exe file	00B66BD0	LUASLOT_C	bsp_hybrid.exe	no limit of 50 script value places [BSP_LuaStateOwner_Construct]
+file	exe file	00B66C00	LUASLOT_C	bsp_hybrid.exe	no limit of 50 script value places [BSP_LuaStateOwner_ConstructBorrowed]
+file	exe file	00B66DE0	LUASLOT_C	bsp_hybrid.exe	no limit of 50 script value places [BSP_LuaStateOwner_ReleaseTrackedObject]
+file	exe file	00B66F5F	LUASLOT_C	bsp_hybrid.exe	no limit of 50 script value places [BSP_LuaStateOwner_ReleaseTrackedObject]
+file	exe file	00B66FCE	LUASLOT_C	bsp_hybrid.exe	no limit of 50 script value places [BSP_LuaObject_CopyConstruct]
+file	exe file	00B67025	LUASLOT_C	bsp_hybrid.exe	no limit of 50 script value places [BSP_LuaObject_CopyConstruct]
+file	exe file	00B6711E	LUASLOT_C	bsp_hybrid.exe	no limit of 50 script value places [BSP_LuaObject_IterateFirst]
+file	exe file	00B67163	LUASLOT_C	bsp_hybrid.exe	no limit of 50 script value places [BSP_LuaObject_IterateFirst]
+file	exe file	00B6723D	LUASLOT_C	bsp_hybrid.exe	no limit of 50 script value places [BSP_LuaObject_IterateNext]
+file	exe file	00B67284	LUASLOT_C	bsp_hybrid.exe	no limit of 50 script value places [BSP_LuaObject_IterateNext]
+file	exe file	00B676D4	LUASLOT_C	bsp_hybrid.exe	no limit of 50 script value places [BSP_LuaObject_Assign]
+file	exe file	00B6778E	LUASLOT_C	bsp_hybrid.exe	no limit of 50 script value places [BSP_LuaObject_GetByIndex]
+file	exe file	00B678B3	LUASLOT_C	bsp_hybrid.exe	no limit of 50 script value places [BSP_LuaObject_GetByName]
+file	exe file	00BD11F7	LUA_MALLOC	bsp_hybrid.exe	script memory through the C heap [BSP_GameAllocator_AllocateBlock]
+file	exe file	00BD1627	LUA_MALLOC	bsp_hybrid.exe	script memory through the C heap [BSP_GameAllocator_ReturnBlock]
+file	exe file	008D8272	OPTFIX	bsp_hybrid.exe	settings file: values out of range [BSP_GameSettings_Load]
+file	exe file	008D85DB	OPTFIX	bsp_hybrid.exe	settings file: values out of range [BSP_GameSettings_Load]
+file	exe file	008D860A	OPTFIX	bsp_hybrid.exe	settings file: values out of range [BSP_GameSettings_Load]
+file	exe file	00CE1700	OPTFIX	bsp_hybrid.exe	settings file: values out of range [BSP_Static_DestroyPhysicalProviderPool]
+file	exe file	00AF63CE	PARTICLE_CAP	bsp_hybrid.exe	particle buffers never overfilled [BSP_NativeParticleModel_BuildFrameGeometry]
+file	exe file	00B06B40	PARTICLE_CAP	bsp_hybrid.exe	particle buffers never overfilled [BSP_ParticleAxial_EmitQuad]
+file	exe file	00B0954D	PARTICLE_CAP	bsp_hybrid.exe	particle buffers never overfilled [BSP_ParticleSprite_EmitQuad]
+file	exe file	00834816	PT_RUDDER3 / RADAR3	bsp_hybrid.exe	third rudder, turning radar antennas [BSP_ShipUnit_BindScrewAndRudderNodes]
+file	exe file	008350BD	PT_RUDDER3 / RADAR3	bsp_hybrid.exe	third rudder, turning radar antennas [BSP_UnitInstance_UpdatePropellers]
+file	exe file	00CE1400	PT_RUDDER3 / RADAR3	bsp_hybrid.exe	third rudder, turning radar antennas [BSP_Static_DestroyPhysicalProviderPool]
+file	exe file	00CE1E00	PT_RUDDER3 / RADAR3	bsp_hybrid.exe	third rudder, turning radar antennas [BSP_Static_DestroyPhysicalProviderPool]
+file	exe file	00CE1FC0	PT_RUDDER3 / RADAR3	bsp_hybrid.exe	third rudder, turning radar antennas [BSP_Static_DestroyPhysicalProviderPool]
+file	exe file	0070A777	RAYGUARD	bsp_hybrid.exe	flag cloth: no crash without a buffer [BSP_FlagCloth_LockVertexBuffer]
+file	exe file	00CE1680	RAYGUARD	bsp_hybrid.exe	flag cloth: no crash without a buffer [BSP_Static_DestroyPhysicalProviderPool]
+file	exe file	0064AAD0	RUDDER_LAG	bsp_hybrid.exe	rudder turns with a delay [BSP_HudShipScreen45_UpdateDirIcon]
+file	exe file	00811890	RUDDER_LAG	bsp_hybrid.exe	rudder turns with a delay [BSP_UnitInstance_ComputeYawRateFromRudder]
+file	exe file	00834ED7	RUDDER_LAG	bsp_hybrid.exe	rudder turns with a delay [BSP_UnitInstance_UpdatePropellers]
+file	exe file	00B9E3F0	SPLASH_CAP	bsp_hybrid.exe	water rings never overfilled [BSP_OceanWaveField_AddWaterRing]
+file	exe file	00AF276B	TRACER_RAM	bsp_hybrid.exe	tracer vertices through normal memory [BSP_NativeTraceline_FillAndSubmitGeometry]
+file	exe file	00AF30FE	TRACER_RAM	bsp_hybrid.exe	tracer vertices through normal memory [BSP_NativeTraceline_FillAndSubmitGeometry]
+file	exe file	00CE1D40	TRACER_RAM	bsp_hybrid.exe	tracer vertices through normal memory [BSP_Static_DestroyPhysicalProviderPool]
+file	exe file	00872B3F	WAKE_STOP	bsp_hybrid.exe	wake does not break when a ship stops for a moment [BSP_RegisteredType4Effect_Update_Provisional]
+file	exe file	004EC1AA	WAVEROLL	bsp_hybrid.exe	ships roll and pitch with the waves [BSP_SceneRecord_ReadWaterProperties]
+file	exe file	004EC1D0	WAVEROLL	bsp_hybrid.exe	ships roll and pitch with the waves [BSP_SceneRecord_ReadWaterProperties]
+file	exe file	004ECA9E	WAVEROLL	bsp_hybrid.exe	ships roll and pitch with the waves [BSP_SceneRecord_ReadWeatherFogAndCloudLights]
+file	exe file	00CE1980	WAVEROLL	bsp_hybrid.exe	ships roll and pitch with the waves [BSP_Static_DestroyPhysicalProviderPool]
+file	exe file	00CE19C0	WAVEROLL	bsp_hybrid.exe	ships roll and pitch with the waves [BSP_Static_DestroyPhysicalProviderPool]
+file	exe file	00CE1B70	WAVEROLL	bsp_hybrid.exe	ships roll and pitch with the waves [BSP_Static_DestroyPhysicalProviderPool]
+file	exe file	007C6ACF	WINGSWEEP2	bsp_hybrid.exe	swing wings [BSP_Plane_DriveActuatorChannels]
+file	exe file	0060ABF0	WPNCYCLE6	bsp_hybrid.exe	weapon groups of jets on keys 1 2 3 [BSP_HudPlaneEffectsScreen_Update]
+file	exe file	007C0DC9	WPNCYCLE6	bsp_hybrid.exe	weapon groups of jets on keys 1 2 3 [BSP_Plane_TickReleaseOrderIssue]
+file	exe file	007C0E19	WPNCYCLE6	bsp_hybrid.exe	weapon groups of jets on keys 1 2 3 [BSP_Plane_TickReleaseOrderIssue]
+none	change	007F6190	AI_YAW	patches/changes.tsv	nearest yaw where a mount may fire: endless loop for a mount that may turn everywhere and fire nowhere. off in the shipped settings, no known mount is like that
+none	change	004254B0	ENGINE_LOG	patches/changes.tsv	engine messages and Lua print go to bsp_debug.log (xlive/stub/alter_compat.cpp). diagnosis only; a clean function at 004254B0 / 00BFE2B6 can do it
+none	change	00A68B80	UNWIND	patches/changes.tsv	LuaObjects left over after a Lua error. only our C++ ports without unwind handlers leave them; the translation has the exe's handlers. Needed again when such a port (clean/) is switched on

@@ -1,0 +1,667 @@
+// xscene95ba30e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xscene95ba30e_calls.h"
+#include "../auto/plain_support.h"
+
+namespace game::xscene95ba30e {
+namespace {
+// 95BA30
+// to polish: 2 places without a name
+void VehicleClassRegistry_Clear(VehicleClassRegistry* self) {
+    exe::VehicleClassRegistry_ResizeCache(advance(exe::VehicleClassRegistry_GetSingleton(self), 4), 0);
+    exe::VehicleClassPartyRows_Resize(advance(exe::VehicleClassRegistry_GetSingleton(0), 16400), 0);
+}
+
+// 95BF50
+Object_4* function_95BF50(Object_3* self, Object_4* object, s32 arg2, s32 arg3, s32 arg4) {
+    const s32 value_4 = self->field_4;
+    s32 value{};
+    s32 value2{};
+    s32 value_42{};
+    if (value_4 != 0) {
+        const s32 value_8 = self->field_8;
+        const s32 value3 = (value_8 - value_4) / 68;
+        if (value3 != 0) {
+            const s32 value4 = (arg3 - value_4) / 68;
+            value2 = value4;
+            exe::function_95B130(self, arg2, arg3, 1, arg4);
+            value_42 = self->field_4;
+            value = value_42 + value2 * 68;
+            object->field_4 = value;
+            object->field_0.address = addressOf(self);
+            return object;
+        }
+    }
+    value2 = 0;
+    exe::function_95B130(self, arg2, arg3, 1, arg4);
+    value_42 = self->field_4;
+    value = value_42 + value2 * 68;
+    object->field_4 = value;
+    object->field_0.address = addressOf(self);
+    return object;
+}
+
+// 95C4D0
+void VehicleClassStockQueue_Append(VehicleClassStockQueue* self) {
+    auto* singleton = exe::VehicleClassRegistry_GetSingleton(self);
+    auto* vehicleClass_10 = singleton->vehicleClass_10[s32(addressOf(self))].get();
+    auto* object_7 = g_F8A0B0.get();
+    auto* child_0 = object_7->field_0.get();
+    Ref<VehicleClass> local{};
+    local.address = addressOf(vehicleClass_10);
+    bool yes = false;
+    while (child_0 != object_7) {
+        yes = child_0->vehicleClass_8.get() == vehicleClass_10;
+        child_0 = child_0->field_0.get();
+        if (yes) return;
+    }
+    if (!yes) {
+        auto* result = exe::function_4857F0(object_7, object_7->field_4, &local);
+        exe::function_48FC80(0xF8A0ACu, 1);
+        object_7->field_4.address = addressOf(result);
+        (*result->field_4.get()).address = addressOf(result);
+    }
+}
+
+// 95C550
+void VehicleClassCensus_Append(VehicleClassCensus* self) {
+    auto* object_11 = g_F8A0A4.get();
+    auto* object_112 = g_F8A0A0.get();
+    struct { Object_10 part; u8 rest[4]; } local_{};
+    Object_10& local = local_.part;
+    local.vehicleClassCensus_0.address = addressOf(self);
+    bool yes{};
+    if (object_112 <= object_11) {
+        yes = false;
+    }
+    else {
+        object_11 = g_F8A0A4.get();
+        yes = false;
+    }
+    Object_11* object_113{};
+    for (;;) {
+        object_113 = g_F8A0A0.get() <= object_11 ? object_11 : g_F8A0A4.get();
+        if (object_112 == object_11) break;
+        if (object_112 >= object_113) object_113 = g_F8A0A4.get();
+        yes = object_112->vehicleClassCensus_0.get() == self;
+        object_11 = object_112 < object_113 ? object_113 : g_F8A0A4.get();
+        object_112 = advance(object_112, 4);
+        if (yes) return;
+    }
+    if (!yes) {
+        auto* object_114 = g_F8A0A0.get();
+        if (!object_114 || u32(s32(addressOf(object_113) - addressOf(object_114)) >> 2) >= u32(g_F8A0A8 - s32(g_F8A0A0.address) >> 2)) {
+            exe::function_441F30(0xF8A09Cu, &local.field_4, 0xF8A09Cu, object_113, &local);
+            return;
+        }
+        object_113->vehicleClassCensus_0.address = addressOf(self);
+        g_F8A0A4.address = addressOf(&object_113->field_4);
+    }
+}
+
+// 95C640
+// to be polished: plain form, because: plain form asked for
+void enter_95C640(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    bool zero = false;
+    const u32 entry = c.esp;
+    const u32 aligned = (entry - 4) & 0xFFFFFFF8u;
+    u32 &word4 = memory<u32>(entry - 4), &low4 = memory<u32>(aligned - 4), &low8 = memory<u32>(aligned - 8), &lowC = memory<u32>(aligned - 0xC);
+    u32 &low8C = memory<u32>(aligned - 0x8C), &low90 = memory<u32>(aligned - 0x90), &low94 = memory<u32>(aligned - 0x94), &low98 = memory<u32>(aligned - 0x98);
+    u32 &low9C = memory<u32>(aligned - 0x9C), &lowA0 = memory<u32>(aligned - 0xA0), &lowA4 = memory<u32>(aligned - 0xA4), &lowA8 = memory<u32>(aligned - 0xA8);
+    u32 &lowAC = memory<u32>(aligned - 0xAC), &lowB0 = memory<u32>(aligned - 0xB0), &lowB8 = memory<u32>(aligned - 0xB8), &lowBC = memory<u32>(aligned - 0xBC);
+    u32 &lowC4 = memory<u32>(aligned - 0xC4), &lowC8 = memory<u32>(aligned - 0xC8), &lowCC = memory<u32>(aligned - 0xCC), &lowD0 = memory<u32>(aligned - 0xD0);
+    u32 &lowD4 = memory<u32>(aligned - 0xD4);
+    word4 = ebp;
+    ebp = (entry - 4);
+    eax = memory<u32>(x32::g_fs);
+    low4 = 0xFFFFFFFFu;
+    low8 = 0xCA9370u;
+    lowC = eax;
+    memory<u32>(x32::g_fs) = (aligned - 0xC);
+    lowC4 = esi;
+    lowC8 = edi;
+    esi = ecx;
+    enter(c, aligned - 0xC8, 0x437F50u, 0x95C66Au);  // VehicleClassRegistry_GetSingleton
+    esi = memory<u32>(eax + esi * 4 + 0x10);
+    if (esi == 0x2ACu) goto at95C9EE;
+    ecx = memory<u32>(0xE188A8u);
+    eax = aligned - 0x4C;
+    ecx += 0x1A0Cu;
+    lowCC = eax;
+    enter(c, aligned - 0xCC, 0xB67980u, 0x95C690u);  // LuaStateOwner_GetGlobals
+    lowCC = 0xCE5880u;  // "VehicleClass"
+    ecx = aligned - 0x60;
+    lowD0 = ecx;
+    ecx = eax;
+    low4 = 0;
+    enter(c, aligned - 0xD0, 0xB67800u, 0x95C6ACu);  // LuaObject_GetByName
+    ecx = aligned - 0x4C;
+    part<u8>(low4, 0) = u8(2);
+    enter(c, aligned - 0xC8, 0xB67700u, 0x95C6BDu);  // LuaObject_Destruct
+    lowCC = esi;
+    edx = aligned - 0x74;
+    lowD0 = edx;
+    ecx = aligned - 0x60;
+    enter(c, aligned - 0xD0, 0xB67720u, 0x95C6CCu);  // LuaObject_GetByIndex
+    lowCC = 0xCE4780u;  // "Type"
+    eax = aligned - 0x38;
+    lowD0 = eax;
+    ecx = aligned - 0x74;
+    part<u8>(low4, 0) = u8(3);
+    enter(c, aligned - 0xD0, 0xB67800u, 0x95C6EAu);  // LuaObject_GetByName
+    ecx = eax;
+    part<u8>(low4, 0) = u8(4);
+    enter(c, aligned - 0xC8, 0xB662B0u, 0x95C6F9u);  // LuaObject_GetString
+    lowCC = eax;
+    ecx = aligned - 0xBC;
+    enter(c, aligned - 0xCC, 0x41E870u, 0x95C703u);  // NativeString_Assign
+    ecx = aligned - 0x38;
+    part<u8>(low4, 0) = u8(6);
+    enter(c, aligned - 0xC8, 0xB67700u, 0x95C717u);  // LuaObject_Destruct
+    lowCC = 0xCEB7BCu;  // "LandingShip"
+    ecx = aligned - 0x88;
+    lowD0 = ecx;
+    ecx = aligned - 0x74;
+    enter(c, aligned - 0xD0, 0xB67800u, 0x95C72Au);  // LuaObject_GetByName
+    lowCC = 0;
+    ecx = eax;
+    part<u8>(low4, 0) = u8(7);
+    enter(c, aligned - 0xCC, 0xB66380u, 0x95C73Bu);  // LuaReference_GetIntegerOrDefault
+    ecx = aligned - 0x88;
+    edi = eax;
+    part<u8>(low4, 0) = u8(6);
+    enter(c, aligned - 0xC8, 0xB67700u, 0x95C74Eu);  // LuaObject_Destruct
+    if (edi == 0) goto at95C759;
+    ecx = edi;
+    enter(c, aligned - 0xC8, 0x95C550u, 0x95C759u);  // VehicleClassCensus_Append
+at95C759:
+    ecx = esi;
+    enter(c, aligned - 0xC8, 0x95C550u, 0x95C760u);  // VehicleClassCensus_Append
+    lowCC = 0xCEB7D4u;  // "Destroyer"
+    ecx = aligned - 0xBC;
+    enter(c, aligned - 0xCC, 0x425850u, 0x95C76Eu);  // NativeString_EqualsCStringInsensitive
+    if (u8(eax) != 0) goto at95C7F8;
+    lowCC = 0xCEB7E8u;  // "Cruiser"
+    ecx = aligned - 0xBC;
+    enter(c, aligned - 0xCC, 0x425850u, 0x95C784u);  // NativeString_EqualsCStringInsensitive
+    if (u8(eax) != 0) goto at95C7F8;
+    lowCC = 0xCEB7BCu;  // "LandingShip"
+    ecx = aligned - 0xBC;
+    enter(c, aligned - 0xCC, 0x425850u, 0x95C796u);  // NativeString_EqualsCStringInsensitive
+    if (u8(eax) != 0) goto at95C7F8;
+    lowCC = 0xCEB7E0u;  // "Cargo"
+    ecx = aligned - 0xBC;
+    enter(c, aligned - 0xCC, 0x425850u, 0x95C7A8u);  // NativeString_EqualsCStringInsensitive
+    if (u8(eax) != 0) goto at95C7F8;
+    lowCC = 0xCEB7F0u;  // "BattleShip"
+    ecx = aligned - 0xBC;
+    enter(c, aligned - 0xCC, 0x425850u, 0x95C7BAu);  // NativeString_EqualsCStringInsensitive
+    if (u8(eax) != 0) goto at95C7F8;
+    lowCC = 0xCEB7B0u;  // "Submarine"
+    ecx = aligned - 0xBC;
+    enter(c, aligned - 0xCC, 0x425850u, 0x95C7CCu);  // NativeString_EqualsCStringInsensitive
+    if (u8(eax) != 0) goto at95C7F8;
+    lowCC = 0xCEB7C8u;  // "TorpedoBoat"
+    ecx = aligned - 0xBC;
+    enter(c, aligned - 0xCC, 0x425850u, 0x95C7DEu);  // NativeString_EqualsCStringInsensitive
+    if (u8(eax) != 0) goto at95C7F8;
+    lowCC = 0xCEB7FCu;  // "MotherShip"
+    ecx = aligned - 0xBC;
+    enter(c, aligned - 0xCC, 0x425850u, 0x95C7F0u);  // NativeString_EqualsCStringInsensitive
+    if (u8(eax) == 0) goto at95C9A2;
+at95C7F8:
+    lowCC = 0xCE9258u;  // ".Catapult.LaunchedClass"
+    ecx = aligned - 0xB0;
+    enter(c, aligned - 0xCC, 0x41E870u, 0x95C806u);  // NativeString_Assign
+    lowCC = esi;
+    ecx = aligned - 0xA8;
+    part<u8>(low4, 0) = u8(8);
+    enter(c, aligned - 0xCC, 0x4260B0u, 0x95C818u);  // NativeString_FromInt
+    esi = eax;
+    lowCC = 0xCE9248u;  // "VehicleClass."
+    ecx = aligned - 0x90;
+    part<u8>(low4, 0) = u8(9);
+    enter(c, aligned - 0xCC, 0x41E870u, 0x95C830u);  // NativeString_Assign
+    lowCC = esi;
+    edx = aligned - 0x98;
+    lowD0 = edx;
+    ecx = eax;
+    part<u8>(low4, 0) = u8(0xAu);
+    enter(c, aligned - 0xD0, 0x4261A0u, 0x95C845u);  // NativeString_Concat
+    ecx = aligned - 0xB0;
+    lowCC = ecx;
+    edx = aligned - 0xA0;
+    lowD0 = edx;
+    ecx = eax;
+    part<u8>(low4, 0) = u8(0xBu);
+    enter(c, aligned - 0xD0, 0x4261A0u, 0x95C85Eu);  // NativeString_Concat
+    esi = eax;
+    ecx = memory<u32>(0xE188A8u);
+    eax = aligned - 0x24;
+    ecx += 0x1A0Cu;
+    lowCC = eax;
+    part<u8>(low4, 0) = u8(0xCu);
+    enter(c, aligned - 0xCC, 0xB67980u, 0x95C881u);  // LuaStateOwner_GetGlobals
+    ecx = aligned - 0xB1;
+    lowCC = ecx;
+    lowD0 = esi;
+    edx = aligned - 0x88;
+    lowD4 = edx;
+    ecx = eax;
+    part<u8>(low4, 0) = u8(0xDu);
+    enter(c, aligned - 0xD4, 0xB68D70u, 0x95C89Bu);  // LuaObject_ResolveDotPath
+    lowCC = 0xFFFFFFFFu;
+    ecx = eax;
+    part<u8>(low4, 0) = u8(0xEu);
+    enter(c, aligned - 0xCC, 0xB66380u, 0x95C8ACu);  // LuaReference_GetIntegerOrDefault
+    ecx = aligned - 0x88;
+    esi = eax;
+    part<u8>(low4, 0) = u8(0xDu);
+    enter(c, aligned - 0xC8, 0xB67700u, 0x95C8BFu);  // LuaObject_Destruct
+    ecx = aligned - 0x24;
+    part<u8>(low4, 0) = u8(0xCu);
+    enter(c, aligned - 0xC8, 0xB67700u, 0x95C8D3u);  // LuaObject_Destruct
+    eax = low9C;
+    { const u32 result = u32(eax); zero = result == 0; }
+    part<u8>(low4, 0) = u8(0xBu);
+    if (zero) goto at95C8FA;
+    ecx = lowA0;
+    lowCC = 1;
+    ecx += 1;
+    lowD0 = ecx;
+    lowD4 = eax;
+    enter(c, aligned - 0xD4, 0x419CC0u, 0x95C8F3u);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, aligned - 0xD4, 0xBD1510u, 0x95C8FAu);  // SizedStoragePool_ReturnBlock
+at95C8FA:
+    ecx = low94;
+    { const u32 result = u32(ecx); zero = result == 0; }
+    part<u8>(low4, 0) = u8(0xAu);
+    if (zero) goto at95C921;
+    eax = low98;
+    lowCC = 1;
+    eax += 1;
+    lowD0 = eax;
+    lowD4 = ecx;
+    enter(c, aligned - 0xD4, 0x419CC0u, 0x95C91Au);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, aligned - 0xD4, 0xBD1510u, 0x95C921u);  // SizedStoragePool_ReturnBlock
+at95C921:
+    ecx = low8C;
+    { const u32 result = u32(ecx); zero = result == 0; }
+    part<u8>(low4, 0) = u8(9);
+    if (zero) goto at95C948;
+    eax = low90;
+    lowCC = 1;
+    eax += 1;
+    lowD0 = eax;
+    lowD4 = ecx;
+    enter(c, aligned - 0xD4, 0x419CC0u, 0x95C941u);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, aligned - 0xD4, 0xBD1510u, 0x95C948u);  // SizedStoragePool_ReturnBlock
+at95C948:
+    ecx = lowA4;
+    { const u32 result = u32(ecx); zero = result == 0; }
+    part<u8>(low4, 0) = u8(8);
+    if (zero) goto at95C96F;
+    eax = lowA8;
+    lowCC = 1;
+    eax += 1;
+    lowD0 = eax;
+    lowD4 = ecx;
+    enter(c, aligned - 0xD4, 0x419CC0u, 0x95C968u);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, aligned - 0xD4, 0xBD1510u, 0x95C96Fu);  // SizedStoragePool_ReturnBlock
+at95C96F:
+    ecx = lowAC;
+    { const u32 result = u32(ecx); zero = result == 0; }
+    part<u8>(low4, 0) = u8(6);
+    if (zero) goto at95C996;
+    eax = lowB0;
+    lowCC = 1;
+    eax += 1;
+    lowD0 = eax;
+    lowD4 = ecx;
+    enter(c, aligned - 0xD4, 0x419CC0u, 0x95C98Fu);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, aligned - 0xD4, 0xBD1510u, 0x95C996u);  // SizedStoragePool_ReturnBlock
+at95C996:
+    if (s32(esi) <= -1) goto at95C9A2;
+    ecx = esi;
+    enter(c, aligned - 0xC8, 0x95C550u, 0x95C9A2u);  // VehicleClassCensus_Append
+at95C9A2:
+    ecx = lowB8;
+    { const u32 result = u32(ecx); zero = result == 0; }
+    part<u8>(low4, 0) = u8(3);
+    if (zero) goto at95C9C9;
+    eax = lowBC;
+    lowCC = 1;
+    eax += 1;
+    lowD0 = eax;
+    lowD4 = ecx;
+    enter(c, aligned - 0xD4, 0x419CC0u, 0x95C9C2u);  // SizedStoragePool_GetSingleton
+    ecx = eax;
+    enter(c, aligned - 0xD4, 0xBD1510u, 0x95C9C9u);  // SizedStoragePool_ReturnBlock
+at95C9C9:
+    ecx = aligned - 0x74;
+    part<u8>(low4, 0) = u8(2);
+    enter(c, aligned - 0xC8, 0xB67700u, 0x95C9DAu);  // LuaObject_Destruct
+    ecx = aligned - 0x60;
+    low4 = 0xFFFFFFFFu;
+    enter(c, aligned - 0xC8, 0xB67700u, 0x95C9EEu);  // LuaObject_Destruct
+at95C9EE:
+    ecx = lowC;
+    edi = lowC8;
+    memory<u32>(x32::g_fs) = ecx;
+    esi = lowC4;
+    ebp = word4;
+    c.esp = entry + 4; return;
+}
+
+// 95CA10
+void SceneFile_DrainStockClassQueue(s32 extra) {
+    auto* child_0 = g_F8A0B0->field_0.get();
+    for (;;) {
+        if (child_0 == g_F8A0B0.get()) return;
+        exe::VehicleClass_RegisterPreload(child_0->vehicleClass_8, extra);
+        child_0 = child_0->field_0.get();
+    }
+}
+
+// 95D3C0
+void unit_clear_vector660(s32 value) {
+    s32 local2[17]{};
+    *local2 = 0;
+    Object_12 local{};
+    std::memcpy(&local, local2, 68u);
+    const s32 value2 = value + 1632;
+    const s32 value_0 = local.field_0;
+    const s32 value_4 = local.field_4;
+    const s32 value_8 = local.field_8;
+    const s32 value_C = local.field_C;
+    const s32 value_10 = local.field_10;
+    const s32 value_14 = local.field_14;
+    const s32 value_18 = local.field_18;
+    const s32 value_1C = local.field_1C;
+    const s32 value_20 = local.field_20;
+    const s32 value_24 = local.field_24;
+    const s32 value_28 = local.field_28;
+    const s32 value_2C = local.field_2C;
+    const s32 value_30 = local.field_30;
+    const s32 value_34 = local.field_34;
+    const s32 value_38 = local.field_38;
+    const s32 value_3C = local.field_3C;
+    const s32 value_40 = local.field_40;
+    exe::function_95BE70(value2, 0, value_0, value_4, value_8, value_C, value_10, value_14, value_18, value_1C, value_20, value_24, value_28, value_2C, value_30, value_34, value_38, value_3C, value_40);
+}
+
+// 95DB40
+void VehicleClassModelData_Destruct(VehicleClassModelData* self, s32 data) {
+    auto* child_4 = self->field_C.field_4.get();
+    auto* object = &self->field_C;
+    u32 local[2]{};
+    exe::function_95D2C0(object, local, object, *child_4, object, child_4);
+    exe::free(object->field_4);
+    object->field_4.address = 0;
+    object->field_8 = 0;
+    exe::VehicleCameraArray_Resize(self, data, 0);
+    exe::free_BF6989(self->field_0);
+}
+
+// 95F500
+// to polish: block left with break, long
+void VehicleClass_BindModelData(VehicleClassCFF790* self) {
+    exe::DamageableClass_BindModelPoints(self);
+    auto* gameResource_50 = self->gameResource_50.get();
+    auto* child_68 = gameResource_50->field_68.get();
+    s32 value = -1;
+    struct { Matrix part; u8 rest[8]; } matrix_{};
+    Matrix& matrix = matrix_.part;
+    for (;;) {
+        auto* gameResource_502 = self->gameResource_50.get();
+        auto* child_6C = gameResource_502->field_6C.get();
+        if (child_68 == child_6C) break;
+        auto* child_0 = child_68->field_0.get();
+        const u32 value_1C = child_0->field_1C;
+        const u32 value2 = value_1C < 6u ? value_1C : 6u;
+        auto* object = child_0->field_20 < 16u ? &child_0->field_C : child_0->field_C.field_0.get();
+        if (exe::STL_UnsignedByteSequence_Compare(object, kText_camera, value2) == 0 && value_1C >= 6u && value_1C == 6u) {
+            auto* child_48 = child_0->field_48.get();
+            if (child_48) {
+                const s32 value3 = (child_0->field_4C - s32(addressOf(child_48))) / 12;
+                if (value3 > 2) {
+                    const s32 value4 = child_0->field_24 - 1;
+                    if (value <= value4) value = value4;
+                    auto* child_482 = child_0->field_48.get();
+                    matrix.field_64 = 1.0f;
+                    matrix.field_68 = 0.0f;
+                    matrix.field_6C = 0.0f;
+                    matrix.field_70 = 0.0f;
+                    matrix.field_74 = 0.0f;
+                    matrix.field_78 = 1.0f;
+                    matrix.field_7C = 0.0f;
+                    matrix.field_80 = 0.0f;
+                    matrix.field_84 = 0.0f;
+                    matrix.field_88 = 0.0f;
+                    matrix.field_8C = 1.0f;
+                    matrix.field_90 = 0.0f;
+                    matrix.field_94 = 0.0f;
+                    matrix.field_98 = 0.0f;
+                    matrix.field_9C = 0.0f;
+                    matrix.field_A0 = 1.0f;
+                    auto* child_483 = child_0->field_48.get();
+                    const float x_4 = child_483->field_4;
+                    const float x_8 = child_483->field_8;
+                    matrix.field_94 = child_483->field_0;
+                    matrix.field_98 = x_4;
+                    matrix.field_9C = x_8;
+                    auto* child_484 = child_0->field_48.get();
+                    matrix.field_4C = child_484->field_0;
+                    matrix.field_50 = child_484->field_4;
+                    matrix.field_54 = child_484->field_8;
+                    auto* child_485 = child_0->field_48.get();
+                    auto* p = &child_485->field_18;
+                    matrix.field_40 = child_485->field_18.x;
+                    matrix.field_44 = p->y;
+                    auto* child_486 = child_0->field_48.get();
+                    matrix.field_48 = p->z;
+                    matrix.field_58 = matrix.field_40 - matrix.field_4C;
+                    matrix.field_5C = matrix.field_44 - matrix.field_50;
+                    matrix.field_60 = matrix.field_48 - matrix.field_54;
+                    matrix.field_84 = matrix.field_58;
+                    matrix.field_88 = matrix.field_5C;
+                    matrix.field_8C = matrix.field_60;
+                    auto* child_487 = child_0->field_48.get();
+                    const float x_0 = child_487->field_0;
+                    const float x_42 = child_487->field_4;
+                    const float x_82 = child_487->field_8;
+                    auto* child_488 = child_0->field_48.get();
+                    auto* p2 = &child_488->field_C;
+                    const float y = p2->y;
+                    auto* child_489 = child_0->field_48.get();
+                    const float z = p2->z;
+                    matrix.field_CC = child_488->field_C.x - x_0;
+                    matrix.field_D0 = y - x_42;
+                    matrix.field_D4 = z - x_82;
+                    auto* child_4810 = child_0->field_48.get();
+                    const float x_02 = child_4810->field_0;
+                    const float x_43 = child_4810->field_4;
+                    const float x_83 = child_4810->field_8;
+                    auto* child_4811 = child_0->field_48.get();
+                    auto* p3 = &child_4811->field_18;
+                    const float y2 = p3->y;
+                    const float z2 = p3->z;
+                    matrix.field_C0 = child_4811->field_18.x - x_02;
+                    matrix.field_C4 = y2 - x_43;
+                    matrix.field_C8 = z2 - x_83;
+                    auto* cross2 = exe::Vector3f_Cross(&matrix.field_D8, &matrix.field_C0, &matrix.field_CC);
+                    const float y3 = cross2->y;
+                    const float z3 = cross2->z;
+                    matrix.field_74 = cross2->x;
+                    matrix.field_78 = y3;
+                    matrix.field_7C = z3;
+                    exe::Matrix_OrthonormalizeBasisRows(&matrix.field_64);
+                    auto* vehicleClassModelData_BC = self->vehicleClassModelData_BC.get();
+                    if (vehicleClassModelData_BC && value4 < vehicleClassModelData_BC->field_4) {
+                        exe::Matrix_Copy4x4X87(value4 * 92 + vehicleClassModelData_BC->field_0 + 8, &matrix.field_64);
+                    }
+                }
+            }
+        }
+        child_68 = advance(child_68, 4);
+    }
+    s32 value5{};
+    do {
+        auto* vehicleClassModelData_BC2 = self->vehicleClassModelData_BC.get();
+        if (vehicleClassModelData_BC2) {
+            value5 = vehicleClassModelData_BC2->field_4 - 1;
+            if (value >= value5) break;
+        }
+        value5 = value;
+    } while (false);
+    if (value5 <= -1) {
+        auto* vehicleClassModelData_BC3 = self->vehicleClassModelData_BC.get();
+        if (vehicleClassModelData_BC3) {
+            exe::VehicleClassModelData_Destruct(vehicleClassModelData_BC3, 0);
+            exe::free(vehicleClassModelData_BC3);
+            self->vehicleClassModelData_BC.address = 0;
+        }
+    }
+    for (s32 i = 0; i < self->field_94.field_4; ++i) {
+        auto* refCountedPointerArray = &self->field_94;
+        if (i >= self->field_94.field_4) exe::RefCountedPointerArray_Resize(refCountedPointerArray, i + 1);
+        const s32 value6 = i * 4;
+        if (at<s32>(refCountedPointerArray->field_0, value6) != 0) {
+            if (i >= refCountedPointerArray->field_4) exe::RefCountedPointerArray_Resize(refCountedPointerArray, i + 1);
+            auto* p4 = as<s32>(advance(self->field_94.field_0.get(), value6));
+            matrix.field_BC = 15u;
+            matrix.field_B8 = 0;
+            matrix.field_A8 = 0;
+            exe::CharacterString_AssignCounted(&matrix.field_A4, kText_slot, 4);
+            auto* lastNamedPointGroup = exe::GameResource_FindLastNamedPointGroup(self->gameResource_50, &matrix.field_A4, i);
+            if (matrix.field_BC >= 16u) exe::free(at<s32>(&matrix, 168));
+            matrix.field_BC = 15u;
+            matrix.field_B8 = 0;
+            matrix.field_A8 = 0;
+            if (lastNamedPointGroup) {
+                auto* child_4812 = lastNamedPointGroup->field_48.get();
+                if (child_4812) {
+                    const s32 value7 = (lastNamedPointGroup->field_4C - s32(addressOf(child_4812))) / 12;
+                    if (value7 > 2) {
+                        auto* child_4813 = lastNamedPointGroup->field_48.get();
+                        matrix.row = 1.0f;
+                        matrix.field_4 = 0.0f;
+                        matrix.field_8 = 0.0f;
+                        matrix.w0 = 0.0f;
+                        matrix.up = 0.0f;
+                        matrix.field_14 = 1.0f;
+                        matrix.field_18 = 0.0f;
+                        matrix.w1 = 0.0f;
+                        matrix.forward = 0.0f;
+                        matrix.field_24 = 0.0f;
+                        matrix.field_28 = 1.0f;
+                        matrix.w2 = 0.0f;
+                        matrix.place = 0.0f;
+                        matrix.field_34 = 0.0f;
+                        matrix.field_38 = 0.0f;
+                        matrix.one = 1.0f;
+                        auto* child_4814 = lastNamedPointGroup->field_48.get();
+                        matrix.place = child_4814->field_0;
+                        matrix.field_34 = child_4814->field_4;
+                        matrix.field_38 = child_4814->field_8;
+                        auto* child_4815 = lastNamedPointGroup->field_48.get();
+                        auto* child_4816 = lastNamedPointGroup->field_48.get();
+                        const float x = child_4816->field_18.y - child_4815->field_4;
+                        const float x2 = child_4816->field_18.z - child_4815->field_8;
+                        matrix.forward = child_4816->field_18.x - child_4815->field_0;
+                        matrix.field_24 = x;
+                        matrix.field_28 = x2;
+                        auto* child_4817 = lastNamedPointGroup->field_48.get();
+                        auto* child_4818 = lastNamedPointGroup->field_48.get();
+                        const float x3 = child_4818->field_C - child_4817->field_0;
+                        const float x4 = child_4818->field_10 - child_4817->field_4;
+                        const float x5 = child_4818->field_14 - child_4817->field_8;
+                        auto* child_4819 = lastNamedPointGroup->field_48.get();
+                        auto* child_4820 = lastNamedPointGroup->field_48.get();
+                        auto* p5 = &child_4820->field_18;
+                        const float x6 = child_4820->field_18.x - child_4819->field_0;
+                        const float x7 = p5->y - child_4819->field_4;
+                        const float x8 = p5->z - child_4819->field_8;
+                        matrix.up = x7 * x5 - x8 * x4;
+                        matrix.field_14 = x8 * x3 - x5 * x6;
+                        matrix.field_18 = x4 * x6 - x7 * x3;
+                        exe::Matrix_OrthonormalizeBasisRows(&matrix);
+                        Object_28* object2 = pointer<Object_28>(*p4 + 76);
+                        object2->field_0 = matrix.row;
+                        object2->field_4 = matrix.field_4;
+                        object2->field_8 = matrix.field_8;
+                        object2->field_C = matrix.w0;
+                        object2->field_10 = matrix.up;
+                        object2->field_14 = matrix.field_14;
+                        object2->field_18 = matrix.field_18;
+                        object2->field_1C = matrix.w1;
+                        object2->field_20 = matrix.forward;
+                        object2->field_24 = matrix.field_24;
+                        object2->field_28 = matrix.field_28;
+                        object2->field_2C = matrix.w2;
+                        object2->field_30 = matrix.place;
+                        object2->field_34 = matrix.field_34;
+                        object2->field_38 = matrix.field_38;
+                        object2->field_3C = matrix.one;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// 968370
+// to polish: 4 places without a name
+s32 Entity_LocalRelation(Entity* self) {
+    if (!self) return 3;
+    auto* object_30 = g_E188A8.get();
+    Recon* recon = pointer<Recon>(at<s32>(pointer<u8>(at<s32>(object_30, object_30->field_18EC * 4 + 6348)), 40));
+    return exe::Recon_RelationIfIdentified(recon, self);
+}
+
+// 968400
+// to polish: 4 places without a name
+bool Entity_IsLocalSide(Entity* self) {
+    if (self) {
+        auto* object_30 = g_E188A8.get();
+        Recon* recon = pointer<Recon>(at<s32>(pointer<u8>(at<s32>(object_30, object_30->field_18EC * 4 + 6348)), 40));
+        if (self->side.get() == recon) return true;
+    }
+    return false;
+}
+
+// 96F270
+void EntityWarning_Destruct(EntityWarning* self) {
+    auto* callbackOwner = !self ? nullptr : &self->field_6C;
+    exe::CallbackOwner_Destroy(callbackOwner);
+    exe::Warning_Destruct(self);
+}
+
+// ---- functions whose arguments come in registers
+void enter_95CA10(Cpu& c) { enterPrivate(c, 0, [&] { return SceneFile_DrainStockClassQueue(incoming<s32>(c.ebx)); }); }
+void enter_95DB40(Cpu& c) { enterPrivate(c, 0, [&] { return VehicleClassModelData_Destruct(incoming<VehicleClassModelData*>(c.ecx), incoming<s32>(c.ebx)); }); }
+
+x32::Rep rows[] = {
+    {0x95BA30, "auto_scene", "VehicleClassRegistry_Clear", GAME_MEMBER(VehicleClassRegistry_Clear)},
+    {0x95BF50, "auto_scene", "function_95BF50", GAME_MEMBER(function_95BF50)},
+    {0x95C4D0, "auto_scene", "VehicleClassStockQueue_Append", GAME_MEMBER(VehicleClassStockQueue_Append)},
+    {0x95C550, "auto_scene", "VehicleClassCensus_Append", GAME_MEMBER(VehicleClassCensus_Append)},
+    {0x95C640, "auto_scene", "VehicleClass_RegisterPreload", enter_95C640},
+    {0x95CA10, "auto_scene", "SceneFile_DrainStockClassQueue", enter_95CA10},
+    {0x95D3C0, "auto_scene", "unit_clear_vector660", GAME_MEMBER(unit_clear_vector660)},
+    {0x95DB40, "auto_scene", "VehicleClassModelData_Destruct", enter_95DB40},
+    {0x95F500, "auto_scene", "VehicleClass_BindModelData", GAME_MEMBER(VehicleClass_BindModelData)},
+    {0x968370, "auto_scene", "Entity_LocalRelation", GAME_MEMBER(Entity_LocalRelation)},
+    {0x968400, "auto_scene", "Entity_IsLocalSide", GAME_MEMBER(Entity_IsLocalSide)},
+    {0x96F270, "auto_scene", "EntityWarning_Destruct", GAME_MEMBER(EntityWarning_Destruct)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

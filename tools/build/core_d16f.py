@@ -9,7 +9,7 @@
 # obj\check42.py and copies autotrain_x\core\game_core\game_core.lib over autotrain_x\game_core\game_core.lib. core_ok.txt was never updated.
 #
 # Inputs: guest64 commit f89076c8c (master 15.12 13:51; every lifter/eh/patches/runtime file in autotrain_x\core is byte-equal to it),
-# vendor/core_d16f/extra_vas.txt (never committed anywhere), guest64 game_core\gen\g_table.cpp (generated 14.12, sha 3f4061e1..),
+# tools/lifter/extra_vas.txt (= f89076c8c's + the 77 class-42 rows, committed 16.12 on g2b), guest64 game_core\gen\g_table.cpp (generated 14.12, sha 3f4061e1..),
 # out/prebuilt/bsp_guest.exe (0d5fa0cd..), out/prebuilt/game_core_guest64_train3_33f5.lib, MSVC from out/prebuilt/env64.txt.
 # The lifter also reads MOD\migrate\*.tsv and MOD\native64\REMAINING_32BIT.md (absolute paths in uidis.py), read only.
 #
@@ -71,7 +71,7 @@ def main():
     os.makedirs(W + 'game_core/gen'); os.makedirs(W + 'game_core/obj'); os.makedirs(W + 'obj')
     a = subprocess.run(['git', '-C', GUEST, 'archive', COMMIT, 'lifter', 'eh', 'patches', 'runtime'], capture_output=True, check=True).stdout
     subprocess.run(['tar', '-x', '-C', W], input=a, check=True)
-    shutil.copy(REPO + '/vendor/core_d16f/extra_vas.txt', W + 'lifter/extra_vas.txt'); check(W + 'lifter/extra_vas.txt', 'extra_vas.txt')
+    shutil.copy(REPO + '/tools/lifter/extra_vas.txt', W + 'lifter/extra_vas.txt'); check(W + 'lifter/extra_vas.txt', 'extra_vas.txt')
     shutil.copy(GUEST + '/game_core/gen/g_table.cpp', W + 'game_core/gen/'); check(W + 'game_core/gen/g_table.cpp', 'g_table.cpp')
     shutil.copy(REPO + '/out/prebuilt/bsp_guest.exe', W + 'obj/'); check(W + 'obj/bsp_guest.exe', 'bsp_guest.exe')
     print(run([sys.executable, '-B', 'lifter/gen_more.py']).strip().split('\n')[-1])

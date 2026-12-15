@@ -1,0 +1,14 @@
+// xweapons74cda0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#pragma once
+#include "xweapons74cda0e_types.h"
+
+namespace game::xweapons74cda0e {
+constexpr u32 kTable_FiringGunRegistry = 0xD05A80;   // table of functions
+namespace exe {
+inline s32 CriticalSection_Create() { return call<s32>(0xBD1860, 0); }
+inline s32 RawStringTree_Increment(Word self) { return call<s32>(0x4BE730, self); }
+inline s32 NativeStringSet_EraseSubtree(Word self, Word a1) { return call<s32>(0x4CEC60, self, {a1}); }
+inline s32 STL_NativeStringSetCI_Insert(Word self, Word a1, Word a2) { return call<s32>(0x4D0640, self, {a1, a2}); }
+}
+}

@@ -1,0 +1,283 @@
+// passes.cpp - a pass of a material: the states of the graphics card it wants, its shaders and textures; shaders and questions about hidden things.
+#include "render_calls.h"
+
+namespace game::render {
+namespace {
+// ---- lists of states
+struct StateValue { u32 state, value; };
+struct SamplerValue { u32 sampler, state, value; };
+struct TextureUse { Ref<Texture> texture; u8 flag, a[3]; };
+static_assert(sizeof(StateValue) == 8 && sizeof(SamplerValue) == 12 && sizeof(TextureUse) == 8);
+template <class T> struct States : CountedObject { Array<T> values; };
+constexpr u32 kRenderStatesTable = 0xD61A2C, kSamplerStatesTable = 0xD61A34, kThirdStatesTable = 0xD61A3C;
+
+bool isSame(const StateValue& a, const StateValue& b) { return a.state == b.state && a.value == b.value; }
+bool isSame(const SamplerValue& a, const SamplerValue& b) { return a.sampler == b.sampler && a.state == b.state && a.value == b.value; }
+template <class T> bool hasSameStates(const States<T>* self, const States<T>* other) {                                      // in any order
+    if (self->values.count != other->values.count) return false;
+    return std::all_of(self->values.begin(), self->values.end(), [&](const T& mine) { return std::any_of(other->values.begin(), other->values.end(), [&](const T& its) { return isSame(mine, its); }); });
+}
+template <class T> void destructStates(States<T>* self) {
+    self->values.destroy();
+    call(calls::kEndCounted, self);
+}
+template <class T> States<T>* newStates(u32 table) {
+    auto* states = static_cast<States<T>*>(allocate(sizeof(States<T>)));
+    *states = {{table, 1}, {}};
+    return states;
+}
+template <class T> void destroyArray(Array<T>* self) { self->destroy(); }
+template <class T> Array<T>* copyArray(Array<T>* self, const Array<T>* from) {
+    self->count = 0;
+    self->reserve(from->count);
+    for (const T& value : *from) self->append(value);
+    return self;
+}
+void reservePairs(Array<StateValue>* self, s32 count) { self->reserve(std::max(count, 10)); }
+void addOnce(Array<StateValue>* self, u32 state, u32 value) {
+    constexpr s32 kMore = 5;
+    for (const StateValue& known : *self) if (known.state == state) return;
+    if (self->count == self->capacity) reservePairs(self, self->capacity + kMore);
+    self->append({state, value});
+}
+
+// ---- passes
+struct Binding { u32 unknown0; Counted<CountedObject> unknown4; String name; };
+static_assert(sizeof(Binding) == 0x10);
+struct Pass : CountedObject {
+    u32 unknown8[4]; Counted<States<StateValue>> states; Counted<States<SamplerValue>> thirds, samplers;
+    Array<TextureUse> textures; Array<StateValue> moreStates; Array<SamplerValue> moreThirds, moreSamplers;
+    Counted<CountedObject> vertexShader, pixelShader;
+    Ref<Binding> bindings[4]; u32 bindingCount; Counted<CountedObject> unknown70, unknown74; s32 unknown78, unknown7C; u8 unknown80, a[3]; Counted<Texture> white;
+};
+AT(Pass, states, 0x18); AT(Pass, textures, 0x24); AT(Pass, moreSamplers, 0x48); AT(Pass, vertexShader, 0x54); AT(Pass, bindings, 0x5C); AT(Pass, bindingCount, 0x6C); AT(Pass, white, 0x84);
+constexpr u32 kPassBaseTable = 0xD62A80, kPassTable = 0xD61BE8;
+enum State : u32 {                                                        // as Direct3D 9 counts them
+    kDepthTest = 7, kFillMode = 8, kDepthWrite = 14, kAlphaTest = 15, kSourceBlend = 19, kTargetBlend = 20, kCulling = 22, kDepthCompare = 23, kAlphaLimit = 24, kAlphaCompare = 25,
+    kBlending = 27, kFog = 28, kFogTable = 35, kStencil = 52, kFirstStencil = 53, kLastStencil = 59, kFogVertex = 140, kPointSize = 154, kManySamples = 161, kColourWrite = 168,
+    kBlendHow = 171, kDepthSlope = 175, kCoverage = 181, kColourWrite1 = 190, kColourWrite2 = 191, kColourWrite3 = 192, kDepthBias = 195, kAlphaBlending = 206,
+    kAlphaSource = 207, kAlphaTarget = 208, kAlphaBlendHow = 209
+};
+enum SamplerState : u32 { kWrapU = 1, kWrapV = 2, kLarger = 5, kSmaller = 6, kSteps = 7, kStepBias = 8 };
+
+void setState(Pass* self, u32 state, u32 value) {
+    for (StateValue& known : self->states->values) if (known.state == state) { known.value = value; return; }
+    self->states->values.append({state, value});
+}
+void setSamplerState(Pass* self, u32 sampler, u32 state, u32 value) {
+    for (SamplerValue& known : self->samplers->values) if (known.sampler == sampler && known.state == state) { known.value = value; return; }
+    self->samplers->values.append({sampler, state, value});
+}
+template <class T> bool removeFirst(Array<T>& all, u32 key) {             // the first word of each element is its key
+    for (s32 i = 0; i < all.count; ++i) if (*reinterpret_cast<const u32*>(&all[i]) == key) { all.removeUnordered(i); return true; }
+    return false;
+}
+void removeState(Pass* self, u32 state) { removeFirst(self->states->values, state); }
+void removeSampler(Pass* self, u32 sampler) { while (removeFirst(self->samplers->values, sampler)) {} }
+bool isOn(const Pass& pass, u32 state) {
+    for (const StateValue& known : pass.states->values) if (known.state == state) return known.value != 0;
+    return false;
+}
+void removeUnused(Pass* self) {                                           // what a state that is off makes meaningless, and what only a card without shaders needs
+    constexpr int kAbilitiesOf = 65;
+    constexpr size_t kIsOtherMaker = 0x3D;
+    struct Rule { u32 state; std::initializer_list<u32> needIt; };
+    static const Rule rules[] = {
+        {kBlending, {kSourceBlend, kTargetBlend, kBlendHow}}, {kAlphaBlending, {kAlphaSource, kAlphaTarget, kAlphaBlendHow}}, {kAlphaTest, {kAlphaCompare, kAlphaLimit}}, {kDepthTest, {kDepthCompare, kDepthWrite}},
+        {kStencil, {54, 55, 56, 57, 58, 59, 53}}, {kFog, {kFogTable, kFogVertex}}};
+    for (const Rule& rule : rules) if (!isOn(*self, rule.state)) for (u32 state : rule.needIt) removeState(self, state);
+    removeState(self, callVirtual<const u8*>(renderer(), kAbilitiesOf)[kIsOtherMaker] != 0 ? kPointSize : kCoverage);        // two makers of cards, two ways to say "alpha as coverage"
+    for (u32 state : {128, 129, 130, 131, 137, 142, 141, 146, 145, 147, 148, 139, 143}) removeState(self, state);
+}
+void setVertexShader(Pass* self, CountedObject* shader) { self->vertexShader.set(shader); }
+void setPixelShader(Pass* self, CountedObject* shader) { self->pixelShader.set(shader); }
+void addTexture(Pass* self, Texture* texture, bool flag) { self->textures.append({{addressOf(texture)}, flag, {}}); }
+Binding* constructBinding(Binding* self, u32 unknown0, CountedObject* unknown4, const String* name) {
+    *self = {};
+    self->unknown0 = unknown0;
+    self->name.assign(name->view());
+    self->unknown4.set(unknown4);
+    return self;
+}
+void destructBinding(Binding* self) {
+    self->unknown4.set(nullptr);
+    self->name.destroy();
+}
+void addBinding(Pass* self, u32 unknown0, CountedObject* unknown4, const String* name) {
+    auto* binding = static_cast<Binding*>(allocate(sizeof(Binding)));
+    constructBinding(binding, unknown0, unknown4, name);
+    setRef(self->bindings[self->bindingCount++], binding);
+}
+Pass* constructPassBase(Pass* self) {
+    constexpr u32 kStartRoot = 0xB17940, kSamplers = 16, kAlphaToCoverage = 0x304D3241;                                     // the last: "A2M0", understood by one maker's cards
+    call(kStartRoot, self);
+    self->table = kPassBaseTable;
+    self->textures = {}; self->moreStates = {}; self->moreThirds = self->moreSamplers = {};
+    self->vertexShader.address = self->pixelShader.address = 0;
+    setRef(self->states, newStates<StateValue>(kRenderStatesTable));
+    setRef(self->samplers, newStates<SamplerValue>(kSamplerStatesTable));
+    setRef(self->thirds, newStates<SamplerValue>(kThirdStatesTable));
+    const StateValue states[] = {{kDepthBias, 0}, {kDepthSlope, 0}, {kDepthTest, 1}, {kDepthWrite, 1}, {kDepthCompare, 2}, {kAlphaTest, 0}, {kBlending, 0}, {kBlendHow, 1}, {kAlphaBlending, 0},
+        {kAlphaBlendHow, 1}, {kCulling, 3}, {kFillMode, 3}, {kColourWrite, 15}, {kColourWrite1, 15}, {kColourWrite2, 15}, {kColourWrite3, 15}, {kCoverage, 0}, {kPointSize, kAlphaToCoverage}, {kManySamples, 1}};
+    for (const StateValue& s : states) setState(self, s.state, s.value);
+    const StateValue samplerStates[] = {{kSmaller, 2}, {kLarger, 2}, {kSteps, 1}, {kWrapU, 1}, {kWrapV, 1}, {kStepBias, 0}};
+    for (u32 sampler = 0; sampler < kSamplers; ++sampler) for (const StateValue& s : samplerStates) setSamplerState(self, sampler, s.state, s.value);
+    setState(self, kStencil, 0);
+    return self;
+}
+void destructPassBase(Pass* self) {
+    self->table = kPassBaseTable;
+    self->states.set(nullptr);
+    clearAll(self->samplers, self->thirds);
+    clearAll(self->vertexShader, self->pixelShader);
+    self->moreSamplers.destroy();
+    self->moreThirds.destroy();
+    self->moreStates.destroy();
+    self->textures.destroy();
+    call(calls::kEndCounted, self);
+}
+Pass* constructPass(Pass* self) {
+    constructPassBase(self);
+    self->table = kPassTable;
+    self->bindingCount = 0;
+    self->unknown70.address = self->unknown74.address = 0;
+    self->unknown78 = self->unknown7C = -1;
+    self->unknown80 = 0;
+    const OwnedString white("white.tga");
+    self->white.address = addressOf(renderer()->loadTexture(white));
+    return self;
+}
+void destructPass(Pass* self) {
+    self->table = kPassTable;
+    for (u32 i = 0; i < self->bindingCount; ++i) {
+        if (!self->bindings[i]) continue;
+        destructBinding(self->bindings[i].get());
+        release(self->bindings[i].get());
+        self->bindings[i].address = 0;
+    }
+    self->white.set(nullptr);
+    clearAll(self->unknown70, self->unknown74);
+    destructPassBase(self);
+}
+void shareStates(Pass* self) {                                            // equal lists of all passes become one
+    constexpr u32 kShareStates = 0xB26500, kShareThirds = 0xB265C0, kShareSamplers = 0xB26680;
+    removeUnused(self);
+    self->states.address = call(kShareStates, renderer(), {self->states});
+    self->thirds.address = call(kShareThirds, renderer(), {self->thirds});
+    self->samplers.address = call(kShareSamplers, renderer(), {self->samplers});
+}
+
+// ---- shaders: when the card is lost they keep their code
+template <class... A> u32 tell(Ref<void> object, int slot, A... a) { return callVirtual(object.get(), slot, {object, a...}); }
+constexpr u32 kCardAt = 0x1A10;
+Ref<void> graphicsCard() { return *reinterpret_cast<const Ref<void>*>(reinterpret_cast<const u8*>(renderer()) + kCardAt); }
+void letGoOfCard(Ref<void>& object) {
+    constexpr int kRelease = 2;
+    if (!object) return;
+    tell(object, kRelease);
+    object.address = 0;
+}
+struct Shader : CountedObject { Ref<void> made; Ref<u8> code; };
+void keepCode(Shader* self) {
+    constexpr int kGetFunction = 4;
+    if (!self->made) return;
+    u32 size = 0;
+    tell(self->made, kGetFunction, 0u, &size);
+    setRef(self->code, static_cast<u8*>(allocate(size)));
+    tell(self->made, kGetFunction, self->code, &size);
+    letGoOfCard(self->made);
+}
+template <int MAKE> void makeAgain(Shader* self) {
+    if (self->made || !self->code) return;
+    tell(graphicsCard(), MAKE, self->code, &self->made);
+    release(self->code.get());
+    self->code.address = 0;
+}
+template <u32 TABLE, u32 FORGET> void destructShader(Shader* self) {
+    self->table = TABLE;
+    call(FORGET, renderer(), {self});
+    letGoOfCard(self->made);
+    call(calls::kEndCounted, self);
+}
+
+// ---- how many points of a thing were seen
+enum QueryState : u32 { kAsked = 0, kNew = 1, kAnswered = 2 };
+struct Query : CountedObject { u32 state, seen; Ref<void> made; };
+constexpr u32 kQueryTable = 0xD62AD0, kQueryBaseTable = 0xD62AB0;
+namespace query { constexpr int kMake = 118, kIssue = 6, kGetData = 7, kForget = 10; constexpr u32 kOcclusion = 9, kEnd = 1, kBegin = 2; }
+void makeQuery(Query* self) { tell(graphicsCard(), query::kMake, query::kOcclusion, &self->made); }
+Query* constructQuery(Query* self) {
+    *self = {{kQueryTable, 1}, kNew, 0, {}};
+    makeQuery(self);
+    return self;
+}
+void destructQuery(Query* self) {
+    self->table = kQueryTable;
+    letGoOfCard(self->made);
+    callVirtual(renderer(), query::kForget, {self});
+    self->table = kQueryBaseTable;
+    call(calls::kEndCounted, self);
+}
+void loseQuery(Query* self) { letGoOfCard(self->made); }
+bool beginQuery(Query* self) { return self->state == kAsked || !self->made || tell(self->made, query::kIssue, query::kBegin) == 0; }
+bool endQuery(Query* self) {
+    if (!self->made || self->state == kAsked) return true;
+    const u32 result = tell(self->made, query::kIssue, query::kEnd);
+    self->state = result != 0;
+    return result == 0;
+}
+bool askQuery(Query* self) {
+    constexpr u32 kFlush = 1;
+    if (!self->made) return true;
+    if (tell(self->made, query::kGetData, &self->seen, 4u, kFlush) != 0) return false;
+    self->state = kAnswered;
+    return true;
+}
+
+x32::Rep rows[] = {
+    {0xB41BD0, "render_passes", "destroyStateArray", GAME_MEMBER(destroyArray<StateValue>)},
+    {0xB41CA0, "render_passes", "destroySamplerArray", GAME_MEMBER(destroyArray<SamplerValue>)},
+    {0xB41F40, "render_passes", "destroyPairArray", GAME_MEMBER(destroyArray<StateValue>)},
+    {0xB41C10, "render_passes", "copyStateArray", GAME_MEMBER(copyArray<StateValue>)},
+    {0xB41CE0, "render_passes", "copySamplerArray", GAME_MEMBER(copyArray<SamplerValue>)},
+    {0xB41E80, "render_passes", "copyPairArray", GAME_MEMBER(copyArray<StateValue>)},
+    {0xB40CF0, "render_passes", "reservePairs", GAME_MEMBER(reservePairs)},
+    {0xB567B0, "render_passes", "addOnce", GAME_MEMBER(addOnce)},
+    {0xB420C0, "render_passes", "destructStates", GAME_MEMBER(destructStates<StateValue>)},
+    {0xB42140, "render_passes", "destructSamplers", GAME_MEMBER(destructStates<SamplerValue>)},
+    {0xB421C0, "render_passes", "destructThirds", GAME_MEMBER(destructStates<SamplerValue>)},
+    {0xB5EA10, "render_passes", "hasSameStates", GAME_MEMBER(hasSameStates<StateValue>)},
+    {0xB5EAA0, "render_passes", "hasSameSamplers", GAME_MEMBER(hasSameStates<SamplerValue>)},
+    {0xB5EB40, "render_passes", "hasSameThirds", GAME_MEMBER(hasSameStates<SamplerValue>)},
+    {0xB5EC40, "render_passes", "setState", GAME_MEMBER(setState)},
+    {0xB5ED60, "render_passes", "setSamplerState", GAME_MEMBER(setSamplerState)},
+    {0xB5EE00, "render_passes", "removeState", GAME_MEMBER(removeState)},
+    {0xB5EFF0, "render_passes", "removeSampler", GAME_MEMBER(removeSampler)},
+    {0xB5F160, "render_passes", "removeUnused", GAME_MEMBER(removeUnused)},
+    {0xB5F0C0, "render_passes", "setVertexShader", GAME_MEMBER(setVertexShader)},
+    {0xB5F080, "render_passes", "setPixelShader", GAME_MEMBER(setPixelShader)},
+    {0xB5F100, "render_passes", "addTexture", GAME_MEMBER(addTexture)},
+    {0xB44690, "render_passes", "constructBinding", GAME_MEMBER(constructBinding)},
+    {0xB42250, "render_passes", "destructBinding", GAME_MEMBER(destructBinding)},
+    {0xB44CF0, "render_passes", "addBinding", GAME_MEMBER(addBinding)},
+    {0xB5F720, "render_passes", "constructPassBase", GAME_MEMBER(constructPassBase)},
+    {0xB5F510, "render_passes", "destructPassBase", GAME_MEMBER(destructPassBase)},
+    {0xB44B10, "render_passes", "constructPass", GAME_MEMBER(constructPass)},
+    {0xB454E0, "render_passes", "destructPass", GAME_MEMBER(destructPass)},
+    {0xB5F6A0, "render_passes", "shareStates", GAME_MEMBER(shareStates)},
+    {0xB5E750, "render_shaders", "keepPixelCode", GAME_MEMBER(keepCode)},
+    {0xB5E890, "render_shaders", "makePixelAgain", GAME_MEMBER(makeAgain<106>)},
+    {0xB5E8E0, "render_shaders", "makeVertexAgain", GAME_MEMBER(makeAgain<91>)},
+    {0xB5F410, "render_shaders", "destructPixel", GAME_MEMBER((destructShader<0xD62A60, 0xB268C0>))},
+    {0xB5F490, "render_shaders", "destructVertex", GAME_MEMBER((destructShader<0xD62A70, 0xB268A0>))},
+    {0xB5FE90, "render_queries", "constructQuery", GAME_MEMBER(constructQuery)},
+    {0xB5FDA0, "render_queries", "destructQuery", GAME_MEMBER(destructQuery)},
+    {0xB5FE20, "render_queries", "loseQuery", GAME_MEMBER(loseQuery)},
+    {0xB5FE60, "render_queries", "makeQuery", GAME_MEMBER(makeQuery)},
+    {0xB5FC30, "render_queries", "beginQuery", GAME_MEMBER(beginQuery)},
+    {0xB5FC60, "render_queries", "endQuery", GAME_MEMBER(endQuery)},
+    {0xB5FCA0, "render_queries", "askQuery", GAME_MEMBER(askQuery)},
+};
+const bool installed = install(rows);
+}  // namespace
+}  // namespace game::render

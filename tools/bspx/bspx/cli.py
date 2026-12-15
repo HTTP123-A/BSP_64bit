@@ -6,6 +6,7 @@ Global flags (put them before the command's own arguments):
   --threads N                 worker threads for the wrapped tool (capped by --host)
   --priority idle|normal      process priority of the child (idle is forced on win4060)
   --host main|lenovo|a40|big|small|win4060    caps: win4060 <= 6 threads, 8 GB, idle; a40 <= 100 threads
+  --mem-gb GB                 memory cap: Windows job object for the whole tree, Linux ulimit -v per process
   --dry-run                   print what would run, start nothing
 Every call writes a log into BSP_Source\\logs\\bspx\\. Commands that write into out\\game or assets\\ refuse while the game runs.
 """
@@ -23,7 +24,7 @@ import tempfile
 from . import core
 from .core import P, IS_WIN, Refused, py, ps1, sh, run
 
-VERSION = '0.1.0'
+VERSION = '0.2.0'
 HOSTS = list(core.CAPS)
 
 # ---------------------------------------------------------------- what bspx wraps (for `bspx list` and `bspx doctor`)
@@ -55,6 +56,8 @@ WRAPPED = [
     ('saves',           'save_guard_py',   'save_guard: take, list, back'),
     ('snapshot',        'snapshot_py',     'snapshot take/back of out/game + saves'),
     ('doctor',          'playing_py',      'game guard: exit 1 = game closed'),
+    ('lift image|all|more|fns|missed|list|survey', os.path.join(P['src'], 'tools', 'lifter'), 'tools/lifter: image.py, gen_all.py, gen_more.py, gen_fns.py, find_missed.py, x32lift.py, survey.py'),
+    ('run',             os.path.abspath(__file__),          'any command under the bspx caps (--mem-gb job object / ulimit, --priority, log); not guarded'),
 ]
 
 
@@ -71,7 +74,7 @@ def c_list(ctx, a):
         print('%-*s  %-7s %s' % (w, cmd, mark, desc))
         if a.paths:
             print('%-*s          %s' % (w, '', p))
-    print('\nnot wrapped yet: lift (stub), farm replay (stub). Old scripts stay; bspx calls them.')
+    print('\nnot wrapped yet: farm replay (stub). Old scripts stay; bspx calls them (install is now Python, --sh = old script).')
     return 0
 
 
@@ -156,9 +159,9 @@ def c_build(ctx, a):
 def c_setup(ctx, a):
     if not IS_WIN:
         raise Refused('setup is Windows only')
-    cmd = ps1(P['setup_ps1'])
-    if a.check:
-        return run(ctx, cmd + ['-CheckOnly'], cwd=P['src'], what='setup check')
+    if a.check:   # tools check of the machine (setup.ps1 changes nothing with -CheckOnly)
+        return run(ctx, ps1(P['setup_ps1']) + ['-Mode', 'Builder', '-CheckOnly'], cwd=P['src'], what='setup check')
+    cmd = ps1(P['build_game_ps1'])   # 16/12: setup.ps1 became the tool installer; the old build + game data script is build_game.ps1
     if ctx.threads is not None:
         cmd += ['-Jobs', str(ctx.threads)]
     return run(ctx, cmd + a.rest, cwd=P['src'], what='setup', writes_game=True)
@@ -194,16 +197,23 @@ def c_install(ctx, a):
     folder, name, note = a.args
     if not os.path.isfile(os.path.join(folder, 'bin', 'boot.exe')) and not ctx.dry:
         raise Refused('%s is not a BSP64 package (no bin\\boot.exe)' % folder)
-    core.guard(ctx, 'install')
+    scratch = a.game and os.path.normcase(os.path.abspath(a.game)) != os.path.normcase(os.path.abspath(P['game']))
     tag = re.sub(r'[^A-Za-z0-9_.-]', '_', name)
-    rc = run(ctx, py(P['save_guard_py'], 'take', 'pre_install_' + tag), cwd=P['bsptool'], what='save_guard take')
-    if rc:
-        return rc
-    if a.snapshot:
-        rc = run(ctx, py(P['snapshot_py'], 'take', 'pre_' + tag, '--game', P['game']), cwd=P['bsptool'], what='snapshot take')
+    if not scratch:
+        core.guard(ctx, 'install')                       # the real saves; a scratch game gets its own copy of user\ from install.py
+        rc = run(ctx, py(P['save_guard_py'], 'take', 'pre_install_' + tag), cwd=P['bsptool'], what='save_guard take')
         if rc:
             return rc
-    return run(ctx, sh(P['install_pkg_sh'], folder.replace('\\', '/'), name, note), cwd=P['src'], what='install_pkg.sh', writes_game=True)
+        if a.snapshot:
+            rc = run(ctx, py(P['snapshot_py'], 'take', 'pre_' + tag, '--game', P['game']), cwd=P['bsptool'], what='snapshot take')
+            if rc:
+                return rc
+    if a.sh:                              # the old bash script, kept as a fallback until the Python one has done real installs
+        if scratch:
+            raise Refused('--sh installs only into the real game (install_pkg.sh has no --game)')
+        return run(ctx, sh(P['install_pkg_sh'], folder.replace('\\', '/'), name, note), cwd=P['mod'], what='install_pkg.sh', writes_game=True)
+    from . import install
+    return install.install(ctx, folder, name, note, game=a.game)
 
 
 ADDR = re.compile(r'^[0-9A-Fa-f]{8}$')
@@ -289,19 +299,65 @@ def c_gate(ctx, a):
     return run(ctx, cmd, cwd=P['autotrain'], env=env, what='gate lenovo %s' % scen)
 
 
+def farm_caps():
+    """per-host caps of the private farm hosts.json (numbers only) against the hard limits of step10_fast.md -> (rows, bad)"""
+    import json
+    try:
+        with open(P['farm_hosts'], encoding='utf-8') as h:
+            cfg = json.load(h)
+    except (OSError, ValueError):
+        return [], ['farm hosts.json not readable here: %s' % P['farm_hosts']]
+    rows, bad = [], []
+    for name, c in cfg.items():
+        hard = core.HARD.get(name, {})
+        rows.append((name, c.get('os', '?'), c.get('threads'), c.get('gb'), hard))
+        if 'threads' in hard and (c.get('threads') or 0) > hard['threads']:
+            bad.append('%s: hosts.json threads %s > hard cap %d' % (name, c.get('threads'), hard['threads']))
+        if 'gb' in hard and (c.get('gb') or 0) > hard['gb']:
+            bad.append('%s: hosts.json gb %s > hard cap %d' % (name, c.get('gb'), hard['gb']))
+    return rows, bad
+
+
 def c_farm(ctx, a):
     if a.action == 'replay':
         print('farm replay: stub. No replay runner exists yet in MOD\\tools\\farm or the agents (see bspx_status.txt).')
         return 2
+    if a.action == 'caps':
+        rows, bad = farm_caps()
+        for name, os_, th, gb, hard in rows:
+            print('%-8s %-7s threads %-4s gb %-4s hard: %s' % (name, os_, th, gb, ', '.join('%s<=%s' % kv for kv in hard.items()) or '-'))
+        for b in bad:
+            print('OVER CAP: ' + b)
+        return 1 if bad else 0
+    rest = list(a.rest)
+    if a.action == 'put':
+        if ctx.host != 'main' and '--on' not in rest:
+            rest += ['--on', ctx.host]
+        on = rest[rest.index('--on') + 1].split(',') if '--on' in rest and rest.index('--on') + 1 < len(rest) else []
+        cores = int(rest[rest.index('--cores') + 1]) if '--cores' in rest and rest.index('--cores') + 1 < len(rest) else 1
+        for h in on:
+            cap = core.HARD.get(h, {}).get('threads')
+            if cap and cores > cap:
+                raise Refused('farm put: --cores %d is above the cap of %s (%d threads)' % (cores, h, cap))
+        _, bad = farm_caps()
+        if bad and not ctx.dry:
+            raise Refused('farm put refused: the farm hosts.json is over the hard caps: ' + '; '.join(bad))
     if not IS_WIN:
-        raise Refused('farm dispatch is Windows only for now: farm.py talks to big through the Windows OpenSSH (Linux side: next step)')
+        if a.action in ('judge', 'run'):
+            return run(ctx, sh(P['farmjudge_sh' if a.action == 'judge' else 'farmrun_sh'], *a.rest), cwd=P['autocpp'], what='farm ' + a.action)
+        if a.action == 'part':
+            return run(ctx, py(P['farmpart_py'], *a.rest), cwd=P['autocpp'], what='farm part')
+        from . import farmlinux
+        farm_py, local = farmlinux.find_farm(P['farm_dir'])
+        if not farm_py:
+            raise Refused('farm: no farm.py found (set BSPX_FARM_DIR, or put MOD/tools/farm under BSPX_MOD)')
+        ctx.log.write('farm on Linux: %s, %s' % (farm_py, 'local queue (this host runs farmd)' if local else 'plain ssh to the queue host'))
+        me = [sys.executable, '-B', os.path.abspath(sys.argv[0]) if sys.argv[0].endswith('.pyz') else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'bspx.py')]
+        return run(ctx, me + ['_farm_shim', farm_py, '1' if local else '0', a.action, *rest], cwd=os.path.dirname(farm_py), what='farm ' + a.action)
     if a.action in ('judge', 'run'):
         return run(ctx, sh(P['farmjudge_sh' if a.action == 'judge' else 'farmrun_sh'], *a.rest), cwd=P['autocpp'], what='farm ' + a.action)
     if a.action == 'part':
         return run(ctx, py(P['farmpart_py'], *a.rest), cwd=P['autocpp'], what='farm part')
-    rest = list(a.rest)
-    if a.action == 'put' and ctx.host != 'main' and '--on' not in rest:
-        rest += ['--on', ctx.host]
     return run(ctx, py(P['farm_py'], a.action, *rest), cwd=P['farm_dir'], what='farm ' + a.action)
 
 
@@ -339,9 +395,37 @@ def c_snapshot(ctx, a):
                writes_game=a.action == 'back')
 
 
+LIFT = {   # action: (script under tools/lifter, fixed arguments, one line)
+    'image':  ('patches/image.py', [], 'out/bsp_guest.exe = bsp_hybrid.exe + the run-time patches (--check: exit 1 when stale)'),
+    'all':    ('gen_all.py', ['out/gen'], 'translate the WHOLE exe into out/gen (minutes; NP = --threads)'),
+    'more':   ('gen_more.py', [], 'functions of extra_vas.txt + what they call -> out/gen/g_900.cpp (seconds)'),
+    'fns':    ('gen_fns.py', [], 'translate single functions again: VA ... | --with MNEMONIC ...'),
+    'missed': ('find_missed.py', [], 'function pointers no translated function covers ([add]: append to extra_vas.txt)'),
+    'list':   ('x32lift.py', [], 'LIST OUT_DIR PREFIX: translate the VAs of a list into OUT_DIR'),
+    'survey': ('survey.py', [], 'try to translate every function, count why it fails (read only)'),
+}
+
+
 def c_lift(ctx, a):
-    print('lift: stub. The lifter lives in BSP_Source\\tools\\lifter (x32lift.py, gen_all.py ...); its entry point is not settled yet.')
-    return 2
+    """the lifter of BSP_Source (tools/lifter): build.py runs image -> all -> more by itself; these are the same steps by hand."""
+    if a.action == 'help' or not a.action:
+        for k, (f, fixed, d) in LIFT.items():
+            print('  lift %-7s %-22s %s' % (k, f, d))
+        return 0
+    f, fixed, _ = LIFT[a.action]
+    script = os.path.join(P['src'], 'tools', 'lifter', *f.split('/'))
+    if not os.path.isfile(script):
+        raise Refused('lift %s: missing %s' % (a.action, script))
+    env = {'NP': str(ctx.threads_or(core.local_settings().get('jobs', 6)))}
+    cwd = os.path.join(P['src'], 'tools', 'lifter') if a.action == 'survey' else P['src']   # survey imports its neighbours by plain name
+    return run(ctx, py(script, *fixed, *a.rest), cwd=cwd, env=env, what='lift ' + a.action)   # writes obj/ and out/gen only, never the game
+
+
+def c_run(ctx, a):
+    """any command under the caps: --mem-gb (job object / ulimit), --priority, hidden window, the log. Not guarded."""
+    if not a.rest:
+        raise Refused('run -- COMMAND [ARGS]')
+    return run(ctx, a.rest, what='run')
 
 
 # ---------------------------------------------------------------- parser
@@ -350,6 +434,8 @@ def parser():
     g.add_argument('--threads', type=int, default=argparse.SUPPRESS, metavar='N', help='worker threads (capped by --host)')
     g.add_argument('--priority', choices=('idle', 'normal'), default=argparse.SUPPRESS, help='child priority')
     g.add_argument('--host', choices=HOSTS, default=argparse.SUPPRESS, help='target host, sets the caps')
+    g.add_argument('--mem-gb', type=float, default=argparse.SUPPRESS, metavar='GB',
+                   help='memory cap of the child: Windows job object (whole tree), Linux ulimit -v (each process); capped by --host')
     g.add_argument('--dry-run', action='store_true', default=argparse.SUPPRESS, help='print what would run, start nothing')
 
     p = argparse.ArgumentParser(prog='bspx', description=__doc__.split('\n')[0], parents=[g],
@@ -382,9 +468,11 @@ def parser():
     s = add('check', c_check, 'autotrain checks: player TRAIN [log] | twice INI')
     s.add_argument('kind', choices=('player', 'twice'))
     s.add_argument('args', nargs='+')
-    s = add('install', c_install, 'install FOLDER NAME "NOTE" (save_guard + install_pkg.sh) or --package NAME (bsptool)')
+    s = add('install', c_install, 'install FOLDER NAME "NOTE" (save_guard, lock check, backup, copy, byte compare, rollback) or --package NAME (bsptool)')
     s.add_argument('--snapshot', action='store_true', help='also snapshot.py take of out/game first')
     s.add_argument('--package', metavar='NAME', help='bsptool package (packages/NAME.json) instead of a BSP64 folder')
+    s.add_argument('--game', metavar='DIR', help='install into this folder (a scratch copy for tests); side files go to DIR_bspx_side')
+    s.add_argument('--sh', action='store_true', help='use the old maintenance/install_pkg.sh instead of the Python install')
     s.add_argument('args', nargs=argparse.REMAINDER, help='FOLDER NAME NOTE, or the bsptool arguments after --package NAME')
     s = add('ini', c_ini, 'ini on|off ADDR... | file FILE | show [ADDR...] on out/game/bin/clean/replace.ini')
     s.add_argument('mode', choices=('on', 'off', 'file', 'show'))
@@ -397,8 +485,8 @@ def parser():
     s.add_argument('where', choices=('lenovo', 'main', 'local', 'source'))
     s.add_argument('args', nargs='*')
     s.add_argument('--go', action='store_true', help='dispatch the Lenovo runner instead of printing it')
-    s = add('farm', c_farm, 'farm status|put|wait|cancel|fill (farm.py), judge|run|part (autocpp), replay (stub)')
-    s.add_argument('action', choices=('status', 'put', 'wait', 'cancel', 'fill', 'judge', 'run', 'part', 'replay'))
+    s = add('farm', c_farm, 'farm status|put|wait|cancel|fill|front (farm.py; Linux: plain ssh), caps, judge|run|part (autocpp), replay (stub)')
+    s.add_argument('action', choices=('status', 'put', 'wait', 'cancel', 'fill', 'front', 'caps', 'judge', 'run', 'part', 'replay'))
     s.add_argument('rest', nargs=argparse.REMAINDER)
     s = add('model', c_model, 'model list | make NAME | install NAME | tool ARGS (tools_mmod, mmodtool)')
     s.add_argument('action', choices=('list', 'make', 'install', 'tool'))
@@ -412,29 +500,37 @@ def parser():
     s = add('snapshot', c_snapshot, 'snapshot take TAG | back FOLDER of out/game (snapshot.py)')
     s.add_argument('action', choices=('take', 'back'))
     s.add_argument('rest', nargs=argparse.REMAINDER)
-    add('lift', c_lift, 'stub: lift / regenerate translated functions')
+    s = add('run', c_run, 'run -- COMMAND ...: any command under --mem-gb / --priority / --threads (BSPX_THREADS) with a log; not guarded')
+    s.add_argument('rest', nargs=argparse.REMAINDER)
+    s = add('lift', c_lift, 'the lifter (tools/lifter): image | all | more | fns VA.. | missed [add] | list LIST OUT PREFIX | survey | help')
+    s.add_argument('action', nargs='?', choices=('help',) + tuple(LIFT), default='help')
+    s.add_argument('rest', nargs=argparse.REMAINDER)
     return p
 
 
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ['_farm_shim']:                 # child of `bspx farm` on Linux (see farmlinux.py)
+        from . import farmlinux
+        return farmlinux.shim(argv[1:])
     try:
         sys.stdout.reconfigure(encoding='utf-8', errors='replace')
         sys.stderr.reconfigure(encoding='utf-8', errors='replace')
     except AttributeError:
         pass
     p = parser()
-    a = p.parse_args(sys.argv[1:] if argv is None else argv)
+    a = p.parse_args(argv)
     if not getattr(a, 'command', None):
         p.print_help()
         return 0
-    for k, v in (('threads', None), ('priority', None), ('host', None), ('dry_run', False)):
+    for k, v in (('threads', None), ('priority', None), ('host', None), ('mem_gb', None), ('dry_run', False)):
         if not hasattr(a, k):
             setattr(a, k, v)
     for k in ('rest',):
         if hasattr(a, k) and a.rest and a.rest[0] == '--':
             a.rest = a.rest[1:]
     log = core.Log(a.command)
-    log.write('bspx %s  argv=%r  host=%s threads=%s priority=%s dry=%s' % (VERSION, sys.argv[1:] if argv is None else argv,
+    log.write('bspx %s  argv=%r  host=%s threads=%s priority=%s dry=%s' % (VERSION, argv,
                                                                            a.host, a.threads, a.priority, a.dry_run))
     ctx = core.Ctx(a, log)
     try:

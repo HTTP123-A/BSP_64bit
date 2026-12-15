@@ -1,0 +1,33 @@
+// by hand: fix_network, 15.12.2026; the judge: proven
+#include "h5cfb80_calls.h"
+
+namespace game::h5cfb80 {
+namespace {
+template <class F> void clear(NodeList& list, F&& destroyValue) {
+    Node* node = list.head->next.get();
+    list.head->next = list.head;
+    list.head->before = list.head;
+    list.count = 0;
+    while (node != list.head.get()) {
+        Node* const next = node->next.get();
+        destroyValue(node->value);
+        exe::free(node);
+        node = next;
+    }
+}
+
+// 5CFB80
+void MultiChatScreen_ClearLogs(MultiChatScreen* self) {
+    for (const u32 widget : self->widgets) exe::deleteLooseChildren(widget);
+    clear(self->overlay, [](u8* value) { exe::STL_ChatOverlayList_DestroyNodeValue(value); });
+    clear(self->history, [](u8* value) { exe::STL_ChatHistoryList_DestroyNodeValue(value); });
+    clear(self->all, [](u8* value) { exe::STL_ChatHistoryList_DestroyNodeValue(value); });
+    self->field_8D = 1;
+}
+
+x32::Rep rows[] = {
+    {0x5CFB80, "auto_network", "MultiChatScreen_ClearLogs", GAME_MEMBER(MultiChatScreen_ClearLogs)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

@@ -1,0 +1,557 @@
+// xplanes4011d0_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xplanes4011d0_calls.h"
+
+namespace game::xplanes4011d0 {
+namespace {
+// 4011D0
+float Math_SqrtFloat(float x1) {
+    return std::sqrt(x1);
+}
+
+// 427C90
+Vec3* Vector3f_SubtractTo(Vector3f* self, Vec3* out, Vec3* b) {
+    out->x = self->field_0 - b->x;
+    out->y = self->field_4 - b->y;
+    out->z = self->field_8 - b->z;
+    return out;
+}
+
+// 42AEB0
+Vector3f* Vector3f_AddInPlace(Vector3f* self, Vec3* to) {
+    self->field_0 = to->x + self->field_0;
+    self->field_4 = to->y + self->field_4;
+    self->field_8 = to->z + self->field_8;
+    return self;
+}
+
+// 4B3FC0
+// to polish: 2 places without a name, block left with break
+s32 STL_UnsignedByteSequence_Compare(Object_15* object, Object_18* object2, u32 arg3) {
+    s32 value{};
+    bool leave{};
+    do {
+        leave = false;
+        s32 value_0{};
+        s32 value_02{};
+        if (arg3 < 4u) {
+            if (arg3 == 0u) return 0;
+        }
+        else {
+            bool leave2 = false;
+            do {
+                if (at<s32>(object, 0) != at<s32>(object2, 0)) {
+                    leave2 = true;
+                    break;
+                }
+                arg3 -= 4;
+                object2 = advance(object2, 4);
+                object = advance(object, 4);
+            } while (arg3 >= 4u);
+            if (leave2) {
+                value_0 = object->field_0;
+                value_02 = object2->field_0;
+                value = value_0 - value_02;
+                if (value_0 == value_02) break;
+                leave = true;
+                break;
+            }
+            if (arg3 == 0u) return 0;
+        }
+        value_0 = object->field_0;
+        value_02 = object2->field_0;
+        value = value_0 - value_02;
+        if (value_0 != value_02) leave = true;
+    } while (false);
+    if (!leave) {
+        const s32 value2 = arg3 - 1;
+        auto* object3 = as<Object_19>(object2->items_1);
+        auto* object4 = as<Object_16>(object->items_1);
+        if (value2 == 0) return 0;
+        const s32 value_03 = object4->field_0;
+        const s32 value_04 = object3->field_0;
+        value = value_03 - value_04;
+        if (value_03 == value_04) {
+            const s32 value3 = value2 - 1;
+            auto* object5 = &object3->field_1;
+            auto* object6 = &object4->field_1;
+            if (value3 == 0) return 0;
+            const s32 value_05 = object6->field_0;
+            const s32 value_06 = object5->field_0;
+            value = value_05 - value_06;
+            if (value_05 == value_06) {
+                auto* p = &object5->field_1;
+                auto* p2 = &object6->field_1;
+                if (value3 == 1) return 0;
+                const s32 p22 = *p2;
+                const s32 p3 = *p;
+                value = p22 - p3;
+                if (p22 == p3) return 0;
+            }
+        }
+    }
+    if (value > 0) return 1;
+    return -1;
+}
+
+// 4BEB60
+s32 STL_LegacySboString_CompareSubstring(Object_23* self, u32 arg1, u32 arg2, s32 arg3, u32 arg4) {
+    if (self->field_14 < arg1) exe::function_BF56D4(arg1);
+    const u32 value = self->field_14 - arg1;
+    const u32 value2 = value < arg2 ? value : arg2;
+    const u32 value3 = value2 < arg4 ? value2 : arg4;
+    auto* object = self->field_18 < 16u ? &self->field_4 : pointer<Object_24>(at<s32>(&self->field_4, 0));
+    const s32 compare = exe::STL_UnsignedByteSequence_Compare(&object->items_0[s32(arg1)], arg3, value3);
+    if (compare != 0) return compare;
+    if (value2 < arg4) return -1;
+    const bool yes = value2 != arg4;
+    return yes;
+}
+
+// 4C2C40
+Ref<Object_8>* TMPL_RefPtr_Reset(Ref<Object_8>* self, Object_8* object) {
+    auto* object2 = (*self).get();
+    if (!object2) {
+        (*self).address = addressOf(object);
+        return self;
+    }
+    letGo(object2);
+    (*self).address = 0;
+    (*self).address = addressOf(object);
+    return self;
+}
+
+// 644290
+s32 function_644290(Object_48* self, s32 arg1) {
+    return self->field_4 + arg1 * 4;
+}
+
+// 6FBEB0
+RetainedReference* RetainedReference_AssignFromSlot(RetainedReference* self, Ref<Object_45>* source) {
+    auto* source2 = (*source).get();
+    auto* child_0 = self->field_0.get();
+    if (child_0 != source2) {
+        self->field_0.address = addressOf(source2);
+        hold(source2);
+        if (child_0 && call<s32>(imported(kImport_InterlockedDecrement), 0, {&child_0->field_4}) == 0) callVirtual(child_0, 0);
+    }
+    return self;
+}
+
+// 7DDF80
+s32 function_7DDF80(Object_9* self, s32 arg1) {
+    return self->field_4 + arg1 * 4;
+}
+
+// 7DE9A0
+// to polish: block left with break
+void ActuatorBlock_PushPartAnimFrame(ActuatorBlock* self) {
+    if (self->field_1C->field_5D == 0) {
+        float animTime{};
+        float x_7C{};
+        do {
+            x_7C = self->field_7C;
+            auto* actuatorChannel = &self->field_44;
+            if (self->field_44.enabled == 0 || actuatorChannel->position == 1.0f) {
+                auto* actuatorChannel2 = &self->field_28;
+                if (self->field_28.enabled == 0) {
+                    animTime = x_7C;
+                }
+                else {
+                    animTime = exe::ActuatorChannel_AnimTime(actuatorChannel2);
+                    if (actuatorChannel2->enabled != 0 && actuatorChannel2->position != 0.0f) break;
+                }
+                actuatorChannel = &self->field_60;
+                if (self->field_60.enabled == 0) break;
+            }
+            animTime = exe::ActuatorChannel_AnimTime(actuatorChannel);
+        } while (false);
+        if (x_7C != animTime) {
+            self->field_7C = animTime;
+            callVirtual(self->field_20.get(), 9, {self->field_24, animTime, 1});
+        }
+    }
+}
+
+// 8048A0
+// to polish: block left with break
+u8 Recon_EvaluateSensors(Recon* self, Entity* entity, u32 arg1, float x2, float* to) {
+    auto* child_538 = self->field_538.get();
+    if (child_538->field_B4 == 0) return 0;
+    auto* entity2 = callVirtual<bool>(entity, 23 /* IsKindOf */, {5}) ? entity : nullptr;
+    const float x = !entity2 ? 1.0f : entity2->unitClass->field_B8;
+    float productForUnit{};
+    do {
+        if (g_E0C978 != 0) {
+            auto* gameplayModifiers = g_F88C30.get();
+            if (gameplayModifiers->field_118 != 0) {
+                productForUnit = exe::GameplayModifiers_ProductForUnit(gameplayModifiers, 12, self);
+                break;
+            }
+        }
+        productForUnit = 1.0f;
+    } while (false);
+    const float x_74 = g_E188A8->field_21C4->field_74;
+    float x3 = productForUnit * productForUnit * x * x_74 * x_74;
+    s32 result = callVirtual<s32>(entity, 23 /* IsKindOf */, {8});
+    if (u8(result) != 0) {
+        result = exe::Entity_IsSurfaceTargetThunk(entity);
+        if (u8(result) == 0) {
+            const float x_78 = g_E188A8->field_21C4->field_78;
+            x3 = x_78 * x_78 * x3;
+        }
+    }
+    if (entity->worldIsFresh == 0) result = exe::EntityPose_RefreshWorld(entity, result);
+    const float worldPosition = entity->worldPosition;
+    const float x_104 = entity->field_104;
+    if (self->field_C8 == 0) exe::EntityPose_RefreshWorld(self, result);
+    const s32 value_B4 = child_538->field_B4;
+    const float x4 = worldPosition - self->field_FC;
+    const float x5 = x_104 - self->field_104;
+    const float x6 = (x4 * x4 + x5 * x5) / x3;
+    const s32 result2 = call<s32>(u32(entity->field_1E4->field_4), &entity->field_1E4);
+    Object_42* object = pointer<Object_42>(value_B4 + (result2 + callVirtual<s32>(&self->field_1E4, 1) * 8) * 12 + 8);
+    auto* child_0 = object->field_0.get();
+    u32 value{};
+    float x7{};
+    if (child_0 == advance(child_0, object->field_4 * 28)) {
+        x7 = 0.0f;
+        value = 0u;
+    }
+    else {
+        value = 0u;
+        x7 = 0.0f;
+        float x8{};
+        float x_C{};
+        float subtractWrappedAngle{};
+        float x9{};
+        do {
+            do {
+                if (!(x6 > child_0->field_4) && arg1 & (1u << s32(child_0->field_10 & 0x1Fu))) {
+                    if (child_0->field_18 != 0) {
+                        subtractWrappedAngle = exe::Math_SubtractWrappedAngle(float(std::atan2(double(x4), double(x5))), callVirtualFloat(self, 20));
+                        if (std::fabs(subtractWrappedAngle) > child_0->field_14) break;
+                    }
+                    x9 = child_0->field_8 * x2;
+                    value = (value & 0xFFFFFFu) | 0x1000000u;
+                    x_C = child_0->field_C;
+                    x8 = at<float>(entity, self->field_54 * 52 + 500) + x9;
+                    if (x8 > x_C) x9 = x9 - (x8 - x_C);
+                    if (x9 > x7) x7 = x9;
+                }
+            } while (false);
+            child_0 = advance(child_0, 28);
+        } while (child_0 != advance(object->field_0.get(), object->field_4 * 28));
+    }
+    if (to) *to = x7;
+    return u8(value >> 24);
+}
+
+// 8ED660
+Object_25* STL_List_CopyConstruct(Object_25* self, Object_26* srcList) {
+    auto* allocateHead = exe::STL_PowerupList36_AllocateHead();
+    self->field_4.address = addressOf(allocateHead);
+    self->field_8 = 0;
+    auto* child_4 = srcList->field_4.get();
+    exe::function_8EC300(self, self, *allocateHead, srcList, *child_4, srcList, child_4, srcList);
+    return self;
+}
+
+// 902290
+// to polish: block left with break, long
+void GunBot_TurningShipLead_Provisional(GunBot* self, EntityPose* entityPose, float x1, Vec3* to, Vec3* to2, Matrix* matrix, float* to3) {
+    const float x = entityPose->field_9DC * entityPose->field_984;
+    struct { Object_31 part; u8 rest[60]; } local2_{};
+    Object_31& local2 = local2_.part;
+    local2.gunBot_4C.address = addressOf(self);
+    Object_30 local{};
+    local.field_0 = x;
+    if (local.field_0 == 0.0f) {
+        local2.field_C.row = 1.0f;
+        local2.field_C.field_4 = 0.0f;
+        local2.field_C.field_8 = 0.0f;
+        local2.field_C.w0 = 0.0f;
+        local2.field_C.up = 0.0f;
+        local2.field_C.field_14 = 1.0f;
+        local2.field_C.field_18 = 0.0f;
+        local2.field_C.w1 = 0.0f;
+        local2.field_C.forward = 0.0f;
+        local2.field_C.field_24 = 0.0f;
+        local2.field_C.field_28 = 1.0f;
+        local2.field_C.w2 = 0.0f;
+        local2.field_C.place.x = 0.0f;
+        local2.field_C.place.y = 0.0f;
+        local2.field_C.place.z = 0.0f;
+        local2.field_C.one = 1.0f;
+        exe::Matrix_Copy4x4X87(matrix, &local2.field_C);
+        exe::GunBot_InterceptSolution(self, entityPose, x1, to, to2, to3);
+        return;
+    }
+    if (entityPose->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose, 0);
+    Vector3 vector3{};
+    Vector3 vector32{};
+    do {
+        const float y = entityPose->world.place.y;
+        local.field_4 = entityPose->world.place.x;
+        local.field_8 = y;
+        local.field_C = entityPose->world.place.z;
+        callVirtual(entityPose, 13, {&local2});
+        const float x2 = local2.field_0 - to->x;
+        local2.field_4 = 0.0f;
+        local2.field_0 = x2;
+        local2.field_8 -= to->z;
+        vector32.field_0 = local.field_4 - self->field_0;
+        vector32.field_4 = local.field_8 - self->field_4;
+        vector32.field_8 = local.field_C - self->field_8;
+        const float lengthFloatThreshold = exe::Vector3_LengthFloatThreshold(&vector32);
+        if (lengthFloatThreshold > 1.0f) {
+            vector3.field_0 = vector32.field_0 / lengthFloatThreshold;
+            vector3.field_4 = vector32.field_4 / lengthFloatThreshold;
+            vector3.field_8 = vector32.field_8 / lengthFloatThreshold;
+            const float x_0 = local2.field_0;
+            const float x_8 = local2.field_8;
+            const float x3 = vector3.field_8 * x_8 + vector3.field_4 * 0.0f + x_0 * vector3.field_0;
+            const float x4 = x_8 * x_8 + 0.0f * 0.0f + x_0 * x_0;
+            float x_10{};
+            if (0.01f > x4 - x3 * x3) {
+                x_10 = lengthFloatThreshold / (x1 - x3);
+                if (0.0f > x_10) break;
+            }
+            else {
+                local.field_10 = 0.0f;
+                const float x5 = x4 - x1 * x1;
+                const float x6 = x3 * (lengthFloatThreshold + lengthFloatThreshold);
+                const float x7 = x6 * x6 - lengthFloatThreshold * lengthFloatThreshold * x5 * 4.0f;
+                float x8{};
+                if (x7 >= 0.0f) {
+                    const float x9 = x5 + x5;
+                    const float x10 = -x6;
+                    const float x11 = std::sqrt(x7);
+                    x8 = (x10 + x11) / x9;
+                    local.field_10 = (x10 - x11) / x9;
+                    x_10 = local.field_10;
+                }
+                else {
+                    x8 = 0.0f;
+                    x_10 = 0.0f;
+                }
+                if (!(0.0f > x8) && (!(x_10 >= 0.0f) || !(x8 > local.field_10))) x_10 = x8;
+                if (0.0f > x_10) break;
+            }
+            if (x_10 > 0.0f) {
+                const float x12 = 0.05f + x_10;
+                const float rudderCurveDenominator = exe::ShipClass_ComputeRudderCurveDenominator(std::fabs(entityPose->field_980));
+                const float x13 = entityPose->field_538->field_520 / local.field_0 * rudderCurveDenominator;
+                if (entityPose->worldValid == 0) exe::EntityPose_RefreshWorld(entityPose, 0);
+                auto* matrix2 = &entityPose->world;
+                vector3.field_0 = matrix2->forward;
+                vector3.field_8 = matrix2->field_28;
+                vector32.field_0 = -vector3.field_8 * x13;
+                vector32.field_8 = x13 * vector3.field_0;
+                vector3.field_0 = vector32.field_0 + local.field_4;
+                vector3.field_4 = local.field_8 + 0.0f;
+                vector3.field_8 = vector32.field_8 + local.field_C;
+                local.field_0 = callVirtualFloat(entityPose, 14) * x12 / x13;
+                local.field_0 = -local.field_0;
+                exe::Matrix_Copy4x4X87(&local2.field_50, exe::Matrix_BuildRotationY(&local2.field_C, &local));
+                const s32 copy4x4X87 = exe::Matrix_Copy4x4X87(matrix, &local2.field_50);
+                const float x_02 = vector3.field_0;
+                const float x_4 = vector3.field_4;
+                const float x_82 = vector3.field_8;
+                local2.field_C.place.x = x_02;
+                local2.field_C.row = 1.0f;
+                local2.field_C.field_4 = 0.0f;
+                local2.field_C.field_8 = 0.0f;
+                local2.field_C.w0 = 0.0f;
+                local2.field_C.up = 0.0f;
+                local2.field_C.field_14 = 1.0f;
+                local2.field_C.field_18 = 0.0f;
+                local2.field_C.w1 = 0.0f;
+                local2.field_C.forward = 0.0f;
+                local2.field_C.field_24 = 0.0f;
+                local2.field_C.field_28 = 1.0f;
+                local2.field_C.w2 = 0.0f;
+                local2.field_C.place.y = x_4;
+                local2.field_C.place.z = x_82;
+                local2.field_C.one = 1.0f;
+                local2.field_50.row = 1.0f;
+                local2.field_50.field_4 = 0.0f;
+                local2.field_50.field_8 = 0.0f;
+                local2.field_50.w0 = 0.0f;
+                local2.field_50.up = 0.0f;
+                local2.field_50.field_14 = 1.0f;
+                local2.field_50.field_18 = 0.0f;
+                local2.field_50.w1 = 0.0f;
+                const s32 worldValid = entityPose->worldValid;
+                local2.field_50.forward = 0.0f;
+                local2.field_50.field_24 = 0.0f;
+                local2.field_50.field_28 = 1.0f;
+                local2.field_50.w2 = 0.0f;
+                local2.field_50.place.x = -0.0f - x_02;
+                local2.field_50.place.y = -0.0f - x_4;
+                local2.field_50.place.z = -0.0f - x_82;
+                local2.field_50.one = 1.0f;
+                if (worldValid == 0) exe::EntityPose_RefreshWorld(entityPose, copy4x4X87);
+                auto* multiply4x4 = exe::Matrix_Multiply4x4(exe::Matrix_Multiply4x4(exe::Matrix_Multiply4x4(matrix2, &local2.field_110, &local2.field_50), &local2.field_D0, matrix), &local2.field_90, &local2.field_C);
+                to2->x = multiply4x4->place.x;
+                auto* p = &multiply4x4->place;
+                self = local2.gunBot_4C.get();
+                to2->y = p->y;
+                to2->z = p->z;
+                vector3.field_0 = to->x * x12;
+                vector3.field_4 = to->y * x12;
+                vector3.field_8 = x12 * to->z;
+                to2->x -= vector3.field_0;
+                to2->y -= vector3.field_4;
+                to2->z -= vector3.field_8;
+                vector3.field_0 = to2->x - self->field_0;
+                vector3.field_4 = to2->y - self->field_4;
+                vector3.field_8 = to2->z - self->field_8;
+                *to3 = exe::Vector3_LengthFloatThreshold(&vector3);
+                return;
+            }
+        }
+    } while (false);
+    to2->x = local.field_4;
+    to2->y = local.field_8;
+    to2->z = local.field_C;
+    vector3.field_0 = to2->x - self->field_0;
+    vector3.field_4 = to2->y - self->field_4;
+    vector3.field_8 = to2->z - self->field_8;
+    *to3 = exe::Vector3_LengthFloatThreshold(&vector3);
+}
+
+// 9E0040
+void ShipAi_SetDesiredHeading(ShipAi* self, float x1) {
+    ShipAi* shipAi = pointer<ShipAi>(self->turnBudget08 + 8);
+    if (shipAi->field_1C4 != 1) {
+        shipAi->field_368 = 0.0f;
+        shipAi->field_360 = 0.0f;
+        shipAi->field_1C4 = 1;
+    }
+    exe::ShipAi_ClearPathPlan(shipAi);
+    auto* math = &shipAi->field_1D8;
+    math->field_0 = x1;
+    exe::Math_WrapAngleInPlace_Provisional(math);
+    shipAi->field_1CC = 0;
+}
+
+// 9E2FB0
+ShipAi* ShipAi_LatchCommandTarget(ShipAi* self, CommandTarget* commandTarget) {
+    auto* p = as<Vec3>(advance(commandTarget, 8));
+    if (commandTarget->isPlace == 0) p = pointer<Vec3>(0xF87574);
+    const float x = p->x;
+    const float y = p->y;
+    const float z = p->z;
+    auto* resolveObject = exe::CommandTarget_ResolveObject(commandTarget);
+    auto* deadline158 = self->deadline158.get();
+    if (deadline158 != resolveObject) {
+        if (deadline158) exe::Observer_UnregisterPair(deadline158, self);
+        self->deadline158.address = addressOf(resolveObject);
+        if (resolveObject) exe::Observer_RegisterPair(resolveObject, self);
+    }
+    self->deadline15c = x;
+    self->field_1C = y;
+    self->value164 = z;
+    return self;
+}
+
+// ADA0C0
+void Landscape_TickTerrainNoOp(u32) {
+
+}
+
+// ADEA70
+s32 function_ADEA70(Object_2* self) {
+    return self->field_1C;
+}
+
+// B1BF20
+s32 ShadowCommand_GetScene(ShadowCommand* self) {
+    return self->field_4;
+}
+
+// B1BF30
+s32 ShadowCommand_GetContext(ShadowCommand* self) {
+    return self->field_28;
+}
+
+// B4CB10
+s32 ShadowTextureHolder_GetTexture(ShadowTextureHolder* self) {
+    return self->field_8;
+}
+
+// B4CB20
+s32 RenderTextureSurfaceOwner_GetPrimarySurface(RenderTextureSurfaceOwner* self) {
+    return self->field_C;
+}
+
+// B4CBA0
+s32 RenderChild_GetMaterial14(RenderChild* self) {
+    return self->field_14;
+}
+
+// B62A10
+Matrix* Matrix_OrthoOffCenterLH(Matrix* self, float x1, float x2, float x3, float x4, float x5, float x6) {
+    self->field_4 = 0.0f;
+    self->field_8 = 0.0f;
+    self->w0 = 0.0f;
+    self->up = 0.0f;
+    self->field_18 = 0.0f;
+    self->w1 = 0.0f;
+    self->forward = 0.0f;
+    self->field_24 = 0.0f;
+    self->w2 = 0.0f;
+    self->one = 1.0f;
+    self->row = 2.0f / (x2 - x1);
+    self->field_14 = 2.0f / (x4 - x3);
+    self->field_28 = 1.0f / (x6 - x5);
+    self->place.x = (x1 + x2) / (x1 - x2);
+    self->place.y = (x3 + x4) / (x3 - x4);
+    self->place.z = x5 / (x5 - x6);
+    return self;
+}
+
+// B65070
+void PlaneSet_SetCount(PlaneSet* self, s32 arg1) {
+    self->count = arg1;
+}
+
+// B6DAE0
+void Transform_SetWorldPosition(Node* self, Vec3* to) {
+    self->field_120 = to->x;
+    self->field_124 = to->y;
+    self->field_128 = to->z;
+    callVirtual(self, 13 /* SetWorldMatrix */, {&self->world});
+}
+
+x32::Rep rows[] = {
+    {0x4011D0, "lanec_planes", "Math_SqrtFloat", GAME_STDCALL(Math_SqrtFloat)},
+    {0x427C90, "lanec_planes", "Vector3f_SubtractTo", GAME_MEMBER(Vector3f_SubtractTo)},
+    {0x42AEB0, "lanec_planes", "Vector3f_AddInPlace", GAME_MEMBER(Vector3f_AddInPlace)},
+    {0x4B3FC0, "lanec_planes", "STL_UnsignedByteSequence_Compare", GAME_CDECL(STL_UnsignedByteSequence_Compare)},
+    {0x4BEB60, "lanec_planes", "STL_LegacySboString_CompareSubstring", GAME_MEMBER(STL_LegacySboString_CompareSubstring)},
+    {0x4C2C40, "lanec_planes", "TMPL_RefPtr_Reset", GAME_MEMBER(TMPL_RefPtr_Reset)},
+    {0x644290, "lanec_planes", "function_644290", GAME_MEMBER(function_644290)},
+    {0x6FBEB0, "lanec_planes", "RetainedReference_AssignFromSlot", GAME_MEMBER(RetainedReference_AssignFromSlot)},
+    {0x7DDF80, "lanec_planes", "function_7DDF80", GAME_MEMBER(function_7DDF80)},
+    {0x7DE9A0, "lanec_planes", "ActuatorBlock_PushPartAnimFrame", GAME_MEMBER(ActuatorBlock_PushPartAnimFrame)},
+    {0x8048A0, "lanec_planes", "Recon_EvaluateSensors", GAME_REGISTERS(Recon_EvaluateSensors)},
+    {0x8ED660, "lanec_planes", "STL_List_CopyConstruct", GAME_MEMBER(STL_List_CopyConstruct)},
+    {0x902290, "lanec_planes", "GunBot_TurningShipLead_Provisional", GAME_REGISTERS(GunBot_TurningShipLead_Provisional)},
+    {0x9E0040, "lanec_planes", "ShipAi_SetDesiredHeading", GAME_MEMBER(ShipAi_SetDesiredHeading)},
+    {0x9E2FB0, "lanec_planes", "ShipAi_LatchCommandTarget", GAME_MEMBER(ShipAi_LatchCommandTarget)},
+    {0xADA0C0, "lanec_planes", "Landscape_TickTerrainNoOp", GAME_STDCALL(Landscape_TickTerrainNoOp)},
+    {0xADEA70, "lanec_planes", "function_ADEA70", GAME_MEMBER(function_ADEA70)},
+    {0xB1BF20, "lanec_planes", "ShadowCommand_GetScene", GAME_MEMBER(ShadowCommand_GetScene)},
+    {0xB1BF30, "lanec_planes", "ShadowCommand_GetContext", GAME_MEMBER(ShadowCommand_GetContext)},
+    {0xB4CB10, "lanec_planes", "ShadowTextureHolder_GetTexture", GAME_MEMBER(ShadowTextureHolder_GetTexture)},
+    {0xB4CB20, "lanec_planes", "RenderTextureSurfaceOwner_GetPrimarySurface", GAME_MEMBER(RenderTextureSurfaceOwner_GetPrimarySurface)},
+    {0xB4CBA0, "lanec_planes", "RenderChild_GetMaterial14", GAME_MEMBER(RenderChild_GetMaterial14)},
+    {0xB62A10, "lanec_planes", "Matrix_OrthoOffCenterLH", GAME_MEMBER(Matrix_OrthoOffCenterLH)},
+    {0xB65070, "lanec_planes", "PlaneSet_SetCount", GAME_MEMBER(PlaneSet_SetCount)},
+    {0xB6DAE0, "lanec_planes", "Transform_SetWorldPosition", GAME_MEMBER(Transform_SetWorldPosition)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

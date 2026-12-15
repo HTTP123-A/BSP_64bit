@@ -1,0 +1,18 @@
+// by hand: fix_ai, 15.12.2026; the judge: proven
+#include "h9aeb80_calls.h"
+
+namespace game::h9aeb80 {
+namespace {
+// 9AEB80
+void BotTaskDropKamikaze_DestructBody(BotTaskDropKamikaze* self) {
+    auto* botTaskDropKamikaze = !self ? nullptr : advance(self, 1016);
+    exe::BotTaskDropKamikaze_DestructApproachBlock(botTaskDropKamikaze);
+    exe::BotTask_DestructBase(self);
+}
+
+x32::Rep rows[] = {
+    {0x9AEB80, "auto_ai", "BotTaskDropKamikaze_DestructBody", GAME_MEMBER(BotTaskDropKamikaze_DestructBody)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

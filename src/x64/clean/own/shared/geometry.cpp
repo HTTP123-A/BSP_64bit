@@ -1,0 +1,199 @@
+// geometry.cpp - see geometry.h; below, the functions of the game that stand for the same.
+#include "geometry.h"
+#include "containers.h"
+
+namespace game {
+namespace {
+constexpr float kPi = 3.14159274f, kFullTurn = 6.28318548f;
+constexpr float kTiny = 1e-10f, kStraightUp = 1e-4f, kSameDirection = 0.999f, kNudge = 0.1f;
+
+Vec3 scaledToInverse(Vec3 row) {                                          // a row of length l becomes one of length 1 / l
+    const float squared = lengthSquared(row);
+    return squared > 0.0f ? row * (1.0f / squared) : Vec3{0.0f, 0.0f, 0.0f};
+}
+Vec3 without(Vec3 v, Vec3 direction) { return v - direction * dot(v, direction); }
+// pushed off the direction of sight, else there is no right hand
+Vec3 nudged(Vec3 up, Vec3 sight) {
+    if (std::fabs(dot(up, sight)) <= kSameDirection) return up;
+    const Vec3 s = magnitude(sight);
+    if (s.x > s.y && s.x > s.z) up.z += sight.x * kNudge;
+    else up.x += (s.y > s.z ? sight.y : sight.z) * kNudge;
+    return up;
+}
+}  // namespace
+
+Matrix inverseOf(const Matrix& m) {
+    const Vec3 a = scaledToInverse(m.right.v), b = scaledToInverse(m.up.v), c = scaledToInverse(m.front.v), p = m.place.v;
+    return {{{a.x, b.x, c.x}, 0.0f}, {{a.y, b.y, c.y}, 0.0f}, {{a.z, b.z, c.z}, 0.0f}, {{-dot(p, a), -dot(p, b), -dot(p, c)}, 1.0f}};
+}
+Matrix turnAboutFront(float angle) {
+    const float s = std::sin(angle), c = std::cos(angle);
+    return Matrix::of({{{c, s, 0.0f}, {-s, c, 0.0f}, {0.0f, 0.0f, 1.0f}}, {0.0f, 0.0f, 0.0f}});
+}
+Turn turnFromAngles(float pitch, float heading, float roll) {
+    const float sp = std::sin(pitch), cp = std::cos(pitch), sh = std::sin(heading), ch = std::cos(heading), sr = std::sin(roll), cr = std::cos(roll);
+    return {{cr * ch + sr * sp * sh, sr * cp, sr * sp * ch - cr * sh}, {cr * sp * sh - sr * ch, cr * cp, cr * sp * ch + sr * sh}, {cp * sh, -sp, cp * ch}};
+}
+Angles anglesOf(const Turn& t) {
+    const Vec3 right = unit(t.right), up = unit(t.up), front = unit(t.front);
+    const float pitch = -std::asin(std::clamp(front.y, -1.0f, 1.0f));
+    if (std::cos(pitch) <= kStraightUp) return {pitch, std::atan2(up.x, right.x), 0.0f};
+    return {pitch, std::atan2(front.x, front.z), std::atan2(right.y, up.y)};
+}
+Turn squareToUp(const Turn& t) {
+    const Vec3 up = unit(t.up), front = unit(without(t.front, up));
+    return {unit(cross(up, front)), up, front};
+}
+Turn squareToFront(const Turn& t) {
+    const Vec3 front = unit(t.front);
+    if (std::fabs(dot(t.up, front)) > kSameDirection) {                   // up is lost: right has to do
+        const Vec3 right = unit(without(t.right, front));
+        return {right, unit(cross(front, right)), front};
+    }
+    const Vec3 up = unit(without(t.up, front));
+    return {unit(cross(up, front)), up, front};
+}
+Matrix viewFrom(Vec3 eye, Vec3 target, Vec3 up) {
+    const Vec3 sight = unit(target - eye), right = unit(cross(nudged(unit(up), sight), sight)), top = unit(cross(sight, right));
+    return {{{right.x, top.x, sight.x}, 0.0f}, {{right.y, top.y, sight.y}, 0.0f}, {{right.z, top.z, sight.z}, 0.0f}, {{-dot(right, eye), -dot(top, eye), -dot(sight, eye)}, 1.0f}};
+}
+
+OnLine nearestOnLine(Vec3 point, Vec3 start, Vec3 direction) {
+    const Vec3 foot = start + direction * dot(point - start, direction);
+    return {foot, length(point - foot)};
+}
+bool isBeside(Vec3 point, Vec3 start, Vec3 end) {
+    const Vec3 along = end - start;
+    return dot(point - start, along) >= 0.0f && dot(end - point, along) >= 0.0f;
+}
+bool enterBox(const Box& box, const Way& way, Vec3& place, int* side) {   // between the two planes of every axis at once
+    const Vec3 along = way.end - way.start;
+    float first = 0.0f, last = 1.0f;
+    int axis = 0;
+    for (int i = 0; i < 3; ++i) {
+        const float from = axisOf(way.start, i), step = axisOf(along, i), low = axisOf(box.low, i), high = axisOf(box.high, i);
+        if (step == 0.0f) {
+            if (from < low || from > high) return false;
+            continue;
+        }
+        const float one = (low - from) / step, other = (high - from) / step;
+        if (std::min(one, other) > first) { first = std::min(one, other); axis = i; }
+        last = std::min(last, std::max(one, other));
+        if (first > last) return false;
+    }
+    place = way.start + along * first;
+    if (side) *side = axis;
+    return true;
+}
+float interpolateClamped(float x0, float y0, float x1, float y1, float x) {
+    if (x0 == x1) return y0;
+    return std::clamp(y0 + (y1 - y0) * ((x - x0) / (x1 - x0)), std::min(y0, y1), std::max(y0, y1));
+}
+float stepTowards(float from, float to, float step) {
+    if (std::fabs(to - from) < step) return to;
+    return to > from ? from + step : from - step;
+}
+float wrapAngle(float angle) {
+    const float rest = std::fmod(angle, kFullTurn);
+    return rest < -kPi ? rest + kFullTurn : rest > kPi ? rest - kFullTurn : rest;
+}
+
+// ---- as the game calls them
+static Matrix* inverseEntry(Matrix* out, const Matrix* m) {
+    *out = inverseOf(*m);
+    return out;
+}
+static Matrix* turnAboutFrontEntry(Matrix* out, const float* angle) {
+    *out = turnAboutFront(*angle);
+    return out;
+}
+static Matrix* viewEntry(Matrix* out, const Vec3* eye, const Vec3* target, float upX, float upY, float upZ) {
+    *out = viewFrom(*eye, *target, {upX, upY, upZ});
+    return out;
+}
+static void setTurn(Matrix& m, const Turn& t) {
+    m.right.v = t.right;
+    m.up.v = t.up;
+    m.front.v = t.front;
+}
+static Matrix* turnFromAnglesEntry(Matrix* m, float pitch, float heading, float roll) {
+    setTurn(*m, turnFromAngles(pitch, heading, roll));
+    return m;
+}
+static void anglesEntry(const Matrix* m, float* pitch, float* heading, float* roll) {
+    const Angles a = anglesOf(m->turn());
+    *pitch = a.pitch;
+    *heading = a.heading;
+    *roll = a.roll;
+}
+static void squareToUpEntry(Matrix* m) { setTurn(*m, squareToUp(m->turn())); }
+static void squareToFrontEntry(Matrix* m) { setTurn(*m, squareToFront(m->turn())); }
+static float distanceFromLine(const Vec3* point, const Vec3* start, const Vec3* direction) { return nearestOnLine(*point, *start, *direction).distance; }
+static Vec3* nearestOnLineEntry(Vec3* foot, const Vec3* point, const Vec3* start, const Vec3* direction, float* distance) {
+    const OnLine found = nearestOnLine(*point, *start, *direction);
+    *foot = found.point;
+    *distance = found.distance;
+    return foot;
+}
+static bool isBesideEntry(const Vec3* point, const Vec3* start, const Vec3* end) { return isBeside(*point, *start, *end); }
+struct PointList { u32 unused; Vector<Ref<Vec3>> points; };
+static s32 nearestPointToLine(const PointList* list, const Vec3* start, const Vec3* direction, float* distance) {
+    float best = FLT_MAX;
+    s32 index = 0;
+    for (s32 i = 0; i < list->points.size(); ++i) {
+        const float d = nearestOnLine(*list->points[i].get(), *start, unit(*direction)).distance;
+        if (d < best) { best = d; index = i; }
+    }
+    if (distance) *distance = best;
+    return index;
+}
+static bool boxesOverlap(const Vec3* lowA, const Vec3* highA, const Vec3* lowB, const Vec3* highB) { return Box{*lowA, *highA}.touches({*lowB, *highB}); }
+static void matrixOf(const Pose* pose, Matrix* m) { *m = Matrix::of(*pose); }
+static bool enterBoxEntry(Vec3* place, const Vec3* high, const Vec3* low, const Vec3* start, const Vec3* end) { return enterBox({*low, *high}, {*start, *end}, *place); }
+static bool touchesBox(const Vec3* low, const Vec3* high, const Vec3* start, const Vec3* end) {
+    Vec3 place;
+    return enterBox({*low, *high}, {*start, *end}, place);
+}
+static void makeUnit(Vec3* v) {                                           // without a length: stays short instead of growing endless
+    const float squared = lengthSquared(*v);
+    *v = *v * (1.0f / (squared > kTiny ? std::sqrt(squared) : 1e-5f));
+}
+static void stepTowardsEntry(float* value, float to, float step) { *value = stepTowards(*value, to, step); }
+static void wrapAngleEntry(float* angle) { *angle = wrapAngle(*angle); }
+static s32 pickBySeed(u32 seed, const Vector<float>* shares) {            // shares add up to 1; one seed always gives the same answer
+    constexpr u32 kRange = 369097;
+    const float wanted = static_cast<float>((seed * 506131u + 424243u) % kRange) / static_cast<float>(kRange);
+    float sum = 0.0f;
+    for (s32 i = 0; i < shares->size(); ++i) {
+        sum += (*shares)[i];
+        if (sum > wanted) return i;
+    }
+    return 0;
+}
+
+static x32::Rep rows[] = {
+    {0xB63D50, "shared_geometry", "inverse", GAME_REGISTERS(inverseEntry)},
+    {0xB63B30, "shared_geometry", "inverse_2", GAME_REGISTERS(inverseEntry)},
+    {0xB64780, "shared_geometry", "turn_about_front", GAME_REGISTERS(turnAboutFrontEntry)},
+    {0xB63F10, "shared_geometry", "view", GAME_REGISTERS(viewEntry)},
+    {0x467050, "shared_geometry", "turn_from_angles", GAME_MEMBER(turnFromAnglesEntry)},
+    {0x42D2E0, "shared_geometry", "angles", GAME_REGISTERS(anglesEntry)},
+    {0x85DAD0, "shared_geometry", "square_to_up", GAME_MEMBER(squareToUpEntry)},
+    {0x85DC80, "shared_geometry", "square_to_front", GAME_MEMBER(squareToFrontEntry)},
+    {0x46F440, "shared_geometry", "distance_from_line", GAME_REGISTERS(distanceFromLine)},
+    {0x46F550, "shared_geometry", "nearest_on_line", GAME_REGISTERS(nearestOnLineEntry)},
+    {0x470150, "shared_geometry", "is_beside", GAME_REGISTERS(isBesideEntry)},
+    {0x7AEEC0, "shared_geometry", "nearest_point_to_line", GAME_MEMBER(nearestPointToLine)},
+    {0x85BF20, "shared_geometry", "boxes_overlap", GAME_REGISTERS(boxesOverlap)},
+    {0x85CDB0, "shared_geometry", "enter_box", GAME_REGISTERS(enterBoxEntry)},
+    {0x85CAD0, "shared_geometry", "touches_box", GAME_REGISTERS(touchesBox)},
+    {0xC33650, "shared_geometry", "matrix_of", GAME_MEMBER(matrixOf)},
+    {0x42B260, "shared_geometry", "make_unit", GAME_MEMBER(makeUnit)},
+    {0x42AC60, "shared_geometry", "step_towards", GAME_MEMBER(stepTowardsEntry)},
+    {0x419010, "shared_geometry", "interpolate_clamped", GAME_STDCALL(interpolateClamped)},
+    {0x605070, "shared_geometry", "wrap_angle", GAME_MEMBER(wrapAngleEntry)},
+    {0x480A90, "shared_geometry", "pick_by_seed", GAME_REGISTERS(pickBySeed)},
+};
+static const bool registered = install(rows);
+extern "C" int x64_keep_shared_geometry() { return registered; }
+}  // namespace game

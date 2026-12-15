@@ -1,0 +1,10 @@
+BSPCASE1: recorded calls of the running game for the oracle. Little endian, u32 unless said otherwise.
+head     "BSPCASE1", pages, outside functions, cases
+pages    4096 bytes each, every content once
+outside  for each: address, bytes popped, length of name, name
+case     length of the rest; function address; call number; length + name of the recording; length + name of our function;
+         eax ecx edx ebx esp ebp esi edi; x87 top, control word, status word, flags, DF; st[8] as double; xmm[8] 16 bytes each; fs base;
+         count, then (page address, page index): all that the exe's run and our C++'s run touched, as it was before the call;
+         count, then the answers of outside functions in the exe's run: address, eax, edx, count, then writes (address, length, bytes)
+Addresses: guest memory 0x10000000..0x6FFFFFFF, globals of the exe 0xE08000..0x1270000, constants of our own program 0x1270000..0x5FB0000,
+the replay's own things (new heap 0x0D000000, made-up Direct3D objects there, thread block 0x06800000). A case with a page from 0x70000000 on is not written.

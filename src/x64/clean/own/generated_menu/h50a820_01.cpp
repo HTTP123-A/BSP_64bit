@@ -1,0 +1,26 @@
+// by hand: fix_menu, 15.12.2026; the judge: proven
+#include "h50a820_calls.h"
+
+namespace game::h50a820 {
+namespace {
+// 50A820
+void TacticalLibrary_ReceiveDlcList(TacticalLibrary* self, s32 arg1) {
+    auto* names = &self->field_47C;
+    u32 erased[2]{};
+    exe::STL_CheckedNativeStringVector_EraseRange(names, erased, names, names->field_4, names, names->field_8);
+    const auto* dlc = pointer<DlcNumber>(arg1 + 24);
+    char text[32]{};
+    for (s32 i = 0; i < 255; ++i, ++dlc) {
+        if (dlc->number == 0) continue;
+        exe::sprintf_s(text, 30, kText_DLC__2d, dlc->number);
+        OwnedString name(text);
+        exe::STL_CheckedNativeStringVector_Append(names, &name);
+    }
+}
+
+x32::Rep rows[] = {
+    {0x50A820, "auto_menu", "TacticalLibrary_ReceiveDlcList", GAME_MEMBER(TacticalLibrary_ReceiveDlcList)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

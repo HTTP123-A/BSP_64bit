@@ -1,0 +1,35 @@
+// xsounda85c00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xsounda85c00e_calls.h"
+
+namespace game::xsounda85c00e {
+namespace {
+// A85C00
+void SoundStream_RequestFade(SoundStream* self) {
+    if (self->field_20 - 1 <= 1u) {
+        self->field_A = 1;
+        self->field_B = 0;
+    }
+}
+
+// A85C20
+void SoundStream_RequestFadeIn(SoundStream* self) {
+    if (self->field_20 <= 2u && self->field_A == 0) {
+        self->field_B = 1;
+        self->field_C = 0.0f;
+    }
+}
+
+// A864F0
+void SoundStream_SetGain(SoundStream* self, float gain) {
+    self->field_14 = gain;
+}
+
+x32::Rep rows[] = {
+    {0xA85C00, "auto_sound", "SoundStream_RequestFade", GAME_MEMBER(SoundStream_RequestFade)},
+    {0xA85C20, "auto_sound", "SoundStream_RequestFadeIn", GAME_MEMBER(SoundStream_RequestFadeIn)},
+    {0xA864F0, "auto_sound", "SoundStream_SetGain", GAME_MEMBER(SoundStream_SetGain)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

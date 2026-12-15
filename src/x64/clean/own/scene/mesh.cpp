@@ -1,0 +1,218 @@
+// mesh.cpp - a mesh: sections (triangles with one material), streams of vertices and indices, LOD levels. Reading it from a model file, copying it, its size.
+#include "../shared/mesh_levels.h"
+#include "game_calls.h"
+#include "mesh.h"
+#include "textures.h"
+#include <cmath>
+
+namespace game {
+namespace {
+using namespace scene;
+// ---- LOD levels, see mesh_levels.h. These three are the only functions that write them
+MeshLevels* copyLevels(MeshLevels* self, const MeshLevels* from) { self->copy(*from); return self; }
+void appendLevel(Mesh* self, const MeshLevel* level) {
+    const auto before = levelsOf(self);
+    std::vector<MeshLevel> all(before.begin(), before.end());
+    all.push_back(*level);
+    MeshLevels::of(self).set(all);
+}
+u32 readCount(NodeFile* file) { return call(kFileReadCount, file); }
+void readLevels(Mesh* mesh, NodeFile* file) {
+    const auto before = levelsOf(mesh);
+    std::vector<MeshLevel> all(before.begin(), before.end());
+    for (u32 left = readCount(file); left > 0 && file->hasMore(); --left) {
+        MeshLevel level;
+        level.from = file->readFloat(); level.to = file->readFloat();
+        level.firstSection = static_cast<s32>(file->readNumber()); level.lastSection = static_cast<s32>(file->readNumber());
+        all.push_back(level);
+    }
+    MeshLevels::of(mesh).set(all);
+}
+void setLodValue(Mesh* self, float value) { self->lodValue = value; }
+
+// ---- streams
+enum IndexStreamFunction { kLockIndices = 3, kUnlockIndices, kIndexUse = 6, kIndexCount, kIndexFormat };
+enum VertexStreamFunction { kLockVertices = 4, kUnlockVertices, kVertexUse = 7, kVertexCount, kVertexLayout };
+enum RendererFunction { kFindLayout = 14, kNewVertices = 23, kNewIndices = 24 };
+s32 bytesOfVertex(u32 layout) { return layout ? x32::m32(layout + 0xCC) : 0; }
+void copyContent(Stream* from, Stream* to, int lock, int unlock, s32 count, s32 bytesOfOne) {
+    const void* source = callVirtual<const void*>(from, lock, {count, 0, 0});
+    void* target = to ? callVirtual<void*>(to, lock, {count, 0, 0}) : nullptr;
+    if (source && target) std::memcpy(target, source, static_cast<size_t>(count) * static_cast<size_t>(bytesOfOne));                              // the exe copied to 0 when the card had no room
+    callVirtual(from, unlock);
+    if (to) callVirtual(to, unlock);
+}
+Stream* copyIndices(Stream* self) {
+    constexpr u32 kShort = 101, kLong = 102;                              // D3DFORMAT
+    const u32 format = callVirtual(self, kIndexFormat), use = callVirtual(self, kIndexUse);
+    const s32 count = callVirtual<s32>(self, kIndexCount);
+    auto* copy = callVirtual<Stream*>(renderer(), kNewIndices, {count, use, format});
+    copyContent(self, copy, kLockIndices, kUnlockIndices, count, format == kShort ? 2 : format == kLong ? 4 : 0);
+    return copy;
+}
+Stream* copyVertices(Stream* self) {
+    const u32 layout = callVirtual(self, kVertexLayout), use = callVirtual(self, kVertexUse);
+    const s32 count = callVirtual<s32>(self, kVertexCount);
+    auto* copy = callVirtual<Stream*>(renderer(), kNewVertices, {count, use, layout});
+    copyContent(self, copy, kLockVertices, kUnlockVertices, count, bytesOfVertex(layout));
+    return copy;
+}
+void setIndices(Mesh* self, Stream* stream) { if (self->indices.get() != stream) self->indices.set(stream); }
+void readVertices(void*, Mesh* mesh, NodeFile* file) {                    // the count, the name of the layout, the bytes
+    constexpr u32 kReadBytes = 0xBE9A20, kSetStream = 0xB73BB0, kOftenWritten = 1;
+    const s32 count = static_cast<s32>(readCount(file));
+    OwnedString name;
+    file->readText(name);
+    auto* layout = callVirtual<CountedObject*>(renderer(), kFindLayout, {&name});
+    const s32 bytes = count * bytesOfVertex(addressOf(layout));
+    auto* stream = callVirtual<Stream*>(renderer(), kNewVertices, {count, kOftenWritten, layout});
+    letGo(reinterpret_cast<ResourceItem*>(layout));
+    void* place = stream ? callVirtual<void*>(stream, kLockVertices, {count, 0, 0}) : nullptr;
+    if (place) call(kReadBytes, file, {place, bytes});
+    if (!place || sameName(name, "rope.mvfm")) file->skip();              // a rope has more bytes than its layout says
+    if (!stream) return;
+    callVirtual(stream, kUnlockVertices);
+    if (mesh->vertexStreams < static_cast<s32>(std::size(mesh->vertices))) call(kSetStream, mesh, {mesh->vertexStreams, stream});                                      // the exe wrote over the count
+    letGo(reinterpret_cast<ResourceItem*>(stream));
+}
+void readPackedLayout(void*, Mesh* mesh, NodeFile* file) {                // how the numbers of the last stream were made smaller
+    constexpr u32 kElements = 0xB47900, kReadBytes = 0xBE9A20, kSetPacking = 0xB61D90, kBytesOfElement = 32;
+    Stream* stream = mesh->vertexStreams > 0 ? mesh->vertices[mesh->vertexStreams - 1].get() : nullptr;
+    if (!stream) return file->skip();
+    const u32 bytes = call(kElements, callVirtual(stream, kVertexLayout)) * kBytesOfElement;
+    void* packing = allocate(bytes);
+    call(kReadBytes, file, {packing, bytes});
+    call(kSetPacking, stream, {packing});                                 // the stream keeps it
+}
+
+// ---- materials
+void readLight(void*, CountedObject* material, NodeFile* file) {
+    constexpr u32 kBeginLight = 0xB17840, kReadLight = 0xB93390, kSetLight = 0xB179D0;
+    for (u32 left = readCount(file); left > 0; --left) {
+        const u32 place = readCount(file);
+        float light[17];                                                  // B17840, B93390 and B179D0 use 68 bytes (four colours and a power)
+        call(kBeginLight, light);
+        callRegisters(kReadLight, file, light);
+        call(kSetLight, material, {place, light});
+    }
+}
+void readTexture(void*, CountedObject* material, NodeFile* file) {
+    constexpr u32 kSetTexture = 0xB189F0;
+    OwnedString name;
+    file->readText(name);
+    Texture* texture = loadTexture(name);
+    call(kSetTexture, material, {readCount(file), texture});
+    while (file->hasMore()) {
+        FilePartReader part(*file);
+        if (part->isNamed("TextureAddress")) for (int i = 0; i < 3; ++i) readCount(&*part);                                                  // the game does not use them
+        else part->skip();
+    }
+    letGo(texture);
+}
+
+// ---- sections and other fields
+template <class T> void keep(Counted<T>& place, const Counted<T>& from) { if (place.address != from.address) place.set(from.get()); }
+Section* assignSection(Section* self, const Section* from) {
+    self->isVisible = from->isVisible;
+    std::copy(std::begin(from->numbers), std::end(from->numbers), self->numbers);
+    keep(self->material, from->material);
+    self->sphere = from->sphere;
+    self->distance = from->distance;
+    keep(self->next, from->next);
+    self->unknown54 = from->unknown54;
+    self->streamCount = std::clamp(from->streamCount, 0, 4);
+    for (s32 i = 0; i < 4; ++i)
+        if (i < self->streamCount) keep(self->streams[i], from->streams[i]);
+        else self->streams[i].set(nullptr);
+    keep(self->layout, from->layout);
+    keep(self->generator, from->generator);
+    return self;
+}
+Section* beginSection(Section* self) {
+    constexpr u32 kTable = 0xD63194;
+    *self = {};
+    self->table = kTable;
+    self->users = 1;
+    return self;
+}
+Section* copySection(Section* self, const Section* from) { return assignSection(beginSection(self), from); }
+Section* constructSection(Section* self, CountedObject* material, u32 t0, u32 t1, u32 t2, u32 t3, u32 t4, u32 t5, const Sphere* sphere, u32) {
+    beginSection(self);
+    const u32 triangles[] = {t0, t1, t2, t3, t4, t5};
+    std::copy(std::begin(triangles), std::end(triangles), self->numbers);
+    self->material.set(material);
+    self->sphere = *sphere;
+    self->isVisible = 1;
+    return self;
+}
+void appendSection(Mesh* self, Section* section) {
+    if (self->sections.count == self->sections.capacity) self->sections.reserve(std::max(4, 2 * self->sections.capacity));
+    self->sections.append({addressOf(section)});
+    _InterlockedIncrement(reinterpret_cast<long*>(&section->users));
+}
+void appendWeightMap(Mesh* self, const String* name) { self->weightMaps.append(*name); }
+
+// ---- size
+void findSphere(Mesh* self) {                                             // around the box of all vertices
+    constexpr int kPosition = 0, kThreeFloats = 2;
+    constexpr float kFarOut = 1.0e11f;
+    if (self->sphereKnown) return;
+    Box size{{kFarOut, kFarOut, kFarOut}, {-kFarOut, -kFarOut, -kFarOut}};
+    for (s32 i = 0; i < self->vertexStreams; ++i) {
+        Stream* stream = self->vertices[i].get();
+        const u32 layout = callVirtual(stream, kVertexLayout);
+        if (call(kVertexPartType, layout, {kPosition, 0}) != kThreeFloats) continue;
+        const s32 offset = call<s32>(kStreamPartOffset, layout, {kPosition, 0}), bytes = bytesOfVertex(layout);
+        const u8* vertex = callVirtual<const u8*>(stream, kLockVertices, {0, 0, 0});
+        if (!vertex) continue;
+        vertex += offset;
+        for (s32 left = callVirtual<s32>(stream, kVertexCount); left > 0; --left, vertex += bytes) include(size, *reinterpret_cast<const Vec3*>(vertex));
+        callVirtual(stream, kUnlockVertices);
+    }
+    const Vec3 half{(size.high.x - size.low.x) * 0.5f, (size.high.y - size.low.y) * 0.5f, (size.high.z - size.low.z) * 0.5f};
+    self->sphere = {{size.low.x + half.x, size.low.y + half.y, size.low.z + half.z}, std::sqrt(half.x * half.x + half.y * half.y + half.z * half.z)};
+    self->sphereKnown = 1;
+}
+
+// ---- the item of a model file that holds a mesh
+struct MeshItem : ResourceItem { Counted<Mesh> mesh; u32 use; };
+template <u32 TABLE> MeshItem* constructItem(MeshItem* self, Mesh* mesh, u32 use) {
+    call(kBeginItem, self);
+    self->table = TABLE;
+    self->mesh.address = 0;
+    self->mesh.set(mesh);
+    self->use = use;
+    return self;
+}
+template <u32 TYPES> bool isItemKind(void*, u32 type) {                   // its own type and the three it is built on
+    const u32* types = x32::gp<u32>(TYPES);
+    return std::find(types, types + 4, type) != types + 4;
+}
+
+#define ROW(VA, NAME, ...) {VA, "scene_mesh", NAME, GAME_MEMBER((__VA_ARGS__))},
+x32::Rep rows[] = {
+    ROW(0xB72BD0, "copyLevels", copyLevels)
+    ROW(0xB73270, "appendLevel", appendLevel)
+    {0xB93710, "scene_mesh", "readLevels", GAME_STDCALL(readLevels)},
+    ROW(0xB72710, "setLodValue", setLodValue)
+    ROW(0xB729A0, "copyIndices", copyIndices)
+    ROW(0xB72A70, "copyVertices", copyVertices)
+    ROW(0xB73B70, "setIndices", setIndices)
+    ROW(0xB93E60, "readVertices", readVertices)
+    ROW(0xB93800, "readPackedLayout", readPackedLayout)
+    ROW(0xB937A0, "readLight", readLight)
+    ROW(0xB93D30, "readTexture", readTexture)
+    ROW(0xB861D0, "assignSection", assignSection)
+    ROW(0xB85EF0, "copySection", copySection)
+    ROW(0xB860E0, "constructSection", constructSection)
+    ROW(0xB73C60, "appendSection", appendSection)
+    ROW(0xB73D50, "appendWeightMap", appendWeightMap)
+    ROW(0xB734D0, "findSphere", findSphere)
+    ROW(0xB93980, "constructItem", constructItem<0xD6375C>)
+    ROW(0xB93A00, "constructItem", constructItem<0xD63780>)
+    ROW(0xB939C0, "isItemKind", isItemKind<0x1090454>)
+    ROW(0xB93A40, "isItemKind", isItemKind<0x1090468>)
+};
+const bool installed = install(rows);
+}  // namespace
+}  // namespace game

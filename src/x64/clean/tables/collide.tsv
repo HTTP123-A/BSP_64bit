@@ -1,0 +1,2 @@
+va	name	entry	kind	ret_n	stack_args	regs_in	result	keeps_besides_ebx_esi_edi_ebp	naked	clean_version	calls_per_s	in_flight	source
+008777D0	BSP_UnitInstance_ApplyHitRecord	ThunkReplace	hand	4	u32	ecx,edi	-				15	not hooked today	modules/collide/hook/dmgq.cpp

@@ -1,0 +1,13 @@
+// xships4084d0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#pragma once
+#include "xships4084d0e_types.h"
+
+namespace game::xships4084d0e {
+
+namespace exe {
+inline s32 STL_FloatVector_Allocate(Word self) { return call<s32>(0x412FD0, self); }
+inline s32 EntityPose_RefreshWorld(Word self, Word eax_) { return callWith<s32>(0x414DB0, {{&Cpu::ecx, self}, {&Cpu::eax, eax_}}, {}); }
+inline s32 function_41FCF0() { return call<s32>(0x41FCF0, 0); }
+}
+}

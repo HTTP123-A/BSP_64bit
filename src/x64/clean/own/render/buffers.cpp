@@ -1,0 +1,141 @@
+// buffers.cpp - vertex declarations, layouts and the buffers in the graphics card behind the streams.
+#include "streams.h"
+
+namespace game::render {
+namespace {
+namespace card { constexpr int kRelease = 2, kLock = 11, kUnlock = 12; }
+// ---- what a vertex is made of
+u32 sizeOfType(s32 type) { return global<u32>(0xD61CC0 + 4 * static_cast<u32>(type)); }
+void resizeParts(Array<Part>* self, s32 count) {
+    if (count > self->capacity) self->reserve(count);
+    for (s32 i = self->count; i < count; ++i) (*self)[i] = Part{};
+    self->count = count;
+}
+void clearDeclaration(Declaration* self) {
+    self->parts.count = 0;
+    for (auto& parts : self->byMeaning) parts.count = 0;
+    self->stride = 0;
+}
+constexpr u32 kDeclarationTable = 0xD61D1C;
+Declaration* constructDeclaration(Declaration* self) {
+    std::memset(static_cast<void*>(self), 0, sizeof(Declaration));
+    self->table = kDeclarationTable;
+    self->users = 1;
+    return self;
+}
+void destructDeclaration(Declaration* self) {
+    self->table = kDeclarationTable;
+    clearDeclaration(self);
+    for (int i = kMeanings - 1; i >= 0; --i) release(self->byMeaning[i].items.get());
+    release(self->parts.items.get());
+    call(calls::kEndCounted, self);
+}
+void addPart(Declaration* self, s32 type, s32 meaning, s32 offset) {
+    constexpr s32 kNext = -1;
+    Part part;
+    part.offset = offset != kNext ? offset : static_cast<s32>(self->size);
+    part.type = type;
+    part.meaning = meaning;
+    self->size += sizeOfType(type);
+    self->parts.append(part);
+    self->byMeaning[meaning].append(part);
+    self->stride = 0;
+    for (const Part& p : self->parts) self->stride += sizeOfType(p.type);
+}
+
+// ---- layouts: up to four declarations, one for each stream
+constexpr u32 kLayoutTable = 0xD61D10, kMadeLayoutTable = 0xD62AF4;
+Layout* constructLayout(Layout* self) {
+    std::memset(static_cast<void*>(self), 0, offsetof(Layout, made));
+    for (LayoutStream& stream : self->streams) stream.repeats = 1;
+    self->table = kLayoutTable;
+    self->users = 1;
+    return self;
+}
+void addDeclaration(Layout* self, Declaration* declaration) {
+    LayoutStream& stream = self->streams[self->count++];
+    stream.declaration.set(declaration);
+    stream.repeats = 1;
+    stream.unknown8 = 0;
+}
+void destructLayout(Layout* self) {
+    constexpr int kForgetLayout = 17;
+    self->table = kLayoutTable;
+    callVirtual(renderer(), kForgetLayout, {self});
+    for (int i = 3; i >= 0; --i) self->streams[i].declaration.set(nullptr);
+    call(calls::kEndCounted, self);
+}
+Layout* constructMadeLayout(Layout* self, Declaration* const* declarations) {
+    constexpr u32 kMake = 0xB60790;
+    constructLayout(self);
+    self->made.address = 0;
+    self->table = kMadeLayoutTable;
+    call(kMake, self, {declarations});
+    return self;
+}
+void destructMadeLayout(Layout* self) {
+    self->table = kMadeLayoutTable;
+    letGoOfCard(self->made);
+    destructLayout(self);
+}
+
+// ---- buffers shared by many streams
+template <u32 TABLE> Buffer* constructBuffer(Buffer* self) {
+    std::memset(static_cast<void*>(self), 0, sizeof(Buffer));
+    self->table = TABLE;
+    self->users = 1;
+    return self;
+}
+void destructBufferBase(Buffer* self) {
+    self->streams.destroy();
+    call(calls::kEndCounted, self);
+}
+template <u32 TABLE> void destructBuffer(Buffer* self) {
+    self->table = TABLE;
+    letGoOfCard(self->made);
+    destructBufferBase(self);
+}
+void* lockBuffer(Buffer* self, u32 size, u32 from, u32, u32* place, bool isReadOnly) {
+    constexpr u32 kNoDirtyUpdate = 0x800, kReadOnly = 0x10, kNoOverwrite = 0x1000, kDiscard = 0x2000, kNowhere = 0xF8D4B8;
+    const bool isForOneFrame = (self->usage & kForOneFrame) != 0;
+    u32 how = isReadOnly ? kNoDirtyUpdate | kReadOnly : kNoDirtyUpdate;
+    if (isForOneFrame) {
+        how = self->used != 0 ? kNoOverwrite : kDiscard;
+        ++self->isFull;
+    }
+    u32 memory = 0;
+    if (self->made) tell(self->made, card::kLock, self->used + from, size, &memory, how);
+    else { self->used = 0; memory = kNowhere; }
+    *place = self->used;
+    if (isForOneFrame) self->used += size + from;
+    ++self->locks;
+    return Ref<void>{memory}.get();
+}
+void unlockBuffer(Buffer* self) {
+    if (!self->made) return;
+    tell(self->made, card::kUnlock);
+    --self->locks;
+}
+
+x32::Rep rows[] = {
+    {0xB480F0, "render_buffers", "resizeParts", GAME_MEMBER(resizeParts)},
+    {0xB488E0, "render_buffers", "clearDeclaration", GAME_MEMBER(clearDeclaration)},
+    {0xB48AF0, "render_buffers", "constructDeclaration", GAME_MEMBER(constructDeclaration)},
+    {0xB48B70, "render_buffers", "destructDeclaration", GAME_MEMBER(destructDeclaration)},
+    {0xB48330, "render_buffers", "addPart", GAME_MEMBER(addPart)},
+    {0xB48C00, "render_buffers", "constructLayout", GAME_MEMBER(constructLayout)},
+    {0xB48A00, "render_buffers", "addDeclaration", GAME_MEMBER(addDeclaration)},
+    {0xB48960, "render_buffers", "destructLayout", GAME_MEMBER(destructLayout)},
+    {0xB60CB0, "render_buffers", "constructMadeLayout", GAME_MEMBER(constructMadeLayout)},
+    {0xB60700, "render_buffers", "destructMadeLayout", GAME_MEMBER(destructMadeLayout)},
+    {0xB4BB60, "render_buffers", "constructIndexBuffer", GAME_MEMBER(constructBuffer<0xD61E58>)},
+    {0xB4BBB0, "render_buffers", "constructVertexBuffer", GAME_MEMBER(constructBuffer<0xD61E7C>)},
+    {0xB4B530, "render_buffers", "destructBufferBase", GAME_MEMBER(destructBufferBase)},
+    {0xB4B900, "render_buffers", "destructIndexBuffer", GAME_MEMBER(destructBuffer<0xD61E10>)},
+    {0xB4BAB0, "render_buffers", "destructVertexBuffer", GAME_MEMBER(destructBuffer<0xD61E34>)},
+    {0xB4B850, "render_buffers", "lockBuffer", GAME_MEMBER(lockBuffer)},
+    {0xB4B820, "render_buffers", "unlockBuffer", GAME_MEMBER(unlockBuffer)},
+};
+const bool installed = install(rows);
+}  // namespace
+}  // namespace game::render

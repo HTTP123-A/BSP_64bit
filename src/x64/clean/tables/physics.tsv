@@ -1,0 +1,4 @@
+va	name	entry	kind	ret_n	stack_args	regs_in	result	keeps_besides_ebx_esi_edi_ebp	naked	clean_version	calls_per_s	in_flight	source
+0092D300	BSP_UnitController_ApproachAxialSpeed	axial	hand	8	float,unused	ecx	-				2005	hooked	modules/physics/hook/shipphys.cpp
+0092E8C0	BSP_UnitController_ApplySteering	steer	hand	8	float,float	ecx	-				2014	hooked	modules/physics/hook/shipphys.cpp
+009329C0	BSP_UnitController_ApplyHydroForces	bsps_hydro	hand	4	unused	ecx	-				2014	hooked	modules/physics/hook/shipphys.cpp

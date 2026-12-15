@@ -1,0 +1,211 @@
+// xscene874bc0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xscene874bc0e_calls.h"
+
+namespace game::xscene874bc0e {
+namespace {
+// 874BC0
+PendingRegistry* PendingRegistry_ConstructRaw8(PendingRegistry* self) {
+    self->field_0 = kTable_PendingRegistry;
+    self->field_4 = exe::CriticalSection_Create();
+    return self;
+}
+
+// 874C40
+FixedStepCallbackRegistry* FixedStepCallbackRegistry_Construct(FixedStepCallbackRegistry* self) {
+    self->field_0 = kTable_FixedStepCallbackRegistry;
+    self->field_4 = exe::CriticalSection_Create();
+    return self;
+}
+
+// 874E60
+Object_4* TickSubList_UnlinkNode(TickSubList* self, Object_4* object) {
+    auto* child_8 = object->field_8.get();
+    if (!child_8 && object->field_C.get() == child_8 && self->field_8 > 1) return object;
+    if (!child_8) {
+        self->field_0.address = object->field_C.address;
+    }
+    else {
+        child_8->field_C.address = object->field_C.address;
+    }
+    auto* child_C = object->field_C.get();
+    if (!child_C) {
+        self->field_4.address = object->field_8.address;
+    }
+    else {
+        child_C->field_8.address = object->field_8.address;
+    }
+    object->field_C.address = 0;
+    object->field_8.address = 0;
+    --self->field_8;
+    return object;
+}
+
+// 875180
+Object_7* function_875180(StepJobInterpolation* self, u32 arg1) {
+    auto* object = as<Object_7>(advance(self, -4));
+    auto* p = !object ? nullptr : &object->field_4;
+    g_F878D8 = 0;
+    *p = kText_A;
+    if (arg1 & 1) exe::free(object);
+    return object;
+}
+
+// 875210
+Object_9* function_875210(StepJobWave2* self, u32 arg1) {
+    auto* object = as<Object_9>(advance(self, -4));
+    auto* p = !object ? nullptr : &object->field_4;
+    g_F878DC = 0;
+    *p = kText_A;
+    if (arg1 & 1) exe::free(object);
+    return object;
+}
+
+// 875220
+s32 damage_singleton_reset(BSP* self) {
+    g_F878DC = 0;
+    if (!self) {
+        g_0 = kText_A;
+        return 0;
+    }
+    self->order = kText_A;
+    return 0;
+}
+
+// 875A80
+void FixedStepCallback_Register(FixedStepCallback* self, s32 arg1) {
+    auto* singleton = exe::FixedStepCallbackRegistry_GetSingleton(self);
+    auto* child_4 = singleton->field_4.get();
+    if (child_4) {
+        call(imported(kImport_EnterCriticalSection), 0, {child_4});
+        ++child_4->field_18;
+    }
+    if (self->field_18 == 0) {
+        self->stepSlotTarget.address = g_E0B778.address;
+        self->fixedStepCallback_10.address = addressOf(pointer<FixedStepCallback>(0xE0B76C));
+        g_E0B778->fixedStepCallback_10.address = addressOf(self);
+        g_E0B778.address = addressOf(self);
+    }
+    self->field_19 = u8(arg1);
+    self->field_18 = 1;
+    if (child_4) {
+        --child_4->field_18;
+        call(imported(kImport_LeaveCriticalSection), 0, {child_4});
+    }
+}
+
+// 875AE0
+void FixedStepCallback_Unregister(FixedStepCallback* self) {
+    auto* singleton = exe::FixedStepCallbackRegistry_GetSingleton(self);
+    auto* child_4 = singleton->field_4.get();
+    if (child_4) {
+        call(imported(kImport_EnterCriticalSection), 0, {child_4});
+        ++child_4->field_18;
+    }
+    self->stepSlotTarget->fixedStepCallback_10.address = self->fixedStepCallback_10.address;
+    self->fixedStepCallback_10->stepSlotTarget.address = self->stepSlotTarget.address;
+    self->field_18 = 0;
+    self->field_19 = 0;
+    if (child_4) {
+        --child_4->field_18;
+        call(imported(kImport_LeaveCriticalSection), 0, {child_4});
+    }
+}
+
+// 8776E0
+void UnitTickableEntity_WriteState(UnitTickableEntity* self, Object_16* object) {
+    exe::NetEntity_WriteReplicationState(self, object);
+    callVirtual(object, 1, {0, kText_fragile});
+    const s32 value_358 = self->field_358;
+    if (value_358 != 0) {
+        TaggedValue taggedValue{};
+        taggedValue.value = value_358;
+        Object_18 local{};
+        local.field_0 = 1;
+        taggedValue.tag = 1;
+        local.field_4 = 0;
+        if (!exe::TaggedValue_Equals(&taggedValue, &local)) {
+            callVirtual(object, 3, {0, kText_damagedGFXLevel, taggedValue.tag, taggedValue.value});
+        }
+    }
+    callVirtual(object, 1, {0, kText_damage});
+    u32 value = 0u;
+    for (;;) {
+        auto* child_4 = self->field_344.field_4.get();
+        if (!child_4 || value >= u32(s32(self->field_344.field_8.address - addressOf(child_4)) >> 2)) {
+            callVirtual(object, 2);
+            callVirtual(object, 2);
+            return;
+        }
+        ++value;
+    }
+}
+
+// 877B00
+void UnitTickableEntity_SetDamagedGfxLevel(UnitTickableEntity* self, s32 level) {
+    if (self->field_358 != level) {
+        exe::UnitInstance_SetModelGroupState(self, level);
+        if (g_E188A8->field_1FE4 == 1) {
+            SessionMessage sessionMessage{};
+            exe::SessionMessage_ConstructBase(&sessionMessage, 86);
+            sessionMessage.name = 0;
+            sessionMessage.field_1A = 0;
+            sessionMessage.field_4 = 1;
+            sessionMessage.direction = 0;
+            sessionMessage.vtable = kTable_SessionMessage86;
+            sessionMessage.entries = level;
+            exe::SessionOwner_BroadcastMessage(self, &sessionMessage, 0);
+        }
+    }
+}
+
+// 8782A0
+Object_19* UnitTickableEntity_FindDamageSection(UnitTickableEntity* self, s32 arg1, s32 arg2) {
+    auto* child_4 = self->field_344.field_4.get();
+    auto* object = &self->field_344;
+    for (;;) {
+        auto* child_8 = object->field_8.get();
+        if (child_4 == child_8) return nullptr;
+        if (child_4->field_0->field_4 == arg1 && child_4->field_0->field_8 == arg2) return child_4;
+        child_4 = advance(child_4, 4);
+    }
+}
+
+// 878350
+bool Entity_HandleMessageFallback(UnitTickableEntity* self, Object_23* message) {
+    const s32 value = message->field_10 - 75;
+    switch (value) {
+    case 0: case 1: {
+        return true;
+    }
+    case 11: {
+        callVirtual(self, 109 /* SetDamagedGfxLevel */, {message->field_20});
+        return true;
+    }
+    case 135: {
+        exe::UnitInstance_SetHealthFromScale255(self, message->field_1C);
+        return true;
+    }
+    default: {
+        return false;
+    }
+    }
+}
+
+x32::Rep rows[] = {
+    {0x874BC0, "auto_scene", "PendingRegistry_ConstructRaw8", GAME_MEMBER(PendingRegistry_ConstructRaw8)},
+    {0x874C40, "auto_scene", "FixedStepCallbackRegistry_Construct", GAME_MEMBER(FixedStepCallbackRegistry_Construct)},
+    {0x874E60, "auto_scene", "TickSubList_UnlinkNode", GAME_MEMBER(TickSubList_UnlinkNode)},
+    {0x875180, "auto_scene", "function_875180", GAME_MEMBER(function_875180)},
+    {0x875210, "auto_scene", "function_875210", GAME_MEMBER(function_875210)},
+    {0x875220, "auto_scene", "damage_singleton_reset", GAME_MEMBER(damage_singleton_reset)},
+    {0x875A80, "auto_scene", "FixedStepCallback_Register", GAME_MEMBER(FixedStepCallback_Register)},
+    {0x875AE0, "auto_scene", "FixedStepCallback_Unregister", GAME_MEMBER(FixedStepCallback_Unregister)},
+    {0x8776E0, "auto_scene", "UnitTickableEntity_WriteState", GAME_MEMBER(UnitTickableEntity_WriteState)},
+    {0x877B00, "auto_scene", "UnitTickableEntity_SetDamagedGfxLevel", GAME_MEMBER(UnitTickableEntity_SetDamagedGfxLevel)},
+    {0x8782A0, "auto_scene", "UnitTickableEntity_FindDamageSection", GAME_MEMBER(UnitTickableEntity_FindDamageSection)},
+    {0x878350, "auto_scene", "Entity_HandleMessageFallback", GAME_MEMBER(Entity_HandleMessageFallback)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

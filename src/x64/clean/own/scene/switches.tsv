@@ -1,0 +1,24 @@
+# scene tree, models, textures. key	on/off	why
+scene_simple	on	tested
+scene_animation	on	tested
+scene_resources	on	tested
+scene_manager	on	tested; since TRAIN3 without the three LOD rows (now scene_mesh)
+scene_visibility	on	tested
+scene_pools	on	tested
+scene_kinds	on	tested
+scene_nodes	on	tested
+scene_models	on	tested, 45 functions: groups, bone and skin models, quad tree nodes, mesh items, soldier animation
+scene_mesh	on	tested, 21 functions: streams, sections, reading, any number of LOD levels
+scene_terrain	on	tested, 33 functions: height and slope of the ground
+scene_terrain_tree	on	tested, 16 functions: where a line hits the ground
+scene_foliage	on	tested, 23 functions: bushes and trees in the picture
+scene_hits	on	tested, 6 functions: lines and balls against triangles
+scene_places	on	tested, 23 functions: places, parents and lights of nodes
+scene_camera	on	tested, 35 functions: the camera and its planes
+scene_textures	on	tested, 56 functions: texture and surface objects
+scene_texture_files	on	tested, 11 functions: loading and remaking textures
+scene_texture_cache	on	tested, 35 functions: caches of textures, effects and vertex layouts
+scene_atlas	on	tested, 13 functions: atlases of small pictures
+scene_texture_animation	on	tested, 6 functions: animated textures
+texture_files	off	replaced by scene_texture_files (same addresses B2C2D0 and B3E190)
+scene_untested	off	no case that the exe survives

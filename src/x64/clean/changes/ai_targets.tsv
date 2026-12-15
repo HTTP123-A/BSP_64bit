@@ -1,0 +1,3 @@
+009F7480	ai_targets	safety	a fort without a base: the exe calls through null, ours goes on with the filter	clean/own/ai/squadron_targets.cpp isAllowed	ai_targets=0 (off)	not played
+009F8470	ai_targets	safety	a squadron without a leading plane is skipped; the exe reads address 1B0h	clean/own/ai/squadron_targets.cpp lookAround	ai_targets=0 (off)	not played
+009F7810	ai_targets	safety	a sighting without a unit is skipped in both searches (9F5D30 of the exe calls through null)	clean/own/ai/squadron_targets.cpp searchTargets	ai_targets=0 (off)	not played

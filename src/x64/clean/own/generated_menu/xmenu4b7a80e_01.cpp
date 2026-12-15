@@ -1,0 +1,235 @@
+// xmenu4b7a80e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xmenu4b7a80e_calls.h"
+#include "../auto/plain_support.h"
+
+namespace game::xmenu4b7a80e {
+namespace {
+// 4B7A80
+Object_1* function_4B7A80(Object_1* self) {
+    auto* child_8 = self->field_8.get();
+    if (child_8->field_13D != 0) return self;
+    for (;;) {
+        auto* child_82 = child_8->field_8.get();
+        if (child_82->field_13D != 0) return child_8;
+        child_8 = child_82;
+    }
+}
+
+// 4B7D60
+void function_4B7D60(Object_2* self) {
+    auto* child_4 = self->field_4.get();
+    if (child_4->field_13D != 0) return;
+    auto* child_8 = child_4->field_8.get();
+    if (child_8->field_13D != 0) {
+        auto* child_42 = child_4->field_4.get();
+        if (child_42->field_13D == 0) {
+            while (self->field_4.get() == child_42->field_8.get()) {
+                self->field_4.address = addressOf(child_42);
+                child_42 = child_42->field_4.get();
+                if (child_42->field_13D != 0) break;
+            }
+        }
+        self->field_4.address = addressOf(child_42);
+        return;
+    }
+    auto* child_0 = child_8->field_0.get();
+    if (child_0->field_13D == 0) {
+        for (;;) {
+            auto* child_02 = child_0->field_0.get();
+            if (child_02->field_13D != 0) break;
+            child_0 = child_02;
+        }
+    }
+    else {
+        child_0 = child_8;
+    }
+    self->field_4.address = addressOf(child_0);
+}
+
+// 4BAC20
+void Game_RaiseOptionsMenu(Game* self) {
+    if (!g_E198B8) {
+        auto* allocate2 = as<OptionsMenu>(allocate(76u));
+        Object_6* construct{};
+        if (!allocate2) {
+            construct = nullptr;
+        }
+        else {
+            construct = exe::OptionsMenu_Construct(allocate2);
+        }
+        g_E198B8.address = addressOf(construct);
+        callVirtual(construct, 1);
+        auto* luaMachine_4 = self->scriptHost->luaMachine_4.get();
+        if (luaMachine_4) exe::LuaMachine_RunString(luaMachine_4, kText_collectgarbage_collect, 0, 0, 2);
+    }
+    callVirtual(g_E198B8.get(), 2);
+    self->state = 21;
+}
+
+// 4BB600
+// to be polished: plain form, because: plain form asked for
+void enter_4BB600(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &esi = c.esi;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4);
+    ecx = memory<u32>(0xF8ABE8u);
+    word4 = esi;
+    esi = ecx;
+    enter(c, entry - 4, 0xA3E510u, 0x4BB60Eu);  // XenonSystemManager_HasSelectedUser
+    if (u8(eax) == 0) goto at4BB61E;
+    ecx = esi;
+    enter(c, entry - 4, 0xA3EAD0u, 0x4BB619u);  // XenonSystemManager_GetSelectedSignInState
+    if (eax == 2) goto at4BB622;
+at4BB61E:
+    setLow(eax, 0);
+    esi = word4;
+    c.esp = entry + 4; return;
+at4BB622:
+    ecx = memory<u32>(0xF8ABE8u);
+    esi = word4;
+    { leaveTo(c, entry, 0xA3EB20u); return; }  // XenonSystemManager_GetActiveSlotByte118
+}
+
+// 4BC830
+u8 function_4BC830() {
+    auto* object_9 = g_F8BBF4.get();
+    auto* child_4 = object_9->field_B4.field_4.get();
+    auto* object = &object_9->field_B4;
+    if (child_4 && object->field_8 - s32(addressOf(child_4)) >> 2 != 0) {
+        auto* object2 = (*object->field_4.get()).get();
+        if (object2) return u8(callVirtual<s32>(object2, 13));
+    }
+    return 0;
+}
+
+// 4BCDF0
+u32 function_4BCDF0(Object_12* self) {
+    const u32 value_4 = self->field_4;
+    if (value_4 < self->field_0->field_8) return value_4;
+    return self->field_4;
+}
+
+// 4BCE80
+Object_15* function_4BCE80(Object_14* self, Object_15* object, u32) {
+    const s32 value_0 = self->field_0;
+    const s32 value_4 = self->field_4;
+    object->field_0 = value_0;
+    object->field_4 = value_4;
+    self->field_4 += 28;
+    return object;
+}
+
+// 4BCEC0
+Object_16* function_4BCEC0(Object_16* self, s32 arg1) {
+    const s32 value = arg1 * 28;
+    self->field_4 += value;
+    return self;
+}
+
+// 4BEA40
+void CutscenePlayerPtr_Delete(CutscenePlayerPtr* self) {
+    auto* cutscenePlayer_0 = self->cutscenePlayer_0.get();
+    if (cutscenePlayer_0) {
+        exe::CutscenePlayer_Destruct(cutscenePlayer_0);
+        exe::free(cutscenePlayer_0);
+        self->cutscenePlayer_0.address = 0;
+    }
+}
+
+// 4BFBF0
+void Screenshot_BeginSequence() {
+    u32 local[128]{};
+    for (;;) {
+        s32 global_E1899C = g_E1899C;
+        ++g_E08210;
+        if (global_E1899C == 0) global_E1899C = 0xe18b1c;
+        exe::FormatString512(local, kText_s_04d, global_E1899C, g_E08210);
+        const s32 result = exe::function_BF94C6(local);
+        if (result == 0) {
+            g_E188B8 = result;
+            return;
+        }
+    }
+}
+
+// 4BFC70
+void Game_RaiseMultiplayerMenu(Game* self) {
+    if (!g_E198B4) {
+        auto* allocate2 = as<MultiMenu>(allocate(104u));
+        MultiMenu* construct{};
+        if (!allocate2) {
+            construct = nullptr;
+        }
+        else {
+            construct = exe::MultiMenu_Construct(allocate2);
+        }
+        g_E198B4.address = addressOf(construct);
+        callVirtual(construct, 1 /* Init */);
+        auto* luaMachine_4 = self->scriptHost->luaMachine_4.get();
+        if (luaMachine_4) exe::LuaMachine_RunString(luaMachine_4, kText_collectgarbage_collect, 0, 0, 2);
+    }
+    if (g_F8A2FC->field_4C == 0) exe::MultiMenu_PopRequestInterfaceUpTo(g_E198B4, 15);
+    callVirtual(g_E198B4.get(), 2 /* Activate */);
+    if (self->paused != 0) {
+        g_E19610 = 0;
+        exe::MultiMenu_PushRequestInterfaceLogged(g_E198B4, 16);
+        auto* multiMenu = g_E198B4.get();
+        const s32 board = multiMenu->board;
+        if (multiMenu->field_4 != board || multiMenu->field_1C != multiMenu->field_38) {
+            callVirtual(multiMenu, 4 /* ApplyPendingInterface */, {board, multiMenu->field_38});
+        }
+    }
+    self->state = 8;
+}
+
+// 4C1AC0
+s32 FrontEndFrame_GetOrCreate() {
+    const s32 global_E18D80 = g_E18D80;
+    if (global_E18D80 != 0) return global_E18D80;
+    auto* manager = exe::SingletonLifetime_GetManager();
+    auto* child_10 = manager->field_10.get();
+    if (child_10) {
+        call(imported(kImport_EnterCriticalSection), 0, {child_10});
+        ++child_10->field_18;
+    }
+    if (g_E18D80 == 0) {
+        auto* allocate2 = as<FrontEndFrame>(allocate(356u));
+        s32 construct{};
+        if (!allocate2) {
+            construct = 0;
+        }
+        else {
+            construct = exe::FrontEndFrame_Construct(allocate2);
+        }
+        g_E18D80 = construct;
+        const s32 global_E18D802 = g_E18D80;
+        const s32 value = global_E18D802 == 0 ? 0 : global_E18D802 + 8;
+        exe::SingletonLifetime_Register(exe::SingletonLifetime_GetManager(), value);
+    }
+    if (child_10) {
+        --child_10->field_18;
+        call(imported(kImport_LeaveCriticalSection), 0, {child_10});
+    }
+    const s32 global_E18D803 = g_E18D80;
+    return global_E18D803;
+}
+
+x32::Rep rows[] = {
+    {0x4B7A80, "auto_menu", "function_4B7A80", GAME_MEMBER(function_4B7A80)},
+    {0x4B7D60, "auto_menu", "function_4B7D60", GAME_MEMBER(function_4B7D60)},
+    {0x4BAC20, "auto_menu", "Game_RaiseOptionsMenu", GAME_MEMBER(Game_RaiseOptionsMenu)},
+    {0x4BB600, "auto_menu", "Platform_SelectedUserLiveByte", enter_4BB600},
+    {0x4BC830, "auto_menu", "function_4BC830", GAME_STDCALL(function_4BC830)},
+    {0x4BCDF0, "auto_menu", "function_4BCDF0", GAME_MEMBER(function_4BCDF0)},
+    {0x4BCE80, "auto_menu", "function_4BCE80", GAME_MEMBER(function_4BCE80)},
+    {0x4BCEC0, "auto_menu", "function_4BCEC0", GAME_MEMBER(function_4BCEC0)},
+    {0x4BEA40, "auto_menu", "CutscenePlayerPtr_Delete", GAME_MEMBER(CutscenePlayerPtr_Delete)},
+    {0x4BFBF0, "auto_menu", "Screenshot_BeginSequence", GAME_STDCALL(Screenshot_BeginSequence)},
+    {0x4BFC70, "auto_menu", "Game_RaiseMultiplayerMenu", GAME_MEMBER(Game_RaiseMultiplayerMenu)},
+    {0x4C1AC0, "auto_menu", "FrontEndFrame_GetOrCreate", GAME_STDCALL(FrontEndFrame_GetOrCreate)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

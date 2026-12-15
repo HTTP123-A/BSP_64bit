@@ -1,0 +1,146 @@
+// xcamera_and_input42aa00e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xcamera_and_input42aa00e_calls.h"
+
+namespace game::xcamera_and_input42aa00e {
+namespace {
+// 42AA00
+void Camera_SetAngles(Camera* self, float a, float b, s32 c) {
+    self->field_384 = a;
+    self->field_398 = b;
+    if (u8(c) == 0) {
+        self->field_394 = 5.0f;
+        self->field_3A8 = 5.0f;
+        return;
+    }
+    self->field_38C = a;
+    self->field_3A0 = b;
+    self->field_394 = 1.0f;
+    self->field_3A8 = 1.0f;
+}
+
+// 42AE20
+Vec3* Vector3f_DivideScalarTo(Vector3f* self, Vec3* out, float s) {
+    out->x = self->field_0 / s;
+    out->y = self->field_4 / s;
+    out->z = self->field_8 / s;
+    return out;
+}
+
+// 42AEE0
+Vector3f* Vector3f_SubtractInPlace(Vector3f* self, Vec3* to) {
+    self->field_0 -= to->x;
+    self->field_4 -= to->y;
+    self->field_8 -= to->z;
+    return self;
+}
+
+// 42B220
+float Vector3f_Dot(Vector3f* self, Vec3* to) {
+    const float x = self->field_4 * to->y + self->field_0 * to->x + self->field_8 * to->z;
+    return x;
+}
+
+// 42B450
+Matrix* Matrix_SetRotationXNegated(Matrix* self, s32 arg1) {
+    Object_4 local{};
+    local.field_0 = floatOf(arg1);
+    local.field_0 = -0.0f - local.field_0;
+    struct { Matrix part; u8 rest[60]; } matrix_{};
+    Matrix& matrix = matrix_.part;
+    exe::Matrix_Copy4x4X87(self, exe::Matrix_BuildRotationX(&matrix, &local));
+    return self;
+}
+
+// 42B680
+Matrix* Matrix_Assign(Matrix* self, s32 arg1) {
+    exe::Matrix_Copy4x4X87(self, arg1);
+    return self;
+}
+
+// 42C450
+void CameraMover_ClampZoom(CameraMover* self, float x1) {
+    const float x_1C0 = self->field_1C0;
+    if (x1 > x_1C0) {
+        self->field_1C0 = x1;
+        return;
+    }
+    const float x_1C4 = self->field_1C4;
+    if (!(x_1C0 > x_1C4)) {
+        self->field_1C0 = x_1C0;
+        return;
+    }
+    self->field_1C0 = x_1C4;
+}
+
+// 42C4C0
+void CameraMover_SetShake(CameraMover* self, float x1, float x2, float x3, float x4, float x5, float x6) {
+    self->field_1D0 = x1;
+    self->field_1D4 = x2;
+    self->field_1D8 = x3;
+    self->field_1DC = x4;
+    self->field_1E0 = x5;
+    self->field_1E4 = x6;
+}
+
+// 42CD00
+Vec3* Camera_GetEyeOffset(Camera* self, Vec3* to) {
+    auto* child_538 = self->field_388->field_538.get();
+    const float x = child_538->field_16C + self->field_3B8;
+    to->x = 0.0f;
+    const float x2 = -0.0f - child_538->field_168;
+    to->y = x;
+    to->z = x2;
+    return to;
+}
+
+// 42E3D0
+// to polish: 2 places without a name
+bool CameraMover_FrustumContainsPoint(CameraMover* self, Vec3* to) {
+    exe::CameraMover_BuildFrustumPlanes(self);
+    const float y = to->y;
+    const float x = to->x;
+    const float z = to->z;
+    auto* object = &self->field_200;
+    s32 value = 0;
+    for (;;) {
+        const float x2 = at<float>(object, -8) * x + at<float>(object, -4) * y + object->field_0 * z;
+        if (x2 > object->field_4) return false;
+        ++value;
+        object = advance(object, 16);
+        if (value >= 6) return true;
+    }
+}
+
+// 42F650
+void CameraMover_SetTarget(CameraMover* self, EntityPose* unit2) {
+    auto* entityPose_3AC = self->entityPose_3AC.get();
+    if (entityPose_3AC) exe::Observer_UnregisterPair(entityPose_3AC, &self->field_10);
+    self->entityPose_3AC.address = addressOf(unit2);
+    if (unit2) exe::Observer_RegisterPair(unit2, &self->field_10);
+    auto* observer_14 = self->field_3B0.observer_14.get();
+    auto* object = &self->field_3B0;
+    if (observer_14) {
+        exe::Observer_UnregisterPair(observer_14, object);
+        object->observer_14.address = 0;
+    }
+    self->field_3D4 = 0.0f;
+    self->field_3D8 = 0;
+}
+
+x32::Rep rows[] = {
+    {0x42AA00, "auto_camera_and_input", "Camera_SetAngles", GAME_MEMBER(Camera_SetAngles)},
+    {0x42AE20, "auto_camera_and_input", "Vector3f_DivideScalarTo", GAME_MEMBER(Vector3f_DivideScalarTo)},
+    {0x42AEE0, "auto_camera_and_input", "Vector3f_SubtractInPlace", GAME_MEMBER(Vector3f_SubtractInPlace)},
+    {0x42B220, "auto_camera_and_input", "Vector3f_Dot", GAME_REGISTERS(Vector3f_Dot)},
+    {0x42B450, "auto_camera_and_input", "Matrix_SetRotationXNegated", GAME_MEMBER(Matrix_SetRotationXNegated)},
+    {0x42B680, "auto_camera_and_input", "Matrix_Assign", GAME_MEMBER(Matrix_Assign)},
+    {0x42C450, "auto_camera_and_input", "CameraMover_ClampZoom", GAME_MEMBER(CameraMover_ClampZoom)},
+    {0x42C4C0, "auto_camera_and_input", "CameraMover_SetShake", GAME_MEMBER(CameraMover_SetShake)},
+    {0x42CD00, "auto_camera_and_input", "Camera_GetEyeOffset", GAME_MEMBER(Camera_GetEyeOffset)},
+    {0x42E3D0, "auto_camera_and_input", "CameraMover_FrustumContainsPoint", GAME_MEMBER(CameraMover_FrustumContainsPoint)},
+    {0x42F650, "auto_camera_and_input", "CameraMover_SetTarget", GAME_MEMBER(CameraMover_SetTarget)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

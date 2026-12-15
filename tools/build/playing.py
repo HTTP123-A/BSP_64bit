@@ -16,10 +16,19 @@ def path(pid):
     h = K.OpenProcess(0x1000, False, pid)
     if not h: return None
     b = ctypes.create_unicode_buffer(1024); n = w.DWORD(1024); ok = K.QueryFullProcessImageNameW(h, 0, b, n); K.CloseHandle(h); return b.value if ok else None
-if __name__ == '__main__':
+def main():
     folders = [f.lower().rstrip('\\') + '\\' for f in json.load(open(ROOT + '/local.json'))['owner_folders']]
     for pid, parent, name in processes():
         if name.lower() in NAMES or name.lower().startswith(START):
             p = path(pid); print(pid, parent, name, p)
             if p is None or any(p.lower().startswith(f) for f in folders): sys.exit(0)
     sys.exit(1)
+
+if __name__ == '__main__':
+    try:
+        main()
+    except SystemExit:
+        raise
+    except Exception as x:                                   # 16/12: a crash here once said 1 = closed; unsure must mean 0
+        print('playing.py: cannot tell (%s): treat as running' % x)
+        sys.exit(0)

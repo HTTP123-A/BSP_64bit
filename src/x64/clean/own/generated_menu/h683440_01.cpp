@@ -1,0 +1,27 @@
+// by hand: fix_menu, 15.12.2026; the judge: proven
+#include "h683440_calls.h"
+
+namespace game::h683440 {
+namespace {
+// 683440
+void GuiScroller_SyncThumbPosition(GuiScroller* self) {
+    const float x_C = self->field_C;
+    if (x_C != 0.0f) {
+        auto* guiWidget_28 = self->guiWidget_28.get();
+        if (guiWidget_28) {
+            Object_2 local{};
+            local.field_10 = float(double(self->field_1C) / x_C * self->field_2C);
+            local.field_0 = self->field_34 - 0.0f;
+            local.field_4 = self->field_38 - local.field_10;
+            local.field_8 = self->field_3C - 0.0f;
+            exe::GuiWidget_SetResolvedPosition(guiWidget_28, &local);
+        }
+    }
+}
+
+x32::Rep rows[] = {
+    {0x683440, "auto_menu", "GuiScroller_SyncThumbPosition", GAME_MEMBER(GuiScroller_SyncThumbPosition)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

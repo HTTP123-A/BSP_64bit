@@ -1,0 +1,2344 @@
+// xships64dd30z_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xships64dd30z_calls.h"
+#include "../auto/plain_support.h"
+
+namespace game::xships64dd30z {
+namespace {
+// 64DD30
+// to be polished: plain form, because: x87 f2xm1
+void enter_64DD30(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx, &ebx = c.ebx, &ebp = c.ebp, &esi = c.esi, &edi = c.edi;
+    u32& esp = c.esp;
+    x32::Xmm &x0 = c.x[0], &x1 = c.x[1], &x2 = c.x[2];
+    const Fpu fpu{c};
+    bool carry = false, zero = false, negative = false, parity = false, less = false;
+    push(c, 0xFFFFFFFFu);
+    push(c, 0xC7AD3Au);
+    eax = memory<u32>(x32::g_fs);
+    push(c, eax);
+    memory<u32>(x32::g_fs) = esp;
+    esp -= 0xD4u;
+    push(c, ebx);
+    push(c, ebp);
+    push(c, esi);
+    ebp = 0;
+    memory<u32>(esp + 0xC) = ebp;
+    fpu.push(memory<double>(0xD7A280u));
+    x1 = {};
+    esi = ecx;
+    { const u8 left = memory<u8>(esi + 0x119), right = 0, result = u8(left - right); zero = result == 0; }
+    push(c, edi);
+    if (zero) goto at64DE90;
+    fpu.push(memory<float>(esi + 0x30));
+    fpu.push(memory<float>(esp + 0xF4));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A2B0u));
+    fpu[1] = fpu.sub(fpu[1], fpu[0]); fpu.drop();
+    memory<float>(esp + 0x18) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x18));
+    memory<float>(esi + 0x30) = float(fpu[0]);
+    fpu.push(0.0);
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (!carry && !zero) goto at64DDAC;
+    eax = memory<u32>(esi + 0x184);
+    if (eax == ebp) goto at64DDAC;
+    eax = memory<u16>(eax + 0x174);
+    if (memory<u16>(esi + 0xFC) == u16(eax)) goto at64DDB1;
+at64DDAC:
+    memory<u32>(esi + 0x30) = x1.u[0];
+at64DDB1:
+    { const u32 bits = memory<u32>(esi + 0x30); x0 = {}; x0.u[0] = bits; }
+    { const double left = x0.f[0], right = x1.f[0]; carry = !(left >= right); zero = sameOrUnordered(left, right); negative = false; parity = left != left || right != right; }
+    setHigh(eax, 2u | u32(carry) | u32(parity) << 2 | u32(zero) << 6 | u32(negative) << 7);
+    { const u8 result = u8(high(eax) & 0x44u); parity = even(result); }
+    memory<u32>(esp + 0x4C) = x0.u[0];
+    if (parity) goto at64DDE2;
+    ecx = memory<u32>(esi + 0xF8);
+     fpu.drop();
+    eax = esi + 0x24;
+    push(c, eax);
+    memory<u8>(esi + 0x119) = u8(0);
+    enter(c, esp, 0xAA8240u, 0x64DDDDu);  // GuiWidget_SetResolvedPosition
+    goto at64DE92;
+at64DDE2:
+    fpu.push(memory<float>(esi + 0x24));
+    { const u32 bits = memory<u32>(esi + 0x2C); x0 = {}; x0.u[0] = bits; }
+    fpu[0] = fpu.sub(fpu[0], fpu[1]);
+    memory<u32>(esp + 0x18) = x0.u[0];
+    memory<u32>(esp + 0x20) = x0.u[0];
+    ecx = esp + 0x3C;
+    memory<float>(esp + 0x14) = float(fpu.pop());
+    push(c, ecx);
+    fpu.push(memory<float>(esi + 0x28));
+    ecx = memory<u32>(esi + 0xF8);
+    fpu[0] = fpu.sub(fpu[0], fpu[1]);
+    memory<float>(esp + 0x38) = float(fpu.pop());
+    fpu.push(memory<float>(esi + 0x2C));
+    fpu[0] = fpu.sub(fpu[0], memory<float>(esp + 0x1C));
+    memory<float>(esp + 0x14) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x50));
+    fpu.push(1.0);
+    fpu[1] = fpu.sub(fpu[0], fpu[1]); fpu.drop();
+    memory<float>(esp + 0x1C) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x18));
+    fpu.push(memory<float>(esp + 0x1C));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    memory<float>(esp + 0x1C) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x38));
+    fpu[0] = fpu.mul(fpu[0], fpu[1]);
+    memory<float>(esp + 0x50) = float(fpu.pop());
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esp + 0x14));
+    memory<float>(esp + 0x18) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x24));
+    memory<float>(esp + 0x38) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x1C));
+    fpu[0] = fpu.add(fpu[0], fpu[1]);
+    memory<float>(esp + 0x1C) = float(fpu.pop());
+    fpu[0] = fpu.add(fpu[0], memory<float>(esp + 0x50));
+    memory<float>(esp + 0x50) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x18));
+    fpu[0] = fpu.add(fpu[0], memory<float>(esp + 0x38));
+    memory<float>(esp + 0x18) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x1C));
+    memory<float>(esp + 0x40) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x50));
+    memory<float>(esp + 0x44) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x18));
+    memory<float>(esp + 0x48) = float(fpu.pop());
+    enter(c, esp, 0xAA8240u, 0x64DE8Eu);  // GuiWidget_SetResolvedPosition
+    goto at64DE92;
+at64DE90:
+     fpu.drop();
+at64DE92:
+    enter(c, esp, 0x424C40u, 0x64DE97u);  // GameSettings_GetSingleton
+    edi = eax;
+    eax = memory<u32>(esi + 0x184);
+    if (eax == ebp) goto at64E2F5;
+    if (memory<u8>(edi + 0x44) == 0) goto at64E2F5;
+    fpu.push(memory<float>(0xF876A4u));
+    memory<float>(esp + 0x10) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x10));
+    fpu[0] = fpu.sub(fpu[0], memory<float>(0xE197E8u));
+    fpu.push(memory<double>(0xD7A3A0u));
+    std::swap(fpu[0], fpu[1]);
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at64E0C1;
+    enter(c, esp, 0x4BEC00u, 0x64DEDCu);  // InputManager_GetSingleton
+    eax = memory<u32>(eax + 4);
+    eax += 0x1CB0u;
+    if (memory<u8>(eax + 0x28) == 0) goto at64E0C1;
+    { const u32 bits = memory<u32>(eax + 0x24); x0 = {}; x0.u[0] = bits; }
+    if (!(x0.f[0] > memory<float>(0xD7A218u))) goto at64E0C1;
+    ecx = memory<u32>(esi + 0x184);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x114);
+    enter(c, esp, eax, 0x64DF10u);
+    ecx = memory<u32>(esi + 0x184);
+    { const u32 bits = memory<u32>(eax + 0x1E4); x0 = {}; x0.u[0] = bits; }
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x114);
+    memory<u32>(esp + 0x14) = x0.u[0];
+    enter(c, esp, eax, 0x64DF2Eu);
+    ecx = memory<u32>(esi + 0x184);
+    { const u32 bits = memory<u32>(eax + 0x1E8); x0 = {}; x0.u[0] = bits; }
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x114);
+    memory<u32>(esp + 0x34) = x0.u[0];
+    enter(c, esp, eax, 0x64DF4Cu);
+    fpu.push(memory<float>(eax + 0x1EC));
+    memory<float>(esp + 0x20) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x10));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = fpu.sub(fpu[0], memory<float>(esp + 0x20));
+    fpu.push(memory<double>(0xD7A3A0u));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    fpu[1] = fpu[0]; fpu.drop();
+    if (carry || zero) goto at64DF8A;
+    { const u32 bits = memory<u32>(esp + 0x20); x0 = {}; x0.u[0] = bits; }
+    fpu[1] = fpu[0]; fpu.drop();
+     fpu.drop();
+    fpu.push(memory<float>(edi + 0x48));
+    fpu[0] = fpu.add(fpu[0], memory<float>(esi + 0x15C));
+    memory<float>(esi + 0x15C) = float(fpu.pop());
+    fpu.push(memory<float>(edi + 0x64));
+    goto at64DFDE;
+at64DF8A:
+    { const double copy = fpu[1]; fpu.push(copy); }
+    fpu[0] = fpu.sub(fpu[0], memory<float>(esp + 0x34));
+    std::swap(fpu[0], fpu[1]);
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    fpu[1] = fpu[0]; fpu.drop();
+    if (carry || zero) goto at64DFB6;
+    { const u32 bits = memory<u32>(esp + 0x34); x0 = {}; x0.u[0] = bits; }
+    fpu[1] = fpu[0]; fpu.drop();
+     fpu.drop();
+    fpu.push(memory<float>(edi + 0x4C));
+    fpu[0] = fpu.add(fpu[0], memory<float>(esi + 0x15C));
+    memory<float>(esi + 0x15C) = float(fpu.pop());
+    fpu.push(memory<float>(edi + 0x68));
+    goto at64DFDE;
+at64DFB6:
+    fpu.push(memory<float>(esp + 0x14));
+    fpu[2] = fpu.sub(fpu[2], fpu[0]); fpu.drop();
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at64E0C1;
+    fpu.push(memory<float>(edi + 0x50));
+    { const u32 bits = memory<u32>(esp + 0x14); x0 = {}; x0.u[0] = bits; }
+    fpu[0] = fpu.add(fpu[0], memory<float>(esi + 0x15C));
+    memory<float>(esi + 0x15C) = float(fpu.pop());
+    fpu.push(memory<float>(edi + 0x6C));
+at64DFDE:
+    fpu[0] = fpu.add(fpu[0], memory<float>(0xE197F4u));
+    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    edx = memory<u32>(0xE08CA8u);
+    push(c, ebp);
+    push(c, ebp);
+    memory<float>(0xE197F4u) = float(fpu.pop());
+    eax = memory<u32>(esi + 0x184);
+    push(c, 1);
+    ecx = esp + 0x60;
+    push(c, ecx);
+    memory<u32>(0xE197E8u) = x0.u[0];
+    x0 = {};
+    push(c, ecx);
+    memory<u32>(esp + 0x68) = x1.u[0];
+    memory<u32>(esp + 0x6C) = x0.u[0];
+    memory<u32>(esp + 0x70) = x0.u[0];
+    memory<u32>(esp + 0x74) = x0.u[0];
+    memory<u32>(esp + 0x78) = x0.u[0];
+    memory<u32>(esp + 0x7C) = x1.u[0];
+    memory<u32>(esp + 0x80) = x0.u[0];
+    memory<u32>(esp + 0x84) = x0.u[0];
+    memory<u32>(esp + 0x88) = x0.u[0];
+    memory<u32>(esp + 0x8C) = x0.u[0];
+    memory<u32>(esp + 0x90) = x1.u[0];
+    memory<u32>(esp + 0x94) = x0.u[0];
+    memory<u32>(esp + 0x98) = x0.u[0];
+    memory<u32>(esp + 0x9C) = x0.u[0];
+    memory<u32>(esp + 0xA0) = x0.u[0];
+    memory<u32>(esp + 0xA4) = x1.u[0];
+    ebx = memory<u32>(eax + 0x4A4);
+    eax = esi + edx * 4 + 0xC;
+    ecx = esp;
+    memory<u32>(esp + 0x38) = esp;
+    push(c, eax);
+    enter(c, esp, 0x440490u, 0x64E0A7u);
+    edx = ebx;
+    ecx = esp + 0x2C;
+    enter(c, esp, 0x8687C0u, 0x64E0B2u);  // PointEffect_CreateWithParentMatrix
+    ebx = memory<u32>(eax);
+    ecx = esp + 0x18;
+    enter(c, esp, 0x440A30u, 0x64E0BDu);  // RefPtrSlot_Release
+    memory<u8>(ebx + 9) = u8(1);
+at64E0C1:
+    ecx = memory<u32>(0xE198C4u);
+    edx = memory<u32>(ecx + 0x50);
+    eax = memory<u32>(edx + 0x44);
+    if (eax == 1) goto at64E0D7;
+    if (eax != 2) goto at64E0E6;
+at64E0D7:
+    fpu.push(memory<float>(0xE197F4u));
+    fpu[0] = fpu.sub(fpu[0], memory<float>(edi + 0x70));
+    memory<float>(0xE197F4u) = float(fpu.pop());
+at64E0E6:
+    fpu.push(memory<float>(edi + 0x5C));
+    fpu[0] = -fpu[0];
+    fpu.push(memory<float>(0xE197F0u));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    fpu.push(memory<float>(edi + 0x58));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi + 0x15C));
+    fpu[2] = fpu.sub(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    memory<float>(esp + 0x18) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x18));
+    fpu.push(memory<float>(esp + 0xF4));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.mul(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    fpu[2] = fpu.add(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    memory<float>(0xE197F0u) = float(fpu.pop());
+    fpu[0] = fpu.mul(fpu[0], memory<float>(0xE197F0u));
+    fpu[0] = fpu.add(fpu[0], memory<float>(esi + 0x15C));
+    memory<float>(esp + 0x18) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x18));
+    memory<float>(esi + 0x15C) = float(fpu[0]);
+    fpu.push(1.0);
+    std::swap(fpu[0], fpu[1]);
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    fpu[1] = fpu[0]; fpu.drop();
+    if (carry || zero) goto at64E187;
+    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+     fpu.drop();
+    memory<u32>(esi + 0x15C) = x0.u[0];
+at64E157:
+    x1 = {};
+at64E15A:
+    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esp + 0x18) = x0.u[0];
+    { const u32 bits = memory<u32>(esi + 0x15C); x0 = {}; x0.u[0] = bits; }
+    { const double left = x0.f[0], right = x1.f[0]; carry = !(left >= right); zero = sameOrUnordered(left, right); negative = false; parity = left != left || right != right; }
+    setHigh(eax, 2u | u32(carry) | u32(parity) << 2 | u32(zero) << 6 | u32(negative) << 7);
+    { const u8 result = u8(high(eax) & 0x44u); parity = even(result); }
+    memory<u32>(esp + 0x14) = x0.u[0];
+    if (parity) goto at64E1A0;
+    memory<u32>(esp + 0x14) = x1.u[0];
+    goto at64E1E3;
+at64E187:
+    fpu.push(memory<double>(0xD7A398u));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at64E157;
+    x1 = {};
+    memory<u32>(esi + 0x15C) = x1.u[0];
+    goto at64E15A;
+at64E1A0:
+    if (!(x1.f[0] > x0.f[0])) goto at64E1B7;
+    { const u32 bits = memory<u32>(0xD7A208u); x1 = {}; x1.u[0] = bits; }
+    x1.f[0] -= x0.f[0];
+    memory<u32>(esp + 0x14) = x1.u[0];
+at64E1B7:
+    fpu.push(memory<float>(esp + 0x18));
+    fpu.push(memory<float>(esp + 0x14));
+    x32::x87_yl2x(&fpu[1], &fpu[0]); fpu.drop();
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = std::nearbyint(fpu[0]);
+    fpu[1] = fpu.sub(fpu[1], fpu[0]);
+    std::swap(fpu[0], fpu[1]);
+    x32::x87_2xm1(&fpu[0]);
+    fpu.push(1.0);
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu[0] = std::ldexp(fpu[0], int(fpu[1]));
+    fpu[1] = fpu[0]; fpu.drop();
+    memory<float>(esp + 0x34) = float(fpu.pop());
+    { const u32 bits = memory<u32>(esp + 0x34); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esp + 0x14) = x0.u[0];
+at64E1E3:
+    fpu.push(memory<float>(edi + 0x60));
+    ecx = memory<u32>(0xF8D39Cu);
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esi + 0x15C));
+    esp -= 8;
+    memory<float>(esp + 0x20) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x20));
+    memory<float>(esp + 4) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x1C));
+    fpu[0] = fpu.add(fpu[0], fpu[0]);
+    fpu[0] = fpu.sub(memory<double>(0xD7A2B0u), fpu[0]);
+    memory<float>(esp + 0x20) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x20));
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, 0xB0CF80u, 0x64E21Du);  // RenderService_SetSightBlur
+    { const u32 bits = memory<u32>(edi + 0x78); x0 = {}; x0.u[0] = bits; }
+    x1 = {};
+    memory<u32>(esp + 0x18) = x0.u[0];
+    { const u32 bits = memory<u32>(0xE197F4u); x0 = {}; x0.u[0] = bits; }
+    { const double left = x0.f[0], right = x1.f[0]; carry = !(left >= right); zero = sameOrUnordered(left, right); negative = false; parity = left != left || right != right; }
+    setHigh(eax, 2u | u32(carry) | u32(parity) << 2 | u32(zero) << 6 | u32(negative) << 7);
+    { const u8 result = u8(high(eax) & 0x44u); parity = even(result); }
+    memory<u32>(esp + 0x14) = x0.u[0];
+    if (parity) goto at64E24A;
+    memory<u32>(esp + 0x14) = x1.u[0];
+    goto at64E295;
+at64E24A:
+    if (!(x1.f[0] > x0.f[0])) goto at64E261;
+    { const u32 bits = memory<u32>(0xD7A208u); x1 = {}; x1.u[0] = bits; }
+    x1.f[0] -= x0.f[0];
+    memory<u32>(esp + 0x14) = x1.u[0];
+at64E261:
+    fpu.push(memory<float>(esp + 0x18));
+    fpu.push(memory<float>(esp + 0x14));
+    x32::x87_yl2x(&fpu[1], &fpu[0]); fpu.drop();
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = std::nearbyint(fpu[0]);
+    fpu[1] = fpu.sub(fpu[1], fpu[0]);
+    std::swap(fpu[0], fpu[1]);
+    x32::x87_2xm1(&fpu[0]);
+    fpu.push(1.0);
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    fpu[0] = std::ldexp(fpu[0], int(fpu[1]));
+    fpu[1] = fpu[0]; fpu.drop();
+    memory<float>(esp + 0x34) = float(fpu.pop());
+    { const u32 bits = memory<u32>(esp + 0x34); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esp + 0x14) = x0.u[0];
+    { const u32 bits = memory<u32>(0xE197F4u); x0 = {}; x0.u[0] = bits; }
+at64E295:
+    fpu.push(memory<float>(edi + 0x74));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esp + 0xF4));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(esp + 0x14));
+    memory<float>(esp + 0x14) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x14));
+    fpu.push(memory<float>(0xE197F4u));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    fpu[1] = fpu[0]; fpu.drop();
+    if (carry || zero) goto at64E2BD;
+    { const u32 bits = memory<u32>(esp + 0x14); x0 = {}; x0.u[0] = bits; }
+at64E2BD:
+    memory<u32>(esp + 0x14) = x0.u[0];
+    fpu[0] = fpu.sub(fpu[0], memory<float>(esp + 0x14));
+    push(c, 1);
+    push(c, ecx);
+    ecx = memory<u32>(0xE188A8u);
+    memory<float>(0xE197F4u) = float(fpu.pop());
+    fpu.push(memory<float>(edi + 0x7C));
+    fpu[0] = fpu.mul(fpu[0], memory<float>(0xE197F4u));
+    fpu.push(1.0);
+    fpu[1] = fpu.sub(fpu[0], fpu[1]); fpu.drop();
+    memory<float>(esp + 0x20) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x20));
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, 0x4DC940u, 0x64E2F3u);  // Game_SetViewFov
+    goto at64E30C;
+at64E2F5:
+    fpu.push(0.0);
+    ecx = memory<u32>(0xF8D39Cu);
+    esp -= 8;
+    memory<float>(esp + 4) = float(fpu[0]);
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, 0xB0CF80u, 0x64E30Cu);  // RenderService_SetSightBlur
+at64E30C:
+    ecx = esi;
+    enter(c, esp, 0x64A960u, 0x64E313u);  // HudShipScreen45_UpdateFormationIcon
+    fpu.push(memory<float>(esp + 0xF4));
+    eax = memory<u32>(0xE198C4u);
+    ecx = memory<u32>(eax + 0x4C);
+    edx = 0;
+    { const u32 left = memory<u32>(ecx + 0x30), right = 1, result = u32(left - right); zero = result == 0; }
+    push(c, ecx);
+    setLow(edx, (zero) ? 1 : 0);
+    memory<float>(esp) = float(fpu.pop());
+    ecx = esi + 0x18C;
+    memory<u32>(esi + 0x1AC) = edx;
+    enter(c, esp, 0x64ABD0u, 0x64E340u);  // HudWidgetQuadFade_Update
+    if (memory<u8>(esi + 5) == 0) goto at6500C8;
+    eax = memory<u32>(esi + 0x184);
+    if (eax == ebp) goto at6500C8;
+    fpu.push(memory<float>(eax + 0x980));
+    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    memory<float>(esp + 0x18) = float(fpu.pop());
+    eax = esp + 0x4C;
+    fpu.push(memory<float>(esp + 0x18));
+    memory<u32>(esp + 0x4C) = x0.u[0];
+    fpu[0] = fpu.add(fpu[0], memory<double>(0xD7A280u));
+    x0 = {};
+    push(c, eax);
+    edx = esp + 0x18;
+    fpu[0] = fpu.div(fpu[0], memory<double>(0xCE3D78u));
+    ecx = esp + 0x1C;
+    memory<u32>(esp + 0x18) = x0.u[0];
+    memory<float>(esp + 0x1C) = float(fpu.pop());
+    enter(c, esp, 0x415620u, 0x64E39Fu);  // Math_ClampFloatByRef
+    memory<float>(esp + 0x14) = float(fpu.pop());
+    fpu.push(memory<float>(esi + 0x44));
+    memory<float>(esp + 0x18) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x18));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu.push(memory<float>(esp + 0x14));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    std::swap(fpu[0], fpu[2]);
+    { const double left = fpu[0], right = fpu[2]; carry = !(left >= right); zero = sameOrUnordered(left, right); negative = false; parity = left != left || right != right; } fpu.drop();
+    fpu[1] = fpu[0]; fpu.drop();
+    setHigh(eax, 2u | u32(carry) | u32(parity) << 2 | u32(zero) << 6 | u32(negative) << 7);
+    if (!even((high(eax) & 0x44u))) goto at64E400;
+    fpu[0] = fpu.sub(fpu[0], fpu[1]);
+    memory<float>(esp + 0x18) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x18));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = std::fabs(fpu[0]);
+    memory<float>(esp + 0x18) = float(fpu.pop());
+    fpu.push(memory<float>(0xD7A23Cu));
+    fpu.push(memory<float>(esp + 0x18));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); } fpu.drop();
+     fpu.drop();
+    if (carry) goto at64E3F1;
+    fpu[0] = fpu.div(fpu[0], memory<double>(0xD7A2B0u));
+    fpu[1] = fpu.add(fpu[1], fpu[0]); fpu.drop();
+    memory<float>(esi + 0x44) = float(fpu.pop());
+    goto at64E404;
+at64E3F1:
+    { const u32 bits = memory<u32>(esp + 0x14); x0 = {}; x0.u[0] = bits; }
+    fpu[1] = fpu[0]; fpu.drop();
+    memory<u32>(esi + 0x44) = x0.u[0];
+    goto at64E402;
+at64E400:
+     fpu.drop();
+at64E402:
+     fpu.drop();
+at64E404:
+    fpu.push(memory<float>(0xCF5C1Cu));
+    push(c, ecx);
+    ecx = esi;
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, 0x64A9F0u, 0x64E415u);  // HudShipScreen45_UpdateThrottleIndicator
+    ecx = memory<u32>(0xE188D8u);
+    ebx |= 0xFFFFFFFFu;
+    if (ecx == ebp) goto at64F496;
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x5C);
+    push(c, 6);
+    enter(c, esp, eax, 0x64E42Fu);
+    if (u8(eax) == 0) goto at64F490;
+    ecx = memory<u32>(0xE188D8u);
+    push(c, ebp);
+    enter(c, esp, 0x927F30u, 0x64E443u);  // UnitInstance_IsLocalPlayerRole
+    if (u8(eax) == 0) goto at64F490;
+    ecx = memory<u32>(0xE188D8u);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x5C);
+    push(c, 8);
+    enter(c, esp, eax, 0x64E45Au);
+    if (u8(eax) != 0) goto at64E5C9;
+    ecx = memory<u32>(0xE188A8u);
+    edi = memory<u32>(0xE188D8u);
+    push(c, 0x98u);
+    enter(c, esp, 0x4C43C0u, 0x64E478u);  // InputAction_WasPressedThisFrame
+    if (u8(eax) != 0) goto at64E4A9;
+    ecx = memory<u32>(0xE188A8u);
+    push(c, 0x98u);
+    enter(c, esp, 0x4C5090u, 0x64E48Cu);  // InputManager_IsActionHeld
+    if (u8(eax) == 0) goto at64E5A2;
+    { const u32 bits = memory<u32>(esi + 0x160); x0 = {}; x0.u[0] = bits; }
+    if (!(x0.f[0] >= memory<float>(0xD7A218u))) goto at64E5A2;
+at64E4A9:
+    { const u32 bits = memory<u32>(esi + 0x160); x0 = {}; x0.u[0] = bits; }
+    x1 = {};
+    { const double left = x1.f[0], right = x0.f[0]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    memory<u32>(esp + 0x18) = x0.u[0];
+    if (carry || zero) goto at64E562;
+    { const u32 bits = memory<u32>(esp + 0xF4); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(edi + 0x630) = ebx;
+    memory<u32>(esi + 0x160) = x0.u[0];
+    ecx = memory<u32>(0xE198C4u);
+    edx = memory<u32>(ecx + 0x4C);
+    eax = memory<u32>(edx + 0x40);
+    if (eax == ebp) goto at64E506;
+    { const u32 bits = memory<u32>(eax + 0x384); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(0xD7A208u); x0 = {}; x0.u[0] = bits; }
+    x0.f[0] -= x1.f[0];
+    memory<u32>(esp + 0x10) = x0.u[0];
+    goto at64E50C;
+at64E506:
+    memory<u32>(esp + 0x10) = x1.u[0];
+at64E50C:
+    eax = memory<u32>(edi);
+    edx = memory<u32>(eax + 0x50);
+    ecx = edi;
+    enter(c, esp, edx, 0x64E515u);
+    memory<float>(esp + 0x18) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x18));
+    esp -= 8;
+    memory<float>(esp + 4) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x18));
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, 0x438B10u, 0x64E530u);  // Math_SubtractWrappedAngle
+    fpu[0] = -fpu[0];
+    push(c, ecx);
+    memory<float>(esp + 0x14) = float(fpu.pop());
+    ecx = esp + 0x58;
+    fpu.push(memory<float>(esp + 0x14));
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, 0x464710u, 0x64E547u);  // SessionMessage7B_Construct
+    push(c, ebp);
+    push(c, 2);
+    push(c, eax);
+    ecx = edi;
+    memory<u32>(esp + 0xF8) = ebp;
+    enter(c, esp, 0x77C2A0u, 0x64E559u);  // Session_RouteMessage
+    memory<u32>(esp + 0xEC) = ebx;
+    goto at64E5C9;
+at64E562:
+    fpu.push(memory<float>(esp + 0x18));
+    fpu[0] = fpu.add(fpu[0], memory<float>(esp + 0xF4));
+    memory<float>(esp + 0x18) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x18));
+    memory<float>(esi + 0x160) = float(fpu[0]);
+    fpu.push(1.0);
+    std::swap(fpu[0], fpu[1]);
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at64E5C9;
+    ecx = edi;
+    enter(c, esp, 0x9539E0u, 0x64E58Cu);  // ship_spectate_last_catapulted_009539e0
+    if (u8(eax) == 0) goto at64E5C9;
+    { const u32 bits = memory<u32>(0xD7A260u); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esi + 0x160) = x0.u[0];
+    goto at64E5C9;
+at64E5A2:
+    { const u32 bits = memory<u32>(esi + 0x160); x0 = {}; x0.u[0] = bits; }
+    if (!(x0.f[0] >= memory<float>(0xD7A218u))) goto at64E5C9;
+    { const u32 bits = memory<u32>(0xD7A260u); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esi + 0x160) = x0.u[0];
+    memory<u32>(edi + 0x630) = ebx;
+at64E5C9:
+    ecx = memory<u32>(0xE188D8u);
+    if (ecx == ebp) goto at64F496;
+    eax = memory<u32>(ecx);
+    edx = memory<u32>(eax + 0x5C);
+    push(c, 6);
+    enter(c, esp, edx, 0x64E5E0u);
+    if (u8(eax) == 0) goto at64F490;
+    ecx = memory<u32>(0xE188D8u);
+    eax = memory<u32>(ecx + 0x538);
+    if (memory<u8>(eax + 0xD0) == 0) goto at64F496;
+    if (memory<u8>(esi + 0x157) != 0) goto at64F4A3;
+    ebp = ecx;
+    ecx = memory<u32>(0xE188A8u);
+    push(c, 0xEFu);
+    memory<u32>(esp + 0x18) = ebp;
+    enter(c, esp, 0x4C5090u, 0x64E624u);  // InputManager_IsActionHeld
+    if (u8(eax) == 0) goto at64F311;
+    edi = memory<u32>(0xE198C4u);
+    ecx = memory<u32>(edi + 0x64);
+    enter(c, esp, 0x5FC620u, 0x64E63Au);  // HudOrderMenu_IsOpen
+    if (u8(eax) != 0) goto at64F311;
+    eax = memory<u32>(edi + 0x5C);
+    if (memory<u8>(eax + 5) != 0) goto at64F311;
+    if (s32(memory<u32>(0xF8898Cu)) <= 1) goto at64E713;
+    push(c, 0xCF61C4u);  // "REPAIR1STUSE"
+    ecx = esp + 0x28;
+    enter(c, esp, 0x41E870u, 0x64E66Au);  // NativeString_Assign
+    memory<u32>(esp + 0xEC) = 1;
+    enter(c, esp, 0x4E1CA0u, 0x64E67Au);  // AwardTracker_GetSingleton
+    ecx = esp + 0x24;
+    push(c, ecx);
+    ecx = eax;
+    enter(c, esp, 0x68E600u, 0x64E686u);  // AwardTracker_HasHintBeenShown
+    setLow(ebx, (u8(eax) == 0) ? 1 : 0);
+    edi |= 0xFFFFFFFFu;
+    ecx = esp + 0x24;
+    memory<u32>(esp + 0xEC) = edi;
+    enter(c, esp, 0x41DD20u, 0x64E69Eu);  // NativeString_DestroyStorage
+    if (u8(ebx) == 0) goto at64E6E3;
+    push(c, 0xCF61C4u);  // "REPAIR1STUSE"
+    ecx = esp + 0x28;
+    enter(c, esp, 0x41E870u, 0x64E6B0u);  // NativeString_Assign
+    push(c, 1);
+    edx = esp + 0x28;
+    push(c, edx);
+    memory<u32>(esp + 0xF4) = 2;
+    enter(c, esp, 0x4E1CA0u, 0x64E6C7u);  // AwardTracker_GetSingleton
+    ecx = eax;
+    enter(c, esp, 0x690FD0u, 0x64E6CEu);  // AwardTracker_TriggerHint
+    ecx = esp + 0x24;
+    memory<u32>(esp + 0xEC) = edi;
+    enter(c, esp, 0x41DD20u, 0x64E6DEu);  // NativeString_DestroyStorage
+    goto at6500C8;
+at64E6E3:
+    enter(c, esp, 0x4E1CA0u, 0x64E6E8u);  // AwardTracker_GetSingleton
+    ecx = esp + 0x24;
+    push(c, ecx);
+    ecx = eax;
+    enter(c, esp, 0x68E5B0u, 0x64E6F4u);  // AwardTracker_CopyActiveHintName
+    push(c, 0xCF61C4u);  // "REPAIR1STUSE"
+    ecx = eax;
+    enter(c, esp, 0x425850u, 0x64E700u);  // NativeString_EqualsCStringInsensitive
+    ecx = esp + 0x24;
+    setLow(ebx, u8(eax));
+    enter(c, esp, 0x41DD20u, 0x64E70Bu);  // NativeString_DestroyStorage
+    if (u8(ebx) != 0) goto at6500C8;
+at64E713:
+    if (memory<u8>(esi + 0x156) != 0) goto at64EAD4;
+    ecx = memory<u32>(0xE188A8u);
+    edx = esp + 0x54;
+    ecx += 0x1A0Cu;
+    push(c, edx);
+    enter(c, esp, 0xB67980u, 0x64E736u);  // LuaStateOwner_GetGlobals
+    push(c, 0xCE5880u);  // "VehicleClass"
+    ecx = esp + 0xD4;
+    push(c, ecx);
+    ecx = eax;
+    memory<u32>(esp + 0xF4) = 3;
+    enter(c, esp, 0xB67800u, 0x64E755u);  // LuaObject_GetByName
+    ecx = esp + 0x54;
+    memory<u8>(esp + 0xEC) = u8(5);
+    enter(c, esp, 0xB67700u, 0x64E766u);  // LuaObject_Destruct
+    ecx = esp + 0xBC;
+    enter(c, esp, 0xB65F50u, 0x64E772u);  // LuaObject_Construct
+    eax = memory<u32>(ebp + 0x538);
+    edx = memory<u32>(eax + 0x70);
+    push(c, edx);
+    eax = esp + 0x98;
+    push(c, eax);
+    ecx = esp + 0xD8;
+    memory<u8>(esp + 0xF4) = u8(6);
+    enter(c, esp, 0xB67720u, 0x64E798u);  // LuaObject_GetByIndex
+    push(c, eax);
+    ecx = esp + 0xC0;
+    memory<u8>(esp + 0xF0) = u8(7);
+    enter(c, esp, 0xB67690u, 0x64E7ADu);  // LuaObject_Assign
+    ecx = esp + 0x94;
+    memory<u8>(esp + 0xEC) = u8(6);
+    enter(c, esp, 0xB67700u, 0x64E7C1u);  // LuaObject_Destruct
+    push(c, 0xCF5C88u);  // "NoRepairGUI"
+    ecx = esp + 0xAC;
+    push(c, ecx);
+    ecx = esp + 0xC4;
+    enter(c, esp, 0xB67800u, 0x64E7DAu);  // LuaObject_GetByName
+    ecx = esp + 0xA8;
+    memory<u8>(esp + 0xEC) = u8(8);
+    enter(c, esp, 0xB66000u, 0x64E7EEu);  // LuaObject_IsBoolean
+    if (u8(eax) == 0) goto at64E806;
+    ecx = esp + 0xA8;
+    enter(c, esp, 0xB66250u, 0x64E7FEu);  // LuaObject_GetBoolean
+    if (u8(eax) == 1) goto at64EA95;
+at64E806:
+    push(c, 0xCF61B4u);  // "REPPERMANENT"
+    ecx = esp + 0x1C;
+    enter(c, esp, 0x41E870u, 0x64E814u);  // NativeString_Assign
+    memory<u8>(esp + 0xEC) = u8(9);
+    memory<u32>(esp + 0x10) = 1;
+    enter(c, esp, 0x4E1CA0u, 0x64E829u);  // AwardTracker_GetSingleton
+    edx = esp + 0x3C;
+    push(c, edx);
+    ecx = eax;
+    enter(c, esp, 0x68E5B0u, 0x64E835u);  // AwardTracker_CopyActiveHintName
+    ecx = esp + 0x18;
+    push(c, ecx);
+    ebp = 0xAu;
+    ebx = 3;
+    ecx = eax;
+    memory<u32>(esp + 0xF0) = ebp;
+    memory<u32>(esp + 0x14) = ebx;
+    enter(c, esp, 0x449AF0u, 0x64E856u);  // NativeString_NotEqualCaseInsensitive
+    { const u8 result = u8(u8(eax)); zero = result == 0; }
+    edi = ebp + 1;
+    if (zero) goto at64E8AF;
+    push(c, 0xCF61C4u);  // "REPAIR1STUSE"
+    ecx = esp + 0x28;
+    enter(c, esp, 0x41E870u, 0x64E86Bu);  // NativeString_Assign
+    memory<u32>(esp + 0xEC) = edi;
+    memory<u32>(esp + 0x10) = 7;
+    enter(c, esp, 0x4E1CA0u, 0x64E87Fu);  // AwardTracker_GetSingleton
+    edx = esp + 0x34;
+    push(c, edx);
+    ecx = eax;
+    enter(c, esp, 0x68E5B0u, 0x64E88Bu);  // AwardTracker_CopyActiveHintName
+    ecx = esp + 0x24;
+    push(c, ecx);
+    ebx = 0xFu;
+    ecx = eax;
+    memory<u32>(esp + 0xF0) = 0xCu;
+    memory<u32>(esp + 0x14) = ebx;
+    enter(c, esp, 0x449AF0u, 0x64E8ABu);  // NativeString_NotEqualCaseInsensitive
+    if (u8(eax) != 0) goto at64E8CD;
+at64E8AF:
+    enter(c, esp, 0x4E1CA0u, 0x64E8B4u);  // AwardTracker_GetSingleton
+    edx = esp + 0x4C;
+    push(c, edx);
+    ecx = eax;
+    enter(c, esp, 0x68E5B0u, 0x64E8C0u);  // AwardTracker_CopyActiveHintName
+    ebx |= 0x10u;
+    { const u32 left = memory<u32>(eax), right = 0, result = u32(left - right); zero = result == 0; }
+    memory<u8>(esp + 0x20) = u8(0);
+    if (!zero) goto at64E8D2;
+at64E8CD:
+    memory<u8>(esp + 0x20) = u8(1);
+at64E8D2:
+    if ((u8(ebx) & 0x10u) == 0) goto at64E8E7;
+    ebx &= 0xFFFFFFEFu;
+    ecx = esp + 0x4C;
+    memory<u32>(esp + 0x10) = ebx;
+    enter(c, esp, 0x41DD20u, 0x64E8E7u);  // NativeString_DestroyStorage
+at64E8E7:
+    { const u8 result = u8(u8(ebx) & 8); zero = result == 0; }
+    memory<u32>(esp + 0xEC) = edi;
+    if (zero) goto at64E903;
+    ebx &= 0xFFFFFFF7u;
+    ecx = esp + 0x34;
+    memory<u32>(esp + 0x10) = ebx;
+    enter(c, esp, 0x41DD20u, 0x64E903u);  // NativeString_DestroyStorage
+at64E903:
+    { const u8 result = u8(u8(ebx) & 4); zero = result == 0; }
+    memory<u32>(esp + 0xEC) = ebp;
+    if (zero) goto at64E91F;
+    ebx &= 0xFFFFFFFBu;
+    ecx = esp + 0x24;
+    memory<u32>(esp + 0x10) = ebx;
+    enter(c, esp, 0x41DD20u, 0x64E91Fu);  // NativeString_DestroyStorage
+at64E91F:
+    { const u8 result = u8(u8(ebx) & 2); zero = result == 0; }
+    memory<u32>(esp + 0xEC) = 9;
+    if (zero) goto at64E93F;
+    ebx &= 0xFFFFFFFDu;
+    ecx = esp + 0x3C;
+    memory<u32>(esp + 0x10) = ebx;
+    enter(c, esp, 0x41DD20u, 0x64E93Fu);  // NativeString_DestroyStorage
+at64E93F:
+    { const u8 result = u8(u8(ebx) & 1); zero = result == 0; }
+    memory<u32>(esp + 0xEC) = 8;
+    if (zero) goto at64E958;
+    ecx = esp + 0x18;
+    enter(c, esp, 0x41DD20u, 0x64E958u);  // NativeString_DestroyStorage
+at64E958:
+    if (memory<u8>(esp + 0x20) == 0) goto at64E999;
+    push(c, 0xCF61B4u);  // "REPPERMANENT"
+    ecx = esp + 0x28;
+    enter(c, esp, 0x41E870u, 0x64E96Du);  // NativeString_Assign
+    push(c, 0);
+    eax = esp + 0x28;
+    push(c, eax);
+    memory<u8>(esp + 0xF4) = u8(0xDu);
+    enter(c, esp, 0x4E1CA0u, 0x64E981u);  // AwardTracker_GetSingleton
+    ecx = eax;
+    enter(c, esp, 0x690FD0u, 0x64E988u);  // AwardTracker_TriggerHint
+    ecx = esp + 0x24;
+    memory<u8>(esp + 0xEC) = u8(8);
+    enter(c, esp, 0x41DD20u, 0x64E999u);  // NativeString_DestroyStorage
+at64E999:
+    ecx = memory<u32>(0xE198C4u);
+    ecx = memory<u32>(ecx + 0x64);
+    enter(c, esp, 0x4B6E50u, 0x64E9A7u);  // FrontEndScreen_Close
+    ecx = memory<u32>(esi + 0x38);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x34);
+    push(c, 1);
+    enter(c, esp, eax, 0x64E9B3u);
+    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    ecx = esp + 0x94;
+    push(c, ecx);
+    ecx = memory<u32>(esi + 0x38);
+    memory<u32>(esp + 0x98) = x0.u[0];
+    memory<u32>(esp + 0x9C) = x0.u[0];
+    memory<u32>(esp + 0xA0) = x0.u[0];
+    memory<u32>(esp + 0xA4) = x0.u[0];
+    enter(c, esp, 0xAA85B0u, 0x64E9EFu);
+    x0 = {};
+    ecx = memory<u32>(esp + 0x14);
+    memory<u32>(esi + 0x110) = x0.u[0];
+    memory<u32>(esi + 0x114) = x0.u[0];
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x5C);
+    push(c, 8);
+    enter(c, esp, eax, 0x64EA0Fu);
+    ecx = memory<u32>(esi + 0xA4);
+    edx = memory<u32>(ecx);
+    { const u8 result = u8(u8(eax)); zero = result == 0; }
+    eax = memory<u32>(edx + 0x34);
+    if (zero) goto at64EA26;
+    push(c, 1);
+    enter(c, esp, eax, 0x64EA22u);
+    push(c, 0);
+    goto at64EA2C;
+at64EA26:
+    push(c, 0);
+    enter(c, esp, eax, 0x64EA2Au);
+    push(c, 1);
+at64EA2C:
+    ecx = memory<u32>(esi + 0xA8);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x34);
+    enter(c, esp, eax, 0x64EA39u);
+    x0 = {};
+    push(c, 0);
+    push(c, 0x45u);
+    memory<u32>(esi + 0x14C) = 0;
+    memory<u8>(esi + 0x156) = u8(1);
+    memory<u8>(esi + 0x157) = u8(0);
+    memory<u32>(esi + 0x130) = x0.u[0];
+    memory<u32>(esi + 0x134) = x0.u[0];
+    enter(c, esp, 0x4F8670u, 0x64EA6Du);  // FrontEndScreens_SetLevel3Set
+    ecx = memory<u32>(0xE188A8u);
+    push(c, 0);
+    push(c, 0x19u);
+    push(c, 0x18u);
+    push(c, ecx);
+    enter(c, esp, 0x4D8B70u, 0x64EA7Fu);  // GameInputContexts_PushLevel_004d8b70
+    ecx = memory<u32>(esi + 0xA0);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x34);
+    esp += 0x18u;
+    push(c, 1);
+    enter(c, esp, eax, 0x64EA91u);
+    ebp = memory<u32>(esp + 0x14);
+at64EA95:
+    ecx = esp + 0xA8;
+    memory<u8>(esp + 0xEC) = u8(6);
+    enter(c, esp, 0xB67700u, 0x64EAA9u);  // LuaObject_Destruct
+    ecx = esp + 0xBC;
+    memory<u8>(esp + 0xEC) = u8(5);
+    enter(c, esp, 0xB67700u, 0x64EABDu);  // LuaObject_Destruct
+    ecx = esp + 0xD0;
+    memory<u32>(esp + 0xEC) = 0xFFFFFFFFu;
+    enter(c, esp, 0xB67700u, 0x64EAD4u);  // LuaObject_Destruct
+at64EAD4:
+    ecx = memory<u32>(ebp + 0x538);
+    setLow(eax, memory<u8>(ecx + 0xD0));
+    { const u8 result = u8(u8(eax)); zero = result == 0; }
+    memory<u8>(esi + 0xBC) = u8(0);
+    memory<u8>(esi + 0xBD) = u8(0);
+    memory<u8>(esi + 0xBF) = u8(0);
+    memory<u8>(esi + 0xBE) = u8(0);
+    if (zero) goto at64EBA3;
+    edx = memory<u32>(ebp);
+    eax = memory<u32>(edx + 0x5C);
+    push(c, 8);
+    ecx = ebp;
+    enter(c, esp, eax, 0x64EB10u);
+    if (u8(eax) == 0) goto at64EB26;
+    setLow(ecx, (memory<u32>(ebp + 0x122C) == 2) ? 1 : 0);
+    memory<u8>(esi + 0xBE) = u8(u8(ecx));
+    goto at64EB32;
+at64EB26:
+    setLow(edx, memory<u8>(ebp + 0x9E5));
+    memory<u8>(esi + 0xBE) = u8(u8(edx));
+at64EB32:
+    edi = memory<u32>(ebp + 0x48);
+    if (edi == 0) goto at64EB65;
+    esp = esp;
+at64EB40:
+    eax = memory<u32>(edi);
+    edx = memory<u32>(eax + 0x5C);
+    push(c, 0x20u);
+    ecx = edi;
+    enter(c, esp, edx, 0x64EB4Bu);
+    if (u8(eax) == 0) goto at64EB55;
+    if (memory<u8>(edi + 0x5D) != 0) goto at64EB5E;
+at64EB55:
+    edi = memory<u32>(edi + 0x44);
+    if (edi != 0) goto at64EB40;
+    goto at64EB65;
+at64EB5E:
+    memory<u8>(esi + 0xBF) = u8(1);
+at64EB65:
+    edi = ebp + 0xA20;
+    ecx = edi;
+    enter(c, esp, 0x939F80u, 0x64EB72u);
+    fpu.push(memory<double>(0xD7A390u));
+    std::swap(fpu[0], fpu[1]);
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at64EB87;
+    memory<u8>(esi + 0xBC) = u8(1);
+at64EB87:
+    ecx = edi;
+    enter(c, esp, 0x939F70u, 0x64EB8Eu);
+    fpu.push(memory<double>(0xD7A390u));
+    std::swap(fpu[0], fpu[1]);
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at64EBA3;
+    memory<u8>(esi + 0xBD) = u8(1);
+at64EBA3:
+    eax = memory<u32>(0xE198C4u);
+    ecx = memory<u32>(eax + 0x50);
+    enter(c, esp, 0x545AC0u, 0x64EBB0u);  // HudWeaponGroupScreen_Resume
+    ecx = memory<u32>(0xE198C4u);
+    ecx = memory<u32>(ecx + 0x40);
+    enter(c, esp, 0x644240u, 0x64EBBEu);  // HudShipScreen45_ClearTimedEntry
+    { const u8 left = memory<u8>(esi + 0xBD), right = 0, result = u8(left - right); zero = result == 0; }
+    ecx = memory<u32>(esi + 0xB0);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x34);
+    if (zero) goto at64EBD6;
+    push(c, 1);
+    goto at64EBD8;
+at64EBD6:
+    push(c, 0);
+at64EBD8:
+    enter(c, esp, eax, 0x64EBDAu);
+    { const u8 left = memory<u8>(esi + 0xBE), right = 0, result = u8(left - right); zero = result == 0; }
+    ecx = memory<u32>(esi + 0xB8);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x34);
+    if (zero) goto at64EBF2;
+    push(c, 1);
+    goto at64EBF4;
+at64EBF2:
+    push(c, 0);
+at64EBF4:
+    enter(c, esp, eax, 0x64EBF6u);
+    { const u8 left = memory<u8>(esi + 0xBC), right = 0, result = u8(left - right); zero = result == 0; }
+    ecx = memory<u32>(esi + 0xB4);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x34);
+    if (zero) goto at64EC0E;
+    push(c, 1);
+    goto at64EC10;
+at64EC0E:
+    push(c, 0);
+at64EC10:
+    enter(c, esp, eax, 0x64EC12u);
+    { const u8 left = memory<u8>(esi + 0xBF), right = 0, result = u8(left - right); zero = result == 0; }
+    ecx = memory<u32>(esi + 0xAC);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x34);
+    if (zero) goto at64EC2A;
+    push(c, 1);
+    goto at64EC2C;
+at64EC2A:
+    push(c, 0);
+at64EC2C:
+    enter(c, esp, eax, 0x64EC2Eu);
+    ecx = memory<u32>(0xE188A8u);
+    push(c, 0x104u);
+    enter(c, esp, 0x4C5070u, 0x64EC3Eu);  // InputManager_GetActionHoldTime
+    memory<float>(esp + 0x4C) = float(fpu.pop());
+    ecx = memory<u32>(0xE188A8u);
+    push(c, 0x105u);
+    enter(c, esp, 0x4C5070u, 0x64EC52u);  // InputManager_GetActionHoldTime
+    memory<float>(esp + 0x18) = float(fpu.pop());
+    ecx = memory<u32>(0xE188A8u);
+    push(c, 0x11Cu);
+    enter(c, esp, 0x4C5070u, 0x64EC66u);  // InputManager_GetActionHoldTime
+    memory<float>(esp + 0x10) = float(fpu.pop());
+    ecx = memory<u32>(0xE188A8u);
+    push(c, 0x11Du);
+    enter(c, esp, 0x4C5070u, 0x64EC7Au);  // InputManager_GetActionHoldTime
+    memory<float>(esp + 0x20) = float(fpu.pop());
+    ecx = memory<u32>(0xE188A8u);
+    push(c, 0x126u);
+    enter(c, esp, 0x4C5070u, 0x64EC8Eu);  // InputManager_GetActionHoldTime
+    memory<float>(esp + 0x34) = float(fpu.pop());
+    ecx = memory<u32>(0xE188A8u);
+    push(c, 0x127u);
+    enter(c, esp, 0x4C5070u, 0x64ECA2u);  // InputManager_GetActionHoldTime
+    memory<float>(esp + 0x14) = float(fpu.pop());
+    ecx = esp + 0x14;
+    enter(c, esp, 0x42BE90u, 0x64ECAFu);  // Math_AbsFloatByRef_Provisional
+    memory<float>(esp + 0x24) = float(fpu.pop());
+    ecx = esp + 0x34;
+    enter(c, esp, 0x42BE90u, 0x64ECBCu);  // Math_AbsFloatByRef_Provisional
+    fpu[0] = fpu.add(fpu[0], memory<float>(esp + 0x24));
+    fpu.push(memory<double>(0xCE3D40u));
+    std::swap(fpu[0], fpu[1]);
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at64EED8;
+    { const u32 bits = memory<u32>(esp + 0x14); x1 = {}; x1.u[0] = bits; }
+    x0 = {};
+    if (!(x0.f[0] > x1.f[0])) goto at64ED4E;
+    fpu.push(memory<float>(esi + 0x114));
+    memory<u8>(esi + 0x108) = u8(0);
+    memory<float>(esp + 0x10) = float(fpu.pop());
+    memory<u8>(esi + 0x109) = u8(1);
+    fpu.push(memory<float>(esp + 0x10));
+    memory<u8>(esi + 0x10A) = u8(0);
+    fpu.push(memory<double>(0xD7A3A0u));
+    memory<u32>(esi + 0x130) = x0.u[0];
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+    if (carry || zero) goto at64ED3C;
+    { const u32 bits = memory<u32>(0xCE69D0u); x1 = {}; x1.u[0] = bits; }
+     fpu.drop();
+    memory<u32>(esi + 0x110) = x0.u[0];
+    { const u32 bits = memory<u32>(0xCED6C8u); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esi + 0x114) = x1.u[0];
+    goto at64F0EA;
+at64ED3C:
+    fpu[0] = fpu.sub(fpu[0], memory<float>(esp + 0xF4));
+    memory<float>(esi + 0x114) = float(fpu.pop());
+    goto at64F0EA;
+at64ED4E:
+    if (!(x1.f[0] > x0.f[0])) goto at64EDC2;
+    { const u32 bits = memory<u32>(esi + 0x114); x1 = {}; x1.u[0] = bits; }
+    { const double left = x1.f[0], right = memory<float>(0xD7A300u); carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    memory<u8>(esi + 0x108) = u8(0);
+    memory<u8>(esi + 0x109) = u8(1);
+    memory<u8>(esi + 0x10A) = u8(0);
+    memory<u32>(esp + 0x10) = x1.u[0];
+    memory<u32>(esi + 0x130) = x0.u[0];
+    if (carry || zero) goto at64EDAC;
+    { const u32 bits = memory<u32>(0xCE3800u); x1 = {}; x1.u[0] = bits; }
+    memory<u32>(esi + 0x110) = x0.u[0];
+    { const u32 bits = memory<u32>(0xCE3860u); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esi + 0x114) = x1.u[0];
+    goto at64F0EA;
+at64EDAC:
+    fpu.push(memory<float>(esp + 0x10));
+    fpu[0] = fpu.add(fpu[0], memory<float>(esp + 0xF4));
+    memory<float>(esi + 0x114) = float(fpu.pop());
+    goto at64F0EA;
+at64EDC2:
+    { const u32 bits = memory<u32>(esp + 0x34); x1 = {}; x1.u[0] = bits; }
+    if (!(x0.f[0] > x1.f[0])) goto at64EE4C;
+    { const u32 bits = memory<u32>(esi + 0x110); x1 = {}; x1.u[0] = bits; }
+    { const double left = x1.f[0], right = memory<float>(0xD7A300u); carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    memory<u8>(esi + 0x108) = u8(0);
+    memory<u8>(esi + 0x109) = u8(1);
+    memory<u8>(esi + 0x10A) = u8(0);
+    memory<u32>(esp + 0x10) = x1.u[0];
+    memory<u32>(esi + 0x134) = x0.u[0];
+    if (carry || zero) goto at64EE2E;
+    { const u32 bits = memory<u32>(0xCE3800u); x1 = {}; x1.u[0] = bits; }
+    memory<u32>(esi + 0x110) = x1.u[0];
+    { const u32 bits = memory<u32>(0xCED6C8u); x1 = {}; x1.u[0] = bits; }
+    memory<u32>(esi + 0x114) = x0.u[0];
+    memory<u32>(esi + 0x130) = x1.u[0];
+    goto at64F0F2;
+at64EE2E:
+    fpu.push(memory<float>(esp + 0x10));
+    memory<u32>(esi + 0x130) = x0.u[0];
+    fpu[0] = fpu.add(fpu[0], memory<float>(esp + 0xF4));
+    memory<float>(esi + 0x110) = float(fpu.pop());
+    goto at64F0F2;
+at64EE4C:
+    if (!(x1.f[0] > x0.f[0])) goto at64F0F2;
+    { const u32 bits = memory<u32>(esi + 0x110); x1 = {}; x1.u[0] = bits; }
+    { const u32 bits = memory<u32>(0xD7A238u); x2 = {}; x2.u[0] = bits; }
+    { const double left = x2.f[0], right = x1.f[0]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    memory<u8>(esi + 0x108) = u8(0);
+    memory<u8>(esi + 0x109) = u8(1);
+    memory<u8>(esi + 0x10A) = u8(0);
+    memory<u32>(esp + 0x10) = x1.u[0];
+    memory<u32>(esi + 0x134) = x0.u[0];
+    if (carry || zero) goto at64EEBA;
+    { const u32 bits = memory<u32>(0xCE69D0u); x1 = {}; x1.u[0] = bits; }
+    memory<u32>(esi + 0x110) = x1.u[0];
+    { const u32 bits = memory<u32>(0xCE3860u); x1 = {}; x1.u[0] = bits; }
+    memory<u32>(esi + 0x114) = x0.u[0];
+    memory<u32>(esi + 0x130) = x1.u[0];
+    goto at64F0F2;
+at64EEBA:
+    fpu.push(memory<float>(esp + 0x10));
+    memory<u32>(esi + 0x130) = x0.u[0];
+    fpu[0] = fpu.sub(fpu[0], memory<float>(esp + 0xF4));
+    memory<float>(esi + 0x110) = float(fpu.pop());
+    goto at64F0F2;
+at64EED8:
+    ecx = esp + 0x20;
+    enter(c, esp, 0x42BE90u, 0x64EEE1u);  // Math_AbsFloatByRef_Provisional
+    memory<float>(esp + 0x34) = float(fpu.pop());
+    ecx = esp + 0x10;
+    enter(c, esp, 0x42BE90u, 0x64EEEEu);  // Math_AbsFloatByRef_Provisional
+    memory<float>(esp + 0x14) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x14));
+    ecx = esp + 0x18;
+    fpu[0] = fpu.add(fpu[0], memory<float>(esp + 0x34));
+    memory<double>(esp + 0x3C) = fpu.pop();
+    enter(c, esp, 0x42BE90u, 0x64EF07u);  // Math_AbsFloatByRef_Provisional
+    ecx = esp + 0x4C;
+    memory<float>(esp + 0x24) = float(fpu.pop());
+    enter(c, esp, 0x42BE90u, 0x64EF14u);  // Math_AbsFloatByRef_Provisional
+    fpu[0] = fpu.add(fpu[0], memory<float>(esp + 0x24));
+    fpu.push(memory<double>(esp + 0x3C));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    if (carry || zero) goto at64F03D;
+    fpu[1] = fpu[0]; fpu.drop();
+    memory<u8>(esi + 0x108) = u8(1);
+     fpu.drop();
+    memory<u8>(esi + 0x109) = u8(0);
+    fpu.push(memory<float>(esp + 0x10));
+    memory<u8>(esi + 0x10A) = u8(0);
+    fpu.push(memory<double>(0xD7A2B0u));
+    fpu[1] = fpu.div(fpu[1], fpu[0]);
+    fpu.push(memory<float>(esi + 0x130));
+    fpu[2] = fpu.add(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    memory<float>(esp + 0x10) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x10));
+    memory<float>(esi + 0x130) = float(fpu.pop());
+    fpu[0] = fpu.div(memory<float>(esp + 0x20), fpu[0]);
+    fpu[0] = fpu.add(fpu[0], memory<float>(esi + 0x134));
+    memory<float>(esp + 0x20) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x20));
+    memory<float>(esi + 0x134) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x34));
+    fpu.push(memory<float>(esp + 0x14));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at64EFDE;
+    { const u32 bits = memory<u32>(esp + 0x10); x0 = {}; x0.u[0] = bits; }
+    if (!(x0.f[0] > memory<float>(0xCED6C4u))) goto at64EFB1;
+    { const u32 bits = memory<u32>(0xCE3D30u); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esi + 0x130) = x0.u[0];
+    x0 = {};
+    memory<u32>(esi + 0x134) = x0.u[0];
+at64EFB1:
+    { const u32 bits = memory<u32>(0xCED6C0u); x0 = {}; x0.u[0] = bits; }
+    if (!(x0.f[0] > memory<float>(esi + 0x130))) goto at64F0F2;
+    { const u32 bits = memory<u32>(0xCED6BCu); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esi + 0x130) = x0.u[0];
+    x0 = {};
+    goto at64F0EA;
+at64EFDE:
+    { const u32 bits = memory<u32>(esp + 0x20); x0 = {}; x0.u[0] = bits; }
+    if (!(x0.f[0] > memory<float>(0xCED6C4u))) goto at64F008;
+    { const u32 bits = memory<u32>(0xCE3D30u); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esi + 0x134) = x0.u[0];
+    x0 = {};
+    memory<u32>(esi + 0x130) = x0.u[0];
+at64F008:
+    { const u32 bits = memory<u32>(0xCED6C0u); x0 = {}; x0.u[0] = bits; }
+    if (!(x0.f[0] > memory<float>(esi + 0x134))) goto at64F0F2;
+    { const u32 bits = memory<u32>(0xCED6BCu); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esi + 0x134) = x0.u[0];
+    x0 = {};
+    memory<u32>(esi + 0x130) = x0.u[0];
+    goto at64F0F2;
+at64F03D:
+    std::swap(fpu[0], fpu[1]);
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    if (carry || zero) goto at64F072;
+    { const u32 bits = memory<u32>(esp + 0x4C); x0 = {}; x0.u[0] = bits; }
+     fpu.drop();
+    memory<u32>(esi + 0x130) = x0.u[0];
+     fpu.drop();
+    { const u32 bits = memory<u32>(esp + 0x18); x0 = {}; x0.u[0] = bits; }
+    memory<u8>(esi + 0x108) = u8(0);
+    memory<u8>(esi + 0x109) = u8(0);
+    memory<u8>(esi + 0x10A) = u8(1);
+    goto at64F0EA;
+at64F072:
+    std::swap(fpu[0], fpu[1]);
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); negative = false; parity = left != left || right != right; } fpu.drop();
+     fpu.drop();
+    setHigh(eax, 2u | u32(carry) | u32(parity) << 2 | u32(zero) << 6 | u32(negative) << 7);
+    if (even((high(eax) & 0x44u))) goto at64F0F2;
+    if (memory<u8>(esi + 0x109) == 0) goto at64F0D6;
+    ebx = esi + 0x134;
+    ecx = ebx;
+    enter(c, esp, 0x42BE90u, 0x64F094u);  // Math_AbsFloatByRef_Provisional
+    fpu.push(memory<float>(0xCED6B8u));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at64F0D6;
+    edi = esi + 0x130;
+    ecx = edi;
+    enter(c, esp, 0x42BE90u, 0x64F0ADu);  // Math_AbsFloatByRef_Provisional
+    fpu.push(memory<float>(0xCED6B8u));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at64F0D6;
+    x0 = {};
+    memory<u32>(ebx) = x0.u[0];
+    memory<u32>(edi) = x0.u[0];
+    memory<u32>(esi + 0x110) = x0.u[0];
+    memory<u32>(esi + 0x114) = x0.u[0];
+    goto at64F0D9;
+at64F0D6:
+    x0 = {};
+at64F0D9:
+    if (memory<u8>(esi + 0x10A) == 0) goto at64F0F2;
+    memory<u32>(esi + 0x130) = x0.u[0];
+at64F0EA:
+    memory<u32>(esi + 0x134) = x0.u[0];
+at64F0F2:
+    ebx = esi + 0x134;
+    ecx = ebx;
+    enter(c, esp, 0x42BE90u, 0x64F0FFu);  // Math_AbsFloatByRef_Provisional
+    memory<float>(esp + 0x18) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x18));
+    fpu.push(memory<double>(0xCE65D0u));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at64F139;
+    ecx = esi + 0x130;
+    enter(c, esp, 0x42BE90u, 0x64F11Eu);  // Math_AbsFloatByRef_Provisional
+    fpu.push(memory<double>(0xCE65D0u));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at64F139;
+    memory<u32>(esi + 0x14C) = 0;
+    goto at64F1CE;
+at64F139:
+    fpu.push(memory<float>(esp + 0x18));
+    edi = esi + 0x130;
+    ecx = edi;
+    memory<double>(esp + 0x3C) = fpu.pop();
+    enter(c, esp, 0x42BE90u, 0x64F14Eu);  // Math_AbsFloatByRef_Provisional
+    fpu.push(memory<double>(esp + 0x3C));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at64F194;
+    fpu.push(memory<float>(ebx));
+    memory<float>(esp + 0x24) = float(fpu.pop());
+    fpu.push(memory<double>(0xCE65D0u));
+    fpu.push(memory<float>(esp + 0x24));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    fpu[1] = fpu[0]; fpu.drop();
+    if (carry || zero) goto at64F17C;
+     fpu.drop();
+    memory<u32>(esi + 0x14C) = 1;
+    goto at64F1CE;
+at64F17C:
+    fpu.push(memory<double>(0xCED6B0u));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at64F1CE;
+    memory<u32>(esi + 0x14C) = 4;
+    goto at64F1CE;
+at64F194:
+    fpu.push(memory<float>(edi));
+    memory<float>(esp + 0x24) = float(fpu.pop());
+    fpu.push(memory<double>(0xCE65D0u));
+    fpu.push(memory<float>(esp + 0x24));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    fpu[1] = fpu[0]; fpu.drop();
+    if (carry || zero) goto at64F1B8;
+     fpu.drop();
+    memory<u32>(esi + 0x14C) = 3;
+    goto at64F1CE;
+at64F1B8:
+    fpu.push(memory<double>(0xCED6B0u));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at64F1CE;
+    memory<u32>(esi + 0x14C) = 2;
+at64F1CE:
+    ecx = memory<u32>(esi + 0x90);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x34);
+    push(c, 0);
+    enter(c, esp, eax, 0x64F1DDu);
+    ecx = memory<u32>(esi + 0x94);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x34);
+    push(c, 0);
+    enter(c, esp, eax, 0x64F1ECu);
+    ecx = memory<u32>(esi + 0x98);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x34);
+    push(c, 0);
+    enter(c, esp, eax, 0x64F1FBu);
+    ecx = memory<u32>(esi + 0x9C);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x34);
+    push(c, 0);
+    enter(c, esp, eax, 0x64F20Au);
+    ecx = memory<u32>(esi + 0xA0);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x34);
+    push(c, 0);
+    enter(c, esp, eax, 0x64F219u);
+    eax = memory<u32>(esi + 0x14C);
+    { const u32 left = eax, right = 2, result = u32(left - right); zero = result == 0; }
+    push(c, 1);
+    if (!zero) goto at64F24A;
+    ecx = memory<u32>(esi + 0x90);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x34);
+    enter(c, esp, eax, 0x64F233u);
+    ecx = memory<u32>(esi + 0xC0);
+    push(c, 1);
+    push(c, 0xCF619Cu);  // "ingame.repair_armament"
+    enter(c, esp, 0xABBE50u, 0x64F245u);  // GuiText_SetLocalisedCString
+    goto at64F39A;
+at64F24A:
+    if (eax != 4) goto at64F273;
+    ecx = memory<u32>(esi + 0x98);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x34);
+    enter(c, esp, eax, 0x64F25Cu);
+    ecx = memory<u32>(esi + 0xC0);
+    push(c, 1);
+    push(c, 0xCF6188u);  // "ingame.repair_water"
+    enter(c, esp, 0xABBE50u, 0x64F26Eu);  // GuiText_SetLocalisedCString
+    goto at64F39A;
+at64F273:
+    if (eax != 1) goto at64F2C4;
+    ecx = memory<u32>(esi + 0x9C);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x34);
+    enter(c, esp, eax, 0x64F285u);
+    ecx = memory<u32>(0xE188D8u);
+    ecx = memory<u32>(ecx + 0x538);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x18);
+    push(c, 8);
+    enter(c, esp, eax, 0x64F29Au);
+    { const u8 result = u8(u8(eax)); zero = result == 0; }
+    ecx = memory<u32>(esi + 0xC0);
+    push(c, 1);
+    if (zero) goto at64F2B5;
+    push(c, 0xCF6170u);  // "ingame.repair_periscope"
+    enter(c, esp, 0xABBE50u, 0x64F2B0u);  // GuiText_SetLocalisedCString
+    goto at64F39A;
+at64F2B5:
+    push(c, 0xCF6158u);  // "ingame.repair_engine"
+    enter(c, esp, 0xABBE50u, 0x64F2BFu);  // GuiText_SetLocalisedCString
+    goto at64F39A;
+at64F2C4:
+    if (eax != 3) goto at64F2ED;
+    ecx = memory<u32>(esi + 0x94);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x34);
+    enter(c, esp, eax, 0x64F2D6u);
+    ecx = memory<u32>(esi + 0xC0);
+    push(c, 1);
+    push(c, 0xCF6144u);  // "ingame.repair_fire"
+    enter(c, esp, 0xABBE50u, 0x64F2E8u);  // GuiText_SetLocalisedCString
+    goto at64F39A;
+at64F2ED:
+    ecx = memory<u32>(esi + 0xA0);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x34);
+    enter(c, esp, eax, 0x64F2FAu);
+    ecx = memory<u32>(esi + 0xC0);
+    push(c, 1);
+    push(c, 0xCF6130u);  // "ingame.repair_body"
+    enter(c, esp, 0xABBE50u, 0x64F30Cu);  // GuiText_SetLocalisedCString
+    goto at64F39A;
+at64F311:
+    ecx = memory<u32>(0xE188A8u);
+    push(c, 0xEFu);
+    enter(c, esp, 0x535EE0u, 0x64F321u);  // InputAction_WasReleasedThisFrame
+    if (u8(eax) == 0) goto at64F39A;
+    if (memory<u8>(esi + 0x156) == 0) goto at64F39A;
+    ecx = memory<u32>(esi + 0x14C);
+    push(c, ecx);
+    ecx = esp + 0x58;
+    enter(c, esp, 0x64A770u, 0x64F33Eu);  // SessionMessage160_Construct
+    ecx = memory<u32>(0xE188D8u);
+    push(c, 0);
+    push(c, 7);
+    push(c, eax);
+    memory<u32>(esp + 0xF8) = 0xEu;
+    enter(c, esp, 0x77C2A0u, 0x64F359u);  // Session_RouteMessage
+    x0 = {};
+    memory<u8>(esi + 0x156) = u8(0);
+    memory<u8>(esi + 0x157) = u8(1);
+    memory<u32>(esi + 0x158) = x0.u[0];
+    edx = memory<u32>(0xE198C4u);
+    ecx = memory<u32>(edx + 0xA8);
+    memory<u32>(esp + 0xEC) = 0xFFFFFFFFu;
+    enter(c, esp, 0x54E610u, 0x64F38Eu);  // HudHintsScreen_Dismiss
+    enter(c, esp, 0x4E1CA0u, 0x64F393u);  // AwardTracker_GetSingleton
+    ecx = eax;
+    enter(c, esp, 0x68E420u, 0x64F39Au);  // AwardTracker_FinishActiveHint
+at64F39A:
+    if (memory<u8>(esi + 0xBC) != 0) goto at64F3C2;
+    if (memory<u8>(esi + 0xBE) != 0) goto at64F3C2;
+    if (memory<u8>(esi + 0xBD) != 0) goto at64F3C2;
+    if (memory<u8>(esi + 0xBF) == 0) goto at64F490;
+at64F3C2:
+    if (memory<u8>(esi + 0x118) == 0) goto at64F3DC;
+    fpu.push(memory<float>(esp + 0xF4));
+    fpu[0] = fpu.add(fpu[0], fpu[0]);
+    fpu[0] = fpu.add(fpu[0], memory<float>(esi + 0x10C));
+    goto at64F3ED;
+at64F3DC:
+    fpu.push(memory<float>(esi + 0x10C));
+    fpu.push(memory<float>(esp + 0xF4));
+    fpu[0] = fpu.add(fpu[0], fpu[0]);
+    fpu[1] = fpu.sub(fpu[1], fpu[0]); fpu.drop();
+at64F3ED:
+    memory<float>(esi + 0x10C) = float(fpu.pop());
+    { const u32 bits = memory<u32>(esi + 0x10C); x0 = {}; x0.u[0] = bits; }
+    { const double left = x0.f[0], right = memory<float>(0xCE3E18u); carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    memory<u32>(esp + 0x24) = x0.u[0];
+    if (carry || zero) goto at64F411;
+    memory<u8>(esi + 0x118) = u8(0);
+at64F411:
+    fpu.push(memory<float>(esp + 0x24));
+    fpu.push(memory<double>(0xCE3D10u));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at64F428;
+    memory<u8>(esi + 0x118) = u8(1);
+at64F428:
+    ecx = memory<u32>(esi + 0xAC);
+    eax = memory<u32>(ecx);
+    eax = memory<u32>(eax + 0x54);
+    edx = esp + 0x3C;
+    push(c, edx);
+    enter(c, esp, eax, 0x64F43Au);
+    { const u32 bits = memory<u32>(esi + 0x10C); x0 = {}; x0.u[0] = bits; }
+    ecx = memory<u32>(esi + 0xAC);
+    memory<u32>(esp + 0x48) = x0.u[0];
+    edx = memory<u32>(ecx);
+    edx = memory<u32>(edx + 0x50);
+    eax = esp + 0x3C;
+    push(c, eax);
+    enter(c, esp, edx, 0x64F45Au);
+    ecx = memory<u32>(esi + 0xB0);
+    eax = memory<u32>(ecx);
+    eax = memory<u32>(eax + 0x50);
+    edx = esp + 0x3C;
+    push(c, edx);
+    enter(c, esp, eax, 0x64F46Cu);
+    ecx = memory<u32>(esi + 0xB4);
+    edx = memory<u32>(ecx);
+    edx = memory<u32>(edx + 0x50);
+    eax = esp + 0x3C;
+    push(c, eax);
+    enter(c, esp, edx, 0x64F47Eu);
+    ecx = memory<u32>(esi + 0xB8);
+    eax = memory<u32>(ecx);
+    eax = memory<u32>(eax + 0x50);
+    edx = esp + 0x3C;
+    push(c, edx);
+    enter(c, esp, eax, 0x64F490u);
+at64F490:
+    ecx = memory<u32>(0xE188D8u);
+at64F496:
+    if (memory<u8>(esi + 0x157) == 0) goto at64F633;
+at64F4A3:
+    ecx = memory<u32>(esi + 0x38);
+    edx = memory<u32>(ecx);
+    edx = memory<u32>(edx + 0x54);
+    eax = esp + 0x3C;
+    push(c, eax);
+    enter(c, esp, edx, 0x64F4B2u);
+    fpu.push(memory<float>(esi + 0x158));
+    fpu.push(memory<float>(esp + 0xF4));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.add(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    memory<float>(esp + 0x24) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x24));
+    memory<float>(esi + 0x158) = float(fpu[0]);
+    fpu.push(memory<float>(0xCE3800u));
+    std::swap(fpu[0], fpu[1]);
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at64F4F1;
+    fpu.push(memory<float>(esp + 0x48));
+    std::swap(fpu[0], fpu[1]);
+    fpu[0] = fpu.add(fpu[0], fpu[0]);
+    fpu[1] = fpu.sub(fpu[1], fpu[0]); fpu.drop();
+    memory<float>(esp + 0x48) = float(fpu.pop());
+    goto at64F4F3;
+at64F4F1:
+     fpu.drop();
+at64F4F3:
+    x0 = {};
+    if (!(x0.f[0] >= memory<float>(esp + 0x48))) goto at64F512;
+    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    ecx = esi;
+    memory<u32>(esp + 0x48) = x0.u[0];
+    enter(c, esp, 0x64A2F0u, 0x64F512u);  // HudShipScreen_CloseOrderMenu
+at64F512:
+    ecx = memory<u32>(esi + 0x38);
+    eax = esp + 0x3C;
+    push(c, eax);
+    enter(c, esp, 0xAA85B0u, 0x64F51Fu);
+    if (memory<u8>(esi + 0x120) == 0) goto at64F53D;
+    fpu.push(memory<float>(esp + 0xF4));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCED5D8u));
+    fpu[0] = fpu.add(fpu[0], memory<float>(esi + 0x11C));
+    goto at64F552;
+at64F53D:
+    fpu.push(memory<float>(esi + 0x11C));
+    fpu.push(memory<float>(esp + 0xF4));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCED5D8u));
+    fpu[1] = fpu.sub(fpu[1], fpu[0]); fpu.drop();
+at64F552:
+    memory<float>(esi + 0x11C) = float(fpu.pop());
+    fpu.push(memory<float>(esi + 0x11C));
+    memory<float>(esp + 0x18) = float(fpu.pop());
+    fpu.push(memory<double>(0xCED5D0u));
+    fpu.push(memory<float>(esp + 0x18));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at64F579;
+    memory<u8>(esi + 0x120) = u8(0);
+at64F579:
+    { const u32 bits = memory<u32>(0xD7A238u); x0 = {}; x0.u[0] = bits; }
+    if (!(x0.f[0] > memory<float>(esp + 0x18))) goto at64F58F;
+    memory<u8>(esi + 0x120) = u8(1);
+at64F58F:
+    ecx = memory<u32>(esi + 0x90);
+    edx = memory<u32>(ecx);
+    edx = memory<u32>(edx + 0x54);
+    eax = esp + 0x24;
+    push(c, eax);
+    enter(c, esp, edx, 0x64F5A1u);
+    ecx = memory<u32>(eax);
+    { const u32 bits = memory<u32>(esi + 0x11C); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esp + 0x3C) = ecx;
+    edx = memory<u32>(eax + 4);
+    memory<u32>(esp + 0x40) = edx;
+    ecx = memory<u32>(eax + 8);
+    memory<u32>(esp + 0x44) = ecx;
+    edx = memory<u32>(eax + 0xC);
+    ecx = memory<u32>(esi + 0x90);
+    memory<u32>(esp + 0x48) = edx;
+    memory<u32>(esp + 0x48) = x0.u[0];
+    eax = memory<u32>(ecx);
+    eax = memory<u32>(eax + 0x50);
+    edx = esp + 0x3C;
+    push(c, edx);
+    enter(c, esp, eax, 0x64F5DCu);
+    ecx = memory<u32>(esi + 0x94);
+    edx = memory<u32>(ecx);
+    edx = memory<u32>(edx + 0x50);
+    eax = esp + 0x3C;
+    push(c, eax);
+    enter(c, esp, edx, 0x64F5EEu);
+    ecx = memory<u32>(esi + 0x98);
+    eax = memory<u32>(ecx);
+    eax = memory<u32>(eax + 0x50);
+    edx = esp + 0x3C;
+    push(c, edx);
+    enter(c, esp, eax, 0x64F600u);
+    ecx = memory<u32>(esi + 0x9C);
+    edx = memory<u32>(ecx);
+    edx = memory<u32>(edx + 0x50);
+    eax = esp + 0x3C;
+    push(c, eax);
+    enter(c, esp, edx, 0x64F612u);
+    ecx = memory<u32>(esi + 0xA0);
+    eax = memory<u32>(ecx);
+    eax = memory<u32>(eax + 0x50);
+    edx = esp + 0x3C;
+    push(c, edx);
+    enter(c, esp, eax, 0x64F624u);
+    { const u8 left = memory<u8>(esi + 0x157), right = 0, result = u8(left - right); zero = result == 0; }
+    ecx = memory<u32>(0xE188D8u);
+    if (!zero) goto at64F665;
+at64F633:
+    if (memory<u8>(esi + 0x156) != 0) goto at64F665;
+    edx = memory<u32>(0xE198C4u);
+    eax = memory<u32>(edx + 0x64);
+    if (memory<u8>(eax + 0x81) != 0) goto at64F665;
+    if (memory<u8>(eax + 0x82) != 0) goto at64F665;
+    ecx = memory<u32>(edx + 0x50);
+    enter(c, esp, 0x545360u, 0x64F65Fu);  // HudWeaponGroupScreen_Suspend
+    ecx = memory<u32>(0xE188D8u);
+at64F665:
+    if (ecx == 0) goto at64FD24;
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x5C);
+    push(c, 6);
+    enter(c, esp, eax, 0x64F676u);
+    if (u8(eax) == 0) goto at64FD24;
+    ecx = memory<u32>(0xE188D8u);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x5C);
+    push(c, 8);
+    enter(c, esp, eax, 0x64F68Du);
+    ecx = memory<u32>(esi + 0xD4);
+    edx = memory<u32>(ecx);
+    { const u8 result = u8(u8(eax)); zero = result == 0; }
+    eax = memory<u32>(edx + 0x34);
+    if (zero) goto at64F6A4;
+    push(c, 1);
+    enter(c, esp, eax, 0x64F6A0u);
+    push(c, 0);
+    goto at64F6AA;
+at64F6A4:
+    push(c, 0);
+    enter(c, esp, eax, 0x64F6A8u);
+    push(c, 1);
+at64F6AA:
+    ecx = memory<u32>(esi + 0xC4);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x34);
+    enter(c, esp, eax, 0x64F6B7u);
+    ecx = memory<u32>(0xE188D8u);
+    eax = memory<u32>(ecx + 0xA44);
+    if (eax != 0) goto at64F6D3;
+    memory<u32>(esi + 0x150) = 0xFFFFFFFFu;
+    goto at64F726;
+at64F6D3:
+    if (eax != 4) goto at64F6E4;
+    memory<u32>(esi + 0x150) = 0;
+    goto at64F726;
+at64F6E4:
+    if (eax != 3) goto at64F6F5;
+    memory<u32>(esi + 0x150) = 1;
+    goto at64F726;
+at64F6F5:
+    if (eax != 5) goto at64F706;
+    memory<u32>(esi + 0x150) = 2;
+    goto at64F726;
+at64F706:
+    if (eax != 1) goto at64F717;
+    memory<u32>(esi + 0x150) = 2;
+    goto at64F726;
+at64F717:
+    if (eax != 2) goto at64F726;
+    memory<u32>(esi + 0x150) = 3;
+at64F726:
+    edi = 0;
+    ebx = esi + 0xD8;
+    edi = edi;
+at64F730:
+    ecx = memory<u32>(ebx);
+    edx = memory<u32>(ecx);
+    edx = memory<u32>(edx + 0x54);
+    eax = esp + 0x94;
+    push(c, eax);
+    enter(c, esp, edx, 0x64F741u);
+    if (edi != memory<u32>(esi + 0x150)) goto at64F774;
+    { const u32 bits = memory<u32>(0xD7A24Cu); x0 = {}; x0.u[0] = bits; }
+    if (!(x0.f[0] > memory<float>(esp + 0xA0))) goto at64F7A0;
+    fpu.push(memory<float>(esp + 0xF4));
+    fpu[0] = fpu.add(fpu[0], fpu[0]);
+    fpu[0] = fpu.add(fpu[0], memory<float>(esp + 0xA0));
+    memory<float>(esp + 0xA0) = float(fpu.pop());
+    goto at64F7A9;
+at64F774:
+    { const u32 bits = memory<u32>(esp + 0xA0); x1 = {}; x1.u[0] = bits; }
+    x0 = {};
+    if (!(x1.f[0] > x0.f[0])) goto at64F7A0;
+    fpu.push(memory<float>(esp + 0xA0));
+    fpu.push(memory<float>(esp + 0xF4));
+    fpu[0] = fpu.add(fpu[0], fpu[0]);
+    fpu[1] = fpu.sub(fpu[1], fpu[0]); fpu.drop();
+    memory<float>(esp + 0xA0) = float(fpu.pop());
+    goto at64F7A9;
+at64F7A0:
+    memory<u32>(esp + 0xA0) = x0.u[0];
+at64F7A9:
+    ecx = memory<u32>(ebx);
+    eax = memory<u32>(ecx);
+    eax = memory<u32>(eax + 0x50);
+    edx = esp + 0x94;
+    push(c, edx);
+    enter(c, esp, eax, 0x64F7BAu);
+    edi += 1;
+    ebx += 4;
+    if (s32(edi) < 4) goto at64F730;
+    ebx = memory<u32>(0xE188D8u);
+    edx = memory<u32>(ebx);
+    eax = memory<u32>(edx + 0x5C);
+    push(c, 8);
+    ecx = ebx;
+    memory<u32>(esp + 0x24) = ebx;
+    enter(c, esp, eax, 0x64F7DEu);
+    if (u8(eax) == 0) goto at64F8DA;
+    enter(c, esp, 0x424C40u, 0x64F7EBu);  // GameSettings_GetSingleton
+    fpu.push(memory<float>(ebx + 0x125C));
+    memory<float>(esp + 0x24) = float(fpu.pop());
+    edi = eax;
+    enter(c, esp, 0x424C40u, 0x64F7FCu);  // GameSettings_GetSingleton
+    fpu.push(memory<float>(edi + 0x4C4));
+    fpu[0] = fpu.sub(fpu[0], memory<float>(esp + 0x24));
+    fpu[0] = fpu.div(fpu[0], memory<float>(eax + 0x4C4));
+    memory<float>(esp + 0x10) = float(fpu.pop());
+    fpu.push(memory<float>(0xD7A238u));
+    fpu.push(memory<float>(esp + 0x10));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    fpu[1] = fpu[0]; fpu.drop();
+    if (carry || zero) goto at64F8C4;
+    fpu.push(memory<double>(0xCED5D0u));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at64F8C6;
+    ecx = memory<u32>(esi + 0xF0);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x34);
+    push(c, 1);
+    enter(c, esp, eax, 0x64F843u);
+    { const u8 left = memory<u8>(esi + 0x188), right = 0, result = u8(left - right); zero = result == 0; }
+    ecx = memory<u32>(esi + 0xF0);
+    if (zero) goto at64F876;
+    fpu.push(1.0);
+    esp -= 0x10u;
+    memory<float>(esp + 0xC) = float(fpu.pop());
+    fpu.push(0.0);
+    memory<float>(esp + 8) = float(fpu[0]);
+    memory<float>(esp + 4) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x20));
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, 0xABE6E0u, 0x64F871u);  // GuiWidget_SetQuadFloats
+    goto at64FA7E;
+at64F876:
+    push(c, 2);
+    enter(c, esp, 0xAA8B00u, 0x64F87Du);  // GuiTimedEntry_GetOrCreate
+    { const u32 bits = memory<u32>(esp + 0x10); x0 = {}; x0.u[0] = bits; }
+    x1 = {};
+    if (!(x1.f[0] > x0.f[0])) goto at64F8A5;
+    x0 = x1;
+    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    memory<u32>(eax + 0xC) = x0.u[0];
+    memory<u32>(eax + 0x10) = x1.u[0];
+    goto at64FA7E;
+at64F8A5:
+    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    if (!(x0.f[0] > x1.f[0])) goto at64F8B5;
+    x0 = x1;
+at64F8B5:
+    memory<u32>(eax + 0xC) = x0.u[0];
+    memory<u32>(eax + 0x10) = x1.u[0];
+    goto at64FA7E;
+at64F8C4:
+     fpu.drop();
+at64F8C6:
+    ecx = memory<u32>(esi + 0xF0);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x34);
+    push(c, 0);
+    enter(c, esp, eax, 0x64F8D5u);
+    goto at64FA7E;
+at64F8DA:
+    x0 = {};
+    ebx = 0;
+    memory<u32>(esp + 0x18) = x0.u[0];
+    ebp = 0;
+at64F8E7:
+    enter(c, esp, 0x424C40u, 0x64F8ECu);  // GameSettings_GetSingleton
+    edx = memory<u32>(eax + 0x3E8);
+    eax += 0x3E4u;
+    if (edx == 0) goto at64F9C8;
+    ecx = memory<u32>(eax + 8);
+    ecx -= edx;
+    eax = 0x66666667u;
+    { const int64_t product = int64_t(s32(eax)) * s32(ecx); eax = u32(product); edx = u32(product >> 32); }
+    edx = u32(s32(edx) >> 3);
+    eax = edx;
+    eax = eax >> 31;
+    eax += edx;
+    if (ebx >= eax) goto at64F9C8;
+    enter(c, esp, 0x424C40u, 0x64F922u);  // GameSettings_GetSingleton
+    edi = eax;
+    eax = memory<u32>(edi + 0x3E8);
+    edi += 0x3E4u;
+    if (eax == 0) goto at64F94E;
+    ecx = memory<u32>(edi + 8);
+    ecx -= eax;
+    eax = 0x66666667u;
+    { const int64_t product = int64_t(s32(eax)) * s32(ecx); eax = u32(product); edx = u32(product >> 32); }
+    edx = u32(s32(edx) >> 3);
+    eax = edx;
+    eax = eax >> 31;
+    eax += edx;
+    if (ebx < eax) goto at64F953;
+at64F94E:
+    enter(c, esp, 0xBF6713u, 0x64F953u);  // LIBCRT_unmatched_00bf6713
+at64F953:
+    ecx = memory<u32>(edi + 4);
+    eax = ecx + ebp + 4;
+    eax = memory<u32>(eax + 4);
+    if (eax == 0) goto at64F9BD;
+    push(c, 0xCF6124u);  // "EngineJam"
+    push(c, eax);
+    enter(c, esp, 0xBF7FBFu, 0x64F96Cu);  // __stricmp
+    esp += 8;
+    setLow(eax, (eax == 0) ? 1 : 0);
+    if (u8(eax) == 0) goto at64F9BD;
+    enter(c, esp, 0x424C40u, 0x64F97Du);  // GameSettings_GetSingleton
+    edi = eax;
+    eax = memory<u32>(edi + 0x3E8);
+    edi += 0x3E4u;
+    if (eax == 0) goto at64F9A9;
+    ecx = memory<u32>(edi + 8);
+    ecx -= eax;
+    eax = 0x66666667u;
+    { const int64_t product = int64_t(s32(eax)) * s32(ecx); eax = u32(product); edx = u32(product >> 32); }
+    edx = u32(s32(edx) >> 3);
+    eax = edx;
+    eax = eax >> 31;
+    eax += edx;
+    if (ebx < eax) goto at64F9AE;
+at64F9A9:
+    enter(c, esp, 0xBF6713u, 0x64F9AEu);  // LIBCRT_unmatched_00bf6713
+at64F9AE:
+    edx = memory<u32>(edi + 4);
+    { const u32 bits = memory<u32>(edx + ebp + 0xC); x0 = {}; x0.u[0] = bits; }
+    memory<u32>(esp + 0x18) = x0.u[0];
+at64F9BD:
+    ebx += 1;
+    ebp += 0x14u;
+    goto at64F8E7;
+at64F9C8:
+    ecx = memory<u32>(esp + 0x20);
+    ecx += 0xA20u;
+    enter(c, esp, 0x93A3F0u, 0x64F9D7u);  // RepairTask_EngineJamSeconds
+    fpu[0] = fpu.div(fpu[0], memory<float>(esp + 0x18));
+    ecx = memory<u32>(esi + 0xF0);
+    eax = memory<u32>(ecx);
+    edx = memory<u32>(eax + 0x34);
+    memory<float>(esp + 0x10) = float(fpu.pop());
+    fpu.push(memory<float>(0xD7A238u));
+    fpu.push(memory<float>(esp + 0x10));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at64FA76;
+    push(c, 1);
+    enter(c, esp, edx, 0x64F9FEu);
+    { const u8 left = memory<u8>(esi + 0x188), right = 0, result = u8(left - right); zero = result == 0; }
+    ecx = memory<u32>(esi + 0xF0);
+    if (zero) goto at64FA2E;
+    fpu.push(1.0);
+    esp -= 0x10u;
+    memory<float>(esp + 0xC) = float(fpu.pop());
+    fpu.push(0.0);
+    memory<float>(esp + 8) = float(fpu[0]);
+    memory<float>(esp + 4) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x20));
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, 0xABE6E0u, 0x64FA2Cu);  // GuiWidget_SetQuadFloats
+    goto at64FA7A;
+at64FA2E:
+    push(c, 2);
+    enter(c, esp, 0xAA8B00u, 0x64FA35u);  // GuiTimedEntry_GetOrCreate
+    { const u32 bits = memory<u32>(esp + 0x10); x0 = {}; x0.u[0] = bits; }
+    x1 = {};
+    if (!(x1.f[0] > x0.f[0])) goto at64FA5A;
+    x0 = x1;
+    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    memory<u32>(eax + 0xC) = x0.u[0];
+    memory<u32>(eax + 0x10) = x1.u[0];
+    goto at64FA7A;
+at64FA5A:
+    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    if (!(x0.f[0] > x1.f[0])) goto at64FA6A;
+    x0 = x1;
+at64FA6A:
+    memory<u32>(eax + 0xC) = x0.u[0];
+    memory<u32>(eax + 0x10) = x1.u[0];
+    goto at64FA7A;
+at64FA76:
+    push(c, 0);
+    enter(c, esp, edx, 0x64FA7Au);
+at64FA7A:
+    ebx = memory<u32>(esp + 0x20);
+at64FA7E:
+    fpu.push(memory<float>(ebx + 0xA60));
+    edi = ebx + 0xA20;
+    ecx = edi;
+    memory<float>(esp + 0x24) = float(fpu.pop());
+    enter(c, esp, 0x939F80u, 0x64FA95u);
+    fpu[0] = fpu.div(fpu[0], memory<float>(esp + 0x24));
+    ecx = memory<u32>(esi + 0xE8);
+    eax = memory<u32>(ecx);
+    edx = memory<u32>(eax + 0x34);
+    memory<float>(esp + 0x10) = float(fpu.pop());
+    fpu.push(memory<float>(0xD7A238u));
+    fpu.push(memory<float>(esp + 0x10));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at64FB34;
+    push(c, 1);
+    enter(c, esp, edx, 0x64FABCu);
+    { const u8 left = memory<u8>(esi + 0x188), right = 0, result = u8(left - right); zero = result == 0; }
+    ecx = memory<u32>(esi + 0xE8);
+    if (zero) goto at64FAEC;
+    fpu.push(1.0);
+    esp -= 0x10u;
+    memory<float>(esp + 0xC) = float(fpu.pop());
+    fpu.push(0.0);
+    memory<float>(esp + 8) = float(fpu[0]);
+    memory<float>(esp + 4) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x20));
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, 0xABE6E0u, 0x64FAEAu);  // GuiWidget_SetQuadFloats
+    goto at64FB38;
+at64FAEC:
+    push(c, 2);
+    enter(c, esp, 0xAA8B00u, 0x64FAF3u);  // GuiTimedEntry_GetOrCreate
+    { const u32 bits = memory<u32>(esp + 0x10); x0 = {}; x0.u[0] = bits; }
+    x1 = {};
+    if (!(x1.f[0] > x0.f[0])) goto at64FB18;
+    x0 = x1;
+    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    memory<u32>(eax + 0xC) = x0.u[0];
+    memory<u32>(eax + 0x10) = x1.u[0];
+    goto at64FB38;
+at64FB18:
+    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    if (!(x0.f[0] > x1.f[0])) goto at64FB28;
+    x0 = x1;
+at64FB28:
+    memory<u32>(eax + 0xC) = x0.u[0];
+    memory<u32>(eax + 0x10) = x1.u[0];
+    goto at64FB38;
+at64FB34:
+    push(c, 0);
+    enter(c, esp, edx, 0x64FB38u);
+at64FB38:
+    fpu.push(memory<float>(ebx + 0xA5C));
+    ecx = edi;
+    memory<float>(esp + 0x24) = float(fpu.pop());
+    enter(c, esp, 0x939F70u, 0x64FB49u);
+    fpu[0] = fpu.div(fpu[0], memory<float>(esp + 0x24));
+    ecx = memory<u32>(esi + 0xEC);
+    eax = memory<u32>(ecx);
+    edx = memory<u32>(eax + 0x34);
+    memory<float>(esp + 0x10) = float(fpu.pop());
+    fpu.push(memory<float>(0xD7A238u));
+    fpu.push(memory<float>(esp + 0x10));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at64FBE8;
+    push(c, 1);
+    enter(c, esp, edx, 0x64FB70u);
+    { const u8 left = memory<u8>(esi + 0x188), right = 0, result = u8(left - right); zero = result == 0; }
+    ecx = memory<u32>(esi + 0xEC);
+    if (zero) goto at64FBA0;
+    fpu.push(1.0);
+    esp -= 0x10u;
+    memory<float>(esp + 0xC) = float(fpu.pop());
+    fpu.push(0.0);
+    memory<float>(esp + 8) = float(fpu[0]);
+    memory<float>(esp + 4) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x20));
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, 0xABE6E0u, 0x64FB9Eu);  // GuiWidget_SetQuadFloats
+    goto at64FBEC;
+at64FBA0:
+    push(c, 2);
+    enter(c, esp, 0xAA8B00u, 0x64FBA7u);  // GuiTimedEntry_GetOrCreate
+    { const u32 bits = memory<u32>(esp + 0x10); x0 = {}; x0.u[0] = bits; }
+    x1 = {};
+    if (!(x1.f[0] > x0.f[0])) goto at64FBCC;
+    x0 = x1;
+    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    memory<u32>(eax + 0xC) = x0.u[0];
+    memory<u32>(eax + 0x10) = x1.u[0];
+    goto at64FBEC;
+at64FBCC:
+    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    if (!(x0.f[0] > x1.f[0])) goto at64FBDC;
+    x0 = x1;
+at64FBDC:
+    memory<u32>(eax + 0xC) = x0.u[0];
+    memory<u32>(eax + 0x10) = x1.u[0];
+    goto at64FBEC;
+at64FBE8:
+    push(c, 0);
+    enter(c, esp, edx, 0x64FBECu);
+at64FBEC:
+    edi = memory<u32>(ebx + 0x48);
+    { const u32 result = u32(edi); zero = result == 0; }
+    x0 = {};
+    memory<u32>(esp + 0x10) = x0.u[0];
+    if (zero) goto at64FD15;
+    ebx = 1;
+at64FC05:
+    eax = memory<u32>(edi);
+    edx = memory<u32>(eax + 0x5C);
+    push(c, 4);
+    ecx = edi;
+    enter(c, esp, edx, 0x64FC10u);
+    if (u8(eax) == 0) goto at64FC75;
+    eax = memory<u32>(edi);
+    edx = memory<u32>(eax + 0x5C);
+    push(c, 0xFu);
+    ecx = edi;
+    enter(c, esp, edx, 0x64FC1Fu);
+    if (u8(eax) != 0) goto at64FC75;
+    eax = memory<u32>(edi);
+    edx = memory<u32>(eax + 0x5C);
+    push(c, 0x20u);
+    ecx = edi;
+    enter(c, esp, edx, 0x64FC2Eu);
+    if (u8(eax) == 0) goto at64FC75;
+    eax = memory<u32>(edi + 0x3F4);
+    if (memory<u32>(eax + 0x80) == ebx) goto at64FC75;
+    if (memory<u8>(edi + 0x378) == 0) goto at64FC75;
+    fpu.push(memory<float>(edi + 0x36C));
+    memory<float>(esp + 0x24) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x24));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = fpu.sub(fpu[0], memory<float>(edi + 0x370));
+    fpu[1] = fpu.div(fpu[0], fpu[1]); fpu.drop();
+    fpu.push(memory<float>(esp + 0x10));
+    std::swap(fpu[0], fpu[1]);
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    fpu[1] = fpu[0]; fpu.drop();
+    if (carry || zero) goto at64FC73;
+    memory<float>(esp + 0x10) = float(fpu.pop());
+    goto at64FC75;
+at64FC73:
+     fpu.drop();
+at64FC75:
+    edi = memory<u32>(edi + 0x44);
+    if (edi != 0) goto at64FC05;
+    { const u32 bits = memory<u32>(esp + 0x10); x0 = {}; x0.u[0] = bits; }
+    if (!(x0.f[0] > memory<float>(0xD7A238u))) goto at64FD15;
+    ecx = memory<u32>(esi + 0xF4);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x34);
+    push(c, ebx);
+    enter(c, esp, eax, 0x64FC9Du);
+    { const u8 left = memory<u8>(esi + 0x188), right = 0, result = u8(left - right); zero = result == 0; }
+    ecx = memory<u32>(esi + 0xF4);
+    if (zero) goto at64FCCD;
+    fpu.push(1.0);
+    esp -= 0x10u;
+    memory<float>(esp + 0xC) = float(fpu.pop());
+    fpu.push(0.0);
+    memory<float>(esp + 8) = float(fpu[0]);
+    memory<float>(esp + 4) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x20));
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, 0xABE6E0u, 0x64FCCBu);  // GuiWidget_SetQuadFloats
+    goto at64FD24;
+at64FCCD:
+    push(c, 2);
+    enter(c, esp, 0xAA8B00u, 0x64FCD4u);  // GuiTimedEntry_GetOrCreate
+    x1 = {};
+    { const u32 bits = memory<u32>(esp + 0x10); x0 = {}; x0.u[0] = bits; }
+    if (!(x1.f[0] > x0.f[0])) goto at64FCF9;
+    x0 = x1;
+    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    memory<u32>(eax + 0xC) = x0.u[0];
+    memory<u32>(eax + 0x10) = x1.u[0];
+    goto at64FD24;
+at64FCF9:
+    { const u32 bits = memory<u32>(0xD7A24Cu); x1 = {}; x1.u[0] = bits; }
+    if (!(x0.f[0] > x1.f[0])) goto at64FD09;
+    x0 = x1;
+at64FD09:
+    memory<u32>(eax + 0xC) = x0.u[0];
+    memory<u32>(eax + 0x10) = x1.u[0];
+    goto at64FD24;
+at64FD15:
+    ecx = memory<u32>(esi + 0xF4);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x34);
+    push(c, 0);
+    enter(c, esp, eax, 0x64FD24u);
+at64FD24:
+    eax = memory<u32>(esi + 0x184);
+    if (eax == 0) goto at64FD3B;
+    ecx = eax + 0xA20;
+    enter(c, esp, 0x939F70u, 0x64FD39u);
+     fpu.drop();
+at64FD3B:
+    eax = memory<u32>(esi + 0x184);
+    if (eax == 0) goto at64FD52;
+    ecx = eax + 0xA20;
+    enter(c, esp, 0x939F80u, 0x64FD50u);
+     fpu.drop();
+at64FD52:
+    if (memory<u32>(esi + 0x184) == 0) goto at64FD68;
+    ecx = esi;
+    enter(c, esp, 0x64AAD0u, 0x64FD62u);  // HudShipScreen45_UpdateDirIcon
+    memory<float>(esp + 0x10) = float(fpu.pop());
+    goto at64FD71;
+at64FD68:
+    x0 = {};
+    memory<u32>(esp + 0x10) = x0.u[0];
+at64FD71:
+    fpu.push(memory<float>(esi + 0x128));
+    memory<float>(esp + 0x24) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x24));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu.push(memory<float>(esp + 0x10));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    std::swap(fpu[0], fpu[2]);
+    { const double left = fpu[0], right = fpu[2]; carry = !(left >= right); zero = sameOrUnordered(left, right); negative = false; parity = left != left || right != right; } fpu.drop();
+    fpu[1] = fpu[0]; fpu.drop();
+    setHigh(eax, 2u | u32(carry) | u32(parity) << 2 | u32(zero) << 6 | u32(negative) << 7);
+    if (!even((high(eax) & 0x44u))) goto at64FDB7;
+    { const u32 bits = memory<u32>(esp + 0x10); x0 = {}; x0.u[0] = bits; }
+    fpu[1] = fpu.sub(fpu[1], fpu[0]); fpu.drop();
+    memory<u32>(esi + 0x128) = x0.u[0];
+    fpu[0] = fpu.mul(fpu[0], memory<double>(0xD7A328u));
+    fpu[0] = fpu.add(fpu[0], memory<float>(esi + 0x12C));
+    memory<float>(esi + 0x12C) = float(fpu.pop());
+    goto at64FDBB;
+at64FDB7:
+    fpu[1] = fpu[0]; fpu.drop();
+     fpu.drop();
+at64FDBB:
+    { const u32 bits = memory<u32>(esi + 0x12C); x0 = {}; x0.u[0] = bits; }
+    { const double left = x0.f[0], right = memory<float>(0xD7A218u); carry = !(left >= right); zero = sameOrUnordered(left, right); negative = false; parity = left != left || right != right; }
+    setHigh(eax, 2u | u32(carry) | u32(parity) << 2 | u32(zero) << 6 | u32(negative) << 7);
+    if (!even((high(eax) & 0x44u))) goto at64FFA3;
+    ecx = memory<u32>(0x1090AB0u);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x14);
+    enter(c, esp, eax, 0x64FDE1u);
+    ecx = memory<u32>(0xE19808u);
+    ecx += 0x21u;
+    { const u32 result = u32(ecx); less = s32(result) < 0; }
+    memory<u32>(esp + 0x24) = ecx;
+    fpu.push(memory<s32>(esp + 0x24));
+    if (!less) goto at64FDFC;
+    fpu[0] = fpu.add(fpu[0], memory<float>(0xCE3978u));
+at64FDFC:
+    fpu.push(double(memory<int64_t>(eax)));
+    fpu.push(double(memory<int64_t>(eax + 8)));
+    fpu[1] = fpu.div(fpu[1], fpu[0]); fpu.drop();
+    memory<float>(esp + 0x24) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x24));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCE47A0u));
+    memory<float>(esp + 0x24) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x24));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at64FFA3;
+    ecx = memory<u32>(0x1090AB0u);
+    edx = memory<u32>(ecx);
+    eax = memory<u32>(edx + 0x14);
+    enter(c, esp, eax, 0x64FE30u);
+    fpu.push(double(memory<int64_t>(eax)));
+    fpu.push(double(memory<int64_t>(eax + 8)));
+    { const u32 bits = memory<u32>(esi + 0x12C); x0 = {}; x0.u[0] = bits; }
+    x1 = {};
+    memory<u16>(esp + 0x20) = c.cw;
+    fpu[1] = fpu.div(fpu[1], fpu[0]); fpu.drop();
+    eax = memory<u16>(esp + 0x20);
+    eax |= 0xC00u;
+    { const double left = x1.f[0], right = x0.f[0]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    memory<float>(esp + 0x24) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x24));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCE47A0u));
+    memory<float>(esp + 0x24) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x24));
+    memory<u32>(esp + 0x24) = eax;
+    c.cw = memory<u16>(esp + 0x24);
+    memory<u32>(esp + 0x24) = x0.u[0];
+    memory<u64>(esp + 0x3C) = fpu.whole64(fpu.pop());
+    ecx = memory<u32>(esp + 0x3C);
+    memory<u32>(0xE19808u) = ecx;
+    c.cw = memory<u16>(esp + 0x20);
+    if (carry || zero) goto at64FE95;
+    memory<u32>(esp + 0x10) = 0xFFFFFFFFu;
+    goto at64FEAA;
+at64FE95:
+    { const double left = x0.f[0], right = x1.f[0]; carry = !(left >= right); zero = sameOrUnordered(left, right); }
+    memory<u32>(esp + 0x10) = 1;
+    if (!carry && !zero) goto at64FEAA;
+    memory<u32>(esp + 0x10) = 0;
+at64FEAA:
+    fpu.push(memory<s32>(esp + 0x10));
+    fpu.push(memory<float>(esp + 0x24));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[2] = fpu.add(fpu[2], fpu[0]); fpu.drop();
+    std::swap(fpu[0], fpu[1]);
+    memory<float>(esp + 0x24) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x24));
+    fpu.push(0.0);
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+    if (carry || zero) goto at64FECE;
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = -fpu[0];
+    fpu[1] = fpu.mul(fpu[1], fpu[0]); fpu.drop();
+    goto at64FED0;
+at64FECE:
+    fpu[0] = fpu.mul(fpu[0], fpu[0]);
+at64FED0:
+    memory<float>(esp + 0x24) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x24));
+    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCE3DC0u));
+    memory<float>(esp + 0x18) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x18));
+    fpu.push(memory<float>(0xCF6120u));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at64FF42;
+    { const u32 bits = memory<u32>(0xCF6120u); x0 = {}; x0.u[0] = bits; }
+at64FEFA:
+    memory<u32>(esp + 0x10) = x0.u[0];
+at64FF00:
+    fpu.push(memory<float>(esp + 0x10));
+    fpu[0] = std::fabs(fpu[0]);
+    memory<float>(esp + 0x24) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x24));
+    memory<float>(esp + 0x4C) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x4C));
+    { const double copy = fpu[0]; fpu.push(copy); }
+    fpu[0] = -fpu[0];
+    memory<float>(esp + 0x18) = float(fpu.pop());
+    { const double copy = fpu[1]; fpu.push(copy); }
+    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCF6118u));
+    memory<float>(esp + 0x14) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x14));
+    fpu.push(memory<float>(esp + 0x18));
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+    if (carry || zero) goto at64FF5D;
+    { const u32 bits = memory<u32>(esp + 0x18); x0 = {}; x0.u[0] = bits; }
+    fpu[1] = fpu[0]; fpu.drop();
+     fpu.drop();
+    goto at64FF71;
+at64FF42:
+    { const u32 bits = memory<u32>(esp + 0x18); x0 = {}; x0.u[0] = bits; }
+    { const u32 bits = memory<u32>(0xCF6110u); x1 = {}; x1.u[0] = bits; }
+    if (!(x0.f[0] > x1.f[0])) goto at64FEFA;
+    memory<u32>(esp + 0x10) = x1.u[0];
+    goto at64FF00;
+at64FF5D:
+    { const double left = fpu[0], right = fpu[1]; carry = !(left >= right); zero = sameOrUnordered(left, right); } fpu.drop();
+     fpu.drop();
+    if (carry || zero) goto at64FF6B;
+    { const u32 bits = memory<u32>(esp + 0x4C); x0 = {}; x0.u[0] = bits; }
+    goto at64FF71;
+at64FF6B:
+    { const u32 bits = memory<u32>(esp + 0x14); x0 = {}; x0.u[0] = bits; }
+at64FF71:
+    memory<u32>(esp + 0x10) = x0.u[0];
+    fpu.push(memory<float>(esp + 0x10));
+    fpu.push(memory<double>(0xCE3D28u));
+    fpu[0] = fpu.mul(fpu[0], fpu[1]);
+    fpu[0] = fpu.div(fpu[0], memory<double>(0xCE3D20u));
+    fpu[0] = fpu.add(fpu[0], memory<float>(esi + 0x124));
+    memory<float>(esi + 0x124) = float(fpu.pop());
+    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCF6108u));
+    fpu[1] = fpu.sub(fpu[1], fpu[0]); fpu.drop();
+    memory<float>(esi + 0x12C) = float(fpu.pop());
+at64FFA3:
+    eax = memory<u32>(esi + 0x184);
+    if (eax == 0) goto at6500C1;
+    ecx = memory<u32>(eax + 0x1018);
+    enter(c, esp, 0x92D730u, 0x64FFBCu);  // UnitController_GetBodyAxisSpeed
+    fpu[0] = fpu.mul(fpu[0], memory<double>(0xCF6100u));
+    ecx = memory<u32>(esi + 0x78);
+    esp -= 8;
+    memory<float>(esp + 0x2C) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0xFC));
+    memory<float>(esp + 4) = float(fpu.pop());
+    fpu.push(memory<float>(esp + 0x2C));
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, 0x43B370u, 0x64FFE3u);  // HudDigitGauge_Update
+    if (memory<u8>(esi + 0x105) == 0) goto at65000A;
+    fpu.push(memory<float>(esp + 0xF4));
+    edx = memory<u32>(esi + 0x184);
+    x0.f[0] = float(s32(memory<u32>(edx + 0x638)));
+    esp -= 8;
+    memory<float>(esp + 4) = float(fpu.pop());
+    goto at650080;
+at65000A:
+    if (memory<u8>(esi + 0x106) == 0) goto at65005C;
+    ecx = memory<u32>(esi + 0x184);
+    { const u32 bits = memory<u32>(ecx + 0x1124); x0 = {}; x0.u[0] = bits; }
+    { const double left = x0.f[0], right = memory<float>(0xD7A218u); carry = !(left >= right); zero = sameOrUnordered(left, right); negative = false; parity = left != left || right != right; }
+    setHigh(eax, 2u | u32(carry) | u32(parity) << 2 | u32(zero) << 6 | u32(negative) << 7);
+    if (!even((high(eax) & 0x44u))) goto at650040;
+    fpu.push(memory<float>(esp + 0xF4));
+    eax = 0;
+    esp -= 8;
+    memory<float>(esp + 4) = float(fpu.pop());
+    goto at65007C;
+at650040:
+    eax = memory<u32>(ecx + 0x538);
+    fpu.push(memory<float>(esp + 0xF4));
+    eax = memory<u32>(eax + 0x790);
+    esp -= 8;
+    memory<float>(esp + 4) = float(fpu.pop());
+    goto at65007C;
+at65005C:
+    if (memory<u8>(esi + 0x104) == 0) goto at65008D;
+    ecx = memory<u32>(esi + 0x184);
+    fpu.push(memory<float>(esp + 0xF4));
+    push(c, ecx);
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, 0x852300u, 0x65007Bu);  // Unit_CountDevices25Ready
+    push(c, ecx);
+at65007C:
+    x0.f[0] = float(s32(eax));
+at650080:
+    ecx = memory<u32>(esi + 0x7C);
+    memory<u32>(esp) = x0.u[0];
+    enter(c, esp, 0x43B370u, 0x65008Du);  // HudDigitGauge_Update
+at65008D:
+    if (memory<u8>(esi + 0x107) == 0) goto at6500C1;
+    ecx = memory<u32>(esi + 0x184);
+    fpu.push(memory<float>(esp + 0xF4));
+    push(c, ecx);
+    memory<float>(esp) = float(fpu.pop());
+    enter(c, esp, 0x815850u, 0x6500ACu);  // Unit_TorpedoStockTotal
+    push(c, ecx);
+    ecx = memory<u32>(esi + 0x80);
+    x0.f[0] = float(s32(eax));
+    memory<u32>(esp) = x0.u[0];
+    enter(c, esp, 0x43B370u, 0x6500C1u);  // HudDigitGauge_Update
+at6500C1:
+    memory<u8>(esi + 0x188) = u8(0);
+at6500C8:
+    ecx = memory<u32>(esp + 0xE4);
+    edi = pop(c);
+    esi = pop(c);
+    ebp = pop(c);
+    memory<u32>(x32::g_fs) = ecx;
+    ebx = pop(c);
+    esp += 0xE0u;
+    c.esp = esp + 8; return;
+}
+
+x32::Rep rows[] = {
+    {0x64DD30, "auto_ships", "HudShipScreen45_Update", enter_64DD30},
+};
+const bool installed = install(rows);
+}  // namespace
+}

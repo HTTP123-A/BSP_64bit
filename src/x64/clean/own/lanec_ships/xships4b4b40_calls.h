@@ -1,0 +1,54 @@
+// xships4b4b40_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#pragma once
+#include "xships4b4b40_types.h"
+
+namespace game::xships4b4b40 {
+constexpr u32 kTable_ShipyardStockRecord = 0xCF69A8;   // table of functions
+inline s32* const table_E08214 = &global<s32>(0xE08214);
+namespace exe {
+inline s32 function_A53170(Word self) { return call<s32>(0xA53170, self); }
+inline bool function_A53210(Word self) { return call<bool>(0xA53210, self); }
+inline s32 function_A53330(Word self, Word a1) { return call<s32>(0xA53330, self, {a1}); }
+inline s32 free(Word a1) { return call<s32>(0xBF65AC, 0, {a1}); }
+inline s32 memmove_s(Word a1, Word a2, Word a3, Word a4) { return call<s32>(0xBF67A7, 0, {a1, a2, a3, a4}); }
+inline bool NativeString_LessCaseInsensitive(Word a1, Word a2) { return call<bool>(0x443D00, 0, {a1, a2}); }
+inline s32 STL_StringRange_Destroy_1C(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x4CE520, self, edx_, {a1, a2}); }
+inline Object_11* function_582E10() { return call<Object_11*>(0x582E10, 0); }
+inline s32 STL_MissionObjectivePair_DestroyStrings(Word self) { return call<s32>(0x585FF0, self); }
+inline s32 STL_MissionObjectiveTree_EraseSubtree(Word self, Word a1) { return call<s32>(0x58BCD0, self, {a1}); }
+inline s32 STL_MissionNestedCounterTree_EraseRange(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x591C00, self, {a1, a2, a3, a4, a5}); }
+inline s32 function_591E20(Word self, Word a1) { return call<s32>(0x591E20, self, {a1}); }
+inline s32 STL_PushHeap_Int(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x61D5C0, self, edx_, {a1, a2}); }
+inline s32 function_61E650(Word self, Word a1) { return call<s32>(0x61E650, self, {a1}); }
+inline s32 STL_Median_Int(Word self, Word edx_, Word a1) { return callRegisters<s32>(0x61E900, self, edx_, {a1}); }
+inline s32 STL_MakeHeap_Int(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x61EA30, self, edx_, {a1, a2}); }
+inline s32 STL_InsertionSort_Int(Word self, Word edx_, Word a1) { return callRegisters<s32>(0x61EAB0, self, edx_, {a1}); }
+inline s32 STL_UnguardedPartition_Int(Word self, Word edx_, Word a1) { return callRegisters<s32>(0x61EF80, self, edx_, {a1}); }
+inline s32 STL_SortHeap_Int(Word self, Word edx_) { return callRegisters<s32>(0x61F7E0, self, edx_); }
+inline s32 NativeStringPairInt_Construct(Word self, Word a1, Word a2) { return call<s32>(0x622F90, self, {a1, a2}); }
+inline s32 STL_IntroSortLoop(Word self, Word edx_, Word a1) { return callRegisters<s32>(0x623170, self, edx_, {a1}); }
+inline Object_31* function_625AB0(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_31*>(0x625AB0, self, {a1, a2, a3, a4}); }
+inline Object_12* function_62BFB0(Word self, Word a1, Word a2, Word a3, Word a4) { return call<Object_12*>(0x62BFB0, self, {a1, a2, a3, a4}); }
+inline s32 STL_Vector_Assign(Word self, Word a1) { return call<s32>(0x669CF0, self, {a1}); }
+inline s32 STL_Vector_Size(Word self) { return call<s32>(0x750A70, self); }
+inline s32 STL_allocator_allocate(Word self) { return call<s32>(0x750F90, self); }
+inline s32 STL_inst_7521C0(Word a1, Word a2, Word a3) { return call<s32>(0x7521C0, 0, {a1, a2, a3}); }
+inline s32 STL_inst(Word self, Word edx_, Word a1, Word a2) { return callRegisters<s32>(0x752900, self, edx_, {a1, a2}); }
+inline s32 STL_inst_752AB0(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x752AB0, self, {a1, a2, a3}); }
+inline s32 STL_inst_752C80(Word self, Word a1, Word a2) { return call<s32>(0x752C80, self, {a1, a2}); }
+inline s32 STL_inst_7534D0(Word self, Word a1, Word a2, Word a3, Word a4, Word a5) { return call<s32>(0x7534D0, self, {a1, a2, a3, a4, a5}); }
+inline s32 STL_inst_754220(Word self) { return call<s32>(0x754220, self); }
+inline s32 STL_xlen_throw() { return call<s32>(0x754260, 0); }
+inline bool STL_inst_754330(Word self, Word a1) { return call<bool>(0x754330, self, {a1}); }
+inline s32 function_843020(Word self) { return call<s32>(0x843020, self); }
+inline s32 STL_DestroyRangeShipyardStock(Word a1, Word a2) { return call<s32>(0x845A00, 0, {a1, a2}); }
+inline s32 function_8470C0() { return call<s32>(0x8470C0, 0); }
+inline s32 function_8484A0(Word self, Word a1) { return call<s32>(0x8484A0, self, {a1}); }
+inline s32 STL_UninitializedCopyShipyardStock(Word self, Word edx_, Word a1, Word a2, Word a3, Word a4) { return callRegisters<s32>(0x8490C0, self, edx_, {a1, a2, a3, a4}); }
+inline s32 STL_FillShipyardStock(Word a1, Word a2, Word a3) { return call<s32>(0x8493F0, 0, {a1, a2, a3}); }
+inline u32 function_849570(Word self, Word a1, Word a2, Word a3) { return call<u32>(0x849570, self, {a1, a2, a3}); }
+inline s32 function_8495B0(Word a1, Word a2, Word a3) { return call<s32>(0x8495B0, 0, {a1, a2, a3}); }
+inline s32 function_849630(Word self, Word a1, Word a2, Word a3) { return call<s32>(0x849630, self, {a1, a2, a3}); }
+}
+}

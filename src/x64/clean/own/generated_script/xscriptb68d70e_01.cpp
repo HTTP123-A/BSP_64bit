@@ -1,0 +1,314 @@
+// xscriptb68d70e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xscriptb68d70e_calls.h"
+
+namespace game::xscriptb68d70e {
+namespace {
+// B68D70
+// to polish: block left with break
+LuaObject* LuaObject_ResolveDotPath(LuaObject* self, LuaObject* luaObject, String* string, u8* to) {
+    exe::LuaObject_CopyConstruct(luaObject, self);
+    String string2{};
+    string2.length = 0;
+    string2.characters.address = 0;
+    char* characters{};
+    s32 length2{};
+    if (&string2 == string) {
+        length2 = 0;
+        characters = nullptr;
+    }
+    else {
+        exe::NativeString_Resize(&string2, string->length, 1);
+        characters = string2.characters.get();
+        if (string->length != 0) std::memcpy(characters, string->characters.get(), u32(string2.length));
+        length2 = string2.length;
+    }
+    *to = 1;
+    String string3{};
+    String string4{};
+    String string5{};
+    struct { LuaObject part; u8 rest[8]; } luaObject2_{};
+    LuaObject& luaObject2 = luaObject2_.part;
+    if (length2 == 0) {
+        if (!characters) return luaObject;
+    }
+    else {
+        bool leave = false;
+        s32 strcspn{};
+        char* singleton{};
+        char* p{};
+        char* characters2{};
+        char* singleton2{};
+        char* characters3{};
+        String* substring{};
+        String* substring2{};
+        do {
+            do {
+                string3.length = 0;
+                string3.characters.address = 0;
+                if (characters && length2 != 0) {
+                    strcspn = exe::strcspn(characters, 0xce3a70);
+                    if (strcspn != string2.length && strcspn >= 0) {
+                        substring = exe::NativeString_Substring(&string2, &string4, 0, strcspn);
+                        if (&string3 == substring) {
+                            characters3 = nullptr;
+                        }
+                        else {
+                            exe::NativeString_Resize(&string3, substring->length, 1);
+                            characters3 = string3.characters.get();
+                            if (substring->length != 0) std::memcpy(characters3, substring->characters.get(), u32(string3.length));
+                        }
+                        string4.destroy();
+                        substring2 = exe::NativeString_Substring(&string2, &string5, strcspn + 1, 0x7fffffff);
+                        if (&string2 != substring2) {
+                            exe::NativeString_Resize(&string2, substring2->length, 1);
+                            characters = string2.characters.get();
+                            if (substring2->length != 0) std::memcpy(characters, substring2->characters.get(), u32(string2.length));
+                        }
+                        characters2 = string5.characters.get();
+                        if (!characters2) {
+                            length2 = string2.length;
+                            break;
+                        }
+                        p = pointer<char>(string5.length + 1);
+                        singleton2 = exe::SizedStoragePool_GetSingleton(characters2);
+                        exe::SizedStoragePool_ReturnBlock(singleton2, singleton2, characters2, p, 1);
+                        length2 = string2.length;
+                        break;
+                    }
+                    length2 = string2.length;
+                }
+                exe::NativeString_Resize(&string3, length2, 1);
+                if (length2 == 0) {
+                    if (characters) std::memcpy(characters, pointer<void>(0xCE3A0Cu), 0u);
+                    characters3 = string3.characters.get();
+                }
+                else {
+                    characters3 = string3.characters.get();
+                    std::memcpy(characters3, characters, u32(string3.length));
+                    if (characters) {
+                        singleton = exe::SizedStoragePool_GetSingleton(0);
+                        exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, length2 + 1, 1);
+                    }
+                    string2.characters.address = 0;
+                    string2.length = 0;
+                    characters = nullptr;
+                    length2 = string2.length;
+                }
+            } while (false);
+            if (string3.length == 0) {
+                leave = true;
+                break;
+            }
+            const s32 kind = luaObject->kind;
+            if (kind != 0 && (kind != 2 || exe::function_A675A0(luaObject->words->state, luaObject->index) == 5)) {
+                exe::LuaObject_GetByNativeString(luaObject, &luaObject2, &string3);
+                const s32 kind2 = luaObject2.kind;
+                if (kind2 != 0 && kind2 == 2 && exe::function_A675A0(luaObject2.words->state, luaObject2.index) == 0) {
+                    auto* p2 = characters3 ? characters3 : pointer<char>(0x108FF2C);
+                    auto* result = exe::function_BF8417(p2);
+                    if (result || (characters3 && exe::stricmp(characters3, 0xce43bc) == 0)) {
+                        exe::LuaObject_Assign(&luaObject2, exe::LuaObject_GetByIndex(luaObject, &luaObject2.owned, result));
+                        if (luaObject2.accuracy50percentRange != 0) {
+                            exe::LuaStateOwner_ReleaseTrackedObject(luaObject2.owned, result, &luaObject2.owned, luaObject2.accuracy60percentRange, 1);
+                        }
+                    }
+                }
+                exe::LuaObject_Assign(luaObject, &luaObject2);
+                if (luaObject2.kind != 0) exe::LuaStateOwner_ReleaseTrackedObject(luaObject2.words, luaObject, &luaObject2, luaObject2.index, 1);
+            }
+            else {
+                *to = 0;
+            }
+            if (characters3) {
+                char* p3 = pointer<char>(string3.length + 1);
+                auto* singleton3 = exe::SizedStoragePool_GetSingleton(0);
+                exe::SizedStoragePool_ReturnBlock(singleton3, singleton3, characters3, p3, 1);
+            }
+        } while (length2 != 0);
+        if (!leave) {
+            if (!characters) return luaObject;
+        }
+        else {
+            *to = 0;
+            if (!characters3) {
+                if (!characters) return luaObject;
+            }
+            else {
+                auto* singleton4 = exe::SizedStoragePool_GetSingleton(0);
+                exe::SizedStoragePool_ReturnBlock(singleton4, singleton4, characters3, 1, 1);
+                if (!characters) return luaObject;
+            }
+        }
+    }
+    auto* singleton5 = exe::SizedStoragePool_GetSingleton(0);
+    exe::SizedStoragePool_ReturnBlock(singleton5, singleton5, characters, length2 + 1, 1);
+    return luaObject;
+}
+
+// B69380
+// to polish: block left with break
+s32 function_B69380(Object_4* self, Object_4* object, Object_4* object2) {
+    do {
+        s32 stricmp{};
+        if (object->field_0 == 0) {
+            stricmp = self->field_0 != 0 ? -1 : 0;
+        }
+        else {
+            if (self->field_0 == 0) break;
+            stricmp = exe::stricmp(object->field_4, self->field_4);
+        }
+        if (stricmp < 0) exe::function_B68130(object, self);
+    } while (false);
+    s32 stricmp2{};
+    do {
+        s32 stricmp3{};
+        if (object2->field_0 == 0) {
+            stricmp3 = object->field_0 != 0 ? -1 : 0;
+        }
+        else {
+            if (object->field_0 == 0) {
+                stricmp2 = self->field_0 != 0 ? -1 : 0;
+                break;
+            }
+            stricmp3 = exe::stricmp(object2->field_4, object->field_4);
+        }
+        if (stricmp3 < 0) stricmp3 = exe::function_B68130(object2, object);
+        if (object->field_0 == 0) {
+            stricmp2 = self->field_0 != 0 ? -1 : 0;
+        }
+        else {
+            if (self->field_0 == 0) return stricmp3;
+            stricmp2 = exe::stricmp(object->field_4, self->field_4);
+        }
+    } while (false);
+    if (stricmp2 >= 0) return stricmp2;
+    const s32 result = exe::function_B68130(object, self);
+    return result;
+}
+
+// B69420
+// to polish: 6 places without a name, block left with break
+void function_B69420(String* self, s32 extra, s32 arg1, s32 arg2, char* to) {
+    String& string2 = argumentObject<String>(2);
+    s32 value = extra * 2 + 2;
+    bool yes = value != arg1;
+    s32 value2{};
+    if (value >= arg1) {
+        value2 = extra;
+    }
+    else {
+        s32 value3 = extra;
+        s32 stricmp{};
+        for (;;) {
+            do {
+                if (at<s32>(self, value * 8) == 0) {
+                    stricmp = at<s32>(self, value * 8 + -8) != 0 ? -1 : 0;
+                }
+                else {
+                    if (at<s32>(self, value * 8 + -8) == 0) {
+                        value2 = value;
+                        break;
+                    }
+                    stricmp = exe::stricmp(at<s32>(self, value * 8 + 4), at<s32>(self, value * 8 + -4));
+                }
+                value2 = stricmp >= 0 ? value : value - 1;
+            } while (false);
+            auto* string3 = self + value2;
+            auto* string4 = self + value3;
+            string4->assign(*string3);
+            value = value2 * 2 + 2;
+            if (value >= arg1) break;
+            value3 = value2;
+        }
+        yes = value != arg1;
+    }
+    if (!yes) {
+        auto* string5 = advance(self, arg1 * 8 + -8);
+        auto* string6 = self + value2;
+        string6->assign(*string5);
+        value2 = arg1 - 1;
+    }
+    auto* characters = string2.characters.get();
+    String string{};
+    string.length = 0;
+    string.characters.address = 0;
+    if (&string != &string2) {
+        exe::NativeString_Resize(&string, string2.length, 1);
+        if (string2.length != 0) std::memcpy(string.characters.get(), characters, u32(string.length));
+    }
+    exe::function_B68220(self, value2, extra, string.length, string.characters);
+    if (characters) {
+        char* p = pointer<char>(string2.length + 1);
+        auto* singleton = exe::SizedStoragePool_GetSingleton(p);
+        exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, p, 1);
+    }
+}
+
+// B695E0
+void function_B695E0(String* self, s32 extra, String* string, s32 arg2, char* to, s32 arg4) {
+    String& string3 = argumentObject<String>(2);
+    string->assign(*self);
+    String string2{};
+    string2.length = 0;
+    string2.characters.address = 0;
+    auto* characters = string3.characters.get();
+    if (&string2 != &string3) {
+        exe::NativeString_Resize(&string2, string3.length, 1);
+        if (string3.length != 0) std::memcpy(string2.characters.get(), characters, u32(string2.length));
+    }
+    exe::function_B69420(self, 0, extra - s32(addressOf(self)) >> 3, string2.length, string2.characters);
+    if (characters) {
+        char* p = pointer<char>(string3.length + 1);
+        auto* singleton = exe::SizedStoragePool_GetSingleton(0);
+        exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, p, 1);
+    }
+}
+
+// B696C0
+// to polish: 3 places without a name
+void function_B696C0(Object_4* self, Object_4* object, Object_4* object2) {
+    const s32 value = s32(addressOf(object2) - addressOf(self)) >> 3;
+    if (value <= 40) {
+        exe::function_B69380(self, object, object2);
+        return;
+    }
+    const s32 value2 = value + 1;
+    const s32 value3 = value2 + s32((value2 >> 31) & 7) >> 3;
+    const s32 value4 = value3 * 8;
+    const s32 value5 = value3 * 16;
+    auto* object3 = advance(self, value4);
+    exe::function_B69380(self, object3, advance(self, value5));
+    exe::function_B69380(s32(addressOf(object)) - value4, object, advance(object, value4));
+    Object_4* object4 = pointer<Object_4>(s32(addressOf(object2)) - value4);
+    exe::function_B69380(s32(addressOf(object2)) - value5, object4, object2);
+    exe::function_B69380(object3, object, object4);
+}
+
+// B69740
+void function_B69740(String* self, s32 extra, u32, u32) {
+    const s32 value = extra - s32(addressOf(self)) >> 3;
+    s32 value2 = value - (value >> 31) >> 1;
+    auto* string2 = self + value2;
+    String string{};
+    while (value2 > 0) {
+        --string2;
+        --value2;
+        string.length = 0;
+        string.characters.address = 0;
+        string.assign(*string2);
+        exe::function_B69420(self, value2, value, string.length, string.characters);
+    }
+}
+
+x32::Rep rows[] = {
+    {0xB68D70, "auto_script", "LuaObject_ResolveDotPath", GAME_MEMBER(LuaObject_ResolveDotPath)},
+    {0xB69380, "auto_script", "function_B69380", GAME_REGISTERS(function_B69380)},
+    {0xB69420, "auto_script", "function_B69420", GAME_REGISTERS(function_B69420)},
+    {0xB695E0, "auto_script", "function_B695E0", GAME_REGISTERS(function_B695E0)},
+    {0xB696C0, "auto_script", "function_B696C0", GAME_REGISTERS(function_B696C0)},
+    {0xB69740, "auto_script", "function_B69740", GAME_REGISTERS(function_B69740)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

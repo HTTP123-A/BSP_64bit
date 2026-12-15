@@ -1,0 +1,13 @@
+// xscript6b7ea0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#pragma once
+#include "xscript6b7ea0e_types.h"
+
+namespace game::xscript6b7ea0e {
+
+namespace exe {
+inline s32 function_A67430(Word self, Word edx_) { return callRegisters<s32>(0xA67430, self, edx_); }
+inline s32 function_A675A0(Word self, Word edx_) { return callRegisters<s32>(0xA675A0, self, edx_); }
+inline float lua_tonumber(Word self, Word edx_) { return callFloatRegisters(0xA67770, self, edx_); }
+}
+}

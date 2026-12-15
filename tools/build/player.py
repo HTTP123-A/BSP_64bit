@@ -1,8 +1,9 @@
 # player.py - G2 prototype (docs/proposals/g2_one_tree.md): builds the PLAYER boot.exe and bsp_r4.dll from this repository alone, with exactly the commands,
-# flags and link order that autotrain's xbuild (autotrain/compile_tree.py + autotrain/build.py link) used for B10.11, then compares with the B10.11 freeze.
+# flags and link order that autotrain's xbuild (autotrain/compile_tree.py + autotrain/build.py link) used for B10.11, then compares with the freeze of the same tree (B10.13 = train G20).
 #   python -B tools/build/player.py [--jobs 8] [stage] [overlay] [modules] [runtime] [lib] [link] [renderer] [compare]     (no step named = all)
 # Inputs (all inside the repository or out/prebuilt):
-#   vendor/autotrain_x  = auto/X 207a4e870 (git archive), the tree that holds clean/own, clean/port.py, runtime, eh, imports, d3d9, patches, boot, renderer
+#   src/x64             = auto/B1013 3754c05f9 (B10.13) merged with history (step B, g2b); holds clean/own, clean/port.py, runtime, eh, imports, d3d9,
+#                         patches, boot, renderer. G2_TREE=vendor/autotrain_x G2_REF=G17 rebuilds B10.11 from the old archive copy (auto/X 207a4e870)
 #   vendor/bsp_src/src  = world_readers_x64 25d6bca (the BSP_SRC that port.py turns into clean/gen_src)
 #   vendor/src32/src    = 05203d8 (BSP_SRC32: ocean + shared, read by renderer/build.py)
 #   out/prebuilt        = game_core.lib (the copy in autotrain_x\game_core, sha d16f2960.., 15.12 14:27: B10.11 linked THIS one, not guest64's
@@ -12,7 +13,8 @@
 import concurrent.futures as F, glob, hashlib, json, os, re, shutil, struct, subprocess, sys, threading, time
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))).replace('\\', '/')
 REF_TREE = 'C:/BSP/Battlestation Pacifics/MOD/agents/sub/autotrain_x'
-REF_FREEZE = r'C:\BSP\Battlestation Pacifics\MOD\agents\sub\autotrain\obj\trains\G17\freeze'
+TREE = REPO + '/' + os.environ.get('G2_TREE', 'src/x64')                                            # the tree that is built
+REF_FREEZE = r'C:\BSP\Battlestation Pacifics\MOD\agents\sub\autotrain\obj\trains\%s\freeze' % os.environ.get('G2_REF', 'G20')
 REF_PDB = r'C:\BSP\Battlestation Pacifics\MOD\agents\sub\autotrain\obj\trains\X\freeze\boot.pdb'     # the PDB path written into B10.11
 OUT = REPO + '/out/player'; T = OUT + '/tree'; T += '_' * (len(REF_TREE) - len(T)); assert len(T) == len(REF_TREE)
 FREEZE = OUT + '/freeze'
@@ -28,7 +30,7 @@ def robocopy(a, b, *more):
     if r.returncode >= 8: sys.exit('robocopy %s: %s' % (a, r.stdout.decode('mbcs', 'replace')[-800:]))
 def stage():
     keep = [T + '/' + d for d in ('obj', 'clean/obj', 'clean/gen_src', 'clean/wrap', 'game_core', 'clean/clean.lib', 'proto/env64.txt')]
-    robocopy(REPO + '/vendor/autotrain_x', T, '/XD', *[k.replace('/', '\\') for k in keep[:-2]], '/XF', *[k.replace('/', '\\') for k in keep[-2:]])
+    robocopy(TREE, T, '/XD', *[k.replace('/', '\\') for k in keep[:-2]], '/XF', *[k.replace('/', '\\') for k in keep[-2:]])
     robocopy(REPO + '/vendor/bsp_src/src', OUT + '/bsp_src')
     robocopy(REPO + '/vendor/src32/src', OUT + '/src32/src')
     for src, dst in (('game_core.lib', 'game_core/game_core.lib'), ('bsp_guest.exe', 'obj/bsp_guest.exe'), ('env64.txt', 'proto/env64.txt')):
@@ -109,8 +111,9 @@ def runtime():
     log('runtime units', len(s['rt']), 'failed', len(bad))
 
 def lib(port):
-    """port.py lib: clean.lib = every module object in modules.json order, then the extra objects sorted. 'Committed' = present in the vendored archive"""
-    own = {os.path.relpath(os.path.join(d, f), REPO + '/vendor/autotrain_x/clean').replace('\\', '/') for d, _, fs in os.walk(REPO + '/vendor/autotrain_x/clean/own') for f in fs}
+    """port.py lib: clean.lib = every module object in modules.json order, then the extra objects sorted. 'Committed' = present in TREE (a git checkout: tracked files only)"""
+    own = {f[len('clean/'):] for f in subprocess.run(['git', '-C', TREE, 'ls-files', '-z', '--', 'clean/own'], capture_output=True, check=True).stdout.decode().split('\0') if f}
+    if not own: own = {os.path.relpath(os.path.join(d, f), TREE + '/clean').replace('\\', '/') for d, _, fs in os.walk(TREE + '/clean/own') for f in fs}
     C = port.C; NO = [n for n, m in port.MOD.items() if not os.path.exists(C + '\\obj\\' + n + '.obj') or 'own' in m and 'own/' + m['own'] not in own]
     O = [C + '\\obj\\' + n + '.obj' for n in port.MOD if n not in NO] + sorted({C + '\\obj\\x_' + os.path.basename(x)[:-4] + '.obj' for n, m in port.MOD.items() if n not in NO for x in m.get('extra', [])})
     open(C + '/obj/lib.rsp', 'w').write('\n'.join('"%s"' % o for o in O))

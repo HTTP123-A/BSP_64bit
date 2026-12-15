@@ -1,0 +1,1 @@
+00C5C491	collide	speed	after the exe's contact solver the speeds and turn rates of dynamic bodies are overwritten by a 64-bit solver that is close but not bit equal (fast=1); a body that differs by more than 5 m/s or 2 rad/s keeps the exe's result	src/modules/collide/hook/lg_dyn_adapter.cpp:291, src/modules/collide/fast/dyn_fast.h:1	[dyn64] replace=1 fast=1 max_dv=5 max_dw=2	open

@@ -1,0 +1,31 @@
+// xshared94d9f0e_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#pragma once
+#include "xshared94d9f0e_types.h"
+
+namespace game::xshared94d9f0e {
+constexpr u32 kTable_ZElement___TRedBlackTree_V__TOrderedMapElement_PBDVZString_iostdnet = 0xD251B0;   // table of functions
+constexpr u32 kTable_ZIterator___TRedBlackTree_V__TOrderedMapElement_PBDVZString_iostdnet = 0xD25084;   // table of functions
+constexpr u32 kTable_ZIterator___TRedBlackTree_V__TOrderedMapElement_PBDVZString_iostdnet_ = 0xD25064;   // table of functions
+constexpr u32 kTable_ZMemoryPooledObject_iostdnet = 0xD24F84;   // table of functions
+constexpr u32 kTable___IIterator_V__TOrderedMapElement_PBDVZString_iostdnet = 0xD24FEC;   // table of functions
+constexpr u32 kTable___TOrderedMapElement_PBDVZString_iostdnet = 0xD25198;   // table of functions
+inline Ref<Object_19>& g_F8AF18 = global<Ref<Object_19>>(0xF8AF18);
+namespace exe {
+inline s32 function_A51E40(Word self, Word a1) { return call<s32>(0xA51E40, self, {a1}); }
+inline ZElement___TRedBlackTree_V__TOrderedMapElement_PBDVZString_iostdnet* function_A51E50(Word a1) { return call<ZElement___TRedBlackTree_V__TOrderedMapElement_PBDVZString_iostdnet*>(0xA51E50, 0, {a1}); }
+inline s32 function_A51E70(Word a1) { return call<s32>(0xA51E70, 0, {a1}); }
+inline bool function_A53210(Word self) { return call<bool>(0xA53210, self); }
+inline s32 function_A53330(Word self, Word a1) { return call<s32>(0xA53330, self, {a1}); }
+inline s32 function_94CC50(Word self) { return call<s32>(0x94CC50, self); }
+inline Object_11* function_94CE00(Word self, Word a1) { return call<Object_11*>(0x94CE00, self, {a1}); }
+inline s32 function_94CF80(Word self, Word a1) { return call<s32>(0x94CF80, self, {a1}); }
+inline bool function_94D190(Word self, Word a1, Word a2) { return call<bool>(0x94D190, self, {a1, a2}); }
+inline s32 function_94D6A0(Word self, Word a1, Word a2) { return call<s32>(0x94D6A0, self, {a1, a2}); }
+inline Object_1* function_94D950(Word self, Word a1) { return call<Object_1*>(0x94D950, self, {a1}); }
+inline Object_1* function_94D9F0(Word self, Word a1) { return call<Object_1*>(0x94D9F0, self, {a1}); }
+inline ZElement___TRedBlackTree_V__TOrderedMapElement_PBDVZString_iostdnet* function_94DA50(Word self, Word a1) { return call<ZElement___TRedBlackTree_V__TOrderedMapElement_PBDVZString_iostdnet*>(0x94DA50, self, {a1}); }
+inline s32 function_94DAA0(Word self) { return call<s32>(0x94DAA0, self); }
+inline Object_8* function_94DC10(Word self, Word a1) { return call<Object_8*>(0x94DC10, self, {a1}); }
+}
+}

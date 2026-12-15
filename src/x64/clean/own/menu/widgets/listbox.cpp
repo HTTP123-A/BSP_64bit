@@ -1,0 +1,129 @@
+// listbox.cpp - lists of rows: which row is chosen, which can be chosen, showing and moving rows. A row is a widget; its userData says what it stands for.
+#include "list_parts.h"
+
+namespace menu {
+namespace {
+constexpr char kModule[] = "menu_listbox";
+Rows::Node* nodeAt(ListBox* w, s32 index) {                               // head = there is no such row
+    Rows::Node* node = w->rows.head->next.get();
+    for (; node != w->rows.head.get() && index != 0; --index) node = node->next.get();
+    return node;
+}
+Widget* rowInUse(const ListBox* w) { return chosenRow(w); }
+s32 chosenData(const ListBox* w) { const Widget* row = chosenRow(w); return row ? static_cast<s32>(row->userData) : -1; }
+s32 chosenIndex(const ListBox* w) {
+    s32 index = 0;
+    for (const Rows::Node* node = w->rows.head->next.get(); node != w->rows.head.get(); node = node->next.get(), ++index) if (node == w->chosen.get()) return index;
+    return -1;
+}
+bool hasUsableRow(const ListBox* w) {
+    for (const Ref<Widget>& row : w->rows) if (!row->isDisabled) return true;
+    return false;
+}
+void chooseRow(ListBox* w, Widget* row) {
+    if (!row) return;
+    if (!row->isDisabled)
+        for (Rows::Node* node = w->rows.head->next.get(); node != w->rows.head.get(); node = node->next.get())
+            if (node->value.get() == row) { choose(w, node); break; }
+    redrawRows(w);
+}
+void chooseIndex(ListBox* w, s32 index) {                                 // nothing, when that row cannot be chosen
+    chooseNone(w);
+    Rows::Node* node = nodeAt(w, index);
+    if (node != w->rows.head.get() && !node->value->isDisabled) choose(w, node);
+    redrawRows(w);
+}
+void chooseSilently(ListBox* w, s32 index) {                              // without telling the listener
+    const Ref<void> listener = w->rowListener;
+    w->rowListener.address = 0;
+    call(calls::kSelectRow, w, {index});
+    w->rowListener = listener;
+}
+void enableRow(ListBox* w, s32 index, bool on) {
+    Rows::Node* node = nodeAt(w, index);
+    if (node != w->rows.head.get()) node->value->isDisabled = !on;
+}
+void addRow(ListBox* w, Widget* row, u32 data, u32 a, u32 b) { row->userData = data; call(0xA9D750, w, {row, a, b}); }
+void moveUp(ListBox* w, s32 count) {                                      // the last rows go down by half their height each
+    Rows::Node* node = w->rows.head.get();
+    for (; count > 0; --count) {
+        node = node->previous.get();
+        Widget* row = node->value.get();
+        row->position.y = static_cast<float>(static_cast<double>(row->size.y) * 0.5 + row->position.y);
+        recompose(row);
+    }
+}
+void loaded(ListBox* w) {
+    widgetLoaded(w);
+    callVirtual(w, 31);                                                   // places the rows
+    if (w->rows.count != 0) choose(w, w->rows.head->next.get());
+    redrawRows(w);
+}
+void setRowListener(ListBox* w, u32 listener) { w->rowListener.address = listener; }
+void setInputFilter(ListBox* w, u32 filter) { w->inputFilter = filter; }
+void setFlags(ListBox* w, u8 keepsRows, u8 b, u8 staysActive) { w->keepsRows = keepsRows; w->unknown11D = b; w->staysActive = staysActive; }
+void clearChoice(ListBox* w) { chooseNone(w); setActive(w, false); }
+void useOnly(ListBox* w, ListBox* a, ListBox* b) {                        // one of three lists is used now
+    if (a != w) clearChoice(a);
+    if (b != w) clearChoice(b);
+    setActive(w, true);
+}
+void setShare(ListBox* w, float share, bool layRows) {
+    w->unknown124 = share;
+    if (layRows) for (const Ref<Widget>& row : w->rows) call(0xA9BB70, w, {row, 1});
+}
+// in a list that is not in use all rows are drawn as out of use, but for the chosen one
+void setListActive(ListBox* w, u32 on) {
+    call(0xAA6A30, w, {on});
+    if (static_cast<u8>(on) || w->staysActive == static_cast<u8>(on)) return;
+    for (Rows::Node* node = w->rows.head->next.get(); node != w->rows.head.get(); node = node->next.get())
+        lookOfRow(w, node, node == w->chosen.get() ? RowLook::kChosen : RowLook::kOutOfUse);
+}
+void showList(ListBox* w, u32 on) {
+    call(0xAA8530, w, {on});
+    if (w->highlightNumber != -1) callVirtual(highlightOf(w), 13, {on});
+}
+void applyState(void*, Widget* part, s32 state) {                         // how one part of a row looks
+    if (kindOf(part) == kText) {
+        if (field<s32>(part, 0xEC) == 1 && call<bool>(0x425850, &field<String>(part, 0xF4), {Text("globals.live")})) setColour(part, {1, 1, 1, 1});
+        else callVirtual(part, 32, {state});
+    } else if (kindOf(part) == kIcon) setFrame(part, state);
+}
+void destroyList(ListBox* w) {
+    w->table = 0xD5BBF8;
+    w->names.destroy();
+    call(0xA9B740, &w->unknown14C);
+    call(0xA9B740, &w->rows);
+    call(kDestroyWidget, w);
+}
+Rows* rowsOf(ListBox* w) { return &w->rows; }
+s32 rowIsUsable(const u8* s, s32 row) { return s[0xC + row] && !s[0x10C + row]; }
+
+x32::Rep rows[] = {
+    MENU_ROW(0xA9C920, chosenIndex),
+    MENU_ROW(0xA9C990, chosenData),
+    MENU_ROW(0xA9CA00, rowInUse),
+    MENU_ROW(0xA9BA40, hasUsableRow),
+    MENU_ROW(0xA9C740, chooseRow),
+    MENU_ROW(0xA9C7C0, chooseIndex),
+    MENU_ROW(0xA9C8F0, chooseSilently),
+    MENU_ROW(0xA9C380, enableRow),
+    MENU_ROW(0xA9DA30, addRow),
+    MENU_ROW(0xA9CC50, moveUp),
+    MENU_ROW(0xA9C050, loaded),
+    MENU_ROW(0xA9AC40, setRowListener),
+    MENU_ROW(0xA9AC70, setInputFilter),
+    MENU_ROW(0xA9AC90, setFlags),
+    MENU_ROW(0xA9AC50, rowsOf),
+    MENU_ROW(0xA9CDC0, clearChoice),
+    MENU_ROW2(0xA9CDF0, useOnly),
+    MENU_ROW(0xA9CEB0, setShare),
+    MENU_ROW(0xA9CD20, setListActive),
+    MENU_ROW(0xA9CCE0, showList),
+    MENU_ROW(0xA9B340, applyState),
+    MENU_ROW(0xA9E130, destroyList),
+    MENU_ROW(0x67C170, rowIsUsable),
+};
+const bool installed = game::install(rows);
+}  // namespace
+}  // namespace menu

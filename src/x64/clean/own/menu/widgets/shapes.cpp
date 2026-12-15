@@ -1,0 +1,226 @@
+// shapes.cpp - lines, curves, sections of a circle, frames, models, layers, grids, clip boxes, buttons: making, deleting, properties and other short functions.
+#include "text_parts.h"
+
+namespace menu {
+namespace {
+constexpr char kModule[] = "menu_shapes";
+
+// ---- line
+struct Line : Widget { Vector<Vec2> points; u32 unknownFC, unknown100; };
+AT_OFFSET(Line, unknownFC, 0xFC);
+void lineLoaded(Line* w) { widgetLoaded(w); callVirtual(w, 20, {&w->colour}); callVirtual(w, 32); }
+void lineReset(Line* w) {
+    w->points.clear();
+    w->unknownFC = 0;
+    call(0xAC2690, w, {4});                                               // room for four points
+    auto* element = static_cast<u32*>(firstElement(w));
+    element[4] = element[6] = 0;
+}
+void lineAddPoint(Line* w, float x, float y) { const Vec2 point{x, y}; call(0x4222C0, &w->points, {&point}); }
+
+// ---- curve
+struct Curve : Widget { GAP(EC, F8); Array<float> widths; GAP(104, 10C); Array<Vec2> points; GAP(118, 124); float unknown124, unknown128; GAP(12C, 140); };
+AT_OFFSET(Curve, points, 0x10C); AT_OFFSET(Curve, unknown124, 0x124);
+void curveLoaded(Curve* w) { widgetLoaded(w); w->isActive = 1; }
+void curveClear(Curve* w) { w->points.count = 0; call(0x818030, &w->widths, {0}); }
+void curveAdd(Curve* w, const Vec2* point, float width) { w->points.append(*point); w->widths.append(width); }
+void curveStart(Curve* w) {
+    w->table = 0xD5C7F8;
+    for (u32 offset = 0xEC; offset <= 0x13C; offset += 4) if (offset != 0x130) field<u32>(w, offset) = 0;
+    w->unknown124 = w->unknown128 = 1;
+}
+Curve* curveConstruct(Curve* w) { call(kConstructWidget, w, {kCurve}); curveStart(w); return w; }
+Curve* curveCopy(Curve* w, const Widget* from) { call(kCopyWidget, w, {from}); curveStart(w); return w; }                             // its points are not copied
+
+// ---- section of a circle
+struct Section : Widget { String textureName; GAP(F4, 114); Counted<CountedObject> texture; float textureArea[4]; GAP(128, 12C); };
+AT_OFFSET(Section, texture, 0x114);
+void sectionDestroy(Section* w) {
+    w->table = 0xD5C8E8;
+    w->texture.set(nullptr);
+    w->textureName.destroy();
+    call(kDestroyWidget, w);
+}
+void sectionSetTexture(Section* w, const String* name) {
+    if (call<bool>(kEqualNames, &w->textureName, {name})) return;
+    w->textureName.assign(name->view());
+    Vec2 size;
+    w->texture.address = call(0xAA2660, guiManager(), {&w->textureName, w->textureArea, &size, 1.0f});
+    callVirtual(w, 31);
+}
+
+// ---- frame: a box with a border, drawn from nine parts of a picture
+struct FrameState { Ref<void> texture; GAP(4, C); Vec2 place; GAP(14, 2C); };
+static_assert(sizeof(FrameState) == 0x2C);
+struct Frame : Widget { s16 state; GAP(EE, F0); Vector<FrameState> states; u8 isFixed; GAP(101, 104); String shader; Vec2 border, corner; };
+AT_OFFSET(Frame, isFixed, 0x100); static_assert(sizeof(Frame) == 0x11C);
+Frame* frameConstruct(Frame* w) {
+    call(kConstructWidget, w, {kFrame});
+    w->table = 0xD5D130;
+    w->state = -1;
+    w->states.construct();
+    w->isFixed = 1;
+    w->shader.construct();
+    w->border = {0.058333f, 0.058333f};
+    w->corner = {0.077777f, 0.077777f};
+    return w;
+}
+void frameDestroy(Frame* w) {
+    w->table = 0xD5D130;
+    w->shader.destroy();
+    call(0xAD21B0, &w->states);
+    call(kDestroyWidget, w);
+}
+s32 frameStates(const Frame* w) { return w->states.size(); }
+void frameLoaded(Frame* w) { widgetLoaded(w); callVirtual(w, 33, {0}); }
+void frameSelect(Frame* w, u32 state) {
+    const s16 index = static_cast<s16>(state);
+    if (index == w->state) return;
+    if (static_cast<u32>(index) >= static_cast<u32>(w->states.size()) && w->isFixed) return;
+    callVirtual(w, 32, {state});
+}
+void framePlace(Frame* w, const Vec2* place) {
+    w->pivot = *place;
+    recompose(w);
+    if (w->state == -1) return;
+    w->states[w->state].place = *place;
+    callVirtual(w, 34);
+}
+Vec2* frameStateSize(Frame* w, Vec2* to, s32 index) { callRegisters(0xACEB70, to, w->states[index].texture); return to; }
+
+// ---- model
+void modelDestroy(ModelWidget* w) {
+    w->table = 0xD5CF38;
+    w->resource.set(nullptr);
+    w->animation.destroy();
+    w->file.destroy();
+    call(kDestroyWidget, w);
+}
+void modelSetTransform(ModelWidget* w, const Vec3* turn, const Vec3* place) {
+    w->turn = *turn;
+    w->place = *place;
+    alignas(16) float matrix[16];
+    const Vec3 position = w->place, zero{};
+    const u32 made = callRegisters(0xB64470, matrix, &zero, {&position, &w->turn});
+    callVirtual(w->model.get(), 14, {made});
+}
+
+// ---- layer: a page with its own camera
+struct Layer : Widget { Counted<CountedObject> scene; u32 camera; u8 ownsScene; GAP(F5, FC); s32 priority; String name; };
+AT_OFFSET(Layer, name, 0x100);
+void layerDestroy(Layer* w) {
+    w->table = 0xD5BE38;
+    if (!w->ownsScene) w->scene.set(nullptr);
+    else {
+        call(0xAA4B30, guiManager(), {w->camera});
+        if (w->scene) call(0xB72250, w->scene);
+        w->scene.address = 0;
+    }
+    w->name.destroy();
+    call(kDestroyWidget, w);
+}
+void layerSetName(Layer* w, const String* name) { if (&w->name != name) w->name.assign(name->view()); }
+void layerWrite(Layer* w, void* writer) {
+    writeProperty(writer, "Priority", w->priority, 0);
+    call(kWriteWidget, w, {writer});
+}
+void writeWhole(void* writer, u32 nameType, u32 name, s32 value, s32 otherwise) {
+    if (!sameProperty(value, otherwise)) callVirtual(writer, 3, {nameType, name, kWholeProperty, value});
+}
+
+// ---- clip box
+struct ClipBox : Widget { GAP(EC, 104); Vec2 border; };
+constexpr Vec2 kUsualBorder{0.1f, 0.1f};
+void clipRead(ClipBox* w, void* reader) {
+    call(kReadWidget, w, {reader});
+    const Vec2 usual = kUsualBorder;
+    readProperty(reader, "BorderWidth", Property::at(kPairProperty, &w->border), Property::at(kPairProperty, &usual));
+    callVirtual(w, 9);
+}
+void clipWrite(ClipBox* w, void* writer) {
+    call(kWriteWidget, w, {writer});
+    const Vec2 usual = kUsualBorder;
+    writeProperty(writer, "BorderWidth", Property::at(kPairProperty, &w->border), Property::at(kPairProperty, &usual));
+}
+
+// ---- grid
+struct Grid : Widget { Vector<u8> columns; u32 unknownFC, unknown100; Vec2 cellSize; u8 unknown10C; GAP(10D, 110); float unknown110, unknown114; Ref<Widget> group; float unknown11C, unknown120; };
+static_assert(sizeof(Grid) == 0x124);
+Grid* gridConstruct(Grid* w) {
+    call(kConstructWidget, w, {kGrid});
+    w->table = 0xD5CE60;
+    w->columns.construct();
+    w->unknownFC = w->unknown100 = 0;
+    w->cellSize = {};
+    w->unknown10C = 1;
+    w->unknown110 = w->unknown114 = w->unknown11C = w->unknown120 = 0;
+    w->group.address = 0;
+    return w;
+}
+void gridDestroy(Grid* w) {
+    w->table = 0xD5CE60;
+    call(0xACB9B0, w, {0});                                               // no cells
+    if (w->columns.first) {
+        callRegisters(0xACA730, w->columns.first, w->columns.last, {&w->columns, w});
+        game::release(w->columns.first.get());
+    }
+    w->columns.construct();
+    call(kDestroyWidget, w);
+}
+void gridRead(Grid* w, void* reader) { call(kReadWidget, w, {reader}); readProperty(reader, "CellSize", Property::at(kPairProperty, &w->cellSize)); }
+void gridConstructed(Grid* w) {                                           // what is shown in the cells hangs below a group
+    call(calls::kGuiManager, 0);                                          // makes the manager if there is none yet
+    const OwnedString name("Visual_Group");
+    setRef(w->group, callRegisters<Widget*>(0xAA6640, kGroup, &name, {0}));
+    call(0xAAA5A0, w, {w->group, 0});
+}
+
+// ---- button
+struct Button : Widget { u32 unknownEC; Ref<Widget> label; String labelName; };
+void buttonRead(Button* w, void* reader) {
+    call(kReadWidget, w, {reader});
+    readProperty(reader, "Label", Property::at(kTextProperty, &w->labelName), {kTextProperty, calls::kEmptyText});
+    if (!w->labelName.isEmpty()) setRef(w->label, call<Widget*>(0xAA7E00, w, {&w->labelName, 1}));
+    if (w->label) callVirtual(w->label.get(), 32, {w->isDisabled ? 3 : 0});
+}
+void buttonWrite(Button* w, void* writer) {
+    call(kWriteWidget, w, {writer});
+    writeProperty(writer, "Label", {kTextProperty, w->labelName.characters ? w->labelName.characters.address : 0xF8BD44}, {kTextProperty, calls::kEmptyText});
+}
+
+x32::Rep rows[] = {
+    MENU_ROW(0xAC1BB0, lineLoaded),
+    MENU_ROW(0xAC2950, lineReset),
+    MENU_ROW(0xAC2DC0, lineAddPoint),
+    MENU_ROW(0xABC040, curveLoaded),
+    MENU_ROW(0xABC920, curveClear),
+    MENU_ROW(0xABC970, curveAdd),
+    MENU_ROW(0xABE030, curveConstruct),
+    MENU_ROW(0xABE100, curveCopy),
+    MENU_ROW(0xABF4F0, sectionDestroy),
+    MENU_ROW(0xABF6F0, sectionSetTexture),
+    MENU_ROW(0xAD2600, frameConstruct),
+    MENU_ROW(0xAD2880, frameDestroy),
+    MENU_ROW(0xAD2720, frameStates),
+    MENU_ROW(0xACEB50, frameLoaded),
+    MENU_ROW(0xACF070, frameSelect),
+    MENU_ROW(0xACF1D0, framePlace),
+    MENU_ROW(0xACF0C0, frameStateSize),
+    MENU_ROW(0xACC7B0, modelDestroy),
+    MENU_ROW(0xACBEC0, modelSetTransform),
+    MENU_ROW(0xAC5480, layerDestroy),
+    MENU_ROW(0xAC57E0, layerSetName),
+    MENU_ROW(0xAC4D30, layerWrite),
+    MENU_ROW(0xAC4AD0, writeWhole),
+    MENU_ROW(0xACE650, clipRead),
+    MENU_ROW(0xACE6D0, clipWrite),
+    MENU_ROW(0xACB0A0, gridConstruct),
+    MENU_ROW(0xACBBF0, gridDestroy),
+    MENU_ROW(0xAC9900, gridRead),
+    MENU_ROW(0xACA0B0, gridConstructed),
+    MENU_ROW(0xAABD70, buttonRead),
+    MENU_ROW(0xAAC270, buttonWrite),
+};
+const bool installed = game::install(rows);
+}  // namespace
+}  // namespace menu

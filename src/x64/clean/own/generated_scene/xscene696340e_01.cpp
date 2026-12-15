@@ -1,0 +1,311 @@
+// xscene696340e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xscene696340e_calls.h"
+
+namespace game::xscene696340e {
+namespace {
+// 696340
+s32 ObserverEndpoint_NotifySlot08(ObserverEndpoint* self) {
+    return exe::ObserverEdges_DispatchSchedule(self, kFunction_ObserverEndpoint_InvokeCallbackSlot08);
+}
+
+// 6AC260
+Vec3* Entity_ForwardXZNormalized(Entity* self, EntityPose* entityPose, Vec3* to) {
+    if (self->worldIsFresh == 0) exe::EntityPose_RefreshWorld(self, entityPose);
+    Vector3f vector3f{};
+    vector3f.field_0 = self->field_EC;
+    vector3f.field_8 = self->field_F4;
+    vector3f.field_4 = 0.0f;
+    const float length2 = exe::Vector3f_Length(&vector3f);
+    const float x = !(length2 > 0.0f) ? 0.0f : 1.0f / length2;
+    to->x = x * vector3f.field_0;
+    to->y = 0.0f * x;
+    to->z = x * vector3f.field_8;
+    return to;
+}
+
+// 6AC490
+void BuildingPad_SetOccupant(BuildingPad* self, Observer* observer) {
+    auto* object = &self->field_1E4;
+    auto* observer_14 = object->observer_14.get();
+    if (observer_14 != observer) {
+        if (observer_14) exe::Observer_UnregisterPair(observer_14, object);
+        object->observer_14.address = addressOf(observer);
+        if (observer) exe::Observer_RegisterPair(observer, object);
+    }
+}
+
+// 6AC4D0
+void EntryList_RegisterWithManager21D0(EntryList* self) {
+    if (g_E188A8->landingTroopManager_21D0) {
+        auto* object = &self->field_1FC;
+        auto* child_0 = object->field_4->field_0.get();
+        for (;;) {
+            auto* child_4 = object->field_4.get();
+            if (child_0 == child_4) break;
+            auto* child_8 = child_0->field_8.get();
+            s32 value_0 = child_8->field_0;
+            if (value_0 == 0) value_0 = child_8->field_8;
+            const s32 value = value_0 == 0 ? 0 : value_0 + 484;
+            exe::LandingTroopManager_RemoveShip(g_E188A8->landingTroopManager_21D0, value, 0);
+            child_0 = child_0->field_0.get();
+        }
+    }
+}
+
+// 6AE280
+// to polish: 4 places without a name, block left with break
+void MissionLoad_ResolveEntityRefByStringKey(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, SizedStoragePool* sizedStoragePool) {
+    LuaObject& luaObject2 = argumentObject<LuaObject>(1);
+    Object_17& local2 = argumentObject<Object_17>(6);
+    LuaObject luaObject{};
+    exe::LuaObject_GetByNativeString(&luaObject2, &luaObject, &local2);
+    Object_14 local{};
+    String string{};
+    exe::NativeString_Substring(exe::NativeString_Assign(&string, exe::LuaObject_GetString(&luaObject)), &local, 3, 0x7fffffff);
+    string.destroy();
+    SizedStoragePool* sizedStoragePool_4{};
+    bool leave{};
+    SizedStoragePool* sizedStoragePool2{};
+    SizedStoragePool* singleton{};
+    SizedStoragePool* sizedStoragePool_42{};
+    s32 value2{};
+    SizedStoragePool* sizedStoragePool_43{};
+    SizedStoragePool* setLightUserdata{};
+    do {
+        auto* sizedStoragePool_44 = local.sizedStoragePool_4.get();
+        leave = false;
+        if (sizedStoragePool_44) {
+            if (exe::stricmp(sizedStoragePool_44, 0xceb488) == 0) {
+                value2 = 0;
+                setLightUserdata = exe::LuaObject_SetLightUserdata(&luaObject2, &local2, value2);
+                sizedStoragePool_4 = local.sizedStoragePool_4.get();
+                if (sizedStoragePool_4) {
+                    leave = true;
+                    break;
+                }
+                exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_Destruct(&luaObject, setLightUserdata));
+                sizedStoragePool_43 = local2.sizedStoragePool_4.get();
+                if (sizedStoragePool_43) {
+                    sizedStoragePool2 = pointer<SizedStoragePool>(local2.field_0 + 1);
+                    singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool_43);
+                    exe::SizedStoragePool_ReturnBlock(singleton, singleton, sizedStoragePool_43, sizedStoragePool2, 1);
+                }
+                return;
+            }
+            sizedStoragePool_42 = local.sizedStoragePool_4.get();
+            if (sizedStoragePool_42) break;
+        }
+        sizedStoragePool_42 = pointer<SizedStoragePool>(0xE198FC);
+    } while (false);
+    if (!leave) {
+        const s32 value = u16(exe::function_BF8417(sizedStoragePool_42));
+        if (value >= g_F89A10) {
+            value2 = at<s32>(g_F89AA8, (value - g_F89A60) * 16 + 12);
+            setLightUserdata = exe::LuaObject_SetLightUserdata(&luaObject2, &local2, value2);
+            sizedStoragePool_4 = local.sizedStoragePool_4.get();
+            if (!sizedStoragePool_4) {
+                exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_Destruct(&luaObject, setLightUserdata));
+                sizedStoragePool_43 = local2.sizedStoragePool_4.get();
+                if (sizedStoragePool_43) {
+                    sizedStoragePool2 = pointer<SizedStoragePool>(local2.field_0 + 1);
+                    singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool_43);
+                    exe::SizedStoragePool_ReturnBlock(singleton, singleton, sizedStoragePool_43, sizedStoragePool2, 1);
+                }
+                return;
+            }
+        }
+        else {
+            value2 = at<s32>(g_F89A54, (value - g_F89A0C) * 16 + 12);
+            setLightUserdata = exe::LuaObject_SetLightUserdata(&luaObject2, &local2, value2);
+            sizedStoragePool_4 = local.sizedStoragePool_4.get();
+            if (!sizedStoragePool_4) {
+                exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_Destruct(&luaObject, setLightUserdata));
+                sizedStoragePool_43 = local2.sizedStoragePool_4.get();
+                if (sizedStoragePool_43) {
+                    sizedStoragePool2 = pointer<SizedStoragePool>(local2.field_0 + 1);
+                    singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool_43);
+                    exe::SizedStoragePool_ReturnBlock(singleton, singleton, sizedStoragePool_43, sizedStoragePool2, 1);
+                }
+                return;
+            }
+        }
+    }
+    SizedStoragePool* sizedStoragePool3 = pointer<SizedStoragePool>(local.field_0 + 1);
+    auto* singleton2 = exe::SizedStoragePool_GetSingleton(sizedStoragePool_4);
+    setLightUserdata = exe::SizedStoragePool_ReturnBlock(singleton2, singleton2, sizedStoragePool_4, sizedStoragePool3, 1);
+    exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_Destruct(&luaObject, setLightUserdata));
+    sizedStoragePool_43 = local2.sizedStoragePool_4.get();
+    if (sizedStoragePool_43) {
+        sizedStoragePool2 = pointer<SizedStoragePool>(local2.field_0 + 1);
+        singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool_43);
+        exe::SizedStoragePool_ReturnBlock(singleton, singleton, sizedStoragePool_43, sizedStoragePool2, 1);
+    }
+}
+
+// 6AE870
+// to polish: 4 places without a name, block left with break
+void MissionLoad_ResolveEntityRefByNumberKey(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
+    LuaObject& luaObject2 = argumentObject<LuaObject>(1);
+    const s32 value = s32(luaObject2.owned);
+    LuaObject luaObject{};
+    exe::LuaObject_GetByIndex(&luaObject2, &luaObject, value);
+    Object_14 local{};
+    String string{};
+    exe::NativeString_Substring(exe::NativeString_Assign(&string, exe::LuaObject_GetString(&luaObject)), &local, 3, 0x7fffffff);
+    string.destroy();
+    SizedStoragePool* sizedStoragePool_4{};
+    SizedStoragePool* sizedStoragePool_42{};
+    s32 value3{};
+    bool leave{};
+    do {
+        auto* sizedStoragePool_43 = local.sizedStoragePool_4.get();
+        leave = false;
+        if (sizedStoragePool_43) {
+            if (exe::stricmp(sizedStoragePool_43, 0xceb488) == 0) {
+                value3 = 0;
+                exe::LuaObject_SetLightUserdataAtIndex(&luaObject2, value, value3);
+                sizedStoragePool_4 = local.sizedStoragePool_4.get();
+                if (!sizedStoragePool_4) {
+                    exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_Destruct(&luaObject, sizedStoragePool_4));
+                    return;
+                }
+                leave = true;
+                break;
+            }
+            sizedStoragePool_42 = local.sizedStoragePool_4.get();
+            if (sizedStoragePool_42) break;
+        }
+        sizedStoragePool_42 = pointer<SizedStoragePool>(0xE198FC);
+    } while (false);
+    if (!leave) {
+        const s32 value2 = u16(exe::function_BF8417(sizedStoragePool_42));
+        if (value2 >= g_F89A10) {
+            value3 = at<s32>(g_F89AA8, (value2 - g_F89A60) * 16 + 12);
+            exe::LuaObject_SetLightUserdataAtIndex(&luaObject2, value, value3);
+            sizedStoragePool_4 = local.sizedStoragePool_4.get();
+            if (!sizedStoragePool_4) {
+                exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_Destruct(&luaObject, sizedStoragePool_4));
+                return;
+            }
+        }
+        else {
+            value3 = at<s32>(g_F89A54, (value2 - g_F89A0C) * 16 + 12);
+            exe::LuaObject_SetLightUserdataAtIndex(&luaObject2, value, value3);
+            sizedStoragePool_4 = local.sizedStoragePool_4.get();
+            if (!sizedStoragePool_4) {
+                exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_Destruct(&luaObject, sizedStoragePool_4));
+                return;
+            }
+        }
+    }
+    SizedStoragePool* sizedStoragePool = pointer<SizedStoragePool>(local.field_0 + 1);
+    auto* singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool);
+    sizedStoragePool_4 = exe::SizedStoragePool_ReturnBlock(singleton, singleton, sizedStoragePool_4, sizedStoragePool, 1);
+    exe::LuaObject_Destruct(&luaObject2, exe::LuaObject_Destruct(&luaObject, sizedStoragePool_4));
+}
+
+// 6AF3D0
+s32 EntityNetworkId_FromNameStub(s32 arg1, SizedStoragePool* returnBlock) {
+    if (returnBlock) {
+        SizedStoragePool* sizedStoragePool = pointer<SizedStoragePool>(arg1 + 1);
+        auto* singleton = exe::SizedStoragePool_GetSingleton(sizedStoragePool);
+        returnBlock = exe::SizedStoragePool_ReturnBlock(singleton, singleton, returnBlock, sizedStoragePool, 1);
+    }
+    return addressOf(returnBlock) & 0xFFFF0000u;
+}
+
+// 6AFE80
+MissionEntityNameMap* MissionEntityNameMap_Construct(MissionEntityNameMap* self) {
+    auto* object = &self->field_4;
+    self->field_0 = kTable_MissionEntityNameMap;
+    auto* allocateBlankNode = exe::STL_WarningTree28_AllocateBlankNode();
+    object->field_4.address = addressOf(allocateBlankNode);
+    allocateBlankNode->field_19 = 1;
+    auto* child_4 = object->field_4.get();
+    child_4->field_4.address = addressOf(child_4);
+    auto* child_42 = object->field_4.get();
+    child_42->field_0.address = addressOf(child_42);
+    auto* child_43 = object->field_4.get();
+    child_43->field_8.address = addressOf(child_43);
+    object->field_8 = 0;
+    return self;
+}
+
+// 6AFEC0
+MissionEntityNameMap* MissionEntityNameMap_ScalarDeletingDestructor(MissionEntityNameMap* self, u32 arg1) {
+    auto* object = &self->field_4;
+    self->field_0 = kTable_MissionEntityNameMap;
+    auto* child_4 = object->field_4.get();
+    u32 local[2]{};
+    exe::STL_NativeStringIntTree_EraseRange(object, local, object, child_4->field_0, object, child_4);
+    exe::free(object->field_4);
+    object->field_4.address = 0;
+    object->field_8 = 0;
+    if (arg1 & 1) exe::free(self);
+    return self;
+}
+
+// 6BC030
+bool Entity_VKindIs1Or2(Entity* self) {
+    const s32 result = callVirtual<s32>(self, 3 /* SetName */);
+    if (result != 1 && result != 2) return false;
+    return true;
+}
+
+// 6D2120
+s32 Entity_NthPartOfType0C(Entity* self, s32 arg1) {
+    u32 value = 0u;
+    s32 value2 = 0;
+    for (;;) {
+        auto* child_348 = self->field_348.get();
+        if (!child_348 || value >= u32(self->field_34C - s32(addressOf(child_348)) >> 2)) return 0;
+        auto* child_3482 = self->field_348.get();
+        const s32 value3 = addressOf(child_3482 + s32(value));
+        if (child_3482[s32(value)]->field_4 == 12) {
+            if (value2 == arg1) return value3;
+            ++value2;
+        }
+        ++value;
+    }
+}
+
+// 6D2190
+ScenePosition* ScenePosition_FromNamedEntity(ScenePosition* self, ScenePropertyBag* scenePropertyBag, s32 arg1, Vec3* to) {
+    self->field_0 = to->x;
+    self->field_4 = to->y;
+    self->field_8 = to->z;
+    auto* find = exe::ScenePropertyBag_Find(scenePropertyBag, arg1);
+    if (find) {
+        const s32 stringValue = exe::SceneProperty_GetStringValue(find);
+        auto* entityByName = exe::EntityRegistry_FindEntityByName(g_E188A8->entityRegistry_19CC, stringValue);
+        if (entityByName) {
+            if (entityByName->worldValid == 0) exe::EntityPose_RefreshWorld(entityByName, entityByName);
+            self->field_0 = entityByName->field_FC;
+            self->field_4 = entityByName->field_100;
+            self->field_8 = entityByName->field_104;
+        }
+    }
+    return self;
+}
+
+// ---- functions whose arguments come in registers
+void enter_6AC260(Cpu& c) { enterPrivate(c, 1, [&] { return Entity_ForwardXZNormalized(incoming<Entity*>(c.ecx), incoming<EntityPose*>(c.eax), incomingArgument<Vec3*>(c, 0)); }); }
+
+x32::Rep rows[] = {
+    {0x696340, "auto_scene", "ObserverEndpoint_NotifySlot08", GAME_MEMBER(ObserverEndpoint_NotifySlot08)},
+    {0x6AC260, "auto_scene", "Entity_ForwardXZNormalized", enter_6AC260},
+    {0x6AC490, "auto_scene", "BuildingPad_SetOccupant", GAME_MEMBER(BuildingPad_SetOccupant)},
+    {0x6AC4D0, "auto_scene", "EntryList_RegisterWithManager21D0", GAME_MEMBER(EntryList_RegisterWithManager21D0)},
+    {0x6AE280, "auto_scene", "MissionLoad_ResolveEntityRefByStringKey", GAME_STDCALL(MissionLoad_ResolveEntityRefByStringKey)},
+    {0x6AE870, "auto_scene", "MissionLoad_ResolveEntityRefByNumberKey", GAME_STDCALL(MissionLoad_ResolveEntityRefByNumberKey)},
+    {0x6AF3D0, "auto_scene", "EntityNetworkId_FromNameStub", GAME_STDCALL(EntityNetworkId_FromNameStub)},
+    {0x6AFE80, "auto_scene", "MissionEntityNameMap_Construct", GAME_MEMBER(MissionEntityNameMap_Construct)},
+    {0x6AFEC0, "auto_scene", "MissionEntityNameMap_ScalarDeletingDestructor", GAME_MEMBER(MissionEntityNameMap_ScalarDeletingDestructor)},
+    {0x6BC030, "auto_scene", "Entity_VKindIs1Or2", GAME_MEMBER(Entity_VKindIs1Or2)},
+    {0x6D2120, "auto_scene", "Entity_NthPartOfType0C", GAME_MEMBER(Entity_NthPartOfType0C)},
+    {0x6D2190, "auto_scene", "ScenePosition_FromNamedEntity", GAME_REGISTERS(ScenePosition_FromNamedEntity)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

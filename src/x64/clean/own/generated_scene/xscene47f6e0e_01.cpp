@@ -1,0 +1,162 @@
+// xscene47f6e0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xscene47f6e0e_calls.h"
+
+namespace game::xscene47f6e0e {
+namespace {
+// 47F6E0
+// to polish: 7 places without a name
+void function_47F6E0(Object_1* object, Object_1* object2, Object_2* object3) {
+    auto* object4 = as<Object_3>(advance(object, 20));
+    while (object != object2) {
+        object += 6;
+        at<float>(object, -24) = object3->field_0;
+        object4 += 6;
+        at<float>(object4, -40) = object3->field_4;
+        at<float>(object4, -36) = object3->field_8;
+        at<float>(object4, -32) = object3->field_C;
+        at<float>(object4, -28) = object3->field_10;
+        at<float>(object4, -24) = object3->field_14;
+    }
+}
+
+// 47FE80
+// to polish: 12 places without a name
+void function_47FE80(Object_4* object, Object_4* object2, Object_5* object3) {
+    if (object != object2) {
+        auto* object4 = as<Object_6>(advance(object3, 20));
+        auto* object5 = as<Object_7>(advance(object2, 20));
+        do {
+            object5 += -6;
+            at<float>(object3, -24) = at<float>(object2, -24);
+            object2 += -6;
+            object4 += -6;
+            at<float>(object4, -16) = at<float>(object5, -16);
+            object3 += -6;
+            at<float>(object4, -12) = at<float>(object5, -12);
+            at<float>(object4, -8) = at<float>(object5, -8);
+            at<float>(object4, -4) = at<float>(object5, -4);
+            object4->field_0 = object5->field_0;
+        } while (object2 != object);
+    }
+}
+
+// 480810
+Vec3* Point3Array_SetAt(Point3PtrArray* self, s32 arg1, Vec3* to) {
+    auto* result = exe::function_7AD030(self, arg1);
+    result->x = to->x;
+    result->y = to->y;
+    result->z = to->z;
+    return result;
+}
+
+// 480860
+void Point3Array_SetAtDirty(Path* self, s32 arg1, Vec3* to) {
+    self->place = 0;
+    auto* result = exe::function_7AD030(self, arg1);
+    result->x = to->x;
+    result->y = to->y;
+    result->z = to->z;
+}
+
+// 480890
+void function_480890(Path* self, s32 arg1) {
+    self->place = 0;
+    exe::Point3PtrArray_AddPoint(self, arg1);
+}
+
+// 4808A0
+void Point3PtrArray_InsertAtDirty(Path* self, s32 arg1, s32 arg2) {
+    self->place = 0;
+    exe::Point3PtrArray_InsertAt(self, arg1, arg2);
+}
+
+// 4808B0
+void Point3PtrArray_EraseAtDirty(Path* self, s32 arg1) {
+    self->place = 0;
+    exe::Point3PtrArray_EraseAt(self, arg1);
+}
+
+// 4808F0
+Object_10* ScenePathRecord_Create() {
+    auto* allocate2 = as<Object_10>(allocate(32u));
+    if (!allocate2) return nullptr;
+    allocate2->field_0 = 0.0f;
+    allocate2->field_4 = 0.0f;
+    allocate2->field_8 = 0.0f;
+    allocate2->field_C = 0.0f;
+    allocate2->field_10 = 0.0f;
+    allocate2->field_14 = 0.0f;
+    allocate2->field_18 = 0.0f;
+    allocate2->field_1C = 0.0f;
+    return allocate2;
+}
+
+// 480960
+s32 ScenePathSource_GetWord174(Path* self) {
+    auto* child_14 = self->field_14.get();
+    return (addressOf(child_14) & 0xFFFF0000u) | child_14->field_174;
+}
+
+// 4809F0
+void TrafficWeights_Normalize(TrafficWeights* self) {
+    float x{};
+    if (exe::STL_Vector_Size(self) == 0) {
+        x = 0.0f;
+    }
+    else {
+        u32 value = 0u;
+        x = 0.0f;
+        for (;;) {
+            const u32 value2 = value + 1;
+            x = self->field_4.get()[s32(value)] + x;
+            if (value2 >= u32(exe::STL_Vector_Size(self))) break;
+            value = value2;
+        }
+    }
+    if (exe::STL_Vector_Size(self) != 0) {
+        u32 value3 = 0u;
+        for (;;) {
+            auto* child_4 = self->field_4.get();
+            const u32 value4 = value3 + 1;
+            child_4[s32(value3)] /= x;
+            if (value4 >= u32(exe::STL_Vector_Size(self))) break;
+            value3 = value4;
+        }
+    }
+}
+
+// 480B70
+Object_14* scene_runtime_detach(ListNode* self, Object_14* object) {
+    if (!object) return object;
+    self->field_18 = g_F876A4;
+    return callVirtual<Object_14*>(object, 69, {0});
+}
+
+// 480BA0
+void SceneEntity_OnDestroyedReleaseLinks(AnimEntity* self) {
+    if (self->field_174) callVirtual(self->field_174.get(), 2, {self});
+    auto* child_178 = self->field_178.get();
+    if (child_178) {
+        callVirtual(child_178, 1, {1});
+        self->field_178.address = 0;
+    }
+}
+
+x32::Rep rows[] = {
+    {0x47F6E0, "auto_scene", "function_47F6E0", GAME_CDECL(function_47F6E0)},
+    {0x47FE80, "auto_scene", "function_47FE80", GAME_CDECL(function_47FE80)},
+    {0x480810, "auto_scene", "Point3Array_SetAt", GAME_MEMBER(Point3Array_SetAt)},
+    {0x480860, "auto_scene", "Point3Array_SetAtDirty", GAME_MEMBER(Point3Array_SetAtDirty)},
+    {0x480890, "auto_scene", "function_480890", GAME_MEMBER(function_480890)},
+    {0x4808A0, "auto_scene", "Point3PtrArray_InsertAtDirty", GAME_MEMBER(Point3PtrArray_InsertAtDirty)},
+    {0x4808B0, "auto_scene", "Point3PtrArray_EraseAtDirty", GAME_MEMBER(Point3PtrArray_EraseAtDirty)},
+    {0x4808F0, "auto_scene", "ScenePathRecord_Create", GAME_STDCALL(ScenePathRecord_Create)},
+    {0x480960, "auto_scene", "ScenePathSource_GetWord174", GAME_MEMBER(ScenePathSource_GetWord174)},
+    {0x4809F0, "auto_scene", "TrafficWeights_Normalize", GAME_MEMBER(TrafficWeights_Normalize)},
+    {0x480B70, "auto_scene", "scene_runtime_detach", GAME_MEMBER(scene_runtime_detach)},
+    {0x480BA0, "auto_scene", "SceneEntity_OnDestroyedReleaseLinks", GAME_MEMBER(SceneEntity_OnDestroyedReleaseLinks)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

@@ -8,12 +8,14 @@ They live in the folder `assets\`, which you copy from a PC that has them (see b
 
 ## Requirements
 
+The setup script installs these; its list is `tools/setup/tools.json` (keep this table in step with it).
+
 | Tool | Version | Where to get it | Used for | Needed |
 |---|---|---|---|---|
 | Build Tools for Visual Studio 2022 | 17.x; workload **"Desktop development with C++"** with the components **MSVC v143 - VS 2022 C++ x64/x86 build tools** (the main PC has 14.44) and **Windows 11 SDK 10.0.26100** (or newer: `tools/build/toolchain.py` takes the newest SDK installed) | visualstudio.microsoft.com, "Tools for Visual Studio" | `cl`, `link`, `ml64` for the program, the renderer and the launcher; `vcvars32.bat` for the 32-bit patch stubs (`tools/lifter/patches/image.py`). Install into the **default folder** `C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools` (that step looks there, `docs/portability_todo.md` item 1); Community/Professional do not work yet | required |
 | `fxc.exe` (shader compiler) | from the Windows 11 SDK above (`C:\Program Files (x86)\Windows Kits\10\bin\<version>\x64\fxc.exe`) | comes with the SDK | compiles the ocean shaders of the renderer at build time (`build.py`, `renderer()`) | required |
 | `D3DCompiler_47.dll` | the copy in `C:\Windows\System32` | part of Windows 10/11 | the renderer compiles the game's shaders at run time (delay-loaded from System32 only) | already there |
-| Python | 3.12 or newer (3.12.10 on the main PC), 64-bit, "Add python.exe to PATH" ticked | python.org | `build.py`, the translator `tools/lifter`, `tools/*.py`, `tools/setup/setup.ps1` | required |
+| Python | 3.12 or newer (3.12.10 on the main PC), 64-bit, "Add python.exe to PATH" ticked | python.org | `build.py`, the translator `tools/lifter`, `tools/*.py` | required |
 | pip package `capstone` | 5.x (5.0.7 on the main PC) | `python -m pip install capstone` (the setup script does it) | disassembles the game's program for the translator. It is the only package outside the Python standard library that the tools import | required |
 | Git for Windows | 2.x | git-scm.com | clone, update; `build.py` writes the commit of a build into `out/stamps/built` | required |
 | Disk | NTFS, **40 GB** free on the drive of the repository (`assets\` 25 GB, `out\` build files several GB) | | `assets\` and `out\game` must be on the same drive (hard links) | required |
@@ -24,39 +26,30 @@ They live in the folder `assets\`, which you copy from a PC that has them (see b
 
 The repository path must contain only plain ASCII letters (no accented characters), for example `C:\BSP\BSP_Source`.
 
-## Quick start on a new PC: clone, copy `assets\`, run one script, play
+## Install: three steps
 
-Takes about two hours, mostly the first build.
+Details, screenshots and problems: [docs/INSTALL_GUIDE.md](docs/INSTALL_GUIDE.md).
 
-1. **Install** everything marked "required" in [Requirements](#requirements).
-2. **Clone**, from your private GitHub repository (sign in to GitHub when Git asks):
-   ```
-   git clone <url of your private GitHub repository> C:\BSP\BSP_Source
-   ```
-   or without internet, through an external drive, e.g. `E:`:
-   ```
-   git clone --bare <folder of the repository on the old PC> E:\BSP_Source.git      (on the old PC)
-   git clone E:\BSP_Source.git C:\BSP\BSP_Source                                    (on the new PC)
-   ```
-3. **Copy `assets\`** (about 25 GB) from the old PC into the new clone, e.g. through the external drive. `robocopy` can resume an interrupted copy:
-   ```
-   robocopy <old repository>\assets E:\assets /E /R:1 /W:1 /MT:8
-   robocopy E:\assets C:\BSP\BSP_Source\assets /E /R:1 /W:1 /MT:8
-   ```
-   Check that `assets\layout.tsv` and `assets\ref\bsp_hybrid.exe` exist. Saves and options: after step 4, copy `out\game\user` of the old PC to the same place.
-4. **Run the setup script**
-   ```
-   cd C:\BSP\BSP_Source
-   powershell -ExecutionPolicy Bypass -File tools\setup\setup.ps1
-   ```
-   It checks Python, capstone, Visual Studio, the Windows SDK, Git, free space and `assets\` (on a problem it prints **ERROR** in red and stops before
-   changing anything), writes `local.json` for this PC, builds (`python -B build.py`, an hour or more the first time), places the game data into
-   `out\game` (`tools\build\assets.py place`, hard links: no extra space), makes the program for the player in `out\game` (`tools\package.py`), sets the
-   line `game=` of `out\game\boot.ini` and checks the result. `-CheckOnly`: only the checks. `-SkipBuild`: do not build, only set up `out\game` again.
-5. **Play**: open `out\game\Battlestations Pacific x64.exe`. Settings (window, sound, anti-aliasing, ...) are in `out\game\boot.ini`, edit with Notepad.
+1. **Get the game data.** You need your own copy of the game; no game file is in this repository.
+   - To **play** a built package: the installed game folder (the one with `movies`, `sound`, `models`).
+   - To **build**: clone this repository to a plain path (e.g. `git clone <url> C:\BSP\BSP_Source`) and copy the folder `assets\`
+     (about 25 GB) from a PC that has it, e.g. `robocopy <old repository>\assets C:\BSP\BSP_Source\assets /E /R:1 /W:1 /MT:8`
+     (robocopy resumes an interrupted copy). Saves and options: later copy `out\game\user` of the old PC to the same place.
+2. **Double-click `tools\setup\setup.cmd`** and choose **Player** or **Builder**. It checks the PC (PASS/WARN/FAIL table), says per tool
+   `already present, skip` or `missing, will install`, shows the download size and time, asks, installs only what is missing
+   (Visual Studio 2022 Build Tools with the needed components, Python 3.12 + capstone, Git; for Player nothing is needed), checks again
+   and writes a log to `%LOCALAPPDATA%\BSP64`. The list of tools is [tools/setup/tools.json](tools/setup/tools.json); options in
+   [tools/setup/README.md](tools/setup/README.md). `-DryRun` / `-CheckOnly` show the plan without changing anything.
+3. **Next step**, printed by the script:
+   - Builder: it offers to build right away (`tools\setup\build_game.ps1`: writes `local.json`, `python -B build.py` (an hour or more the
+     first time), places the game data into `out\game` with hard links, packs, sets `game=` in `out\game\boot.ini`). Then open
+     `out\game\Battlestations Pacific x64.exe`.
+   - Player: unpack the package to a plain path and run `setup.cmd` (Player) with it: it finds the installed game (or asks) and writes
+     `game=<installed game folder>` into the package's `boot.ini` (backup kept). Then open `Battlestations Pacific x64.exe`.
 
-**Updates**: `git pull` (from GitHub; with the external drive, first `git push E:\BSP_Source.git main` on the old PC), then run the setup script
-again. Only what changed is built; `boot.ini` and the saves in `out\game\user` are kept.
+Settings (window, sound, anti-aliasing, ...) are in `boot.ini` next to the program, edit with Notepad.
+
+**Updates**: `git pull`, then run `tools\setup\build_game.ps1` (or `setup.cmd`, Builder) again. Only what changed is built; `boot.ini` and the saves in `out\game\user` are kept.
 
 ## Build by hand
 ```
@@ -122,7 +115,7 @@ from what; `out\stamps\built` = the commit). At the end it runs `tools\build\ass
    python -B tools\package.py --to out\game
    ```
    Builds the launcher, makes `out\package\BSP64` and copies it into `out\game`: its `bin\` is replaced, `boot.ini` and `user\` there are kept.
-   `powershell -ExecutionPolicy Bypass -File tools\setup\setup.ps1 -SkipBuild` does the same plus `assets.py place` and the `game=` line of `boot.ini`.
+   `powershell -ExecutionPolicy Bypass -File tools\setup\build_game.ps1 -SkipBuild` does the same plus `assets.py place` and the `game=` line of `boot.ini`.
 5. **Cleaning: what is safe to delete**
    | Safe (made again by the next build) | Keep |
    |---|---|
@@ -157,7 +150,7 @@ When something goes wrong in the game, keep the whole `logs` folder (it only hol
 | setup: `Windows SDK (fxc.exe) missing` | Visual Studio Installer, Modify, tick a Windows 11 SDK |
 | setup: `assets\ is missing N of M files` | copy `assets\` again (robocopy copies only what is missing) |
 | setup: `the folder path has accented characters` | move the repository to a plain path, e.g. `C:\BSP\BSP_Source` |
-| game: cannot find the game folder | run the setup script with `-SkipBuild`, or set `game=` in `out\game\boot.ini` to `<repository>\out\game` |
+| game: cannot find the game folder | run `tools\setup\build_game.ps1 -SkipBuild`, or set `game=` in `out\game\boot.ini` to `<repository>\out\game` |
 | game: cannot start the renderer (Direct3D 11) | update the graphics driver; details in `bin\bsp_r4lib.log` |
 | game: cannot open `bin\boot.exe` | an antivirus may block it |
 | build: `link ...` or `N files do not compile` | the messages above name the file; `python -B build.py` again builds only what is left |
@@ -173,7 +166,7 @@ When something goes wrong in the game, keep the whole `logs` folder (it only hol
 | `src/runtime` | the ground the translated code stands on: memory below 4 GB, threads, exceptions, start and end of the program |
 | `src/platform` | windows, input, files, sound, films, Direct3D 11 renderer |
 | `src/start` | the small program that the player opens, its `boot.ini` and help text |
-| `tools/lifter` | the translator; `tools/build`, `tools/pull`: parts of the build; `tools/setup`: setup of a new PC |
+| `tools/lifter` | the translator; `tools/build`, `tools/pull`: parts of the build; `tools/setup`: setup of a new PC (`setup.cmd`, `tools.json`) |
 | `config/replace.ini` | which of our functions run (`0` = the translated one); `config/game/bsp_ultra.ini`: game settings |
 | `assets/` | game data sorted by kind (not in git, only `assets/layout.tsv`, the map of every file to its place in the game folder) |
 | `docs` | `HOW_TO.md` change a rule, add a feature; `BEHAVIOUR_CHANGES.md`; `CHANGES.md`; `TRANSLATED.md`; `portability_todo.md`; `git_scan.md` |

@@ -1,0 +1,442 @@
+// xeffects729420e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xeffects729420e_calls.h"
+
+namespace game::xeffects729420e {
+namespace {
+// 729420
+void NativeParticlePopulationLock_ClearBase(s32* self) {
+    g_108FF50 = 0;
+    *self = kText_A;
+}
+
+// 7401B0
+// to polish: 3 places without a name
+void RefPairHolder_ReleaseAll(RefPairHolder* self) {
+    auto* child_18 = self->field_18.get();
+    const s32 global_CE2220 = g_CE2220;
+    if (child_18) {
+        if (call<s32>(u32(global_CE2220), 0, {advance(child_18, 4)}) == 0) callVirtual(child_18, 0);
+        self->field_18.address = 0;
+    }
+    auto* child_1C = self->field_1C.get();
+    if (child_1C) {
+        if (call<s32>(u32(global_CE2220), 0, {advance(child_1C, 4)}) == 0) callVirtual(child_1C, 0);
+        self->field_1C.address = 0;
+    }
+    auto* child_14 = self->field_14.get();
+    if (child_14) {
+        if (call<s32>(u32(global_CE2220), 0, {advance(child_14, 4)}) == 0) callVirtual(child_14, 0);
+        self->field_14.address = 0;
+    }
+    as<String>(self)->destroy();
+}
+
+// 740410
+DecalDefinition* DecalDefinition_Ctor(DecalDefinition* self) {
+    at<s32>(self, 0) = 0;
+    self->sizedStoragePool_4.address = 0;
+    self->field_14 = 0;
+    self->textureName = 0;
+    self->shaderName = 0;
+    String string{};
+    string.construct(pointer<char>(kText_decal_mvfm));
+    const s32 result = callVirtual<s32>(g_F8D394.get(), 13, {&string});
+    auto* characters = string.characters.get();
+    self->field_14 = result;
+    if (characters) {
+        char* p = pointer<char>(string.length + 1);
+        auto* singleton = exe::SizedStoragePool_GetSingleton(characters);
+        exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, p, 1);
+    }
+    return self;
+}
+
+// 7404D0
+// to polish: 8 places without a name
+void DecalListCFF230_Destruct(DecalListCFF230* self) {
+    self->vtable = kTable_DecalListCFF230;
+    for (u32 i = 0u; i < self->field_C; ++i) {
+        const s32 value = i * 4;
+        Object_9* object = pointer<Object_9>(at<s32>(self->field_8, value));
+        exe::RefChain_UnlinkAndRelease(object->field_20, object->field_1C);
+        Object_9* object2 = pointer<Object_9>(at<s32>(self->field_8, value));
+        auto* child_20 = object2->field_20.get();
+        auto* p = &object2->field_20;
+        if (child_20) {
+            letGo(child_20);
+            (*p).address = 0;
+        }
+        Object_9* object3 = pointer<Object_9>(at<s32>(self->field_8, value));
+        auto* child_10 = object3->field_10.get();
+        auto* p2 = &object3->field_10;
+        if (child_10) {
+            letGo(child_10);
+            (*p2).address = 0;
+        }
+        Object_9* object4 = pointer<Object_9>(at<s32>(self->field_8, value));
+        auto* child_1C = object4->field_1C.get();
+        auto* p3 = &object4->field_1C;
+        if (child_1C) {
+            letGo(child_1C);
+            (*p3).address = 0;
+        }
+        auto* p4 = as<Ref<Object_13>>(&self->field_8->items_0[value]);
+        auto* p42 = (*p4).get();
+        if (p42) {
+            letGo(p42);
+            (*p4).address = 0;
+        }
+    }
+    auto* p5 = &self->field_8;
+    exe::NativeDwordVector_Resize(p5, 0);
+    exe::NativeDwordVector_Resize(p5, 0);
+    exe::free(*p5);
+    exe::RefCounted_DestroyBase(self);
+}
+
+// 7407C0
+void DecalList_AddDecal(u32, u32, u32, u32) {
+    if (!(g_E1AEA8 & 1)) {
+        global<u32>(0xE1AEA8) |= 1;
+        String string{};
+        exe::NativeString_Assign(&string, kText_cDecalList_AddDecal);
+        auto* characters = string.characters.get();
+        g_E1AEA4 = 0;
+        if (characters) {
+            char* p = pointer<char>(string.length + 1);
+            auto* singleton = exe::SizedStoragePool_GetSingleton(p);
+            exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, p, 1);
+        }
+    }
+}
+
+// 740840
+// to polish: 64 places without a name
+DecalSystem* DecalSystem_LoadDefinitions(DecalSystem* self) {
+    struct { String part; u8 rest[120]; } string_{};
+    String& string = string_.part;
+    at<s32>(&string, 24) = addressOf(self);
+    exe::DecalSystem_BaseCtor(self);
+    self->field_0 = kTable_DecalSystem;
+    self->field_4 = 0;
+    self->field_8 = 0;
+    self->field_C = 0;
+    self->field_10.field_0.address = 0;
+    self->field_10.field_4 = 0u;
+    self->field_18 = 0u;
+    struct { LuaStateOwner part; u8 rest[1224]; } luaStateOwner_{};
+    LuaStateOwner& luaStateOwner = luaStateOwner_.part;
+    exe::LuaStateOwner_Construct(&luaStateOwner);
+    exe::LuaStateOwner_Open(&luaStateOwner, 1);
+    string.construct(pointer<char>(kText_scripts_datatables_decals_lua));
+    exe::LuaStateOwner_RunScriptWithOverrides(&luaStateOwner, &string, 0);
+    string.destroy();
+    exe::LuaObject_Destruct(advance(&string, 108), exe::LuaObject_GetByName(exe::LuaStateOwner_GetGlobals(&luaStateOwner, advance(&string, 108)), advance(&string, 88), kText_Decals));
+    exe::LuaObject_Construct(advance(&string, 68));
+    exe::LuaObject_Construct(advance(&string, 48));
+    exe::LuaObject_IterateFirst(advance(&string, 88), advance(&string, 68), advance(&string, 48));
+    LuaObject* isUnbound = pointer<LuaObject>(exe::LuaObject_IsUnbound(advance(&string, 48)));
+    while (u8(addressOf(isUnbound)) == 0) {
+        if (exe::LuaObject_IsString(advance(&string, 68))) {
+            auto* allocate2 = as<DecalDefinition>(allocate(40u));
+            string.length = addressOf(allocate2);
+            DecalDefinition* ctor{};
+            if (!allocate2) {
+                ctor = nullptr;
+            }
+            else {
+                ctor = exe::DecalDefinition_Ctor(allocate2);
+            }
+            auto* string2 = exe::LuaObject_GetString(advance(&string, 68));
+            string.length = addressOf(string2);
+            char* p{};
+            if (!string2) {
+                p = nullptr;
+            }
+            else {
+                p = pointer<char>(s32(std::strlen(as<char>(string2))));
+            }
+            char* p2 = pointer<char>(at<s32>(ctor, 0));
+            if (p != p2) {
+                if (!p) {
+                    auto* sizedStoragePool_4 = ctor->sizedStoragePool_4.get();
+                    if (sizedStoragePool_4) {
+                        auto* p3 = p2 + 1;
+                        auto* singleton = exe::SizedStoragePool_GetSingleton(p3);
+                        exe::SizedStoragePool_ReturnBlock(singleton, singleton, sizedStoragePool_4, p3, 1);
+                    }
+                    ctor->sizedStoragePool_4.address = 0;
+                    at<s32>(ctor, 0) = 0;
+                }
+                else {
+                    auto* allocateBlock = exe::SizedStoragePool_AllocateBlock(exe::SizedStoragePool_GetSingleton(p2), p + 1, 1);
+                    char* p4 = pointer<char>(at<s32>(ctor, 0));
+                    auto* sizedStoragePool_42 = ctor->sizedStoragePool_4.get();
+                    if (sizedStoragePool_42) {
+                        auto* p5 = p4 + 1;
+                        auto* singleton2 = exe::SizedStoragePool_GetSingleton(p5);
+                        exe::SizedStoragePool_ReturnBlock(singleton2, singleton2, sizedStoragePool_42, p5, 1);
+                    }
+                    ctor->sizedStoragePool_4.address = addressOf(allocateBlock);
+                    at<s32>(ctor, 0) = addressOf(p);
+                    p[s32(addressOf(allocateBlock))] = 0;
+                    string2 = pointer<DecalDefinition>(string.length);
+                }
+            }
+            auto* sizedStoragePool_43 = ctor->sizedStoragePool_4.get();
+            if (sizedStoragePool_43) std::memcpy(sizedStoragePool_43, string2, u32(at<s32>(ctor, 0)));
+            ctor->size = exe::LuaObject_GetNumber(exe::LuaObject_GetByName(advance(&string, 48), advance(&string, 28), kText_Size));
+            exe::LuaObject_Destruct(advance(&string, 28), 0);
+            ctor->radius = exe::LuaObject_GetNumber(exe::LuaObject_GetByName(advance(&string, 48), advance(&string, 28), kText_Radius));
+            exe::LuaObject_Destruct(advance(&string, 28), 0);
+            auto* integer = exe::LuaObject_GetInteger(exe::LuaObject_GetByName(advance(&string, 48), advance(&string, 28), kText_Maxnum));
+            ctor->maxCount.address = addressOf(integer);
+            exe::LuaObject_Destruct(advance(&string, 28), integer);
+            auto* string3 = exe::LuaObject_GetString(exe::LuaObject_GetByName(advance(&string, 48), advance(&string, 28), kText_Texture));
+            advance(&string, 8)->construct(as<char>(string3));
+            ctor->textureName = callVirtual<s32>(g_F8D394.get(), 25, {advance(&string, 8), 0});
+            char* returnBlock = pointer<char>(at<s32>(&string, 12));
+            if (returnBlock) {
+                char* p6 = pointer<char>(at<s32>(&string, 8) + 1);
+                auto* singleton3 = exe::SizedStoragePool_GetSingleton(p6);
+                returnBlock = exe::SizedStoragePool_ReturnBlock(singleton3, singleton3, returnBlock, p6, 1);
+            }
+            exe::LuaObject_Destruct(advance(&string, 28), returnBlock);
+            auto* string4 = exe::LuaObject_GetString(exe::LuaObject_GetByName(advance(&string, 48), advance(&string, 28), kText_Shader));
+            advance(&string, 16)->construct(as<char>(string4));
+            ctor->shaderName = callVirtual<s32>(g_F8D394.get(), 18, {advance(&string, 16)});
+            char* returnBlock2 = pointer<char>(at<s32>(&string, 20));
+            if (returnBlock2) {
+                char* p7 = pointer<char>(at<s32>(&string, 16) + 1);
+                auto* singleton4 = exe::SizedStoragePool_GetSingleton(p7);
+                returnBlock2 = exe::SizedStoragePool_ReturnBlock(singleton4, singleton4, returnBlock2, p7, 1);
+            }
+            exe::LuaObject_Destruct(advance(&string, 28), returnBlock2);
+            ctor->lifeTime = exe::LuaObject_GetNumber(exe::LuaObject_GetByName(advance(&string, 48), advance(&string, 28), kText_LifeTime));
+            exe::LuaObject_Destruct(advance(&string, 28), 0);
+            ctor->fadeOutTime = exe::LuaObject_GetNumber(exe::LuaObject_GetByName(advance(&string, 48), advance(&string, 28), kText_FadeOutTime));
+            exe::LuaObject_Destruct(advance(&string, 28), 0);
+            DecalSystem* decalSystem = pointer<DecalSystem>(at<s32>(&string, 24));
+            const u32 value_18 = decalSystem->field_18;
+            auto* decalRecordVector = &decalSystem->field_10;
+            if (decalRecordVector->field_4 == value_18) {
+                s32 value = value_18 * 2;
+                if (value <= 1) value = 1;
+                exe::DecalRecordVector_Reserve(decalRecordVector, value);
+            }
+            auto* p8 = as<Ref<DecalDefinition>>(decalRecordVector->field_0.get() + s32(decalRecordVector->field_4));
+            if (p8) (*p8).address = addressOf(ctor);
+            ++decalRecordVector->field_4;
+            self = pointer<DecalSystem>(at<s32>(&string, 24));
+        }
+        exe::LuaObject_IterateNext(advance(&string, 88), advance(&string, 68), advance(&string, 48));
+        isUnbound = pointer<LuaObject>(exe::LuaObject_IsUnbound(advance(&string, 48)));
+    }
+    exe::LuaObject_Destruct(advance(&string, 88), exe::LuaObject_Destruct(advance(&string, 68), exe::LuaObject_Destruct(advance(&string, 48), isUnbound)));
+    exe::LuaStateOwner_Close(&luaStateOwner);
+    return self;
+}
+
+// 740E10
+void DecalManager_Update(DecalManager* self, u32) {
+    if (!(g_E1AEB0 & 1)) {
+        global<u32>(0xE1AEB0) |= 1;
+        String string{};
+        exe::NativeString_Assign(&string, kText_cDecalManager_Update);
+        auto* characters = string.characters.get();
+        g_E1AEAC = 0;
+        if (characters) {
+            char* p = pointer<char>(string.length + 1);
+            auto* singleton = exe::SizedStoragePool_GetSingleton(p);
+            exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, p, 1);
+        }
+    }
+    s32 decals = self->decals;
+    const s32 value = decals + self->field_8 * 4;
+    while (decals != value) decals += 4;
+}
+
+// 740F10
+void DecalListCFF2A0_Destruct(DecalListCFF2A0* self) {
+    self->field_0 = kTable_DecalSystem;
+    for (u32 i = 0u; i < self->field_10.field_4; ++i) {
+        auto* child_0 = self->field_10.field_0.get();
+        auto* child_02 = child_0[i].get();
+        auto* p = as<s32>(child_0 + i);
+        if (child_02) {
+            exe::RefPairHolder_ReleaseAll(child_02);
+            exe::free_BF65AC(child_02);
+            *p = 0;
+        }
+    }
+    auto* decalRecordVector = &self->field_10;
+    exe::DecalRecordVector_Resize(decalRecordVector, 0);
+    exe::DecalRecordVector_Resize(decalRecordVector, 0);
+    exe::free(decalRecordVector->field_0);
+    auto* p2 = &self->field_4;
+    exe::NativeDwordVector_Resize_73EA40(p2, 0);
+    exe::free(*p2);
+    exe::DecalManager_Destruct(self);
+}
+
+// 743F40
+s32 thunk_BSP_Unit_ReleaseEffects(LandFort* self) {
+    return exe::Unit_ReleaseEffects(self);
+}
+
+// 745130
+void LandFort_SetEffectAnchor(LandFort* self, Vec3* to) {
+    self->field_100 = to->x;
+    self->field_104 = to->y;
+    self->field_108 = to->z;
+    auto* transform_8C = self->transform_8C.get();
+    if (!transform_8C) {
+        callVirtual(self->field_110.get(), 13, {&self->field_D0});
+        return;
+    }
+    if (!(transform_8C->flags & 2)) exe::Transform_RefreshWorldMatrix(transform_8C);
+    Object_26* table = pointer<Object_26>(self->field_110->table);
+    u32 local[16]{};
+    const s32 multiply4x4 = exe::Matrix_Multiply4x4(&self->field_D0, local, &transform_8C->world);
+    call(u32(table->field_34), self->field_110, {multiply4x4});
+}
+
+// 745FA0
+void LandFort_CreateDamageEffect(LandFort* self, Object_27* object, s32 arg2) {
+    PointEffect& pointEffect = argumentObject<PointEffect>(1);
+    auto* child_0 = pointEffect.field_0.get();
+    const s32 value_4A4 = self->field_4A4;
+    auto* object2 = as<Object_31>(advance(self->field_538.get(), 336));
+    Object_28 local2{};
+    local2.field_0 = 1.0f;
+    local2.field_4 = 0.0f;
+    local2.field_8 = 0.0f;
+    local2.field_C = 0.0f;
+    local2.field_10 = 0.0f;
+    local2.field_14 = 1.0f;
+    local2.field_18 = 0.0f;
+    local2.field_1C = 0.0f;
+    local2.field_20 = 0.0f;
+    local2.field_24 = 0.0f;
+    local2.field_28 = 1.0f;
+    local2.field_2C = 0.0f;
+    local2.field_30 = 0.0f;
+    local2.field_34 = 0.0f;
+    local2.field_38 = 0.0f;
+    local2.field_3C = 1.0f;
+    auto* child_4 = object2->field_4.get();
+    Ref<Object_30> local{};
+    local.address = addressOf(child_4);
+    local.address = 0;
+    auto* child_02 = child_4->items_0[s32(addressOf(child_0))].get();
+    if (child_02) {
+        local.address = addressOf(child_02);
+        hold(child_02);
+    }
+    auto* withParentMatrix = exe::PointEffect_CreateWithParentMatrix(&pointEffect, value_4A4, local, &local2, 1, 0, 0);
+    auto* withParentMatrix2 = (*withParentMatrix).get();
+    auto* child_03 = pointEffect.field_0.get();
+    if (child_03) {
+        letGo(child_03);
+        pointEffect.field_0.address = 0;
+    }
+    const s32 value_4 = bitsOf(pointEffect.field_4);
+    withParentMatrix2->field_9 = 1;
+    if (value_4 != 0) exe::LandFort_SetEffectAnchor(withParentMatrix2, self->field_538->field_28 + value_4 * 12);
+}
+
+// 7460E0
+Object_27* LandFort_CreateStateEffect(LandFort* self, Object_27* object, s32 arg2) {
+    PointEffect& pointEffect2 = argumentObject<PointEffect>(1);
+    Ref<Object_32> local{};
+    PointEffect pointEffect{};
+    Object_27* result{};
+    if (pointEffect2.field_0.get() == pointer<Object_27>(0x7)) {
+        auto* pointEffect_0 = self->field_740.pointEffect_0.get();
+        auto* effectReference = &self->field_740;
+        Object_27* adoptWithoutRetain = pointer<Object_27>(pointEffect_0 ? -1 : 0);
+        if (addressOf(adoptWithoutRetain) & 0xE186ECu) {
+            exe::PointEffect_StopChildren(pointEffect_0);
+            pointEffect_0->field_9 = 1;
+            adoptWithoutRetain = exe::EffectReference_AdoptWithoutRetain(effectReference, 0);
+        }
+        auto* retainedReference = &self->field_744;
+        if (self->field_744.pointEffect_0) return adoptWithoutRetain;
+        auto* child_538 = self->field_538.get();
+        if (!child_538->field_160) return child_538;
+        const s32 result2 = exe::function_744C40(&child_538->field_18, 0);
+        const s32 value_4A4 = self->field_4A4;
+        const s32 value = result2 + 24;
+        auto* child_5382 = self->field_538.get();
+        local.address = 0;
+        auto* child_160 = child_5382->field_160.get();
+        if (child_160) {
+            local.address = addressOf(child_160);
+            hold(child_160);
+        }
+        exe::RetainedReference_Assign(retainedReference, exe::PointEffect_Create(&pointEffect2, value_4A4, local, value, 1, 0, 0));
+        auto* child_0 = pointEffect2.field_0.get();
+        if (!child_0) {
+            result = child_0;
+        }
+        else {
+            result = call<Object_27*>(imported(kImport_InterlockedDecrement), 0, {&child_0->field_4});
+            if (!result) result = callVirtual<Object_27*>(child_0, 0);
+        }
+    }
+    else {
+        auto* pointEffect_02 = self->field_744.pointEffect_0.get();
+        auto* retainedReference2 = &self->field_744;
+        Object_27* adoptWithoutRetain2 = pointer<Object_27>(pointEffect_02 ? -1 : 0);
+        if (addressOf(adoptWithoutRetain2) & 0xE186ECu) {
+            exe::PointEffect_StopChildren(pointEffect_02);
+            pointEffect_02->field_9 = 1;
+            adoptWithoutRetain2 = exe::EffectReference_AdoptWithoutRetain(retainedReference2, 0);
+        }
+        auto* effectReference2 = &self->field_740;
+        if (self->field_740.pointEffect_0) return adoptWithoutRetain2;
+        const s32 result3 = exe::function_744C40(&self->field_538->field_18, 0);
+        auto* child_5383 = self->field_538.get();
+        auto* child_144 = child_5383->field_144.get();
+        const s32 value_4A42 = self->field_4A4;
+        const s32 value2 = result3 + 24;
+        auto* child_1442 = child_5383->field_144.get();
+        local.address = addressOf(child_144);
+        local.address = 0;
+        auto* child_02 = child_1442->items_0[s32(pointEffect2.field_0.address)].get();
+        if (child_02) {
+            local.address = addressOf(child_02);
+            hold(child_02);
+        }
+        exe::RetainedReference_Assign(effectReference2, exe::PointEffect_Create(&pointEffect, value_4A42, local, value2, 1, 0, 0));
+        auto* child_03 = pointEffect.field_0.get();
+        if (!child_03) {
+            result = child_03;
+        }
+        else {
+            result = call<Object_27*>(imported(kImport_InterlockedDecrement), 0, {&child_03->field_4});
+            if (!result) result = callVirtual<Object_27*>(child_03, 0);
+        }
+    }
+    self->field_748 = pointEffect2.field_4;
+    return result;
+}
+
+x32::Rep rows[] = {
+    {0x729420, "auto_effects", "NativeParticlePopulationLock_ClearBase", GAME_MEMBER(NativeParticlePopulationLock_ClearBase)},
+    {0x7401B0, "auto_effects", "RefPairHolder_ReleaseAll", GAME_MEMBER(RefPairHolder_ReleaseAll)},
+    {0x740410, "auto_effects", "DecalDefinition_Ctor", GAME_MEMBER(DecalDefinition_Ctor)},
+    {0x7404D0, "auto_effects", "DecalListCFF230_Destruct", GAME_MEMBER(DecalListCFF230_Destruct)},
+    {0x7407C0, "auto_effects", "DecalList_AddDecal", GAME_STDCALL(DecalList_AddDecal)},
+    {0x740840, "auto_effects", "DecalSystem_LoadDefinitions", GAME_MEMBER(DecalSystem_LoadDefinitions)},
+    {0x740E10, "auto_effects", "DecalManager_Update", GAME_MEMBER(DecalManager_Update)},
+    {0x740F10, "auto_effects", "DecalListCFF2A0_Destruct", GAME_MEMBER(DecalListCFF2A0_Destruct)},
+    {0x743F40, "auto_effects", "thunk_BSP_Unit_ReleaseEffects", GAME_MEMBER(thunk_BSP_Unit_ReleaseEffects)},
+    {0x745130, "auto_effects", "LandFort_SetEffectAnchor", GAME_MEMBER(LandFort_SetEffectAnchor)},
+    {0x745FA0, "auto_effects", "LandFort_CreateDamageEffect", GAME_MEMBER(LandFort_CreateDamageEffect)},
+    {0x7460E0, "auto_effects", "LandFort_CreateStateEffect", GAME_MEMBER(LandFort_CreateStateEffect)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

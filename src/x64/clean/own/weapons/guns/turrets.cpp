@@ -1,0 +1,148 @@
+// turrets.cpp - the angles of a turret: at the start of a mission, at rest, towards a place, and as another computer reports them.
+#include "guns_types.h"
+
+namespace weapons::guns {
+namespace {
+bool orderAngles(Gun* gun, float yaw, float pitch) { return call<bool>(calls::kOrderAngles, gun, {yaw, pitch}); }
+void turnModel(Gun* gun) { call(calls::kTurnModel, gun); }
+void jumpTo(Gun* gun, const Angles& to) { gun->now = gun->settled = gun->wanted = to; }
+
+// The yaw itself or one half a degree beside it, where the mount may turn. Angles come back from the network rounded.
+float allowedYaw(const Mount* mount, float yaw) {
+    if (!mount) return kNever;
+    for (const float beside : {0.0f, kHalfDegree, -kHalfDegree}) {
+        const float tried = wrapped(yaw + beside);
+        for (const Sector& s : mount->sectors) if (s.holdsYaw(tried) && s.allows & kMayTurn) return tried;
+    }
+    return kNever;
+}
+// The turret is elsewhere on another computer. A small difference is left to the next steps, a big one is corrected at once.
+void setAngles(Gun* gun, float wantedYaw, float wantedPitch, float nowYaw, float nowPitch) {
+    constexpr float kTooFar = 0.8f;
+    gun->sentNow = {wrapped(nowYaw), wrapped(nowPitch)};
+    gun->sentWanted = {wrapped(wantedYaw), wrapped(wantedPitch)};
+    const Mount* mount = gun->mount();
+    const float yaw = allowedYaw(mount, gun->sentWanted.yaw);
+    if (yaw == kNever) return;
+    if (gapBetween(gun->sentNow.yaw, gun->now.yaw) > kTooFar) {
+        const float here = allowedYaw(mount, gun->sentNow.yaw);
+        if (here == kNever) return;
+        gun->now.yaw = gun->settled.yaw = here;
+    }
+    if (gapBetween(gun->sentNow.pitch, gun->now.pitch) > kTooFar) gun->now.pitch = gun->settled.pitch = gun->sentNow.pitch;
+    gun->wanted = {yaw, gun->sentWanted.pitch};
+    turnModel(gun);
+}
+struct SentAngles {                                                       // part of a message about a gun
+    u8 unknown00[0xC];
+    s32 step;
+    u8 unknown10[0xD];
+    u8 isComplete, unknown1E[2];
+    Angles now, wanted;
+    u32 unknown30;
+    u8 hasNowYaw, hasNowPitch, hasWantedYaw, hasWantedPitch;
+};
+FIELD_AT(SentAngles, isComplete, 0x1D); FIELD_AT(SentAngles, now, 0x20); FIELD_AT(SentAngles, hasNowYaw, 0x34);
+void applySentAngles(Gun* gun, const SentAngles* sent) {
+    if (gun->sentStep != -1 && sent->step < gun->sentStep) return;        // older than what we know
+    gun->sentStep = sent->step;
+    for (const s32 player : {0, 1}) if (call<bool>(calls::kIsLocalPlayer, gun, {player})) return;                                // he aims it himself
+    if (!sent->isComplete) return;
+    gun->unknown49C = sent->unknown30;
+    const float nowYaw = sent->hasNowYaw ? sent->now.yaw : gun->sentNow.yaw, nowPitch = sent->hasNowPitch ? sent->now.pitch : gun->sentNow.pitch;
+    const float wantedYaw = sent->hasWantedYaw ? sent->wanted.yaw : gun->sentWanted.yaw, wantedPitch = sent->hasWantedPitch ? sent->wanted.pitch : gun->sentWanted.pitch;
+    setAngles(gun, wantedYaw, wantedPitch, nowYaw, nowPitch);
+}
+
+// ---- the start
+Angles restingAngles(const Mount* mount) {
+    if (!mount) return {0, 0};
+    if (mount->restYaw != kNever) return {mount->restYaw, mount->restPitch};
+    for (const Sector& s : mount->sectors) {
+        if (!(s.allows & kMayTurn && s.allows & kMayFire)) continue;
+        return {std::max(s.yawMin, std::min((s.yawMin + s.yawMax) * 0.5f, s.yawMax)), std::max(s.pitchMin, std::min((s.pitchMin + s.pitchMax) * 0.5f, s.pitchMax))};
+    }
+    return {0, 0};                                                        // may fire nowhere: the game used what lies behind the last sector
+}
+void setUp(Gun* gun) {
+    call(calls::kSetUpGun, gun);
+    Mount* mount = gun->mount();
+    const bool hasOwnPlace = gun->descriptor.get()[0x4A4] != 0;           // ?
+    const bool knowsNoSector = mount && mount->sectors.count <= 1 && !(mount->sectors.count == 1 && mount->sectors[0].allows & kMayTurn);
+    if (hasOwnPlace && gun->cls->unknown38 == 0 && knowsNoSector && gun->yawNode) {                                               // a fixed gun fires along its model
+        const Vec3 forward = gun->yawNode->local.forward;
+        const float yaw = std::atan2(-forward.x, forward.z), pitch = std::atan2(forward.y, forward.z);
+        const Sector along{kMayTurn | kMayFire, {}, yaw, yaw, pitch, pitch};
+        call(0x7F5A10, mount, {&along});
+    }
+    const auto* saved = reinterpret_cast<const Ref<SavedState>*>(&gun->unknown61[0xC0 - 0x61])->get();
+    if (saved && saved->kind == 2) jumpTo(gun, *reinterpret_cast<const Angles*>(saved->data.get() + 0x118));
+    else {
+        const Angles rest = restingAngles(mount);
+        jumpTo(gun, {wrapped(rest.yaw), wrapped(rest.pitch)});
+    }
+    turnModel(gun);
+}
+
+// ---- towards something
+void aimToRest(Gun* gun) {
+    const Mount* mount = gun->mount();
+    if (mount && mount->restYaw != kNever) orderAngles(gun, mount->restYaw, mount->restPitch);
+}
+void aimAllToRest(Unit* unit) { forParts(unit, kTurretKind, [](Gun& gun) { aimToRest(&gun); }); }
+void aimAlong(Gun* gun, const Vec3* direction) {                          // direction in the world
+    const Angles a = anglesOf(unitOf(turned(*direction, inverseOf(gun->parent.get()))));
+    orderAngles(gun, -a.yaw, a.pitch);
+}
+float firingYaw(const Gun* gun, float yaw, float most) {
+    const Mount* mount = gun->mount();
+    return mount ? nearestFiringYaw(mount, yaw, most) : kNever;
+}
+// Can it fire at the target without turning its unit? Also says the way to the target in the axes of the unit.
+bool reaches(Gun* gun, Entity* target, Vec3* direction, float* yaw, float* pitch) {
+    const Vec3 muzzle = positionOf(gun->muzzleNode.get());
+    *direction = unitOf(turned(positionOf(target) - muzzle, inverseOf(gun->parent.get())));
+    const Angles a = anglesOf(*direction);
+    *yaw = a.yaw >= kPi ? a.yaw - kTwoPi : a.yaw;
+    *pitch = a.pitch;
+    const Mount* mount = gun->mount();
+    return mount && mayFire(mount, -*yaw, *pitch);
+}
+// The angles from the muzzle to a place, in the axes of the gun itself
+void anglesTo(Gun* gun, const Vec3* place, float* pitch, float* yaw) {
+    const Vec3 way = unitOf(*place - positionOf(gun->muzzleNode.get()));
+    const Angles a = anglesOf(unitOf(turned(way, inverseOf(gun))));
+    *pitch = wrapped(a.pitch);
+    *yaw = wrapped(-a.yaw);
+}
+
+// the part of v across the axis goes around it; axis: length 1
+void turnAround(Vec3* out, const Vec3* v, const Vec3* axis, float angle) {
+    const Vec3 along = *axis * dot(*v, *axis), across = *v - along;
+    if (dot(across, across) < 1e-4f) *out = *v;
+    else *out = across * std::cos(angle) + along + cross(*axis, across) * std::sin(angle);
+}
+// what a gun of a unit last aimed at: when, from where, along which way
+struct AimRecord { u8 unknown000[0x4A0]; float time; Vec3 from, direction; };
+void noteAim(AimRecord* unit, float x, float y, float z, float yaw, float pitch) {
+    unit->time = global<float>(calls::kGameTime);
+    unit->from = {x, y, z};
+    unit->direction = {std::sin(yaw) * std::cos(pitch), std::sin(pitch), std::cos(yaw) * std::cos(pitch)};
+}
+
+x32::Rep rows[] = {
+    {0x80E290, "weapon_turrets", "aimAllToRest", GAME_MEMBER(aimAllToRest)},
+    {0x859830, "weapon_turrets", "noteAim", GAME_MEMBER(noteAim)},
+    {0x85A3D0, "weapon_turrets", "setUp", GAME_MEMBER(setUp)},
+    {0x85A9A0, "weapon_turrets", "reaches", GAME_MEMBER(reaches)},
+    {0x85AB50, "weapon_turrets", "firingYaw", GAME_MEMBER(firingYaw)},
+    {0x85AD00, "weapon_turrets", "aimToRest", GAME_MEMBER(aimToRest)},
+    {0x85B0F0, "weapon_turrets", "setAngles", GAME_MEMBER(setAngles)},
+    {0x85B980, "weapon_turrets", "aimAlong", GAME_MEMBER(aimAlong)},
+    {0x85BA30, "weapon_turrets", "applySentAngles", GAME_MEMBER(applySentAngles)},
+    {0x85C3F0, "weapon_turrets", "turnAround", GAME_REGISTERS(turnAround)},
+    {0x955830, "weapon_turrets", "anglesTo", GAME_REGISTERS(anglesTo)},
+};
+const bool installed = game::install(rows);
+}  // namespace
+}  // namespace weapons::guns

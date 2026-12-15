@@ -1,0 +1,30 @@
+// xshared875490b_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xshared875490b_calls.h"
+#include "../auto/plain_support.h"
+
+namespace game::xshared875490b {
+namespace {
+// 875490
+// to be polished: plain form, because: plain form asked for
+void enter_875490(Cpu& c) {
+    using namespace plain;
+    u32 &eax = c.eax, &ecx = c.ecx, &edx = c.edx;
+    const u32 entry = c.esp;
+    eax = memory<u32>(ecx + 4);
+    edx = memory<u32>(ecx + 8);
+    memory<u32>(ecx) = 0xD0DEC8u;
+    memory<u32>(eax + 8) = edx;
+    eax = memory<u32>(ecx + 8);
+    edx = memory<u32>(ecx + 4);
+    memory<u32>(eax + 4) = edx;
+    ecx += 0x1Cu;
+    { leaveTo(c, entry, 0x874F00u); return; }  // UnitTickElement_ClearSubList
+}
+
+x32::Rep rows[] = {
+    {0x875490, "auto_mixed", "UnitTickElement_Destruct", enter_875490},
+};
+const bool installed = install(rows);
+}  // namespace
+}

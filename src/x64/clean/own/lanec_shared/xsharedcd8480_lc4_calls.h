@@ -1,0 +1,30 @@
+// xsharedcd8480_lc4_calls.h - the functions, texts and globals of the game - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#pragma once
+#include "xsharedcd8480_lc4_types.h"
+
+namespace game::xsharedcd8480_lc4 {
+constexpr u32 kText_cGroup = 0xD634F0;   // "cGroup"
+constexpr u32 kText_cSkined3dObject = 0xD63564;   // "cSkined3dObject"
+inline s32& g_108FF90 = global<s32>(0x108FF90);
+inline Ref<TypeId>& g_108FF94 = global<Ref<TypeId>>(0x108FF94);
+inline s32& g_1090034 = global<s32>(0x1090034);
+inline Ref<TypeId>& g_1090038 = global<Ref<TypeId>>(0x1090038);
+inline s32& g_109003C = global<s32>(0x109003C);
+inline u8& g_10902E1 = global<u8>(0x10902E1);
+inline s32& g_109032C = global<s32>(0x109032C);
+inline s32& g_1090330 = global<s32>(0x1090330);
+inline Ref<TypeId>& g_1090334 = global<Ref<TypeId>>(0x1090334);
+inline s32& g_1090338 = global<s32>(0x1090338);
+inline u8& g_1090340 = global<u8>(0x1090340);
+inline s32& g_1090344 = global<s32>(0x1090344);
+inline s32& g_1090348 = global<s32>(0x1090348);
+inline Ref<TypeId>& g_109034C = global<Ref<TypeId>>(0x109034C);
+inline s32& g_1090350 = global<s32>(0x1090350);
+inline s32& g_1090354 = global<s32>(0x1090354);
+namespace exe {
+inline s32 TypeInfo_Initialize3dNode(Word self) { return call<s32>(0xB6F110, self); }
+inline s32 TypeInfo_Initialize3dObject(Word self) { return call<s32>(0xB74F90, self); }
+inline Object_2* TypeId_GetCounterSingleton(Word self) { return call<Object_2*>(0x6FAC20, self); }
+}
+}

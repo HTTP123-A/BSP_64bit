@@ -1,0 +1,444 @@
+iat	dll	name	state	owner_file	callers	note
+00CE2000	advapi32.dll	FreeSid	done	imports/imp_system.cpp	BSP_Win32_IsUserAdministrator;BSP_XLivePipe_Create;CreateNamedPipeW	
+00CE2004	advapi32.dll	AllocateAndInitializeSid	done	imports/imp_system.cpp	BSP_Win32_IsUserAdministrator;BSP_XLivePipe_Create;CreateNamedPipeW	
+00CE2008	advapi32.dll	RegCloseKey	done	imports/imp_system.cpp	BSP_GameSettings_Load;BSP_HardwareInfo_DescribeOsVersion;BSP_HardwareRegistry_ReadValue;BSP_HardwareRegistry_WriteValue;BSP_Hardware_QueryProcessorInfo	
+00CE200C	advapi32.dll	RegQueryValueExA	done	imports/imp_system.cpp	BSP_GameSettings_Load;BSP_HardwareInfo_DescribeOsVersion;BSP_HardwareRegistry_ReadValue;BSP_Hardware_QueryProcessorInfo;BSP_Startup_ResolveLanguage	
+00CE2010	advapi32.dll	RegOpenKeyExA	done	imports/imp_system.cpp	BSP_GameSettings_Load;BSP_HardwareInfo_DescribeOsVersion;BSP_HardwareRegistry_ReadValue;BSP_Hardware_QueryProcessorInfo;BSP_Startup_ResolveLanguage	
+00CE2014	advapi32.dll	RegSetValueExA	stub	imports/imp_system.cpp	BSP_HardwareRegistry_WriteValue;CreateNamedPipeW	writes stay in memory
+00CE2018	advapi32.dll	RegCreateKeyExA	stub	imports/imp_system.cpp	BSP_HardwareRegistry_WriteValue;CreateNamedPipeW	writes stay in memory
+00CE201C	advapi32.dll	RegDeleteKeyA	stub	imports/imp_system.cpp	BSP_HardwareRegistry_ReadValue;CreateNamedPipeW	writes stay in memory
+00CE2020	advapi32.dll	CopySid	done	imports/imp_system.cpp	BSP_XLivePipe_CopyLogonSid;CreateNamedPipeW	
+00CE2024	advapi32.dll	GetLengthSid	done	imports/imp_system.cpp	BSP_XLivePipe_CopyLogonSid;CreateNamedPipeW	
+00CE2028	advapi32.dll	GetTokenInformation	done	imports/imp_system.cpp	BSP_XLivePipe_CopyLogonSid;CreateNamedPipeW	
+00CE202C	advapi32.dll	OpenProcessToken	done	imports/imp_system.cpp	BSP_XLivePipe_CopyLogonSid;CreateNamedPipeW	
+00CE2030	advapi32.dll	SetSecurityDescriptorDacl	done	imports/imp_system.cpp	BSP_XLivePipe_Create;CreateNamedPipeW	
+00CE2034	advapi32.dll	InitializeSecurityDescriptor	done	imports/imp_system.cpp	BSP_XLivePipe_Create;CreateNamedPipeW	
+00CE2038	advapi32.dll	SetEntriesInAclW	done	imports/imp_system.cpp	BSP_XLivePipe_Create;CreateNamedPipeW	
+00CE203C	advapi32.dll	CryptReleaseContext	done	imports/imp_system.cpp	BSP_XLivePipeProtocol_Destroy;BSP_XLivePipeProtocol_Initialize;CreateNamedPipeW	
+00CE2040	advapi32.dll	CryptGenRandom	done	imports/imp_system.cpp	BSP_PipeIPC_DecodeXlivePipeFrame_00a5f7c5;BSP_XLivePipeProtocol_Initialize;CreateNamedPipeW	
+00CE2044	advapi32.dll	CryptAcquireContextW	done	imports/imp_system.cpp	BSP_XLivePipeProtocol_Initialize;CreateNamedPipeW	
+00CE2048	advapi32.dll	CheckTokenMembership	done	imports/imp_system.cpp	BSP_Win32_IsUserAdministrator;CreateNamedPipeW	
+00CE23A4	binkw32.dll	_BinkDoFrame@4	open		BSP_MovieDecoder_DecodeFrame;BSP_MovieTextureBase_ScalarDelete	film skipped; films=1: the game's own binkw32.dll in films32.exe, pictures compared bit for bit, sound (waveOut) never tried
+00CE23A8	binkw32.dll	_BinkCopyToBuffer@28	open		BSP_MovieDecoder_DecodeFrame;BSP_MovieTextureBase_ScalarDelete	film skipped; films=1: the game's own binkw32.dll in films32.exe, pictures compared bit for bit, sound (waveOut) never tried
+00CE23AC	binkw32.dll	_BinkNextFrame@4	open		BSP_MovieDecoder_DecodeFrame;BSP_MovieTextureBase_ScalarDelete	film skipped; films=1: the game's own binkw32.dll in films32.exe, pictures compared bit for bit, sound (waveOut) never tried
+00CE23B0	binkw32.dll	_BinkWait@4	open		BSP_MovieDecoder_Update;BSP_MovieTextureBase_ScalarDelete	film skipped; films=1: the game's own binkw32.dll in films32.exe, pictures compared bit for bit, sound (waveOut) never tried
+00CE23B4	binkw32.dll	_BinkGoto@12	open		BSP_MovieDecoder_Seek;BSP_MovieDecoder_Update;BSP_MovieTextureBase_ScalarDelete	film skipped; films=1: the game's own binkw32.dll in films32.exe, pictures compared bit for bit, sound (waveOut) never tried
+00CE23B8	binkw32.dll	_BinkGetRealtime@12	open		BSP_GuiMovie_UpdateSubtitles;BSP_MovieDecoder_EnsureFrameSeconds;BSP_MovieDecoder_Update;BSP_MovieTextureBase_ScalarDelete	film skipped; films=1: the game's own binkw32.dll in films32.exe, pictures compared bit for bit, sound (waveOut) never tried
+00CE23BC	binkw32.dll	_BinkPause@8	open		BSP_MovieDecoder_Pause;BSP_MovieTextureBase_ScalarDelete	film skipped; films=1: the game's own binkw32.dll in films32.exe, pictures compared bit for bit, sound (waveOut) never tried
+00CE23C0	binkw32.dll	_BinkSetSoundTrack@8	stub	imports/imp_films.cpp	BSP_MovieDecoder_Open;BSP_MovieTextureBase_ScalarDelete	film skipped; films=1: 64-bit player (bink64.dll, FFmpeg 8.1), 93 films, every picture equal to binkw32.dll, sound through the mixer
+00CE23C4	binkw32.dll	_BinkOpen@8	stub	imports/imp_films.cpp	BSP_MovieDecoder_Open;BSP_MovieTextureBase_ScalarDelete	film skipped; films=1: 64-bit player (bink64.dll, FFmpeg 8.1), 93 films, every picture equal to binkw32.dll, sound through the mixer
+00CE23C8	binkw32.dll	_BinkSetVolume@12	open		BSP_MovieDecoderBase_SetAllTrackVolumes;BSP_MovieDecoder_ApplyVolume;BSP_MovieTextureBase_ScalarDelete	film skipped; films=1: the game's own binkw32.dll in films32.exe, pictures compared bit for bit, sound (waveOut) never tried
+00CE23CC	binkw32.dll	_BinkClose@4	stub	imports/imp_films.cpp	BSP_MovieDecoder_Close;BSP_MovieDecoder_DestructState;BSP_MovieTextureBase_ScalarDelete	film skipped; films=1: 64-bit player (bink64.dll, FFmpeg 8.1), 93 films, every picture equal to binkw32.dll, sound through the mixer
+00CE23D0	binkw32.dll	_BinkSetSoundSystem@8	stub	imports/imp_films.cpp	BSP_MovieTextureBase_ScalarDelete	film skipped; films=1: 64-bit player (bink64.dll, FFmpeg 8.1), 93 films, every picture equal to binkw32.dll, sound through the mixer
+00CE23D4	binkw32.dll	_BinkOpenDirectSound@4	stub	imports/imp_films.cpp	BSP_MovieTextureBase_ScalarDelete	film skipped; films=1: 64-bit player (bink64.dll, FFmpeg 8.1), 93 films, every picture equal to binkw32.dll, sound through the mixer
+00CE23DC	d3d9.dll	Direct3DCreate9	done	d3d9/facade.cpp	BSP_XLiveIpc_CloseHandle	
+00CE23E4	d3dx9_40.dll	D3DXFloat16To32Array	done	d3d9/d3dx.cpp	BSP_XLiveIpc_CloseHandle	
+00CE23E8	d3dx9_40.dll	D3DXAssembleShader	done	d3d9/d3dx.cpp	BSP_CRT_CallocUnlockLock4	
+00CE23EC	d3dx9_40.dll	D3DXCompileShader	done	d3d9/d3dx.cpp	BSP_CRT_CallocUnlockLock4	
+00CE23F0	d3dx9_40.dll	D3DXDisassembleShader	done	d3d9/d3dx.cpp	BSP_CRT_CallocUnlockLock4	
+00CE23F4	d3dx9_40.dll	D3DXSaveSurfaceToFileA	done	d3d9/d3dx.cpp	BSP_CRT_CallocUnlockLock4	
+00CE23F8	d3dx9_40.dll	D3DXGetShaderConstantTable	done	d3d9/d3dx.cpp	BSP_CRT_CallocUnlockLock4	
+00CE23FC	d3dx9_40.dll	D3DXGetImageInfoFromFileInMemory	done	d3d9/d3dx.cpp	BSP_CRT_CallocUnlockLock4	
+00CE2400	d3dx9_40.dll	D3DXCreateTextureFromFileInMemoryEx	done	d3d9/d3dx.cpp	BSP_CRT_CallocUnlockLock4	
+00CE2404	d3dx9_40.dll	D3DXCreateCubeTextureFromFileInMemory	done	d3d9/d3dx.cpp	BSP_CRT_CallocUnlockLock4	
+00CE2408	d3dx9_40.dll	D3DXCreateVolumeTextureFromFileInMemory	done	d3d9/d3dx.cpp	BSP_CRT_CallocUnlockLock4	
+00CE240C	d3dx9_40.dll	D3DXLoadSurfaceFromSurface	done	d3d9/d3dx.cpp	BSP_CRT_CallocUnlockLock4	
+00CE2410	d3dx9_40.dll	D3DXFloat32To16Array	done	d3d9/d3dx.cpp	BSP_CRT_CallocUnlockLock4	
+00CE2414	d3dx9_40.dll	D3DXMatrixRotationYawPitchRoll	done	d3d9/d3dx.cpp	BSP_XLiveIpc_CloseHandle	
+00CE2418	d3dx9_40.dll	D3DXSaveTextureToFileA	done	d3d9/d3dx.cpp	BSP_CRT_CallocUnlockLock4	
+00CE2050	dinput8.dll	DirectInput8Create	stub	imports/imp_input.cpp	BSP_CRT_CallocUnlockLock4	idle; live.ini input=1: real keyboard + mouse (Raw Input). Never tried on a real device / in the running exe.
+00CE2058	dsound.dll	#1	stub	imports/imp_input.cpp	BSP_XLiveIpc_CloseHandle	no driver (only the hardware report asks)
+00CE205C	dsound.dll	#2	stub	imports/imp_input.cpp	BSP_XLiveIpc_CloseHandle	no driver (only the hardware report asks)
+00CE2420	fmod_event.dll	?getState@Event@FMOD@@QAG?AW4FMOD_RESULT@@PAI@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	no events; sound=1/2: planes.fev player, all events with a bank compared with the real DLL
+00CE2424	fmod_event.dll	?getChannelGroup@Event@FMOD@@QAG?AW4FMOD_RESULT@@PAPAVChannelGroup@2@@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	no events; sound=1/2: planes.fev player, all events with a bank compared with the real DLL
+00CE2428	fmod_event.dll	?set3DAttributes@Event@FMOD@@QAG?AW4FMOD_RESULT@@PBUFMOD_VECTOR@@00@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	no events; sound=1/2: planes.fev player, all events with a bank compared with the real DLL
+00CE242C	fmod_event.dll	?setPitch@Event@FMOD@@QAG?AW4FMOD_RESULT@@MW4FMOD_EVENT_PITCHUNITS@@@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	no events; sound=1/2: planes.fev player, all events with a bank compared with the real DLL
+00CE2430	fmod_event.dll	?setVolume@Event@FMOD@@QAG?AW4FMOD_RESULT@@M@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	no events; sound=1/2: planes.fev player, all events with a bank compared with the real DLL
+00CE2434	fmod_event.dll	?setValue@EventParameter@FMOD@@QAG?AW4FMOD_RESULT@@M@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	no events; sound=1/2: planes.fev player, all events with a bank compared with the real DLL
+00CE2438	fmod_event.dll	?start@Event@FMOD@@QAG?AW4FMOD_RESULT@@XZ	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	no events; sound=1/2: planes.fev player, all events with a bank compared with the real DLL
+00CE243C	fmod_event.dll	?setPaused@Event@FMOD@@QAG?AW4FMOD_RESULT@@_N@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	no events; sound=1/2: planes.fev player, all events with a bank compared with the real DLL
+00CE2440	fmod_event.dll	?getParameter@Event@FMOD@@QAG?AW4FMOD_RESULT@@PBDPAPAVEventParameter@2@@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	no events; sound=1/2: planes.fev player, all events with a bank compared with the real DLL
+00CE2444	fmod_event.dll	?keyOff@EventParameter@FMOD@@QAG?AW4FMOD_RESULT@@XZ	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	no events; sound=1/2: planes.fev player, all events with a bank compared with the real DLL
+00CE2448	fmod_event.dll	?stop@Event@FMOD@@QAG?AW4FMOD_RESULT@@_N@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	no events; sound=1/2: planes.fev player, all events with a bank compared with the real DLL
+00CE244C	fmod_event.dll	_FMOD_EventSystem_Create@4	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	no events; sound=1/2: planes.fev player, all events with a bank compared with the real DLL
+00CE2450	fmod_event.dll	?getNumParameters@Event@FMOD@@QAG?AW4FMOD_RESULT@@PAH@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	no events; sound=1/2: planes.fev player, all events with a bank compared with the real DLL
+00CE2454	fmod_event.dll	?getParameterByIndex@Event@FMOD@@QAG?AW4FMOD_RESULT@@HPAPAVEventParameter@2@@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	no events; sound=1/2: planes.fev player, all events with a bank compared with the real DLL
+00CE2458	fmod_event.dll	?getRange@EventParameter@FMOD@@QAG?AW4FMOD_RESULT@@PAM0@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	no events; sound=1/2: planes.fev player, all events with a bank compared with the real DLL
+00CE245C	fmod_event.dll	?getInfo@EventParameter@FMOD@@QAG?AW4FMOD_RESULT@@PAHPAPAD@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	no events; sound=1/2: planes.fev player, all events with a bank compared with the real DLL
+00CE2460	fmod_event.dll	?getInfo@Event@FMOD@@QAG?AW4FMOD_RESULT@@PAHPAPADPAUFMOD_EVENT_INFO@@@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	no events; sound=1/2: planes.fev player, all events with a bank compared with the real DLL
+00CE2468	fmodex.dll	?setOutput@System@FMOD@@QAG?AW4FMOD_RESULT@@W4FMOD_OUTPUTTYPE@@@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE246C	fmodex.dll	?setSpeakerMode@System@FMOD@@QAG?AW4FMOD_RESULT@@W4FMOD_SPEAKERMODE@@@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2470	fmodex.dll	?getDriverCaps@System@FMOD@@QAG?AW4FMOD_RESULT@@HPAIPAH1PAW4FMOD_SPEAKERMODE@@@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2474	fmodex.dll	?getNumDrivers@System@FMOD@@QAG?AW4FMOD_RESULT@@PAH@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2478	fmodex.dll	?getChannel@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@HPAPAVChannel@2@@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE247C	fmodex.dll	?getNumChannels@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@PAH@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2480	fmodex.dll	?getGroup@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@HPAPAV12@@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2484	fmodex.dll	?setFileSystem@System@FMOD@@QAG?AW4FMOD_RESULT@@P6G?AW43@PBDHPAIPAPAX2@ZP6G?AW43@PAX4@ZP6G?AW43@44I14@ZP6G?AW43@4I4@ZH@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2488	fmodex.dll	?addGroup@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@PAV12@@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE248C	fmodex.dll	?set3DAttributes@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PBUFMOD_VECTOR@@0@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2490	fmodex.dll	?setChannelGroup@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PAVChannelGroup@2@@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2494	fmodex.dll	?setMode@Channel@FMOD@@QAG?AW4FMOD_RESULT@@I@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4;BSP_cNetworkServer_AnswerLanProbes	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2498	fmodex.dll	?getMode@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PAI@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE249C	fmodex.dll	?set3DMinMaxDistance@Channel@FMOD@@QAG?AW4FMOD_RESULT@@MM@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE24A0	fmodex.dll	?set3DSettings@System@FMOD@@QAG?AW4FMOD_RESULT@@MMM@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE24A4	fmodex.dll	?getDriver@System@FMOD@@QAG?AW4FMOD_RESULT@@PAH@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE24A8	fmodex.dll	?getOutput@System@FMOD@@QAG?AW4FMOD_RESULT@@PAW4FMOD_OUTPUTTYPE@@@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE24AC	fmodex.dll	?getSpeakerMode@System@FMOD@@QAG?AW4FMOD_RESULT@@PAW4FMOD_SPEAKERMODE@@@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE24B0	fmodex.dll	?setPriority@Channel@FMOD@@QAG?AW4FMOD_RESULT@@H@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE24B4	fmodex.dll	?getFormat@Sound@FMOD@@QAG?AW4FMOD_RESULT@@PAW4FMOD_SOUND_TYPE@@PAW4FMOD_SOUND_FORMAT@@PAH2@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE24B8	fmodex.dll	?setPosition@Channel@FMOD@@QAG?AW4FMOD_RESULT@@II@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE24BC	fmodex.dll	?getOpenState@Sound@FMOD@@QAG?AW4FMOD_RESULT@@PAW4FMOD_OPENSTATE@@PAIPA_N@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE24C0	fmodex.dll	?createStream@System@FMOD@@QAG?AW4FMOD_RESULT@@PBDIPAUFMOD_CREATESOUNDEXINFO@@PAPAVSound@2@@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE24C4	fmodex.dll	?setSpeakerLevels@Channel@FMOD@@QAG?AW4FMOD_RESULT@@W4FMOD_SPEAKER@@PAMH@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE24C8	fmodex.dll	?getDefaults@Sound@FMOD@@QAG?AW4FMOD_RESULT@@PAM00PAH@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE24CC	fmodex.dll	?release@Sound@FMOD@@QAG?AW4FMOD_RESULT@@XZ	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE24D0	fmodex.dll	?createSound@System@FMOD@@QAG?AW4FMOD_RESULT@@PBDIPAUFMOD_CREATESOUNDEXINFO@@PAPAVSound@2@@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE24D4	fmodex.dll	?set3DMinMaxDistance@Sound@FMOD@@QAG?AW4FMOD_RESULT@@MM@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE24D8	fmodex.dll	?getNumSubSounds@Sound@FMOD@@QAG?AW4FMOD_RESULT@@PAH@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE24DC	fmodex.dll	?getSubSound@Sound@FMOD@@QAG?AW4FMOD_RESULT@@HPAPAV12@@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE24E0	fmodex.dll	?getMode@Sound@FMOD@@QAG?AW4FMOD_RESULT@@PAI@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE24E4	fmodex.dll	?getNumGroups@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@PAH@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE24E8	fmodex.dll	?setVariations@Sound@FMOD@@QAG?AW4FMOD_RESULT@@MMM@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE24EC	fmodex.dll	?setLoopPoints@Sound@FMOD@@QAG?AW4FMOD_RESULT@@IIII@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE24F0	fmodex.dll	?setMode@Sound@FMOD@@QAG?AW4FMOD_RESULT@@I@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE24F4	fmodex.dll	?getMasterChannelGroup@System@FMOD@@QAG?AW4FMOD_RESULT@@PAPAVChannelGroup@2@@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE24F8	fmodex.dll	?getAdvancedSettings@System@FMOD@@QAG?AW4FMOD_RESULT@@PAUFMOD_ADVANCEDSETTINGS@@@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE24FC	fmodex.dll	?setAdvancedSettings@System@FMOD@@QAG?AW4FMOD_RESULT@@PAUFMOD_ADVANCEDSETTINGS@@@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2500	fmodex.dll	?addDSP@System@FMOD@@QAG?AW4FMOD_RESULT@@PAVDSP@2@PAPAVDSPConnection@2@@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2504	fmodex.dll	?createChannelGroup@System@FMOD@@QAG?AW4FMOD_RESULT@@PBDPAPAVChannelGroup@2@@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2508	fmodex.dll	?setVolume@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@M@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE250C	fmodex.dll	?setPitch@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@M@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2510	fmodex.dll	?getCPUUsage@System@FMOD@@QAG?AW4FMOD_RESULT@@PAM000@Z	stub	imports/imp_fmod.cpp	BSP_XLiveIpc_CloseHandle	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2514	fmodex.dll	?addDSP@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@PAVDSP@2@PAPAVDSPConnection@2@@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2518	fmodex.dll	?createDSPByType@System@FMOD@@QAG?AW4FMOD_RESULT@@W4FMOD_DSP_TYPE@@PAPAVDSP@2@@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE251C	fmodex.dll	?setParameter@DSP@FMOD@@QAG?AW4FMOD_RESULT@@HM@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2520	fmodex.dll	?setFrequency@Channel@FMOD@@QAG?AW4FMOD_RESULT@@M@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2524	fmodex.dll	?setVolume@Channel@FMOD@@QAG?AW4FMOD_RESULT@@M@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2528	fmodex.dll	?set3DPanLevel@Channel@FMOD@@QAG?AW4FMOD_RESULT@@M@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE252C	fmodex.dll	?setPaused@Channel@FMOD@@QAG?AW4FMOD_RESULT@@_N@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2530	fmodex.dll	?remove@DSP@FMOD@@QAG?AW4FMOD_RESULT@@XZ	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2534	fmodex.dll	?release@DSP@FMOD@@QAG?AW4FMOD_RESULT@@XZ	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2538	fmodex.dll	?release@ChannelGroup@FMOD@@QAG?AW4FMOD_RESULT@@XZ	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE253C	fmodex.dll	?getAudibility@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PAM@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2540	fmodex.dll	?getPosition@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PAII@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2544	fmodex.dll	?isVirtual@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PA_N@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2548	fmodex.dll	?stop@Channel@FMOD@@QAG?AW4FMOD_RESULT@@XZ	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE254C	fmodex.dll	?setLoopPoints@Channel@FMOD@@QAG?AW4FMOD_RESULT@@IIII@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2550	fmodex.dll	?playSound@System@FMOD@@QAG?AW4FMOD_RESULT@@W4FMOD_CHANNELINDEX@@PAVSound@2@_NPAPAVChannel@2@@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2554	fmodex.dll	?setLoopCount@Channel@FMOD@@QAG?AW4FMOD_RESULT@@H@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2558	fmodex.dll	?setSpeakerMix@Channel@FMOD@@QAG?AW4FMOD_RESULT@@MMMMMMMM@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE255C	fmodex.dll	FMOD_Memory_GetStats	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2560	fmodex.dll	?isPlaying@Channel@FMOD@@QAG?AW4FMOD_RESULT@@PA_N@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2564	fmodex.dll	?close@System@FMOD@@QAG?AW4FMOD_RESULT@@XZ	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2568	fmodex.dll	?getChannelsPlaying@System@FMOD@@QAG?AW4FMOD_RESULT@@PAH@Z	stub	imports/imp_fmod.cpp	BSP_XLiveIpc_CloseHandle	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE256C	fmodex.dll	?getLength@Sound@FMOD@@QAG?AW4FMOD_RESULT@@PAII@Z	stub	imports/imp_fmod.cpp	BSP_CRT_CallocUnlockLock4	silent, right lengths; sound=1: 64-bit mixer, tried only without a sound card
+00CE2064	gdi32.dll	GetDeviceCaps	done	imports/imp_user32.cpp	BSP_CRT_CallocUnlockLock4;BSP_Win32Platform_CreateWindowAndDevice	
+00CE206C	kernel32.dll	SetConsoleCtrlHandler	stub	imports/imp_kernel32.cpp	BSP_CrtEh3ValidationAccessViolationFilter;RtlUnwind	ignored
+00CE2070	kernel32.dll	VirtualQuery	done	imports/imp_kernel32.cpp	BSP_CrtEh3ValidationAccessViolationFilter;RtlUnwind	
+00CE2074	kernel32.dll	SetFilePointer	done	imports/imp_kernel32_file.cpp	BSP_CRT_CallocUnlockLock4;RtlUnwind;write_wstring_00c14d91	
+00CE2078	kernel32.dll	GetConsoleMode	done	imports/imp_kernel32.cpp	RtlUnwind;write_wstring_00c14d91	
+00CE207C	kernel32.dll	GetConsoleCP	done	imports/imp_kernel32.cpp	RtlUnwind;write_wstring_00c14d91	
+00CE2080	kernel32.dll	VirtualAlloc	done	imports/imp_kernel32.cpp	LIBCRT_LockInitializer_UnlockLock10_00c11c18;RtlUnwind	
+00CE2084	kernel32.dll	FatalAppExitA	stub	imports/imp_kernel32.cpp	RtlUnwind;write_wstring_00c103f1	stops with a log
+00CE2088	kernel32.dll	VirtualFree	done	imports/imp_kernel32.cpp	LIBCRT_LockInitializer_UnlockLock10_00c11c18;RtlUnwind;write_wstring_00c103f1	
+00CE208C	kernel32.dll	HeapCreate	done	imports/imp_kernel32.cpp	RtlUnwind;write_wstring_00c103f1	
+00CE2090	kernel32.dll	HeapDestroy	stub	imports/imp_kernel32.cpp	RtlUnwind;write_wstring_00c103f1	ignored
+00CE2094	kernel32.dll	GetFileType	done	imports/imp_kernel32.cpp	BSP_CRT_CallocUnlockLock4;BSP_CRT_Pow_HandleSpecialOperands;RtlUnwind;fastzero_I	
+00CE2098	kernel32.dll	SetHandleCount	done	imports/imp_kernel32.cpp	RtlUnwind;fastzero_I	
+00CE209C	kernel32.dll	IsValidCodePage	done	imports/imp_kernel32.cpp	BSP_CRT_CallocUnlockLock4;RtlUnwind;fastzero_I	
+00CE20A0	kernel32.dll	GetOEMCP	done	imports/imp_kernel32.cpp	RtlUnwind;fastzero_I	
+00CE20A4	kernel32.dll	GetACP	done	imports/imp_kernel32.cpp	RtlUnwind;fastzero_I	
+00CE20A8	kernel32.dll	HeapSize	done	imports/imp_kernel32.cpp	RtlUnwind;type_info__Name_base_internal_finally_unlock	
+00CE20AC	kernel32.dll	GetStdHandle	done	imports/imp_kernel32.cpp	RtlUnwind;fastzero_I;type_info__Name_base_internal_finally_unlock	
+00CE20B0	kernel32.dll	TlsFree	done	eh/tls.cpp	BSP_CRT_SelectThreadDataGetter;BSP_CrtLock12_UnlockHelper;RtlUnwind	
+00CE20B4	kernel32.dll	TlsSetValue	done	eh/tls.cpp	BSP_CRT_SelectThreadDataGetter;BSP_CrtLock12_UnlockHelper;RtlUnwind	
+00CE20B8	kernel32.dll	TlsAlloc	done	eh/tls.cpp	BSP_CRT_TlsAllocIgnoringFlsCallback;BSP_CrtLock12_UnlockHelper;RtlUnwind	
+00CE20BC	kernel32.dll	TlsGetValue	done	eh/tls.cpp	BSP_CRT_DecodePointerCurrentState;BSP_CRT_EncodePointerCurrentState;BSP_CRT_SelectThreadDataGetter;BSP_CRT_TlsAllocIgnoringFlsCallback;BSP_CrtLock12_UnlockHelper	
+00CE20C0	kernel32.dll	GetCPInfo	done	imports/imp_kernel32.cpp	BSP_CRT_CallocUnlockLock4;LIBCRT_unmatched_00c03dbe;RtlUnwind;fastzero_I	
+00CE20C4	kernel32.dll	LCMapStringW	done	imports/imp_kernel32.cpp	BSP_Crt_StoreEncodedCriticalSectionInitializer;LIBCRT_unmatched_00c03dbe;RtlUnwind	
+00CE20C8	kernel32.dll	LCMapStringA	done	imports/imp_kernel32.cpp	BSP_Crt_StoreEncodedCriticalSectionInitializer;LIBCRT_unmatched_00c03dbe;RtlUnwind	
+00CE20CC	kernel32.dll	DuplicateHandle	done	imports/imp_kernel32_file.cpp	LIBCRT_unmatched_00bffb8b;RtlUnwind	
+00CE20D0	kernel32.dll	CreateProcessA	stub	imports/imp_kernel32.cpp	BSP_CRT_CallocUnlockLock4;LIBCRT_unmatched_00bffb8b;RtlUnwind	refused + log
+00CE20D4	kernel32.dll	GetDateFormatA	done	imports/imp_kernel32.cpp	LIBCRT_unmatched_00bffb8b;RtlUnwind	
+00CE20D8	kernel32.dll	GetTimeFormatA	done	imports/imp_kernel32.cpp	LIBCRT_unmatched_00bffb8b;RtlUnwind	
+00CE20DC	kernel32.dll	MoveFileA	done	imports/imp_kernel32_file.cpp	LIBCRT_unmatched_00bffb8b;RtlUnwind	
+00CE20E0	kernel32.dll	HeapReAlloc	done	imports/imp_kernel32.cpp	LIBCRT_LockInitializer_UnlockLock10_00c11c18;LIBCRT_unmatched_00bfdcec;RtlUnwind	
+00CE20E4	kernel32.dll	FreeLibrary	done	imports/imp_kernel32.cpp	BSP_CrtEh3ValidationAccessViolationFilter;RtlUnwind	
+00CE20E8	kernel32.dll	GetProcessHeap	done	imports/imp_kernel32.cpp	BSP_CRT_CallocUnlockLock4;RtlUnwind;shortsort	
+00CE20EC	kernel32.dll	GetCommandLineA	done	imports/imp_kernel32.cpp	RtlUnwind;shortsort	
+00CE20F0	kernel32.dll	ExitProcess	done	imports/imp_kernel32.cpp	LIBCRT_unmatched_00bfb483;RtlUnwind	
+00CE20F4	kernel32.dll	GetProcAddress	done	imports/imp_kernel32.cpp	BSP_CRT_CallocUnlockLock4;BSP_CRT_DecodePointerCurrentState;BSP_CRT_EncodePointerCurrentState;BSP_CRT_SelectThreadDataGetter;BSP_CrtEh3ValidationAccessViolationFilter	
+00CE20F8	kernel32.dll	HeapAlloc	done	imports/imp_kernel32.cpp	BSP_CRT_CallocUnlockLock4;BSP_CRT_Pow_HandleSpecialOperands;BSP_CRT_V6HeapUnlockLock4;LIBCRT_LockInitializer_UnlockLock10_00c11c18;LIBCRT_unmatched_00bfdcec	
+00CE20FC	kernel32.dll	HeapFree	done	imports/imp_kernel32.cpp	BSP_CRT_CallocUnlockLock4;LIBCRT_Free_UnlockLock4_00bf9e1e;LIBCRT_LockInitializer_UnlockLock10_00c11c18;RtlUnwind;shortsort	
+00CE2100	kernel32.dll	GetSystemTimeAsFileTime	done	imports/imp_kernel32_file.cpp	BSP_Crt_StoreEncodedCriticalSectionInitializer;LIBCRT_unmatched_00bf85b0;RtlUnwind;shortsort	
+00CE2104	kernel32.dll	FreeEnvironmentStringsA	done	imports/imp_kernel32.cpp	BSP_Crt_StoreEncodedCriticalSectionInitializer;RtlUnwind	
+00CE2108	kernel32.dll	IsDebuggerPresent	done	imports/imp_kernel32.cpp	BSP_AllocatorExceptionBase_Cleanup;BSP_Crt_StoreEncodedCriticalSectionInitializer;XLivePreTranslateMessage	
+00CE210C	kernel32.dll	UnhandledExceptionFilter	stub	imports/imp_kernel32.cpp	BSP_AllocatorExceptionBase_Cleanup;BSP_Crt_StoreEncodedCriticalSectionInitializer;LIBCRT_unmatched_00c03dbe;XLivePreTranslateMessage	stops with a log
+00CE2110	kernel32.dll	InterlockedExchange	done	imports/imp_kernel32.cpp	BSP_CRT_CallocUnlockLock4;BSP_CrtEh3ValidationAccessViolationFilter;XLivePreTranslateMessage;std_locale_empty	
+00CE2114	kernel32.dll	GetFileSize	done	imports/imp_kernel32_file.cpp	BSP_PhysicalStream_QueryFileSize;XLivePreTranslateMessage	
+00CE2118	kernel32.dll	GetFileAttributesExA	done	imports/imp_kernel32_file.cpp	BSP_PhysicalDirectory_GetFileDate_EnabledContinuation;XLivePreTranslateMessage	
+00CE211C	kernel32.dll	FileTimeToSystemTime	done	imports/imp_kernel32_file.cpp	BSP_PhysicalDirectory_GetFileDate_EnabledContinuation;XLivePreTranslateMessage	
+00CE2120	kernel32.dll	GetFileAttributesA	done	imports/imp_kernel32_file.cpp	BSP_CRT_Pow_HandleSpecialOperands;BSP_PhysicalDirectory_Exists;BSP_PhysicalProviderPool_ReturnGlobalSlot;XLivePreTranslateMessage	
+00CE2124	kernel32.dll	GetDiskFreeSpaceExA	done	imports/imp_kernel32_file.cpp	BSP_PcStorage_HasFreeSpace;XLivePreTranslateMessage	
+00CE2128	kernel32.dll	FindFirstFileA	done	imports/imp_kernel32_file.cpp	BSP_PcStorage_EnumerateFiles;BSP_PcStorage_FindNewestValidSlot;BSP_PcStorage_HasFreeSpace;BSP_PhysicalDirectory_EnumerateNames;XLivePreTranslateMessage	
+00CE212C	kernel32.dll	FindNextFileA	done	imports/imp_kernel32_file.cpp	BSP_PcStorage_EnumerateFiles;BSP_PcStorage_FindNewestValidSlot;BSP_PcStorage_HasFreeSpace;BSP_PhysicalDirectory_EnumerateNames;XLivePreTranslateMessage	
+00CE2130	kernel32.dll	FindClose	done	imports/imp_kernel32_file.cpp	BSP_PcStorage_FindNewestValidSlot;BSP_PhysicalDirectory_EnumerateNames;XLivePreTranslateMessage	
+00CE2134	kernel32.dll	GetFileTime	done	imports/imp_kernel32_file.cpp	BSP_PcStorage_GetFileWriteTime;XLivePreTranslateMessage	
+00CE2138	kernel32.dll	SystemTimeToFileTime	done	imports/imp_kernel32_file.cpp	BSP_PcStorage_StampValidMarker;XLivePreTranslateMessage	
+00CE213C	kernel32.dll	SetFileTime	done	imports/imp_kernel32_file.cpp	BSP_PcStorage_StampValidMarker;XLivePreTranslateMessage	
+00CE2140	kernel32.dll	RemoveDirectoryA	done	imports/imp_kernel32_file.cpp	BSP_PcStorage_DeleteSlotFiles;XLivePreTranslateMessage	
+00CE2144	kernel32.dll	SwitchToThread	done	imports/imp_kernel32_file.cpp	BSP_RendererControlWorker_Thread;XLivePreTranslateMessage	
+00CE2148	kernel32.dll	DebugBreak	stub	imports/imp_kernel32.cpp	BSP_D3D9Renderer_EndFrameAndPresent;XLivePreTranslateMessage	stops with a log
+00CE214C	kernel32.dll	CreateSemaphoreA	done	imports/imp_kernel32_file.cpp	DYN_TaskManager_Construct_00C37740;XLivePreTranslateMessage	
+00CE2150	kernel32.dll	ReleaseSemaphore	done	imports/imp_kernel32_file.cpp	Dyn_TaskScheduler_RunBatchAndWait;XLivePreTranslateMessage	
+00CE2154	kernel32.dll	InitializeCriticalSectionAndSpinCount	done	imports/imp_kernel32.cpp	BSP_DynGeneralConvexIntersect_ConstructGlobal;BSP_DynGeneralConvexIntersect_StaticInitialize;BSP_zero_word_00c30900;DYN_CollisionSystem_Construct_00C38070;DYN_TaskManager_Construct_00C37740	
+00CE2158	kernel32.dll	ResetEvent	done	imports/imp_kernel32_file.cpp	BSP_Event_Reset;DYN_TaskManager_SetWorkerCount_00C37690;XLivePreTranslateMessage	
+00CE215C	kernel32.dll	GetModuleHandleA	done	imports/imp_kernel32.cpp	BSP_CRT_DecodePointerCurrentState;BSP_CRT_EncodePointerCurrentState;BSP_CRT_PointerDecodeModuleGate;BSP_CRT_SelectThreadDataGetter;BSP_CrtLock12_UnlockHelper	
+00CE2160	kernel32.dll	GetUserDefaultLCID	done	imports/imp_kernel32.cpp	BSP_CRT_CallocUnlockLock4;RtlUnwind	
+00CE2164	kernel32.dll	LoadLibraryA	done	imports/imp_kernel32.cpp	BSP_CRT_CallocUnlockLock4;BSP_CrtEh3ValidationAccessViolationFilter;RtlUnwind	
+00CE2168	kernel32.dll	GetEnvironmentStrings	done	imports/imp_kernel32.cpp	BSP_Crt_StoreEncodedCriticalSectionInitializer;RtlUnwind	
+00CE216C	kernel32.dll	FreeEnvironmentStringsW	done	imports/imp_kernel32.cpp	BSP_Crt_StoreEncodedCriticalSectionInitializer;RtlUnwind	
+00CE2170	kernel32.dll	CreateFileW	done	imports/imp_kernel32_file.cpp	BSP_CRT_CallocUnlockLock4;BSP_PipeIPC_Pack_00a60624;BSP_XLivePipe_Create;TELEMETRY_iostdnet_HttpResponse_SendContentRange	
+00CE2174	kernel32.dll	GetFileSizeEx	done	imports/imp_kernel32_file.cpp	BSP_PcStorage_ReadFile;BSP_PhysicalDirectory_OpenFileOverlapped;BSP_PhysicalStream_Open;BSP_PipeIPC_Pack_00a60624;TELEMETRY_iostdnet_HttpResponse_SendContentRange	
+00CE2178	kernel32.dll	ConnectNamedPipe	done	imports/imp_kernel32_file.cpp	BSP_PipeIPC_ConnectHandle;BSP_PipeIPC_Pack_00a60624	
+00CE217C	kernel32.dll	FlushFileBuffers	done	imports/imp_kernel32_file.cpp	BSP_Crt_StoreEncodedCriticalSectionInitializer;BSP_PipeIPC_Pack_00a60624;TELEMETRY_iostdnet_HttpResponse_SendContentRange	
+00CE2180	kernel32.dll	GetLocaleInfoA	done	imports/imp_kernel32.cpp	BSP_CRT_CallocUnlockLock4;RtlUnwind	
+00CE2184	kernel32.dll	EnumSystemLocalesA	done	imports/imp_kernel32.cpp	BSP_CRT_CallocUnlockLock4;RtlUnwind	
+00CE2188	kernel32.dll	IsValidLocale	done	imports/imp_kernel32.cpp	BSP_CRT_CallocUnlockLock4;RtlUnwind	
+00CE218C	kernel32.dll	GetStringTypeA	done	imports/imp_kernel32.cpp	BSP_CRT_CallocUnlockLock4;RtlUnwind	
+00CE2190	kernel32.dll	GetStringTypeW	done	imports/imp_kernel32.cpp	BSP_CRT_CallocUnlockLock4;RtlUnwind	
+00CE2194	kernel32.dll	CreatePipe	done	imports/imp_kernel32_file.cpp	BSP_CRT_CallocUnlockLock4;RtlUnwind	
+00CE2198	kernel32.dll	GetExitCodeProcess	done	imports/imp_kernel32.cpp	BSP_CRT_CallocUnlockLock4;RtlUnwind	
+00CE219C	kernel32.dll	CompareStringA	done	imports/imp_kernel32.cpp	BSP_CRT_CallocUnlockLock4;RtlUnwind	
+00CE21A0	kernel32.dll	CompareStringW	done	imports/imp_kernel32.cpp	BSP_CRT_CallocUnlockLock4;RtlUnwind	
+00CE21A4	kernel32.dll	GetLocaleInfoW	done	imports/imp_kernel32.cpp	BSP_CRT_CallocUnlockLock4;RtlUnwind	
+00CE21A8	kernel32.dll	SetStdHandle	done	imports/imp_kernel32.cpp	BSP_CRT_CallocUnlockLock4;RtlUnwind	
+00CE21AC	kernel32.dll	WriteConsoleA	done	imports/imp_kernel32.cpp	BSP_CRT_CallocUnlockLock4;RtlUnwind	
+00CE21B0	kernel32.dll	GetConsoleOutputCP	done	imports/imp_kernel32.cpp	BSP_CRT_CallocUnlockLock4;RtlUnwind	
+00CE21B4	kernel32.dll	GetEnvironmentStringsW	done	imports/imp_kernel32.cpp	BSP_Crt_StoreEncodedCriticalSectionInitializer;RtlUnwind	
+00CE21B8	kernel32.dll	RtlUnwind	done	eh/eh.cpp	RtlUnwind	
+00CE21BC	kernel32.dll	GetTimeZoneInformation	done	imports/imp_kernel32_file.cpp	BSP_CRT_Pow_HandleSpecialOperands;RtlUnwind	
+00CE21C0	kernel32.dll	WriteConsoleW	done	imports/imp_kernel32.cpp	BSP_CRT_CallocUnlockLock4;RtlUnwind	
+00CE21C4	kernel32.dll	SetEndOfFile	done	imports/imp_kernel32_file.cpp	BSP_CRT_CallocUnlockLock4;RtlUnwind	
+00CE21C8	kernel32.dll	GetStartupInfoA	done	imports/imp_kernel32.cpp	RtlUnwind;fastzero_I;shortsort	
+00CE21CC	kernel32.dll	SetEnvironmentVariableA	done	imports/imp_kernel32.cpp	BSP_CRT_CallocUnlockLock4;RtlUnwind	
+00CE21D0	kernel32.dll	CreateNamedPipeW	done	imports/imp_kernel32_file.cpp	BSP_XLivePipe_Create;CreateNamedPipeW	
+00CE21D4	kernel32.dll	SetNamedPipeHandleState	done	imports/imp_kernel32_file.cpp	BSP_PipeIPC_Pack_00a60624;BSP_XLivePipe_Create	
+00CE21D8	kernel32.dll	CreateToolhelp32Snapshot	done	imports/imp_kernel32_file.cpp	BSP_PipeIPC_Pack_00a60624	
+00CE21DC	kernel32.dll	GetCurrentProcessId	done	imports/imp_kernel32.cpp	BSP_CRT_Pow_HandleSpecialOperands;BSP_Crt_StoreEncodedCriticalSectionInitializer;BSP_PipeIPC_Pack_00a60624;BSP_XLivePipe_Create;BSP_XLivePipe_FindParentProcess	
+00CE21E0	kernel32.dll	Process32FirstW	done	imports/imp_kernel32_file.cpp	BSP_PipeIPC_Pack_00a60624	
+00CE21E4	kernel32.dll	Process32NextW	done	imports/imp_kernel32_file.cpp	BSP_PipeIPC_Pack_00a60624	
+00CE21E8	kernel32.dll	OpenProcess	done	imports/imp_kernel32.cpp	BSP_PipeIPC_Pack_00a60624;BSP_XLivePipe_FindParentProcess	
+00CE21EC	kernel32.dll	GetProcessTimes	done	imports/imp_kernel32.cpp	BSP_PipeIPC_Pack_00a60624;BSP_XLivePipe_FindParentProcess	
+00CE21F0	kernel32.dll	CompareFileTime	done	imports/imp_kernel32_file.cpp	BSP_PipeIPC_Pack_00a60624;BSP_XLivePipe_FindParentProcess	
+00CE21F4	kernel32.dll	LocalAlloc	done	imports/imp_kernel32.cpp	BSP_PipeIPC_Pack_00a60624;BSP_XLivePipe_CopyLogonSid;BSP_XLivePipe_Create	
+00CE21F8	kernel32.dll	LocalFree	done	imports/imp_kernel32.cpp	BSP_PipeIPC_Pack_00a60624;BSP_XLivePipe_CopyLogonSid;BSP_XLivePipe_Create	
+00CE21FC	kernel32.dll	WaitForMultipleObjects	done	imports/imp_kernel32_file.cpp	BSP_FrameJobPool_StopWorkers;BSP_PipeIPC_Pack_00a60624;BSP_PipeIPC_WaitIoResult;BSP_PipeIPC_WaitServerConnection;DYN_ConvexHull_Destroy_00C37450	
+00CE2200	kernel32.dll	CancelIo	done	imports/imp_kernel32_file.cpp	BSP_PipeIPC_Pack_00a60624;BSP_PipeIPC_WaitIoResult;BSP_PipeIPC_WaitServerConnection	
+00CE2204	kernel32.dll	GetOverlappedResult	done	imports/imp_kernel32_file.cpp	BSP_PhysicalDirectory_PollReadCompletions;BSP_PipeIPC_Pack_00a60624;BSP_PipeIPC_WaitIoResult	
+00CE2208	kernel32.dll	ReadFile	done	imports/imp_kernel32_file.cpp	BSP_Crt_StoreEncodedCriticalSectionInitializer;BSP_PcStorage_ReadFile;BSP_PhysicalDirectory_OpenFileOverlapped;BSP_PhysicalStream_Read;BSP_PipeIPC_Pack_00a60624	
+00CE220C	kernel32.dll	InitializeCriticalSection	done	imports/imp_kernel32.cpp	BSP_BushGroupModelPool_Construct;BSP_BushGroupType_Construct;BSP_CameraPool_Construct;BSP_CloudPlaneModelPool_Construct;BSP_CloudRenderModelPool_Construct	
+00CE2210	kernel32.dll	LeaveCriticalSection	done	imports/imp_kernel32.cpp	BSP_AiGroup_DestructBody;BSP_AiPlanner_CaptureTargetScore;BSP_AiPlanner_StrategicGain;BSP_AirFieldLockSingleton_Get;BSP_AirField_ParkSpotTest	
+00CE2214	kernel32.dll	DeleteCriticalSection	done	imports/imp_kernel32.cpp	BSP_BushGroupModelPool_Destroy;BSP_BushGroup_Destruct;BSP_CameraPool_Destruct;BSP_CloudPlaneModelPool_Destroy;BSP_CloudRenderModelPool_Destroy	
+00CE2218	kernel32.dll	EnterCriticalSection	done	imports/imp_kernel32.cpp	BSP_AiGroup_DestructBody;BSP_AiPlanner_CaptureTargetScore;BSP_AiPlanner_StrategicGain;BSP_AirFieldLockSingleton_Get;BSP_AirField_ParkSpotTest	
+00CE221C	kernel32.dll	InterlockedIncrement	done	imports/imp_kernel32.cpp	BSP_AnimationRegistry_IncludeSampleMaximum;BSP_AssignNativeRendererVertexOwner;BSP_Atmosphere_Construct;BSP_AtomicPointerArray_Append;BSP_BindNativeRendererMaterialThirdStates	
+00CE2220	kernel32.dll	InterlockedDecrement	done	imports/imp_kernel32.cpp	BSP_AnimationRegistry_IncludeSampleMaximum;BSP_Application_Shutdown;BSP_AssignNativeRendererVertexOwner;BSP_Atmosphere_Construct;BSP_Atmosphere_DestructBody	
+00CE2224	kernel32.dll	TerminateProcess	done	imports/imp_kernel32.cpp	BSP_AllocatorExceptionBase_Cleanup;BSP_AutoTest_FatalHook;BSP_AutoTest_SelectMpakScenes;BSP_AutoTest_WatchdogThread;BSP_Crt_StoreEncodedCriticalSectionInitializer	
+00CE2228	kernel32.dll	GetCurrentProcess	done	imports/imp_kernel32.cpp	BSP_AllocatorExceptionBase_Cleanup;BSP_AutoTest_FatalHook;BSP_AutoTest_SelectMpakScenes;BSP_AutoTest_WatchdogThread;BSP_Crt_StoreEncodedCriticalSectionInitializer	
+00CE222C	kernel32.dll	SetUnhandledExceptionFilter	done	imports/imp_kernel32.cpp	BSP_AllocatorExceptionBase_Cleanup;BSP_AutoTest_SelectMpakScenes;BSP_AutoTest_WatchdogThread;BSP_Crt_StoreEncodedCriticalSectionInitializer;BSP_PipeIPC_Pack_00a60624	
+00CE2230	kernel32.dll	Sleep	done	imports/imp_kernel32_file.cpp	BSP_AutoTest_WatchdogThread;BSP_D3D9Renderer_ProcessDeviceReset;BSP_D3D9Renderer_StopWorkerMode;BSP_Game_PrepareSoundTransition;BSP_LoadingQueue_StopAndWait	
+00CE2234	kernel32.dll	DeleteFileA	done	imports/imp_kernel32_file.cpp	BSP_AutoTest_WatchdogThread;BSP_PcStorage_ClearValidMarker;BSP_PcStorage_DeleteSlotFile;BSP_PcStorage_DeleteSlotFiles;BSP_PipeIPC_Pack_00a60624	
+00CE2238	kernel32.dll	CreateThread	done	eh/threads.cpp	BSP_AutoTest_ParseTestName;BSP_FrameJobPool_CreateWorkers;BSP_LoadingQueue_StartWork;BSP_NetworkConsoleSend_Construct;BSP_PipeIPC_Pack_00a60624	
+00CE223C	kernel32.dll	GetCurrentThreadId	done	imports/imp_kernel32.cpp	BSP_AutoTest_ParseTestName;BSP_CrtLock12_UnlockHelper;BSP_Crt_StoreEncodedCriticalSectionInitializer;BSP_D3D9Renderer_InitializeDeviceAndResources;BSP_D3D9Renderer_ProcessDeviceReset	
+00CE2240	kernel32.dll	WideCharToMultiByte	done	imports/imp_kernel32.cpp	BSP_CRT_CallocUnlockLock4;BSP_CRT_Pow_HandleSpecialOperands;BSP_Crt_StoreEncodedCriticalSectionInitializer;BSP_Math_SubtractWrappedAngle;BSP_PipeIPC_Pack_00a60624	
+00CE2244	kernel32.dll	GetModuleFileNameA	done	imports/imp_kernel32.cpp	BSP_Application_CaptureModulePath;BSP_Crt_StoreEncodedCriticalSectionInitializer;BSP_PipeIPC_Pack_00a60624;RtlUnwind;type_info__Name_base_internal_finally_unlock	
+00CE2248	kernel32.dll	SetCurrentDirectoryA	done	imports/imp_kernel32_file.cpp	BSP_Application_CaptureModulePath;BSP_PipeIPC_Pack_00a60624	
+00CE224C	kernel32.dll	GetGeoInfoA	done	imports/imp_kernel32.cpp	BSP_PipeIPC_Pack_00a60624;BSP_Win32_GetUserGeographyRegion	
+00CE2250	kernel32.dll	GetUserGeoID	done	imports/imp_kernel32.cpp	BSP_MetricsSystem_Init;BSP_PipeIPC_Pack_00a60624;BSP_Win32_GetUserGeographyRegion	
+00CE2254	kernel32.dll	FormatMessageA	done	imports/imp_kernel32.cpp	BSP_LensFlare_UpdateFromCamera;BSP_PipeIPC_Pack_00a60624;BSP_ShowLastSystemErrorBox;RtlUnwind	
+00CE2258	kernel32.dll	GetLastError	done	imports/imp_kernel32.cpp	BSP_CRT_CallocUnlockLock4;BSP_CRT_Pow_HandleSpecialOperands;BSP_CrtEh3ValidationAccessViolationFilter;BSP_CrtLock12_UnlockHelper;BSP_Crt_StoreEncodedCriticalSectionInitializer	
+00CE225C	kernel32.dll	CloseHandle	done	imports/imp_kernel32_file.cpp	BSP_CRT_CallocUnlockLock4;BSP_CRT_Pow_HandleSpecialOperands;BSP_Event_DeletingDestruct;BSP_Event_Destroy;BSP_FrameJobPool_StopWorkers	
+00CE2260	kernel32.dll	CreateFileA	done	imports/imp_kernel32_file.cpp	BSP_CRT_CallocUnlockLock4;BSP_CRT_Pow_HandleSpecialOperands;BSP_ParseCommaSeparatedLongs;BSP_PcStorage_DeleteSlotFile;BSP_PcStorage_FileExists	
+00CE2264	kernel32.dll	GetCurrentDirectoryA	done	imports/imp_kernel32_file.cpp	BSP_Application_Initialize;BSP_Game_ApplyCommandLineOptions;BSP_Game_RunConsoleCommandQueue;BSP_PipeIPC_Pack_00a60624;BSP_WinMain	
+00CE2268	kernel32.dll	MultiByteToWideChar	done	imports/imp_kernel32.cpp	BSP_CRT_CallocUnlockLock4;BSP_Crt_StoreEncodedCriticalSectionInitializer;BSP_PipeIPC_Pack_00a60624;BSP_SystemOptions_ProbeHardware;BSP_XLiveSystem_Update	
+00CE226C	kernel32.dll	GetSystemTime	done	imports/imp_kernel32_file.cpp	BSP_MetricsSystem_BuildTimeStamp;BSP_MetricsSystem_GenerateSessionId;BSP_NetworkPacketStatistics_StartCsvLog;BSP_PcStorage_StampValidMarker;BSP_PipeIPC_Pack_00a60624	
+00CE2270	kernel32.dll	QueryPerformanceCounter	done	imports/imp_kernel32_file.cpp	BSP_Crt_StoreEncodedCriticalSectionInitializer;BSP_FrameClock_EnableFixedMilliseconds;BSP_FrameClock_Initialize;BSP_FrameClock_SampleRawTimestamp;BSP_FrameClock_Update	
+00CE2274	kernel32.dll	OutputDebugStringA	done	imports/imp_kernel32.cpp	BSP_D3D9Renderer_DrawDebugTextureQuad320;BSP_LuaBinding_StopMeasure;BSP_MaterialEffectRegistry_Load;BSP_PipeIPC_Pack_00a60624	
+00CE2278	kernel32.dll	QueryPerformanceFrequency	done	imports/imp_kernel32_file.cpp	BSP_FrameClock_Initialize;BSP_HardwareInfo_MeasureCpuClock;BSP_LuaBinding_StopMeasure;BSP_PipeIPC_Pack_00a60624	
+00CE227C	kernel32.dll	CreateDirectoryA	done	imports/imp_kernel32_file.cpp	BSP_LegacySave_MidwayFolderPreexisted;BSP_PcStorage_CreateSlotDirectory;BSP_PhysicalStream_Open;BSP_PipeIPC_Pack_00a60624;BSP_SaveStorage_Initialize	
+00CE2280	kernel32.dll	RaiseException	done	eh/eh.cpp	BSP_PipeIPC_Pack_00a60624;BSP_Thread_SetDebugName;LIBCRT_unmatched_00c12f99;bad_alloc	
+00CE2284	kernel32.dll	SetThreadAffinityMask	done	eh/threads.cpp	BSP_PipeIPC_Pack_00a60624	
+00CE2288	kernel32.dll	GetCurrentThread	done	imports/imp_kernel32.cpp	BSP_CrtLock12_UnlockHelper;BSP_PipeIPC_Pack_00a60624;BSP_WinMain;TELEMETRY_iostdnet_ListCursor_Next_00a500e0	
+00CE228C	kernel32.dll	CreateMutexA	done	imports/imp_kernel32_file.cpp	BSP_PipeIPC_Pack_00a60624;BSP_WinMain	
+00CE2290	kernel32.dll	WriteFile	done	imports/imp_kernel32_file.cpp	BSP_PcStorage_WriteFile;BSP_PhysicalStream_Write;BSP_PipeIPC_Pack_00a60624;BSP_PipeIPC_SubmitWrite;BSP_Win32FileWriter_Write	
+00CE2294	kernel32.dll	lstrcmpiA	done	imports/imp_kernel32.cpp	BSP_HardwareInfo_DescribeOsVersion;BSP_PipeIPC_Pack_00a60624	
+00CE2298	kernel32.dll	GetVersionExA	done	imports/imp_kernel32.cpp	BSP_CrtEh3ValidationAccessViolationFilter;BSP_HardwareInfo_DescribeOsVersion;BSP_PipeIPC_Pack_00a60624;shortsort	
+00CE229C	kernel32.dll	GlobalMemoryStatus	done	imports/imp_kernel32.cpp	BSP_HardwareInfo_Collect;BSP_PipeIPC_Pack_00a60624	
+00CE22A0	kernel32.dll	SetThreadPriority	done	eh/threads.cpp	BSP_FrameJobPool_CreateWorkers;BSP_NetworkConsoleSend_Construct;BSP_PipeIPC_Pack_00a60624;BSP_RendererControlWorker_Construct;BSP_RendererSurfaceSave_AcquireProducerSurface	
+00CE22A4	kernel32.dll	lstrcpynW	done	imports/imp_kernel32.cpp	BSP_PipeIPC_Pack_00a60624;BSP_cNetworkServer_AnswerLanProbes	
+00CE22A8	kernel32.dll	GetUserDefaultLangID	done	imports/imp_kernel32.cpp	BSP_PipeIPC_Pack_00a60624;BSP_XLiveSystem_Initialize	
+00CE22AC	kernel32.dll	GetTickCount	done	imports/imp_kernel32_file.cpp	BSP_Crt_StoreEncodedCriticalSectionInitializer;BSP_PipeIPC_Pack_00a60624;BSP_XLiveVoice_Initialize	
+00CE22B0	kernel32.dll	WaitForSingleObject	done	imports/imp_kernel32_file.cpp	BSP_CRT_CallocUnlockLock4;BSP_Event_IsSignaled;BSP_Event_Wait;BSP_PipeIPC_Pack_00a60624;BSP_PipeIPC_SubmitRead	
+00CE22B4	kernel32.dll	SetEvent	done	imports/imp_kernel32_file.cpp	BSP_Event_Signal;BSP_PipeIPC_ConnectHandle;BSP_PipeIPC_Pack_00a60624;BSP_XLiveIpc_Destroy;DYN_TaskManager_SetWorkerCount_00C37690	
+00CE22B8	kernel32.dll	CreateEventA	done	imports/imp_kernel32_file.cpp	BSP_CountedCriticalSection_Create;BSP_Event_Create;BSP_PipeIPC_Pack_00a60624;BSP_XLiveIpc_Create;DYN_TaskManager_Construct_00C37740	
+00CE22BC	kernel32.dll	SetLastError	done	imports/imp_kernel32.cpp	BSP_CrtLock12_UnlockHelper;BSP_Crt_StoreEncodedCriticalSectionInitializer;BSP_PipeIPC_ConnectHandle;BSP_PipeIPC_DecodeXlivePipeFrame_00a5f7c5;BSP_PipeIPC_Pack_00a60624	
+00CE22C0	kernel32.dll	GetThreadPriority	done	eh/threads.cpp	BSP_PipeIPC_Pack_00a60624;TELEMETRY_iostdnet_ListCursor_Next_00a500e0	
+00CE22C4	kernel32.dll	InterlockedExchangeAdd	done	imports/imp_kernel32.cpp	BSP_PipeIPC_Pack_00a60624;BSP_Profiler_BeginCounterRecord;TELEMETRY_iostdnet_ListCursor_Next_00a500e0	
+00CE22C8	kernel32.dll	ExitThread	done	eh/threads.cpp	BSP_PipeIPC_Pack_00a60624;BSP_RendererControlWorker_Thread;LIBCRT_unmatched_00c0373c;TELEMETRY_iostdnet_ListCursor_Next_00a500e0	
+00CE22CC	kernel32.dll	ResumeThread	done	eh/threads.cpp	BSP_FrameJobPool_Dispatch;BSP_PipeIPC_Pack_00a60624;BSP_RendererControlWorker_Construct;TELEMETRY_iostdnet_ListCursor_Next_00a500e0	
+00CE22D0	kernel32.dll	TryEnterCriticalSection	done	imports/imp_kernel32.cpp	BSP_PipeIPC_Pack_00a60624;TELEMETRY_iostdnet_DeleteObjectArray_00a53140	
+00CE22D4	kernel32.dll	CreateEventW	done	imports/imp_kernel32_file.cpp	BSP_PipeIPC_Pack_00a60624;BSP_XLivePipe_Create;TELEMETRY_iostdnet_DeleteObjectArray_00a53140	
+00CE22D8	kernel32.dll	SetFilePointerEx	done	imports/imp_kernel32_file.cpp	BSP_PhysicalStream_Seek;BSP_PipeIPC_Pack_00a60624;TELEMETRY_iostdnet_HttpResponse_SendContentRange	
+00CE2574	ole32.dll	CoCreateInstance	stub	imports/imp_system.cpp	BSP_MovieTextureBase_ScalarDelete;BSP_ScenePropertyBag_RemoveMissing;BSP_WinMain	class not registered (only the parental control asks)
+00CE2578	ole32.dll	CoInitializeSecurity	stub	imports/imp_system.cpp	BSP_MovieTextureBase_ScalarDelete;BSP_WinMain	does nothing
+00CE257C	ole32.dll	CoInitializeEx	stub	imports/imp_system.cpp	BSP_MovieTextureBase_ScalarDelete;BSP_WinMain	does nothing
+00CE2580	ole32.dll	CoUninitialize	stub	imports/imp_system.cpp	BSP_MovieTextureBase_ScalarDelete;BSP_WinMain	does nothing
+00CE22E0	powrprof.dll	GetActivePwrScheme	stub	imports/imp_system.cpp	BSP_CRT_CallocUnlockLock4	answers no, the power plan stays
+00CE22E4	powrprof.dll	ReadPwrScheme	stub	imports/imp_system.cpp	BSP_CRT_CallocUnlockLock4	answers no, the power plan stays
+00CE22E8	powrprof.dll	SetActivePwrScheme	stub	imports/imp_system.cpp	BSP_CRT_CallocUnlockLock4	answers no, the power plan stays
+00CE22F0	shell32.dll	SHGetSpecialFolderPathA	done	imports/imp_system.cpp	BSP_LegacySave_MidwayFolderPreexisted;BSP_MovieTextureBase_ScalarDelete;BSP_SaveStorage_Initialize;BSP_Settings_BuildOptionsPath;BSP_Startup_ResolveLanguage	
+00CE22F4	shell32.dll	ShellExecuteExA	stub	imports/imp_system.cpp	BSP_MovieTextureBase_ScalarDelete;BSP_XLiveSystem_LaunchUpdate	refused + log
+00CE22FC	user32.dll	DefWindowProcA	done	imports/imp_user32.cpp	BSP_CRT_CallocUnlockLock4;BSP_Win32Platform_HandleMessage	
+00CE2300	user32.dll	RegisterClassA	done	imports/imp_user32.cpp	BSP_CRT_CallocUnlockLock4;BSP_Win32Platform_CreateWindowAndDevice	
+00CE2304	user32.dll	CreateWindowExA	stub	imports/imp_user32.cpp	BSP_CRT_CallocUnlockLock4;BSP_Win32Platform_CreateWindowAndDevice	never shown; the renderer window takes over later; window=1 shows it (never tried here)
+00CE2308	user32.dll	GetDoubleClickTime	done	imports/imp_user32.cpp	BSP_CRT_CallocUnlockLock4;BSP_MouseDevice_PollState;BSP_MouseInputDevice_Construct	
+00CE230C	user32.dll	GetSystemMetrics	done	imports/imp_user32.cpp	BSP_CRT_CallocUnlockLock4;BSP_MouseDevice_PollState;BSP_MouseInputDevice_Construct	
+00CE2310	user32.dll	GetFocus	stub	imports/imp_user32.cpp	BSP_CRT_CallocUnlockLock4;BSP_D3D9Renderer_ProcessDeviceReset;BSP_Platform_IsActiveAndFocused	never shown; the renderer window takes over later; window=1 shows it (never tried here)
+00CE2314	user32.dll	SetFocus	stub	imports/imp_user32.cpp	BSP_CRT_CallocUnlockLock4;BSP_Win32Platform_ApplyWindowMode;BSP_Win32Platform_HandleMessage	never shown; the renderer window takes over later; window=1 shows it (never tried here)
+00CE2318	user32.dll	SetForegroundWindow	stub	imports/imp_user32.cpp	BSP_CRT_CallocUnlockLock4;BSP_Win32Platform_ApplyWindowMode;BSP_Win32Platform_HandleMessage	never shown; the renderer window takes over later; window=1 shows it (never tried here)
+00CE231C	user32.dll	RedrawWindow	stub	imports/imp_user32.cpp	BSP_CRT_CallocUnlockLock4;BSP_Win32Platform_ApplyWindowMode	never shown; the renderer window takes over later; window=1 shows it (never tried here)
+00CE2320	user32.dll	ShowWindow	stub	imports/imp_user32.cpp	BSP_CRT_CallocUnlockLock4;BSP_Win32Platform_ApplyWindowMode;BSP_Win32Platform_CreateWindowAndDevice	never shown; the renderer window takes over later; window=1 shows it (never tried here)
+00CE2324	user32.dll	SetWindowPos	stub	imports/imp_user32.cpp	BSP_CRT_CallocUnlockLock4;BSP_Win32Platform_ApplyWindowMode;BSP_Win32Platform_CreateWindowAndDevice;BSP_Win32Platform_HandleMessage	never shown; the renderer window takes over later; window=1 shows it (never tried here)
+00CE2328	user32.dll	SetWindowLongA	done	imports/imp_user32.cpp	BSP_CRT_CallocUnlockLock4;BSP_Win32Platform_ApplyWindowMode;BSP_Win32Platform_CreateWindowAndDevice;BSP_Win32Platform_HandleMessage	
+00CE232C	user32.dll	AdjustWindowRect	done	imports/imp_user32.cpp	BSP_CRT_CallocUnlockLock4;BSP_Win32Platform_ApplyWindowMode;BSP_Win32Platform_CreateWindowAndDevice	
+00CE2330	user32.dll	ReleaseDC	done	imports/imp_user32.cpp	BSP_CRT_CallocUnlockLock4;BSP_Win32Platform_CreateWindowAndDevice	
+00CE2334	user32.dll	PeekMessageA	done	imports/imp_user32.cpp	BSP_CRT_CallocUnlockLock4;BSP_Win32Platform_PumpLoadMessages;BSP_Win32Platform_RunLoop	
+00CE2338	user32.dll	DispatchMessageA	done	imports/imp_user32.cpp	BSP_CRT_CallocUnlockLock4;BSP_Win32Platform_PumpLoadMessages;BSP_Win32Platform_RunLoop	
+00CE233C	user32.dll	TranslateMessage	done	imports/imp_user32.cpp	BSP_CRT_CallocUnlockLock4;BSP_Win32Platform_PumpLoadMessages;BSP_Win32Platform_RunLoop	
+00CE2340	user32.dll	SystemParametersInfoA	stub	imports/imp_user32.cpp	BSP_CRT_CallocUnlockLock4;BSP_Win32Platform_CreateWindowAndDevice;BSP_Win32Platform_Destroy;BSP_Win32Platform_ScalarDelete	never shown; the renderer window takes over later; window=1 shows it (never tried here)
+00CE2344	user32.dll	ShowCursor	stub	imports/imp_user32.cpp	BSP_CRT_CallocUnlockLock4;BSP_Win32Platform_UpdateCursorFocusState	never shown; the renderer window takes over later; window=1 shows it (never tried here)
+00CE2348	user32.dll	MessageBoxA	stub	imports/imp_user32.cpp	BSP_ErrorReporter_Fail;BSP_GuiMovie_Start;BSP_MovieTextureBase_ScalarDelete;BSP_RamImage_SaveTgaFile;BSP_ShowLastSystemErrorBox	logs the text, answers the default button
+00CE234C	user32.dll	PostQuitMessage	done	imports/imp_user32.cpp	BSP_Game_SetCameraNearPlane;BSP_MovieTextureBase_ScalarDelete;BSP_Win32Platform_DisableFramesAndPostQuit	
+00CE2350	user32.dll	GetKeyState	stub	imports/imp_user32.cpp	BSP_InGameInterface_Update;BSP_MovieTextureBase_ScalarDelete	no key pressed; real with window=1
+00CE2354	user32.dll	GetKeyNameTextA	done	imports/imp_user32.cpp	BSP_Input_KeyboardKeyDisplayName;BSP_MovieTextureBase_ScalarDelete	
+00CE2358	user32.dll	MessageBoxW	stub	imports/imp_user32.cpp	BSP_MovieTextureBase_ScalarDelete;BSP_SystemOptions_ProbeHardware;BSP_WinMain	logs the text, answers the default button
+00CE235C	user32.dll	GetWindowRect	done	imports/imp_user32.cpp	BSP_GameSettings_Load;BSP_MovieTextureBase_ScalarDelete	
+00CE2360	user32.dll	GetDesktopWindow	done	imports/imp_user32.cpp	BSP_GameSettings_Load;BSP_MovieTextureBase_ScalarDelete;BSP_Win32Platform_ApplyWindowMode;BSP_Win32Platform_CreateWindowAndDevice	
+00CE2364	user32.dll	GetDC	done	imports/imp_user32.cpp	BSP_CRT_CallocUnlockLock4;BSP_Win32Platform_CreateWindowAndDevice	
+00CE2368	user32.dll	GetWindowInfo	done	imports/imp_user32.cpp	BSP_CRT_CallocUnlockLock4	
+00CE236C	user32.dll	GetClientRect	done	imports/imp_user32.cpp	BSP_CRT_CallocUnlockLock4;BSP_Win32Platform_CreateWindowAndDevice	
+00CE2370	user32.dll	LoadCursorA	done	imports/imp_user32.cpp	BSP_CRT_CallocUnlockLock4;BSP_Win32Platform_CreateWindowAndDevice	
+00CE2374	user32.dll	GetWindowLongA	done	imports/imp_user32.cpp	BSP_CRT_CallocUnlockLock4;BSP_Win32Platform_HandleMessage	
+00CE237C	winmm.dll	timeBeginPeriod	done	imports/imp_system.cpp	BSP_CRT_CallocUnlockLock4;BSP_D3D9Renderer_InitializeDeviceAndResources	
+00CE2384	ws2_32.dll	#9	done	imports/imp_system.cpp	BSP_CRT_CallocUnlockLock4;TELEMETRY_iostdnet_HttpResponse_SendContentRange	
+00CE2388	ws2_32.dll	WSACreateEvent	done	imports/imp_system.cpp	BSP_CRT_CallocUnlockLock4;TELEMETRY_iostdnet_HttpResponse_SendContentRange	
+00CE238C	ws2_32.dll	WSACloseEvent	done	imports/imp_system.cpp	BSP_CRT_CallocUnlockLock4;TELEMETRY_iostdnet_HttpResponse_SendContentRange	
+00CE2394	xinput1_3.dll	#3	stub	imports/imp_input.cpp	BSP_CRT_CallocUnlockLock4	no controller; pad=1: the system XInput. Never tried on a real device / in the running exe.
+00CE2398	xinput1_3.dll	#5	stub	imports/imp_input.cpp	BSP_CRT_CallocUnlockLock4	no controller; pad=1: the system XInput. Never tried on a real device / in the running exe.
+00CE239C	xinput1_3.dll	#2	stub	imports/imp_input.cpp	BSP_CRT_CallocUnlockLock4	no controller; pad=1: the system XInput. Never tried on a real device / in the running exe.
+00CE2588	xlive.dll	#5332	done	imports/imp_xlive.cpp	XSessionEnd	
+00CE258C	xlive.dll	#5318	done	imports/imp_xlive.cpp	XSessionStart	
+00CE2590	xlive.dll	#5336	done	imports/imp_xlive.cpp	XSessionLeaveRemote	
+00CE2594	xlive.dll	#53	done	imports/imp_xlive.cpp	XNetRandom	
+00CE2598	xlive.dll	#40	done	imports/imp_xlive.cpp	XSocketHTONS	
+00CE259C	xlive.dll	#18	done	imports/imp_xlive.cpp	XSocketRecv	
+00CE25A0	xlive.dll	#5	done	imports/imp_xlive.cpp	BSP_CRT_CallocUnlockLock4	
+00CE25A4	xlive.dll	#5335	done	imports/imp_xlive.cpp	BSP_CRT_CallocUnlockLock4	
+00CE25A8	xlive.dll	#9	done	imports/imp_xlive.cpp	BSP_CRT_CallocUnlockLock4	
+00CE25AC	xlive.dll	#13	done	imports/imp_xlive.cpp	BSP_CRT_CallocUnlockLock4	
+00CE25B0	xlive.dll	#14	done	imports/imp_xlive.cpp	BSP_CRT_CallocUnlockLock4	
+00CE25B4	xlive.dll	#15	done	imports/imp_xlive.cpp	BSP_CRT_CallocUnlockLock4	
+00CE25B8	xlive.dll	#12	done	imports/imp_xlive.cpp	BSP_CRT_CallocUnlockLock4	
+00CE25BC	xlive.dll	#65	done	imports/imp_xlive.cpp	BSP_CRT_CallocUnlockLock4	
+00CE25C0	xlive.dll	#66	done	imports/imp_xlive.cpp	BSP_CRT_CallocUnlockLock4	
+00CE25C4	xlive.dll	#68	done	imports/imp_xlive.cpp	BSP_CRT_CallocUnlockLock4	
+00CE25C8	xlive.dll	#67	done	imports/imp_xlive.cpp	BSP_CRT_CallocUnlockLock4	
+00CE25CC	xlive.dll	#58	done	imports/imp_xlive.cpp	BSP_CRT_CallocUnlockLock4	
+00CE25D0	xlive.dll	#5005	done	imports/imp_xlive.cpp	XLiveOnCreateDevice	
+00CE25D4	xlive.dll	#5006	done	imports/imp_xlive.cpp	XLiveOnDestroyDevice	
+00CE25D8	xlive.dll	#5002	done	imports/imp_xlive.cpp	XLiveRender	
+00CE25DC	xlive.dll	#5030	done	imports/imp_xlive.cpp	XLivePreTranslateMessage	
+00CE25E0	xlive.dll	#5333	done	imports/imp_xlive.cpp	XSessionArbitrationRegister	
+00CE25E4	xlive.dll	#4	done	imports/imp_xlive.cpp	XSocketClose	
+00CE25E8	xlive.dll	#54	done	imports/imp_xlive.cpp	XNetCreateKey	
+00CE25EC	xlive.dll	#55	done	imports/imp_xlive.cpp	XNetRegisterKey	
+00CE25F0	xlive.dll	#3	done	imports/imp_xlive.cpp	XSocketCreate	
+00CE25F4	xlive.dll	#27	done	imports/imp_xlive.cpp	XSocketWSAGetLastError	
+00CE25F8	xlive.dll	#11	done	imports/imp_xlive.cpp	XUserReadProfileSettings	
+00CE25FC	xlive.dll	#6	done	imports/imp_xlive.cpp	XUserReadProfileSettings	
+00CE2600	xlive.dll	#7	done	imports/imp_xlive.cpp	XUserReadProfileSettings	
+00CE2604	xlive.dll	#73	done	imports/imp_xlive.cpp	XUserReadProfileSettings	
+00CE2608	xlive.dll	#75	done	imports/imp_xlive.cpp	XUserReadProfileSettings	
+00CE260C	xlive.dll	#26	done	imports/imp_xlive.cpp	XUserReadProfileSettings	
+00CE2610	xlive.dll	#5354	done	imports/imp_xlive.cpp	XUserReadProfileSettings	
+00CE2614	xlive.dll	#5325	done	imports/imp_xlive.cpp	XSessionLeaveLocal	
+00CE2618	xlive.dll	#5356	done	imports/imp_xlive.cpp	XUserReadProfileSettings	
+00CE261C	xlive.dll	#5360	done	imports/imp_xlive.cpp	XUserReadProfileSettings	
+00CE2620	xlive.dll	#5251	done	imports/imp_xlive.cpp	XUserReadProfileSettings	
+00CE2624	xlive.dll	#5331	done	imports/imp_xlive.cpp	XUserReadProfileSettings	
+00CE2628	xlive.dll	#60	done	imports/imp_xlive.cpp	BSP_MovieTextureBase_ScalarDelete	
+00CE262C	xlive.dll	#38	done	imports/imp_xlive.cpp	BSP_MovieTextureBase_ScalarDelete	
+00CE2630	xlive.dll	#57	done	imports/imp_xlive.cpp	BSP_MovieTextureBase_ScalarDelete	
+00CE2634	xlive.dll	#56	done	imports/imp_xlive.cpp	BSP_MovieTextureBase_ScalarDelete	
+00CE2638	xlive.dll	#5265	done	imports/imp_xlive.cpp	BSP_MovieTextureBase_ScalarDelete	
+00CE263C	xlive.dll	#5264	done	imports/imp_xlive.cpp	BSP_MovieTextureBase_ScalarDelete	
+00CE2640	xlive.dll	#5003	done	imports/imp_xlive.cpp	BSP_MovieTextureBase_ScalarDelete	
+00CE2644	xlive.dll	#5214	done	imports/imp_xlive.cpp	BSP_MovieTextureBase_ScalarDelete	
+00CE2648	xlive.dll	#5007	done	imports/imp_xlive.cpp	BSP_MovieTextureBase_ScalarDelete	
+00CE264C	xlive.dll	#5303	done	imports/imp_xlive.cpp	BSP_MovieTextureBase_ScalarDelete	
+00CE2650	xlive.dll	#72	done	imports/imp_xlive.cpp	BSP_MovieTextureBase_ScalarDelete	
+00CE2654	xlive.dll	#71	done	imports/imp_xlive.cpp	BSP_MovieTextureBase_ScalarDelete	
+00CE2658	xlive.dll	#78	done	imports/imp_xlive.cpp	BSP_MovieTextureBase_ScalarDelete	
+00CE265C	xlive.dll	#5215	done	imports/imp_xlive.cpp	BSP_MovieTextureBase_ScalarDelete	
+00CE2660	xlive.dll	#5365	done	imports/imp_xlive.cpp	BSP_MovieTextureBase_ScalarDelete	
+00CE2664	xlive.dll	#5252	done	imports/imp_xlive.cpp	BSP_MovieTextureBase_ScalarDelete	
+00CE2668	xlive.dll	#5216	done	imports/imp_xlive.cpp	BSP_MovieTextureBase_ScalarDelete	
+00CE266C	xlive.dll	#82	done	imports/imp_xlive.cpp	BSP_MovieTextureBase_ScalarDelete	
+00CE2670	xlive.dll	#1083	done	imports/imp_xlive.cpp	BSP_MovieTextureBase_ScalarDelete	
+00CE2674	xlive.dll	#5317	done	imports/imp_xlive.cpp	BSP_MovieTextureBase_ScalarDelete	
+00CE2678	xlive.dll	#1082	done	imports/imp_xlive.cpp	BSP_MovieTextureBase_ScalarDelete	
+00CE267C	xlive.dll	#5292	done	imports/imp_xlive.cpp	BSP_MovieTextureBase_ScalarDelete	
+00CE2680	xlive.dll	#5254	done	imports/imp_xlive.cpp	BSP_MovieTextureBase_ScalarDelete	
+00CE2684	xlive.dll	#5284	done	imports/imp_xlive.cpp	BSP_MovieTextureBase_ScalarDelete	
+00CE2688	xlive.dll	#5286	done	imports/imp_xlive.cpp	BSP_MovieTextureBase_ScalarDelete	
+00CE268C	xlive.dll	#5281	done	imports/imp_xlive.cpp	BSP_MovieTextureBase_ScalarDelete	
+00CE2690	xlive.dll	#5312	done	imports/imp_xlive.cpp	BSP_MovieTextureBase_ScalarDelete	
+00CE2694	xlive.dll	#5256	done	imports/imp_xlive.cpp	BSP_MovieTextureBase_ScalarDelete	
+00CE2698	xlive.dll	#5277	done	imports/imp_xlive.cpp	BSP_MovieTextureBase_ScalarDelete	
+00CE269C	xlive.dll	#20	done	imports/imp_xlive.cpp	XSocketRecvFrom	
+00CE26A0	xlive.dll	#22	done	imports/imp_xlive.cpp	XSocketSend	
+00CE26A4	xlive.dll	#24	done	imports/imp_xlive.cpp	XSocketSendTo	
+00CE26A8	xlive.dll	#5327	done	imports/imp_xlive.cpp	XSessionJoinLocal	
+00CE26AC	xlive.dll	#5300	done	imports/imp_xlive.cpp	XSessionCreate	
+00CE26B0	xlive.dll	#5330	done	imports/imp_xlive.cpp	XSessionDelete	
+00CE26B4	xlive.dll	#5355	done	imports/imp_xlive.cpp	XUserReadProfileSettings	
+00CE26B8	xlive.dll	#5326	done	imports/imp_xlive.cpp	XSessionJoinRemote	
+00CE26BC	xlive.dll	#5267	done	imports/imp_xlive.cpp	XUserGetSigninInfo	
+00CE26C0	xlive.dll	#5263	done	imports/imp_xlive.cpp	XUserGetSigninInfo	
+00CE26C4	xlive.dll	#5261	done	imports/imp_xlive.cpp	XUserGetSigninInfo	
+00CE26C8	xlive.dll	#5262	done	imports/imp_xlive.cpp	XUserGetSigninInfo	
+00CE26CC	xlive.dll	#5344	done	imports/imp_xlive.cpp	XStorageBuildServerPath	
+00CE26D0	xlive.dll	#5307	done	imports/imp_xlive.cpp	XStorageDownloadToMemoryGetProgress	
+00CE26D4	xlive.dll	#5345	done	imports/imp_xlive.cpp	XStorageDownloadToMemory	
+00CE26D8	xlive.dll	#5304	done	imports/imp_xlive.cpp	XStorageUploadFromMemoryGetProgress	
+00CE26DC	xlive.dll	#5305	done	imports/imp_xlive.cpp	XStorageUploadFromMemory	
+00CE26E0	xlive.dll	#5278	done	imports/imp_xlive.cpp	XUserWriteAchievements	
+00CE26E4	xlive.dll	#5022	done	imports/imp_xlive.cpp	XLiveGetUpdateInformation	
+00CE26E8	xlive.dll	#5024	done	imports/imp_xlive.cpp	XLiveUpdateSystem	
+00CE26EC	xlive.dll	#5315	done	imports/imp_xlive.cpp	XInviteGetAcceptedInfo	
+00CE26F0	xlive.dll	#651	done	imports/imp_xlive.cpp	XNotifyGetNext	
+00CE26F4	xlive.dll	#5270	done	imports/imp_xlive.cpp	XNotifyCreateListener	
+00CE26F8	xlive.dll	#5260	done	imports/imp_xlive.cpp	XShowSigninUI	
+00CE26FC	xlive.dll	#5266	done	imports/imp_xlive.cpp	XShowMessageBoxUI	
+00CE2700	xlive.dll	#84	done	imports/imp_xlive.cpp	XNetSetSystemLinkPort	
+00CE2704	xlive.dll	#2	done	imports/imp_xlive.cpp	XWSACleanup	
+00CE2708	xlive.dll	#1	done	imports/imp_xlive.cpp	XWSAStartup	
+00CE270C	xlive.dll	#5310	done	imports/imp_xlive.cpp	XOnlineStartup	
+00CE2710	xlive.dll	#5297	done	imports/imp_xlive.cpp	XLiveInitializeEx	
+00CE2714	xlive.dll	#5314	done	imports/imp_xlive.cpp	XUserMuteListQuery	
+00CE2718	xlive.dll	#5311	done	imports/imp_xlive.cpp	XOnlineCleanup	
+00CE271C	xlive.dll	#5008	done	imports/imp_xlive.cpp	XHVCreateEngine	
+00CE2720	xlive.dll	#69	done	imports/imp_xlive.cpp	XNetQosListen	
+00CE2724	xlive.dll	#70	done	imports/imp_xlive.cpp	XNetQosLookup	
+00CE2728	xlive.dll	#5276	done	imports/imp_xlive.cpp	XUserSetProperty	
+00CE272C	xlive.dll	#5319	done	imports/imp_xlive.cpp	XSessionSearchEx	

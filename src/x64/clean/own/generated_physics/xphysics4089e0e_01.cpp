@@ -1,0 +1,145 @@
+// xphysics4089e0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xphysics4089e0e_calls.h"
+#include "../auto/plain_support.h"
+
+namespace game::xphysics4089e0e {
+namespace {
+// 4089E0
+// to polish: 3 places without a name
+Object_2* LegacySboString_GrowAllocation(LegacySboString* self, s32 newSize, s32 oldSize) {
+    s32 value = newSize | 0xFu;
+    if (u32(value) <= 0xFFFFFFFEu) {
+        const s32 value_18 = self->field_18;
+        const u32 value2 = u32(value_18) >> 1;
+        if (highProductUnsigned(0xAAAAAAABu, u32(value)) >> 1 < value2 && u32(value_18) <= u32(-2 - s32(value2))) {
+            value = s32(value2) + value_18;
+        }
+    }
+    else {
+        value = newSize;
+    }
+    auto* allocateBytes = exe::LegacySboString_AllocateBytes(value + 1);
+    if (oldSize != 0) {
+        auto* object = u32(self->field_18) < 16u ? &self->field_4 : pointer<Object_2>(at<s32>(&self->field_4, 0));
+        exe::function_BF672C(allocateBytes, value + 1, object, oldSize);
+    }
+    if (u32(self->field_18) >= 16u) exe::free(at<s32>(&self->field_4, 0));
+    auto* object2 = &self->field_4;
+    object2->items_0[0] = 0;
+    at<s32>(object2, 0) = addressOf(allocateBytes);
+    self->field_18 = value;
+    self->field_14 = oldSize;
+    if (u32(value) < 16u) allocateBytes = object2;
+    allocateBytes->items_0[oldSize] = 0;
+    return allocateBytes;
+}
+
+// 408B60
+Object_2* LegacySboString_AllocateBytes(u32 bytes) {
+    u32 local{};
+    local = bytes;
+    u32 local2 = local;
+    if (local2 == 0u) {
+        local2 = 0u;
+    }
+    else if (0xFFFFFFFFu / local2 == 0u) {
+        local = 0u;
+        struct { Exception_std part; u8 rest[8]; } exception_std_{};
+        Exception_std& exception_std = exception_std_.part;
+        exe::exception(&exception_std, &local);
+        exception_std.field_0 = kTable_bad_alloc_std;
+        exe::throwException(&exception_std, 0xe03cc0);
+        return {};
+    }
+    return as<Object_2>(allocate(local2));
+}
+
+// 42A7E0
+bool Plane_IsOnGround(Plane* self) {
+    const s32 value_900 = self->field_900;
+    if (value_900 != 4 && value_900 != 5) return false;
+    return true;
+}
+
+// 42AAD0
+s32 PlaneChaseCamera_OnObservedReleased(PlaneChaseCamera* self, s32 arg1) {
+    if (arg1 == self->field_378) self->field_378 = 0;
+    return arg1;
+}
+
+// 42AAF0
+void PlaneChaseCamera_SetTarget(PlaneChaseCamera* self, Observer* observer) {
+    auto* observer_388 = self->observer_388.get();
+    if (observer_388) exe::Observer_UnregisterPair(observer_388, &self->field_10);
+    self->observer_388.address = addressOf(observer);
+    if (observer) exe::Observer_RegisterPair(observer, &self->field_10);
+    if (self->field_3F8 != 0) return;
+    self->field_3A8 = 0.0f;
+    self->field_3A4 = 0.0f;
+    self->field_3A0 = 0.0f;
+    self->field_39C = 0.0f;
+    self->field_3BC = 0.0f;
+    self->field_3B8 = 0.0f;
+    self->field_3B4 = 0.0f;
+    self->field_3B0 = 0.0f;
+    self->field_3C0 = 0.0f;
+    self->field_3EC = 0.0f;
+    self->field_3E8 = 0.0f;
+    self->field_3E4 = 0.0f;
+    self->field_3E0 = 0.0f;
+    self->field_3DC = 0.0f;
+    self->field_3D8 = 0.0f;
+    self->field_3D4 = 0.0f;
+    self->field_3F4 = 1.0f;
+    self->field_3F0 = 0;
+}
+
+// 42ABD0
+Observer* PlaneChaseCamera_GetTarget(PlaneChaseCamera* self) {
+    return self->observer_388.get();
+}
+
+// 42AE50
+Vector3f* Vector3f_ScaleInPlace(Vector3f* self, float x1) {
+    self->field_0 *= x1;
+    self->field_4 *= x1;
+    self->field_8 = x1 * self->field_8;
+    return self;
+}
+
+// 42CB30
+void AirfieldCamera_Setup(AirfieldCamera* self, Object_10* unitPart) {
+    callVirtual(self, 43 /* EntitySetParent */, {unitPart->field_7C});
+    exe::Matrix_Copy4x4X87(&self->field_2B8, callVirtual<u32>(unitPart, 6));
+}
+
+// 42CBE0
+s32 PlaneCockpitCamera_GetLookFrame(PlaneCockpitCamera* self, s32 arg1) {
+    std::memcpy(pointer<void>(arg1), &self->field_3E8, 64u);
+    return arg1;
+}
+
+// 42CC00
+s32 PlaneCockpitCamera_GetChaseMatrix(PlaneCockpitCamera* self, s32 arg1) {
+    auto* matrix = &self->field_2B8;
+    exe::Matrix_Copy4x4X87(matrix, &self->field_74);
+    std::memcpy(pointer<void>(arg1), matrix, 64u);
+    return arg1;
+}
+
+x32::Rep rows[] = {
+    {0x4089E0, "auto_physics", "LegacySboString_GrowAllocation", GAME_MEMBER(LegacySboString_GrowAllocation)},
+    {0x408B60, "auto_physics", "LegacySboString_AllocateBytes", GAME_STDCALL(LegacySboString_AllocateBytes)},
+    {0x42A7E0, "auto_physics", "Plane_IsOnGround", GAME_MEMBER(Plane_IsOnGround)},
+    {0x42AAD0, "auto_physics", "PlaneChaseCamera_OnObservedReleased", GAME_MEMBER(PlaneChaseCamera_OnObservedReleased)},
+    {0x42AAF0, "auto_physics", "PlaneChaseCamera_SetTarget", GAME_MEMBER(PlaneChaseCamera_SetTarget)},
+    {0x42ABD0, "auto_physics", "PlaneChaseCamera_GetTarget", GAME_MEMBER(PlaneChaseCamera_GetTarget)},
+    {0x42AE50, "auto_physics", "Vector3f_ScaleInPlace", GAME_MEMBER(Vector3f_ScaleInPlace)},
+    {0x42CB30, "auto_physics", "AirfieldCamera_Setup", GAME_MEMBER(AirfieldCamera_Setup)},
+    {0x42CBE0, "auto_physics", "PlaneCockpitCamera_GetLookFrame", GAME_MEMBER(PlaneCockpitCamera_GetLookFrame)},
+    {0x42CC00, "auto_physics", "PlaneCockpitCamera_GetChaseMatrix", GAME_MEMBER(PlaneCockpitCamera_GetChaseMatrix)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

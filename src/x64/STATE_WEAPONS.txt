@@ -1,0 +1,9 @@
+STATE of the weapons lane, 14/12/2026 23:45. Worktree agents\sub\weapons64, branch weapons, owner acd549f7ba9dc23e0.
+Done: own/weapons/parts = 286 small functions in 10 modules, torpedo crew 008FFF20. Switches: clean/own/weapons/switches.tsv (made by obj/switches.py from the test results).
+On (15/12) = 85 of the 286 (births, messages, half of the lists: own writer tests) + 008FFF20, 00902920, 0071DB50, 00835610, 00835740. 136 more were equal only for the generator judge, which is not valid: off until they are tested again.
+Off and why: in switches.tsv. First to look at: weapon_groups (22, tests crash or too few branches), devices (initCatapult, updateWake, replaceFlyingBomb, startSteadyEffect untested), 009030C0 (case 2592: angle 2 against 4.58).
+Were on before, now off: 0072D7E0 (init of a gun does not choose mode 0 in 351 of 3,000 states), 00864880 (38 of 3,000).
+Linux only: 00957BD0 takes a Vec3 by value; under MSVC that works, with g++ it faults. Change it to Vec3& with the next MSVC compile.
+Writer test groups (guns, shots, racks, sight, director) are too slow for 240 s on Ubuntu; no difference seen except the ones named here and 007C21D0 (1 of 3,000).
+Tests: obj/lt.sh, tt.sh GROUP [FILTER] (Ubuntu), obj/parts.py 'weapon_(...)' (oracle with branch coverage), tests/writer/objects.h = made-up objects + note takers, use it for the untested ones.
+Not written yet: cameras 004307F0 00435120 0042FEE0 00435280 004353A0 00435210 0067B4D0 0067C1A0; gun and bullet class registries 00440000-00443490 004738C0-00473BC0 006E9B10-006EA1A0 0087C640; 006082D0 00669170 00500860 00977690 00984BA0 007323E0 00729600 0072AC70 008562A0 and other destructors; 00814420 (the game counts the first torpedo n times: decide).

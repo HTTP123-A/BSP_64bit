@@ -1,0 +1,5 @@
+GUI_ROW(0x902920, "exe", bulletCrewStep, "GunBot_LeadAimTick", void)
+GUI_ROW(0x9030C0, "exe", shellCrewStep, "GunBot_BallisticAimAndFireTick", void)
+GUI_ROW(0x8FC080, "exe", depthChargeCrewStep, "GunBot_DepthChargeTick", void)
+GUI_ROW(0x8FFA20, "exe", spotCrewStep, "GunBot_TurretAimAndFireTick", void)
+GUI_ROW(0x8FEF40, "exe", holdTriggerFor, "GunBot_DebouncedTrigger", void)

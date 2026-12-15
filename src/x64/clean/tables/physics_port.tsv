@@ -1,0 +1,385 @@
+va	name	entry	kind	ret_n	stack_args	regs_in	result	keeps_besides_ebx_esi_edi_ebp	naked	clean_version	calls_per_s	in_flight	source
+0042DFD0	BSP_SubmarineCamera_CopyStateIfSameTarget	PHY_I	hand	4	u32	ecx	-	xmm			0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00431480	BSP_PlaneChaseCamera_UpdateChase	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	-				33	hooked	modules/physics_port/x32/lift
+00432CB0	BSP_ShipCamera_StepBase	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	?				0	hooked	modules/physics_port/x32/lift
+00432ED0	BSP_ShipCaptainCamera_Update	PHY_I	hand	4	float	ecx	?				53	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00433CB0	BSP_SubmarineCamera_PlaceSubmerged	x32 lift	lift: no adapter, the translation is the same code	8	unused,byte	ecx	-				0	hooked	modules/physics_port/x32/lift
+00434140	BSP_SubmarineCamera_Step	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	?				0	hooked	modules/physics_port/x32/lift
+00434810	BSP_PlaneCockpitCamera_Step	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	?				0	hooked	modules/physics_port/x32/lift
+00434E50	BSP_PlaneChaseCamera_Step	PHY_I	hand	4	float	ecx	?				33	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+0043A290	BSP_Camera_PickWorldPointOnHorizontalPlane	x32 lift	lift: no adapter, the translation is the same code	16	float,float,float,float	edx	al				61	hooked	modules/physics_port/x32/lift
+004462D0	BSP_GameDynamicsList_ApplyBuoyancyStep	PHY_I	hand	4	unused	ecx	-				25	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+0045C5B0	BSP_EngineMovie_Rewind	x32 lift	lift: no adapter, the translation is the same code	?		ecx	-				0	hooked	modules/physics_port/x32/lift
+0045EFB0	BSP_EngineMovie_CreateTrack	x32 lift	lift: no adapter, the translation is the same code	8	u32,u32	ebx	eax				0	hooked	modules/physics_port/x32/lift
+0045F600	BSP_EngineMovie_Stop	x32 lift	lift: no adapter, the translation is the same code	0		ecx	-				0	hooked	modules/physics_port/x32/lift
+0045F970	BSP_EngineMovie_Advance	PHY_I	hand	4	float	ecx	-				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+004602C0	BSP_EngineMovie_ParseFile	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	-				0	hooked	modules/physics_port/x32/lift
+00460B80	BSP_EngineMovie_Construct	PHY_I	hand	0		ecx	-				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+0048AF00	BSP_LandingTroop_SpawnMissingMemberEntities	x32 lift	lift: no adapter, the translation is the same code	0		ecx	-				0	hooked	modules/physics_port/x32/lift
+0048B120	BSP_LandingTroop_TickMembers	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	-				0	hooked	modules/physics_port/x32/lift
+0048BF80	BSP_LandingTroop_OnMemberEntityReleased	PHY_I	hand	4	u32	ecx	?				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+0048C230	BSP_LandingLane_RebuildPathOntoIsland	x32 lift	lift: no adapter, the translation is the same code	0		ecx,ebx	-				0	hooked	modules/physics_port/x32/lift
+00491950	BSP_ShipIdleActor_Instantiate	PHY_I	hand	4	u32	ecx	-				758	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00494F30	BSP_ShipIdleActors_Update	PHY_I	hand	0		ecx	-				75	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00497B80	BSP_ShipIdleActors_Tick	PHY_I	hand	4	unused	ecx	?				5037	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00497BB0	BSP_LandingLane_UpdateFormation	x32 lift	lift: no adapter, the translation is the same code	8	float,byte	ecx	-				0	hooked	modules/physics_port/x32/lift
+0049A760	BSP_PlaneDebris_Spawn	x32 lift	lift: no adapter, the translation is the same code	0		ecx	-				0	hooked	modules/physics_port/x32/lift
+0049B1F0	BSP_PlaneDebris_Tick	PHY_I	hand	4	float	ecx	?				49	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+004A0D20	BSP_LandingTroop_DisembarkSoldiers	x32 lift	lift: no adapter, the translation is the same code	0		ecx	-				0	hooked	modules/physics_port/x32/lift
+004A2FC0	BSP_LandingTroopGroup_Tick	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	?				0	hooked	modules/physics_port/x32/lift
+004A3610	BSP_ShipIdleActors_Construct	x32 lift	lift: no adapter, the translation is the same code	8	u32,u32	ecx	-				0	hooked	modules/physics_port/x32/lift
+004A4520	BSP_LandingTroopManager_LaunchTroops	x32 lift	lift: no adapter, the translation is the same code	12	u32,u32,unused	ecx	-				0	hooked	modules/physics_port/x32/lift
+004A7D30	BSP_PlanePartClass_ReadLuaFields	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	?				0	hooked	modules/physics_port/x32/lift
+004A9960	BSP_PlanePartClass_LoadFromGlobals	x32 lift	lift: no adapter, the translation is the same code	0		ecx	eax				0	hooked	modules/physics_port/x32/lift
+004A9BD0	BSP_PlanePartClasses_LoadGlobals	PHY_I	hand	0			-				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+004ACFA0	BSP_ShipPart_Destruct	PHY_I	hand	0		ecx	?				1	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+004AED50	BSP_ShipExplosion_ReadPartsTable	x32 lift	lift: no adapter, the translation is the same code	0		ecx,edx	eax				0	hooked	modules/physics_port/x32/lift
+004CCE50	BSP_Game_BeginEngineMovie	x32 lift	lift: no adapter, the translation is the same code	0		ecx	-				0	hooked	modules/physics_port/x32/lift
+004F05F0	BSP_SceneUnit_CreateSubmarineGen	x32 lift	lift: no adapter, the translation is the same code	16	u32,unused,u32,unused	edx	eax				0	hooked	modules/physics_port/x32/lift
+004F0860	BSP_SceneUnit_CreateMotherShipGen	x32 lift	lift: no adapter, the translation is the same code	16	u32,unused,u32,unused	edx	-				0	hooked	modules/physics_port/x32/lift
+00519520	BSP_PlanePilotView_BuildPlayerCommand	x32 lift	lift: no adapter, the translation is the same code	4	unused	ecx	-				0	hooked	modules/physics_port/x32/lift
+005CCE70	BSP_HudEngineMovieScreen_Register	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+005CDF40	BSP_HudEngineMovieScreen_CollectChildren	PHY_I	hand	4	u32	ecx	?				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00604C20	BSP_HudPlaneScreen_HideIndicatorGrid	PHY_I	hand	0		ecx	-				30	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00604F30	BSP_PlaneHudScreen_GetCockpitViewFlag	x32 lift	lift: no adapter, the translation is the same code	0		ecx	eax				89	hooked	modules/physics_port/x32/lift
+00605B20	BSP_HudPlaneScreen_StepLowAltitudeBlink	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	-				30	hooked	modules/physics_port/x32/lift
+00606C60	BSP_HudPlaneScreen_LoadLayout	x32 lift	lift: no adapter, the translation is the same code	0		ecx,edi	?				0	hooked	modules/physics_port/x32/lift
+00607F60	BSP_PlaneHudScreen_EnsureCockpitCamera	x32 lift	lift: no adapter, the translation is the same code	0		ecx	-				0	hooked	modules/physics_port/x32/lift
+00608280	BSP_PlaneHudScreen_ApplyViewMode	x32 lift	lift: no adapter, the translation is the same code	?		ecx	-				0	hooked	modules/physics_port/x32/lift
+00608F30	BSP_HudPlaneScreen_RebuildWidgets	x32 lift	lift: no adapter, the translation is the same code	0		ecx	-				0	hooked	modules/physics_port/x32/lift
+00609620	BSP_HudPlaneScreen_UpdateDropIndicator	PHY_I	hand	0		ecx	-				30	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00609BD0	BSP_HudPlaneScreen_UpdateInstruments	PHY_I	hand	12	unused,unused,unused	ecx	-				30	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+0060CF90	BSP_HudPlaneSpawnScreen_AttachPlane	PHY_I	hand	4	u32	ecx	-				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+0060D130	BSP_HudPlaneSpawnScreen_Destroy	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+00644240	BSP_HudShipScreen45_ClearTimedEntry	PHY_I	hand	0		ecx	-				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+0064A400	BSP_HudShipView_UpdateViewInput	PHY_I	hand	4	float	ecx	-				53	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+0064A960	BSP_HudShipScreen45_UpdateFormationIcon	PHY_I	hand	0		ecx	-				53	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+0064AE20	BSP_HudShipScreen45_ApplyUnit	PHY_I	hand	0		ecx	-				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+0064B6D0	BSP_ShipCaptainCamera_Slot130_GetUnit	PHY_I	hand	0		ecx	?	ecx,edx,xmm			83	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+0064BB90	BSP_HudShipStatusScreen_Register	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+0064C0F0	BSP_HudShipStatusScreen_LoadLayout	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+0064D590	BSP_HudShipScreen45_SetUnit	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	-				0	hooked	modules/physics_port/x32/lift
+0064D610	BSP_HudShipViewScreen46_Update	PHY_I	hand	4	float	ecx	?				53	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+0064DA40	BSP_HudShipView_BindUnitCamera	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	-				0	hooked	modules/physics_port/x32/lift
+0064DD30	BSP_HudShipScreen45_Update	PHY_I	hand	4	float	ecx	?				53	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00650450	BSP_HudSubmarineScreen_Update	x32 lift	lift: no adapter, the translation is the same code	4	unused	ecx	?				0	hooked	modules/physics_port/x32/lift
+00650750	BSP_HudPeriscopeScreen_Enter	PHY_I	hand	0		ecx	?				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00650E00	BSP_HudPeriscopeScreen_Register	x32 lift	lift: no adapter, the translation is the same code	0		ecx,ebx	?				0	hooked	modules/physics_port/x32/lift
+00682ED0	BSP_HudWarningScreen_ShowStall	x32 lift	lift: no adapter, the translation is the same code	0		ecx	-				0	hooked	modules/physics_port/x32/lift
+006AC5D0	BSP_ShipAi_LandPadApproachPoint	x32 lift	lift: no adapter, the translation is the same code	16	u32,u32,u32,float	ecx	eax				0	hooked	modules/physics_port/x32/lift
+006ACDC0	BSP_LandingPoint_ReadPaths	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+006BEFF0	BSP_AirOpsHolder_TakeoffLocalPoint	PHY_I	hand	8	u32,u32	ecx	eax	edx,xmm			3	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+006C5E20	BSP_AirOpsBlock_LandingApproachTest	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	al				0	hooked	modules/physics_port/x32/lift
+006C7680	BSP_AirOps_RetireLandingSquadron	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	-				0	hooked	modules/physics_port/x32/lift
+006CDF70	BSP_AirOpsSite_PlanesConflict	x32 lift	lift: no adapter, the translation is the same code	8	float,float		al				3	hooked	modules/physics_port/x32/lift
+006CF730	BSP_AirOpsSite_PoseQueuedPlane	x32 lift	lift: no adapter, the translation is the same code	8	u32,u32	ecx	?				0	hooked	modules/physics_port/x32/lift
+006CFFF0	BSP_MotherShipSite_RouteElevatorMessage	PHY_I	hand	8	u32,u32	ecx	-				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+006D0050	BSP_MotherShipSite_HandleElevatorMessage	PHY_I	hand	12	u32,u32,float	ecx	?				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+006D0E90	BSP_AirFieldLockSingleton_ResetOnUnwind	PHY_I	hand	0		ecx	?	eax,ecx,edx,xmm			0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+006D2040	BSP_AirField_GetHeading	PHY_F	hand	0		ecx	?				21	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+006D2A90	BSP_AirField_GetWorldPosition	PHY_I	hand	4	u32	ecx	?				42	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+006D2FF0	BSP_AirFieldLockSingleton_Construct	PHY_I	hand	0		ecx	-				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+006D3040	BSP_AirFieldCollision_FillHitRecord	x32 lift	lift: no adapter, the translation is the same code	8	u32,u32	ecx	?				0	hooked	modules/physics_port/x32/lift
+006D3200	BSP_AirField_Update	PHY_I	hand	4	float	ecx	?				237	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+006D3710	BSP_AirField_DetachFromWorldLists	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+006D3770	BSP_AirFieldLockSingleton_Destruct	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+006D3F20	BSP_AirField_ParkSpotTest	x32 lift	lift: no adapter, the translation is the same code	12	float,unused,float	ecx	?				0	hooked	modules/physics_port/x32/lift
+006D4210	BSP_SessionMessage_AIRFIELD_CREATE_CreateEntity	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+006D5220	BSP_AirField_ReadHangarAndMarkerProperties	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+006DFD60	BSP_UnitInstance_GetHullHeading	PHY_F	hand	0		ecx	?	eax,ecx,edx,xmm			16617	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+006DFEF0	BSP_Battleship_Create	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	?				0	hooked	modules/physics_port/x32/lift
+006E0060	BSP_Battleship_DetachFromWorldLists	PHY_I	hand	0		ecx	?				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+006EB5C0	BSP_Plane_IsLaunching	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?	ecx,edx,xmm			0	hooked	modules/physics_port/x32/lift
+006EC240	BSP_MCatapult_PoseLaunchingPlane	PHY_I	hand	0		ecx	-				2660	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+006F2C30	BSP_CommandBuilding_FindNearestLandingSite	PHY_REG_6F2C30	hand	8	u32,float	ecx,edx	eax				526	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+006FC810	BSP_ElevatorPlatform_GoUpWithPlane	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	-				0	hooked	modules/physics_port/x32/lift
+006FEC00	BSP_DummyKamikazePlane_TickSpawnKamikaze	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	?				0	hooked	modules/physics_port/x32/lift
+006FEF10	BSP_DummyKamikazePlaneClass_CreateProjectile	x32 lift	lift: no adapter, the translation is the same code	28	u32,u32,unused,unused,unused,unused,unused	ecx	?				0	hooked	modules/physics_port/x32/lift
+006FFFE0	BSP_DummySubmarineClass_CreateEntity	PHY_I	hand	4	u32	ecx	?				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00700050	BSP_DummySubmarineClass_ReadLuaFields	PHY_I	hand	4	u32	ecx	?				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+0070D400	BSP_ShipGroup_StationExtent_0070d400	x32 lift	lift: no adapter, the translation is the same code	0		ecx	st0				270	hooked	modules/physics_port/x32/lift
+00749810	BSP_LandingShip_VSlot240	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+0074AF50	BSP_LandingShip_Update	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	?				417	hooked	modules/physics_port/x32/lift
+0074BEC0	BSP_LandingShip_InitAll	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+0074C280	BSP_LandingShip_LoadSavedState	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+0074E540	BSP_LargeReconPlane_Create	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	?				0	hooked	modules/physics_port/x32/lift
+0074E750	BSP_LargeReconPlane_DetachFromWorldLists	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+007583F0	BSP_Mothership_ClearFailureFromMessage	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	?				0	hooked	modules/physics_port/x32/lift
+00758890	BSP_MotherShip_ClearFailureByName	x32 lift	lift: no adapter, the translation is the same code	8	u32,u32	ecx	?				0	hooked	modules/physics_port/x32/lift
+00758FE0	BSP_MotherShip_DetachFromWorldLists	PHY_I	hand	0		ecx	?				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+007592A0	BSP_SessionMessage_MOTHERSHIP_CREATE_Construct	x32 lift	lift: no adapter, the translation is the same code	8	u32,u32	ecx	eax				0	hooked	modules/physics_port/x32/lift
+007593D0	BSP_MotherShip_InitAll	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+007604C0	BSP_SessionMessage_VEHICLE_SHIPYARD_LAUNCH_Construct	x32 lift	lift: no adapter, the translation is the same code	0		ecx	eax	xmm			0	hooked	modules/physics_port/x32/lift
+007605A0	BSP_SessionMessage_VEHICLE_SHIPYARD_LAUNCH_Read	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	?	xmm			0	hooked	modules/physics_port/x32/lift
+00761FF0	BSP_SessionMessage_SHIP_LEAK_Write	PHY_I	hand	4	u32	ecx	?				4	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+007623D0	BSP_SessionMessage_SHIP_AVOIDSIDE_Construct	x32 lift	lift: no adapter, the translation is the same code	0		ecx	eax	xmm			6	hooked	modules/physics_port/x32/lift
+007626E0	BSP_SessionMessage_PLANE_SYNC_ACK_Construct	x32 lift	lift: no adapter, the translation is the same code	0		ecx	eax	xmm			0	hooked	modules/physics_port/x32/lift
+00762FB0	BSP_SessionMessage_PLANE_HIT_Read	PHY_I	hand	4	u32	ecx	?				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+0077BD70	BSP_UnitGroup_HandOverLeadership	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	-				0	hooked	modules/physics_port/x32/lift
+007AC000	BSP_MParatrooper_StepLanding	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	?				0	hooked	modules/physics_port/x32/lift
+007BAAF0	BSP_PlaneControlState_Copy	PHY_I	hand	4	u32	ecx	-	xmm			0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+007BAF90	BSP_PlaneUnitInstance_InitControlBlock	PHY_I	hand	4	u32	ecx	-	edx			0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+007BB6E0	BSP_Plane_QuantizeControlAxes	PHY_I	hand	4	u32	ecx	-				346	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+007BB9A0	BSP_Plane_IsLocalInputEnabled	PHY_I	hand	0		ecx	al	ecx,edx			30	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+007BBA10	plane_on_impact_message_007bba10	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	-				0	hooked	modules/physics_port/x32/lift
+007BCA50	BSP_Plane_OrdnanceIconKind	PHY_I	hand	0		ecx	eax				29	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+007BDD30	BSP_SessionMessage_PLANE_SYNC_Construct	x32 lift	lift: no adapter, the translation is the same code	100	u32,u32,u32,byte,u32,u32,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,byte,byte,byte,byte	ecx	eax				0	hooked	modules/physics_port/x32/lift
+007BDF50	BSP_PlaneControlState_InitIdentity	PHY_I	hand	4	u32	ecx	eax	edx			0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+007BE060	BSP_PlaneWanderer_FixedStep	PHY_I	hand	4	float	ecx	-				725	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+007BEEE0	BSP_PlaneTickElement_CommitStepPose	PHY_I	hand	0		ecx	?				737	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+007C0910	BSP_Plane_SweepCollisionPoints	x32 lift	lift: no adapter, the translation is the same code	16	byte,byte,u32,float	ecx	eax				0	hooked	modules/physics_port/x32/lift
+007C2880	BSP_Plane_SendControlStateMessage	x32 lift	lift: no adapter, the translation is the same code	8	u32,u32	ecx	?				0	hooked	modules/physics_port/x32/lift
+007C29F0	BSP_Plane_SendSyncMessage	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	?				0	hooked	modules/physics_port/x32/lift
+007C4560	BSP_PlaneWanderer_Construct	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	-				0	hooked	modules/physics_port/x32/lift
+007C5AC0	BSP_Plane_LandingSiteProbe	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	-				699	hooked	modules/physics_port/x32/lift
+007C5F60	BSP_Plane_PlaceOnLaunchSpotLocked	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	-				0	hooked	modules/physics_port/x32/lift
+007C6500	BSP_PlaneTickElement_AdvancePose	PHY_I	hand	4	float	ecx	?				2230	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+007C6E10	BSP_Plane_StallWarningLevel	PHY_I	hand	0		ecx	eax				30	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+007C6F50	BSP_Plane_DetachFromParentKeepWorld	PHY_I	hand	4	byte	ecx	-				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+007C71E0	BSP_Plane_TouchdownAttachToSite	x32 lift	lift: no adapter, the translation is the same code	0		ecx	-				0	hooked	modules/physics_port/x32/lift
+007C7A40	BSP_SessionMessage_PLANE_SYNC_Write	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	?				0	hooked	modules/physics_port/x32/lift
+007C8A80	BSP_SessionMessage_PLANE_SYNC_Read	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	?				0	hooked	modules/physics_port/x32/lift
+007C9860	BSP_Plane_SaveToArchive	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	?				0	hooked	modules/physics_port/x32/lift
+007CAAD0	BSP_Plane_SpawnDebrisParts	x32 lift	lift: no adapter, the translation is the same code	8	u32,unused	ecx	-				0	hooked	modules/physics_port/x32/lift
+007CAF10	BSP_Plane_LimitAndResetControls	PHY_I	hand	4	float	ecx	?				698	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+007CB7F0	BSP_Plane_OnWaterContact	x32 lift	lift: no adapter, the translation is the same code	0		ecx	-				0	hooked	modules/physics_port/x32/lift
+007CBFA0	BSP_Plane_GroundRollStep	PHY_I	hand	4	float	ecx	-				11	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+007CC580	BSP_Plane_OnKilled	x32 lift	lift: no adapter, the translation is the same code	?		ecx,edi	?				0	hooked	modules/physics_port/x32/lift
+007CCFA0	BSP_Plane_HandleMessage	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	?				1	hooked	modules/physics_port/x32/lift
+007CDF20	BSP_Plane_AttachLuaAndReadType	PHY_I	hand	0		ecx	?				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+007CE040	BSP_PlaneTickElement_FixedStep	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	?				1422	hooked	modules/physics_port/x32/lift
+007CF4B0	BSP_PlaneBowWaveVector_InsertN	x32 lift	lift: no adapter, the translation is the same code	16	unused,u32,u32,u32	ecx	-				0	hooked	modules/physics_port/x32/lift
+007CFD20	BSP_PlaneUnitInstance_Construct	x32 lift	lift: no adapter, the translation is the same code	8	u32,u32	ecx	-				0	hooked	modules/physics_port/x32/lift
+007D0B80	BSP_Plane_HandleStateMessageKinds	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	?				0	hooked	modules/physics_port/x32/lift
+007D1360	BSP_Plane_ApplyControlStateMessage	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	?				0	hooked	modules/physics_port/x32/lift
+007D1D30	BSP_PlaneBowWaveVector_PushBack	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	-				0	hooked	modules/physics_port/x32/lift
+007D1F70	BSP_PlaneClass_ReadLuaFields	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	?				0	hooked	modules/physics_port/x32/lift
+007D5D20	BSP_Plane_ReadPropertyBag	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+007D7A40	BSP_PilotPlan_ResetCommandTimer	PHY_I	hand	0		ecx	-	ecx,edx			28	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+007D9360	BSP_PlaneClass_TrialIntegrateAtClimbAngle	x32 lift	lift: no adapter, the translation is the same code	16	float,float,float,u32	ecx,edx	-				3	hooked	modules/physics_port/x32/lift
+007D9F60	BSP_Plane_PublishStepPose_Unlocked	PHY_I	hand	4	float	ecx	-				2159	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+007DDE00	BSP_PlaneSubRecord_InitDefaults_007dde00	x32 lift	lift: no adapter, the translation is the same code	0		ecx	-	ecx,edx			0	hooked	modules/physics_port/x32/lift
+007DE760	BSP_PlaneSoundSet_ForEachSlot18	x32 lift	lift: no adapter, the translation is the same code	8	u32,float	ecx	-				89	hooked	modules/physics_port/x32/lift
+007DEDB0	BSP_PlaneNeighbours_FriendlyInLineOfFire	x32 lift	lift: no adapter, the translation is the same code	0		ecx	al				24	hooked	modules/physics_port/x32/lift
+007DEEC0	BSP_PlaneNeighbours_ScoreCandidate	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	st0				0	hooked	modules/physics_port/x32/lift
+007DF4F0	BSP_PlaneNeighbours_InsertCollisionBands	PHY_I	hand	4	u32	ecx	-				340	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+007E11D0	BSP_PlaneNeighbours_Refresh	x32 lift	lift: no adapter, the translation is the same code	0		ecx	-				13	hooked	modules/physics_port/x32/lift
+007E1E20	BSP_PlaneNeighbours_Construct	PHY_I	hand	4	u32	ecx	-				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+007E2090	BSP_PlaneNeighbours_FindTarget	x32 lift	lift: no adapter, the translation is the same code	28	float,float,float,float,float,u32,float	ecx	-				340	hooked	modules/physics_port/x32/lift
+007E2A20	BSP_GameTuning_LoadFromPlaneGlobals	x32 lift	lift: no adapter, the translation is the same code	0	unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,float,float,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,unused,u32		-				0	hooked	modules/physics_port/x32/lift
+007EBF10	BSP_PlaneRotor_Init	x32 lift	lift: no adapter, the translation is the same code	16	u32,u32,u32,float	ecx	?				1	hooked	modules/physics_port/x32/lift
+007EC1F0	BSP_PlaneRotor_ApplySpin	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	?				2627	hooked	modules/physics_port/x32/lift
+007ED450	BSP_plane_squadron_leader_position_007ed450	PHY_I	hand	4	u32	ecx	?				30	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+007EDC30	BSP_PlaneSquadron_AverageHealth	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				71	hooked	modules/physics_port/x32/lift
+007EE080	BSP_SessionMessage_PLANESQUADRON_CREATE_IsType	x32 lift	lift: no adapter, the translation is the same code	4	u32		?	ecx,edx,xmm			0	hooked	modules/physics_port/x32/lift
+007EE150	BSP_PlaneSquadron_MaxMember908	PHY_F	hand	0		ecx	st0				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+007EEF30	BSP_PilotControl_IssueReleaseOrders	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	-				0	hooked	modules/physics_port/x32/lift
+007EF2C0	BSP_Squadron_WingmenWaitValue	PHY_F	hand	0		ecx	st0				62	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+007EFBA0	BSP_plane_squadron_command_allowed_007efba0	x32 lift	lift: no adapter, the translation is the same code	8	u32,u32	ecx	?				715	hooked	modules/physics_port/x32/lift
+007EFFB0	BSP_PlaneSquadron_PromoteArmedLeader	PHY_I	hand	0		ecx	-				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+007F0BF0	BSP_PilotBotSettings_SaveToArchive	PHY_I	hand	4	u32	ecx	-				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+007F1FE0	BSP_PlaneSquadron_BeginOrderSpeed	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+007F22E0	BSP_plane_squadron_follow_leader_pose_007f22e0	PHY_I	hand	4	unused	ecx,ebx	?				440	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+007F23A0	BSP_PlaneSquadron_FormationStationPoint	x32 lift	lift: no adapter, the translation is the same code	8	u32,u32	ecx	-				146	hooked	modules/physics_port/x32/lift
+007F2EB0	BSP_PlaneSquadron_SetHeading	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	?				0	hooked	modules/physics_port/x32/lift
+007F2FD0	BSP_Entity_AddPlaneKillReason	x32 lift	lift: no adapter, the translation is the same code	8	u32,u32	ecx	-				1	hooked	modules/physics_port/x32/lift
+007F31A0	BSP_PlaneSquadron_OnPlaneLeftMap	x32 lift	lift: no adapter, the translation is the same code	8	u32,u32	ecx	-				0	hooked	modules/physics_port/x32/lift
+007F35C0	BSP_PlaneSquadron_GetDisplayName	PHY_I	hand	0		ecx	?				30	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+007F3BA0	BSP_PlaneSquadron_TickAdvance	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	?				208	hooked	modules/physics_port/x32/lift
+007F3E50	BSP_PlaneSquadron_BuildDebugText	x32 lift	lift: no adapter, the translation is the same code	8	unused,u32	ecx	?				0	hooked	modules/physics_port/x32/lift
+007F4580	BSP_PlaneSquadron_AttachLuaSelfAndSpawnPlanes	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+007F4BA0	BSP_PlaneSquadron_SEntityInitSlotA4	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+0080FFD0	BSP_UnitMessage_AddHullTorque_Construct	PHY_I	hand	12	u32,u32,u32	ecx	eax	xmm			0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00810F60	BSP_Unit_InitializeDirectorAndHullDimensions	PHY_I	hand	0		ecx	?				1	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00811A30	BSP_Unit_TurnCircleRadiusAtThrottle	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	st0				1798	hooked	modules/physics_port/x32/lift
+00812B00	BSP_ShipUnit_IsCommandAvailable	PHY_I	hand	4	u32	ecx	al				214	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00812C90	BSP_ShipUnit_IsPointOutsideAvoidZones	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	?				0	hooked	modules/physics_port/x32/lift
+008132C0	BSP_ShipUnit_SetFailure	x32 lift	lift: no adapter, the translation is the same code	8	u32,u32	ecx	-				0	hooked	modules/physics_port/x32/lift
+008141A0	BSP_UnitInstance_BackfillHelmOrder	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	-				0	hooked	modules/physics_port/x32/lift
+00815520	BSP_HelmCommand_WriteThrustAndTurn	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	-				0	hooked	modules/physics_port/x32/lift
+00816C80	BSP_UnitInstance_ApplyShipSyncMessage	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	?				0	hooked	modules/physics_port/x32/lift
+00818340	BSP_ShipUnit_DescribeState	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	-				0	hooked	modules/physics_port/x32/lift
+00819CC0	BSP_ShipUnit_SetDamagedGfxLevel	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	?				0	hooked	modules/physics_port/x32/lift
+0081BFE0	BSP_SessionMessage_SHIP_CREATE_Instantiate	PHY_I	hand	0		ecx	?				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+0081DE10	ship_in_shipyard_hangar_0081de10	PHY_I	hand	0		ecx	al				2	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+0081F980	BSP_ShipUnit_BindSectionPoints_Provisional	PHY_I	hand	0		ecx	-				1	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+008206F0	BSP_TroopTransport_LaunchLandingCraft	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+008252C0	BSP_UnitInstance_UpdateEngineAudio	PHY_I	hand	4	unused	ecx	-				5689	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00825F20	BSP_UnitInstance_UpdateShipMotion	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	-				2410	hooked	modules/physics_port/x32/lift
+00827B90	BSP_ShipUnit_TriggerFailureByName	x32 lift	lift: no adapter, the translation is the same code	8	float,u32	ecx	-				0	hooked	modules/physics_port/x32/lift
+00827FB0	BSP_ShipClass_LandsTroops	PHY_I	hand	0		ecx	?	ecx,edx,xmm			0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00828F20	BSP_ShipClass_DeriveTurnFields	PHY_I	hand	0		ecx	?	ecx,edx			0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00829180	BSP_ShipIndexedPointArray_ReserveCapacity	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	-				0	hooked	modules/physics_port/x32/lift
+00829CD0	BSP_ShipIndexedPointArray_PushBack_00829CD0	PHY_I	hand	4	u32	ecx	?				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+0082A920	BSP_ShipClass_SampleHullProfileY	x32 lift	lift: no adapter, the translation is the same code	20	u32,u32,u32,u32,float		st0				2	hooked	modules/physics_port/x32/lift
+0082ADC0	BSP_ShipClass_NavigationGroup570	PHY_I	hand	0		ecx	eax				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+0082E890	BSP_ShipClass_ComputeRudderCurveDenominator	x32 lift	lift: no adapter, the translation is the same code	4	float		st0				1785	hooked	modules/physics_port/x32/lift
+0082E960	BSP_ShipClass_TurnCircleRadiusAtThrottle	PHY_F	hand	4	float	ecx	st0				1769	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+0082ECB0	BSP_ShipClass_ComputeYawRateFromRudder	x32 lift	lift: no adapter, the translation is the same code	12	float,float,float	ecx	st0				2363	hooked	modules/physics_port/x32/lift
+00831840	BSP_ShipClass_ReadLuaFields	PHY_I	hand	4	u32	ecx,ebx	-				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00837DE0	BSP_GameplaySettings_GetShipTuningBlock	PHY_I	hand	0		ecx	eax	ecx,edx,xmm			0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00844610	BSP_Shipyard_CountAvailableOfClass	PHY_I	hand	4	u32	ecx	eax				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00844A10	BSP_Shipyard_PickLaunchSlotPose	x32 lift	lift: no adapter, the translation is the same code	28	u32,unused,unused,unused,unused,unused,unused	ecx	?				0	hooked	modules/physics_port/x32/lift
+00844FC0	BSP_Shipyard_CreateLaunchedUnit	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	-				0	hooked	modules/physics_port/x32/lift
+00845C10	BSP_Shipyard_DescribeState	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	?				0	hooked	modules/physics_port/x32/lift
+00846D90	BSP_Shipyard_LaunchSlot	x32 lift	lift: no adapter, the translation is the same code	12	u32,u32,byte	ecx	-				0	hooked	modules/physics_port/x32/lift
+00847480	STL_CopyBackwardShipyardSlots_00847480	x32 lift	lift: no adapter, the translation is the same code	0	u32,u32,u32		-				0	hooked	modules/physics_port/x32/lift
+00847CF0	STL_UninitializedFillNShipyardNamesWrap_00847CF0	x32 lift	lift: no adapter, the translation is the same code	12	u32,u32,u32	ecx	eax				0	hooked	modules/physics_port/x32/lift
+00847EB0	STL_UninitializedCopyShipyardNames_00847EB0	x32 lift	lift: no adapter, the translation is the same code	16	u32,unused,unused,unused	ecx,edx	eax				1	hooked	modules/physics_port/x32/lift
+00848080	BSP_Shipyard_Construct	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	eax				0	hooked	modules/physics_port/x32/lift
+00848D70	BSP_Shipyard_CopyStockRecord	PHY_I	hand	8	u32,u32	ecx	eax				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+008490C0	STL_UninitializedCopyShipyardStock_008490C0	x32 lift	lift: no adapter, the translation is the same code	16	u32,unused,unused,unused	ecx,edx	eax				0	hooked	modules/physics_port/x32/lift
+00849F70	BSP_Shipyard_LoadFromProperties	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+0084ACB0	BSP_Shipyard_AddStock	x32 lift	lift: no adapter, the translation is the same code	12	u32,u32,u32	ecx	-				0	hooked	modules/physics_port/x32/lift
+0084CA50	BSP_SmallReconPlaneClass_CreateUnitInstance	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	?				0	hooked	modules/physics_port/x32/lift
+0084DB90	BSP_PlaneSquadronCommandBlock_AcceptsQueuedCommand	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	?				0	hooked	modules/physics_port/x32/lift
+0084DDA0	BSP_PlaneSquadronCommandBlock_BeginCommand	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	?				0	hooked	modules/physics_port/x32/lift
+0084E010	BSP_PlaneSquadronCommandBlock_Step	PHY_I	hand	0		ecx	?				205	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00852410	BSP_SubmarineUnit_PredictDepthAfter	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	-				0	hooked	modules/physics_port/x32/lift
+00852F10	BSP_SubmarineUnit_Construct	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	eax				0	hooked	modules/physics_port/x32/lift
+00852FF0	BSP_SubmarineUnit_GetNavigationGroupAtDepth	PHY_I	hand	0		ecx	?				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00853E10	BSP_SubmarineUnit_ActivateLoadState	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+00854230	BSP_SubmarineClass_ReadLuaFields	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	?				0	hooked	modules/physics_port/x32/lift
+00854650	BSP_SubmarineUnit_Update	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	?				204	hooked	modules/physics_port/x32/lift
+00855420	BSP_SubmarineUnit_UpdateMotion	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	?				71	hooked	modules/physics_port/x32/lift
+00890EF0	BSP_LuaBinding_GetShipSpeed	PHY_I	hand	0		ecx	?				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00891D50	BSP_LuaBinding_ShipUseCatapult	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+00893F40	BSP_LuaBinding_SetSubmarineDepthLevel	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+00896EE0	BSP_LuaBinding_RemoveShipyardStock	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+0089AF40	BSP_LuaBinding_IsLandingTrafficActive	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+0089CFE0	BSP_LuaBinding_GetSquadronPlane	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+0089DEB0	BSP_LuaBinding_SetPlanePowerControl	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+008A0360	BSP_LuaBinding_SquadronEnablePlayerTakeoff	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+008A3E70	BSP_LuaBinding_PilotMoveOnPath	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+008A47B0	BSP_LuaBinding_PilotLand	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+008A4C90	BSP_LuaBinding_PilotSetTarget	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+008A7780	BSP_LuaBinding_PilotStop	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+008A7940	BSP_LuaBinding_PilotClearOrders	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+008BA350	BSP_LuaBinding_Scoring_GetShipScore	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+00922B70	BSP_Entity_CastToSubmarine	PHY_I	hand	0		ecx	eax				766	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+0092A8C0	BSP_HullSideSpray	x32 lift	lift: no adapter, the translation is the same code	0		ecx	-				47	hooked	modules/physics_port/x32/lift
+0092AAE0	BSP_TickableGameEntity_InstallCollision	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	-				0	hooked	modules/physics_port/x32/lift
+0092BF30	BSP_UnitController_AddHullTorque	PHY_I	hand	?		ecx	-	xmm			0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00935540	BSP_UnitInstance_SpawnSinkingWreckDebris	x32 lift	lift: no adapter, the translation is the same code	16	unused,float,float,float	ecx,edx	-				0	hooked	modules/physics_port/x32/lift
+00936DC0	BSP_SubmarineController_StepDepthPhysics	x32 lift	lift: no adapter, the translation is the same code	4	unused	ecx	?				0	hooked	modules/physics_port/x32/lift
+00937C90	BSP_UnitController_BuildSubObjectsAndHullBody	PHY_I	hand	0		ecx	-				1	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+0093A3F0	BSP_RepairTask_EngineJamSeconds	PHY_F	hand	0		ecx	st0				53	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+0093BED0	BSP_ShipSystems_RollComponentFailure	PHY_I	hand	8	float,float	ecx	-				10	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+0093C300	BSP_ShipSystems_PickRandomFailure	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+00963F90	BSP_SubmarineClass_Destruct	PHY_I	hand	0		ecx	?				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+009771E0	BSP_WarningManager_ReportSubmarineAirCritical	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	-				0	hooked	modules/physics_port/x32/lift
+00977370	BSP_WarningManager_ReportSubmarineDepthDamage	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	-				0	hooked	modules/physics_port/x32/lift
+00977DA0	BSP_WarningManager_ReportCaptureShip	x32 lift	lift: no adapter, the translation is the same code	8	float,float	ecx	-				0	hooked	modules/physics_port/x32/lift
+009973B0	read_PilotBot_parameters_009973b0	x32 lift	lift: no adapter, the translation is the same code	8	u32,u32	ecx	?				0	hooked	modules/physics_port/x32/lift
+00999F50	BSP_PilotBot_PrependActiveTask	PHY_I	hand	4	u32	ecx	-				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+0099ACD0	BSP_PilotBot_Tick	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	?				715	hooked	modules/physics_port/x32/lift
+0099B1B0	BSP_Plane_CommandBandRepairIfControlled	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?				0	hooked	modules/physics_port/x32/lift
+0099B450	BSP_PilotBot_SeedPlanSlots	PHY_I	hand	0		ecx	-	ecx			344	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+0099B790	BSP_PilotAvoidBands_Insert	PHY_I	hand	8	float,float	ecx	-	ecx			153	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+0099B940	BSP_PilotAvoidBands_Search	PHY_I	hand	4	float	ecx	al				1030	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+0099BEE0	BSP_PilotBot_EvaluatePlanSlots	PHY_I	hand	12	u32,float,float	ecx	-				344	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+0099BF30	BSP_PilotBot_RepairCommandBands	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	-				0	hooked	modules/physics_port/x32/lift
+0099CAB0	BSP_PilotBot_ShapeTerrainBand	x32 lift	lift: no adapter, the translation is the same code	28	float,float,float,float,float,float,float	ecx	-				0	hooked	modules/physics_port/x32/lift
+0099D300	BSP_PilotBot_PlanControls	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	-				348	hooked	modules/physics_port/x32/lift
+0099F1C0	BSP_PilotBot_AvoidTerrain	x32 lift	lift: no adapter, the translation is the same code	0		ecx	-				340	hooked	modules/physics_port/x32/lift
+009A1BF0	BSP_BotApproachCloseToShip_Destruct	x32 lift	lift: no adapter, the translation is the same code	?		ecx	?				0	hooked	modules/physics_port/x32/lift
+009A1FC0	BSP_BotStateCloseToShipStayClose_TryDropOrdnance	x32 lift	lift: no adapter, the translation is the same code	8	float,float	ecx	al				0	hooked	modules/physics_port/x32/lift
+009A2B90	BSP_BotTaskCloseToShip_GetTargetPoint	x32 lift	lift: no adapter, the translation is the same code	4	unused	ecx	?				0	hooked	modules/physics_port/x32/lift
+009A2FB0	BSP_BotTaskCloseToShipFactory_Create	PHY_I	hand	8	u32,u32	ecx	?				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+009CD540	BSP_PlaneBot_TaxiStep	x32 lift	lift: no adapter, the translation is the same code	4	unused	ecx	?				0	hooked	modules/physics_port/x32/lift
+009CDE50	BSP_TakeoffStatePrepare_Step	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	?				3	hooked	modules/physics_port/x32/lift
+009CE160	BSP_TakeoffStateSlow_Step	x32 lift	lift: no adapter, the translation is the same code	4	unused	ecx	?				0	hooked	modules/physics_port/x32/lift
+009CE2C0	BSP_TakeoffStateTakeoff_Step	x32 lift	lift: no adapter, the translation is the same code	4	unused	ecx	?				7	hooked	modules/physics_port/x32/lift
+009D5AE0	BSP_ShipAiPath_AnyPositiveSideAhead	PHY_I	hand	0		ecx,esi	al	xmm			10	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+009D5FD0	BSP_ShipAiDebug_ColourRecordB	PHY_I	hand	0			-	ecx,edx			0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+009D6B40	BSP_ShipAi_SnapThrottleToProfile	x32 lift	lift: no adapter, the translation is the same code	12	float,float,float	ecx	-				0	hooked	modules/physics_port/x32/lift
+009D7050	BSP_ShipAiAvoidZoneSearcher_RefreshCachedQuery	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	-				1124	hooked	modules/physics_port/x32/lift
+009D7AF0	BSP_ShipAi_ObstacleNodePassCorner	x32 lift	lift: no adapter, the translation is the same code	12	u32,float,unused	ecx	-	ecx,edx			87	hooked	modules/physics_port/x32/lift
+009D80C0	BSP_ShipAi_ObstacleNodePointInNearBox	PHY_I	hand	4	u32	ecx	al	ecx,xmm			3431	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+009D84E0	BSP_ShipAi_ObstacleNodeChoosePassingSide	x32 lift	lift: no adapter, the translation is the same code	20	u32,float,float,u32,u32	ecx	-				0	hooked	modules/physics_port/x32/lift
+009D8CE0	BSP_ShipAi_PredictTrackCrossing	PHY_I	hand	8	u32,float	ecx	-				6	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+009D92E0	BSP_ShipAiPathNode_LinkAlt	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	-				0	hooked	modules/physics_port/x32/lift
+009D9E50	BSP_ShipAiPathPlan_RemainingLength	PHY_F	hand	4	float	ecx	st0				138	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+009DA4E0	BSP_ShipAi_ClearPathPlan	x32 lift	lift: no adapter, the translation is the same code	0		ecx	-				176	hooked	modules/physics_port/x32/lift
+009DABF0	BSP_ShipAi_SetSpeedCommandedFlag_Unused	x32 lift	lift: no adapter, the translation is the same code	0		ecx	?	eax,ecx,edx,xmm			0	hooked	modules/physics_port/x32/lift
+009DC2E0	BSP_ShipAiAvoidZoneSearcher_FreeBearing	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	al				1067	hooked	modules/physics_port/x32/lift
+009DCEB0	BSP_ShipAi_NeighbourPassBearing	PHY_I	hand	8	float,float	ecx	-				109	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+009DD010	BSP_ShipAi_ObstacleNodeClipArc	x32 lift	lift: no adapter, the translation is the same code	16	float,float,float,float	ecx	al				0	hooked	modules/physics_port/x32/lift
+009DE2F0	BSP_ShipAi_RebuildHullGeometry	x32 lift	lift: no adapter, the translation is the same code	0		ecx	-				1765	hooked	modules/physics_port/x32/lift
+009DE5B0	BSP_ShipAi_HeadingTargetFinalPass	PHY_I	hand	4	unused	ecx	-				1738	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+009DF2D0	BSP_ShipAi_FollowUpdateFormationPoint	x32 lift	lift: no adapter, the translation is the same code	0		ecx	-				0	hooked	modules/physics_port/x32/lift
+009DFF40	BSP_ShipAi_SetHeadingAndDropPath	PHY_I	hand	4	float	ecx	-				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+009DFFB0	BSP_ShipAi_SetDesiredSteering	PHY_I	hand	4	float	ecx	-				17	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+009E0040	BSP_ShipAi_SetDesiredHeading	PHY_I	hand	4	float	ecx	-				161	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+009E04E0	BSP_ShipAi_BuildThrottleCostProfile	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	-				0	hooked	modules/physics_port/x32/lift
+009E1610	BSP_ShipAi_FollowStateStep	x32 lift	lift: no adapter, the translation is the same code	4	unused	ecx	?				0	hooked	modules/physics_port/x32/lift
+009E1950	BSP_ShipAi_LandStateStep	x32 lift	lift: no adapter, the translation is the same code	4	unused	ecx	?				0	hooked	modules/physics_port/x32/lift
+009E23B0	BSP_ShipAi_AttackMoveEngageSubStateStep	x32 lift	lift: no adapter, the translation is the same code	4	unused	ecx	?				0	hooked	modules/physics_port/x32/lift
+009E2FB0	BSP_ShipAi_LatchCommandTarget	PHY_I	hand	4	u32	ecx	-				365	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+009E3780	BSP_ShipAi_RequestPathPlan	x32 lift	lift: no adapter, the translation is the same code	16	float,float,float,unused	ecx	al				149	hooked	modules/physics_port/x32/lift
+009E3C00	BSP_ShipAiPathPlan_NextPathPoint	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	-				0	hooked	modules/physics_port/x32/lift
+009E4330	BSP_ShipAi_NavigationBlockConstruct	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	-				1	hooked	modules/physics_port/x32/lift
+009E46F0	BSP_ShipAi_ApproachArcCentre	x32 lift	lift: no adapter, the translation is the same code	12	u32,float,u32	ecx	st0				10	hooked	modules/physics_port/x32/lift
+009E4B90	BSP_ShipAiSubAttack_ApproachStep	x32 lift	lift: no adapter, the translation is the same code	4	unused	ecx	?				9	hooked	modules/physics_port/x32/lift
+009E4F90	BSP_ShipAiSubAttack_Construct	PHY_I	hand	4	u32	ecx	-				1	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+009E5530	BSP_ShipAi_AttackMoveRingConstruct	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	-				1	hooked	modules/physics_port/x32/lift
+009E5DA0	BSP_ShipAi_ApproachRateSlotBearing	x32 lift	lift: no adapter, the translation is the same code	68	unused,unused,unused,unused,unused,float,unused,unused,unused,unused,float,float,float,float,unused,unused,unused	ecx	-				0	hooked	modules/physics_port/x32/lift
+009E5E90	BSP_ShipAi_ApproachCommitBearing	x32 lift	lift: no adapter, the translation is the same code	8	float,unused	ecx	-				0	hooked	modules/physics_port/x32/lift
+009E6170	BSP_ShipAi_TrafficRecord_IsActive	x32 lift	lift: no adapter, the translation is the same code	16	float,unused,float,float	ecx	al	xmm			6	hooked	modules/physics_port/x32/lift
+009E6870	BSP_ShipAi_ApproachScoreSlotArc	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	-	edx			581	hooked	modules/physics_port/x32/lift
+009E6E80	BSP_ShipAi_ApproachChooseStandoffRange	PHY_I	hand	0		ecx	-				9	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+009E76D0	BSP_ShipAi_ApproachSelectRingSlot	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	-				10	hooked	modules/physics_port/x32/lift
+009E7FC0	BSP_ShipAi_ApproachResetSlotScores	x32 lift	lift: no adapter, the translation is the same code	0		ecx	-				9	hooked	modules/physics_port/x32/lift
+009E8450	BSP_ShipAi_AttackMoveConstruct	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	-				0	hooked	modules/physics_port/x32/lift
+009E8540	BSP_ShipAi_AttackMoveCommandObject	x32 lift	lift: no adapter, the translation is the same code	0			?	ecx,edx,xmm			49	hooked	modules/physics_port/x32/lift
+009E9EB0	BSP_ShipAiSubAttack_FireStep	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	?				0	hooked	modules/physics_port/x32/lift
+009EAE20	BSP_ShipAi_NeighbourNearBoxRefresh	x32 lift	lift: no adapter, the translation is the same code	4	unused	ecx	-				0	hooked	modules/physics_port/x32/lift
+009EAFC0	BSP_ShipAi_NeighbourAvoidBoxRefresh	x32 lift	lift: no adapter, the translation is the same code	36	float,float,float,float,float,float,float,float,float	ecx	-				0	hooked	modules/physics_port/x32/lift
+009EB660	BSP_ShipAi_ScanObstacleSector	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	-				0	hooked	modules/physics_port/x32/lift
+009EC280	BSP_ShipAiPathSearch_CostGraph	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	st0				1	hooked	modules/physics_port/x32/lift
+009ECA20	BSP_ShipAi_SelectNavigationLayer	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	-				0	hooked	modules/physics_port/x32/lift
+009ED6B0	BSP_ShipAi_ControlsStep	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	al				0	hooked	modules/physics_port/x32/lift
+009EF230	BSP_ShipAi_RefreshObstacleSectors	x32 lift	lift: no adapter, the translation is the same code	0		ecx	-				0	hooked	modules/physics_port/x32/lift
+009EF350	BSP_ShipAi_NeighbourPassSideWindow	x32 lift	lift: no adapter, the translation is the same code	0		ecx	-				1778	hooked	modules/physics_port/x32/lift
+009EF910	BSP_ShipAi_RefreshTurnClearance	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	-				1773	hooked	modules/physics_port/x32/lift
+009F0100	BSP_ShipAi_OrderTailNeighbourPass	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	-				1722	hooked	modules/physics_port/x32/lift
+009F0EA0	BSP_ShipAi_NeighbourListRefresh	x32 lift	lift: no adapter, the translation is the same code	4	unused	ecx	-				0	hooked	modules/physics_port/x32/lift
+009F1420	BSP_ShipAi_BrainPrePass	x32 lift	lift: no adapter, the translation is the same code	4	unused	ecx	-				0	hooked	modules/physics_port/x32/lift
+009F1BC0	BSP_ShipAi_ApproachFrameState	PHY_I	hand	4	float	ecx	-				9	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+009F3240	BSP_ShipAi_AttackMoveApproachSubStateStep	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	?				10	hooked	modules/physics_port/x32/lift
+009F39C0	BSP_ShipAi_BrainConstruct	x32 lift	lift: no adapter, the translation is the same code	4	u32	ecx	-				1	hooked	modules/physics_port/x32/lift
+009F3DD0	BSP_ShipAi_SyncStateToCurrentCommand	PHY_I	hand	0		ecx	al				1775	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+009F3E30	BSP_ShipAi_OnPassSideMessage	x32 lift	lift: no adapter, the translation is the same code	8	u32,u32	ecx	?				6	hooked	modules/physics_port/x32/lift
+009F4DA0	BSP_ShipAi_ThrottleCeilingStep	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	-				0	hooked	modules/physics_port/x32/lift
+009F50E0	BSP_ShipAi_ControllerStep	x32 lift	lift: no adapter, the translation is the same code	4	float	ecx	?				1782	hooked	modules/physics_port/x32/lift
+009F9ED0	BSP_PilotBot_CommandPitchToPoint_Provisional	PHY_I	hand	8	float,float	ecx	-				103	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00A11B80	BSP_AiCommand_TransportLandingApproach	x32 lift	lift: no adapter, the translation is the same code	4	unused	ecx	-				0	hooked	modules/physics_port/x32/lift
+00AE2FE0	BSP_FoliageCell_ClassifyPlane	x32 lift	lift: no adapter, the translation is the same code	20	float,float,float,float,float	ecx	eax				0	hooked	modules/physics_port/x32/lift
+00B250B0	BSP_PlaneSet_CopyInlineRecords	PHY_I	hand	4	u32	ecx	-	xmm			2203	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00B62D10	BSP_Vector4f_Transform	PHY_I	hand	8	u32,u32	ecx	eax	edx,xmm			11173	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00B65070	BSP_PlaneSet_SetCount	PHY_I	hand	4	u32	ecx	-	ecx,edx,xmm			347	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00B650B0	BSP_Plane_Normalize	PHY_I	hand	0		ecx	-				0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00B651E0	BSP_NativePlaneSet_ClassifySphere	PHY_I	hand	8	float,float	ecx	-				1419	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00B65700	BSP_PlaneSet_GetFlags	PHY_I	hand	4	u32	ecx	al	ecx,edx,xmm			13356	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00B65990	BSP_PlaneSet_Append	PHY_I	hand	8	u32,u32	ecx	-	xmm			0	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00B65BA0	BSP_Plane_Transform	PHY_I	hand	8	u32,u32	ecx	eax	edx			69	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00B6FBF0	BSP_Camera_SetNearPlane	PHY_I	hand	4	float	ecx	-	eax,ecx,edx			208	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00B70410	BSP_Camera_SetExtraClipPlane	PHY_I	hand	4	u32	ecx	-	xmm			69	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00B70470	BSP_Camera_ClearExtraClipPlane	x32 lift	lift: no adapter, the translation is the same code	0		ecx	-	edx,xmm			347	hooked	modules/physics_port/x32/lift
+00B999F0	BSP_Plane_IntersectSegment	PHY_I	hand	12	u32,float,u32	ecx	eax	ecx,edx			69	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00B99C80	BSP_ProjectedGrid_IntersectClipRayWithWaterPlane	PHY_I	hand	16	u32,float,float,float		-	edx			277	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00B9A8A0	BSP_Plane_IntersectSegmentCrossingHeight	PHY_I	hand	12	float,u32,u32	ecx	al				1664	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00C32860	DYN_ConvexHull_SelectExtrudable_00C32860	PHY_I	hand	4	float		eax	xmm			86	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00C33710	DYN_ClipPolygon_UpperPlane_00C33710	x32 lift	lift: no adapter, the translation is the same code	16	float,u32,float,u32	ecx,ebx	-	ecx			273	hooked	modules/physics_port/x32/lift
+00C33CA0	DYN_ClipPolygon_LowerPlane_00C33CA0	x32 lift	lift: no adapter, the translation is the same code	16	float,u32,float,u32	ecx,ebx	-	ecx			274	hooked	modules/physics_port/x32/lift
+00C35E80	DYN_ConvexHull_CleanupPoints_00C35E80	PHY_REG_C35E80	hand	24	u32,u32,u32,u32,float,u32	edx	al				5	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00C48170	DYN_ConvexHull_TriangleNormal_00C48170	PHY_REG_C48170	hand	0		ecx,edx,eax,esi	-				594	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00C482B0	DYN_ConvexHull_NormalizeVector_00C482B0	x32 lift	lift: no adapter, the translation is the same code	0		ecx,esi,edi	eax				0	hooked	modules/physics_port/x32/lift
+00C51740	DYN_ConvexHull_PointAboveTriangle_00C51740	PHY_REG_C51740	hand	4	float	ecx,edx,ebx	eax				4874	hooked	dll/features/phy_game32.cpp (phy::dispatch)
+00C517D0	DYN_ConvexHull_OrthogonalVector_00C517D0	x32 lift	lift: no adapter, the translation is the same code	0		ecx,eax	-				114	hooked	modules/physics_port/x32/lift
+00C58920	DYN_ConvexHull_SelectSimplex_00C58920	x32 lift	lift: no adapter, the translation is the same code	16	u32,u32,float,u32		-				0	hooked	modules/physics_port/x32/lift
+00C5CAE0	DYN_ConvexHull_BuildTriangles_00C5CAE0	x32 lift	lift: no adapter, the translation is the same code	12	u32,u32,u32		eax				0	hooked	modules/physics_port/x32/lift
+00C5D900	DYN_ConvexHull_CollectTriangles_00C5D900	x32 lift	lift: no adapter, the translation is the same code	12	u32,u32,u32	ecx,edx	eax				0	hooked	modules/physics_port/x32/lift
+00C5DAE0	DYN_ConvexHull_GenerateTriangles_00C5DAE0	x32 lift	lift: no adapter, the translation is the same code	4	u32	eax	-				0	hooked	modules/physics_port/x32/lift
+00C5DDD0	DYN_ConvexHull_BuildInternal_00C5DDD0	x32 lift	lift: no adapter, the translation is the same code	12	u32,u32,u32		-				5	hooked	modules/physics_port/x32/lift
+00C5DF30	DYN_ConvexHull_Construct_00C5DF30	PHY_I	hand	8	u32,u32	ecx	-				1	hooked	dll/features/phy_game32.cpp (phy::dispatch)

@@ -33,6 +33,22 @@ Two findings on the way:
   parsed literals starting with "C as code). `tools/build/test_port_entries.py`: synthetic cases + `G2_REAL=1` all 39 src modules, same 1,746
   rows as the B10.11 rule on C:-rewritten text; player.py's drive rewrite removed. auto/X itself still has the old rule.
 
+## 0b. Steps B, C, D done on branch `g2b` (16/12/2026, worktree `E:\g2b_wt`)
+- **B:** `src/x64` = guest64 `auto/B1013` 3754c05f9 (B10.13) merged **with its 582 commits** (`git merge -s ours --allow-unrelated-histories` +
+  `git read-tree --prefix=src/x64/ -u`; tree hash of `src/x64` = the tree of 3754c05f9). Why not `git subtree add`: same result, but no dependency on the
+  subtree script; later auto/X commits come in with `git merge -X subtree=src/x64 <commit>`. The port.py fix of section 0 is applied to `src/x64`.
+  `tools/build/player.py` builds `src/x64` (env `G2_TREE`, default) and compares with train G20 (`G2_REF`): 3,111 modules, 3,144 objects, 0 failed;
+  **bsp_guest.exe identical, bsp_r4.dll identical (masked), boot.exe same size 122,237,440 and same 1,006,133 map symbols; 514 bytes differ, all from the
+  build folder** (path literals of subai.cpp and of miniaudio.h's wide assert path - the reference object came from autotrain's shared cache, compiled in
+  `...\sub\autotrain_wt`; `?A0x` names reorder data symbols inside 6 objects; pch symbol name; RIP displacements to those).
+  autotrain's `TRAIN_TREE` is not used: `obj/xbuild.py` derives it from its own folder; player.py is the BSP_Source build.
+- **C:** `tools/lifter` = guest64 f89076c8c + the 77 class-42 rows (`extra_vas.txt`, f32f4cb1) + BF7420 = cvtt (fecdd091); only paths differ.
+  `tools/build/core_c.py`: `gen_all` at the ftol2 rule = 302/303 files of guest64 `game_core/gen` byte-equal (g_105.cpp: 8 extern lines in another
+  order), `gen_more` = g_900.cpp 11346390.. (the class-42 one); compiled with the GEN flags: 302/304 members of d16f2960 identical after masking,
+  g_105.obj same instructions + symbol set, g_900.obj equal after masking when compiled at the same path length (`core_d16f.py`).
+- **D:** `tools/lifter/patches/image.py` with `BSP_GAME_EXE=<bsp_hybrid.exe MD5 70602C3A..>` writes `out/bsp_guest.exe` **identical to 0d5fa0cd**.
+  The input exe is not in git (`assets/ref` is ignored); the prebuilt can go once every build machine has that exe.
+
 ## 1. How the player build B10.11 is really made today
 
 The player `boot.exe` is **not** made by `autotrain_x\build.py` run by hand. It is made by autotrain's train "X":

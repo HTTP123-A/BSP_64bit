@@ -11,7 +11,7 @@ FLSAVE='c.fl = (u16)((cf & 1u) | (u32)!!zf << 1 | (u32)!!sf << 2 | (u32)!!of << 
 FLLOAD=' cf = c.fl & 1u; zf = (c.fl >> 1) & 1u; sf = (c.fl >> 2) & 1u; of = (c.fl >> 3) & 1u; pf = (c.fl >> 4) & 1u; lt = (c.fl >> 5) & 1u;'
 FLRET={0xC083D5,0x125162A}   # guest64: functions that answer in the flags (gen_all.py prints the callers it finds)
 FTOL={0xBF7420,0xBF7030}          # CRT helpers working on ST0: translated to intrinsics, run for real in the tests
-CRT={0xBF7420:'{ s64 v_ = ftol2(ST(0)); FPOP(); eax = (u32)v_; edx = (u32)((u64)v_ >> 32); }',
+CRT={0xBF7420:'eax = cvtt(ST(0)); FPOP();',   # the exe takes cvttsd2si when the processor has SSE2 (flag 109EEA4): 80000000 for what does not fit, edx stays; none of its 239 callers reads edx. The way without SSE2 (BF7456, 4 callers of its own, 64 bits) is translated as it stands
      0xBF7030:'ST(0) = x32::xsqrt(c.cw, ST(0));'}
 _retn={}
 def retn(t,depth=0):

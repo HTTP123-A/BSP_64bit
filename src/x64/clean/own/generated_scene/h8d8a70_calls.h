@@ -1,0 +1,12 @@
+#pragma once
+#include "h8d8a70_types.h"
+
+namespace game::h8d8a70 {
+inline s32& g_E0C940 = global<s32>(0xE0C940);
+namespace exe {
+inline s32 strchr(Word a1, Word a2) { return call<s32>(0xBF86F0, 0, {a1, a2}); }
+inline s32 strncat(Word a1, Word a2, Word a3) { return call<s32>(0xBFB7B0, 0, {a1, a2, a3}); }
+inline char SceneTokenizer_PeekByte(Word self) { return call<char>(0x8D8900, self); }
+inline s32 SceneTokenizer_AdvanceByte(Word self) { return call<s32>(0x8D8A50, self); }
+}
+}

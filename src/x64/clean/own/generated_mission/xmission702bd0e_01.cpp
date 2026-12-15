@@ -1,0 +1,259 @@
+// xmission702bd0e_01.cpp - written by autocpp/gen.py from the machine code; every function here gave the same results as the game's own version in the oracle, unless the table says otherwise.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xmission702bd0e_calls.h"
+
+namespace game::xmission702bd0e {
+namespace {
+// 702BD0
+void MessageRecord_AppendUnloadedTag(MessageRecord* self) {
+    String string{};
+    string.length = 0;
+    string.characters.address = 0;
+    exe::NativeString_Resize(&string, 20, 1);
+    auto* characters = string.characters.get();
+    const s32 length2 = string.length;
+    if (characters) std::memcpy(characters, pointer<void>(kText_Unloaded_message), u32(length2 + 1));
+    if (length2 != 0) {
+        const s32 left = self->left;
+        exe::NativeString_Resize(self, length2 + left, 1);
+        std::memcpy(pointer<void>(self->parent + left), characters, u32(length2));
+    }
+    if (characters) {
+        auto* singleton = exe::SizedStoragePool_GetSingleton(0);
+        exe::SizedStoragePool_ReturnBlock(singleton, singleton, characters, length2 + 1, 1);
+    }
+    self->right = -1;
+    const s32 global_CE2220 = g_CE2220;
+    auto* object = &self->field_20;
+    s32 value = 4;
+    for (;;) {
+        auto* child_0 = object->field_0.get();
+        if (child_0) {
+            if (call<s32>(u32(global_CE2220), 0, {advance(child_0, 4)}) == 0) callVirtual(child_0, 0);
+            object->field_0.address = 0;
+        }
+        object->field_0.address = 0;
+        object = advance(object, 4);
+        const s32 value2 = value - 1;
+        if (value == 1) return;
+        value = value2;
+    }
+}
+
+// 703170
+// to polish: 4 places without a name
+MessageTimedKey* MessageTimedKey_CopyConstruct(MessageTimedKey* self, String* source) {
+    self->field_0 = 0;
+    self->field_4 = 0;
+    as<String>(self)->assign(*source);
+    auto* string = &self->field_8;
+    auto* string2 = advance(source, 8);
+    string->length = 0;
+    string->characters.address = 0;
+    string->assign(*string2);
+    self->field_10 = at<float>(source, 16);
+    self->field_14 = at<float>(source, 20);
+    self->field_18 = at<u8>(source, 24);
+    return self;
+}
+
+// 703230
+// to polish: 4 places without a name
+MessageTimedKey* MessageTimedKey_Assign(MessageTimedKey* self, String* string) {
+    as<String>(self)->assign(*string);
+    auto* string2 = advance(string, 8);
+    auto* string3 = &self->field_8;
+    string3->assign(*string2);
+    self->field_10 = at<float>(string, 16);
+    self->field_14 = at<float>(string, 20);
+    self->field_18 = at<u8>(string, 24);
+    return self;
+}
+
+// 703710
+void function_703710() {
+    CharacterString characterString{};
+    characterString.field_18 = 15;
+    characterString.field_14 = 0;
+    characterString.field_4 = 0;
+    exe::CharacterString_AssignCounted(&characterString, kText_vector_T_too_long, 18);
+    struct { Logic_error_std part; u8 rest[36]; } logic_error_std_{};
+    Logic_error_std& logic_error_std = logic_error_std_.part;
+    exe::NativeLegacyLogicError_Construct(&logic_error_std, &characterString);
+    logic_error_std.field_0 = kTable_length_error_std;
+    exe::throwException(&logic_error_std, 0xd83f98);
+    return;
+}
+
+// 7037B0
+void function_7037B0(MessageTimedKey* first, MessageTimedKey* last, String* value) {
+    for (; first != last; ++first) exe::MessageTimedKey_Assign(first, value);
+}
+
+// 704190
+void MessageTimedKeys_Resize(MessageTimedKeys* self, u32 arg1, s32 arg2, s32 arg3, s32 arg4, char* to, s32 arg6, s32 arg7, s32 arg8) {
+    MessageTimedKey& messageTimedKey = argumentObject<MessageTimedKey>(2);
+    const s32 value_4 = self->field_4;
+    u32 value{};
+    if (value_4 == 0) {
+        value = 0u;
+    }
+    else {
+        const s32 value2 = self->field_8 - value_4;
+        const u32 value3 = value2 / 28;
+        value = value3;
+    }
+    if (value >= arg1) {
+        if (value_4 != 0) {
+            const s32 value_8 = self->field_8;
+            const s32 value4 = value_8 - value_4;
+            const u32 value5 = value4 / 28;
+            if (arg1 < value5) {
+                const s32 value_42 = self->field_4;
+                Object_10 local{};
+                local.field_4 = value_42;
+                const s32 value6 = value_42 + s32(arg1 * 28);
+                exe::STL_MessageTimedKeys_Erase(self, &local, self, value6, self, value_8);
+            }
+        }
+    }
+    else {
+        s32 value7{};
+        if (value_4 == 0) {
+            value7 = 0;
+        }
+        else {
+            const s32 value8 = self->field_8 - value_4;
+            const s32 value9 = value8 / 28;
+            value7 = value9;
+        }
+        const s32 value_82 = self->field_8;
+        exe::STL_MessageTimedKeys_FillInsert(self, self, value_82, s32(arg1) - value7, &messageTimedKey);
+    }
+    exe::MessageTimedKey_Destroy(&messageTimedKey);
+}
+
+// 71C900
+s32 GameUnitSetCommandMessage_IsKind(s32 category) {
+    if (category != 92 && category != 89 && category != 73 && category != 70) return 0;
+    return 1;
+}
+
+// 71D480
+void CommandControllerBase_Destruct(CommandControllerBase* self) {
+    self->table = kTable_CommandControllerBase;
+    self->field_1C.field_0 = kTable_CommandControllerBase_;
+    auto* object = &self->field_1A4;
+    auto* object2 = pointer<Object_14>(0xA);
+    Object_14* object3{};
+    for (;;) {
+        auto* child_0 = object->field_0.get();
+        if (child_0) {
+            callVirtual(child_0, 0, {1});
+            object->field_0.address = 0;
+        }
+        object = advance(object, 4);
+        object3 = advance(object2, -1);
+        if (object2 == pointer<Object_14>(0x1)) break;
+        object2 = object3;
+    }
+    auto* child_38 = self->field_38.get();
+    if (child_38) {
+        callVirtual(child_38, 0, {1});
+        self->field_38.address = addressOf(object3);
+    }
+    exe::destroyArray(&self->field_54, 28, 10, kFunction_5F9640);
+    exe::CallbackOwner_Destroy(&self->field_1C);
+    exe::TickSubnode_BaseCleanup(self);
+}
+
+// 71F290
+Object_16* CommandControllerBase_Update(CommandControllerBase* self, float x1) {
+    auto* child_34 = self->field_34.get();
+    if (!child_34 || child_34->field_5C == 0 || child_34->field_5D != 0 || child_34->field_60 != 0 || child_34->field_5E != 0) {
+        return child_34;
+    }
+    auto* child_0 = self->field_1A4.field_0.get();
+    if (child_0) {
+        child_0->field_30 = g_F87574;
+        child_0->field_34 = g_F87578;
+        child_0->field_38 = g_F8757C;
+    }
+    const float x_40 = self->field_40;
+    if (x_40 >= 0.0f) self->field_40 = x_40 - x1;
+    if (self->field_30 == 0 && self->field_54 != 0) self->field_30 = 1;
+    if (self->field_4C == 0 && self->field_188 != 0 && !callVirtual<bool>(self, 30 /* BeginCommandBase */, {0})) {
+        exe::WeaponDirector_RaiseOverrideStage(self, 2);
+    }
+    if (self->field_44 == 0 && self->field_54 != 0 && !callVirtual<bool>(self, 30 /* BeginCommandBase */, {1})) {
+        exe::WeaponDirector_RaiseCommandStage(self, 2);
+    }
+    auto* object_16 = g_E188A8.get();
+    if (object_16->field_1FE4 == 2) return object_16;
+    auto* child_38 = self->field_38.get();
+    if (child_38) callVirtual(child_38, 1, {x1});
+    auto* result = callVirtual<Object_16*>(self, 31);
+    return result;
+}
+
+// 721070
+CommandTargetDescriptor* CommandTargetDescriptor_Init(CommandTargetDescriptor* self) {
+    self->classOrdinal00 = g_E08F8C;
+    self->field_4 = 0;
+    self->field_8 = 0;
+    return self;
+}
+
+// 721090
+CommandTargetDescriptor* CommandTargetDescriptor_Build(CommandTargetDescriptor* self, Object_18* object, CommandTarget* commandTarget) {
+    const s32 value = !object ? 0 : object->field_4;
+    self->classOrdinal00 = value;
+    self->field_4 = commandTarget->isUnit;
+    s32 value_174{};
+    if (commandTarget->isUnit == 0) {
+        value_174 = 0;
+    }
+    else {
+        auto* resolveObject = exe::CommandTarget_ResolveObject(commandTarget);
+        value_174 = resolveObject->field_174;
+    }
+    self->field_6 = u16(value_174);
+    self->field_8 = commandTarget->isPlace;
+    auto* p = &commandTarget->place;
+    if (commandTarget->isPlace == 0) p = pointer<Vec3>(0xF87574);
+    self->field_C = p->x;
+    self->field_10 = p->y;
+    self->field_14 = p->z;
+    return self;
+}
+
+// 721100
+void CommandTargetDescriptor_Write(CommandTargetDescriptor* self, BitCursor* out) {
+    exe::BitCursor_WriteUnsignedDwordBits(out, self->classOrdinal00, 5);
+    exe::BitCursor_WriteBoolean(out, self->field_4);
+    if (self->field_4 != 0) exe::BitCursor_WriteWordBits(out, self->field_6, 13);
+    exe::BitCursor_WriteBoolean(out, self->field_8);
+    if (self->field_8 != 0) {
+        exe::BitCursor_WriteNumericFloat(out, self->field_C, 0, 1, 0x7f7fffff, 32);
+        exe::BitCursor_WriteNumericFloat(out, self->field_10, 0, 1, 0x7f7fffff, 32);
+        exe::BitCursor_WriteNumericFloat(out, self->field_14, 0, 1, 0x7f7fffff, 32);
+    }
+}
+
+x32::Rep rows[] = {
+    {0x702BD0, "auto_mission", "MessageRecord_AppendUnloadedTag", GAME_MEMBER(MessageRecord_AppendUnloadedTag)},
+    {0x703170, "auto_mission", "MessageTimedKey_CopyConstruct", GAME_MEMBER(MessageTimedKey_CopyConstruct)},
+    {0x703230, "auto_mission", "MessageTimedKey_Assign", GAME_MEMBER(MessageTimedKey_Assign)},
+    {0x703710, "auto_mission", "function_703710", GAME_STDCALL(function_703710)},
+    {0x7037B0, "auto_mission", "function_7037B0", GAME_CDECL(function_7037B0)},
+    {0x704190, "auto_mission", "MessageTimedKeys_Resize", GAME_MEMBER(MessageTimedKeys_Resize)},
+    {0x71C900, "auto_mission", "GameUnitSetCommandMessage_IsKind", GAME_STDCALL(GameUnitSetCommandMessage_IsKind)},
+    {0x71D480, "auto_mission", "CommandControllerBase_Destruct", GAME_MEMBER(CommandControllerBase_Destruct)},
+    {0x71F290, "auto_mission", "CommandControllerBase_Update", GAME_MEMBER(CommandControllerBase_Update)},
+    {0x721070, "auto_mission", "CommandTargetDescriptor_Init", GAME_MEMBER(CommandTargetDescriptor_Init)},
+    {0x721090, "auto_mission", "CommandTargetDescriptor_Build", GAME_MEMBER(CommandTargetDescriptor_Build)},
+    {0x721100, "auto_mission", "CommandTargetDescriptor_Write", GAME_MEMBER(CommandTargetDescriptor_Write)},
+};
+const bool installed = install(rows);
+}  // namespace
+}

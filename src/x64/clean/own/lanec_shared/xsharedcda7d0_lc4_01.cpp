@@ -1,0 +1,42 @@
+// xsharedcda7d0_lc4_01.cpp - written by autocpp/gen.py from the machine code; how far each function is tested: clean/own/lanec.tsv.
+// To change a function by hand: move it to your own file and take its row along, the generator leaves addresses with another owner alone.
+#include "xsharedcda7d0_lc4_calls.h"
+#include "../auto/plain_support.h"
+
+namespace game::xsharedcda7d0_lc4 {
+namespace {
+// CDA7D0
+// to be polished: plain form, because: BUG TypeError("'NoneType' object is not subscriptable")
+void enter_CDA7D0(Cpu& c) {
+    using namespace plain;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
+    word4 = 0x550F70u;
+    word8 = 8;
+    wordC = 0x10u;
+    word10 = 0xE19328u;
+    enter(c, entry - 0x10, 0xBF7C6Eu, 0xCDA7E3u);
+    c.esp = entry + 4; return;
+}
+
+// CDA7F0
+// to be polished: plain form, because: BUG TypeError("'NoneType' object is not subscriptable")
+void enter_CDA7F0(Cpu& c) {
+    using namespace plain;
+    const u32 entry = c.esp;
+    u32 &word4 = memory<u32>(entry - 4), &word8 = memory<u32>(entry - 8), &wordC = memory<u32>(entry - 0xC), &word10 = memory<u32>(entry - 0x10);
+    word4 = 0x550F70u;
+    word8 = 8;
+    wordC = 0x10u;
+    word10 = 0xE193A8u;
+    enter(c, entry - 0x10, 0xBF7C6Eu, 0xCDA803u);
+    c.esp = entry + 4; return;
+}
+
+x32::Rep rows[] = {
+    {0xCDA7D0, "lanec_shared", "sub_CDA7D0", enter_CDA7D0},
+    {0xCDA7F0, "lanec_shared", "sub_CDA7F0", enter_CDA7F0},
+};
+const bool installed = install(rows);
+}  // namespace
+}
