@@ -48,11 +48,11 @@ inline int32_t missileVehicleOf(const ShotClass* shot) {
     const uint32_t vehicle = *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(shot) + weapons::missile::kVehicleAt);
     return vehicle != 0 ? *reinterpret_cast<const int32_t*>(static_cast<uintptr_t>(vehicle) + weapons::missile::kVehicleIdAt) : 0;
 }
-// ours (missiles/missile_reach.h): a missile is only fired when it can meet its target inside margin x its reach (bullet Range is the gun's)
-inline bool missileCanHit(const Gun* gun, const ShotClass* shot, const Actor* target) {
+// ours (missiles/missile_reach.h): a missile is only fired when it can meet its target inside margin x its reach (bullet Range is the gun's).
+// Not const: positionOf brings the entity's world matrix up to date.
+inline bool missileCanHit(Gun* gun, const ShotClass* shot, Actor* target) {
     namespace reach = weapons::missile::reach;
-    Gun* own = const_cast<Gun*>(gun); Actor* aim = const_cast<Actor*>(target);              // positionOf refreshes the entity (not const)
-    const Vec3 from = positionOf(own), at = positionOf(aim), v = velocityOf(aim);
+    const Vec3 from = positionOf(gun), at = positionOf(target), v = velocityOf(target);
     return reach::canHit(missileVehicleOf(shot), reach::V{from.x, from.y, from.z}, reach::V{at.x, at.y, at.z}, reach::V{v.x, v.y, v.z});
 }
 inline bool __fastcall crewAcceptsTarget(Gun* gun, Edx, Actor* target) {

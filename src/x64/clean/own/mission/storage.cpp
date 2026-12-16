@@ -156,16 +156,43 @@ void setAside(const std::string& path, const std::string& bytes) {
     ultra::Log("storage: %s cannot be read (%u bytes): %s", path.c_str(), static_cast<unsigned>(bytes.size()), isCopied ? "set aside as .bad" : "COPY FAILED, left in place");
 }
 }  // namespace
+namespace {
+// True when the container of a file is whole (length marks fit, every block unpacks) or there is no such file. The script inside is not run.
+bool containerIsWhole(const std::string& path, std::string& bytes) {
+    files::Content file = files::read(path);
+    if (!file.data) { bytes.clear(); return true; }   // no such file, or one that cannot be read now (locked): not for us to take away
+    bytes.assign(static_cast<const char*>(file.data), file.size);
+    bool isWhole = file.size >= sizeof kMask;
+    if (isWhole && !isPlainText(file)) {
+        const files::Content text = unpack(file);
+        isWhole = text.data != nullptr;
+        game::release(text.data);
+    }
+    game::release(file.data);
+    return isWhole;
+}
+}  // namespace
 void Storage::loadFile() {
     hasFailed = 0;
     const std::string path = pathOf(readName, readKind == kSettings ? "quick" : readKind == kProfile ? "player" : "game");
     files::Content file = files::read(path);
     fileText = {};
+    // The failure sends the game back to the title screen; the other files of the profile that are broken, too, are set aside now so that one more
+    // Enter is enough (B10.45: run 3 had a cut player and a junk quick file).
+    const auto setAsideBrokenSiblings = [&] {
+        for (const char* other : {"quick", "player", "game"}) {
+            const std::string otherPath = pathOf(readName, other);
+            if (otherPath == path) continue;
+            std::string otherBytes;
+            if (!containerIsWhole(otherPath, otherBytes)) setAside(otherPath, otherBytes);
+        }
+    };
     const std::string bytes = file.data ? std::string(static_cast<const char*>(file.data), file.size) : std::string();
     if (!file.data || file.size < sizeof kMask) {
         game::release(file.data);
         hasFailed = 1;
         if (bytes.size() < sizeof kMask && file.data) setAside(path, bytes);   // there, but empty or cut short
+        setAsideBrokenSiblings();
         return;
     }
     if (!isPlainText(file)) {
@@ -176,12 +203,13 @@ void Storage::loadFile() {
     if (!file.data) {
         hasFailed = 1;
         setAside(path, bytes);
+        setAsideBrokenSiblings();
         return;
     }
     setRef(fileText, static_cast<char*>(file.data));
     fileTextSize = file.size;
     runFile();
-    if (hasFailed) setAside(path, bytes);
+    if (hasFailed) { setAside(path, bytes); setAsideBrokenSiblings(); }
 }
 void Storage::runFile() {
     constexpr s32 kAllLibraries = 1;                                      // ?

@@ -32,10 +32,15 @@ static BOOL CALLBACK shut_(HWND h, LPARAM p) { DWORD q; GetWindowThreadProcessId
 static bool ask_end(HANDLE h, DWORD ms) {   // never by force: a game ended in the middle of driver work can stay behind in Windows until the next restart. Stop event of boot.exe, else its window is closed
     const DWORD id = GetProcessId(h); const HANDLE e = OpenEventW(EVENT_MODIFY_STATE, FALSE, (L"Local\\BSP_x64_stop_" + std::to_wstring(id)).c_str()); if (e) { SetEvent(e); CloseHandle(e); } else EnumWindows(shut_, id); return WaitForSingleObject(h, ms) == WAIT_OBJECT_0;
 }
+// 17/12 (owner): no FPS/CPU/GPU panel in automated pictures. The renderer draws it only while Local\BSP_PERF_HIDE is reset (perf_overlay.h OnPresent):
+// set it, let a few frames pass, grab, reset it. Same name as renderer/src/shared/perf_overlay.h and MOD screen_grab.ps1.
+static const HANDLE g_hide = CreateEventW(nullptr, TRUE, FALSE, L"Local\\BSP_PERF_HIDE");
 static void shot(const S& f) {
+    if (g_hide) { SetEvent(g_hide); Sleep(250); }   // 250 ms = 15 frames at 60, as screen_grab.ps1
     const int w = GetSystemMetrics(SM_CXSCREEN), h = GetSystemMetrics(SM_CYSCREEN); const HDC s = GetDC(nullptr), m = CreateCompatibleDC(s); const HBITMAP b = CreateCompatibleBitmap(s, w, h); SelectObject(m, b); BitBlt(m, 0, 0, w, h, s, 0, 0, SRCCOPY);
     Bitmap src(b, nullptr), dst(1280, 1280 * h / w, PixelFormat24bppRGB); { Graphics g(&dst); g.SetInterpolationMode(InterpolationModeHighQualityBicubic); g.DrawImage(&src, 0, 0, 1280, 1280 * h / w); }
     const CLSID jpg = {0x557CF401, 0x1A04, 0x11D3, {0x9A, 0x73, 0, 0, 0xF8, 0x1E, 0xF3, 0x2E}}; dst.Save(f.c_str(), &jpg, nullptr); DeleteObject(b); DeleteDC(m); ReleaseDC(nullptr, s);
+    if (g_hide) ResetEvent(g_hide);
 }
 static void meter(double sec) {
     IMMDeviceEnumerator* e = nullptr; IMMDevice* d = nullptr; IAudioMeterInformation* m = nullptr; IAudioEndpointVolume* v = nullptr; CoCreateInstance(__uuidof(MMDeviceEnumerator), nullptr, CLSCTX_ALL, IID_PPV_ARGS(&e)); if (!e || e->GetDefaultAudioEndpoint(eRender, eConsole, &d)) { SAY("meter: no sound device"); return; }

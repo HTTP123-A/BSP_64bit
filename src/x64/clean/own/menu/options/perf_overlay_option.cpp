@@ -17,6 +17,7 @@ constexpr int kButtons = 3;         // "Apply and Save", "Reset", "Cancel" follo
 constexpr int kRowKindArrows = 1;   // kind of a row (BuildSettingsPage): 1 = value with arrows, 3 = slider; Subtitles and Cockpit are 1
 constexpr char kLabelKey[] = "FE.opt_game_perfoverlay";
 constexpr char kHelpKey[] = "FE.opt_game_perfoverlay_help";
+constexpr char kBootKey[] = "perf_overlay=";   // boot.ini key (17/12: not the old overlay=, which every package had at 1: off until chosen here)
 constexpr char kUtf8Mark[] = {char(239), char(187), char(191), 0};   // the byte order mark Notepad puts at the start of boot.ini
 
 struct Page {                       // in guest memory: the game's functions read it through 32-bit pointers
@@ -61,7 +62,7 @@ HANDLE showEvent() {                // the same name as overlay_lib.inl; whoever
     return event;
 }
 
-// overlay=0/1 in the player's boot.ini (package root = the folder above <home>, when the launcher started the game): the line is replaced, or added
+// perf_overlay=0/1 in the player's boot.ini (package root = the folder above <home>, when the launcher started the game): the line is replaced, or added
 // at the end; every other byte stays (BOM, the Vietnamese comments). Written into the same file (its hard links stay one file).
 bool writeBootIni(bool on) {
     std::string root = x32::home();
@@ -79,10 +80,10 @@ bool writeBootIni(bool on) {
         ok = text.empty() || (ReadFile(file, text.data(), static_cast<DWORD>(text.size()), &got, nullptr) && got == text.size());
     }
     if (ok) {
-        const std::string line = std::string("overlay=") + (on ? "1" : "0");
+        const std::string line = std::string(kBootKey) + (on ? "1" : "0");
         size_t at = std::string::npos;
-        for (size_t start = text.compare(0, 3, kUtf8Mark) == 0 ? 3 : 0; start < text.size();) {   // a line that starts with overlay=
-            if (text.compare(start, 8, "overlay=") == 0) { at = start; break; }
+        for (size_t start = text.compare(0, 3, kUtf8Mark) == 0 ? 3 : 0; start < text.size();) {   // a line that starts with perf_overlay=
+            if (text.compare(start, sizeof kBootKey - 1, kBootKey) == 0) { at = start; break; }
             const size_t next = text.find('\n', start);
             if (next == std::string::npos) break;
             start = next + 1;

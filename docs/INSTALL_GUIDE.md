@@ -253,12 +253,14 @@ Takes about two hours, mostly the first build. Needs the tools of [section 1](#1
    powershell -ExecutionPolicy Bypass -File tools\setup\build_game.ps1
    ```
    `build_game.ps1` checks Python, capstone, Visual Studio, the Windows SDK, Git, free space and `assets\` (on a problem it prints **ERROR** in red and stops
-   before changing anything), writes `local.json` for this PC, builds (`python -B build.py`, an hour or more the first time), places the game data
-   into `out\game` (`tools\build\assets.py place`, hard links: no extra space), makes the player program in `out\game` (`tools\package.py`), sets
-   the line `game=` of `out\game\boot.ini` and checks the result.
+   before changing anything), writes `local.json` for this PC, builds the player package (`python -B tools\build\product.py` = `player.py` +
+   `pack_player.py`, the same build as the released packages; an hour or more the first time), places the game data into `out\game`
+   (`tools\build\assets.py place`, hard links: no extra space), installs the program into `out\game` (`bspx install`: refuses while the game runs,
+   backup in `out\_install_backup`, nothing deleted), sets the line `game=` of `out\game\boot.ini` and checks the result. Running it again on an
+   existing `out\game` is safe.
    - `-CheckOnly`: only the checks, changes nothing.
-   - `-SkipBuild`: do not build, only set up `out\game` again.
-   - `-Jobs N`: so many compilers at once.
+   - `-SkipBuild`: do not build, install the last built package again.
+   - `-Jobs N`: so many compilers at once (at most 8).
 4. **Play**: open `out\game\Battlestations Pacific x64.exe`. Settings are in `out\game\boot.ini`; saves in `out\game\user\`.
 
 ![Build commands](img/install/15_build_commands.png)
@@ -269,13 +271,12 @@ Takes about two hours, mostly the first build. Needs the tools of [section 1](#1
 
 | Command | What it does |
 |---|---|
-| `python -B build.py` | builds; ends with `ready: out/bin`. Result: `out\bin\bsp64.exe` (= `boot.exe` in the package), `out\bin\renderer\bsp_r4.dll`, `out\bin\bink64.dll` |
-| `python -B build.py --jobs 4` | fewer compilers at once (less memory) |
-| `python -B build.py --translate` | translates the game code again |
-| `python -B tools\package.py` | makes the player folder `out\package\BSP64` |
-| `python -B tools\package.py --to out\game` | installs the package into `out\game`; its `bin\` is replaced, `boot.ini` and `user\` are kept |
+| `python -B tools\build\product.py` | builds (`player.py`) and packs (`pack_player.py`): `out\package\local_<commit>\BSP64` |
+| `python -B tools\build\product.py --jobs 4` | fewer compilers at once (less memory) |
+| `python -B tools\build\product.py --install` | also installs the package into the game folder (`bspx install`; `boot.ini` and `user\` are kept) |
+| `python -B tools\bspx\bspx.py install FOLDER NAME "NOTE"` | installs a package folder (`...\BSP64`) into the game folder |
 | `python -B tools\build\assets.py check` | ends with `check: 0 problems` when `out\game` has the files of `assets\` |
-| `type out\stamps\built` | the git commit the build was made from |
+| `type out\game\bin\build.txt` | the build that is installed (`local_<commit>` for a build of this PC) |
 
 The same commands also exist as one tool, `tools\bspx\bspx.cmd` (`bspx build`, `bspx pack`, `bspx assets check`); see
 `tools\bspx\README.md`. Its `install` command is for the project's own machines; a player does not need it.

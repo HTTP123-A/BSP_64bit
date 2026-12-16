@@ -32,7 +32,7 @@ $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version 2
 $Here = $PSScriptRoot
 $RepoRoot = (Resolve-Path (Join-Path $Here '..\..')).Path.TrimEnd('\')
-$IsRepo = Test-Path (Join-Path $RepoRoot 'build.py')
+$IsRepo = Test-Path (Join-Path $RepoRoot 'tools\build\player.py')
 if (-not $Mode) { if ($IsRepo) { $Mode = 'Builder' } else { $Mode = 'Player' } }
 $Cfg = Get-Content (Join-Path $Here 'tools.json') -Raw | ConvertFrom-Json
 $Started = Get-Date
@@ -277,7 +277,7 @@ function Test-Repo {
     if ($RepoRoot -match '[^\x20-\x7E]') { Add-Result FAIL 'Repository path' "$RepoRoot has accented characters; move it to a plain path such as C:\BSP\BSP_Source" }
     else { Add-Result PASS 'Repository path' $RepoRoot }
     Start-Check 'repository files (complete clone?)'
-    $key = @('build.py', 'assets\layout.tsv', 'tools\build\toolchain.py', 'tools\lifter\gen_all.py', 'src\start\start.cpp', 'src\start\boot.ini')
+    $key = @('tools\build\product.py', 'assets\layout.tsv', 'tools\build\toolchain.py', 'tools\lifter\gen_all.py', 'src\start\start.cpp', 'src\start\boot.ini')
     $gone = @($key | Where-Object { -not (Test-Path -LiteralPath (Join-Path $RepoRoot $_)) })
     $deleted = @()
     if ((Test-Path (Join-Path $RepoRoot '.git')) -and (Get-Command git -ErrorAction SilentlyContinue)) {
@@ -810,14 +810,14 @@ function Invoke-SelfTest {
 $flags = @(); foreach ($n in 'CheckOnly', 'DryRun', 'Yes', 'IncludeOptional', 'NoBuild', 'SkipBuild') { if ((Get-Variable $n).Value) { $flags += "-$n" } }
 Out-Line ('BSP64 setup, mode {0} {1}' -f $Mode, ($flags -join ' ')) 'Cyan'
 Out-Line ('  started {0}, log {1}' -f $Started.ToString('yyyy-MM-dd HH:mm:ss'), $LogFile)
-if ($Mode -eq 'Builder' -and -not $IsRepo) { Out-Line '  ERROR: -Mode Builder must be run from tools\setup inside the source repository (build.py not found two folders up).' 'Red'; exit 1 }
+if ($Mode -eq 'Builder' -and -not $IsRepo) { Out-Line '  ERROR: -Mode Builder must be run from tools\setup inside the source repository (tools\build\player.py not found two folders up).' 'Red'; exit 1 }
 
 $tools = @($Cfg.tools | Where-Object { $_.modes -contains $Mode })
 $script:Steps = 10 + $tools.Count + 1 + 1   # machine, tools, winget, disk
 if ($Mode -eq 'Builder') { $script:Steps += 3 } else { $script:Steps += 2 }
 
 if ($SelfTest) {
-    if (-not $IsRepo) { Out-Line '  -SelfTest needs the source repository (build.py two folders up).' 'Red'; exit 1 }
+    if (-not $IsRepo) { Out-Line '  -SelfTest needs the source repository (tools\build\player.py two folders up).' 'Red'; exit 1 }
     foreach ($t in @($Cfg.tools | Where-Object { $_.id -in 'vs_buildtools', 'python', 'git' })) { $null = Get-ToolState $t }
     $code = Invoke-SelfTest
     Out-Line ('  Log: ' + $LogFile)

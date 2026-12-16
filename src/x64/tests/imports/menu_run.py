@@ -5,6 +5,9 @@ from ctypes import wintypes as W
 H=os.path.normpath(os.path.dirname(os.path.abspath(__file__))+'/../..'); O=H+r'\obj\menuA'; os.makedirs(O+r'\boot',exist_ok=True); sys.path.insert(0,H+r'\boot'); import run_lock
 a=sys.argv[1:]; sec=int(a.pop(0)) if a and a[0].isdigit() else 60; k=dict(window='1',input='1',sound='1',films='1',args='',shots='10,25,40',keys=''); k.update(x.split('=',1) for x in a)
 keys=[(float(t),n) for t,n in (x.split(':') for x in k.pop('keys').split(',') if x)]; shots=[float(x) for x in k.pop('shots').split(',') if x]; args=k.pop('args')
+K=ctypes.windll.kernel32; K.CreateEventW.restype=ctypes.c_void_p; K.SetEvent.argtypes=K.ResetEvent.argtypes=[ctypes.c_void_p]
+HIDE=K.CreateEventW(None,True,False,'Local\\BSP_PERF_HIDE')   # 17/12: no FPS/CPU/GPU panel in our pictures (renderer perf_overlay.h; as package/probe.cpp shot:)
+def grab(box,path): K.SetEvent(HIDE); time.sleep(.25); ImageGrab.grab(box,all_screens=True).save(path); K.ResetEvent(HIDE)
 u=ctypes.windll.user32; VK=dict(RETURN=13,DOWN=40,UP=38,ESCAPE=27,SPACE=32,LEFT=37,RIGHT=39); u.SetProcessDPIAware()
 def press(n):
     v=VK[n]; s=u.MapVirtualKeyW(v,0); e=1 if v in(37,38,39,40) else 0; u.keybd_event(v,s,e,0); time.sleep(.12); u.keybd_event(v,s,e|2,0)
@@ -35,7 +38,7 @@ def main():
             if ev and time.time()-t1>=ev[0][0]:
                 t,c,n=ev.pop(0); front=u.GetForegroundWindow()==h; b=W.RECT(); u.GetWindowRect(h,ctypes.byref(b))
                 if c=='k': print('%5.1f key %s in front %s'%(t,n,front)); (press(n) if front else 0)
-                else: print('%5.1f picture, window %s in front %s'%(t,(b.left,b.top,b.right,b.bottom),front)); ImageGrab.grab((b.left,b.top,b.right,b.bottom),all_screens=True).save(O+r'\shot_%g.png'%t) if front else 0   # never a picture of another program
+                else: print('%5.1f picture, window %s in front %s'%(t,(b.left,b.top,b.right,b.bottom),front)); grab((b.left,b.top,b.right,b.bottom),O+r'\shot_%g.png'%t) if front else 0   # never a picture of another program
             time.sleep(.05)
         if q.poll() is None: q.terminate()
         print('exit',q.returncode)

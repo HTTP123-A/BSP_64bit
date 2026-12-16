@@ -10,7 +10,7 @@ Windows 10/11 64-bit. Double-click `setup.cmd` and choose:
 | 4 Dry run | Builder: shows what it would download and install, with sizes and time, changes nothing. |
 | 5 Test build tools | Builder: in seconds, compiles, links and runs a tiny C++ program (x64), ml64, the 32-bit compiler, fxc, capstone and git with the tools the build will use (`selftest.py`, `-SelfTest`). Also runs by itself before a build. |
 
-**Logs**: setup `%LOCALAPPDATA%\BSP64\setup_<time>.log` (with the build log appended); build `out\logs\build_<time>.log` (all output of `build_game.ps1`, `build.py` and the other steps); self-test `out\logs\selftest_<time>.log`. On a failure the last 30 lines are shown again with the path: send that file.
+**Logs**: setup `%LOCALAPPDATA%\BSP64\setup_<time>.log` (with the build log appended); build `out\logs\build_<time>.log` (all output of `build_game.ps1`, `tools\build\product.py` and the other steps); self-test `out\logs\selftest_<time>.log`. On a failure the last 30 lines are shown again with the path: send that file.
 
 From a PowerShell window (in the repository folder):
 ```

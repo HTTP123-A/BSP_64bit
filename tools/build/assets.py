@@ -9,8 +9,16 @@ import os, sys, json
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 A = os.path.join(ROOT, 'assets'); MAP = os.path.join(A, 'layout.tsv')
 SKIP_TOP = {'user', 'logs', '_ultra_tools', 'web links'}
-SKIP_ROOT = {'boot.ini', 'killcount.json', 'unlocked.json', 'battlestations pacific x64.exe', 'huong_dan.txt', 'readme_x64.txt'}   # huong_dan.txt: help file of older packages
+SKIP_ROOT = {'boot.ini', 'killcount.json', 'unlocked.json', 'battlestations pacific x64.exe', 'huong_dan.txt', 'readme_x64.txt', 'readme.txt'}   # huong_dan.txt: help file of older packages; README.txt: the package's own (pack_player)
 TEX = {'.dds', '.tga', '.pdn'}
+
+import glob, filecmp, re
+# 17/12 (lane D, fresh-PC setup): bin\renderer\analysis has two owners. The package (pack_player.py) puts OUR shaders over a few stock ones
+# (src/x64/renderer/shaders/*/*.hlsl): those game paths are the package's, place never links them back to stock and check accepts them.
+# The compiled-shader caches (shaders_sm5\cso*) are remade by the renderer at run time: check does not count them.
+OVERRIDES = {('bin\\renderer\\analysis\\shaders_sm5\\' + os.path.basename(f)).lower()
+             for f in glob.glob(os.path.join(ROOT, 'src', 'x64', 'renderer', 'shaders', '*', '*.hlsl'))}
+CACHE = re.compile(r'bin\\renderer\\analysis\\shaders_sm5\\cso', re.I)
 
 def game_dir(a):
     if a: return a
@@ -85,19 +93,24 @@ def busy():
 
 def place(g):
     if busy(): print('assets place: skipped, the game runs or somebody plays'); return 0
-    made = kept = absent = 0
+    made = kept = absent = relinked = 0
     for k, rel, _ in load():
         src, dst = os.path.join(A, k), os.path.join(g, rel)
         if not os.path.exists(src): absent += 1; continue                     # e.g. shader caches the renderer makes again (tools/setup/tools.json, game_data groups)
-        if same(src, dst): continue
+        if same(src, dst) or rel.lower() in OVERRIDES: continue           # an override is the package's file (our shader), not stock data
         os.makedirs(os.path.dirname(dst), exist_ok=True)
-        if os.path.exists(dst): os.replace(dst, dst + '.__pre_assets'); kept += 1
+        if os.path.exists(dst):
+            if os.path.getsize(dst) == os.path.getsize(src) and filecmp.cmp(src, dst, shallow=False):
+                os.replace(dst, dst + '.__pre_link'); os.link(src, dst); os.remove(dst + '.__pre_link'); relinked += 1; continue   # a COPY of the same bytes: link it, keep nothing
+            os.replace(dst, dst + '.__pre_assets'); kept += 1
         os.link(src, dst); made += 1
-    print('placed %d links, kept %d differing files as .__pre_assets' % (made, kept) + (', %d listed files not in assets\\ (skipped)' % absent if absent else '')); return 0
+    print('placed %d links, relinked %d identical copies, kept %d differing files as .__pre_assets' % (made, relinked, kept) + (', %d listed files not in assets\\ (skipped)' % absent if absent else '')); return 0
 
 def check(g):
     rows = load(); known = {r[1].lower() for r in rows}; bad = 0
     for k, rel, _ in rows:
+        low = rel.lower()
+        if CACHE.match(rel) or (low in OVERRIDES and os.path.isfile(os.path.join(g, rel))): continue
         if not same(os.path.join(A, k), os.path.join(g, rel)): print('broken link:', rel); bad += 1
     for rel in walk(g):
         if rel.lower() not in known and kind(rel) is not None and not rel.endswith('.__pre_assets'): print('not in layout:', rel); bad += 1

@@ -8,8 +8,8 @@
 //   h5f4c90_01.cpp            OptionsScreen_RefreshGameRows: Enabled / Disabled behind the row
 //   h5f42d0_01.cpp            OptionsScreen_AdjustFocusedValue: left / right / click flips it
 // A flip acts at once and is kept at once (not on "Apply and Save", and "Cancel" does not take it back): the renderer shows or hides the line from
-// the next frame (event Local\BSP_PERF_SHOW_<pid>, renderer/src/host_dx11/overlay_lib.inl), and overlay=0/1 is written into the player's boot.ini
-// (the launcher copies it into bin\boot\d3d9.ini at every start) and into that d3d9.ini.
+// the next frame (event Local\BSP_PERF_SHOW_<pid>, renderer/src/host_dx11/overlay_lib.inl), and perf_overlay=0/1 is written into the player's
+// boot.ini (the launcher copies it as overlay= into bin\boot\d3d9.ini at every start, default 0) and overlay=0/1 into that d3d9.ini.
 #pragma once
 namespace game::perf_option {
 constexpr int kRow = 9;                // the row on the game page; rows 0..8 are the game's own

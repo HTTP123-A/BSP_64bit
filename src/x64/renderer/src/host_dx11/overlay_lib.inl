@@ -1,11 +1,12 @@
 // overlay_lib.inl - the line at the top right in the x64 program: build, mission speed, frames a second, frame time (mean, worst of the last second), processor (whole PC, game), graphics card.
 // On or off: the event Local\BSP_PERF_SHOW_<pid> (manual reset, set = shown). Its first state is [d3d9] overlay=1 of boot\d3d9.ini in the program's home folder
 // (G64_HOME = <package>\bin\ when the launcher started the game, else the exe's folder; or the file G64_D3D9_INI names); the launcher writes that file from
-// boot.ini at every start. The game's Options > Game > "Performance overlay" sets and resets the event and writes overlay= into boot.ini (clean/own/menu/
-// perf_overlay_option.h); Scroll Lock flips it for this run only. overlay_name=<text>, else build.txt in the home folder, else exe name + its date.
+// perf_overlay= of boot.ini (default 0) at every start. The game's Options > Game > "Performance Overlay" sets and resets the event and writes
+// perf_overlay= into boot.ini (clean/own/menu/perf_overlay_option.h); Scroll Lock flips it for this run only. overlay_name=<text>, else build.txt in the home folder, else exe name + its date.
 // The panel and its thread exist only from the first time it is shown; hidden, the thread waits and the frame pays one event check.
 // The numbers are taken twice a second by a thread of its own; the frame only adds its time and one draw. Pictures saved with shots= are taken before it,
-// and screen_grab.ps1 hides it while Local\BSP_PERF_HIDE is set (perf_overlay.h).
+// and every desktop capture of our tools hides it by setting Local\BSP_PERF_HIDE around the grab (perf_overlay.h OnPresent): probe.exe shot:
+// (lap_profile, tour.py, pc_test.py, lg_test.ps1), tests/imports/menu_run.py, MOD screen_grab.ps1.
 // 17/12 (owner, B10.42: Scroll Lock showed nothing): this file looked for boot\d3d9.ini beside the exe; since G6.2 the exe is the package root
 // and d3d9.ini is in bin\boot, so overlay=1 was never seen and no panel was made.
 #define PERFOV_IMPL

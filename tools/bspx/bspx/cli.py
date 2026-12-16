@@ -24,19 +24,19 @@ import tempfile
 from . import core
 from .core import P, IS_WIN, Refused, py, ps1, sh, run
 
-VERSION = '0.3.0'
+VERSION = '0.4.0'
 HOSTS = list(core.CAPS)
 
 # ---------------------------------------------------------------- what bspx wraps (for `bspx list` and `bspx doctor`)
 # (command, path key or absolute path, one line)
 WRAPPED = [
-    ('build',           'build_py',        'BSP_Source build: translate, compile, link out/bin (python -B build.py --jobs N)'),
+    ('build',           'build_py',        'THE product build: tools/build/product.py = player.py + pack_player.py (--install: bspx install)'),
     ('setup',           'setup_ps1',       'fresh-clone setup and checks (-CheckOnly changes nothing)'),
     ('pack',            'package_py',      'player package out/package/BSP64 (--to, --compare)'),
     ('pack --train',    'pack_py',         'autotrain: package of obj/trains/NAME with the start program of tree X'),
     ('check player',    'playercheck_py',  'autotrain: a player package carries no test hook (exit 1 if one is found)'),
     ('check twice',     'twicecheck_py',   'autotrain: offline register test, no address with two own rows on'),
-    ('install',         'install_pkg_sh',  'install a 64-bit package into out/game (lock check, backup, rollback)'),
+    ('install',         'install_pkg_sh',  'wrapper: install_pkg.sh FOLDER NAME NOTE = bspx install (lock check, backup, rollback)'),
     ('install',         'save_guard_py',   'versioned copy of saves/profiles, taken before every install'),
     ('install --snapshot', 'snapshot_py',  'snapshot of the game folder + saves (one-step rollback)'),
     ('install --package', 'bsptool_py',    'bsptool: install a packages/*.json mod package (backup, logs, rollback)'),
@@ -147,13 +147,10 @@ def c_doctor(ctx, a):
 
 
 def c_build(ctx, a):
+    """tools/build/product.py: player.py (all build steps) -> pack_player.py; with --install also bspx install (guarded there)"""
     default = core.local_settings().get('jobs', 6)
-    cmd = py(P['build_py'], '--jobs', str(ctx.threads_or(default)))
-    if a.translate:
-        cmd.append('--translate')
-    if a.only:
-        cmd += ['--only', *a.only]
-    return run(ctx, cmd + a.rest, cwd=P['src'], what='build')   # writes out/bin only; build.py waits by itself while somebody plays
+    cmd = py(P['build_py'], '--jobs', str(ctx.threads_or(default)), *a.rest)
+    return run(ctx, cmd, cwd=P['src'], what='build', writes_game='--install' in a.rest)
 
 
 def c_setup(ctx, a):
@@ -192,7 +189,9 @@ def c_check(ctx, a):
 
 def c_install(ctx, a):
     if not IS_WIN:
-        raise Refused('install is Windows only (the game folder is on the Windows PC)')
+        raise Refused('install is Windows only (the game folder is on the Windows PC); nothing changed')
+    if a.sh:   # 17/12 lane D: install_pkg.sh is now a 3-line wrapper of bspx install, the old scripts are in MOD\\_retired
+        raise Refused('install --sh is gone: install_pkg.sh now runs bspx install itself (old scripts: MOD\\_retired\\install_scripts_20261217)')
     if a.package:
         cmd = py(P['bsptool_py'], 'install', a.package, *a.args)
         return run(ctx, cmd, cwd=P['bsptool'], what='bsptool install', writes_game=True)
@@ -205,17 +204,16 @@ def c_install(ctx, a):
     tag = re.sub(r'[^A-Za-z0-9_.-]', '_', name)
     if not scratch:
         core.guard(ctx, 'install')                       # the real saves; a scratch game gets its own copy of user\ from install.py
-        rc = run(ctx, py(P['save_guard_py'], 'take', 'pre_install_' + tag), cwd=P['bsptool'], what='save_guard take')
-        if rc:
-            return rc
-        if a.snapshot:
+        if core.has_mod():
+            rc = run(ctx, py(P['save_guard_py'], 'take', 'pre_install_' + tag), cwd=P['bsptool'], what='save_guard take')
+            if rc:
+                return rc
+        else:                                            # a fresh PC: no MOD\save_guard; install.py copies user\ into its backup and never writes it
+            ctx.log.say('not the owner\'s main game (or no MOD folder): save_guard skipped; install copies user\\ into its backup beside the game and never writes it')
+        if a.snapshot and core.has_mod():
             rc = run(ctx, py(P['snapshot_py'], 'take', 'pre_' + tag, '--game', P['game']), cwd=P['bsptool'], what='snapshot take')
             if rc:
                 return rc
-    if a.sh:                              # the old bash script, kept as a fallback until the Python one has done real installs
-        if scratch:
-            raise Refused('--sh installs only into the real game (install_pkg.sh has no --game)')
-        return run(ctx, sh(P['install_pkg_sh'], folder.replace('\\', '/'), name, note), cwd=P['mod'], what='install_pkg.sh', writes_game=True)
     from . import install
     return install.install(ctx, folder, name, note, game=a.game)
 
@@ -240,6 +238,8 @@ def c_ini(ctx, a):
         for x in a.items:
             print('%s=%s' % (x.upper(), val.get(x.upper(), '(no line)')))
         return 0
+    if not IS_WIN:
+        raise Refused('ini %s is Windows only (writes out\\game\\bin\\clean\\replace.ini); nothing changed' % a.mode)
     note = a.note or 'bspx ini %s' % a.mode
     if a.mode == 'file':
         if len(a.items) != 1:
@@ -327,6 +327,11 @@ def c_farm(ctx, a):
         print('farm replay: stub. No replay runner exists yet in MOD\\tools\\farm or the agents (see bspx_status.txt).')
         return 2
     if a.action == 'caps':
+        if not os.path.isfile(P['farm_hosts']):    # a host without the private farm config: only the built-in hard caps apply, nothing is over them
+            print('no farm hosts.json on this machine (%s): only the built-in hard caps apply' % P['farm_hosts'])
+            for name, hard in core.HARD.items():
+                print('%-8s hard: %s' % (name, ', '.join('%s<=%s' % kv for kv in hard.items())))
+            return 0
         rows, bad = farm_caps()
         for name, os_, th, gb, hard in rows:
             print('%-8s %-7s threads %-4s gb %-4s hard: %s' % (name, os_, th, gb, ', '.join('%s<=%s' % kv for kv in hard.items()) or '-'))
@@ -387,14 +392,20 @@ def c_model(ctx, a):
 
 
 def c_assets(ctx, a):
+    if not IS_WIN and a.action != 'check':
+        raise Refused('assets %s is Windows only (writes out\\game / assets\\); nothing changed' % a.action)
     return run(ctx, py(P['assets_py'], a.action, *a.rest), cwd=P['src'], what='assets ' + a.action, writes_game=a.action != 'check')
 
 
 def c_saves(ctx, a):
+    if not IS_WIN:
+        raise Refused('saves are Windows only (the saves live on the Windows PC)')
     return run(ctx, py(P['save_guard_py'], a.action, *a.rest), cwd=P['bsptool'], what='saves ' + a.action, writes_game=a.action == 'back')
 
 
 def c_snapshot(ctx, a):
+    if not IS_WIN:
+        raise Refused('snapshot is Windows only (out\\game lives on the Windows PC)')
     return run(ctx, py(P['snapshot_py'], a.action, *a.rest, '--game', P['game']), cwd=P['bsptool'], what='snapshot ' + a.action,
                writes_game=a.action == 'back')
 
@@ -432,6 +443,76 @@ def c_run(ctx, a):
     return run(ctx, a.rest, what='run')
 
 
+# ---------------------------------------------------------------- read-only tools (Windows and Linux)
+TOOL_READ = ('list', 'status', 'verify', 'classdb', 'backup', 'progress', 'dash', 'hosts')   # bsptool subcommands that never write the game
+
+
+def c_tool(ctx, a, first=None):
+    """bsptool passthrough for its read-only subcommands (classdb, backup report, verify, ...); installs go through bspx install."""
+    args = ([first] if first else []) + list(a.rest)
+    if not args:
+        raise Refused('tool SUBCOMMAND [ARGS]   read-only bsptool subcommands: ' + ' '.join(TOOL_READ))
+    if args[0] not in TOOL_READ:
+        raise Refused('tool %s: not a read-only bsptool subcommand (%s); installs: bspx install' % (args[0], ' '.join(TOOL_READ)))
+    if args[:2] == ['hosts', 'sync'] and any(x.startswith('--a') for x in args[2:]):   # --apply and its abbreviations
+        raise Refused('tool hosts sync --apply installs on the test laptop: run bsptool itself for that (bspx tool is read only)')
+    if args[:2] == ['classdb', 'check'] and not IS_WIN and not any(x.split('=')[0] in ('--dir', '--game', '-h', '--help') for x in args):
+        raise Refused('classdb check on Linux needs --dir DATATABLES (the game folder is on the Windows PC)')
+    if args[:2] == ['backup', 'report'] and not IS_WIN and not any(x.split('=')[0] in ('--root', '-h', '--help') for x in args):
+        raise Refused('backup report on Linux needs --root FOLDER (the game folder is on the Windows PC)')
+    if not os.path.isfile(P['bsptool_py']):
+        raise Refused('no bsptool here: %s (set BSPX_MOD)' % P['bsptool_py'])
+    env = {'BSP_MOD': P['mod']}
+    return run(ctx, py(P['bsptool_py'], *args), env=env, what='bsptool ' + ' '.join(args[:2]))   # caller's folder: relative paths stay the caller's
+
+
+def c_classdb(ctx, a):
+    return c_tool(ctx, a, 'classdb')
+
+
+def c_backup(ctx, a):
+    return c_tool(ctx, a, 'backup')
+
+
+def c_status(ctx, a):
+    from . import info
+    return info.status(ctx, a)
+
+
+def c_package(ctx, a):
+    from . import info
+    return info.package_verify(ctx, a)
+
+
+FAULTSIM_WIN = ('ingest', 'repro', 'gate')     # they send to the Linux hosts through Git Bash + ub.sh: Windows side only
+
+
+def c_faultsim(ctx, a):
+    """tools/faultsim: list (anywhere), ingest|repro|gate (Windows side; they dispatch to the Linux hosts), fastlist (on the Linux sim host)."""
+    fs = os.path.join(P['src'], 'tools', 'faultsim')
+    if a.action in FAULTSIM_WIN and not IS_WIN:
+        raise Refused('faultsim %s runs from the Windows PC (it sends to the Linux hosts itself); here: list, fastlist' % a.action)
+    if a.action == 'fastlist':
+        if IS_WIN:
+            raise Refused('faultsim fastlist runs on the Linux sim host (in its agents/faultsim folder); from Windows use faultsim gate')
+        d = os.environ.get('BSPX_FAULTSIM') or os.path.expanduser('~/bsp_ci/agents/faultsim')
+        script = os.path.join(d, 'fastlist.py')
+        if not os.path.isfile(script):
+            script = os.path.join(fs, 'gate', 'fastlist.py')
+        if not os.path.isfile(script):
+            raise Refused('no fastlist.py (set BSPX_FAULTSIM)')
+        return run(ctx, py(script, *a.rest), cwd=os.path.dirname(script), what="faultsim fastlist")
+    if a.action == 'gate':
+        gate = os.path.join(fs, 'gate', 'gate.py')
+        if not os.path.isfile(gate):
+            raise Refused('no %s' % gate)
+        return run(ctx, py(gate, *a.rest), cwd=P['src'], what='faultsim gate')
+    script = os.path.join(fs, 'faultsim.py')
+    if not os.path.isfile(script):
+        raise Refused('no %s' % script)
+    return run(ctx, py(script, a.action, *a.rest), what='faultsim ' + a.action)   # caller's folder: relative DIR stays the caller's
+
+
 # ---------------------------------------------------------------- parser
 def parser():
     g = argparse.ArgumentParser(add_help=False)
@@ -457,9 +538,23 @@ def parser():
     s.add_argument('--paths', action='store_true', help='also print the full path of each script')
     s = add('doctor', c_doctor, 'check this machine: python, paths, tools, host caps, game state, logs (read only)')
     s.add_argument('--net', action='store_true', help='also try a 10 s ssh to the farm hosts named in the private config')
-    s = add('build', c_build, 'build BSP_Source (build.py); --threads = compiler jobs')
-    s.add_argument('--only', nargs='+', metavar='PATH')
-    s.add_argument('--translate', action='store_true')
+    add('status', c_status, 'one screen: version, paths, git head, installed build, game state, last install (read only; Windows and Linux)')
+    s = add('package', c_package, 'package verify FOLDER [--against DIR] [--bytes]: read-only check of a BSP64 package (Windows and Linux)')
+    s.add_argument('action', choices=('verify',))
+    s.add_argument('folder')
+    s.add_argument('--against', metavar='DIR', help='count add / replace / same against this folder (e.g. out/game)')
+    s.add_argument('--bytes', action='store_true', help='with --against: compare md5, not only sizes')
+    s = add('tool', c_tool, 'read-only bsptool subcommands: ' + ' '.join(TOOL_READ))
+    s.add_argument('rest', nargs=argparse.REMAINDER)
+    s = add('classdb', c_classdb, 'bsptool classdb check|test|... (Linux: check needs --dir DATATABLES)')
+    s.add_argument('rest', nargs=argparse.REMAINDER)
+    s = add('backup', c_backup, 'bsptool backup report (read only; Linux: needs --root)')
+    s.add_argument('rest', nargs=argparse.REMAINDER)
+    s = add('faultsim', c_faultsim, 'tools/faultsim: list DIR (anywhere) | ingest|repro|gate (Windows side) | fastlist BUILD [PREV] (Linux sim host)')
+    s.add_argument('action', choices=('list', 'ingest', 'repro', 'gate', 'fastlist'))
+    s.add_argument('rest', nargs=argparse.REMAINDER)
+    s = add('build', c_build, 'THE product build (tools/build/product.py: player.py + pack_player.py); --threads = compiler jobs; '
+                              'args: [--label L] [--experiment] [--install [--game DIR]] [--no-pack]')
     s.add_argument('rest', nargs=argparse.REMAINDER)
     s = add('setup', c_setup, 'tools/setup/setup.ps1 (--check: checks only, changes nothing)')
     s.add_argument('--check', action='store_true')
@@ -478,7 +573,7 @@ def parser():
     s.add_argument('--snapshot', action='store_true', help='also snapshot.py take of out/game first')
     s.add_argument('--package', metavar='NAME', help='bsptool package (packages/NAME.json) instead of a BSP64 folder')
     s.add_argument('--game', metavar='DIR', help='install into this folder (a scratch copy for tests); side files go to DIR_bspx_side')
-    s.add_argument('--sh', action='store_true', help='use the old maintenance/install_pkg.sh instead of the Python install')
+    s.add_argument('--sh', action='store_true', help=argparse.SUPPRESS)   # gone 17/12: refused with a message
     s.add_argument('args', nargs=argparse.REMAINDER, help='FOLDER NAME NOTE, or the bsptool arguments after --package NAME')
     s = add('ini', c_ini, 'ini on|off ADDR... | file FILE | show [ADDR...] on out/game/bin/clean/replace.ini')
     s.add_argument('mode', choices=('on', 'off', 'file', 'show'))

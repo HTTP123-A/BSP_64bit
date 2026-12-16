@@ -1,8 +1,9 @@
 # bspx
 
 One command-line tool with subcommands for the BSP scripts (step10_fast.md, lane D). The old scripts stay where they are.
-`bspx` mostly calls them, so each one keeps its own checks, backups and logs. `install` is now done by bspx itself (Python port
-of `install_pkg.sh`); `--sh` still runs the old script.
+`bspx` mostly calls them, so each one keeps its own checks, backups and logs. `install` is done by bspx itself (Python port
+of `install_pkg.py`) and is the only install path: `MOD\tools\maintenance\install_pkg.sh` is a 3-line wrapper of `bspx install`, the old
+installers are in `MOD\_retired\install_scripts_20261217` (RETIRED.log), `install --sh` is refused.
 
 ## Run it
 
@@ -12,8 +13,19 @@ of `install_pkg.sh`); `--sh` still runs the old script.
 | Ubuntu | `python3 dist/bspx.pyz <command>`. Plain python3, no sudo, no pip. Set `BSPX_SOURCE` and `BSPX_MOD` if the folders are elsewhere. |
 | From source | `py -3 -B tools\bspx\bspx.py <command>` |
 
-Build the single-file app with `py -3 -B tools\bspx\make.py`. It makes `dist\bspx.pyz`, and also `dist\bspx.exe` if PyInstaller is
-already installed. It never downloads anything. `dist/` is not committed.
+Build the single-file app with `py -3 -B tools\bspx\make.py`. It makes `dist\bspx.pyz`, and also `dist\bspx.exe` (PyInstaller, one file,
+~10 MB) when PyInstaller is in `tools\bspx\.venv` (once: `py -3 -m venv tools\bspx\.venv` then `tools\bspx\.venv\Scripts\python -m pip install pyinstaller`;
+never system-wide). It never downloads anything itself. `dist/` and `.venv/` are not committed. `bspx.exe` runs the wrapped `.py` scripts with
+the py launcher (or `BSPX_PYTHON`), never with itself, and finds BSP_Source from its own folder (or `BSPX_SOURCE`).
+
+## Linux (CI smoke)
+
+`bash tools/bspx/ci/push_linux.sh [HOST ...]` (Git Bash on the Windows PC) builds `bspx.pyz`, stages it with the BSP_Source / MOD subsets it
+wraps and the game's datatables (read-only fixture), and runs `ci/linux_smoke.sh` on each host through the private runner
+`MOD\tools\autotest\ub.sh` (hosts: arguments, `BSPX_CI_HOSTS` or `ci_hosts` in local.json; no address in this repository).
+The smoke test (37 checks) covers: `status`, `list`, `doctor`, `farm caps`, `lift help`, `tool list`, `classdb check --game FIXTURE`,
+`backup report --root`, `package verify` (good / broken SHA256 / missing), `faultsim list`, the clean refusals (exit 3) of every Windows-only
+command, and `--mem-gb` (400 MB under a 0.25 GB cap fails, without it works) and `--priority idle` (nice 19). Python 3.10 and 3.12 both pass.
 
 ## Global flags (put them before the command's own arguments)
 
@@ -52,6 +64,10 @@ bspx never runs the game on this PC. `gate` only prints the Lenovo runner comman
 
 | Command | Calls |
 |---|---|
+| `status` | one screen, read only, Windows and Linux: version, python, paths, git head, installed build, game state, last install line, logs |
+| `package verify FOLDER [--against DIR] [--bytes]` | read only, Windows and Linux: root exe is an x64 PE, `bin/clean/replace.ini` (lines on/off), every exe/dll is a PE, `SHA256.txt` beside the folder (pack_player.py) matches; `--against out/game` counts add / replace / same |
+| `tool SUB [args]`, `classdb ...`, `backup report ...` | bsptool read-only subcommands only (list status verify classdb backup progress dash hosts; not `hosts sync --apply`). Linux: `classdb check` needs `--dir`/`--game`, `backup report` needs `--root` |
+| `faultsim list DIR` / `ingest\|repro\|gate` / `fastlist BUILD [PREV]` | `tools/faultsim`: list anywhere; ingest, repro, gate from Windows (they dispatch to the Linux hosts); fastlist on the Linux sim host |
 | `list [--paths]` | every wrapped script, with a one-line description and whether it exists |
 | `doctor [--net]` | read-only check: python, paths, local.json, bash/powershell/git/ssh, PyInstaller, host caps, game state, log folder. With `--net`, it also tries a 10 s ssh to each farm host alias. |
 | `build [--only PATH...] [--translate]` | `build.py --jobs N` |
@@ -60,7 +76,7 @@ bspx never runs the game on this PC. `gate` only prints the Lenovo runner comman
 | `pack --train NAME LABEL` | autotrain `obj\pack.py` |
 | `pack --player LABEL --ini FILE` | `tools\build\pack_player.py`: player package from a `player.py` build (the exe in the root, data in bin\, bink64.dll beside) |
 | `check player TRAIN [log]`, `check twice INI` | autotrain `obj\playercheck.py`, `obj\twicecheck.py` |
-| `install [--game DIR] [--snapshot] [--sh] FOLDER NAME "NOTE"` | `save_guard.py take`, optionally `snapshot.py take`, then the Python install (see below). `--sh`: the old `install_pkg.sh`. Options go before FOLDER. |
+| `install [--game DIR] [--snapshot] FOLDER NAME "NOTE"` | `save_guard.py take`, optionally `snapshot.py take`, then the Python install (see below). Options go before FOLDER. Windows only (Linux: refused, exit 3). |
 | `install --package NAME [bsptool args]` | `bsptool.py install NAME` |
 | `ini on\|off ADDR... --note T`, `ini file FILE` | `maintenance\apply_off.py` (backup of replace.ini, both install logs) |
 | `ini show [ADDR...]` | reads `out\game\bin\clean\replace.ini` (read only) |

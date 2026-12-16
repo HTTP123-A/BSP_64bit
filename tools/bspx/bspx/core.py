@@ -11,6 +11,7 @@ import subprocess
 import sys
 
 IS_WIN = os.name == 'nt'
+FROZEN = bool(getattr(sys, 'frozen', False))   # True inside dist/bspx.exe (PyInstaller): sys.executable is bspx.exe itself, not python
 CREATE_NO_WINDOW = 0x08000000
 IDLE_PRIORITY_CLASS = 0x00000040
 NORMAL_PRIORITY_CLASS = 0x00000020
@@ -21,15 +22,25 @@ def _find_source():
     env = os.environ.get('BSPX_SOURCE')
     if env:
         return os.path.abspath(env)
-    d = os.path.dirname(os.path.abspath(__file__))           # works from the source tree and from inside dist/bspx.pyz
+    starts = [os.path.dirname(os.path.abspath(__file__))]    # works from the source tree and from inside dist/bspx.pyz
+    if FROZEN:                                              # dist/bspx.exe: __file__ is in the unpack folder, the exe sits in tools/bspx/dist
+        starts.insert(0, os.path.dirname(os.path.abspath(sys.executable)))
+    for d in starts:
+        r = _walk_up(d)
+        if r:
+            return r
+    return r'C:\BSP\BSP_Source' if IS_WIN else os.path.expanduser('~/BSP_Source')
+
+
+def _walk_up(d):
     for _ in range(8):
-        if os.path.isfile(os.path.join(d, 'build.py')) and os.path.isfile(os.path.join(d, 'tools', 'build', 'playing.py')):
+        if os.path.isfile(os.path.join(d, 'tools', 'build', 'player.py')) and os.path.isfile(os.path.join(d, 'tools', 'build', 'playing.py')):   # (build.py retired 17/12)
             return d
         nd = os.path.dirname(d)
         if nd == d:
             break
         d = nd
-    return r'C:\BSP\BSP_Source' if IS_WIN else os.path.expanduser('~/BSP_Source')
+    return None
 
 
 SRC = _find_source()
@@ -43,7 +54,7 @@ def j(*a):
 P = {
     'src': SRC,
     'mod': MOD,
-    'build_py': j(SRC, 'build.py'),
+    'build_py': j(SRC, 'tools', 'build', 'product.py'),   # 17/12: THE product build (player.py -> pack_player.py); the old build.py is retired
     'package_py': j(SRC, 'tools', 'package.py'),
     'pack_player_py': j(SRC, 'tools', 'build', 'pack_player.py'),   # player package from a player.py build (G6 layout; --layout old)
     'assets_py': j(SRC, 'tools', 'build', 'assets.py'),
@@ -81,8 +92,27 @@ P = {
 }
 
 
+try:                                                     # the game folder of this PC: local.json "game" (as tools/build/assets.py), else out/game
+    with open(P['local_json'], encoding='utf-8') as _h:
+        _g = json.load(_h).get('game')
+    if _g:
+        P['game'] = os.path.abspath(_g)
+        P['replace_ini'] = j(P['game'], 'bin', 'clean', 'replace.ini')
+except (OSError, ValueError, AttributeError):
+    pass
+
 if not os.path.isfile(P['farm_hosts']) and os.path.isfile(os.path.expanduser('~/bsp_ci/farm/hosts.json')):
     P['farm_hosts'] = os.path.expanduser('~/bsp_ci/farm/hosts.json')     # Linux queue host: the live copy (numbers only are read)
+
+
+OWNER_GAME = os.environ.get('BSPX_OWNER_GAME', r'C:\BSP\BSP_Source\out\game')   # the owner's real game folder (MOD logs, save_guard, D:\BSP_backup)
+
+
+def has_mod():
+    """True only for the owner's real install: the MOD folder exists AND the game folder is the owner's real one. Any other tree or game
+    folder (a fresh PC, a scratch clone on the owner's PC) keeps its backups and logs beside the game and never writes MOD logs."""
+    return os.path.isdir(os.path.join(MOD, 'tools', 'bsptool')) and \
+        os.path.normcase(os.path.abspath(P['game'])) == os.path.normcase(os.path.abspath(OWNER_GAME))
 
 
 def local_settings():
@@ -226,9 +256,9 @@ def game_state():
     if not os.path.isfile(P['playing_py']):
         return 'unknown', 'missing ' + P['playing_py']
     try:
-        r = subprocess.run([sys.executable, '-B', P['playing_py']], cwd=SRC, capture_output=True, timeout=60,
+        r = subprocess.run(py(P['playing_py']), cwd=SRC, capture_output=True, timeout=60,
                            creationflags=CREATE_NO_WINDOW)
-    except (OSError, subprocess.TimeoutExpired) as e:
+    except (OSError, subprocess.TimeoutExpired, Refused) as e:
         return 'unknown', str(e)
     out = r.stdout.decode('utf-8', 'replace').strip()
     err = r.stderr.decode('utf-8', 'replace').strip()
@@ -333,8 +363,35 @@ def _linux_limits(idle, mem_mb):
     return f
 
 
+_PY = None
+
+
+def python_exe():
+    """-> [interpreter...] that runs the wrapped .py scripts. From source / bspx.pyz: this python. Inside bspx.exe sys.executable is
+    bspx.exe, so: BSPX_PYTHON, then the py launcher (-3), then python3 / python on PATH (never the Store stub in WindowsApps)."""
+    global _PY
+    if _PY is not None:
+        return list(_PY)
+    if not FROZEN:
+        _PY = [sys.executable]
+    elif os.environ.get('BSPX_PYTHON'):        # a path, or a command with arguments such as "py -3"
+        v = os.environ['BSPX_PYTHON']
+        _PY = [v] if os.path.isfile(v) else shlex.split(v, posix=not IS_WIN)
+    else:
+        import shutil
+        launcher = (shutil.which('py') or os.path.join(os.environ.get('SystemRoot', r'C:\Windows'), 'py.exe')) if IS_WIN else None
+        if launcher and os.path.isfile(launcher) and 'windowsapps' not in launcher.lower():
+            _PY = [launcher, '-3']
+        else:
+            found = [w for w in (shutil.which('python3'), shutil.which('python')) if w and 'windowsapps' not in w.lower()]
+            if not found:
+                raise Refused('bspx.exe needs a python for the wrapped scripts: set BSPX_PYTHON')
+            _PY = [found[0]]
+    return list(_PY)
+
+
 def py(script, *args):
-    return [sys.executable, '-B', script, *args]
+    return [*python_exe(), '-B', script, *args]
 
 
 def ps1(script, *args):

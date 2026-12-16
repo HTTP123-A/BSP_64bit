@@ -88,7 +88,7 @@ inline bool isCellLaunch(const Gun* gun, const Vec3& direction) {
     return shot != nullptr && shot->kind == weapons::missile::kMissileShot && weapons::missile::cell::isCellLaunch(direction.y);
 }
 // ours (missiles/launch_style.h): the missile of a ship launcher leaves by its launcher kind (cell, canister, arm), not flat along the aim
-inline void shipMissileDirection(const Gun* gun, Vec3& direction) {
+inline void shipMissileDirection(Gun* gun, Vec3& direction) {                 // not const: positionOf refreshes the ship
     const ShotClass* const shot = gun->ammunition->shot;
     if (shot == nullptr || shot->kind != weapons::missile::kMissileShot || asShip(gun->unit) == nullptr) return;
     namespace launch = weapons::missile::launch;
@@ -254,13 +254,13 @@ inline bool isNearPlayersShip(const Gun* gun) {
     if (gun->ammunitionIndex != 0 || player == nullptr || !isKind(player, kShip)) return false;
     return length2(gun->shotPlace - positionOf(player)) < 150.0f * 150.0f && gun->unit != player;
 }
-inline const Actor* missileTargetOf(const Gun* gun) {
+inline Actor* missileTargetOf(Gun* gun) {
     if (gun->target.object != nullptr) return gun->target.object;
     if (const Crew* const crew = gun::missileCrewFor(gun); crew != nullptr)
-        if (const Actor* const crewTarget = targetOf(crew); crewTarget != nullptr) return crewTarget;
+        if (Actor* const crewTarget = targetOf(crew); crewTarget != nullptr) return crewTarget;
     if (const Ship* const ship = asShip(gun->unit); ship != nullptr && ship->director != nullptr) {
-        if (const Entity* const ordered = directorTarget(ship->director); ordered != nullptr && isKind(ordered, kUnit))
-            return static_cast<const Actor*>(ordered);
+        if (Entity* const ordered = directorTarget(ship->director); ordered != nullptr && isKind(ordered, kUnit))
+            return static_cast<Actor*>(ordered);
     }
     return nullptr;
 }
@@ -282,7 +282,7 @@ inline void __fastcall createShot(Gun* gun, Edx, const Vec3* place, const Vec3* 
     if (gun->controllingPlayer == kNobody && isKind(gun, kPlaneGun)) shot->shooterPlayer = static_cast<uint32_t>(shooterOf(unit, asPlane(unit))->gunPlayer);
     addShot(unit, shot);
     if (shot->cls->kind == weapons::missile::kMissileShot) {                   // ours: its guidance knows who fired it at what (missiles/missile_flight.cpp)
-        const Actor* const target = missileTargetOf(gun);
+        Actor* const target = missileTargetOf(gun);
         const bool isOwn = gun->controllingPlayer != kNobody && gun->controllingPlayer == game()->localPlayer;   // the player's own trigger
         const bool outOfRange = isOwn && target != nullptr && !gun::missileCanHit(gun, shot->cls, target);        // warned, still fired
         weapons::missile::launched(addressOf(shot), unit->networkId, target ? target->networkId : 0, outOfRange);

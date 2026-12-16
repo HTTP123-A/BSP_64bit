@@ -1,5 +1,5 @@
 """bspx install FOLDER NAME "NOTE": install a 64-bit package (a BSP64 folder) into out\\game. Python port of
-MOD\\tools\\maintenance\\install_pkg.py (the 16/12 installer, lane B / G6) with the same guarantees; bspx is the one path now.
+MOD\\tools\\maintenance\\install_pkg.py (the 16/12 installer, lane B / G6; retired 17/12 to MOD\\_retired\\install_scripts_20261217) with the same guarantees; bspx is the one path now.
 
   Both package layouts: old = start.exe as root exe + bin\\boot.exe + bin\\bsp_guest.exe + bin\\renderer\\bsp_r4.dll;
   g6 = "Battlestations Pacific x64.exe" itself is the root exe (BSP_GUEST resource inside), data in bin\\.
@@ -93,6 +93,14 @@ def game_processes(game):
 
 def sides(game, real):
     """where backups and log lines go"""
+    if real and not core.has_mod():   # a fresh PC (only BSP_Source): everything beside the game folder, nothing outside BSP_Source
+        side = os.path.join(os.path.dirname(_norm(game)), '_install_backup')
+        return {
+            'backup_root': side,
+            'saves_root': os.path.join(side, 'saves'),
+            'logs': [os.path.join(game, '_ultra_tools', 'docs', 'install_log.txt')],
+            'coordinator': None,
+        }
     if real:
         return {
             'backup_root': os.path.join(P['mod'], '_backup_game64'),
@@ -143,8 +151,11 @@ def install(ctx, pkg, name, note, game=None):
     # 0. the package and the game folder look right
     if not os.path.isfile(os.path.join(pkg, LAUNCHER)) or not os.path.isfile(os.path.join(pkg, 'bin', 'clean', 'replace.ini')):
         raise Refused('STOP: %s is not a package (no root exe or bin\\clean\\replace.ini)' % pkg)
-    if not os.path.isfile(os.path.join(G, LAUNCHER)) and not os.path.isfile(os.path.join(G, 'start.exe')):
-        raise Refused('not an installed game folder: missing %s' % os.path.join(G, LAUNCHER))
+    first = not os.path.isfile(os.path.join(G, LAUNCHER)) and not os.path.isfile(os.path.join(G, 'start.exe'))
+    if first and not (os.path.isdir(os.path.join(G, 'models')) and os.path.isdir(os.path.join(G, 'scripts'))):
+        raise Refused('not a game folder: %s has no program and no game data (place the data first: tools/build/assets.py place)' % G)
+    if first:   # 17/12 (fresh PC): the game data is placed (assets.py place) but no program was ever installed: a first install
+        say('first install: %s has the game data but no program yet' % G)
     new, old = _layout(pkg), _layout(G)
     if new == 'g6':
         with open(os.path.join(pkg, LAUNCHER), 'rb') as h:
@@ -164,6 +175,8 @@ def install(ctx, pkg, name, note, game=None):
 
     # 2. the plan
     pkgfiles = [LAUNCHER] + [f for f in ('README.txt',) if os.path.isfile(os.path.join(pkg, f))] + [os.path.join('bin', f) for f in _files(os.path.join(pkg, 'bin'))]
+    if not os.path.exists(os.path.join(G, 'boot.ini')) and os.path.isfile(os.path.join(pkg, 'boot.ini')):
+        pkgfiles.append('boot.ini')   # only when the game has none (first install); an existing boot.ini is never written
     plan = []
     for f in pkgfiles:
         t = os.path.join(G, f)
@@ -286,12 +299,13 @@ def install(ctx, pkg, name, note, game=None):
     bk = os.path.basename(B)
     line = '%s %s %s (%s layout, boot.exe %s) -> out\\game. %s L\u00f9i: _backup_game64\\%s.\n' % (D, H, name, new, sha, note, bk)
     for f in S['logs']:
-        if os.path.isdir(os.path.dirname(f)) or not real:
+        if os.path.isdir(os.path.dirname(f)) or not real or not core.has_mod():
             os.makedirs(os.path.dirname(f), exist_ok=True)
             with open(f, 'a', encoding='utf-8', newline='') as h:
                 h.write(line)
-    os.makedirs(os.path.dirname(S['coordinator']), exist_ok=True)
-    with open(S['coordinator'], 'a', encoding='utf-8', newline='') as h:
-        h.write('- %s C\u00c0I %s (%s layout, boot.exe %s). %s L\u00f9i: %s.\n' % (H, name, new, sha, note, bk))
+    if S['coordinator']:
+        os.makedirs(os.path.dirname(S['coordinator']), exist_ok=True)
+        with open(S['coordinator'], 'a', encoding='utf-8', newline='') as h:
+            h.write('- %s C\u00c0I %s (%s layout, boot.exe %s). %s L\u00f9i: %s.\n' % (H, name, new, sha, note, bk))
     say('installed %s (%s layout) %s, backup %s' % (name, new, sha, B))
     return 0 if saves_ok and bootini_ok else 4
