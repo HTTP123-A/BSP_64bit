@@ -168,15 +168,15 @@ void ObjectKind::setSize(Curve* curve) {
 }
 void AxialKind::findAxis() { axis = turnFromAngles(1.5707964f - elevation * kDegree, heading * kDegree, 0.0f).up; }
 void AxialKind::setAlignment(const char* name) {                          // as B062F0: the name is copied into a game String first (41E870), then compared
-    // the exe's own texts; "Center" is asked with stricmp
+    namespace texts = exe::var::text;                                     // the exe's own texts; "Center" is asked with stricmp
     String text;
     call(exe::fn::other::BSP_NativeString_Assign, &text, {name});
     const auto is = [&text](u32 literal) { return call<bool>(exe::fn::nativeString::equalsCStringInsensitive, &text, {literal}); };
     if (text.characters && compareNames(text.characters.get(), "Center") == 0) alignment = kCentre;
-    else if (is(::game::exe::var::text::Bottom)) alignment = kBottom;
-    else if (is(::game::exe::var::text::Top)) alignment = kTop;
-    else if (is(::game::exe::var::text::Left)) alignment = kLeft;
-    else if (is(::game::exe::var::text::Right)) alignment = kRight;
+    else if (is(texts::Bottom)) alignment = kBottom;
+    else if (is(texts::Top)) alignment = kTop;
+    else if (is(texts::Left)) alignment = kLeft;
+    else if (is(texts::Right)) alignment = kRight;
     else alignment = kCentre;
     call(exe::fn::other::BSP_NativeString_DestroyStorage, &text);
 }

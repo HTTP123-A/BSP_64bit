@@ -153,7 +153,6 @@
 0	1	src/x64/clean/own/weapons/guns/unit_guns.cpp
 0	2	src/x64/clean/own/weapons/missile_kind.h
 0	7	src/x64/clean/own/weapons/module_keep.inc
-0	109	src/x64/clean/own/weapons/parts/births.cpp
 0	38	src/x64/clean/own/weapons/parts/devices.cpp
 0	16	src/x64/clean/own/weapons/parts/messages.cpp
 0	1	src/x64/clean/own/weapons/parts/movie.cpp

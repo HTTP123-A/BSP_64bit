@@ -135,8 +135,8 @@ void worker(JobList* list) {                                                 // 
 }
 
 x32::Rep rows[] = {
-    {0xBE3150, "frame_jobs", "start", GAME_MEMBER(start)},
-    {0xBE2EA0, "frame_jobs", "worker", GAME_MEMBER(worker)},
+    {EXE_ROW(fn::scene::FrameJobPool_Dispatch), "frame_jobs", "start", GAME_MEMBER(start)},
+    {EXE_ROW(fn::mixed::FrameJobPool_WorkerMain), "frame_jobs", "worker", GAME_MEMBER(worker)},
 };
 const bool installed = install(rows);
 }  // namespace

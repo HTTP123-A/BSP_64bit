@@ -53,12 +53,12 @@ bool isWatchedBy(const Endpoint* watched, const Endpoint* watcher) { return find
 }  // namespace
 
 static x32::Rep rows[] = {
-    {0x694AF0, "shared_observers", "is_watched_by", GAME_REGISTERS(isWatchedBy)},
-    {0x6949D0, "shared_observers", "find", GAME_REGISTERS(findEntry)},
-    {0x6953C0, "shared_observers", "detach_watched", GAME_MEMBER(detach<&Link::watched>)},
-    {0x695530, "shared_observers", "detach_watcher", GAME_MEMBER(detach<&Link::watcher>)},
-    {0x695760, "shared_observers", "end_watched", GAME_MEMBER((end<&Link::watched, ::game::exe::vtable::ObserversWatched>))},
-    {0x695870, "shared_observers", "end_watcher", GAME_MEMBER((end<&Link::watcher, ::game::exe::vtable::Observer>))},
+    {EXE_ROW(fn::entity::isWatching), "shared_observers", "is_watched_by", GAME_REGISTERS(isWatchedBy)},
+    {EXE_ROW(fn::other::BSP_Observer_FindPair), "shared_observers", "find", GAME_REGISTERS(findEntry)},
+    {EXE_ROW(fn::other::BSP_ObservedEndpoint_DetachAll), "shared_observers", "detach_watched", GAME_MEMBER(detach<&Link::watched>)},
+    {EXE_ROW(fn::other::BSP_CallbackOwner_DetachAll), "shared_observers", "detach_watcher", GAME_MEMBER(detach<&Link::watcher>)},
+    {EXE_ROW(fn::observerEndpoint::destruct), "shared_observers", "end_watched", GAME_MEMBER((end<&Link::watched, ::game::exe::vtable::ObserversWatched>))},
+    {EXE_ROW(fn::observer::end), "shared_observers", "end_watcher", GAME_MEMBER((end<&Link::watcher, ::game::exe::vtable::Observer>))},
 };
 static const bool registered = install(rows);
 extern "C" int x64_keep_shared_observers() { return registered; }

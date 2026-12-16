@@ -137,15 +137,15 @@ Lock* createLock() {
 }
 
 x32::Rep rows[] = {
-    {0x419CC0, "shared_memory", "getPool", GAME_STDCALL(getPool)},
-    {0xBD1120, "shared_memory", "take", GAME_MEMBER(take)},
-    {0xBD1510, "shared_memory", "put", GAME_MEMBER(put)},
-    {0xBD12A0, "shared_memory", "putSmall", GAME_MEMBER(putSmall)},
-    {0xBD0F50, "shared_memory", "constructRing", GAME_MEMBER(constructRing)},
-    {0xBD1480, "shared_memory", "construct", GAME_MEMBER(construct)},
-    {0xBD14C0, "shared_memory", "destroy", GAME_MEMBER(destroy)},
-    {0xBD1730, "shared_memory", "deleteObject", GAME_MEMBER(deleteObject)},
-    {0xBD1860, "shared_memory", "createLock", GAME_STDCALL(createLock)},
+    {EXE_ROW(fn::app::BSP_SizedStoragePool_GetSingleton), "shared_memory", "getPool", GAME_STDCALL(getPool)},
+    {EXE_ROW(fn::other::BSP_SizedStoragePool_AllocateBlock), "shared_memory", "take", GAME_MEMBER(take)},
+    {EXE_ROW(fn::other::BSP_SizedStoragePool_ReturnBlock), "shared_memory", "put", GAME_MEMBER(put)},
+    {EXE_ROW(fn::shared_memory::putSmall), "shared_memory", "putSmall", GAME_MEMBER(putSmall)},
+    {EXE_ROW(fn::shared_memory::constructRing), "shared_memory", "constructRing", GAME_MEMBER(constructRing)},
+    {EXE_ROW(fn::other::BSP_NativeStringPool_Construct), "shared_memory", "construct", GAME_MEMBER(construct)},
+    {EXE_ROW(fn::other::BSP_NativeStringPool_Destroy), "shared_memory", "destroy", GAME_MEMBER(destroy)},
+    {EXE_ROW(fn::shared_memory::deleteObject), "shared_memory", "deleteObject", GAME_MEMBER(deleteObject)},
+    {EXE_ROW(fn::effects::newLock), "shared_memory", "createLock", GAME_STDCALL(createLock)},
 };
 extern "C" const x32::Fn k3a_00BD1860 = GAME_STDCALL(createLock); extern "C" void k3_00BD1860(x32::Cpu& c) { k3a_00BD1860(c); }   // K3 direct target
 const bool installed = install(rows);

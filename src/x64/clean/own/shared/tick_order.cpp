@@ -46,8 +46,8 @@ void remove(Node* parent, Node* child) {
 }  // namespace
 
 static x32::Rep rows[] = {
-    {0x876020, "shared_tick_order", "move_under", GAME_MEMBER(moveUnder)},
-    {0x875960, "shared_tick_order", "remove", GAME_MEMBER(remove)},
+    {EXE_ROW(fn::step::move), "shared_tick_order", "move_under", GAME_MEMBER(moveUnder)},
+    {EXE_ROW(fn::other::BSP_TickSubList_UnlinkFromReceiver), "shared_tick_order", "remove", GAME_MEMBER(remove)},
 };
 static const bool registered = install(rows);
 extern "C" int x64_keep_shared_tick_order() { return registered; }

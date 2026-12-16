@@ -290,6 +290,7 @@ class Namer:
         open(TSV, 'w', encoding='utf-8', newline='\n').write(text); n = len(s.new); s.new = []; return n
 
 # ---- the rewrite
+LIBROW = re.compile(r'[ \t]*(?:MEMBER|REGISTERS|STDCALL|CDECL)\(\s*(0x[0-9A-Fa-f]+u?)\s*,\s*"(\w+)"')
 ROWKEY = re.compile(r'[ \t]*\{\s*(0x[0-9A-Fa-f]+u?)\s*,\s*"(\w+)"\s*,\s*"(\w+)"\s*,\s*GAME_(?:MEMBER|METHOD|REGISTERS|STDCALL|CDECL)\s*\(')
 CALLS_FN0 = {'call', 'callWith', 'callRegisters', 'callFloat', 'callFloatRegisters', 'callWithFloat', 'callPlaced', 'callPlacedFloat'}
 CALLS_FN1 = {'callVia', 'callRegistersVia', 'callFloatVia', 'callFloatRegistersVia', 'callWithVia', 'callPlacedVia'}
@@ -328,6 +329,10 @@ def plan(K, N, path, text, extra_starts=()):
             m = ROWKEY.match(text, text.rfind('\n', 0, s0) + 1)
             if m and m.start(1) == s0:
                 kind, name = N.row(v, m[3], m[2]); out.append((s0, e0, 'EXE_ROW(fn::%s)' % name, cl, 'named')); continue
+            m = LIBROW.match(text, text.rfind('\n', 0, s0) + 1)        # a row of the library tables (own/shared/library_*.inc): MEMBER(0xA, "name", F)
+            if m and m.start(1) == s0 and path.endswith('.inc'):
+                kind, name = N.function(v) if v in K.db else N.row(v, m[2], 'shared_library')
+                out.append((s0, e0, 'EXE_ROW(fn::%s)' % name, cl, 'named')); continue
         if dg < 5 or cl in ('a', 'short', 'd', 'e'): out.append((s0, e0, None, cl, 'class')); continue
         ls = clean.rfind('\n', 0, s0) + 1; le = clean.find('\n', e0); le = len(clean) if le < 0 else le; line = clean[ls:le]; before = clean[ls:s0]
         if line.lstrip().startswith('#') or 'static_assert' in line: out.append((s0, e0, None, cl, 'preprocessor/assert')); continue
@@ -391,6 +396,41 @@ def call_targets(K):
             for m in pat.finditer(open(p, encoding='utf-8', errors='replace').read()):
                 v = int(m[1] or m[2] or m[3], 16)
                 if TEXT <= v < TEXT_END: out.add(v)
+    return out | library_targets()
+
+def library_targets():
+    """addresses handed to the library templates of own/shared (append<8, FILL, INSERT>, eraseRange<ERASE_BRANCH, STEP, ERASE_ONE> ...) at a place
+    the template calls (call(PARAM, ...), or a template that calls it): function starts, even when no names table has them"""
+    heads = {}                                                            # template name -> [(param name, is u32)], and its body
+    for name in ('library_arrays.h', 'library_trees.h', 'library_objects.h'):
+        p = OWN + '/shared/' + name
+        if not os.path.exists(p): continue
+        t = strip(open(p, encoding='utf-8', errors='replace').read())
+        for m in re.finditer(r'template\s*<([^<>]*)>\s*(?:struct|class)?\s*[\w:*&<> ]*?\b(\w+)\s*(?:\(|\{|:)', t):
+            params = [x.strip() for x in m[1].split(',') if x.strip()]
+            nxt = t.find('template', m.end()); body = t[m.end(): nxt if nxt > 0 else len(t)]
+            heads.setdefault(m[2], []).append(([(x.split()[-1], x.split()[0] == 'u32') for x in params], body))
+    called = {}                                                           # template name -> set of called positions
+    for _ in range(4):                                                    # a template that hands the parameter on to one that calls it
+        for tn, variants in heads.items():
+            for params, body in variants:
+                for i, (pn, isWord) in enumerate(params):
+                    if not isWord: continue
+                    hit = re.search(r'\b(?:call|callRegisters|callFloat)\w*\s*(?:<[^;()]*>)?\s*\(\s*%s\b' % pn, body)
+                    for m in re.finditer(r'\b(\w+)\s*<([^;(){}]*)>', body):
+                        args = [a.strip() for a in m[2].split(',')]
+                        if pn in args and args.index(pn) in called.get(m[1], ()): hit = True
+                    if hit: called.setdefault(tn, set()).add(i)
+    out = set()
+    for d in ('shared',):
+        for p in files(d):
+            if not p.endswith('.inc'): continue
+            for m in re.finditer(r'\b(\w+)<([^<>]*)>', open(p, encoding='utf-8', errors='replace').read()):
+                for i in called.get(m[1], ()):
+                    args = [a.strip() for a in m[2].split(',')]
+                    if i < len(args) and re.fullmatch(r'0x[0-9A-Fa-f]{5,8}u?', args[i]):
+                        v = int(args[i].rstrip('uU'), 16)
+                        if TEXT <= v < TEXT_END: out.add(v)
     return out
 
 INCLUDE = '#include "own/exe/addresses.h"   // game::exe::fn / var / vtable: the names of the game\'s addresses (src/game/exe/exe.tsv)'
