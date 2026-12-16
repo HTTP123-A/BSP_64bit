@@ -115,18 +115,25 @@ void endCurve(Ref<Curve>& curve) {
 }
 
 // ---- points
-void CurveKey::findPiece(const CurveKey& next) {
-    constexpr float kThird = 0.33333334f, kSteep = 5729578.0f;            // a tangent of nearly 90 degrees
-    const auto slopeOf = [](Direction d) { const float dx = d.x * kThird; return dx != 0.0f ? d.y * kThird / dx : kSteep; };
-    const float dt = next.time - time, dv = next.value - value;
-    // a last point that is left, a first one that is reached: they do not occur in files; the game aims at the origin then
-    const float leave = place == kLast ? (time != 0.0f ? value / time : kSteep) : slopeOf(out);
-    const float reach = next.place == kFirst ? (next.time != 0.0f ? next.value / next.time : kSteep) : slopeOf(next.in);
+void CurveKey::findPiece(const CurveKey& next) {                         // 0xAFB3A0, in the exe's order and roundings
+    constexpr double kThird = 0.3333333432674408;                         // the float 1/3, kept as a double by the exe
+    constexpr float kSteep = 5729578.0f;                                  // a tangent of nearly 90 degrees
+    const auto F = [](double x) { return static_cast<float>(x); };
+    // the handles as points: the one that leaves this key, the one that reaches the next. A last key has no leaving handle and a first one
+    // no reaching handle (they do not occur in files): the handle is the origin then, so the slope aims at it
+    const bool leaves = place != kLast, reaches = next.place != kFirst;
+    const float outX = leaves ? F(out.x * kThird + time) : 0.0f, outY = leaves ? F(out.y * kThird + value) : 0.0f;
+    const float inX = reaches ? F(next.time - next.in.x * kThird) : 0.0f, inY = reaches ? F(next.value - next.in.y * kThird) : 0.0f;
+    const float dt = F(static_cast<double>(next.time) - time), dv = F(static_cast<double>(next.value) - value);
+    const float leaveRun = F(static_cast<double>(outX) - time), reachRun = F(static_cast<double>(next.time) - inX);
+    const float leave = leaveRun != 0.0f ? F((static_cast<double>(outY) - value) / leaveRun) : kSteep;
+    const float reach = reachRun != 0.0f ? F((static_cast<double>(next.value) - inY) / reachRun) : kSteep;
     slope = leave;
     start = value;
-    const float perSquare = 1.0f / (dt * dt);
-    cubic = perSquare * (leave * dt + reach * dt - dv - dv) / dt;
-    square = (dv * 3.0f - leave * dt * 2.0f - reach * dt) * perSquare;
+    const float perSquare = F(1.0 / (static_cast<double>(dt) * dt));
+    const float leaveRise = F(static_cast<double>(leave) * dt), reachRise = F(static_cast<double>(reach) * dt);
+    cubic = F((static_cast<double>(leaveRise) + reachRise - dv - dv) * perSquare / dt);
+    square = F((static_cast<double>(dv) + 2.0 * dv - leaveRise - leaveRise - reachRise) * perSquare);
 }
 void CurveKeys::construct() {
     keys.items.address = 0;

@@ -148,11 +148,11 @@ void initializeBeams(Beams* self) {
     setTexture(material, 0, picture);
     letGo(picture);
     VertexLayout* format = r->vertexFormat("beam.mvfm");
-    adopt(self->layout, r->layoutOf(format));
+    self->layout.address = addressOf(r->layoutOf(format));               // 0xBA3BD0 stores layout, section and geometry over the old ones (no let go)
     adopt(self->points, r->vertexStream(self->pointCount, 1, format));
     letGo(format);
     adopt(self->indexes, r->indexStream(self->indexCount, 1, kIndex16));
-    adopt(self->section, call<Section*>(::game::exe::fn::menu::createSection, 0));
+    self->section.address = addressOf(call<Section*>(::game::exe::fn::menu::createSection, 0));
     Section* section = self->section.get();
     call(::game::exe::fn::section::setMaterial, section, {material});
     letGo(material);
@@ -162,7 +162,7 @@ void initializeBeams(Beams* self) {
     setScene(model, sceneOf(self->scene));
     model->drawFlags &= ~3u;
     writeQuads(self->indexes.get(), count);
-    adopt(self->geometry, newGeometry());
+    self->geometry.address = addressOf(newGeometry());
     Geometry* geometry = self->geometry.get();
     call(::game::exe::fn::menu::setCorners, geometry, {0, self->points});
     call(::game::exe::fn::menu::setNumbers, geometry, {self->indexes});
@@ -175,7 +175,7 @@ void initializeBeams(Beams* self) {
     setRef(self->memory, allocateArray<Beam>(static_cast<s32>(count)));
     setRef(self->beams, allocateArray<Ref<Beam>>(static_cast<s32>(count)));
     for (u32 i = 0; i < count; ++i) {
-        self->memory[i] = {{0, 0, 0}, -1, -1};
+        self->memory[i].bornAt = self->memory[i].endsAt = -1;              // the place stays as the allocation left it, as in the exe
         setRef(self->beams[i], &self->memory[i]);
     }
     BeamLook& look = lookOf(self);
@@ -267,7 +267,7 @@ void initializeDust(Dust* self) {
     Renderer* r = renderer();
     Material* material = dustMaterial(self);
     VertexLayout* format = r->vertexFormat("WaterParticle.mvfm");
-    adopt(self->layout, r->layoutOf(format));
+    self->layout.address = addressOf(r->layoutOf(format));               // 0xBA3BD0 stores layout, section and geometry over the old ones (no let go)
     adopt(self->points, r->vertexStream(self->pointCount, 1, format));
     std::memset(self->points->lock(0, 0, 0), 0, static_cast<size_t>(self->pointCount) * format->stride);
     self->points->unlock();

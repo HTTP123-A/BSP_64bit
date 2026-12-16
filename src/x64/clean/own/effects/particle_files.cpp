@@ -176,13 +176,16 @@ void EmitterKind::destroy() {
 }
 void EmitterKind::add(EmitterKind* kind) {
     if (!kind) return;
-    if (emitterCount >= kMostEmitters) { letGo(kind); return; }           // the game wrote over the next fields
+    // overflow guard (the one deliberate difference of 0xAF9F00): the exe stores emitters[emitterCount] with no check. The array has 4 slots
+    // (+3Ch..+48h); a 5th store lands on emitterCount (+4Ch) itself, a 6th on emitterShares, then on particles[]: the list is then garbage.
+    // A file with up to 4 child emitters (all the shipped ones) gives the same result as the exe.
+    if (emitterCount >= kMostEmitters) { letGo(kind); return; }
     emitterShares += kind->share;
     setRef(emitters[emitterCount++], kind);
 }
 void EmitterKind::add(ParticleKind* kind) {
     if (!kind) return;
-    if (particleCount >= kMostParticles) { letGo(kind); return; }
+    if (particleCount >= kMostParticles) { letGo(kind); return; }       // the same guard: 5 slots (+54h..+64h), the 6th store would land on particleCount
     particleShares += kind->share;
     setRef(particles[particleCount++], kind);
 }
@@ -289,7 +292,10 @@ EmitterKind* constructEmitter(EmitterKind* emitter, const String* name, SystemKi
 }
 void destroyEmitter(EmitterKind* emitter) { emitter->destroy(); }
 void addEmitter(EmitterKind* emitter, EmitterKind* kind) { emitter->add(kind); }
-void addParticle(EmitterKind* emitter, ParticleKind* kind) { emitter->add(kind); }
+ParticleKind* addParticle(EmitterKind* emitter, ParticleKind* kind) {   // 0xAF9F20 answers the last particle kind of the list (eax)
+    emitter->add(kind);
+    return emitter->particleCount > 0 ? emitter->particles[emitter->particleCount - 1].get() : nullptr;
+}
 void prepareEmitter(EmitterKind* emitter) { emitter->prepare(); }
 bool readEmitterSwitch(EmitterKind* emitter, const Ref<const char>* line) { return emitter->readSwitch(line->get()); }
 bool readEmitterCurve(EmitterKind* emitter, const Ref<const char>* name, CurveKeys* keys, float percent) { return emitter->readCurve(name->get(), *keys, percent * 0.01f); }

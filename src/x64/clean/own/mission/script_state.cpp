@@ -3,7 +3,6 @@
 // After loading (and after writing, as the mission goes on) the texts become what they stood for. The texts are those of the installed game.
 #include "script_value.h"
 #include <string>
-#include <unordered_map>
 
 namespace mission {
 namespace {
@@ -23,10 +22,22 @@ std::string pathOf(const std::string& parent, const Key& key) { return parent + 
 void setName(Value& table, const std::string& path) { table.set(Key(kPathName), OwnedString(path).text()); }
 
 // ---- functions: known by the name of the global variable that holds them
-std::unordered_map<u32, std::string>& functionNames() { static std::unordered_map<u32, std::string> names; return names; }
-void collectFunctionNames() {
-    functionNames().clear();
-    for (const auto& pair : ScriptGlobals().pairs()) if (pair.type == Value::kFunction && pair.key.isName) functionNames()[pair.identity] = pair.key.name.view();
+// They are kept where the exe keeps them, in the game's own std::map<u32, String> (6B17B0() + 4): other code of the exe (6B2D30, 6B2E90, 6B2FC0) reads it too.
+struct FunctionNames { u32 unknown0, allocator; Ref<u32> head; u32 size; };   // head: left, parent, right
+FunctionNames& functionNameMap() { return *reinterpret_cast<FunctionNames*>(call<u8*>(exe::fn::script::BSP_MissionLuaFunctionNames_Get, 0)); }
+String& functionName(u32 identity) {                                      // map[identity], as the exe's operator[] (5FF5D0): a missing one is added empty
+    u32* key = static_cast<u32*>(game::allocate(sizeof(u32)));             // the key is read by the game: guest memory
+    *key = identity;
+    String& name = *call<String*>(exe::fn::menu::fn_5FF5D0, &functionNameMap().allocator, {key});
+    game::release(key);
+    return name;
+}
+void collectFunctionNames() {                                             // 6B3DD0
+    FunctionNames& map = functionNameMap();
+    u32* head = map.head.get();
+    call(exe::fn::other::fn_5FE9E0, &map.allocator, {head[1]});            // the tree freed, then the head points at itself
+    head[1] = map.head.address; map.size = 0; head[0] = map.head.address; head[2] = map.head.address;
+    for (const auto& pair : ScriptGlobals().pairs()) if (pair.type == Value::kFunction && pair.key.isName) functionName(pair.identity).assign(pair.key.name.view());
 }
 
 // ---- entities: known by their number
@@ -48,7 +59,7 @@ void encode(Value& table, const Value::Pair& pair, const std::string& path) {
     if (pair.type == Value::kUserdata) {
         const auto* entity = Value(table, pair.key).userdata<Unit>();
         text = kEntityMark + (entity ? std::to_string(entity->number) : kNoEntity);
-    } else if (pair.type == Value::kFunction) text = kFunctionMark + functionNames()[pair.identity];
+    } else if (pair.type == Value::kFunction) text = kFunctionMark + std::string(functionName(pair.identity).view());
     else return;
     table.set(pair.key, OwnedString(text).text());
 }

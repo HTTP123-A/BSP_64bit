@@ -62,9 +62,15 @@ void resizeLightnings(Array<Lightning>* list, s32 wanted) {
     list->count = wanted;
 }
 void appendLightning(Array<Lightning>* list, const Lightning* one) {
-    const Lightning copy = *one;                                          // it may stand in this list
-    if (list->count == list->capacity) list->reserve(std::max(2 * list->capacity, 1));
-    if (Lightning* to = list->place(list->count)) copyLightning(to, &copy);
+    // as 86E670, through the copy-construct of the game (86CDB0); only an element of this very list is copied first, as reserve may move it
+    const bool inside = list->items && one >= list->begin() && one < list->begin() + list->count;
+    Lightning copy{};
+    if (inside) copy = *one;
+    if (list->count == list->capacity) call(::game::exe::fn::effects::EffectNamedRecord14Array_Reserve, list, {std::max(2 * list->capacity, 1)});
+    if (Lightning* to = list->place(list->count)) {
+        if (inside) copyLightning(to, &copy);                                 // a host copy: never handed to the game
+        else call(::game::exe::fn::other::BSP_EffectNamedRecord14_CopyConstruct, to, {one});
+    }
     ++list->count;
 }
 void appendKind(Array<Counted<PartKind>>* list, const Counted<PartKind>* one) {
@@ -124,7 +130,10 @@ u32 shakeCamera(ShakeKind* kind, Effect* effect) {                        // hap
     return 0;
 }
 bool isModelSeen(ModelKind* kind, const Vec3* place, SceneNode* camera) { // one that runs for ever counts as seen
-    for (const Counted<SystemKind>& system : kind->systems) {
+    const u32 end = kind->systems.items.address + static_cast<u32>(kind->systems.count) * 4u;   // as 869D70: 32-bit places until the end is met (!=), not "below"
+    for (u32 at = kind->systems.items.address; at != end; at += 4u) {
+        Ref<Counted<SystemKind>> slot; slot.address = at;
+        const Counted<SystemKind>& system = *slot.get();
         if (system->isLooping) return true;
         float distance = 0.0f;
         if (callFloat(exe::fn::effects::systemFade, system, {place->x, place->y, place->z, camera, &distance}) > 0.0f && call<bool>(exe::fn::effects::systemIsSeen, system, {place->x, place->y, place->z, camera})) return true;
@@ -134,9 +143,10 @@ bool isModelSeen(ModelKind* kind, const Vec3* place, SceneNode* camera) { // one
 
 // ---- kinds of effects, found by number or by name
 bool findPart(const EffectKind* kind, const String* name, Counted<PartKind>* part, s32* number) {
-    const s32 found = kind->findPart(*name);
-    if (found < 0) return false;
-    part->set(kind->parts[found].get());
+    const s32 found = kind->findPart(*name);                              // -1: none; else any index the exe's walk reaches (32-bit places)
+    if (found == -1) return false;
+    Ref<Counted<PartKind>> slot; slot.address = kind->parts.items.address + static_cast<u32>(found) * 4u;
+    part->set(slot->get());
     *number = found;
     return true;
 }

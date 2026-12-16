@@ -5,6 +5,8 @@
 //   - the sea VS (ocean_vertexsampler0F3/0T3) recompiled with the wake height added to the displaced position (patchVs, ocean_v5_wake_vs=1);
 //   - PS_OceanV5 built with V5_WAKE=1 (g_psOceanV5Wake): exact normal of the same height + foam from the history texture;
 //   - CS_WakeFoam once per frame: the foam history (768 x 768 texels of 2 m round the camera, RGBA8 thick / thin / slick, ping-pong).
+//   - v9 (21/12): the path each ship sailed (stepPaths, keyed by the sender's unit), 32 anchors per ship in cbWake: the Kelvin field, the
+//     arms and the far wash are measured along it (offline proof: tools/wake_turn/wake_turn_render.py, snap_metric.py).
 // The game's own ship trails (WaterTracer BowWave_* / SternWave_*) are stopped by the module itself when this host draws the wake, so
 // ocean_v5_wake_oldtrail (default 100) only scales what is left of ShadowTexture.rg: torpedo and periscope trails.
 // Off (ocean_v5_wake=0), or no ship and no foam left: nothing is bound, the ocean draw keeps the very same PS_OceanV5 as before.
@@ -14,14 +16,74 @@ namespace wakeh {
 constexpr float g_wakeFadeEnd = 3500.f;   // camera distance (m) where the wake is gone (the PS fades it over the last 1000 m)
 constexpr uint32_t kMost = 16, kStale = 1800;   // ships the cbuffer holds; frames after the last list that it still counts
 constexpr int kTex = 768; constexpr float kTexel = 2.f;   // foam history: 768 x 2 m = 1536 m round the camera
-struct Cb { float head[4], box[4], light[4], map[4], map2[4], decay[4], diff[4], a[kMost][4], b[kMost][4], c[kMost][4], d[kMost][4], e[kMost][4], f[kMost][4], h[kMost][4]; };   // h: v8 (wkH)
-static_assert(sizeof(Cb) == 7 * 16 + 7 * kMost * 16, "cbWake");
+constexpr int kPts = 32;   // v9: path anchors per ship in the cbuffer (WAKE_PTS): bow, midship now, then up to 30 laid anchors
+struct Cb { float head[4], box[4], light[4], map[4], map2[4], decay[4], diff[4], a[kMost][4], b[kMost][4], c[kMost][4], d[kMost][4], e[kMost][4], f[kMost][4], h[kMost][4];   // h: v8 (wkH)
+            float P[kMost * kPts][4], Q[kMost * kPts][4]; };   // v9: wkP (x, z, tangent), wkQ (metres behind the bow, age s)
+static_assert(sizeof(Cb) == 7 * 16 + 7 * kMost * 16 + 2 * kMost * kPts * 16 && sizeof(Cb) <= 4096 * 16, "cbWake");
 static std::vector<wake::Ship2> g_ships; static wake::Head g_head{};
 static uint32_t g_listFrame = 0, g_lists = 0, g_bad = 0, g_draws = 0, g_shipsDrawn = 0, g_csRuns = 0, g_lastShipFrame = 0, g_vsPatched = 0;
 static bool g_have = false, g_failed = false, g_foamOk = false;
 static ComPtr<ID3D11PixelShader> g_ps; static ComPtr<ID3D11Buffer> g_cb; static ComPtr<ID3D11ComputeShader> g_cs; static ComPtr<ID3D11SamplerState> g_smp;
 static ComPtr<ID3D11Texture2D> g_foam[2]; static ComPtr<ID3D11ShaderResourceView> g_foamSrv[2]; static ComPtr<ID3D11UnorderedAccessView> g_foamUav[2];
 static int g_cur = 0, g_ox = 0, g_oz = 0; static bool g_originSet = false; static uint32_t g_csFrame = ~0u;
+
+// v9 (21/12, owner on B10.47: the V turned with the ship and jumped after a turn): the path each ship really sailed. The midship
+// (hull origin of the list) lays an anchor every ds metres of travel (ds = L / 4, 6..80 m); an anchor never moves; its tangent is the
+// central difference of its neighbours (frozen once the next anchor exists); it keeps the wake clock time it was laid (age of the water).
+// The shaders measure every wake coordinate along this path (wake_s2.hlsli wkTrailA), so a turning ship leaves a curved trail.
+struct Anchor { float x, z, tx, tz; double odo, t; };
+struct Path { std::deque<Anchor> a; float lx = 0, lz = 0, ds = 10; double odo = 0, t = 0; uint32_t seen = 0; int dir = 1; };   // a.front() = newest
+static std::unordered_map<uint32_t, Path> g_paths; static std::vector<uint32_t> g_keys; static double g_clock = 0.0; static uint32_t g_pathList = ~0u, g_pathResets = 0;
+static uint32_t shipKey(const wake::Ship2& s) { uint32_t k; memcpy(&k, &s.spare, 4); return k; }   // the sender's unit (v9); 0 = old sender
+// a new / teleported / reversing ship: a straight path behind it (it was sailing before we saw it)
+static void seedPath(Path& P, float x, float z, float mx, float mz, float L, float V) {
+    P.a.clear(); P.ds = std::clamp(0.25f * L, 6.f, 80.f); P.lx = x; P.lz = z; P.odo = 0.0; P.t = g_clock;
+    for (int k = 0; k < kPts - 2; k++) { const float b = (k + 1) * P.ds; P.a.push_back({x - mx * b, z - mz * b, mx, mz, -(double)b, g_clock - b / std::max(V, 1.f)}); }
+}
+static void stepPaths() {
+    if (g_pathList == g_lists) return;
+    g_pathList = g_lists; g_keys.assign(g_ships.size(), 0u);
+    for (size_t si = 0; si < g_ships.size(); si++) {
+        const wake::Ship2& s = g_ships[si];
+        float fx = s.fwdX, fz = s.fwdZ; const float fl = sqrtf(fx * fx + fz * fz);
+        if (!(fl > 1e-3f) || !std::isfinite(s.x) || !std::isfinite(s.z)) continue;
+        fx /= fl; fz /= fl;
+        const int dir = s.speed < 0.f ? -1 : 1; const float mx = fx * dir, mz = fz * dir, V = fabsf(s.speed);
+        uint32_t key = shipKey(s);
+        if (!key) {   // old sender: the nearest path within 60 m of this midship
+            float best = 3600.f; for (auto& [k, P] : g_paths) { const float dx = P.lx - s.x, dz = P.lz - s.z; if (P.seen != g_lists && dx * dx + dz * dz < best) { best = dx * dx + dz * dz; key = k; } }
+            if (!key) { key = 0x80000000u | (g_lists & 0x7FFFFFFFu); while (g_paths.count(key)) key++; }
+        }
+        g_keys[si] = key;
+        Path& P = g_paths[key];
+        const float dx = s.x - P.lx, dz = s.z - P.lz, step = sqrtf(dx * dx + dz * dz);
+        if (P.a.empty() || P.dir != dir || step > std::max(60.f, 3.f * V) || g_lists - P.seen > 120) {   // new, astern / ahead, teleport, long unseen
+            if (!P.a.empty()) g_pathResets++;
+            seedPath(P, s.x, s.z, mx, mz, s.length, V);   // seeded water as old as at this speed
+            P.dir = dir; P.seen = g_lists; continue;
+        }
+        P.seen = g_lists;
+        if (step > 1e-4f) {
+            const double odo0 = P.odo, odo1 = P.odo + step, t0 = P.t, t1 = g_clock;
+            for (double m = (floor(odo0 / P.ds) + 1.0) * P.ds; m <= odo1; m += P.ds) {   // every multiple of ds crossed this step
+                const float f = (float)((m - odo0) / step);
+                Anchor A{P.lx + dx * f, P.lz + dz * f, mx, mz, m, t0 + (t1 - t0) * f};
+                if (P.a.size() >= 2) {   // freeze the tangent of the previous newest: central difference
+                    float tx = A.x - P.a[1].x, tz = A.z - P.a[1].z, tl = sqrtf(tx * tx + tz * tz);
+                    if (tl > 1e-3f) { P.a[0].tx = tx / tl; P.a[0].tz = tz / tl; }
+                }
+                P.a.push_front(A);
+                while ((int)P.a.size() > kPts - 2) P.a.pop_back();
+            }
+            P.odo = odo1; P.lx = s.x; P.lz = s.z; P.t = g_clock;
+        }
+        if (P.a.size() >= 2) {   // the newest anchor (not frozen yet): toward the midship now
+            float tx = s.x - P.a[1].x, tz = s.z - P.a[1].z, tl = sqrtf(tx * tx + tz * tz);
+            if (tl > 1e-3f) { P.a[0].tx = tx / tl; P.a[0].tz = tz / tl; }
+        }
+    }
+    if (g_paths.size() > 2 * wake::kMaxShips) for (auto it = g_paths.begin(); it != g_paths.end();) it = g_lists - it->second.seen > 600 ? g_paths.erase(it) : std::next(it);
+}
 
 static void onRecord(const Rec* r) {
     const uint32_t n = r->size - (uint32_t)sizeof(Rec);
@@ -59,11 +121,11 @@ static bool patchVs(Shader& s) {
         "    if (fade <= 0.0) return 0.0;\n"
         "    float aa = max(0.6 * dist * 0.008, 0.5), h = 0.0;\n"                                     // projected grid cell ~ 0.8 % of the distance
         "    if (all(xz >= wkBox.xy) && all(xz <= wkBox.zw)) {\n"
-        "        h = wkStruct(xz, aa).x;\n"
-        "        [loop] for (int i = 0; i < (int)wkHead.x; i++) { float2 q0 = xz - wkE[i].xy; if (dot(q0, q0) < wkE[i].z) h += wkArm(i, xz, aa).w; }\n"   // v8: Kelvin arm crests
+        "        h = wkStructArms(xz, aa).x;\n"   // hull + Kelvin + arm crests (v9: one path walk per ship)
         "    }\n"
         "    float2 fuv = (xz - wkMap.xy) * wkMap.w;\n"
-        "    if (all(fuv > 0.0) && all(fuv < 1.0)) h += wkChurn(xz, tWakeFoamV.SampleLevel(sWakeV, fuv, 0).r, wkD[0].w, aa).x;\n"
+        "    float ac = 0.0; [loop] for (int j = 0; j < (int)wkHead.x; j++) ac += wkD[j].w;\n"   // v9: mean as the PS (ship 0 swaps with the camera)
+        "    if (all(fuv > 0.0) && all(fuv < 1.0)) h += wkChurn(xz, tWakeFoamV.SampleLevel(sWakeV, fuv, 0).r, ac / max(wkHead.x, 1.0), aa).x;\n"
         "    return h * fade;\n"
         "}\n";
     src.insert(m, std::string(g_wakeS2Src) + "\n" + vsFn);
@@ -99,8 +161,8 @@ static bool init() {
 
 static float smooth01(float a, float b, float x) { const float t = std::clamp((x - a) / (b - a), 0.f, 1.f); return t * t * (3.f - 2.f * t); }
 // One ship, ready for the shaders: every constant of the README (derive()), the bounding circle of its footprint.
-struct Prep { float d, D[2]; float a[4], b[4], c[4], dd[4], e[4], f[4], h[4]; float box[4]; };
-static bool prepShip(const wake::Ship2& s, const float eye[3], Prep& o) {
+struct Prep { float d, D[2]; float a[4], b[4], c[4], dd[4], e[4], f[4], h[4]; float box[4]; float P[kPts][4], Q[kPts][4]; };
+static bool prepShip(const wake::Ship2& s, uint32_t key, const float eye[3], Prep& o) {
     float fx = s.fwdX, fz = s.fwdZ; const float fl = sqrtf(fx * fx + fz * fz);
     if (!(fl > 1e-3f)) return false;
     fx /= fl; fz /= fl;
@@ -117,15 +179,28 @@ static bool prepShip(const wake::Ship2& s, const float eye[3], Prep& o) {
     // phi 0 = fine destroyer (narrow, long hull wave) .. 1 = battleship (wide); unknown mass -> 0.5. Used: w_r here, ridge spread / length in the shaders.
     constexpr float kDlrRef = 1000.f, kWrBase = 0.8f, kWrFull = 0.5f;
     const float phi = s.mass > 0.f ? std::clamp(log2f(std::max(s.mass / ((L / 100.f) * (L / 100.f) * (L / 100.f)), 1.f) / kDlrRef) / 2.f, 0.f, 1.f) : 0.5f;
+    // turn: only for the hull-side foam seeds of the CS (outer band, stern skid); continuous in the turn rate (v9: no threshold, no clamp)
     float Rs = 0.f, turn = 0.f;
-    if (std::isfinite(om) && fabsf(om) > V / (30.f * L)) { Rs = V / om; if (fabsf(Rs) < 1.2f * L) Rs = Rs < 0.f ? -1.2f * L : 1.2f * L; turn = std::clamp(2.f * L / fabsf(Rs), 0.f, 1.f); }
-    const float reach = std::clamp(std::max(5.f * L, 2.5f * lam), 60.f, 1500.f);
+    if (std::isfinite(om) && om != 0.f) { Rs = V / om; turn = std::clamp(2.f * L * fabsf(om) / V, 0.f, 1.f); }
+    float reach = std::clamp(std::max(5.f * L, 2.5f * lam), 60.f, 1500.f);
     const float bx = s.x + fx * 0.5f * L, bz = s.z + fz * 0.5f * L;   // record = hull origin (mid-ship): bow = origin + F L/2
-    // bounding circle: u from -0.3 L to reach, |v| < 0.354 x + 2 B + 0.3 L (Kelvin wedge + near field); a turn bends it, the radius grows
-    const float half = 0.3536f * reach + 2.f * B + 0.3f * L, len = reach + 0.3f * L;
-    const float cx = bx - fx * (0.5f * len - 0.3f * L), cz = bz - fz * (0.5f * len - 0.3f * L);
-    float r = sqrtf(0.25f * len * len + half * half);
-    if (Rs != 0.f) r += std::min(reach * reach / (2.f * fabsf(Rs)), reach) * 0.5f;
+    // v9 path: bow (0 m), midship now (L/2), then the laid anchors (L/2 + odometer since); the wake ends where the path does
+    const Path* path = nullptr; { auto it = g_paths.find(key); if (it != g_paths.end() && it->second.seen == g_lists) path = &it->second; }
+    int np = 0;
+    auto put = [&](float x, float z, float tx, float tz, float behind, float age) { float* P = o.P[np]; P[0] = x; P[1] = z; P[2] = tx; P[3] = tz; float* Q = o.Q[np]; Q[0] = behind; Q[1] = age; Q[2] = Q[3] = 0.f; np++; };
+    put(bx, bz, fx, fz, 0.f, -0.5f * L / V); put(s.x, s.z, fx, fz, 0.5f * L, 0.f);
+    if (path) for (const Anchor& A : path->a) { if (np >= kPts) break; put(A.x, A.z, A.tx, A.tz, 0.5f * L + (float)(path->odo - A.odo), (float)(g_clock - A.t)); if (o.Q[np - 1][0] > reach + L) break; }
+    else { put(s.x - fx * 2.f * reach, s.z - fz * 2.f * reach, fx, fz, 0.5f * L + 2.f * reach, 2.f * reach / V); }   // no path (cannot happen): straight
+    reach = std::min(reach, o.Q[np - 1][0]);
+    o.h[3] = (float)np;
+    // bounding box of the footprint: every anchor up to the reach +- the Kelvin wedge there (0.36 x + 2 B + 0.3 L), the bow +- 0.3 L
+    float x0 = bx, x1 = bx, z0 = bz, z1 = bz;
+    for (int k = 0; k < np; k++) {
+        const float e = 0.36f * std::min(o.Q[k][0], reach) + 2.f * B + 0.3f * L;
+        x0 = std::min(x0, o.P[k][0] - e); x1 = std::max(x1, o.P[k][0] + e); z0 = std::min(z0, o.P[k][1] - e); z1 = std::max(z1, o.P[k][1] + e);
+        if (o.Q[k][0] >= reach) break;
+    }
+    const float cx = 0.5f * (x0 + x1), cz = 0.5f * (z0 + z1), r = 0.5f * sqrtf((x1 - x0) * (x1 - x0) + (z1 - z0) * (z1 - z0));
     const float ex = cx - eye[0], ez = cz - eye[2];
     if (sqrtf(ex * ex + ez * ez) - r > g_wakeFadeEnd) return false;   // the whole footprint is past the camera fade-out
     const float hx = s.x - eye[0], hz = s.z - eye[2];
@@ -140,7 +215,7 @@ static bool prepShip(const wake::Ship2& s, const float eye[3], Prep& o) {
     o.dd[0] = 0.7f * std::min(0.25f * B + 0.03f * lam, 0.7f * B) * (kWrBase + kWrFull * phi); o.dd[1] = Rs; o.dd[2] = turn; o.dd[3] = (0.04f + 0.012f * V) * gate;
     o.e[0] = cx; o.e[1] = cz; o.e[2] = r * r; o.e[3] = smooth01(0.08f, 0.6f, hBow);
     o.f[0] = smooth01(1.f, 6.f, V) * gate; o.f[1] = plane; o.f[2] = phi; o.f[3] = reach;
-    o.h[0] = tanArm; o.h[1] = Fr; o.h[2] = gate; o.h[3] = 0.f;
+    o.h[0] = tanArm; o.h[1] = Fr; o.h[2] = gate;   // h[3] = anchors (above)
     o.box[0] = cx - r; o.box[1] = cz - r; o.box[2] = cx + r; o.box[3] = cz + r;
     // spreading of thick foam and slick (m^2/s). v8c (Lenovo B10.45: a beige sheet 2-3 beams wide behind an Iowa at 31 kn): 0.025 B V was
     // 13 m^2/s for the Iowa (+23 m of width in 10 s); now ~1.2 B at the transom -> ~2 B after ~3 L, as in the photos of real wakes
@@ -181,8 +256,15 @@ static void beforeOcean(const float eye[3]) {
     static bool vsBound = false;
     const bool fresh = g_v.oceanV5Wake && g_have && g_frame - g_listFrame <= kStale;
     static Prep pick[wake::kMaxShips]; uint32_t n = 0;
+    {   // v9 wake clock: real seconds while the game runs (paused = stopped), the time base of the path ages
+        static LARGE_INTEGER f{}, last{}; LARGE_INTEGER q; QueryPerformanceCounter(&q);
+        if (!f.QuadPart) { QueryPerformanceFrequency(&f); last = q; }
+        const double d = double(q.QuadPart - last.QuadPart) / double(f.QuadPart); last = q;
+        if (PSC[34][0] > 0.f && d > 0.0) g_clock += std::min(d, 0.1);
+    }
+    if (fresh) stepPaths();
     const float Hs = std::isfinite(g_head.waveHeight) ? std::clamp(g_head.waveHeight, 0.f, 6.f) : 0.f;
-    if (fresh) for (uint32_t i = 0; i < (uint32_t)g_ships.size() && n < wake::kMaxShips; i++) if (prepShip(g_ships[i], eye, pick[n])) n++;
+    if (fresh) for (uint32_t i = 0; i < (uint32_t)g_ships.size() && n < wake::kMaxShips; i++) if (prepShip(g_ships[i], i < g_keys.size() ? g_keys[i] : 0u, eye, pick[n])) n++;
     if (n) g_lastShipFrame = g_frame;
     const bool foamLeft = g_foamOk && g_csRuns && g_frame - g_lastShipFrame < 60u * 120u;   // foam still fading for up to ~2 minutes after the last ship
     if ((!n && !foamLeft) || !g_v.oceanV5Wake || !init()) {
@@ -198,6 +280,7 @@ static void beforeOcean(const float eye[3]) {
     c.light[0] = 100.f / std::max(g_v.oceanV5WakeLight, 1); c.light[1] = g_v.oceanV5WakeFoam / 100.f; c.light[2] = g_v.oceanV5WakeVs ? 1.f : 0.f; c.light[3] = Hs;
     for (uint32_t k = 0; k < n; k++) {
         const Prep& p = pick[k];
+        memcpy(c.P[k * kPts], p.P, sizeof p.P); memcpy(c.Q[k * kPts], p.Q, sizeof p.Q);   // v9 path (unused anchors: 0, wkH.w says how many)
         memcpy(c.a[k], p.a, 16); memcpy(c.b[k], p.b, 16); memcpy(c.c[k], p.c, 16); memcpy(c.d[k], p.dd, 16); memcpy(c.e[k], p.e, 16); memcpy(c.f[k], p.f, 16); memcpy(c.h[k], p.h, 16);
         c.box[0] = std::min(c.box[0], p.box[0]); c.box[1] = std::min(c.box[1], p.box[1]); c.box[2] = std::max(c.box[2], p.box[2]); c.box[3] = std::max(c.box[3], p.box[3]);
     }

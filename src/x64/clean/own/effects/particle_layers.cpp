@@ -36,25 +36,47 @@ void ParticleStore::stopSome() {
         std::swap(rows[i], rows[--count]);
     }
 }
+// 0xB05420: the game's own quicksort (not stable). Ties must end in the same order as in the game, or another particle is drawn first.
+// The pivot is read again from the middle row on every pass, after swaps; only the place and the depth move (unused02 stays).
+static void sortFarthestFirst(ParticleRow* rows, s32 low, s32 high) {
+    for (;;) {
+        s32 i = low, j = high;
+        const ParticleRow& middle = rows[(low + high) >> 1];
+        do {
+            const float pivot = middle.depth;
+            while (rows[i].depth > pivot) ++i;
+            while (pivot > rows[j].depth) --j;
+            if (i > j) break;
+            std::swap(rows[i].place, rows[j].place);
+            std::swap(rows[i].depth, rows[j].depth);
+            ++i, --j;
+        } while (i <= j);
+        if (low < j) sortFarthestFirst(rows, low, j);
+        if (i >= high) return;
+        low = i;
+    }
+}
 void ParticleStore::sort(const Matrix& view) {
     for (s32 i = 0; i < count; ++i) {
         const Vec3 place = at(i).place;
         rows[i].depth = place.x * view.right.v.z + place.y * view.up.v.z + place.z * view.front.v.z + view.place.v.z;
     }
-    ParticleRow* first = rows.items.get();
-    std::sort(first, first + count, [](const ParticleRow& a, const ParticleRow& b) { return a.depth > b.depth; });
+    if (rows.count > 1 && count >= 2) sortFarthestFirst(rows.items.get(), 0, count - 1);
 }
 void ParticleStore::draw(const Matrix& view, float scale) {
     constexpr int kDraw = 10;
     drawn = 0;
+    if (room == 0) return;
     const LayerKind& kindOfLayer = *layer->kind.get();
-    if (room == 0 || !kindOfLayer.unknown2C) return;
+    if (!kindOfLayer.unknown2C) return;
     if (kindOfLayer.isSorted) sort(view);
-    const Matrix space = model->space();
+    s32 total = 0;                                                        // 0xB05550 writes the sum once, after the loop
     for (s32 i = 0; i < count; ++i) {
+        const Matrix space = model->space();                              // made again for every particle, as the exe does
         Particle& p = at(i);
-        drawn += callVirtual<s32>(p.kind.get(), kDraw, {&p, p.share(), 0, &space, scale});
+        total += callVirtual<s32>(p.kind.get(), kDraw, {&p, p.share(), 0, &space, scale});
     }
+    drawn = total;
 }
 
 // ---- a layer

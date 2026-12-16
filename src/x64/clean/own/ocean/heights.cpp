@@ -85,7 +85,13 @@ void resize(HeightGenerator* self, u32 width, u32 height) {
     setViewportSize(self, width, height);
 }
 HeightGenerator* constructBase(HeightGenerator* self, WaveField* field, u32 width, u32 height, const Vec4* look) {
-    std::memset(static_cast<void*>(self), 0, sizeof(HeightGenerator));
+    // 0xBA94F0 empties these and leaves the rest (the blur and vertex passes, the numbers) to fillPasses and the first frame
+    for (auto* ref : {&self->wavesScene.address, &self->wavesCamera.address, &self->waves.address, &self->wavesSurface.address, &self->wavesTargets.address,
+                      &self->blurScene.address, &self->blurTargets.address, &self->heightScene.address, &self->heightCamera.address, &self->unknown38.address,
+                      &self->heightTargets.address, &self->vertexHeights.address, &self->vertexSurface.address, &self->vertexTargets.address, &self->copy.address,
+                      &self->copySurface.address, &self->targets[0].address, &self->targets[1].address, &self->targetSurfaces[0].address,
+                      &self->targetSurfaces[1].address, &self->streams[0].address, &self->streams[1].address, &self->field.address})
+        *ref = 0;
     self->table = ::game::exe::vtable::HeightsBase;
     self->users = 1;
     setRef(self->field, field);
@@ -109,7 +115,8 @@ HeightGenerator* construct(HeightGenerator* self, WaveField* field, u32 width, u
     constructBase(self, field, width, height, look);
     self->table = ::game::exe::vtable::Heights;
     Surface* first = self->targetSurfaces[0].get();
-    Surface* depth = renderer()->depth({first->width(), first->height()}, kDepth24);
+    const u32 high = first->height();                                     // the exe asks the height first
+    Surface* depth = renderer()->depth({first->width(), high}, kDepth24);
     const auto make = [&](Counted<FrameTargets>& place, Surface* colour) {
         place.address = addressOf(newTargets());
         setTargets(place.get(), colour, depth);

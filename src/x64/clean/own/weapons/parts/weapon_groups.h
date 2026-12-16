@@ -17,6 +17,7 @@
 #include "weapon_group_ids.h"
 #include "../../exe/addresses.h"
 #include "../missile_kind.h"
+#include "../missiles/player_shot.h"
 
 namespace weapon_groups {
 using u8 = uint8_t;
@@ -205,15 +206,25 @@ template <class E> inline void switchTo(E& e, u32 screen, s32 group) {
 }
 
 // 00548410 StepGroup(forward): the next group (forward) or the one before that a unit has; none -> 0. Group 0 is never stepped to.
+// The step (IC_GUNC_CHANGE, a lost group) stays in the family of the current group (owner, B10.47: torpedoes, AA and guns came round in the
+// missile cycle; they have keys 1..4, the missiles 5 / 6): from a stock group (0..5) through 1..5 only, as the game's own mod-6 ring; from a
+// missile group through 6 / 7 only. Only when the family has no group left (the last launcher lost) does it go to any group the units have.
+constexpr bool sameFamily(s32 a, s32 b) { return isMissileGroup((u32)a) == isMissileGroup((u32)b); }
 template <class E> inline void stepGroup(E& e, u32 screen, u32 forward) {
     if (unitAt(e, screen, 0) == 0) return;
+    const s32 current = (s32)e.r32(screen + at::screenGroup);
     bool there[kWeaponGroupCount] = {};
-    bool any = false;
-    for (s32 g = 1; g < kWeaponGroupCount; ++g) any |= there[g] = screenHasGroup(e, screen, g);
+    bool any = false, anyInFamily = false;
+    for (s32 g = 1; g < kWeaponGroupCount; ++g) {
+        any |= there[g] = screenHasGroup(e, screen, g);
+        anyInFamily |= there[g] && sameFamily(g, current);
+    }
+    if (anyInFamily)
+        for (s32 g = 1; g < kWeaponGroupCount; ++g) there[g] = there[g] && sameFamily(g, current);
     s32 next = 0;
     if (any) {
         const s32 step = (u8)forward == 0 ? kWeaponGroupCount - 1 : 1;
-        next = (s32)e.r32(screen + at::screenGroup);
+        next = current;
         do next = (next + step) % kWeaponGroupCount; while (!there[next]);
     }
     if (next != (s32)e.r32(screen + at::screenGroup)) switchTo(e, screen, next);
@@ -303,24 +314,17 @@ template <class E> inline void cycleType(E& e, u32 screen, u32 group) {
             if (isGun(e, gun) && missileClassOf(e, gun) == next) { chosenTypes(group)[unit] = next; break; }
     }
 }
-// the gun-aim message 79h of a missile group is applied once per launcher kind (as groups 2, 3, 4 aim them), each time only for the launchers
-// of the chosen type: 954210 asks this while 959C20 runs (one game thread)
-struct MissileFilter { u32 group = 0; s32 type = -1; };
-inline MissileFilter& missileFilter() { static MissileFilter f; return f; }
-constexpr u32 kMissileAimAs[] = {(u32)WeaponGroup::AntiAir, (u32)WeaponGroup::Artillery, (u32)WeaponGroup::Torpedo};
-// 954210 before its own rule: 0 / 1 = the answer, -1 = go on with the game's rule (the gun is no missile, no filter)
+// 954210 before its own rule: 0 = a missile launcher never answers a stock group's aim message (it is in group 6 / 7), -1 = the game's rule
 template <class E> inline int missileAccepts(E& e, u32 gun) {
     if (!isGun(e, gun)) return -1;                                                         // 959C20 asks only guns; keep it so
-    const u32 group = missileGroupOf(e, gun);
-    const MissileFilter& f = missileFilter();
-    if (f.group) return group == f.group && missileClassOf(e, gun) == f.type ? -1 : 0;   // right type: the launcher's own kind decides
-    return group ? 0 : -1;                                                                 // stock groups never take missiles
+    return missileGroupOf(e, gun) ? 0 : -1;
 }
 // the player's target of a unit (key X or right click: the attack order -> WeaponDirector fireTarget), 0 = none or dead.
 // As UnitGetAttackTarget (script/orders.cpp): director = unit vcall +114h, hasTarget = director vcall +48h (2), fireTarget = vcall +2Ch.
 namespace at {
-constexpr u32 slotDirector = 0x114, slotHasTarget = 0x48, slotFireTarget = 0x2C, unitIsDead = 0x5D, unitNetworkId = 0x174;
-constexpr u32 messageGroup = 0x1C, messageHasEntity = 0x36, messageEntityId = 0x38;      // gun-aim message 79h (ctor 954A10)
+constexpr u32 slotDirector = 0x114, slotHasTarget = 0x48, slotFireTarget = 0x2C, unitIsDead = 0x5D;
+constexpr u32 messageGroup = 0x1C, messageFirePressed = 0x35;   // gun-aim message 79h (ctor 954A10, built by 5484F0): +34h fire held, +35h fire pressed this frame
+constexpr u32 sessionMode = 0x1FE4, kGuest = 2;                 // Game: in a game of several players a guest only hears of the host's shots
 }  // namespace at
 template <class E> inline u32 playerTarget(E& e, u32 unit) {
     const u32 director = e.call(e.r32(e.r32(unit) + at::slotDirector), unit, nullptr, 0, 1).eax;
@@ -328,24 +332,35 @@ template <class E> inline u32 playerTarget(E& e, u32 unit) {
     const u32 target = e.call(e.r32(e.r32(director) + at::slotFireTarget), director, nullptr, 0, 1).eax;
     return target && e.r8(target + at::unitIsDead) == 0 ? target : 0;
 }
-// 959C20 for groups 6 / 7: apply() runs the game's rule with the message's group set to 2, 3, 4 in turn. The player's target (X / right
-// click) goes first: it replaces the unit under the crosshair in the message; all of the message is put back afterwards.
-template <class E, class F> inline void applyMissileAim(E& e, u32 unit, u32 message, u32 group, F&& apply) {
-    MissileFilter& f = missileFilter();
-    f.group = group;
-    f.type = chosenType(e, unit, group);
-    const u32 had = e.r32(message + at::messageHasEntity - 2), id = e.r32(message + at::messageEntityId);   // +34h..+37h, +38h..+3Bh
-    if (f.type >= 0) {
-        if (const u32 target = playerTarget(e, unit)) {
-            e.w32(message + at::messageHasEntity - 2, (had & 0xFF00FFFFu) | 1u << 16);
-            e.w32(message + at::messageEntityId, (id & 0xFFFF0000u) | (e.r32(target + at::unitNetworkId) & 0xFFFFu));
-        }
-        for (u32 as : kMissileAimAs) { e.w32(message + at::messageGroup, as); apply(); }
-    }
-    e.w32(message + at::messageGroup, group);
-    e.w32(message + at::messageHasEntity - 2, had);
-    e.w32(message + at::messageEntityId, id);
-    f = MissileFilter{};
+// the launcher of the chosen type that fires the player's next missile: the first one in the unit's list that works and has a cell / tube
+// loaded now (Gun_IsOperational, Gun_CanFire(now) 729A80: reload, pauses). Not the turret's fire sectors: the missile leaves by its launcher
+// kind (missiles/launch_style.h), not along the launcher's aim. 0 = none ready.
+template <class E> inline u32 readyLauncher(E& e, u32 unit, s32 type) {
+    for (u32 gun = e.r32(unit + at::unitFirstGun); gun != 0; gun = e.r32(gun + at::gunNext))
+        if (isGun(e, gun) && missileClassOf(e, gun) == type && callAl(e, game::exe::fn::gun::isOperational, gun, {}) &&
+            callAl(e, game::exe::fn::gun::baseCanFire, gun, {1}))
+            return gun;
+    return 0;
+}
+// 959C20 for groups 6 / 7 (owner, B10.47: "SAM: fire does nothing"; "Tomahawk: only the ship's own salvos"). The aim message of a missile
+// group no longer runs the game's rules for groups 2, 3, 4: their trigger needs a ballistic or a gun solution (the artillery rule a gravity
+// arc at the shot's V0 - the Tomahawk's 45 m/s reaches 206 m -, the AA rule the turret within 3 degrees of the lead), which a guided missile
+// does not have. Here: each press of fire launches one missile of the chosen type from a ready launcher, at the player's target (X / right
+// click; none = the missile's own pick). The launch tells createShot (gun_fire.h) that it is the player's (missiles/player_shot.h):
+// that target, and "OUT OF RANGE" when missile_reach.h says it cannot get there (the shot still flies). The crews keep their launchers
+// (the ship's automatic fire goes on). Returns the launcher fired, 0 = none.
+template <class E> inline u32 fireMissile(E& e, u32 unit, u32 message, u32 group) {
+    if (!isMissileGroup(group) || e.r8(message + at::messageFirePressed) == 0) return 0;
+    if (e.r32(e.r32(calls::gameSession) + at::sessionMode) == at::kGuest) return 0;
+    const s32 type = chosenType(e, unit, group);
+    const u32 gun = type < 0 ? 0 : readyLauncher(e, unit, type);
+    if (!gun) return 0;
+    weapons::missile::PlayerShot& order = weapons::missile::playerShot();
+    order = {gun, playerTarget(e, unit)};
+    // Gun vcall +1D8h Gun_Fire(isGiven, turn, out) 730160: one shot now, no aim or reload test; isGiven 0: the launcher's own scatter
+    callVoid(e, e.r32(e.r32(gun) + game::exe::slot::gun::fire), gun, {0, 0, 0});
+    order = {};
+    return gun;
 }
 // the HUD line of a missile group: "ANTI-SHIP  RGM-84 Harpoon" (the name of the vehicle class); the group name alone when it has none
 template <class E> inline const char* missileLine(E& e, u32 unit, u32 group) {

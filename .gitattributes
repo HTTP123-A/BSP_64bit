@@ -1,3 +1,6 @@
+# line ends: git keeps the committed bytes of every file, whatever core.autocrlf says (Git for Windows defaults to true: a fresh PC got CRLF copies
+# of LF files and the overlay rules of src/x64/clean/port.py failed, 17/12). The build needs byte-exact sources. Check: python -B tools/build/eolcheck.py
+* -text
 # merge: line tables take both sides' lines (tools/build/gen.py runs name_generated.py dedupe + exe_names.py check after a merge)
 src/game/exe/exe.tsv merge=union
 src/x64/k3/batches.txt merge=union

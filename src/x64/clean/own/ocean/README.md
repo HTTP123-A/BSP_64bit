@@ -23,5 +23,19 @@ The readable one is used for these, by the fault-sim judge (equal on 40 cases or
 
 * 0xBA0C00 addNode (coverage)
 * 0xBA44F0 initializeDust (under_water)
+* 0xBB3AB0 construct (heights: the height asked before the width), with 0xBA94F0 constructBase (empties only the fields the exe empties) (batch 2)
+* 0xB9DC20 createPictures (field_settings: the screen asked once for the width and once for the height of each target) (batch 3)
+* 0xB9E170 readMask (coverage: height and width asked again at every step, the pixels read in a row as the exe; the two complaints of the exe) (batch 3)
+* 0xBA3BD0 initializeBeams (under_water: layout, section and geometry stored over the old ones, the beams' places left as allocated) (batch 3)
 
 The readable rows that the judge still finds different stay off (section "two texts: the generated one is used"); the list is in MOD/agents/sub/laneC_status.txt (17.12 03:0x E2).
+
+### 0xBA5240 buildGrid: not judged, stays off (17/12, lane E2)
+
+The judge now has a real OceanWaveField (snapshot lc6b1039, field 1D937110) and answers the window pump the exe runs inside buildGrid
+(PeekMessageA, xlive #5030 XLivePreTranslateMessage, xlive #651 XNotifyGetNext: "no message"; stub kept in big laneE_fs/o4fs16e2, rt.cpp).
+The address C2F1D2 is truly the import thunk of xlive #5030 (IAT slot CE25DC), not a broken table: the grid build pumps messages while it works.
+After the pump the exe makes the vertex and index buffers through the graphics device (calls into the device code at 1000xxxx); the judge
+can only answer those calls without making a buffer, so the exe itself then faults in all 856 tries (B4B9B0 on the missing buffer).
+No case is left to compare, so the readable row is not proven: ocean_life stays 0 and the generated text keeps 0xBA5240.
+To judge it, the judge would need a fake device that hands out buffers (fault-sim lane), or a check in the game on the hybrid.

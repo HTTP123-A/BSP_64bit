@@ -26,9 +26,6 @@ DAMAGE = (('run2', "$f = '%s\\player'; $b = [IO.File]::ReadAllBytes($f); [IO.Fil
           ('run3', "[IO.File]::WriteAllBytes('%s\\player', [byte[]]@()); $r = New-Object Random 7; $j = New-Object byte[] 300; $r.NextBytes($j); [IO.File]::WriteAllBytes('%s\\quick', $j)"),
           ('run4', "Remove-Item '%s\\valid' -EA 0; $r = New-Object Random 9; $j = New-Object byte[] 304; $r.NextBytes($j); [IO.File]::WriteAllBytes('%s\\player', $j)"))
 RUN2 = TITLE + ['until:screen open (1 profiles:120', 'w:3', 'front', 'w:1', 'shot:05_list', 'key:13', 'until:signed in as:20', 'until:pacifictheme.bik:120', 'w:3', 'key:13', 'until:top page:60', 'w:5', 'shot:06_main_menu', 'altf4', 'w:3', 'shot:06b_after_altf4', 'key:37', 'key:13', 'w:7']
-# A damaged save (cut or empty player, junk quick): the game's load fails once, the files are set aside as *.bad and the game goes back to the title screen
-# (B10.45, as designed: "loadfailed"); one more Enter then makes a new profile. So run 2 and 3 press Enter again when "top page" has not come in 15 s.
-RUN2RETRY = [x for x in RUN2[:RUN2.index("key:13", RUN2.index("until:pacifictheme.bik:120"))]] + ['key:13', 'until:top page:15', 'shot:06a_after_enter', 'key:13', 'until:top page:15'] + RUN2[RUN2.index("until:top page:60") + 1:]
 
 
 
@@ -56,7 +53,7 @@ def main():
         m.ps(r"Remove-Item '%s' -Recurse -Force -EA 0; New-Item -ItemType Directory -Force '%s' | Out-Null" % (far, far))
         m.cp([tar, TREE + '/obj/pkg/probe.exe'], m.far('profile/'))
         m.ps(r"tar -xf '%s\p.tar' -C '%s'; Remove-Item '%s\p.tar'; $f = '%s\BSP64\boot.ini'; (Get-Content $f -Encoding UTF8) -replace '^game=.*', 'game=%s' | Set-Content $f -Encoding UTF8" % (far, far, far, far, game))
-        plan = [('run1', RUN1, '')] + ([(r, RUN2RETRY if r in ('run2', 'run3') else RUN2, d) for r, d in DAMAGE] if o.damaged else [('run2', RUN2, '')]); listing = {}
+        plan = [('run1', RUN1, '')] + ([(r, RUN2, d) for r, d in DAMAGE] if o.damaged else [('run2', RUN2, '')]); listing = {}
         for run, steps, damage in plan:
             if damage:
                 sv = far + '\\' + SAVE; m.ps(damage.replace('%s', sv))

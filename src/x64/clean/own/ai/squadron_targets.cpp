@@ -242,12 +242,13 @@ void searchTargets(Search* search) {
     for (; node; node = node->next.get()) if (const Unit* target = node->sighting->unit.get(); target && !isSpared(target)) call<u32>(::game::exe::fn::autoTarget::scoreCandidate, search, {target});
 }
 s32 rankOf(const Vector<s32>* kinds, const Unit* unit) {                     // the first kind of the list counts most; 0 = none fits
-    s32 rank = kinds->size();
-    for (const s32 kind : *kinds) {
-        if (isKind(unit, static_cast<UnitKind>(kind))) return rank;
+    s32 rank = kinds->first ? static_cast<s32>(kinds->last.address - kinds->first.address) >> 2 : 0, found = 0;   // sar, not the division of size()                                     // 9F7B00: the checked iterator of the library walks the list
+    const_cast<Vector<s32>*>(kinds)->walkChecked([&](s32& kind) {
+        if (isKind(unit, static_cast<UnitKind>(kind))) return found = rank, true;
         --rank;
-    }
-    return 0;
+        return false;
+    });
+    return found;
 }
 bool isArmedKamikaze(const Unit* unit) { return isKind(unit, static_cast<UnitKind>(kKamikaze)) && static_cast<const Plane*>(unit)->unknownC24 != 0; }                         // ?
 

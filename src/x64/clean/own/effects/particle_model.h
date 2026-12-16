@@ -171,7 +171,7 @@ struct ParticleModel : SceneNode {
     Matrix lastWorld, lastInverse, startMatrix;
     float unknown2D8;
     Matrix space() const {                                                // from its particles to the world
-        return isLocal || isFakeLocal ? Matrix::of({{{1, 0, 0}, {0, 1, 0}, {0, 0, 1}}, {0, 0, 0}}) : Matrix::of(local.pose().then(startMatrix.pose()));
+        return isLocal || isFakeLocal ? Matrix::of({{{1, 0, 0}, {0, 1, 0}, {0, 0, 1}}, {0, 0, 0}}) : local.times(startMatrix);
     }
     void destroy();
     void buildFrame(SceneNode* camera);                                   // writes all corners

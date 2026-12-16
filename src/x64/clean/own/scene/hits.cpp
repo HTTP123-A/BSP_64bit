@@ -42,16 +42,22 @@ struct HullPart {                                                         // the
     Ref<Vec3> low, high;
 };
 static_assert(offsetof(HullPart, triangles) == 0x10 && offsetof(HullPart, high) == 0x24);
-float squareOutside(float v, float low, float high) { const float d = v < low ? low - v : v > high ? v - high : 0; return d * d; }
 bool touchesBall(HullPart* part, const Vec3* middle, const float* radius, float* distance) {
-    const Vec3 &low = *part->low.get(), &high = *part->high.get();
     float nearest = *radius * *radius;
-    if (squareOutside(middle->x, low.x, high.x) + squareOutside(middle->y, low.y, high.y) + squareOutside(middle->z, low.z, high.z) > nearest) return false;
+    // the box test through the game's own 85BF90 (point to box, squared), with the pointers as the exe passes them: nothing is read here first
+    if (callFloatRegisters(::game::exe::fn::other::BSP_Aabb_PointDistanceSquared, middle, part->low.address, {part->high.address}) > nearest) return false;
     const HullShape& shape = *part->shape.get();
     bool isFound = false;
-    for (const u16 number : part->triangles) {
-        const auto& c = shape.triangles[number].corners;
-        const float d = triangleDistanceSquared(middle, &shape.points[c[0]], &shape.points[c[1]], &shape.points[c[2]]);
+    // as 723B70: every element is taken through the checked operator[] of the library (an index past the end = invalid parameter); corners are signed
+    const auto at = [](const auto& vector, u32 index) -> const auto& {
+        if (!vector.first || index >= static_cast<u32>(vector.size())) call(::game::exe::fn::crt::invalidParameter, 0);
+        return vector.first.get()[index];
+    };
+    const s32 count = part->triangles.size();
+    for (s32 i = 0; i < count; ++i) {
+        const auto& c = at(shape.triangles, at(part->triangles, static_cast<u32>(i))).corners;
+        const Vec3 &p0 = at(shape.points, static_cast<u32>(c[0])), &p1 = at(shape.points, static_cast<u32>(c[1])), &p2 = at(shape.points, static_cast<u32>(c[2]));
+        const float d = triangleDistanceSquared(middle, &p0, &p1, &p2);
         if (d < nearest) { nearest = d; isFound = true; }
     }
     if (isFound) *distance = std::sqrt(nearest);

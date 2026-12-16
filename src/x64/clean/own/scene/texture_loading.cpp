@@ -7,6 +7,15 @@
 
 namespace game {
 namespace scene {
+// The game copies a texture name into a String of its own for a moment (open in 0xB2C2D0, the note after a reload in 0xB3FA90).
+// The copy takes a pool block and gives it back; the pool's order afterwards depends on it, so the port makes the same copy.
+struct NameCopy {
+    String text;
+    explicit NameCopy(const String& from) { text.construct(); text.assign(from); }
+    ~NameCopy() { text.destroy(); }
+    NameCopy(const NameCopy&) = delete;
+    NameCopy& operator=(const NameCopy&) = delete;
+};
 File* openFile(const String& name) {
     constexpr int kOpen = 1, kIsThere = 6, kDelete = 1;
     auto* file = callVirtual<ResourceItem*>(global<Ref<void>>(::game::exe::var::mission::fileSystem).get(), kOpen, {&name, 2});
@@ -38,7 +47,7 @@ bool contains(const String& text, const char* part) { return std::strstr(text.te
 Size reducedSize(const PictureInfo& info, const String& name, bool isDetailMap) {
     Size size{info.width, info.height, info.levels, false};
     const s32 steps = detailReduction(renderer());
-    if (info.levels <= 1 || steps == 0 || isDetailMap || contains(name, "noseart") || contains(name, "interface/textures/gui/units")) return size;
+    if (static_cast<u32>(info.levels) <= 1 || steps == 0 || isDetailMap || contains(name, "noseart") || contains(name, "interface/textures/gui/units")) return size;
     size.width = std::max(static_cast<s32>(static_cast<u32>(info.width) >> (steps & 31)), 1);
     size.height = std::max(static_cast<s32>(static_cast<u32>(info.height) >> (steps & 31)), 1);
     size.levels = std::max(info.levels - steps, 1);
@@ -93,7 +102,8 @@ template <class KIND> Texture* loadOther(const String& name, File* file, u32 mak
     return texture;
 }
 Texture* loadTextureFile(void*, const String* name, u32 whenReady) {
-    File* file = openFile(*name);
+    const NameCopy opened(*name);                                          // the file is opened by the copy; everything after uses the caller's name
+    File* file = openFile(opened.text);
     if (!file) return nullptr;
     PictureInfo info{};
     const u32 bytes = sizeOf(file);
@@ -123,6 +133,7 @@ void reloadFlat(FlatTexture* self) {
     if (!file) return;
     forgetName(self);
     call(::game::exe::fn::scene::unregisterTexture, renderer(), {self});
+    call(::game::exe::fn::files::bsp_resource_support_get_singleton, 0);  // made on first use
     PictureInfo info{};
     const u32 bytes = sizeOf(file);
     call(::game::exe::fn::scene::pictureInfo, 0, {contentOf(file), bytes, &info});
@@ -130,13 +141,15 @@ void reloadFlat(FlatTexture* self) {
     releaseDevice(self->device);
     self->device = makeFlat(file, size, 0);
     if (self->device) {
-        self->bytes = bytes;
+        self->bytes = sizeOf(file);                                       // asked again, as the exe does
         describeFlat(self);
         self->fileWidth = size.width;
         self->fileHeight = size.height;
         self->unused = 0;
     }
     letGo(file);
+    const NameCopy note(self->name);                                      // 0xB3F5D0: device and name for a reload note; nothing reads it in this build
+    call(::game::exe::fn::files::bsp_resource_support_get_singleton, 0);
 }
 void describeOther(CubeTexture* self) {
     SurfaceDescription d{};

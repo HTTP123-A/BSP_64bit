@@ -8,6 +8,7 @@
 // Optional argument: path of bsp_hybrid.exe -> the names of the table are compared with the strings of the game.
 // Build and run: python -B src/x64/clean/tests/weapon_groups/run.py
 namespace guns { inline unsigned pc_bits_now() { return 0; } }   // x86-only in the module; the test runs on the PC24 path
+#include "../../own/exe/addresses.h"   // the names the vendor headers below use (::game::exe::fn::...)
 #include "weapon_more5_h.h"
 #include "weapon_more3.h"   // the old ports of 548300 and 545B30 (vendor/bsp_src, as built into the 32-bit DLL)
 #include "../../own/weapons/parts/weapon_groups.h"
@@ -52,6 +53,7 @@ struct LuaCallThreads {
 };
 LuaCallThreads g_luaCallThreads;
 constexpr u32 kKindOfFn = 0x00100010;   // fake address of the IsKindOf slot function (outside the game)
+constexpr u32 kFireFn = 0x001001D8;     // fake address of the Gun_Fire slot function (vtable +1D8h)
 
 struct Call {
     u32 target, ecx, kind;
@@ -68,6 +70,9 @@ struct World {
     std::vector<Call> calls;
     std::map<u32, u32> answer;                    // fake functions (vtable slots, game functions) -> eax
     std::vector<u32> edx;                         // the edx of every call, in order
+    std::map<u32, bool> ready, broken;            // launchers: Gun_CanFire(now) 729A80 / not Gun_IsOperational 729F10
+    struct Fired { u32 gun, orderGun, orderTarget; };
+    std::vector<Fired> fired;                     // Gun vcall +1D8h (fire), with the player's order seen during the call
     u32 wild = 0;                                 // reads at 38000000+ (where the Lenovo crash read, 38FD86B4): memory nobody gave us
 
     void w32(u32 a, u32 v) { for (int i = 0; i < 4; ++i) mem[a + i] = u8(v >> (8 * i)); }
@@ -98,6 +103,9 @@ struct FakeEnv {
         else if (target == A::hasWeaponGroup) r = w->hasGroup[{ecx, args[0]}];
         else if (target == A::anyUnitHasGroup) r = w->hasGroup[{ecx, args[0]}];   // the screen's answer
         else if (target == A::isMine) r = w->mine[{ecx, args[0]}];
+        else if (target == game::exe::fn::gun::isOperational) r = !w->broken[ecx];
+        else if (target == game::exe::fn::gun::baseCanFire) r = w->ready[ecx];
+        else if (target == kFireFn) w->fired.push_back({ecx, weapons::missile::playerShot().gun, weapons::missile::playerShot().target});
         return CallRet{r | 0xABCD0000u, 0.0};   // high bits set: the callers must look at al only
     }
 };
@@ -278,6 +286,19 @@ int main(int argc, char** argv) {
             same(world, "548410 stepGroup", seed, (int)forward,
                  [&](FakeEnv& e, Built& b) { oldStepGroup(e, b.screen, forward); return 0LL; },
                  [&](FakeEnv& e, Built& b) { wg::stepGroup(e, b.screen, forward); return 0LL; });
+        {   // B10.47: the same screens with missile groups 6 / 7 there too: the step from a stock group is still the game's ring (never 6 / 7).
+            // Not on a screen with no stock group: there the new step falls back to 6 / 7 where the old one gave 0 (checked below).
+            bool stock = false;
+            for (u32 g = 1; g < 6; ++g) stock |= world.w.hasGroup.count({world.screen, g}) && world.w.hasGroup.at({world.screen, g});
+            Built withMissiles = world;
+            withMissiles.w.hasGroup[{world.screen, 6}] = seed % 2 == 0;
+            withMissiles.w.hasGroup[{world.screen, 7}] = seed % 3 != 0;
+            for (u32 forward : {0u, 1u})
+                if (stock)
+                    same(withMissiles, "548410 stepGroup (6 / 7 there)", seed, (int)forward,
+                         [&](FakeEnv& e, Built& b) { oldStepGroup(e, b.screen, forward); return 0LL; },
+                         [&](FakeEnv& e, Built& b) { wg::stepGroup(e, b.screen, forward); return 0LL; });
+        }
         same(world, "548300 updateSight", seed, -1,
              [&](FakeEnv& e, Built& b) { weapon::hud_group_update_sight_548300(e, b.screen); return 0LL; },
              [&](FakeEnv& e, Built& b) { wg::updateSight(e, b.screen); return 0LL; });
@@ -342,19 +363,53 @@ int main(int argc, char** argv) {
         wg::cycleType(e, screen, 7);
         expect(wg::chosenType(e, ship, 7) == 973, "one SAM type stays", 0, 7);
         expect(std::string(wg::missileLine(e, ship, 6)) == "^ANTI-SHIP  BGM-109 Tomahawk", "HUD line", 0, 6);
-        // 954210 / 959C20: stock groups refuse missiles; under the filter only the chosen type passes
-        expect(wg::missileAccepts(e, gunAt[0]) == 0 && wg::missileAccepts(e, gunAt[3]) == -1 && wg::missileAccepts(e, gunAt[5]) == -1, "no filter", 0, -1);
+        {   // the step key in a missile group (B10.47 owner: torpedoes, AA, guns came round in the missile cycle): 6 <-> 7 only
+            World& m = w;
+            for (u32 g = 1; g < 8; ++g) m.hasGroup[{screen, g}] = g != 5;        // AA, both flak groups, guns, torpedo, ASM, SAM
+            auto stepFrom = [&](u32 from, u32 forward) { w.w32(screen + 0x44, from); wg::stepGroup(e, screen, forward); return e.r32(screen + 0x44); };
+            expect(stepFrom(6, 1) == 7 && stepFrom(7, 1) == 6 && stepFrom(6, 0) == 7 && stepFrom(7, 0) == 6, "step in 6 / 7 stays in 6 / 7", 0, 6);
+            expect(stepFrom(4, 1) == 1 && stepFrom(1, 0) == 4 && stepFrom(3, 1) == 4, "step in 1..5 never reaches 6 / 7", 0, 4);
+            expect(stepFrom(0, 1) == 1, "from no group: the stock ring", 0, 0);
+            m.hasGroup[{screen, 7}] = false;
+            expect(stepFrom(6, 1) == 6, "only 6 left in the family: it stays", 0, 6);
+            m.hasGroup[{screen, 6}] = false;
+            expect(stepFrom(6, 1) == 1, "missile group lost, none left: back to the stock ring", 0, 6);
+            for (u32 g = 1; g < 8; ++g) m.hasGroup.erase({screen, g});
+            w.w32(screen + 0x44, 0);
+        }
+        // 954210: a missile launcher answers no stock group; other guns go on with the game's rule
+        expect(wg::missileAccepts(e, gunAt[0]) == 0 && wg::missileAccepts(e, gunAt[1]) == 0 && wg::missileAccepts(e, gunAt[2]) == 0 &&
+               wg::missileAccepts(e, gunAt[3]) == -1 && wg::missileAccepts(e, gunAt[5]) == -1, "954210: launchers refuse stock groups", 0, -1);
+        // 959C20 for 6 / 7 (B10.47: SAM fire did nothing, Tomahawk only in the ship's own salvos): one missile per press of fire, from a ready
+        // launcher of the chosen type, no stock aim rule (no gun-aim pass, no trigger)
+        w.w32(vt + 0x1D8, kFireFn);
         wg::cycleType(e, screen, 6);   // Harpoon
-        std::vector<std::pair<u32, int>> seen;
         const u32 message = object();
         w.w32(message + 0x1C, 6);
-        wg::applyMissileAim(e, ship, message, 6, [&] {
-            for (u32 g : gunAt) seen.push_back({e.r32(message + 0x1C), wg::missileAccepts(e, g)});
-        });
-        int passes = 0, harpoon = 0, others = 0;
-        for (auto& [as, ok] : seen) { passes += 1; if (ok == -1) ++harpoon; else if (ok != 0) ++others; }
-        expect(passes == 18 && harpoon == 6 && others == 0, "filter: 3 passes (as 2, 3, 4), 2 Harpoon launchers each", passes, harpoon);
-        expect(e.r32(message + 0x1C) == 6 && wg::missileFilter().group == 0, "message and filter restored", 0, 6);
+        auto fire = [&](u32 group, u8 pressed) { w.mem[message + 0x35] = pressed; w.fired.clear(); w.calls.clear(); return wg::fireMissile(e, ship, message, group); };
+        bool triggered = false;
+        expect(fire(6, 0) == 0 && w.fired.empty(), "6: no press, no missile", 0, 6);
+        expect(fire(6, 1) == 0 && w.fired.empty(), "6: press, no launcher ready", 0, 6);
+        w.ready[gunAt[4]] = true;                                    // the second Harpoon launcher is loaded, the first not
+        const u32 got = fire(6, 1);
+        for (const Call& c : w.calls) if (c.target == weapon_groups::calls::isAntiAir || c.target == weapon_groups::calls::isArtillery) triggered = true;
+        expect(got == gunAt[4] && w.fired.size() == 1 && w.fired[0].gun == gunAt[4] && w.fired[0].orderGun == gunAt[4] && weapons::missile::playerShot().gun == 0,
+               "6: press fires one Harpoon from the ready launcher, the player's order lasts only through the fire call", (int)w.fired.size(), 6);
+        bool args = false;
+        for (const Call& c : w.calls) if (c.target == kFireFn) args = c.ecx == gunAt[4] && c.args == std::vector<u32>{0, 0, 0};
+        expect(args && !triggered, "6: Gun_Fire(0, 0, 0) on the launcher, no stock trigger / aim calls", 0, 6);
+        w.ready[gunAt[0]] = true; w.ready[gunAt[2]] = true; w.ready[gunAt[3]] = true;
+        expect(fire(6, 1) == gunAt[4], "6: only the chosen type (Harpoon) fires, not the ready Tomahawk / 5in gun", 0, 6);
+        w.broken[gunAt[4]] = true;
+        expect(fire(6, 1) == 0, "6: a launcher out of action does not fire", 0, 6);
+        wg::cycleType(e, screen, 6);   // Tomahawk
+        expect(fire(6, 1) == gunAt[0], "6: Tomahawk (artillery launcher, V0 45 m/s) fires on the press", 0, 6);
+        expect(fire(7, 1) == gunAt[2] && w.fired.size() == 1, "7: SAM fires on the press", 0, 7);
+        w.w32(message + 0x1C, 3);
+        expect(fire(3, 1) == 0 && w.fired.empty(), "stock group 3: not ours", 0, 3);
+        w.w32(session + 0x1FE4, 2);
+        expect(fire(7, 1) == 0 && w.fired.empty(), "7: a guest does not fire (the host does)", 0, 7);
+        w.w32(session + 0x1FE4, 0);
         expect(std::string(wg::luaRoleName(6)) == "asmrole" && std::string(wg::luaRoleName(7)) == "samrole", "Lua names", 0, 6);
         w.w32(screen + 0x44, 6);
         expect(wg::holdsOnScreen(e, screen) && wg::holdsOnUnit(e, ship, 7), "groups 6 / 7 need no role (local)", 0, 6);
@@ -1169,29 +1224,26 @@ int main(int argc, char** argv) {
             expect(got == 0 && !ordered && given == 0, "X: no order (nothing under the crosshair / own side / not allowed / refused)", v, -1);
         }
     }
-    // ---- groups 6 / 7 aim at the player's target first (director fireTarget), and the message is put back
+    // ---- groups 6 / 7 fire at the player's target (director fireTarget, X / right click); a dead one is not used
     {
         World w;
         FakeEnv e{&w};
         const u32 vt = 0x30000000, vtDir = 0x30000400, unit = 0x31000000, director = 0x31001000, target = 0x31002000, message = 0x31003000;
-        w.w32(unit, vt); w.w32(director, vtDir); w.w32(vt + 0x5C, kKindOfFn);
+        w.w32(unit, vt); w.w32(director, vtDir); w.w32(vt + 0x5C, kKindOfFn); w.w32(vt + 0x1D8, kFireFn);
         w.w32(vt + 0x114, 0x00300114); w.w32(vtDir + 0x48, 0x00300048); w.w32(vtDir + 0x2C, 0x0030002C);
         w.answer[0x00300114] = director; w.answer[0x00300048] = 1; w.answer[0x0030002C] = target;
-        w.w32(target + 0x174, 0x0000BEEF);
-        // one Harpoon launcher so a type is chosen
+        w.w32(weapon_groups::calls::gameSession, 0x31009000);
+        // one Harpoon launcher, loaded
         const u32 g = 0x31004000, cls = 0x31005000, ammo = 0x31006000, shot = 0x31007000, vehicle = 0x31008000;
-        w.w32(unit + 0x48, g); w.w32(g, vt); w.kinds[g] = {0x20};
+        w.w32(unit + 0x48, g); w.w32(g, vt); w.kinds[g] = {0x20}; w.ready[g] = true;
         w.w32(g + 0x3F4, cls); w.w32(cls + 0x74, ammo); w.w32(ammo + 0x34, shot); w.w32(shot + 8, 0xD); w.w32(shot + 0xDC, vehicle); w.w32(vehicle + 0x70, 970);
         wg::chosenTypes(6).clear();
         w.w32(message + 0x1C, 6); w.w32(message + 0x34, 0x00000101u); w.w32(message + 0x38, 0x77770042u);
-        std::vector<std::pair<u32, u32>> seen;
-        wg::applyMissileAim(e, unit, message, 6, [&] { seen.push_back({w.mem[message + 0x36], w.r32(message + 0x38) & 0xFFFF}); });
-        expect(seen.size() == 3 && seen[0] == std::make_pair(1u, 0xBEEFu) && seen[2] == std::make_pair(1u, 0xBEEFu), "6/7: the player's target is aimed at", 0, 6);
-        expect(w.r32(message + 0x34) == 0x00000101u && w.r32(message + 0x38) == 0x77770042u && w.r32(message + 0x1C) == 6, "6/7: message put back", 0, 6);
-        w.mem[target + 0x5D] = 1;                                     // dead: the crosshair's unit stays
-        seen.clear();
-        wg::applyMissileAim(e, unit, message, 6, [&] { seen.push_back({w.mem[message + 0x36], w.r32(message + 0x38) & 0xFFFF}); });
-        expect(seen.size() == 3 && seen[0] == std::make_pair(0u, 0x0042u), "6/7: a dead target is not used", 0, 6);
+        expect(wg::fireMissile(e, unit, message, 6) == g && w.fired.size() == 1 && w.fired[0].orderTarget == target, "6/7: the player's target goes with the shot", 0, 6);
+        expect(w.r32(message + 0x34) == 0x00000101u && w.r32(message + 0x38) == 0x77770042u && w.r32(message + 0x1C) == 6, "6/7: message not changed", 0, 6);
+        w.mem[target + 0x5D] = 1;                                     // dead: no target, the missile picks its own
+        w.fired.clear();
+        expect(wg::fireMissile(e, unit, message, 6) == g && w.fired.size() == 1 && w.fired[0].orderTarget == 0, "6/7: a dead target is not used", 0, 6);
     }
     // the names against the game's own strings
     if (argc > 1) {

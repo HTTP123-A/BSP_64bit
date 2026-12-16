@@ -102,24 +102,6 @@ struct Scenery { u8 unknown00[0x1C]; Ref<Camera> camera; };
 constexpr float kPi = 3.14159274f, kDegree = kPi / 180.0f, kFaintest = 0.004f, kNotWorthDrawing = 0.007f, kSmallestLight = 0.01f;
 constexpr u16 kHalfFloatOneBits = 0x3C00;                               // 1.0 as a half float
 
-// the two pictures it fades between, and how far it is. Returns the step
-float advancePicture(Cpu& c, Particle& p) {
-    const SpriteKind& kind = *p.kind.get();
-    const float time = std::min(p.age * 100.0f / p.life, 100.0f), before = p.picture;
-    const float now = kind.pictureSpeed->areaUntil(time) * (p.life / 100.0f) * p.pictureShare + p.pictureStart;
-    p.picture = now;
-    if (!kind.randomPictures) {
-        p.nextPicture = now + 1.0f;
-        return now;
-    }
-    const float step = now - before;
-    if (std::fmod(now, 1.0f) + step > 1.0f) {
-        p.picture = p.nextPicture;
-        const u32 choice = static_cast<u32>(kind.lastPicture - kind.firstPicture + 1);
-        p.nextPicture = std::fmod(p.picture, 1.0f) + static_cast<float>(static_cast<s32>(callGame(c, ::game::exe::fn::random::bits, {}) % choice + kind.firstPicture));
-    }
-    return step;
-}
 const Picture& pictureAt(const SpriteKind& kind, float number) {
     s32 index = static_cast<s32>(std::floor(number));
     const s32 count = kind.lastPicture - kind.firstPicture + 1;
@@ -135,10 +117,10 @@ void moveParticle(Particle& p, const SpriteKind& kind, const Vec3& towardsCamera
     if (kind.secondSpeed) place = _mm_add_ps(place, _mm_mul_ps(load3(&p.secondDirection), way(kind.secondSpeed, 1.0f)));
     store3(&p.place, place);
 }
-// a particle that fills the screen is not drawn: 1 far away .. 0
+// a particle that fills the screen is not drawn: 1 far away .. 0. The exe asks the camera's view (B6FCB0 checks its own flag) every time
 float nearFade(Cpu& c, const Vec3& place, float size, float scale) {
     Camera& camera = *global<Ref<Scenery>>(::game::exe::var::effects::particleWorld)->camera.get();
-    if ((camera.flags & kInverseReady) == 0) callGame(c, ::game::exe::fn::cameraInput::viewOfCamera, {}, addressOf(&camera));
+    callGame(c, ::game::exe::fn::cameraInput::viewOfCamera, {}, addressOf(&camera));
     const float clear = 1.0f - limit(size * scale / depthOf(place, camera.inverseWorld));
     return clear * clear;
 }
@@ -170,22 +152,26 @@ void writeCorners(Corner* corners, const Particle& p, const SpriteKind& kind, co
                       look.size, look.turn, 0, look.additive ? kHalfFloatOneBits : u16(0)};
     }
 }
+// kind is the drawing kind (this); the stream and the second-stream test come from the particle's own kind, as in the exe (B0954D)
 bool emit(Cpu& c, const SpriteKind& kind, Particle& p, float time, const ViewAxis& view, float scale) {
     const Emitter& emitter = *p.emitter.get();
+    if (emitter.opacity < kFaintest) return false;
     SpriteModel& model = *emitter.model.get();
-    s32& left = kind.inSecondStream ? model.secondLeft : model.quads.left;
-    Ref<Corner>& corners = kind.inSecondStream ? model.secondNext : model.quads.next;
-    if (emitter.opacity < kFaintest || left <= 0) return false;
+    const bool second = p.kind->inSecondStream != 0;
+    s32& left = second ? model.secondLeft : model.quads.left;
+    Ref<Corner>& corners = second ? model.secondNext : model.quads.next;
+    if (left <= 0) return false;
 
     const float life = p.life / 100.0f;
-    moveParticle(p, kind, view.towardsCamera, time, life);
-    if (kind.animated) advancePicture(c, p);
     Look look;
-    look.size = p.size * kind.size->at(time);
     look.turn = p.turnShare * kind.turning->areaUntil(time) * kDegree * life + p.angle;
-    look.additive = kind.blend == kAdditive;
+    moveParticle(p, kind, view.towardsCamera, time, life);
+    if (kind.animated) callFloat(c, ::game::exe::fn::effects::nextPictures, {}, addressOf(&p));   // the game's own step, on the particle's kind
     const float opacity = p.opacity * kind.opacity->at(time) * emitter.opacity;
-    if (!kind.inSecondStream && nearFade(c, p.place, look.size, scale) * opacity < kNotWorthDrawing) return false;
+    look.size = p.size * kind.size->at(time);
+    look.additive = kind.blend == kAdditive;
+    const float fade = nearFade(c, p.place, look.size, scale);
+    if (!p.kind->inSecondStream && fade * opacity < kNotWorthDrawing) return false;
 
     const float colour[4] = {kind.red->at(time), kind.green->at(time), kind.blue->at(time), 1.0f};
     if (p.light) shineLight(c, p, model, colour, look.size);

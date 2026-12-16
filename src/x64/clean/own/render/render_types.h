@@ -32,14 +32,15 @@ struct Surface : CountedObject {
     void copyFrom(Surface* other) { callVirtual(this, 14, {other, 0, 0}); }
 };
 struct Texture : CountedObject {
-    u8 a[0xC]; u32 levels;
+    String name;                                                          // the file it came from (0xB33E40 gives its address)
+    u8 unknown10[4]; u32 levels;
     Surface* surface(u32 level) { return callVirtual<Surface*>(this, 12, {level, 0}); }                                // a new user
     LockedPixels lock(u32 level) { LockedPixels p{}; callVirtual(this, 13, {level, &p, 0, 0}); return p; }
     void unlock(u32 level) { callVirtual(this, 14, {level}); }
     u32 width() { return callVirtual(this, 15); }
     u32 height() { return callVirtual(this, 16); }
 };
-AT(Texture, levels, 0x14);
+AT(Texture, name, 0x8); AT(Texture, levels, 0x14);
 struct VertexStream : CountedObject {
     Ref<u8> bytes; u32 stride;                                            // bytes: only while it is locked
     u8 a[0x24]; s32 colourAt, redAt, greenAt, blueAt, alphaAt;            // places in a point, below 0: it has no such number

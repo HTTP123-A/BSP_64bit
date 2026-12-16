@@ -72,10 +72,13 @@ void createPictures(WaveField* self, Format format, const Size* size) {
     clearAll(self->reflection, self->refraction);
     self->depth.set(nullptr);
     const Format depth = format == kColour5 ? kDepth16 : kDepth24;        // both 16 or both 32 bits
-    const Size screen = renderer()->screen();
     adopt(self->reflection, renderer()->texture(*size, 1, format, kTarget));
-    adopt(self->refraction, renderer()->texture(screen, 1, kHalf4, kTarget));
-    adopt(self->depth, renderer()->depth(screen, depth));
+    const auto screenNow = [] {                                           // 0xB9DC20 asks the screen once for the width, once for the height
+        const u32 width = renderer()->screen().width;
+        return Size{width, renderer()->screen().height};
+    };
+    adopt(self->refraction, renderer()->texture(screenNow(), 1, kHalf4, kTarget));
+    adopt(self->depth, renderer()->depth(screenNow(), depth));
 }
 
 x32::Rep rows[] = {

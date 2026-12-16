@@ -54,7 +54,6 @@ struct Storage {
 
     // ---- the text of a file that is written
     void openBlock();
-    void append(std::string_view text);
     void packBlock();
     void finishFile();
     void dropBlock();
@@ -66,6 +65,7 @@ struct Storage {
     void findFolder();
     std::string pathOf(const String& name, const char* file) const;
     bool isPlayer(const String& name) const;
+    bool profileIsSound(const String& name) const;                         // storage.cpp: whole files, or the profile is set aside (once per name)
     bool hasStoredFile(const String& name, s32 kind) const;
     bool hasRoom() const;
     void listPlayers(Vector<String>& names) const;

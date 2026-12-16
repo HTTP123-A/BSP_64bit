@@ -92,6 +92,9 @@ if ($Py) {
         Ok ('Windows SDK: ' + $tc[1])
         if ($tc[2] -eq 'git' -and -not (Get-Command git -ErrorAction SilentlyContinue)) { Bad 'Git missing: run tools\setup\setup.cmd (Builder)' } else { Ok ('git: ' + $tc[2]) }
     }
+    # line ends: a checkout converted by core.autocrlf=true breaks the build (port.py overlay rules); tools\build\eolcheck.py prints the fix
+    $c = Invoke-Py @('-B', (Join-Path $Root 'tools\build\eolcheck.py')) -Quiet
+    if ($c -eq 1) { Bad (($script:PyOut) -join "`n    ") } elseif ($c -eq 0) { Ok ($script:PyOut | Select-Object -Last 1) } else { Say ('  note ' + ($script:PyOut -join ' ')) }
 }
 
 Step '2. Checking assets\ (game data copied from the old PC)'

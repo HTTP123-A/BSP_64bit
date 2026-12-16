@@ -35,11 +35,15 @@ template <class T> Array<T>* copyArray(Array<T>* self, const Array<T>* from) {
     return self;
 }
 void reservePairs(Array<StateValue>* self, s32 count) { self->reserve(std::max(count, 10)); }
-void addOnce(Array<StateValue>* self, u32 state, u32 value) {
+void addOnce(Array<StateValue>* self, u32 state, u32 value) {            // as B567B0: by index while below the count (unsigned), 32-bit places
     constexpr s32 kMore = 5;
-    for (const StateValue& known : *self) if (known.state == state) return;
-    if (self->count == self->capacity) reservePairs(self, self->capacity + kMore);
-    self->append({state, value});
+    for (u32 i = 0, count = static_cast<u32>(self->count); i < count; ++i) {
+        Ref<StateValue> known; known.address = self->items.address + i * sizeof(StateValue);
+        if (known->state == state) return;
+    }
+    if (self->count == self->capacity) call(::game::exe::fn::render::BSP_ShaderStatePairs_Reserve, self, {std::max(self->capacity + kMore, 10)});
+    if (StateValue* to = self->place(self->count)) *to = {state, value};
+    ++self->count;
 }
 
 // ---- passes
@@ -65,8 +69,15 @@ void setState(Pass* self, u32 state, u32 value) {
     self->states->values.append({state, value});
 }
 void setSamplerState(Pass* self, u32 sampler, u32 state, u32 value) {
-    for (SamplerValue& known : self->samplers->values) if (known.sampler == sampler && known.state == state) { known.value = value; return; }
-    self->samplers->values.append({sampler, state, value});
+    auto& values = self->samplers->values;                                // as B5ED60: until the index equals the count; a new one by the array's own growth
+    if (values.count != 0) for (s32 i = 0;;) {
+        SamplerValue& known = values[i];
+        if (known.sampler == sampler && known.state == state) { if (known.value != value) known = {sampler, state, value}; return; }
+        if (++i == values.count) break;
+    }
+    if (values.count == values.capacity) values.reserve(std::max(2 * values.capacity, 1));
+    if (SamplerValue* to = values.place(values.count)) *to = {sampler, state, value};
+    ++values.count;
 }
 template <class T> bool removeFirst(Array<T>& all, u32 key) {             // the first word of each element is its key
     for (s32 i = 0; i < all.count; ++i) if (*reinterpret_cast<const u32*>(&all[i]) == key) { all.removeUnordered(i); return true; }

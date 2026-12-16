@@ -35,10 +35,17 @@ Lock* jobLock() { return call<GameLock*>(exe::fn::effects::jobLock, 0)->lock.get
 
 // ---- an effect
 s32 EffectKind::findPart(const String& wanted) const {                    // as 86B100: the same length, then the texts without case (_stricmp; a null text is never equal)
-    for (const Counted<PartKind>& part : parts) {
+    const u32 end = parts.items.address + static_cast<u32>(parts.count) * 4u;   // 32-bit places until the end is met (!=), as the exe
+    for (u32 at = parts.items.address; at != end; at += 4u) {
+        Ref<Counted<PartKind>> slot; slot.address = at;
+        const Counted<PartKind>& part = *slot.get();
         const String& name = part->name;
-        const char *a = name.characters.get(), *b = wanted.characters.get();
-        if (name.length == wanted.length && (name.length == 0 || (a && b && compareNames(a, b) == 0))) return static_cast<s32>(&part - parts.begin());
+        if (name.length != wanted.length) continue;
+        if (name.length == 0) return static_cast<s32>((at - parts.items.address) / 4u);
+        // a null text with a length: the game's own _stricmp decides (its invalid-parameter path), as the exe calls it without a test
+        const bool same = name.characters && wanted.characters ? compareNames(name.characters.get(), wanted.characters.get()) == 0
+                                                               : call<s32>(::game::exe::fn::other::stricmp, 0, {name.characters.address, wanted.characters.address}) == 0;
+        if (same) return static_cast<s32>((at - parts.items.address) / 4u);
     }
     return -1;
 }

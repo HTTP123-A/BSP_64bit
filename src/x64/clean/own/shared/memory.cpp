@@ -8,7 +8,7 @@ namespace game {
 using namespace calls;
 
 void* allocate(u32 bytes) { return call<void*>(::game::exe::fn::crt::newMemory, 0, {bytes}); }
-void release(void* block) { if (block) call(::game::exe::fn::shared::free, 0, {block}); }
+void release(void* block) { if (block) call(::game::exe::fn::crt::free, 0, {block}); }   // BF6989 = jmp BF65AC = jmp free BF9DC8: the entry the game's own code calls
 
 void enter(Lock& lock) {
     call(global<u32>(::game::exe::var::imports::enterCriticalSection), 0, {&lock});

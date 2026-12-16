@@ -29,6 +29,14 @@ bool clip_on() {
     return on;
 }
 
+// the OS cursor starts the way the exe believes it starts: hidden (mouse_clip_core.h HideCursorAtStart). Once, on the guest's
+// thread, before its first window; not if the guest already called ShowCursor itself.
+bool g_guestShowCursor = false;
+void cursor_start() {
+    static bool done = false; if (done || g_guestShowCursor) return; done = true;
+    const int n = mclip::HideCursorAtStart(&ShowCursor); if (clip_on()) g_clip.SetCursorHidden(n < 0); glog("cursor: hidden at start, as the exe believes (count %d)", n);
+}
+
 Win* win(HWND h) {
     std::lock_guard l(g_mx); if (auto i = g_win.find(h); i != g_win.end()) return &i->second;
     char n[256]; if (!GetClassNameA(h, n, sizeof n)) return nullptr; for (char* p = n; *p; ++p) *p = (char)tolower((u8)*p);
@@ -94,6 +102,7 @@ IMP(user32, RegisterClassA, 1) {
 }
 IMP(user32, CreateWindowExA, 12) {
     const u32 st = A(3), hide = REAL ? 0 : VIS; if (st & hide) ONCE_LOG("CreateWindowEx with WS_VISIBLE: created hidden");
+    if (REAL) cursor_start();
     const HWND h = w32([&] { return CreateWindowExA(REAL ? A(0) : A(0) & ~(u32)WS_EX_TOPMOST, AP(char, 1), AP(char, 2), st & ~hide, (int)A(4), (int)A(5), (int)A(6), (int)A(7), h64<HWND>(A(8)), nullptr, GetModuleHandleA(nullptr), (void*)(u64)A(11)); });
     if (h && (st & VIS)) if (Win* k = win(h)) { k->shown = true; if (REAL) input::window(h); }
     RET32(h32(h));
@@ -154,7 +163,7 @@ IMP(user32, ReleaseDC, 2) { RETW(ReleaseDC(h64<HWND>(A(0)), h64<HDC>(A(1)))); }
 IMP(gdi32, GetDeviceCaps, 2) { RETW(GetDeviceCaps(h64<HDC>(A(0)), (int)A(1))); }
 IMP(user32, LoadCursorA, 2) { const u32 n = A(1); RETW(h32(LoadCursorA(nullptr, n >> 16 ? gp<char>(n) : MAKEINTRESOURCEA(n)))); }
 IMP(user32, ShowCursor, 1) {   // REAL: the count < 0 = the game hid the cursor (fBECB20 loops until it crosses 0) -> clip, else release
-    if (REAL) { const int n = w32([&] { return ShowCursor((BOOL)A(0)); }); if (clip_on()) g_clip.SetCursorHidden(n < 0); RET32((u32)n); }
+    if (REAL) { g_guestShowCursor = true; const int n = w32([&] { return ShowCursor((BOOL)A(0)); }); if (clip_on()) g_clip.SetCursorHidden(n < 0); RET32((u32)n); }
     RET32(A(0) ? ++g_cursor : --g_cursor);
 }
 // ---- focus and keys: only what the guest set itself

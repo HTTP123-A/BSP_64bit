@@ -85,12 +85,13 @@ float health(const Convoy* convoy) {                                      // 0 .
     return convoy->startCount > 0 ? sum / static_cast<float>(convoy->startCount) : 0.0f;
 }
 void vehicleLost(Convoy* convoy, const Vehicle* lost) {
-    for (Ref<Vehicle>& vehicle : convoy->vehicles)
-        if (vehicle.get() == lost) {
-            vehicle.address = 0;
-            --convoy->count;
-            break;
-        }
+    const u32 wanted = addressOf(lost);                                   // as 7422A0: the checked iterator of the library, until last (read at every step)
+    convoy->vehicles.walkChecked([&](Ref<Vehicle>& vehicle) {
+        if (vehicle.address != wanted) return false;
+        vehicle.address = 0;
+        --convoy->count;
+        return true;
+    });
     if (convoy->count == 0) leaveWorld(convoy, Cause::Removed);
 }
 void vehicleKilled(Vehicle* vehicle) {

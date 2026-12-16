@@ -129,7 +129,7 @@ void send() {
     wake::Ship2 list[wake::kMaxShips]; u32 n = 0, guard = 0;
     for (u32 node = at<u32>(chain + 4); plausible(node) && n < wake::kMaxShips && guard < 4096; node = at<u32>(node + 4), ++guard) {   // last -> previous
         const u32 unit = at<u32>(node + 8);
-        if (shipOf(unit, list[n])) { list[n].yawRate = turnRate(unit, list[n], frame); ++n; }
+        if (shipOf(unit, list[n])) { list[n].yawRate = turnRate(unit, list[n], frame); memcpy(&list[n].spare, &unit, 4); ++n; }   // spare = the unit: the renderer keeps each ship's path (v9)
     }
     if (courses().size() > 4 * wake::kMaxShips)                           // ships gone: forget their course
         for (auto it = courses().begin(); it != courses().end();) it = frame - it->second.seen > 600 ? courses().erase(it) : std::next(it);

@@ -24,7 +24,7 @@ struct Ship {                                 // 32 bytes, world metres, y up
 };
 struct Ship2 : Ship {                         // version 2 (16/12, wake S2): 40 bytes; yawRate is then the turn rate toward n = (fwdZ, -fwdX), rad/s,
     float mass;                               //   measured by the sender from the course (heading change per metre x speed); mass = class +B0h (t)
-    float spare;
+    float spare;                              // v9 (21/12): the unit's address (bit copy, u32), the key of the ship's path in the renderer; 0 = unknown
 };
 #pragma pack(pop)
 static_assert(sizeof(Head) == 16 && sizeof(Ship) == 32 && sizeof(Ship2) == 40, "ship wake packet layout");

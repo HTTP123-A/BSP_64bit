@@ -175,8 +175,10 @@ def tokens(p):
     if k not in _tok: _tok[k] = frozenset(re.findall(rb'[A-Za-z_]\w*', open(p, 'rb').read())) if os.path.exists(p) else frozenset()
     return _tok[k]
 _pchdeps = {}                                                         # .pch path -> the note of its /Yc compile (its headers are the units' headers too)
-def deps_sha(note):
-    """the headers (and pch) one compile read, from cl's /sourceDependencies note: their contents now (name tables: only the names the unit uses)"""
+def deps_sha(note, whole=False):
+    """the headers (and pch) one compile read, from cl's /sourceDependencies note: their contents now (name tables: only the names the unit uses).
+    whole: a /Yc compile (the precompiled header) hashes every header it read in full, name tables too: its units later see the names it froze
+    (#pragma once), so a table line no header of the pch itself names must still remake it (B10.48: stale addresses.h in pre_x64.h.pch)"""
     try: d = json.load(open(note))['Data']
     except (OSError, ValueError, KeyError): return None
     files = set(d.get('Includes', []))
@@ -188,7 +190,7 @@ def deps_sha(note):
     words = set().union(*(tokens(f) for f in own + ([d['Source']] if d.get('Source') else [])))
     parts = []
     for f in sorted(files):
-        if any(t in f.replace('\\', '/').lower() for t in TABLES):
+        if not whole and any(t in f.replace('\\', '/').lower() for t in TABLES):
             fixed, names = table(f); used = sorted(e for w in words for e in names.get(w.decode('latin1'), ()))
             parts.append(f + '=' + fixed + '+' + hashlib.sha1('\n'.join(used).encode()).hexdigest())
         else: parts.append(f + '=' + file_sha(f))
@@ -202,6 +204,7 @@ def compile_cmd(command, cwd, env):
     text_only = '/E' in command
     obj = next((c[3:] for c in command if c[:3] == '/Fo'), None)
     key = hashlib.sha1('\0'.join(command).encode()).hexdigest()
+    yc = any(c[:3] == '/Yc' for c in command)                           # the pch build: its headers are hashed whole (deps_sha)
     if not text_only and obj:
         src = next(c for c in command[1:] if c.lower().endswith(('.cpp', '.asm')) and c[0] != '/'); src = src if os.path.isabs(src) else os.path.join(cwd, src)
         key = hashlib.sha1((key + '\0' + hashlib.sha1(open(src, 'rb').read()).hexdigest()).encode()).hexdigest()
@@ -211,7 +214,7 @@ def compile_cmd(command, cwd, env):
         # .key = command + source text, then the headers the last compile read (a header-only change, e.g. K3's *_calls.h, must recompile)
         if os.path.exists(o) and os.path.exists(o + '.key'):
             old = open(o + '.key').read().split('\n')
-            if old[0] == key and len(old) > 1 and old[1] == (deps_sha(os.path.join(OUT, 'notes', key + '.json')) or 'no-notes'): STATS['cached'] += 1; return Result(0)
+            if old[0] == key and len(old) > 1 and old[1] == (deps_sha(os.path.join(OUT, 'notes', key + '.json'), yc) or 'no-notes'): STATS['cached'] += 1; return Result(0)
     pre = None                                                           # 16/12: the /E text of a module (port.py entries) is kept too: same command + source + headers = no cl run
     if text_only and command[0].lower().endswith('cl.exe'):
         src = next((c for c in command[1:] if c.lower().endswith('.cpp') and c[0] != '/'), None)
@@ -227,6 +230,7 @@ def compile_cmd(command, cwd, env):
     finally:
         with _count: _active[0] -= 1
 def _compile_run(command, cwd, env, text_only, obj, key, pre):
+    yc = any(c[:3] == '/Yc' for c in command)
     real = command[:1] + (['/sourceDependencies', os.path.join(OUT, 'notes', key + '.json')] if command[0].lower().endswith('cl.exe') else []) + command[1:]
     h = remote_slot() if HELPERS and not text_only and obj and command[0].lower().endswith('cl.exe') and not any(c[:3] == '/Yc' for c in command) else None
     if h:                                                                # a helper compiles it (same cl, same paths); None = failed there: compile here
@@ -245,7 +249,7 @@ def _compile_run(command, cwd, env, text_only, obj, key, pre):
       spot(obj, cwd)
     STATS['ran'] += 1
     if not text_only and obj and not r.returncode:
-        open((obj if os.path.isabs(obj) else os.path.join(cwd, obj)) + '.key', 'w').write(key + '\n' + (deps_sha(os.path.join(OUT, 'notes', key + '.json')) or 'no-notes'))
+        open((obj if os.path.isabs(obj) else os.path.join(cwd, obj)) + '.key', 'w').write(key + '\n' + (deps_sha(os.path.join(OUT, 'notes', key + '.json'), yc) or 'no-notes'))
     d = deps_sha(os.path.join(OUT, 'notes', key + '.json')) if pre else None   # kept only with a header list: without it a header change could not be seen
     if pre and d and not r.returncode and r.stdout:
         os.makedirs(os.path.dirname(pre), exist_ok=True); open(pre + '.txt', 'wb').write(r.stdout); open(pre + '.key', 'w').write(d)

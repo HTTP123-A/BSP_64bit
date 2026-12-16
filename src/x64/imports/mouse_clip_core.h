@@ -51,6 +51,17 @@ inline Os RealOs() {
               &::SetTimer, &::KillTimer, &::SetCursorPos, &::GetWindowLongW};
 }
 
+// Start state. The exe keeps "OS cursor shown" in a .bss byte (109DB8E) that starts at 0, so it believes the OS cursor is
+// already hidden and calls ShowCursor(FALSE) only after it has shown the cursor once (on a deactivation). Windows starts the
+// display count at 0 = visible. Without this the first activation hid nothing and clipped nothing (cursorHidden stayed false):
+// the white arrow stayed and the mouse was free until the window lost and got back the focus (Win, Esc, click).
+// The host brings the OS count in line once, before the game's window exists. Returns the display count (< 0 = hidden).
+inline int HideCursorAtStart(int(WINAPI* showCursor)(BOOL)) {
+    int n = showCursor(FALSE);
+    while (n >= 0) n = showCursor(FALSE);   // like the exe's own loop: a count someone raised above 0 still ends hidden
+    return n;
+}
+
 struct Config {
     bool enabled = false;         // [input] clip=1
     bool fullscreenOnly = false;  // [input] clip_fullscreen_only=1: only when the client area covers its monitor

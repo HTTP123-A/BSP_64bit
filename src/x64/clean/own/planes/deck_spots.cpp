@@ -65,7 +65,11 @@ void appendUser(u8* usersWatch, Plane* p) {
     spotOf(usersWatch)->users.append({addressOf(p)});
 }
 void addUser(Spot* s, Plane* p) {
-    if (std::any_of(s->users.begin(), s->users.end(), [p](const auto& one) { return one.get() == p; })) return;
+    const u32 end = s->users.items.address + static_cast<u32>(s->users.count) * 4u;   // as 6CED90: std::find over 32-bit addresses (until equal; wraps)
+    for (u32 at = s->users.items.address; at != end; at += 4u) {
+        Ref<Ref<Plane>> slot; slot.address = at;
+        if (slot.get()->get() == p) return;
+    }
     appendUser(&s->usersWatch, p);
 }
 void removeAt(Spot* s, s32 i) {

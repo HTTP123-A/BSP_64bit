@@ -67,7 +67,7 @@ BAD=[]                                                                    # rule
 def port_asm(rel,s):
     if rel.endswith('bsp_argchk.h'): return '#pragma once\n#define BSP_ARGCHK(t, e, n, l) ((void)0)   // port.py: 32-bit diagnostics only\n'
     for f,x,y in SUBST:
-        if rel.endswith(f): s,k=re.subn(x,lambda m:y,s,flags=re.S); k or BAD.append((f,x))
+        if rel.endswith(f): s,k=re.subn(x,lambda m:y,s,flags=re.S); k or BAD.append((f,x)+(('CRLF in this file: the checkout converted line ends',) if '\r\n' in s and '\\n' in x else ()))
     if 'asm' not in s: return s
     o=[];p=0
     for a,b,t in list(blocks(s)):
@@ -96,6 +96,7 @@ def overlay():
             if os.path.normcase(os.path.join(dp,f)) not in seen: os.remove(os.path.join(dp,f))
     json.dump(left,open(C+'/out_asm_open.json','w'),indent=0); print('overlay: %d files, %d written, %d asm blocks open in %d files'%(n,w,sum(map(len,left.values())),len(left)))
     for b in BAD: print('RULE WITHOUT ITS TEXT',b)
+    if any(len(b)>2 for b in BAD): print('CRLF CHECKOUT: git converted LF files to CRLF (core.autocrlf=true). Run tools/build/eolcheck.py; fix: git config core.autocrlf false, git rm -r --cached -q ., git reset --hard HEAD')
     if BAD: sys.exit(1)
 CONV={'__fastcall':'CC_FASTCALL','__thiscall':'CC_THISCALL','__stdcall':'CC_STDCALL','__cdecl':'CC_CDECL'}
 def entries(txt):                                                        # preprocessed text -> [(convention, qualified name)] of functions WITH a body from gen_src

@@ -1,6 +1,6 @@
 # own/ai - the computer's commanders, groups, ship captains and pilots
 
-One module per file (`ai_*` in `../modules.json`, switches in `switches.tsv`). `ship_avoidance.cpp` (module `hot_ship_ai`) holds the ship AI's probes, obstacles, controls and the avoid zones (was own/hot_ship_ai.cpp). `ports/` holds the two adapters over the vendor AI ports of gen_src/modules/ai (planner, pilot tasks); they stay in a subfolder so the AI Linux test (tests/ai/linux.mk, own/ai/*.cpp) does not need gen_src.
+One module per file (`ai_*` in `../modules.json`, switches in `switches.tsv`). `ship_avoidance.cpp` (module `hot_ship_ai`) holds the ship AI's probes, obstacles, controls and the avoid zones (was own/hot_ship_ai.cpp). Health and damage (0x877B90, 0x879070) are only in ../ships/damage.cpp; the Linux host builds it too (linux_sim.sh). `ports/` holds the two adapters over the vendor AI ports of gen_src/modules/ai (planner, pilot tasks); they stay in a subfolder so the AI Linux test (tests/ai/linux.mk, own/ai/*.cpp) does not need gen_src.
 
 | file | module | what |
 |---|---|---|
@@ -38,5 +38,6 @@ The readable one is used for these, by the fault-sim judge (equal on 40 cases or
 
 * 0x99F1C0 avoidTerrain (ship_avoidance)
 * 0x9E9EB0 stepFire (submarine_attack)
+* 0x9ED6B0 controlsStep (ship_avoidance) - waived, 2 of 322 made-up cases: the ship's heading slot is 0 there, so both texts call address 0; the judge answers that call without a value on the x87 stack, the C++ takes one off anyway (callX87) and the exe does not. Every call and value is the same; a real ship always has the slot (batch 4)
 
 The readable rows that the judge still finds different stay off (section "two texts: the generated one is used"); the list is in MOD/agents/sub/laneC_status.txt (17.12 03:0x E2).

@@ -143,7 +143,7 @@ SceneNode* findInScene(Scene* self, const String* name, bool everywhere) { retur
 SceneNode* findInSceneExcept(Scene* self, const String* name, const String* notBelow) {           // does not look below roots of the second name
     if (SceneNode* root = findBelow(self->first.get(), *name, false)) return root;
     for (SceneNode* root = self->first.get(); root; root = root->next.get())
-        if (!sameName(root->name, *notBelow))
+        if (differentNames(root->name, *notBelow))                       // B72300: the != of 449AF0 (no length test)
             if (SceneNode* found = findBelow(root->firstChild.get(), *name, true)) return found;
     return nullptr;
 }

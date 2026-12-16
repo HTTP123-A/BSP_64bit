@@ -198,7 +198,7 @@ using LoadedFileArray = Array<LoadedFile>;
 void appendFile(LoadedFileArray* files, const LoadedFile* file) {
     constexpr s32 kFewest = 64;
     if (files->count == files->capacity) files->reserve(std::max(2 * files->capacity, kFewest));
-    if (LoadedFile* to = files->place(files->count)) file->copyTo(*to);
+    if (LoadedFile* to = files->place(files->count)) call(::game::exe::fn::files::BSP_ParticleResourceRecord_CopyConstruct, to, {file});   // as 870AC0: the game's copy-construct (86FF50)
     ++files->count;
 }
 void resizeFiles(LoadedFileArray* files, s32 wanted) {

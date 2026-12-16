@@ -100,19 +100,20 @@ float depthInView(Cpu& c, const Walk& walk, Node& node) {
     if ((camera.flags & kInverseReady) == 0) callGame(c, exe::fn::cameraInput::viewOfCamera, {}, addressOf(&camera));
     return depthOf(boundsOf(c, node).centre, camera.inverseWorld);
 }
-void drawSurface(Cpu& c, const Walk& walk, Mesh& mesh, const Look& look, Surface& surface, float depth) {
+void drawSurface(Cpu& c, const Walk& walk, Mesh& mesh, const Look& look, Surface& surface) {
     DrawEntry& entry = newEntry(c);
     entry.size = look.size;
     entry.surface.address = addressOf(&surface);
     entry.mesh.address = addressOf(&mesh);
     entry.node.address = addressOf(look.node);
     entry.camera = walk.camera;
-    entry.depth = depth + surface.depthShift;
+    entry.depth = depthInView(c, walk, *look.node) + surface.depthShift;   // 0xB51A20 works it out for every entry, after the entry is taken
     entry.opacity = look.opacity;
     entry.sides = look.sides;
     collect(c, *walk.renderer.get(), entry);
 }
 void drawMesh(Cpu& c, const Walk& walk, Mesh& mesh, Look look) {
+    constexpr u32 kSectionCountMask = 0x3FFFFFFF;                  // the exe walks a pointer to surfaces + 4 * count, which wraps at 4 GB
     const bool partly = (look.sides & kInsideAllMask) != kInsideAllMask;
     if (mesh.hasBounds && (partly || tooSmall)) {
         refreshWorld(*look.node);
@@ -122,22 +123,32 @@ void drawMesh(Cpu& c, const Walk& walk, Mesh& mesh, Look look) {
     }
     if (look.sides == kOutside) return;
     if (!mesh.hasBounds && tooSmall && look.node && tooSmall(c, *walk.camera.get(), boundsOf(c, *look.node))) return;
-    s32 from = 0, to = mesh.surfaceCount - 1;
-    if (const auto levels = game::levelsOf(&mesh); !levels.empty()) {
-        const auto level = std::ranges::find_if(levels, [&look](const game::MeshLevel& l) { return look.size >= l.from && look.size <= l.to; });
-        if (level == levels.end()) return;
-        from = level->firstSection;
-        to = std::min(to, level->lastSection);
+    const auto drawChain = [&](Surface* surface) {                        // a surface with triangles, then everything chained after it
+        if (!surface->triangles) return;
+        for (; surface; surface = surface->next.get()) drawSurface(c, walk, mesh, look, *surface);
+    };
+    const auto fits = [&look](const game::MeshLevel& l) { return look.size >= l.from && look.size <= l.to; };
+    const game::MeshLevel* level = nullptr;
+    if (const s32 count = game::MeshLevels::of(&mesh).count; count < 0 || count > game::kLevelsInMesh) {
+        // a count the game never writes: walk the list as 0xB72F80 does, to begin + 16 * count with 32-bit wrap (0 steps when it wraps onto its start)
+        const u32 begin = addressOf(&game::MeshLevels::of(&mesh).level[0]), end = begin + static_cast<u32>(count) * sizeof(game::MeshLevel);
+        for (u32 at = begin; at != end && !level; at += sizeof(game::MeshLevel))
+            if (fits(*x32::gp<game::MeshLevel>(at))) level = x32::gp<game::MeshLevel>(at);
+        if (!level) return;
+    } else if (const auto levels = game::levelsOf(&mesh); !levels.empty()) {
+        const auto found = std::ranges::find_if(levels, fits);
+        if (found == levels.end()) return;
+        level = &*found;
     }
-    float depth = 0.0f;
-    bool depthKnown = false;
-    for (s32 i = from; i <= to; ++i) {
-        Surface* surface = mesh.surfaces[i].get();
-        if (!surface->triangles) continue;
-        if (!depthKnown) depth = depthInView(c, walk, *look.node);
-        depthKnown = true;
-        for (; surface; surface = surface->next.get()) drawSurface(c, walk, mesh, look, *surface, depth);
+    if (level) {
+        if (level->firstSection > level->lastSection) return;
+        for (s32 i = level->firstSection;; ++i) {                         // as 0xB72F80: the count is checked at every step, a section past it is skipped
+            if (i < mesh.surfaceCount) drawChain(mesh.surfaces[i].get());
+            if (i >= level->lastSection) return;
+        }
     }
+    const u32 sections = static_cast<u32>(mesh.surfaceCount) & kSectionCountMask;
+    for (u32 i = 0; i != sections; ++i) drawChain(mesh.surfaces[static_cast<s32>(i)].get());
 }
 
 // ---- nodes. size and opacity come from the parent

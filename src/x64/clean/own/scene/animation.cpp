@@ -180,8 +180,9 @@ bool nodeNumber(NodeAnimator* self, float* to, s32 movement, s32 track, float ti
     return true;
 }
 void includeLength(LengthList* self, s32 movement, float length) {
-    if (movement >= self->lengths.count) self->lengths.resize(movement + 1);
-    self->lengths[movement] = std::max(self->lengths[movement], length);
+    if (!(self->lengths.count > movement)) call(::game::exe::fn::floatArray::resize, &self->lengths, {movement + 1});   // as B778C0: the float array's own resize
+    float& at = self->lengths[movement];
+    at = at > length ? at : length;                                       // fcomi: a NaN takes the new length
 }
 void tellLengths(NodeAnimator* self) {
     for (s32 i = 0; i < self->groups.count; ++i)

@@ -35,7 +35,75 @@ bool canWriteFiles() {
 bool storageWorks() { return storage().result != Storage::kFailed; }
 
 // ---- from one table into another one, which may belong to another state. Functions and game objects cannot be saved
+// as 436C50 / 436730: a text key is copied into a game String for every set (41E870 .. 41DD20); any other key is taken as a whole number.
+// A number is set as a whole one when it has no fraction (floor BF85B0); value types other than yes/no, number, text and table are left out
 void copyPair(ScriptValue& to, const ScriptValue& key, const ScriptValue& value) {
+    namespace fn = exe::fn;
+    struct GameString {                                                   // a String the exe makes on its stack from a text of the script
+        String s;
+        explicit GameString(u32 text) { call(fn::other::BSP_NativeString_Assign, &s, {text}); }
+        ~GameString() { call(fn::other::BSP_NativeString_DestroyStorage, &s); }
+    };
+    struct Slot { u8 bytes[0x24]; ~Slot() { call(fn::lua::end, this); } };   // a script object of the exe's stack, ended by the game
+    const auto typeOf = [](const ScriptValue& v) { return call<s32>(fn::mission::valueType, &v); };
+    const auto whole = [](const ScriptValue& v) { return call<s32>(fn::scriptArgs::toInteger, &v); };
+    const auto number = [](const ScriptValue& v) { return game::callFloat(fn::scriptArgs::toNumber, &v); };
+    const auto textOf = [](const ScriptValue& v) { return call(fn::lua::text, &v); };
+    const auto hasNoFraction = [](float n) { return n - static_cast<float>(std::floor(static_cast<double>(n))) == 0.0f; };   // x87: a NaN or an infinity has one
+    const auto copyTable = [&](Slot& table) {
+        Slot k, v;
+        call(fn::luaObject::construct, &k);
+        call(fn::luaObject::construct, &v);
+        call(fn::mission::firstPair, &value, {&k, &v});
+        while (!call<bool>(fn::mission::pairsOver, &value, {&k})) {
+            copyPair(*reinterpret_cast<ScriptValue*>(&table), *reinterpret_cast<const ScriptValue*>(&k), *reinterpret_cast<const ScriptValue*>(&v));
+            call(fn::mission::nextPair, &value, {&k, &v});
+        }
+    };
+    const bool textKey = typeOf(key) == ScriptValue::kText;
+    if (!textKey) typeOf(key);                                            // the exe asks once more, unused
+    const s32 type = typeOf(value);
+    if (textKey) {
+        switch (type) {
+        case ScriptValue::kYesNo: { const GameString name(textOf(key)); call(fn::lua::setBool, &to, {&name.s, call(fn::mission::yesNo, &value)}); break; }
+        case ScriptValue::kNumber: {
+            const bool isWhole = hasNoFraction(number(value));
+            const GameString name(textOf(key));
+            if (isWhole) call(fn::scriptArgs::setField, &to, {&name.s, whole(value)});
+            else call(fn::mission::setNumberAtName, &to, {&name.s, number(value)});
+            break;
+        }
+        case ScriptValue::kText: { const GameString text(textOf(value)), name(textOf(key)); call(fn::script::BSP_LuaObject_SetStringField, &to, {&name.s, &text.s}); break; }
+        case ScriptValue::kTable: {
+            { const GameString name(textOf(key)); call(fn::mission::setTableAtName, &to, {&name.s}); }
+            Slot table;
+            { const GameString name(textOf(key)); call(fn::units::valueAtString, &to, {&table, &name.s}); }
+            copyTable(table);
+            break;
+        }
+        default: break;
+        }
+        return;
+    }
+    switch (type) {
+    case ScriptValue::kYesNo: { const u32 yes = call(fn::mission::yesNo, &value); call(fn::mission::setYesNoAtIndex, &to, {whole(key), yes}); break; }   // value first, then key
+    case ScriptValue::kNumber:
+        if (hasNoFraction(number(value))) { const s32 n = whole(value); call(fn::luaObject::setIntegerAtIndex, &to, {whole(key), n}); }
+        else { const float n = number(value); call(fn::mission::setNumberAtIndex, &to, {whole(key), n}); }
+        break;
+    case ScriptValue::kText: { const u32 text = textOf(value); call(fn::mission::setTextAtIndex, &to, {whole(key), text}); break; }
+    case ScriptValue::kTable: {
+        call(fn::mission::setTableAtIndex, &to, {whole(key)});
+        Slot table;
+        call(fn::lua::byIndex, &to, {&table, whole(key)});
+        copyTable(table);
+        break;
+    }
+    default: break;
+    }
+}
+// as 436730 (the copy for the script, load): only text and number keys are copied
+void copyPairScript(ScriptValue& to, const ScriptValue& key, const ScriptValue& value) {
     if (!key.is(ScriptValue::kText) && !key.is(ScriptValue::kNumber)) return;                  // as the game: other keys are not copied
     const ScriptKey name = key.key();
     switch (value.type()) {
@@ -45,7 +113,7 @@ void copyPair(ScriptValue& to, const ScriptValue& key, const ScriptValue& value)
     case ScriptValue::kTable: {
         to.setEmptyTable(name);
         ScriptValue table(to, name);
-        value.forEach([&table](const ScriptValue& k, const ScriptValue& v) { copyPair(table, k, v); });
+        value.forEach([&table](const ScriptValue& k, const ScriptValue& v) { copyPairScript(table, k, v); });
         break;
     }
     default: break;
@@ -53,6 +121,9 @@ void copyPair(ScriptValue& to, const ScriptValue& key, const ScriptValue& value)
 }
 void copyPairs(ScriptValue& to, const ScriptValue& from) {
     from.forEach([&to](const ScriptValue& key, const ScriptValue& value) { copyPair(to, key, value); });
+}
+void copyPairsScript(ScriptValue& to, const ScriptValue& from) {
+    from.forEach([&to](const ScriptValue& key, const ScriptValue& value) { copyPairScript(to, key, value); });
 }
 
 // ---- into the file
@@ -154,7 +225,7 @@ void Checkpoints::load(const ScriptValue& to) {
     scoring().playTime = ScriptValue(saved, kPlayTime).numberOr(0);
     ScriptValue table;
     call(exe::fn::luaObject::newTable, &to, {&table});
-    copyPairs(table, saved);
+    copyPairsScript(table, saved);
 }
 // forgets the checkpoint of this mission, also in the file
 void Checkpoints::clear() {
@@ -235,6 +306,7 @@ Checkpoints* checkpoints() { return call<Checkpoints*>(exe::fn::mission::checkpo
 void saveNow() { checkpoints()->save(); }                                 // called by the storage
 void writeOthersNow() { checkpoints()->writeOthers(); }
 void copyPairFor(void*, ScriptValue* to, const ScriptValue* key, const ScriptValue* value) { copyPair(*to, *key, *value); }
+void copyPairScriptFor(void*, ScriptValue* to, const ScriptValue* key, const ScriptValue* value) { copyPairScript(*to, *key, *value); }
 void writePairFor(void*, const Archive* archive, const ScriptValue* key, const ScriptValue* value) { writePair(*archive, *key, *value); }
 void load(Checkpoints* all, const ScriptValue* to) { all->load(*to); }
 void requestSave(Checkpoints* all, const ScriptValue* table) { all->requestSave(*table); }
@@ -250,7 +322,7 @@ x32::Rep rows[] = {
     {0x4389F0, "mission_checkpoint", "saveNow", GAME_STDCALL(saveNow)},
     {0x437C60, "mission_checkpoint", "writeOthersNow", GAME_STDCALL(writeOthersNow)},
     {0x436C50, "mission_checkpoint", "copyPair (file)", GAME_MEMBER(copyPairFor)},
-    {0x436730, "mission_checkpoint", "copyPair (script)", GAME_MEMBER(copyPairFor)},
+    {0x436730, "mission_checkpoint", "copyPair (script)", GAME_MEMBER(copyPairScriptFor)},
     {0x435D30, "mission_checkpoint", "writePair", GAME_MEMBER(writePairFor)},
 };
 extern "C" const x32::Fn k3a_004374F0 = GAME_METHOD(&Checkpoints::refresh); extern "C" void k3_004374F0(x32::Cpu& c) { k3a_004374F0(c); }   // K3 direct target

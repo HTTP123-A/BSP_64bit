@@ -24023,6 +24023,7 @@ inline constexpr uint32_t importRegQueryValueExA = 0xCE200C;   // lifted; from s
 inline constexpr uint32_t closeKey = 0xCE2008;   // lifted; from src/x64/clean/own/mission/settings_load.cpp
 inline constexpr uint32_t desktop = 0xCE2360;   // lifted; from src/x64/clean/own/mission/settings_load.cpp
 inline constexpr uint32_t importGetWindowRect = 0xCE235C;   // lifted; from src/x64/clean/own/generated_save/xsave8d64a0y_calls.h
+inline constexpr uint32_t emptyText = 0x109CED0;   // the game's empty text (""), used where a string has no characters
 }  // namespace mission
 namespace ai {
 inline constexpr uint32_t stopOrder = 0xE08F08;   // lifted

@@ -182,7 +182,7 @@ x32::Rep rows[] = {
     {EXE_ROW(fn::models::BSP_BushCell_CullAndEmitLod), "auto_scene", "BushCell_CullAndEmitLod", GAME_MEMBER(BushCell_CullAndEmitLod)},
     {EXE_ROW(fn::ocean::BSP_FoliageCell_CullAndEmit), "auto_scene", "FoliageCell_CullAndEmit", GAME_MEMBER(FoliageCell_CullAndEmit)},
 };
-extern "C" const x32::Fn k3a_00AE47E0 = GAME_MEMBER(FoliageCell_CullAndEmit); extern "C" void k3_00AE47E0(x32::Cpu& c) { k3a_00AE47E0(c); }   // K3 direct target
+// k3_00AE47E0 moved to scene/foliage.cpp (17/12 lane B: lane E2 made that row the winner, auto text pinned off; was K3_BYPASS)
 const bool installed = install(rows);
 }  // namespace
 }

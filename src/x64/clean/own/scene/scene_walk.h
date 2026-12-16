@@ -51,6 +51,6 @@ float sizeOnScreen(Cpu& c, Camera& camera, const Sphere& sphere);         // 0 f
 struct Look { Node* node; float size, opacity; u32 sides; };
 void drawNode(Cpu& c, const Walk& walk, Node& node, float size, float opacity, u32 sides);   // any kind, with its children
 void drawMesh(Cpu& c, const Walk& walk, Mesh& mesh, Look look);           // tests the mesh's own bounds, picks the detail level
-void drawSurface(Cpu& c, const Walk& walk, Mesh& mesh, const Look& look, Surface& surface, float depth);   // makes one entry and sorts it in
-float depthInView(Cpu& c, const Walk& walk, Node& node);                  // for drawSurface, the same for all surfaces of a node
+void drawSurface(Cpu& c, const Walk& walk, Mesh& mesh, const Look& look, Surface& surface);   // makes one entry and sorts it in
+float depthInView(Cpu& c, const Walk& walk, Node& node);                  // for drawSurface, asked again for every entry
 }  // namespace hot

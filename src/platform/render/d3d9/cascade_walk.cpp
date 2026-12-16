@@ -54,7 +54,7 @@ u32 passOf(const Shader& shader, const Node& node) {
     }
     return x32::m32(self + 0xD0);
 }
-void drawSurface(Mesh& mesh, Node& node, float size, float opacity, u32 set, const u32* sides, Surface& surface, const float* depths) {
+void drawSurface(Mesh& mesh, Node& node, float size, float opacity, u32 set, const u32* sides, Surface& surface) {
     const Shader& shader = *surface.material->shader.get();
     const ShaderParameters& parameters = *shader.parameters.get();
     u32 solid = 0;
@@ -76,7 +76,7 @@ void drawSurface(Mesh& mesh, Node& node, float size, float opacity, u32 set, con
         if (pass) refreshWorld(node);
         solid = pass ? fpk::WalkObject(pass, addressOf(&surface), x32::m32(addressOf(&mesh) + 0x60), addressOf(&node), reinterpret_cast<const u32*>(&node.world), solid) : 0;
     }
-    if (!all.compare) each(set & ~solid, [&](int i) { hot::drawSurface(*all.c, *all.walks[i], mesh, {&node, size, opacity, sides[i]}, surface, depths[i]); });
+    if (!all.compare) each(set & ~solid, [&](int i) { hot::drawSurface(*all.c, *all.walks[i], mesh, {&node, size, opacity, sides[i]}, surface); });   // hot::drawSurface asks depthInView itself for every entry (0xB51A20, lane E2 49c4ac1ea)
 }
 void drawMesh(Mesh& mesh, Node& node, float size, float opacity, u32 set, u32* sides) {
     if (mesh.hasBounds) {
@@ -93,11 +93,9 @@ void drawMesh(Mesh& mesh, Node& node, float size, float opacity, u32 set, u32* s
         from = level->firstSurface;
         to = std::min(to, level->lastSurface);
     }
-    float depths[kMost];
-    each(set, [&](int i) { depths[i] = depthInView(*all.c, *all.walks[i], node); });
     for (s32 i = from; i <= to; ++i) {
         Surface* surface = mesh.surfaces[i].get();
-        if (surface->triangles) for (; surface; surface = surface->next.get()) drawSurface(mesh, node, size, opacity, set, sides, *surface, depths);
+        if (surface->triangles) for (; surface; surface = surface->next.get()) drawSurface(mesh, node, size, opacity, set, sides, *surface);
     }
 }
 

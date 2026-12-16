@@ -5,6 +5,7 @@
 #include "missiles/missile_flight.h"
 #include "missiles/cell_launch.h"
 #include "missiles/launch_style.h"
+#include "missiles/player_shot.h"
 
 namespace weapon_cpp::gun_fire {
 using gun::isArtillery;
@@ -282,8 +283,10 @@ inline void __fastcall createShot(Gun* gun, Edx, const Vec3* place, const Vec3* 
     if (gun->controllingPlayer == kNobody && isKind(gun, kPlaneGun)) shot->shooterPlayer = static_cast<uint32_t>(shooterOf(unit, asPlane(unit))->gunPlayer);
     addShot(unit, shot);
     if (shot->cls->kind == weapons::missile::kMissileShot) {                   // ours: its guidance knows who fired it at what (missiles/missile_flight.cpp)
-        Actor* const target = missileTargetOf(gun);
-        const bool isOwn = gun->controllingPlayer != kNobody && gun->controllingPlayer == game()->localPlayer;   // the player's own trigger
+        const weapons::missile::PlayerShot& order = weapons::missile::playerShot();   // fire in group 6 / 7 (parts/weapon_groups.h fireMissile)
+        const bool byPlayer = order.gun == addressOf(gun);
+        Actor* const target = byPlayer && order.target != 0 ? reinterpret_cast<Actor*>(static_cast<uintptr_t>(order.target)) : missileTargetOf(gun);
+        const bool isOwn = byPlayer || (gun->controllingPlayer != kNobody && gun->controllingPlayer == game()->localPlayer);   // the player's own trigger
         const bool outOfRange = isOwn && target != nullptr && !gun::missileCanHit(gun, shot->cls, target);        // warned, still fired
         weapons::missile::launched(addressOf(shot), unit->networkId, target ? target->networkId : 0, outOfRange);
     }

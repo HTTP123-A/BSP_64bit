@@ -16,7 +16,7 @@ void FlyingEmitter::begin(ParticleModel* owner, EmitterKind* newKind, float time
     unknown40 = unknown44 = 0;
     velocity = {0, 0, 0};
     inheritedVelocity = inheritedFrom;
-    speedShare = verticalShare = windShare = opacity = 1.0f;
+    opacity = 1.0f;                                                       // 0xAFE1A0 leaves the speed, vertical and wind shares as they are
     std::memset(particlesLeft, 0, sizeof(particlesLeft));
     std::memset(emittersLeft, 0, sizeof(emittersLeft));
 }
@@ -53,8 +53,9 @@ Vec3* startFromArea(AreaKind* kind, const FlyingEmitter* from, Vec3* place, Vec3
 }
 
 // ---- the first emitter of a kind
-FlyingEmitter* constructEmitter(FlyingEmitter* emitter, ParticleModel* model, EmitterKind* kind, float time) {
-    emitter->begin(model, kind, time, emitter->inheritedVelocity);
+FlyingEmitter* constructEmitter(FlyingEmitter* emitter, ParticleModel* model, EmitterKind* kind, float time) {   // 0xAFE0A0: as begin, but the
+    emitter->begin(model, kind, time, emitter->inheritedVelocity);       // three shares start at 1 and the inherited velocity stays
+    emitter->speedShare = emitter->verticalShare = emitter->windShare = 1.0f;
     return emitter;
 }
 FlyingEmitter* newEmitter(EmitterKind* kind, ParticleModel* model, float time) {

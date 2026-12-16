@@ -125,7 +125,7 @@ void updateSight(const Screen* s) { weapon_groups::updateSight(memory, addressOf
 
 // ---- the missile groups in the game's own functions (thiscall; x32::core_fn = the game's version)
 constexpr u32 kAcceptsGun = game::exe::fn::unit::gunAimAcceptsDevice, kApplyAim = game::exe::fn::unit::applyGunAim, kUpdateScreen = game::exe::fn::weaponGroups::update;
-// 00954210 Unit_GunAimMessageAcceptsDevice(type, gun), ret 8: a missile launcher answers only to its group, and there only for the chosen type
+// 00954210 Unit_GunAimMessageAcceptsDevice(type, gun), ret 8: a missile launcher answers no stock group (it is in group 6 / 7)
 void acceptsGun(x32::Cpu& c) {
     if (const u32 gun = x32::m32(c.esp + 8))
         if (const int answer = weapon_groups::missileAccepts(memory, gun); answer >= 0) {
@@ -135,19 +135,20 @@ void acceptsGun(x32::Cpu& c) {
         }
     x32::core_fn(kAcceptsGun)(c);
 }
-// 00959C20 Unit_ApplyGunAimMessage(message), ret 4: group 6 / 7 = the game's function once per launcher kind (as 2, 3, 4)
+// 00959C20 Unit_ApplyGunAimMessage(message), ret 4: group 6 / 7 = one missile per press of fire (weapon_groups.h fireMissile), else the game's
+u32 g_notReadyLogged = 0;
 void applyAim(x32::Cpu& c) {
-    const u32 stack = c.esp, unit = c.ecx, edx = c.edx, message = x32::m32(c.esp + 4), group = x32::m32(message + 0x1C);
+    const u32 stack = c.esp, unit = c.ecx, message = x32::m32(c.esp + 4), group = x32::m32(message + weapon_groups::at::messageGroup);
     if (!weapon_groups::isMissileGroup(group)) { x32::core_fn(kApplyAim)(c); return; }
-    bool ran = false;
-    weapon_groups::applyMissileAim(memory, unit, message, group, [&] {
-        c.esp = stack;
-        c.ecx = unit;
-        c.edx = edx;
-        x32::core_fn(kApplyAim)(c);
-        ran = true;
-    });
-    if (!ran) c.esp = stack + 8;
+    const u32 edx = c.edx;
+    const bool pressed = memory.r8(message + weapon_groups::at::messageFirePressed) != 0;
+    const u32 gun = weapon_groups::fireMissile(memory, unit, message, group);
+    if (gun) x32::glog("weapon groups: fire group %u type %d launcher %08X target %08X", group, weapon_groups::chosenType(memory, unit, group), gun,
+                       weapon_groups::playerTarget(memory, unit));
+    else if (pressed && g_notReadyLogged < 32) { ++g_notReadyLogged; x32::glog("weapon groups: fire group %u type %d: no launcher ready", group, weapon_groups::chosenType(memory, unit, group)); }
+    c.ecx = unit;
+    c.edx = edx;
+    c.esp = stack + 8;
 }
 // 005484F0 HudWeaponGroupScreen_Update: keys 5 / 6 choose group 6 / 7, the same key again or G the next missile type; then the game's update
 void missileKeys(u32 s) {

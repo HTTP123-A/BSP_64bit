@@ -45,6 +45,15 @@ struct Matrix {                                                           // the
     Turn turn() const { return {right.v, up.v, front.v}; }
     Pose pose() const { return {turn(), place.v}; }
     static Matrix of(const Pose& p) { return {{p.turn.right, 0.0f}, {p.turn.up, 0.0f}, {p.turn.front, 0.0f}, {p.place, 1.0f}}; }
+    Matrix times(const Matrix& next) const {                              // the whole 4x4 product, fourth column included (0x413920)
+        const auto* a = reinterpret_cast<const float(*)[4]>(this);
+        const auto* b = reinterpret_cast<const float(*)[4]>(&next);
+        Matrix out;
+        auto* o = reinterpret_cast<float(*)[4]>(&out);
+        for (int i = 0; i < 4; ++i)
+            for (int j = 0; j < 4; ++j) o[i][j] = a[i][0] * b[0][j] + a[i][1] * b[1][j] + a[i][2] * b[2][j] + a[i][3] * b[3][j];
+        return out;
+    }
 };
 static_assert(sizeof(Matrix) == 0x40);
 

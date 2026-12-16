@@ -1,0 +1,3 @@
+# K3 targets rebound by lane B 17/12 (lane E2 pinned the auto_* text off, its readable row wins): va, old thunk file, new row file
+00AE47E0	own/generated_scene/xsceneae1a10y_01.cpp	own/scene/foliage.cpp
+00B937A0	own/generated_render/xrenderb61c70e_01.cpp	own/scene/mesh.cpp

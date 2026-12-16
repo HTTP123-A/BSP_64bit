@@ -17,16 +17,13 @@ void appendLevel(Mesh* self, const MeshLevel* level) {
     MeshLevels::of(self).set(all);
 }
 u32 readCount(NodeFile* file) { return call(::game::exe::fn::scene::fileReadCount, file); }
-void readLevels(Mesh* mesh, NodeFile* file) {
-    const auto before = levelsOf(mesh);
-    std::vector<MeshLevel> all(before.begin(), before.end());
-    for (u32 left = readCount(file); left > 0 && file->hasMore(); --left) {
+void readLevels(Mesh* mesh, NodeFile* file) {                             // as B93710: the count read, then each level appended on its own (no levels: nothing changes)
+    for (u32 left = readCount(file); left > 0; --left) {
         MeshLevel level;
         level.from = file->readFloat(); level.to = file->readFloat();
         level.firstSection = static_cast<s32>(file->readNumber()); level.lastSection = static_cast<s32>(file->readNumber());
-        all.push_back(level);
+        appendLevel(mesh, &level);
     }
-    MeshLevels::of(mesh).set(all);
 }
 void setLodValue(Mesh* self, float value) { self->lodValue = value; }
 
@@ -35,10 +32,14 @@ enum IndexStreamFunction { kLockIndices = 3, kUnlockIndices, kIndexUse = 6, kInd
 enum VertexStreamFunction { kLockVertices = 4, kUnlockVertices, kVertexUse = 7, kVertexCount, kVertexLayout };
 enum RendererFunction { kFindLayout = 14, kNewVertices = 23, kNewIndices = 24 };
 s32 bytesOfVertex(u32 layout) { return layout ? x32::m32(layout + 0xCC) : 0; }
-void copyContent(Stream* from, Stream* to, int lock, int unlock, s32 count, s32 bytesOfOne) {
-    const void* source = callVirtual<const void*>(from, lock, {count, 0, 0});
-    void* target = to ? callVirtual<void*>(to, lock, {count, 0, 0}) : nullptr;
-    if (source && target) std::memcpy(target, source, static_cast<size_t>(count) * static_cast<size_t>(bytesOfOne));                              // the exe copied to 0 when the card had no room
+// 0xB729A0 / 0xB72A70: the exe asks the stream for its count again before each lock and for the size of one element before the copy
+// (a stream answers the same each time; the test's streams do not). The exe copies even when a lock gave 0; here nothing is copied then.
+template <class SizeOfOne> void copyContent(Stream* from, Stream* to, int lock, int unlock, int countSlot, SizeOfOne sizeOfOne) {
+    const void* source = callVirtual<const void*>(from, lock, {callVirtual<s32>(from, countSlot), 0, 0});
+    void* target = to ? callVirtual<void*>(to, lock, {callVirtual<s32>(from, countSlot), 0, 0}) : nullptr;
+    const s32 bytesOfOne = sizeOfOne();
+    const s32 count = callVirtual<s32>(from, countSlot);
+    if (source && target) std::memcpy(target, source, static_cast<u32>(count) * static_cast<u32>(bytesOfOne));   // a 32-bit product, as in the exe
     callVirtual(from, unlock);
     if (to) callVirtual(to, unlock);
 }
@@ -47,14 +48,17 @@ Stream* copyIndices(Stream* self) {
     const u32 format = callVirtual(self, kIndexFormat), use = callVirtual(self, kIndexUse);
     const s32 count = callVirtual<s32>(self, kIndexCount);
     auto* copy = callVirtual<Stream*>(renderer(), kNewIndices, {count, use, format});
-    copyContent(self, copy, kLockIndices, kUnlockIndices, count, format == kShort ? 2 : format == kLong ? 4 : 0);
+    copyContent(self, copy, kLockIndices, kUnlockIndices, kIndexCount, [&] {
+        const u32 now = callVirtual(self, kIndexFormat);
+        return now == kShort ? 2 : now == kLong ? 4 : 0;
+    });
     return copy;
 }
 Stream* copyVertices(Stream* self) {
     const u32 layout = callVirtual(self, kVertexLayout), use = callVirtual(self, kVertexUse);
     const s32 count = callVirtual<s32>(self, kVertexCount);
     auto* copy = callVirtual<Stream*>(renderer(), kNewVertices, {count, use, layout});
-    copyContent(self, copy, kLockVertices, kUnlockVertices, count, bytesOfVertex(layout));
+    copyContent(self, copy, kLockVertices, kUnlockVertices, kVertexCount, [&] { return bytesOfVertex(callVirtual(self, kVertexLayout)); });
     return copy;
 }
 void setIndices(Mesh* self, Stream* stream) { if (self->indices.get() != stream) self->indices.set(stream); }
@@ -96,17 +100,23 @@ void readLight(void*, CountedObject* material, NodeFile* file) {
         call(::game::exe::fn::scene::setLight, material, {place, light});
     }
 }
-void readTexture(void*, CountedObject* material, NodeFile* file) {
-    OwnedString name;
-    file->readText(name);
+void readTexture(void*, CountedObject* material, NodeFile* file) {        // as B93D30: the game's reader all the way; the name read into a String that is freed at the end
+    String name;
+    call(::game::exe::fn::scene::fileReadText, file, {&name});
     Texture* texture = loadTexture(name);
-    call(::game::exe::fn::material::setTextureSlot, material, {readCount(file), texture});
-    while (file->hasMore()) {
-        FilePartReader part(*file);
-        if (part->isNamed("TextureAddress")) for (int i = 0; i < 3; ++i) readCount(&*part);                                                  // the game does not use them
-        else part->skip();
+    const u32 slot = readCount(file);
+    call(::game::exe::fn::material::setTextureSlot, material, {slot, texture});
+    while (call<bool>(::game::exe::fn::scene::fileHasMore, file)) {
+        Ref<FilePart> part;                                               // the exe keeps the part in a word of its own (a NodeFile)
+        call(::game::exe::fn::scene::fileOpenPart, file, {&part});
+        if (part->name.characters && compareNames(part->name.characters.get(), "TextureAddress") == 0)
+            for (int i = 0; i < 3; ++i) call(::game::exe::fn::scene::fileReadCount, &part);   // the game does not use them
+        else call(::game::exe::fn::scene::fileSkip, &part);
+        call(::game::exe::fn::scene::fileClosePart, &part);
     }
-    letGo(texture);
+    Ref<CountedObject> used; used.address = addressOf(texture);          // no test for none, as the exe
+    if (_InterlockedDecrement(reinterpret_cast<long*>(&used->users)) == 0) callVirtual(used.get(), 0);
+    name.destroy();
 }
 
 // ---- sections and other fields
@@ -148,7 +158,7 @@ void appendSection(Mesh* self, Section* section) {
     self->sections.append({addressOf(section)});
     _InterlockedIncrement(reinterpret_cast<long*>(&section->users));
 }
-void appendWeightMap(Mesh* self, const String* name) { self->weightMaps.append(*name); }
+void appendWeightMap(Mesh* self, const String* name) { call(::game::exe::fn::stringArray::append, &self->weightMaps, {name}); }   // B73D50 jumps to the vector's append (4CDC20)
 
 // ---- size
 void findSphere(Mesh* self) {                                             // around the box of all vertices
@@ -271,3 +281,4 @@ x32::Rep rows[] = {
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game
+extern "C" const x32::Fn k3a_00B937A0 = GAME_MEMBER((game::readLight)); extern "C" void k3_00B937A0(x32::Cpu& c) { k3a_00B937A0(c); }   // K3 direct target (17/12 lane B: rebound from generated_render/xrenderb61c70e_01.cpp, the row replace_install uses since lane E2 pinned the auto text off)

@@ -8,9 +8,11 @@ namespace game::ocean {
 namespace {
 // ---- how much of the wave height is left at a place, 0 ... 1
 float coverageAt(WaveField* self, float x, float z) {
-    for (const Coverage& c : self->coverage) {
-        if (x < c.low.x || z < c.low.y || x > c.high.x || z > c.high.y) continue;
-        const auto cell = [](float at, float size) { return static_cast<s32>(std::min(static_cast<u32>(static_cast<s32>(at * size)), static_cast<u32>(static_cast<s32>(size - 1)))); };
+    for (u32 i = 0, count = static_cast<u32>(self->coverage.count); i < count; ++i) {   // as B9CF50: by index below the count (unsigned), 32-bit places
+        Ref<Coverage> place; place.address = self->coverage.items.address + i * static_cast<u32>(sizeof(Coverage));
+        const Coverage& c = *place.get();
+        if (!(x >= c.low.x) || !(z >= c.low.y) || !(c.high.x >= x) || !(c.high.y >= z)) continue;      // x87 compares: a NaN is outside
+        const auto cell = [](float at, float size) { return static_cast<s32>(std::min(static_cast<u32>(static_cast<long long>(at * size)), static_cast<u32>(static_cast<long long>(size - 1)))); };   // fistp qword, low half
         const s32 column = cell((x - c.low.x) * c.inverseSize.x, c.width);
         const s32 row = cell(1 - (z - c.low.y) * c.inverseSize.y, c.height);     // the picture's first row lies in the north
         return static_cast<float>(c.mask[row * static_cast<s32>(c.width) + column]) / 255;
@@ -19,26 +21,34 @@ float coverageAt(WaveField* self, float x, float z) {
 }
 
 // ---- reading the picture: its first version that is at most 128 wide; only one colour counts
+// Written as 0xB9E170 does it: the surface is asked for its height and width again at every step, and the locked pixels are read
+// one after the other without the pitch (the readable copy is 32-bit and 128 or less wide, so rows have no padding in practice).
 bool readMask(Texture* texture, Coverage* coverage) {
     constexpr u32 kLargest = 128;
     constexpr int kMiddleColour = 2, kPixel = 4;
+    namespace text = ::game::exe::var;
     if (!texture) return false;
+    const auto complain = [texture](u32 format) {                           // "Invalid Wave Damp texture ...: %s"
+        const u32 name = texture->name.characters.address;
+        call(::game::exe::fn::planes::complain, 0, {format, name ? name : text::data::data_1090498});
+    };
     u32 level = 0, width = texture->width();
     for (; width > kLargest; width /= 2) ++level;
-    if (width == 0 || level >= texture->levels) return false;
+    if (width == 0) { complain(text::rdata::rdata_D63960); return false; }
+    if (level >= texture->levels) { complain(text::rdata::rdata_D6392C); return false; }
     Surface* from = texture->surface(level);
-    const Size size{from->width(), from->height()};
-    Texture* readable = renderer()->texture(size, 1, kColour8, kDynamic);
+    const u32 high = from->height();
+    Texture* readable = renderer()->texture({from->width(), high}, 1, kColour8, kDynamic);
     Surface* pixels = readable->surface(0);
     pixels->copyFrom(from);
-    coverage->mask.resize(static_cast<s32>(size.width * size.height));
+    const u32 rows = from->height();
+    coverage->mask.resize(static_cast<s32>(rows * from->width()));
     const LockedPixels locked = pixels->lock(0);
-    for (u32 row = 0; row < size.height; ++row)
-        for (u32 column = 0; column < size.width; ++column)
-            coverage->mask[static_cast<s32>(row * size.width + column)] = locked.pixels.get()[static_cast<s32>(row) * locked.pitch + static_cast<s32>(column) * kPixel + kMiddleColour];
+    const u8* colour = locked.pixels.get() + kMiddleColour;
+    for (u32 i = 0; i < from->height() * from->width(); ++i, colour += kPixel) coverage->mask[static_cast<s32>(i)] = *colour;
     pixels->unlock();
-    coverage->width = static_cast<float>(size.width);
-    coverage->height = static_cast<float>(size.height);
+    coverage->width = static_cast<float>(from->width());
+    coverage->height = static_cast<float>(from->height());
     letGo(pixels);
     letGo(readable);
     letGo(from);

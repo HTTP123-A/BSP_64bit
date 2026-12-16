@@ -82,10 +82,12 @@ template <BytesOf BYTES> void clear(ResourceCache* self) {
         self->entries.resize(self->entries.count - 1);
     }
 }
+void resizeEntries(Array<CachedResource>* self, s32 count);
 template <BytesOf BYTES, u32 TABLE> void endCache(ResourceCache* self) {
     self->table = TABLE;
     clear<BYTES>(self);
-    self->entries.destroy();
+    resizeEntries(&self->entries, 0);                                     // as B32090: the array's resize(0), then its block freed
+    release(self->entries.items.get());
 }
 // The resource is being deleted: the cache does not let it go, only forgets it.
 // Safe where the exe was not: it looked for the name as written, so one with '\\' or blanks was not found and the cache kept the address of a deleted texture
@@ -147,8 +149,11 @@ void appendEntry(Array<CachedResource>* self, const CachedResource* entry) {
     if (self->count == self->capacity) self->reserve(std::max(64, 2 * self->capacity));
     self->append(*entry);
 }
-void resizeEntries(Array<CachedResource>* self, s32 count) { self->resize(count); }
-void clearEntries(Array<CachedResource>* self) { self->resize(0); }
+void resizeEntries(Array<CachedResource>* self, s32 count) {             // B30340: the reserve of this array (B2FF00) makes room for 64 at least
+    if (count > self->capacity) self->reserve(std::max(count, 64));
+    self->resize(count);
+}
+void clearEntries(Array<CachedResource>* self) { resizeEntries(self, 0); }
 
 #define ROW(VA, NAME, F) {VA, "scene_texture_cache", NAME, GAME_MEMBER(F)},
 x32::Rep rows[] = {

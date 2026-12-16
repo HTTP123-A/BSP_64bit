@@ -39,5 +39,27 @@ The readable one is used for these, by the fault-sim judge (equal on 40 cases or
 * 0xB8F8C0 0xB915A0 (models)
 * 0xB937A0 readLight (mesh)
 * 0xC302A0 setTime (texture_animation)
+* 0xAE5550 readTreeCell (foliage: only the fields the exe writes; the judge sees 5 x87 values the exe leaves in 17 of 165 cases) (batch 2)
+* 0xB729A0 copyIndices (mesh: count and size asked again as the exe; copyVertices 0xB72A70 the same, still a judge crash) (batch 2)
+* 0xAE47E0 addTreesInPicture (foliage: the ground's place asked for each plane and once after, the part kept in the cell while its section is built) (batch 3)
+* 0xB2C2D0 loadTextureFile (texture_loading: the file is opened by a copy of the name, as the exe does) (batch 3)
+* 0xB72A70 copyVertices (mesh: the size of the copy is a 32-bit product) (batch 3)
+* 0xAF73A0 drawParticles (a draw slot that returns nothing: the judge's 20 differing cases are only the eax the exe leaves, equal on all 224 cases when the row is taken as void) and 0xB72F80 drawMesh (levels walked as the exe for any count, the depth per entry, the count checked at every step) (batch 4)
+* 0xB74B60 deleteModel, 0xB916C0 deleteSkinModel (models: no made-up case runs, equal on the 40 cases of a real memory dump lc6b1039) (batch 3)
+
+Waived (the readable row stays off, the reason is written here):
+
+* 0xB3FA90 reloadFlat: the exe hands D3DXGetImageInfoFromFileInMemory a picture info on its stack that it never clears; the judge's import fills nothing, so the exe reads stack bytes and the C++ zeros. Same calls otherwise (the name note 0xB3F5D0 and the support singleton are made as in the exe).
 
 The readable rows that the judge still finds different stay off (section "two texts: the generated one is used"); the list is in MOD/agents/sub/laneC_status.txt (17.12 03:0x E2).
+
+## Waivers and open rows of mesh.cpp (17/12, lane E5)
+
+* 0xB93710 readLevels: waived. It reads each level as the exe (two floats, two numbers, through the game's reader) but appends it with
+  appendLevel (B73270), which in the exe writes past the 4 level places of the mesh (+10 + count*16, no bound) when a file has more levels
+  or the count is broken. Our appendLevel keeps the extra levels in a side list (own/shared/mesh_levels.h) instead of writing over the
+  fields after them. The judge's 5 of 10 differing cases are made-up meshes with such counts: the exe overwrote the fields behind the levels.
+  This is the bug fix on purpose; for 0..3 levels both are the same.
+* 0xB93D30 readTexture: written call by call as the exe (lane E5 3dc10358a), but the judge has no comparable case: the exe itself faults in
+  all its made-up cases in setTextureSlot (B18A03); with --calls both the old and the new text differ from the exe only in a made-up pool block
+  of the answered reader. Not proven; stays as it was in replace.ini.

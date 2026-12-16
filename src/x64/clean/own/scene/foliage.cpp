@@ -128,7 +128,7 @@ PlaneSide sideOfPlaneOnGround(const TreeCell* cell, float x, float y, float z, f
 
 struct TreeView {
     const PlaneSet* planes;
-    Vec3 ground;
+    HeightField* ground;                                                  // its place is asked for each plane, as 0xAE47E0 does
     CountedObject *places, *shape, *layout, *material;
     Mesh* mesh;
     s32 vertices, triangles;
@@ -152,15 +152,17 @@ void addTrees(TreeCell* cell, const TreeView& view, s32 count) {
     section->copies = count;
     section.appendTo(view.mesh);
     letGo(part);
+    cell->places.address = 0;                                             // the exe keeps the part here while it builds the section, then empties it
 }
 s32 addTreeCells(TreeCell* cell, const TreeView& view, s32 before) {      // answers how many trees are drawn
     u32 sides = 0;
     for (s32 i = view.planes->count; i-- > 0;) {
         const Plane& p = view.planes->entries[i].plane;
-        const PlaneSide side = sideOfPlane(cell, p.normal, p.distance, view.ground);
+        const PlaneSide side = sideOfPlane(cell, p.normal, p.distance, placeOfGround(view.ground));
         if (side == kTreesOutside) return before;
         sides += side;
     }
+    worldOf(callVirtual<SceneNode*>(view.ground, kNode));                // the exe asks the ground's node once more and brings its world up to date
     constexpr u32 kInsideOfAll = 6 * kTreesInside;
     if (sides != kInsideOfAll && cell->quarterCount) {
         for (const Ref<TreeCell>& quarter : cell->quarters) if (quarter) before = addTreeCells(quarter.get(), view, before);
@@ -171,7 +173,7 @@ s32 addTreeCells(TreeCell* cell, const TreeView& view, s32 before) {      // ans
     return before + count;
 }
 s32 addTreesInPicture(TreeCell* cell, Camera* camera, HeightField* ground, CountedObject* places, CountedObject* shape, CountedObject* layout, Mesh* mesh, CountedObject* material, s32 before, s32 vertices, s32 triangles) {
-    return addTreeCells(cell, {call<const PlaneSet*>(::game::exe::fn::scene::cameraPlanes, camera), placeOfGround(ground), places, shape, layout, material, mesh, vertices, triangles}, before);
+    return addTreeCells(cell, {call<const PlaneSet*>(::game::exe::fn::scene::cameraPlanes, camera), ground, places, shape, layout, material, mesh, vertices, triangles}, before);
 }
 void showTrees(TreeGroup* group, Camera* camera) {
     constexpr float kNearest = 0.01f, kFarthest = 700;
@@ -263,7 +265,9 @@ BushCell* readBushCell(BushCell* self, void* file, const Vec3* middle, const Vec
     return self;
 }
 TreeCell* readTreeCell(TreeCell* self, void* file, const Area* area) {
-    *self = {};                                                           // the game leaves old memory in quarters that do not exist
+    self->list.address = self->listEnd[0] = self->listEnd[1] = 0;        // as 0xAE5550: the quarters are written only when the cell is divided;
+    self->places.address = 0;                                             // every reader asks quarterCount first
+    self->quarterCount = 0;
     self->area = *area;
     const bool isDivided = readInteger(file) == 0;
     self->firstTree = readInteger(file);
@@ -271,7 +275,9 @@ TreeCell* readTreeCell(TreeCell* self, void* file, const Area* area) {
         const Area& a = self->area;
         const float x = (a.highX - a.lowX) * 0.5f + a.lowX, z = (a.highZ - a.lowZ) * 0.5f + a.lowZ;
         const Area areas[] = {{a.lowX, a.lowZ, x, z}, {x, a.lowZ, a.highX, z}, {x, z, a.highX, a.highZ}, {a.lowX, z, x, a.highZ}};
-        for (int i = 0; i < 4; ++i) if (readInteger(file)) {
+        for (int i = 0; i < 4; ++i) {
+            self->quarters[i].address = 0;
+            if (!readInteger(file)) continue;
             ++self->quarterCount;
             setRef(self->quarters[i], readTreeCell(static_cast<TreeCell*>(allocate(sizeof(TreeCell))), file, &areas[i]));
         }
@@ -350,3 +356,4 @@ extern "C" const x32::Fn k3a_00AE05E0 = GAME_REGISTERS(sideOf); extern "C" void 
 const bool installed = install(rows);
 }  // namespace
 }  // namespace game
+extern "C" const x32::Fn k3a_00AE47E0 = GAME_MEMBER((game::addTreesInPicture)); extern "C" void k3_00AE47E0(x32::Cpu& c) { k3a_00AE47E0(c); }   // K3 direct target (17/12 lane B: rebound from generated_scene/xsceneae1a10y_01.cpp, the row replace_install uses since lane E2 pinned the auto text off)

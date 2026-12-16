@@ -287,6 +287,13 @@ function Test-Repo {
         $ex = @($gone + $deleted | Select-Object -First 3) -join ', '
         Add-Result FAIL 'Repository files' ('{0} file(s) of the repository are missing (e.g. {1}): the clone is incomplete or files were deleted - clone again or run git checkout -- .' -f ([math]::Max($gone.Count, $deleted.Count)), $ex)
     } else { Add-Result PASS 'Repository files' 'all tracked files present' }
+    if ((Test-Path (Join-Path $RepoRoot '.git')) -and (Get-Command git -ErrorAction SilentlyContinue)) {
+        Start-Check 'line ends of the checkout (core.autocrlf)'
+        $conv = @(Invoke-Native 'git' @('-C', $RepoRoot, 'ls-files', '--eol') | Where-Object { $_ -match '^i/(lf|mixed)\s+w/crlf\s' })
+        $ac = (@(Invoke-Native 'git' @('-C', $RepoRoot, 'config', 'core.autocrlf')) -join '').Trim(); if (-not $ac) { $ac = '(not set)' }
+        if ($conv.Count) { Add-Result FAIL 'Line ends' ("{0} tracked files were converted to CRLF (core.autocrlf={1}); the build needs the committed bytes. In the repository folder run:  git config core.autocrlf false  then  git rm -r --cached -q .  then  git reset --hard HEAD  (assets\, out\, local.json stay; local edits of tracked files are lost)" -f $conv.Count, $ac) }
+        else { Add-Result PASS 'Line ends' "as committed (core.autocrlf=$ac)" }
+    }
 }
 function Test-Assets {
     Start-Check 'game data in assets\ (reads the whole list, about 44,000 files)'

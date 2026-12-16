@@ -97,17 +97,25 @@ Unit* findTarget(Neighbours* n, float widest, float narrow, float farthest, floa
 bool isWayBlocked(const Neighbours* n, const Unit* except, const Vec3* from) {                        // does another plane fly between the place and this plane? Seen from above
     const Unit* self = n->self();
     if (!self) return false;
-    const Vec3 way = placeOf(self) - *from;
-    const float length = flatLength(way);
+    // 7DF360 in the exe's own arithmetic: x87 sums in long precision, rounded to float where the exe stores (the perpendicular part as |to|^2 - t^2)
+    const auto f = [](double v) { return static_cast<float>(v); };
+    const Vec3 way{f(static_cast<double>(placeOf(self).x) - from->x), 0.0f, f(static_cast<double>(placeOf(self).z) - from->z)};
+    const float lengthSquare = f(static_cast<double>(way.x) * way.x + static_cast<double>(way.z) * way.z);   // 42B2F0
+    const float length = lengthSquare > 1e-10 ? f(std::sqrt(static_cast<double>(lengthSquare))) : 0.0f;
     const u32 end = n->near.units.items.address + static_cast<u32>(n->near.units.count) * 4u;   // as 7DF360: runs until the address equals the end (32 bits)
     for (u32 place = n->near.units.items.address; place != end; place += 4u) {
         Ref<Ref<Unit>> slot; slot.address = place;                           // a guest address: through Ref, never as a host pointer
         const Ref<Unit>& one = *slot.get();
         if (!one || one.get() == except || !isKind(one.get(), kFlyingUnit)) continue;
-        const Vec3 to = placeOf(one.get()) - *from;
-        if (!(to.x * way.x + to.z * way.z > 0.0f)) continue;
-        const float aside = (to.x * way.z - to.z * way.x) / length, size = at<float>(static_cast<const Plane*>(one.get())->cls.get(), 0xA0);
-        if (aside * aside < size * size * 0.22f) return true;
+        const Vec3& at3 = placeOf(one.get());
+        const float tx = f(static_cast<double>(at3.x) - from->x), tz = f(static_cast<double>(at3.z) - from->z);
+        const float along = f(static_cast<double>(tx) * way.x + static_cast<double>(tz) * way.z);
+        if (!(along > 0.0f)) continue;
+        const double t = f(along / static_cast<double>(length));
+        const float square = f(static_cast<double>(tx) * tx + static_cast<double>(tz) * tz);
+        const float aside = f(square - t * t);
+        const double size = at<float>(static_cast<const Plane*>(one.get())->cls.get(), 0xA0);
+        if (size * size * 0.2199999988079071 > aside) return true;
     }
     return false;
 }

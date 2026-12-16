@@ -149,7 +149,7 @@ void findMatrix(SkinBinding& b, const Matrix& above) {
     b.toBone = all;
 }
 void findMatricesBelow(SkinModel* self, const SceneNode* node, s32 number) {
-    if (number < 0 || number >= self->bindings.count) return;
+    // as B90CC0: no test of number (the callers give a binding of this model); the children found by the address of their node
     forChildren(node->firstChild.get(), [&](SceneNode* child) {
         for (s32 i = 0; i < self->bindings.count; ++i)
             if (self->bindings[i].node.address == addressOf(child)) {

@@ -18,7 +18,7 @@ void Storage::findFolder() {
     folder.assign(path);
     pattern.assign(path + "\\*");
 }
-bool Storage::isPlayer(const String& name) const { return files::exists(pathOf(name, kValid)); }
+bool Storage::isPlayer(const String& name) const { return files::exists(pathOf(name, kValid)) && profileIsSound(name); }
 bool Storage::hasStoredFile(const String& name, s32 kind) const { return isPlayer(name) && files::exists(pathOf(name, kFileNames[kind])); }
 bool Storage::hasRoom() const {                                         // as BEB810: asks every entry of the folder (answer unused), then the disk
     files::eachName(textOf(pattern), [this](const char* found) {             // the search is not closed, as the exe

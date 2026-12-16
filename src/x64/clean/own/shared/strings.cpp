@@ -7,8 +7,8 @@
 
 namespace game {
 void String::resize(s32 newLength, bool keepText) {
+    if (newLength == length) return;                                      // the exe compares first: an unchanged (even broken) length stays as it is
     newLength = std::max(newLength, 0);                                   // the game took a negative length for 4 billion
-    if (newLength == length) return;
     if (newLength == 0) {
         destroy();
         construct();
@@ -140,7 +140,11 @@ char* duplicate(const char* from) {                                       // on 
     return static_cast<char*>(std::memcpy(allocate(bytes), from, bytes));
 }
 
-bool equalsText(String* s, const char* other) { return sameName(*s, other); }
+bool equalsText(String* s, const char* other) {                           // 425850: no text = equal to null or ""; no other = equal when empty; else stricmp
+    if (!s->characters) return !other || *other == 0;
+    if (!other) return s->length == 0;
+    return compareNames(s->characters.get(), other) == 0;
+}
 bool equals(String* s, const String* other) { return sameName(*s, *other); }
 bool differs(String* s, const String* other) { return compareNames(*s, *other) != 0; }
 bool isBefore(const String* a, const String* b) { return compareNames(*a, *b) < 0; }

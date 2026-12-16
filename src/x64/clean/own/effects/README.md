@@ -30,5 +30,9 @@ The readable one is used for these, by the fault-sim judge (equal on 40 cases or
 * 0xB01350 loadPictures (particle_looks)
 * 0xBC4D20 sortForCamera (clouds)
 * 0xBC66B0 writeFlash (lightning)
+* 0xAFE1A0 begin (particle_births: only the opacity starts at 1, as the exe; constructEmitter sets the three shares) (batch 2)
+* 0xAFB3A0 findPiece (curves: slopes from the handle points in the exe order and roundings) (batch 2)
+* 0xAF9F00 addEmitter (particle_files) - differs on purpose, an overflow guard: the exe stores emitters[count] without a check into a 4-slot array (+3Ch); a 5th child emitter overwrites the count (+4Ch), then the shares and the particle list. Here the 5th is let go. Up to 4 (every shipped file) the result is the exe's; the judge's 5 of 40 differing cases start with counts of 7 that the game cannot reach without that overflow (batch 2)
+* 0xB05550 drawStore (particle_layers: the game's own quicksort 0xB05420 so equal depths keep the game's order; the space as the whole 4x4 product, made for every particle; the count written once) (batch 3)
 
 The readable rows that the judge still finds different stay off (section "two texts: the generated one is used"); the list is in MOD/agents/sub/laneC_status.txt (17.12 03:0x E2).

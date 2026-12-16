@@ -211,25 +211,37 @@ PSOUT PS_OceanV5(DX9V IN) {
         [branch] if (wkHead.x > 0.5 || wkMap.w > 0.0) {   // ships, or foam of ships that left
             float wkFade = saturate(1.0 - (distXZ - wkHead.w) / 1000.0);   // camera distance: gone 1 km after the start (the grid normal is flat there anyway)
             float3 hs = 0.0; float wkNear = 0.0, wkNearDir = 0.0, wkNearBest = 0.0, hbMax = 0.2; float3 wkArmF = 0.0;
+            float2 fuv = (xz - wkMap.xy) * wkMap.w;
+            // v8: past the foam history (1.5 km square round the camera) the stern wash comes from wkFarWash, blended over the last 150 m
+            float wkCov = wkMap.w > 0.0 ? saturate(min(min(fuv.x, 1.0 - fuv.x), min(fuv.y, 1.0 - fuv.y)) / (150.0 * wkMap.w)) : 0.0;
+            float2 fw = 0.0; float fwBest = 0.0, fwDir = 0.0;
             [branch] if (all(xz >= wkBox.xy) && all(xz <= wkBox.zw)) {
-                hs = wkStruct(xz, wkAa); wkIn = 1.0;
-                // 18/12: foam fixed to the hull (bow roll, stem, hull line, quarter) and the Kelvin arms (cusp foam line + short ripples)
+                wkIn = 1.0;
+                // 18/12: foam fixed to the hull (bow roll, stem, hull line, quarter) and the Kelvin arms (cusp foam line + short ripples).
+                // v9: one walk of the ship's path per ship and pixel (wkTrailA) serves the height, the arms and the far wash
                 [loop] for (int wi = 0; wi < (int)wkHead.x; wi++) {
                     float2 q0 = xz - wkE[wi].xy;
                     [branch] if (dot(q0, q0) < wkE[wi].z) {
+                        float tx, ty, tage; float2 tgx, tgy, ttg; wkTrailA(wi, xz, tx, ty, tgx, tgy, tage, ttg);
+                        hs += wkShipT(wi, xz, wkAa, tx, ty, tgx, tgy);
                         float nf = wkNearFoam(wi, xz);
-                        float4 am = wkArm(wi, xz, wkAa);
+                        float4 am = wkArmT(wi, xz, wkAa, tx, ty, tgx, tgy);
                         wkNear = max(wkNear, nf);
                         wkArmF = float3(max(wkArmF.x, am.x), wkArmF.yz + am.yz);
                         hbMax = max(hbMax, wkC[wi].z);
-                        float own = max(nf, am.x);   // v7: the flow angle of the ship whose own foam is here (not "ship 0": it swaps)
-                        if (own > wkNearBest) { wkNearBest = own; wkNearDir = frac(atan2(wkA[wi].w, wkA[wi].z) / WK_PI + 1.0); }
+                        // v7: the flow angle of the ship whose own foam is here; v9: on the arms that of the path there (not the heading now)
+                        float own = max(nf, am.x);
+                        if (own > wkNearBest) { wkNearBest = own; wkNearDir = frac(atan2(nf >= am.x ? wkA[wi].w : ttg.y, nf >= am.x ? wkA[wi].z : ttg.x) / WK_PI + 1.0); }
+                        [branch] if (wkCov < 1.0) {
+                            float2 o = wkFarWashT(wi, tx, ty, tage); fw = max(fw, o);
+                            if (o.x > fwBest) { fwBest = o.x; fwDir = frac(atan2(ttg.y, ttg.x) / WK_PI + 1.0); }
+                        }
                     }
                 }
+                hs.x = clamp(hs.x, -1.5, 4.5);   // as wkStruct: no wave climbs over a deck
             }
             float aChurn = 0.0; [loop] for (int wj = 0; wj < (int)wkHead.x; wj++) aChurn += wkD[wj].w;   // v7: mean, not ship 0's (pops when the order swaps)
             aChurn /= max(wkHead.x, 1.0);
-            float2 fuv = (xz - wkMap.xy) * wkMap.w;
             float4 fh = 0.0, fa = 0.0;
             float fpx = wkAa / 0.6;
             [branch] if (all(fuv > 0.0) && all(fuv < 1.0)) {
@@ -242,18 +254,8 @@ PSOUT PS_OceanV5(DX9V IN) {
                 float tw, th_; tWakeFoam.GetDimensions(tw, th_);
                 fa = tWakeFoam.Load(int3(int2(fuv * tw), 0));   // v7: alpha = flow angle / pi of the foam's ship, frozen where it was laid (nearest texel: no wrap blend)
             }
-            // v8: past the foam history (1.5 km square round the camera) the stern wash comes from wkFarWash, blended over the last 150 m
-            float wkCov = wkMap.w > 0.0 ? saturate(min(min(fuv.x, 1.0 - fuv.x), min(fuv.y, 1.0 - fuv.y)) / (150.0 * wkMap.w)) : 0.0;
             [branch] if (wkCov < 1.0 && wkIn > 0.5) {
-                float2 fw = 0.0; float fwBest = 0.0, fwDir = 0.0;
-                [loop] for (int wf = 0; wf < (int)wkHead.x; wf++) {
-                    float2 q1 = xz - wkE[wf].xy;
-                    [branch] if (dot(q1, q1) < wkE[wf].z) {
-                        float2 o = wkFarWash(wf, xz); fw = max(fw, o);
-                        if (o.x > fwBest) { fwBest = o.x; fwDir = frac(atan2(wkA[wf].w, wkA[wf].z) / WK_PI + 1.0); }
-                    }
-                }
-                if (fwBest > 0.02 && (wkCov < 0.5 || max(fh.r, fh.g) <= 0.02)) fa.a = fwDir;   // before fh changes: an empty history texel takes the ship's course
+                if (fwBest > 0.02 && (wkCov < 0.5 || max(fh.r, fh.g) <= 0.02)) fa.a = fwDir;   // before fh changes: an empty history texel takes the path's course
                 fh.rb = lerp(fw, fh.rb, wkCov); fh.g *= wkCov;
             }
             float3 ch = 0.0;

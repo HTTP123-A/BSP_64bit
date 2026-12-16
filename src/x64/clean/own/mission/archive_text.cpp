@@ -124,7 +124,11 @@ void writeInStorage(TextWriter* writer, u32 keyKind, u32 key, u32 kind, u32 valu
 void openInFile(TextWriter* writer, u32 keyKind, u32 key) { const ToFile to(writer->file); open(writer, keyKind, key); }
 void closeInFile(TextWriter* writer) { const ToFile to(writer->file); close(writer); }
 void writeInFile(TextWriter* writer, u32 keyKind, u32 key, u32 kind, u32 value) { const ToFile to(writer->file); write(writer, keyKind, key, kind, value); }
-void writePlain(TextWriter* writer, const String* text) { const ToFile to(writer->file); send(text->text()); }
+void writePlain(TextWriter* writer, const String* text) {                // BD6DB0: by the string's length; plain text goes straight to the file, never to the storage
+    const ToFile to(writer->file);
+    if (isScrambled()) { send(text->characters ? std::string(text->characters.get(), static_cast<size_t>(text->length)) : std::string()); return; }
+    if (writer->file) call(exe::fn::mission::writeToFile, 0, {text->characters ? text->characters.address : exe::var::data::data_109CEE5, 1, text->length, writer->file});
+}
 void openScrambled(TextWriter* writer, u32 keyKind, u32 key) { const Scrambled scrambled; openInFile(writer, keyKind, key); }
 void writeScrambled(TextWriter* writer, u32 keyKind, u32 key, u32 kind, u32 value) { const Scrambled scrambled; writeInFile(writer, keyKind, key, kind, value); }
 

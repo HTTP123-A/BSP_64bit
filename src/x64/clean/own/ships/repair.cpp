@@ -27,26 +27,33 @@ void repairWeapons(Repair* r, float seconds) {
         if (weapon->isDead) failureIsOver(weapon, game::OwnedString("destroyed"));
     }
 }
-void repairFailures(Repair* r, float seconds) {
+void repairFailures(Repair* r, float seconds) {                        // as 93C520: 32-bit places, the library's checks, the game's own vector resize 93BA80
     const float speed = repairSpeed(r, !r->failuresAreRepaired ? 0.0f : r->first == kRepairFailures ? settings().failuresFirst : 1.0f);
-    for (s32 i = 0; i < r->failures.size();) {
-        Failure& failure = r->failures[i];
+    auto& list = r->failures;
+    const auto count = [&] { return static_cast<u32>(static_cast<s32>(list.last.address - list.first.address) >> 4); };   // sar, then an unsigned compare
+    u32 at = 0;                                                              // the byte offset of element i; it stays when an element is taken out
+    for (u32 i = 0; list.first && i < count();) {
+        Ref<Failure> place; place.address = list.first.address + at;
+        Failure& failure = *place.get();
         failure.secondsLeft -= speed * seconds;
-        if (failure.secondsLeft > 0.0f) { ++i; continue; }
+        if (!(failure.secondsLeft <= 0.0f)) { ++i; at += sizeof(Failure); continue; }
         struct Over : Note<s32> { s32 unknown24 = 0; u8 unknown28 = 0; using Note::Note; };
-        const s32 kind = failure.kind;
         failureIsOver(r->ship.get(), failure.name);
+        const s32 kind = failure.kind;                                       // read after the call, as the exe
         send(r->ship.get(), Over(155, ::game::exe::vtable::RepairOverMessage, kind), kToAll);
-        if (i >= r->failures.size()) break;                                  // somebody cleared the list
-        Failure& last = *(r->failures.end() - 1);
-        Failure& hole = r->failures[i];
-        if (&hole != &last) {
-            hole.kind = last.kind;
-            hole.name.assign(last.name.view());
-            hole.secondsLeft = last.secondsLeft;
+        if (list.first.address > list.last.address) ::game::call<void>(::game::exe::fn::crt::invalidParameter, 0);
+        const u32 lastAt = list.last.address - sizeof(Failure);
+        if (lastAt > list.last.address || lastAt < list.first.address) ::game::call<void>(::game::exe::fn::crt::invalidParameter, 0);
+        Ref<Failure> lastPlace; lastPlace.address = lastAt;
+        Failure& last = *lastPlace.get();
+        failure.kind = last.kind;
+        if (&failure.name != &last.name) {
+            thiscall<void, ::game::exe::fn::other::BSP_NativeString_Resize>(&failure.name, last.name.length, 1);
+            if (last.name.length != 0) ::game::call<void>(::game::exe::fn::other::memcpy, 0, {failure.name.characters.address, last.name.characters.address, static_cast<u32>(failure.name.length)});
         }
-        last.name.destroy();
-        setRef(r->failures.last, &last);
+        failure.secondsLeft = last.secondsLeft;
+        const u32 size = list.first ? count() : 0;
+        ::game::call<void>(::game::exe::fn::ships::function_93BA80, &list, {size - 1, 0u, 0u, 0u, 0u});   // resize(size - 1, an empty Failure)
     }
 }
 // fire and water cost health for a time; the crew makes every second of it cheaper, not shorter

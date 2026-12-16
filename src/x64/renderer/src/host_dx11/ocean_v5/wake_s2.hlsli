@@ -1,13 +1,14 @@
 // wake_s2.hlsli - ship wake S2/S3 (16/12): one analytic height field per ship + a foam history texture.
 // The formulas are the ones of the offline study MOD\agents\claude1\wake_viz_1612\README.md (wakeviz.py, same names):
 //   height = near field (bow hump, bow ridge, hull trough, stern hump) + Kelvin(bow) - 0.6 Kelvin(stern), closed-form stationary phase
-//   (19.47 deg cusp, transverse + divergent waves); the trail coordinates bend on a circle when the ship turns.
+//   (19.47 deg cusp, transverse + divergent waves), in trail coordinates along the PATH the ship really sailed (wkP / wkQ, v9).
 // Used by: the ocean VS (text injected by the host into the translated ocean_vertexsampler VS: Position.y += wkHeight), PS_OceanV5 with
 // V5_WAKE=1 (exact normals + foam from the history texture) and CS_WakeFoam (wake_foam_cs.hlsl: seeds, decay, spreading of the foam).
 // Everything reads cbWake at b3, filled by the host (bsp_r4host_wake.inl, wakeh::fill): no ship = wkHead.x = 0 = nothing happens.
 #ifndef WAKE_S2_HLSLI
 #define WAKE_S2_HLSLI
 #define WAKE_MAX 16
+#define WAKE_PTS 32      // v9: path anchors per ship (bow, midship now, then the midship path history, newest first)
 cbuffer cbWake : register(b3) {
     float4 wkHead;           // x = ships, y = share of the game's own trail (ocean_v5_wake_oldtrail / 100), z = normal gain, w = camera fade start (m)
     float4 wkBox;            // world box round every footprint: min x, min z, max x, max z
@@ -19,10 +20,12 @@ cbuffer cbWake : register(b3) {
     float4 wkA[WAKE_MAX];    // xy = bow (world x, z), zw = forward F (unit, the way the ship moves); the turn side is n = (F.y, -F.x)
     float4 wkB[WAKE_MAX];    // x = L, y = B, z = V (m/s), w = k0 = g / V^2
     float4 wkC[WAKE_MAX];    // x = C_K = 0.4 h_bow, y = sigma_h = 0.25 B, z = h_bow, w = h_mid
-    float4 wkD[WAKE_MAX];    // x = w_r, y = signed turn radius Rs (> 0: turning toward n, 0 = straight), z = turn 0..1, w = a_churn
+    float4 wkD[WAKE_MAX];    // x = w_r, y = signed turn radius Rs (> 0: turning toward n, 0 = straight; only its sign is used: CS turn skid side), z = turn 0..1, w = a_churn
     float4 wkE[WAKE_MAX];    // xy = centre of the bounding circle (world), z = radius^2, w = s_bow
     float4 wkF[WAKE_MAX];    // x = s_wash, y = plane, z = phi = hull fullness 0 (fine destroyer) .. 1 (battleship) (19/12, was 1/L, unused), w = reach of the Kelvin field (m)
-    float4 wkH[WAKE_MAX];    // v8 (20/12): x = tan of the arm half-angle (Kelvin 19.47 deg, narrower above Fr 0.59), y = Fr, z = Froude gate 0..1 of the wash, w = unused
+    float4 wkH[WAKE_MAX];    // v8 (20/12): x = tan of the arm half-angle (Kelvin 19.47 deg, narrower above Fr 0.59), y = Fr, z = Froude gate 0..1 of the wash, w = path anchors (v9)
+    float4 wkP[WAKE_MAX * WAKE_PTS];   // v9 path anchor k of ship i at [i * WAKE_PTS + k]: xy = world x, z; zw = unit tangent (the way the ship went there)
+    float4 wkQ[WAKE_MAX * WAKE_PTS];   // v9: x = metres behind the bow along the path, y = age of that water (s since the midship passed), zw = unused
 };
 static const float WK_PI = 3.14159265;
 // v6 (19/12, owner: destroyer = narrow long hull wave, battleship = wide) - SHIP_WAKE_K, one formula from the class data, phi from the host:
@@ -31,19 +34,37 @@ float wkRidgeS(int i) { return 0.22 + 0.14 * wkF[i].z; }
 float wkRidgeL(int i) { return wkB[i].x * (0.26 - 0.08 * wkF[i].z); }
 float wkKa(int i) { return clamp(sqrt(max(wkC[i].z, 0.0) / 0.6), 0.5, 1.5); }
 
-// ---- trail coordinates: x = metres behind the bow along the (bent) course, y = metres toward n; gx, gy = their world gradients
-void wkTrail(int i, float2 p, out float x, out float y, out float2 gx, out float2 gy) {
-    float2 F = wkA[i].zw, n = float2(F.y, -F.x), d = p - wkA[i].xy;
-    float Rs = wkD[i].y;
-    if (abs(Rs) < 1.0) { x = -dot(d, F); y = dot(d, n); gx = -F; gy = n; return; }
-    float sg = Rs > 0.0 ? 1.0 : -1.0, R = abs(Rs);
-    float2 q = d - n * Rs;                       // from the turn centre
-    float r = max(length(q), 1e-3); float2 ur = q / r;
-    float2 b0 = -n * sg;                         // unit radius from the centre to the bow
-    float ang = atan2(b0.x * ur.y - b0.y * ur.x, dot(b0, ur));
-    x = R * sg * ang; y = sg * (R - r);
-    gx = R * sg * float2(-ur.y, ur.x) / r; gy = -sg * ur;
+// ---- trail coordinates (v9, 21/12, owner on B10.47: "when turning, the waves turn by themselves instead of the ship leaving a wake; after
+// the turn they jump"). Was: a circle through the CURRENT bow with radius V / current yaw rate, so the whole V swung with the heading and
+// snapped straight when the rudder came back. Now: the path the ship really sailed, kept by the host (wkP / wkQ: bow, midship, then the
+// midship anchors laid every ds metres and never moved). Each segment k..k+1 is swept by the normal of its tangent, interpolated
+// (T0 + s (T1 - T0)): p belongs to the s where dot(p - C(s), T(s)) = 0 (a quadratic), so the normal lines of neighbours coincide and the
+// coordinates are continuous; inside a tight turn (several valid segments) the nearest path wins.
+// x = metres behind the bow along the path, y = metres toward n = (T.y, -T.x) of that path point, gx, gy = world gradients,
+// age = seconds since the midship passed there, tg = path tangent there. x < 0: p is not beside the path (ahead of the bow / past its end).
+void wkTrailA(int i, float2 p, out float x, out float y, out float2 gx, out float2 gy, out float age, out float2 tg) {
+    x = -1.0; y = 0.0; gx = 0.0; gy = 0.0; age = 0.0; tg = wkA[i].zw;
+    int n = (int)wkH[i].w, b = i * WAKE_PTS; float best = 1e30;
+    [loop] for (int k = 0; k + 1 < n; k++) {
+        float4 A = wkP[b + k], C = wkP[b + k + 1];
+        float2 d0 = p - A.xy, D = C.xy - A.xy;
+        float c = dot(d0, A.zw);
+        if (c > 0.0 || dot(p - C.xy, C.zw) < 0.0 || dot(D, D) < 0.25) continue;   // not between the two normal lines (or a 0.5 m stub)
+        float2 dT = C.zw - A.zw;
+        float qa = -dot(D, dT), qb = dot(d0, dT) - dot(D, A.zw);                     // f(s) = c + qb s + qa s^2, f(0) <= 0 <= f(1)
+        float s = saturate(-2.0 * c / max(qb + sqrt(max(qb * qb - 4.0 * qa * c, 0.0)), 1e-4));
+        float2 Tu = A.zw + s * dT, r = d0 - s * D, Th = Tu * rsqrt(max(dot(Tu, Tu), 1e-8)), N = float2(Th.y, -Th.x);
+        float yy = dot(r, N);
+        [branch] if (abs(yy) < best) {
+            best = abs(yy);
+            float4 Qa = wkQ[b + k], Qc = wkQ[b + k + 1];
+            float fs = max(dot(-D, Tu) + dot(r, dT), 0.2 * length(D));               // df/ds > 0 (bounded inside a tight turn)
+            x = lerp(Qa.x, Qc.x, s); y = yy; age = lerp(Qa.y, Qc.y, s); tg = Th;
+            gx = -(Qc.x - Qa.x) / fs * Tu; gy = N;
+        }
+    }
 }
+void wkTrail(int i, float2 p, out float x, out float y, out float2 gx, out float2 gy) { float a; float2 t; wkTrailA(i, p, x, y, gx, gy, a, t); }
 
 // ---- Kelvin field of one point source (x behind it, y across): (h, dh/dx, dh/dy), aa = anti-alias length (m)
 float3 wkKelvin(float x, float y, float k0, float C, float sigh, float aa, float rnear) {
@@ -74,15 +95,13 @@ float wkHalfBeam(float u, float L, float B) {
 }
 
 // ---- structural height of ship i at p: (h, dh/dx, dh/dz) in world space. Cheap reject outside the bounding circle.
-float3 wkShip(int i, float2 p, float aa) {
-    float2 q0 = p - wkE[i].xy;
-    if (dot(q0, q0) > wkE[i].z) return 0.0;
+// x, y, gx, gy: wkTrail of p (computed once by the caller for the arms too)
+float3 wkShipT(int i, float2 p, float aa, float x, float y, float2 gx, float2 gy) {
     float L = wkB[i].x, B = wkB[i].y, k0 = wkB[i].w;
     float CK = wkC[i].x, sigh = wkC[i].y, hb = wkC[i].z, hm = wkC[i].w, wr = wkD[i].x;
     float2 F = wkA[i].zw, n = float2(F.y, -F.x);
     float3 o = 0.0;
     // Kelvin: bow source minus 0.6 x the stern source, in trail coordinates
-    float x, y; float2 gx, gy; wkTrail(i, p, x, y, gx, gy);
     [branch] if (x > 0.0 && x < wkF[i].w) {
         float rn = 0.15 * L + 0.5 * B;
         float3 k = wkKelvin(x, y, k0, CK, sigh, aa, rn) - 0.6 * wkKelvin(x - L, y, k0, CK, sigh, aa, rn);
@@ -110,6 +129,13 @@ float3 wkShip(int i, float2 p, float aa) {
         o += float3(h, -hu * F + hv * n);
     }
     return o;
+}
+
+float3 wkShip(int i, float2 p, float aa) {
+    float2 q0 = p - wkE[i].xy;
+    if (dot(q0, q0) > wkE[i].z) return 0.0;
+    float x, y; float2 gx, gy; wkTrail(i, p, x, y, gx, gy);
+    return wkShipT(i, p, aa, x, y, gx, gy);
 }
 
 // sum over the ships: (h, dh/dx, dh/dz), height clamped so no wave climbs over a deck
@@ -170,9 +196,8 @@ float wkNearFoam(int i, float2 p) {
 //   - length: e-fold 2.5 L, gone by 8 L (was e-fold 3 L, to the reach); the foam line narrows with distance instead of widening;
 //   - the foam line keeps at least 1.5 pixels of width far away (visible from the air at 1-2 km).
 // Returns (foam, dh/dx, dh/dz, h) world.
-float4 wkArm(int i, float2 p, float aa) {
+float4 wkArmT(int i, float2 p, float aa, float x, float y, float2 gx, float2 gy) {
     float L = wkB[i].x, k0 = wkB[i].w, Fr = wkH[i].y, tA = wkH[i].x;
-    float x, y; float2 gx, gy; wkTrail(i, p, x, y, gx, gy);
     if (x <= 0.0 || x > min(wkF[i].w, 8.0 * L)) return 0.0;
     float B = wkB[i].y, ka = wkKa(i), ay = abs(y), dm = ay - tA * x;   // metres across the cusp line
     float wl0 = 0.04 * B + 0.5 + 0.004 * x, wl = clamp(2.5 * aa, wl0, 2.0 * wl0), wb = 0.5 * B + 0.03 * x;   // v8c: at most 2x wider far away (grazing pixels are long: wide pale bands)
@@ -188,6 +213,20 @@ float4 wkArm(int i, float2 p, float aa) {
     float c = -(hA * kc + 0.13 * ka * sp * fx * win * exp(-(kc * aa) * (kc * aa))) * sn + 0.06 * ka * sp * fx * win * exp(-9.0 * (kc * aa) * (kc * aa)) * cos(3.0 * pc + 1.3);
     float2 g = c * gx - c * 0.7071 * (y >= 0.0 ? 1.0 : -1.0) * gy;
     return float4(foam, g, hA * cs);
+}
+// v9: hull + Kelvin height and the arm crests of every ship, one path walk per ship (the sea VS): (h clamped as wkStruct, dh/dx, dh/dz)
+float3 wkStructArms(float2 p, float aa) {
+    float3 o = 0.0; float ha = 0.0;
+    [loop] for (int i = 0; i < (int)wkHead.x; i++) {
+        float2 q0 = p - wkE[i].xy;
+        [branch] if (dot(q0, q0) < wkE[i].z) {
+            float x, y; float2 gx, gy; wkTrail(i, p, x, y, gx, gy);
+            o += wkShipT(i, p, aa, x, y, gx, gy);
+            float4 am = wkArmT(i, p, aa, x, y, gx, gy); ha += am.w; o.yz += am.yz;
+        }
+    }
+    o.x = clamp(o.x, -1.5, 4.5) + ha;
+    return o;
 }
 
 // streaks along the course Fq: value-noise fbm stretched x6.7 along Fq, its across coordinate wiggled by a 9 m warp; ~uniform 0..1.
@@ -235,12 +274,12 @@ float wkStreakAged(float2 p, float th, float fp, float age) {
 // v8: the stern wash of ship i where the foam history does not reach (camera > ~700 m from the water: owner's carrier at 1-2 km showed no
 // wake). Same model as the CS on the trail: seed s_wash over 0.6 B at the transom, decay exp(-t / tau), spreading sqrt(w0^2 + 4 D t),
 // t = seconds since the stern passed. Returns (thick, slick); fades with the age of the water, not with the camera distance.
-float2 wkFarWash(int i, float2 p) {
+// v9: t from the path age (each anchor keeps the time the midship passed it): a ship that slowed down in a turn leaves older water.
+float2 wkFarWashT(int i, float x, float y, float age) {
     float L = wkB[i].x, B = wkB[i].y, V = wkB[i].z, sw = wkF[i].x, pl = wkF[i].y;
     if (sw <= 0.001) return 0.0;
-    float x, y; float2 gx, gy; wkTrail(i, p, x, y, gx, gy);
     if (x < 0.9 * L || x > wkF[i].w) return 0.0;
-    float t = max(x - 1.05 * L, 0.0) / max(V, 1.0), ramp = smoothstep(0.9 * L, 1.0 * L, x);   // as the CS seed: in from 0.9 L
+    float t = max(age - 0.55 * L / max(V, 1.0), 0.0), ramp = smoothstep(0.9 * L, 1.0 * L, x);   // as the CS seed: in from 0.9 L
     float Hs = wkLight.w, tauT = 30.0 / (1.0 + Hs / 2.0), tauS = 150.0 / (1.0 + Hs / 3.0);
     float w0 = 0.6 * B * (1.0 + pl), wT = sqrt(w0 * w0 + 4.0 * (0.008 * B * V + 0.2) * t), wS = sqrt(w0 * w0 + 4.0 * (0.02 * B * V + 0.5) * t);   // D as the host (v8c)
     float th = saturate(sw * (1.0 + 0.8 * pl)) * ramp * exp(-t / tauT) * (w0 / wT) * exp(-(y * y) / (wT * wT));

@@ -267,7 +267,7 @@ extern "C" const x32::Fn k3a_00B61C70 = GAME_MEMBER(SingletonLifetimeClient_Cons
 extern "C" const x32::Fn k3a_00B61C90 = GAME_MEMBER(function_B61C90); extern "C" void k3_00B61C90(x32::Cpu& c) { k3a_00B61C90(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B850F0 = GAME_REGISTERS(Model_SetTextureSlotAll_Provisional); extern "C" void k3_00B850F0(x32::Cpu& c) { k3a_00B850F0(c); }   // K3 direct target
 extern "C" const x32::Fn k3a_00B93390 = GAME_REGISTERS(StructuredReader_ReadLightingRecord); extern "C" void k3_00B93390(x32::Cpu& c) { k3a_00B93390(c); }   // K3 direct target
-extern "C" const x32::Fn k3a_00B937A0 = GAME_STDCALL(Material_ReadLightingSettingsField); extern "C" void k3_00B937A0(x32::Cpu& c) { k3a_00B937A0(c); }   // K3 direct target
+// k3_00B937A0 moved to scene/mesh.cpp (17/12 lane B: lane E2 made that row the winner, auto text pinned off; was K3_BYPASS)
 extern "C" const x32::Fn k3a_00B7C290 = GAME_MEMBER(AmbientLight_Construct); extern "C" void k3_00B7C290(x32::Cpu& c) { k3a_00B7C290(c); }   // K3 direct target
 const bool installed = install(rows);
 }  // namespace

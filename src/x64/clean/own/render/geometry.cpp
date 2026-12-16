@@ -84,7 +84,7 @@ void forgetSections(Geometry* self) {                                     // as 
         Section* section = self->sections[i].get();
         if (_InterlockedDecrement(reinterpret_cast<long*>(&section->users)) == 0) callVirtual(section, 0);
     }
-    self->sectionCount = 0;
+    call(::game::exe::fn::sectionArray::resize, &self->sections, {0});  // the array's resize(0), as the exe (a capacity below 0 first makes room)
 }
 
 // ---- materials

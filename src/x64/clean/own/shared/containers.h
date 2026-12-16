@@ -67,7 +67,10 @@ template <class T> struct Array {
         return to > from ? static_cast<s32>((to - from) / static_cast<u32>(sizeof(T))) : 0;
     }
     bool isEmpty() const { return count == 0; }
-    T* place(s32 i) const { return items.address + static_cast<u32>(i) * static_cast<u32>(sizeof(T)) != 0 ? &items[i] : nullptr; }   // where a new element goes; the game's placement new skips a null place
+    T* place(s32 i) const {                                               // where a new element goes, a 32-bit address as the game computes it (it wraps past 4 GB);
+        Ref<T> to; to.address = items.address + static_cast<u32>(i) * static_cast<u32>(sizeof(T));   // the game's placement new skips a null place
+        return to.address != 0 ? to.get() : nullptr;
+    }
 
     void reserve(s32 wanted) {
         wanted = std::max(wanted, 1);
@@ -118,7 +121,8 @@ template <class T> struct Vector {
         for (u32 at = first.address; at != last.address; at += sizeof(T)) {
             if (at >= last.address) complain();
             Ref<T> item; item.address = at;
-            each(*item.get());
+            if constexpr (std::is_same_v<decltype(each(*item.get())), bool>) { if (each(*item.get())) return; }   // a bool answer true = found, stop
+            else each(*item.get());
         }
     }
     T& operator[](s32 i) const { return first.get()[i]; }
@@ -220,14 +224,15 @@ template <class T> struct List {
     }
     void clear() {
         if (!head) return;
-        for (Node* node = head->next.get(); node != head.get();) {
+        Node* node = head->next.get();                                    // as the library (7F7070, 487110): the ring is closed and the count is 0 first,
+        head->next = head->previous = head;                               // then the old nodes are walked until the head comes again
+        count = 0;
+        while (node != head.get()) {
             Node* next = node->next.get();
             Element<T>::end(node->value);
             release(node);
             node = next;
         }
-        head->next = head->previous = head;
-        count = 0;
     }
     void destroy() {
         clear();

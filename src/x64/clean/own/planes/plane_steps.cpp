@@ -427,8 +427,9 @@ void leftMap(Plane* p, u32 zone) {
 
 // ---- the end
 void chooseDeath(Plane* p) {                                                 // the numbers of PlaneGlobals are shares of 1
-    if (at<float>(p, 0x370) > 0.0f) return;
-    const float explodes = tuningNumber(0x10), later = explodes + tuningNumber(0x14), powerless = later + tuningNumber(0x1C), dice = callFloat(::game::exe::fn::random::between, 0, {0.0f, 1.0f});
+    const float explodes = tuningNumber(0x10), later = explodes + tuningNumber(0x14), powerless = later + tuningNumber(0x1C);   // as 7CA8A0: read before the test
+    if (!(at<float>(p, 0x370) <= 0.0f)) return;                              // comiss: a NaN life also returns
+    const float dice = callFloat(::game::exe::fn::random::between, 0, {0.0f, 1.0f});
     if (p->rammed) return die(p, "explosion");
     constexpr u32 kLeftWing = 0, kRightWing = 1;
     if (p->lastHitPart <= kRightWing && dice < tuningNumber(0x18)) return die(p, p->lastHitPart == kLeftWing ? "leftspinning" : "rightspinning");

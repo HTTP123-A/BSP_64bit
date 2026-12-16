@@ -4,6 +4,7 @@
 #include "storage.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 #include "files.h"
+#include <set>
 
 namespace ultra { void Log(const char*, ...); }   // the boot log (global, as in perf_overlay_option.cpp)
 namespace mission {
@@ -92,17 +93,6 @@ void Storage::openBlock() {
     blockUsed = 0;
     writeState = 1;
 }
-void Storage::append(std::string_view text) {
-    while (blockUsed + static_cast<s32>(text.size()) >= kBlockSize) {     // more than one new block: the game had no room for that
-        const s32 room = kBlockSize - blockUsed;
-        std::memcpy(block.get() + blockUsed, text.data(), static_cast<size_t>(room));
-        blockUsed = kBlockSize;
-        packBlock();
-        text.remove_prefix(static_cast<size_t>(room));
-    }
-    std::memcpy(block.get() + blockUsed, text.data(), text.size());
-    blockUsed += static_cast<s32>(text.size());
-}
 void Storage::packBlock() {
     const s32 most = blockUsed + blockUsed / 1000 + 12;                   // what zlib may need
     u32 size = static_cast<u32>(most);
@@ -172,6 +162,30 @@ bool containerIsWhole(const std::string& path, std::string& bytes) {
     return isWhole;
 }
 }  // namespace
+// A profile whose files are not whole is not offered to the game: before the game reads anything, all its files (and the mark "valid") are set aside as
+// *.bad, so it starts as a new player, the state of a first start (B10.47 damaged-save runs: a failed load in the title flow left the game in
+// XenonSystemManager state 7 for ever, the message of the failed load can not be shown yet; the owner's second PC shows the same stop). Looked at once per name.
+bool Storage::profileIsSound(const String& name) const {
+    static std::set<std::string> looked;
+    const std::string key(name.view());
+    if (!looked.insert(key).second) return true;
+    bool isSound = files::exists(pathOf(name, "player"));                       // "valid" without a player file is no profile (writeAll makes quick, player, then valid)
+    for (const char* file : {"quick", "player", "game"}) {
+        std::string bytes;
+        if (!containerIsWhole(pathOf(name, file), bytes)) isSound = false;
+    }
+    if (isSound) return true;
+    for (const char* file : {"quick", "player", "game"}) {
+        const std::string path = pathOf(name, file);
+        std::string bytes;
+        const bool isWhole = containerIsWhole(path, bytes);
+        if (!bytes.empty() || !isWhole) setAside(path, bytes);                  // not a file that cannot be read now (locked): that one stays
+    }
+    files::erase(pathOf(name, "valid"));
+    ultra::Log("storage: profile %s has a broken file: all its files and the mark valid are set aside as .bad, it starts as a new player", key.c_str());
+    return false;
+}
+
 void Storage::loadFile() {
     hasFailed = 0;
     const std::string path = pathOf(readName, readKind == kSettings ? "quick" : readKind == kProfile ? "player" : "game");
@@ -224,7 +238,17 @@ void checkAgain(Storage* storage) {
     storage->canWrite = 1;                                                // on a PC there is always a place
     storage->result = storage->hasFailed ? Storage::kFailed : Storage::kReady;
 }
-void appendText(Storage* storage, const String* text) { storage->append(text->view()); }
+void appendText(Storage* storage, const String* text) {                  // BD49B0: one block at most is filled up; the rest goes to the new block in one copy
+    const s32 length = text->length;
+    const u32 from = text->characters ? text->characters.address : exe::var::mission::emptyText;   // no text: the game's empty one
+    const auto copy = [&](u32 source, s32 size) { Ref<const char> at; at.address = source; std::memcpy(storage->block.get() + storage->blockUsed, at.get(), static_cast<size_t>(size)); };
+    if (storage->blockUsed + length < Storage::kBlockSize) { copy(from, length); storage->blockUsed += length; return; }
+    const s32 room = Storage::kBlockSize - storage->blockUsed;
+    if (room > 0) { copy(from, room); storage->blockUsed += room; }
+    storage->packBlock();
+    copy(from + static_cast<u32>(room), length - room);
+    storage->blockUsed += length - room;
+}
 void copyPrompt(const Storage* storage, String* text, u8* hasYes, u8* hasNo, u8* hasOk) {
     if (text != &storage->prompt) text->assign(storage->prompt.view());
     *hasYes = storage->promptHasYes;
