@@ -46,7 +46,7 @@ void writeKeysText(Cpu& c) { fileWritten() += keysText; leave(c, 1); }
 void realSettings() {
     constexpr u32 kAppendToFile = 0xBD49B0;
     resetGlobals = true;
-    standIn(kAppendToFile, appendToFile); standIn(calls::kWriteKeyboard, writeKeysText);
+    standIn(kAppendToFile, appendToFile); standIn(::game::exe::fn::mission::writeKeyboard, writeKeysText);
     for (const std::string& name : realSaves("quick", ".lua")) {
         const std::string file = realSave(name.c_str());
         std::printf("%s, %zu bytes of text\n", name.c_str(), file.size());
@@ -62,14 +62,14 @@ void realSettings() {
             table[0x41] = hostFunction(cardOf);
             u32* renderer = fresh<u32>(1);
             renderer[0] = addressOf(table);
-            game::global<u32>(calls::kRenderer) = addressOf(renderer);
+            game::global<u32>(::game::exe::var::mission::renderer) = addressOf(renderer);
             test::run(file);
             auto* s = fresh<Settings>();
             run(0x8D6DC0, s, {newReader(world)});
             if (function == 0x8D6DC0) return *s;
             fileWritten().clear();
             auto* writer = fresh<FileWriter>();
-            writer->table = calls::kFileWriterTable;
+            writer->table = ::game::exe::vtable::FileWriter;
             run(function, s, {writer});
             return *s;
         };
@@ -89,13 +89,13 @@ template <class Make> void onSettings(const char* name, u32 function, Make make)
         table[0x41] = hostFunction(cardOf);
         u32* renderer = fresh<u32>(1);
         renderer[0] = addressOf(table);
-        game::global<u32>(calls::kRenderer) = addressOf(renderer);
+        game::global<u32>(::game::exe::var::mission::renderer) = addressOf(renderer);
         return make(run, r, *newSettings(r));
     });
 }
 void settings() {
-    standIn(calls::kWriteOptionsText, writeText); standIn(calls::kInputSettings, inputSettings); standIn(calls::kWriteKeyboard, writeKeys); standIn(calls::kReadKeyboard, readKeys);
-    standIn(calls::kSetXboxCompatible, setCompatible); standIn(calls::kStorageCheckAgain, checkAgain); standIn(calls::kStorageRead, readFile); standIn(calls::kAfterStorage, thenCall);
+    standIn(::game::exe::fn::mission::writeOptionsText, writeText); standIn(::game::exe::fn::mission::inputSettings, inputSettings); standIn(::game::exe::fn::mission::writeKeyboard, writeKeys); standIn(::game::exe::fn::mission::readKeyboard, readKeys);
+    standIn(::game::exe::fn::mission::setXboxCompatible, setCompatible); standIn(::game::exe::fn::mission::storageCheckAgain, checkAgain); standIn(::game::exe::fn::mission::storageRead, readFile); standIn(::game::exe::fn::mission::afterStorage, thenCall);
     onSettings("Settings::write", 0x8D64A0, [](Run& run, Random&, Settings& s) { run(0x8D64A0, &s, {newArchive(true)}); return show(s); });
     onSettings("Settings::read", 0x8D6DC0, [](Run& run, Random& r, Settings& s) {
         s.write(*newArchive(true));
@@ -112,10 +112,10 @@ void settings() {
         table[7] = hostFunction(settingsFile);
         *reinterpret_cast<u32*>(files) = addressOf(table);
         files[0x21] = r.chance(80); files[0x30] = r.chance(70);
-        game::global<u32>(calls::kStorage) = addressOf(files);
+        game::global<u32>(::game::exe::var::mission::storage) = addressOf(files);
         profile().saveName.construct(r.chance(20) ? "" : "player");
         run(0x8D7A50, &s, {r.chance(70) ? hostFunction(whenDone) : 0});
-        return say("%X ", game::global<u32>(calls::kWhenSettingsRead)) + show(s);
+        return say("%X ", game::global<u32>(::game::exe::var::mission::whenSettingsRead)) + show(s);
     });
     realSettings();
 }

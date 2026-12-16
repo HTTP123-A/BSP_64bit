@@ -20,12 +20,12 @@ TITLE = []                                                                      
 # The game calls XShowSigninUI itself at start (~13 s, before the films), so the profile screen is up without a key; after the choice the
 # title film (pacifictheme.bik, "press Enter") waits for one Enter, then the main menu opens (seen on the Lenovo 16/12 09:1x).
 RUN1 = TITLE + ['until:screen open (0 profiles:120', 'w:3', 'front', 'w:1', 'shot:01_new_profile', 'key:84', 'key:69', 'key:83', 'key:84', 'w:1', 'shot:02_typed',
-                'key:13', 'until:signed in as:20', 'until:pacifictheme.bik:120', 'w:3', 'shot:03_title', 'key:13', 'until:top page:60', 'w:5', 'shot:04_main_menu', 'altf4', 'w:3', 'shot:04b_after_altf4', 'w:7']
+                'key:13', 'until:signed in as:20', 'until:pacifictheme.bik:120', 'w:3', 'shot:03_title', 'key:13', 'until:top page:60', 'w:5', 'shot:04_main_menu', 'altf4', 'w:3', 'shot:04b_after_altf4', 'key:37', 'key:13', 'w:7']
 SAVE = r'BSP64\user\user_folders\csidl_5\Battlestations-Pacific\save\0'
 DAMAGE = (('run2', "$f = '%s\\player'; $b = [IO.File]::ReadAllBytes($f); [IO.File]::WriteAllBytes($f, [byte[]]$b[0..([int]($b.Length / 2) - 1)])"),
           ('run3', "[IO.File]::WriteAllBytes('%s\\player', [byte[]]@()); $r = New-Object Random 7; $j = New-Object byte[] 300; $r.NextBytes($j); [IO.File]::WriteAllBytes('%s\\quick', $j)"),
           ('run4', "Remove-Item '%s\\valid' -EA 0; $r = New-Object Random 9; $j = New-Object byte[] 304; $r.NextBytes($j); [IO.File]::WriteAllBytes('%s\\player', $j)"))
-RUN2 = TITLE + ['until:screen open (1 profiles:120', 'w:3', 'front', 'w:1', 'shot:05_list', 'key:13', 'until:signed in as:20', 'until:pacifictheme.bik:120', 'w:3', 'key:13', 'until:top page:60', 'w:5', 'shot:06_main_menu', 'altf4', 'w:3', 'shot:06b_after_altf4', 'w:7']
+RUN2 = TITLE + ['until:screen open (1 profiles:120', 'w:3', 'front', 'w:1', 'shot:05_list', 'key:13', 'until:signed in as:20', 'until:pacifictheme.bik:120', 'w:3', 'key:13', 'until:top page:60', 'w:5', 'shot:06_main_menu', 'altf4', 'w:3', 'shot:06b_after_altf4', 'key:37', 'key:13', 'w:7']
 
 
 def main():

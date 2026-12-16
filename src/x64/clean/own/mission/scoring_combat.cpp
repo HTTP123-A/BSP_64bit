@@ -5,13 +5,13 @@ namespace mission {
 namespace {
 enum Weapon : s32 { kWeapon9 = 9, kWeapon10 = 10 };
 enum Relation : s32 { kOwn, kEnemy, kNeutral };
-Relation relation(s32 side, s32 other) { return game::callRegisters<Relation>(calls::kRelation, side, other); }
+Relation relation(s32 side, s32 other) { return game::callRegisters<Relation>(exe::fn::entity::areHostile, side, other); }
 bool isPlayer(u32 player) { return player < kPlayerCount; }
-float now() { return game::global<float>(calls::kTime); }
+float now() { return game::global<float>(exe::var::gameTime); }
 s32 sideOf(u32 player) { return theGame().players[player]->side; }
 // the thing that hit, as a shot; none for a unit that rams
 Shot* shotOf(const Hit* hit) { return callVirtual<Shot*>(hit->source.get(), 66); }
-void freshPlace(Unit* unit) { if (!unit->isPlaceFresh) call(calls::kFreshPlace, unit); }
+void freshPlace(Unit* unit) { if (!unit->isPlaceFresh) call(exe::fn::entity::refreshWorld, unit); }
 float distance(Unit* a, Unit* b) {
     freshPlace(a);
     freshPlace(b);
@@ -45,7 +45,7 @@ void countForAward(Scoring& scoring, u32 player, const char* counter, const char
 static void countLoss(Scoring& scoring, Unit* victim) {
     if (victim->side != 0 && victim->side != 1) return;
     for (s32 i = 0; i < kPlayerCount; ++i) {
-        if (call<s32>(calls::kLossSlot, victim) != i && victim->side == sideOf(i)) continue;                        // a loss of the own side counts for its player only
+        if (call<s32>(exe::fn::mission::lossSlot, victim) != i && victim->side == sideOf(i)) continue;                        // a loss of the own side counts for its player only
         ScoreRecord& record = scoring.records[i];
         ++valueOf(victim->side == 0 ? record.alliedLosses : record.japaneseLosses, victim->className());
     }
@@ -84,7 +84,7 @@ void Scoring::recordKill(Unit* victim) {
     story.deadlyWeapon = last.weapon;
     story.isKillCredited = last.isCredited != 0;
     const bool canLimp = attacker->isA(kPlane) || attacker->isA(kKind07) || attacker->isA(kKind0A) || attacker->isA(kKind09);
-    if (canLimp && victim->side != attacker->side && attacker->lastPlayer != 0 && game::callFloat(calls::kUnitHealth, attacker) * 100.0 <= limitOf("GA_WY")) grant(last.player, OwnedString("GA_WY"), 1);
+    if (canLimp && victim->side != attacker->side && attacker->lastPlayer != 0 && game::callFloat(exe::fn::entity::health, attacker) * 100.0 <= limitOf("GA_WY")) grant(last.player, OwnedString("GA_WY"), 1);
 }
 
 // ---- a unit is hit
@@ -113,7 +113,7 @@ void countShot(Scoring& scoring, Unit* victim, Unit* source, const Shot& shot, u
     ScoreRecord& record = scoring.records[player];
     if (victim->isA(kShip) && source->isA(kKind17) && relation(source->side, victim->side) != kOwn && source->lastPlayer == player) {
         const OwnedString award("RUA_KU");
-        if (game::callVirtualFloat(source, 0x81) >= static_cast<float>(limitOf("RUA_KU")) && !has(record.awards, award)) scoring.grant(player, award, 1);
+        if (game::callVirtualFloat(source, 129) >= static_cast<float>(limitOf("RUA_KU")) && !has(record.awards, award)) scoring.grant(player, award, 1);
     }
     hud().scores->isFresh = 0;
     const s32 weapon = shot.kind->weapon;
@@ -151,7 +151,7 @@ void Scoring::recordHit(Unit* victim, const Hit* hit) {
     Unit* source = hit->source.get();
     Shot* shot = shotOf(hit);
     if (!shot) {                                                          // a ship runs into another one
-        if (!source->isA(kShip) || !call<bool>(calls::kHasDepthCharges, source) || !isPlayer(source->player)) return;
+        if (!source->isA(kShip) || !call<bool>(exe::fn::plane::isKamikaze, source) || !isPlayer(source->player)) return;
         s32& damage = countOf(records[source->player].playerDamages, source->category(), relation(source->side, victim->side), victim->category());
         damage = static_cast<s32>(static_cast<float>(damage) + hit->damage);
         return;
@@ -180,7 +180,7 @@ void Scoring::recordFailure(Unit* victim, const Hit* hit, s32 component) {
     if (!shot->isFailureCounted && isPlayer(shot->player)) {
         const Unit* shooter = shot->shooter.get();
         if (shooter) {
-            const u32 gunner = (&shooter->commander)[call<s32>(calls::kWeaponSlot, shot->kind.get())];
+            const u32 gunner = (&shooter->commander)[call<s32>(exe::fn::mission::weaponSlot, shot->kind.get())];
             if (shot->player == gunner && victim->side != sideOf(gunner)) ++records[gunner].counter190;
         }
         if (victim->side != hit->source->side && victim->isA(kShip) && shooter && shooter->isA(kKind12) && component == kPart8) countForAward(*this, shot->player, "Counter_RUA_DBU", "RUA_DBU");

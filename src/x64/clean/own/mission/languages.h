@@ -2,9 +2,10 @@
 #pragma once
 #include "mission_game.h"
 
+namespace mission { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace mission {
 struct Language { String textFile, id, voiceFolder, fontFolder; };
-inline game::Array<Language>& languages() { return game::global<game::Array<Language>>(calls::kLanguages); }
+inline game::Array<Language>& languages() { return game::global<game::Array<Language>>(exe::var::mission::languages); }
 void findLanguages();
 }  // namespace mission
 

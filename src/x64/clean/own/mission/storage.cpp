@@ -31,7 +31,7 @@ files::Content unpack(const files::Content& file) {
         const u32 length = *reinterpret_cast<u32*>(data + at);
         at += kLengthSize;
         u32 size = Storage::kBlockSize;
-        if (game::callRegisters(calls::kUnpack, static_cast<u8*>(text.data) + text.size, &size, {data + at, length}) != 0) {
+        if (game::callRegisters(exe::fn::mission::unpack, static_cast<u8*>(text.data) + text.size, &size, {data + at, length}) != 0) {
             game::release(text.data);
             return {};
         }
@@ -69,7 +69,7 @@ void Storage::readNow(const String& name, s32 kind) {
 void Storage::forgetFile() {
     if (fileText) game::release(fileText.get());
     fileText = {};
-    call(calls::kCloseScripts, scripts);
+    call(exe::fn::mission::closeScripts, scripts);
 }
 void Storage::ask(const String& text, bool hasYes, bool hasNo, bool hasOk) {
     hasPrompt = 1;
@@ -106,7 +106,7 @@ void Storage::packBlock() {
     const s32 most = blockUsed + blockUsed / 1000 + 12;                   // what zlib may need
     u32 size = static_cast<u32>(most);
     auto* packed = static_cast<u8*>(game::allocate(size));
-    game::callRegisters(calls::kPack, packed, &size, {block.get(), blockUsed});
+    game::callRegisters(exe::fn::mission::pack, packed, &size, {block.get(), blockUsed});
     Block item{{}, size};
     setRef(item.data, packed);
     blocks.append(item);
@@ -161,8 +161,8 @@ void Storage::loadFile() {
 }
 void Storage::runFile() {
     constexpr s32 kAllLibraries = 1;                                      // ?
-    call(calls::kOpenScripts, scripts, {kAllLibraries});
-    if (call(calls::kRunText, scripts, {fileText.get(), fileTextSize}) == 0) return;
+    call(exe::fn::mission::openScripts, scripts, {kAllLibraries});
+    if (call(exe::fn::mission::runText, scripts, {fileText.get(), fileTextSize}) == 0) return;
     hasFailed = 1;
     forgetFile();
 }

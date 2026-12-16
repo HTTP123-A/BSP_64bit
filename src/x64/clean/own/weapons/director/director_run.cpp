@@ -2,20 +2,21 @@
 #include "director_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
+namespace weapons { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace weapons {
 namespace {
 // ---- what the mission script hears
 void report(const Director* d, const OrderTarget* target, const OrderObject* order, std::string_view what) {
-    void* const events = global<Ref<void>>(calls::kMissionEvents).get();
+    void* const events = global<Ref<void>>(exe::var::missionEvents).get();
     if (!events) return;
     const OwnedString text(what);
-    call(calls::kReportOrder, events, {d->unit, target, order, &text});
+    call(exe::fn::missionScript::reportOrder, events, {d->unit, target, order, &text});
 }
 void reportStart(const Director* d, const OrderSlot& slot) {
     report(d, &slot.target, slot.order.get(), "start");
-    void* const events = global<Ref<void>>(calls::kMissionEvents).get();
+    void* const events = global<Ref<void>>(exe::var::missionEvents).get();
     if (!events) return;
-    if (Entity* const entity = slot.target.resolve()) call(calls::kReportTarget, events, {d->unit, entity});
+    if (Entity* const entity = slot.target.resolve()) call(exe::fn::missionScript::reportTarget, events, {d->unit, entity});
 }
 
 // ---- the start of an order
@@ -33,12 +34,12 @@ void startPath(Director* d) {
     const FollowMode alongPoints{1, 5};
     const FollowMode* mode = &alongPoints;
     if (target.isEntity) {                                                // the path belongs to the scene: a patrol route of the mission
-        callRegisters(calls::kSourceFromEntity, &source, call(calls::kPathOf, target.resolve()));
+        callRegisters(exe::fn::path::sourceFromEntity, &source, call(exe::fn::entity::pathOf, target.resolve()));
         mode = &path->mode;
-    } else callRegisters(calls::kSourceFromPoints, &source, path->points());
+    } else callRegisters(exe::fn::path::sourceFromPoints, &source, path->points());
     const Vec3* const place = &positionOf(unit);
-    call(calls::kStartPath, path->cursor, {&source, place, speedOf(unit), mode});
-    call(calls::kReleaseSource, &source);
+    call(exe::fn::path::start, path->cursor, {&source, place, speedOf(unit), mode});
+    call(exe::fn::path::releaseSource, &source);
 }
 bool startOrderOfAny(Director* d, bool queue) {
     u8& runs = queue ? d->queueRuns : d->overrideRuns;
@@ -73,10 +74,10 @@ bool startOrder(Director* d, bool queue) {
         isFine = startsFollowing(d, target.resolve());
     } else if (cruises || stops) {
         finishQueued(d, kWaitsForNext);                                   // holds until the next order comes
-        if (cruises) call(calls::kLatchCruise, d, {ship->cruiseSteer, speedOf(ship), ship->cruiseThrust});
+        if (cruises) call(exe::fn::director::latchCruise, d, {ship->cruiseSteer, speedOf(ship), ship->cruiseThrust});
     } else if (order == orderOf(Order::attackMove)) {
         Entity* const entity = target.resolve();
-        if ((call<bool>(calls::kPartyIsComputer, ship, {0}) || !fireTargetOf(d)) && fireTargetOf(d) != entity) setFireTarget(d, entity, queue);
+        if ((call<bool>(exe::fn::entity::computerHolds, ship, {0}) || !fireTargetOf(d)) && fireTargetOf(d) != entity) setFireTarget(d, entity, queue);
     }
     if (order) (queue ? d->queueRuns : d->overrideRuns) = isFine;
     return isFine;
@@ -85,9 +86,9 @@ void restartOfShip(Director* d, bool queue) {
     (queue ? d->queueRuns : d->overrideRuns) = 0;
     (queue ? d->queueStage : d->overrideStage) = kRuns;
     float& stopTime = d->ship->navigator->stopTime;
-    const bool isPast = stopTime >= 0.0f && std::trunc(global<float>(calls::kGameTime)) - stopTime > 1.0f;
+    const bool isPast = stopTime >= 0.0f && std::trunc(global<float>(exe::var::gameTime)) - stopTime > 1.0f;
     if (!queue || isPast) stopTime = -1.0f;
-    if (queue) call(calls::kResetNavigator, d->ship, {0});
+    if (queue) call(exe::fn::ship::resetNavigator, d->ship, {0});
 }
 
 // ---- the fixed step: is the running order done?
@@ -108,7 +109,7 @@ bool holdsAttackMove(Director* d) {
     Entity* const target = d->slots[0].target.resolve();
     if (!target) return false;
     if (isKind(target, kAlwaysATarget)) return true;
-    if (!isKind(target, kBase)) return call<bool>(calls::kIsAliveAndVisible, target) && call<bool>(calls::kIsHostileTo, d->ship, {target->side});
+    if (!isKind(target, kBase)) return call<bool>(exe::fn::entity::isAliveAndVisible, target) && call<bool>(exe::fn::entity::isHostileTo, d->ship, {target->side});
     if (!target->isLeaving && target->side != d->unit->side) return true;
     OrderTarget place = OrderTarget::of(target);                          // the base is ours by now: just go there
     issue(d, orderOf(Order::moveTo), &place);
@@ -119,7 +120,7 @@ bool walksPath(Director* d) {
     Entity* const ship = d->ship.get();
     UserPath* const path = d->paths[0].get();
     if (!path) return false;
-    const float reach = std::min(ship->length * 2.5f, callFloat(calls::kTurnRadius, ship->unitClass) * 1.2f);                // this near counts as reached
+    const float reach = std::min(ship->length * 2.5f, callFloat(exe::fn::ship::turnRadius, ship->unitClass) * 1.2f);                // this near counts as reached
     const Vec3& here = positionOf(ship);
     const MapPoint place{here.x, here.z};
     const bool isClosed = path->isClosed();
@@ -127,7 +128,7 @@ bool walksPath(Director* d) {
     callVirtual(path->cursor, 1, {&next, -1});
     const MapPoint wanted{next.x, next.z};
     const bool isBlocked = callVirtual<bool>(ship->pathFinder.get(), 18, {&wanted});                                         // ?
-    if (!call<bool>(calls::kFollowPath, path->cursor, {&place, reach, isClosed, speedOf(ship), 0.5f, isBlocked})) return true;
+    if (!call<bool>(exe::fn::path::follow, path->cursor, {&place, reach, isClosed, speedOf(ship), 0.5f, isBlocked})) return true;
     finishQueued(d, kDone);
     const OrderTarget nothing = OrderTarget::none();
     report(d, &nothing, orderOf(Order::moveOnPath), "finished");
@@ -169,10 +170,10 @@ void step(Director* d) {
 
 // ---- life of a director
 Director* constructBase(Director* d, Entity* unit, bool flag) {
-    call(calls::kConstructBase, d, {unit});
-    d->table = calls::kBaseTable;
-    d->watcher.table = calls::kBaseWatcherTable;
-    d->fireTarget.table = calls::kTargetWatcherTable;
+    call(exe::fn::director::constructBase, d, {unit});
+    d->table = exe::vtable::DirectorBase;
+    d->watcher.table = exe::vtable::DirectorBaseWatcher;
+    d->fireTarget.table = exe::vtable::TargetWatcher;
     for (u32& word : d->fireTarget.unknown04) word = 0;
     d->fireTarget.unknown10 = 1;
     d->fireTarget.entity.address = 0;
@@ -183,18 +184,18 @@ Director* constructBase(Director* d, Entity* unit, bool flag) {
 }
 Director* construct(Director* d, Entity* ship) {
     constructBase(d, callVirtual<Entity*>(ship, 24), true);
-    d->table = calls::kTable;
-    d->watcher.table = calls::kWatcherTable;
+    d->table = exe::vtable::Director;
+    d->watcher.table = exe::vtable::DirectorWatcher;
     d->torpedoAvoidance = d->shipAvoidance = d->landAvoidance = 1;
     d->cruiseIsHeading = 0;
     d->cruiseSteerOrHeading = d->cruiseThrust = 0.0f;
     setRef(d->ship, ship);
-    d->autoTarget.address = call(calls::kConstructAutoTarget, allocate(0x40), {d});
+    d->autoTarget.address = call(exe::fn::director::constructAutoTarget, allocate(64), {d});
     return d;
 }
 void destruct(Director* d) {
-    call(calls::kDestructTargetWatcher, &d->fireTarget);
-    call(calls::kDestructBase, d);
+    call(exe::fn::director::destructTargetWatcher, &d->fireTarget);
+    call(exe::fn::director::destructBase, d);
 }
 
 x32::Rep rows[] = {

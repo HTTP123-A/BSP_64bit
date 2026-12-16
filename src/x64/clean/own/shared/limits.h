@@ -63,6 +63,14 @@ inline constexpr int32_t kUnitClasses = 0x800;
 inline constexpr int32_t kWeaponGroups = weapon_groups::kWeaponGroupCount;
 inline constexpr int32_t kMostWeaponGroups = weapon_groups::kMaxWeaponGroups;
 
+// ---- kinds of shots (ShotClass+8; weapons/shots/shots_types.h ShotKindNumber, weapons/missile_kind.h)
+// kShotKindsOfGame: the game's name table shotKindNames 0xE08E58 has 20 entries, 0 NONE .. 0x13 WATERMINE (0x14 points to an empty text).
+//   Fixed: that table and the class constructors are the game's. kShotKindCount: with ours behind them (0x14 MISSILE); their names are
+//   weapons::missile::kOwnShotKindNames. A new kind: one more name there, one more here. Users: parts/shot_values.cpp shotKindNamed (6E8250).
+//   Test: clean/tests/weapon_groups/run.py (the names against the exe's table).
+inline constexpr int32_t kShotKindsOfGame = 20;
+inline constexpr int32_t kShotKindCount = 21;
+
 // ---- the hit test of one fixed step of a shot (weapons/game_calls.h FlightLines, weapons/hit_test.h)
 // kFlightLinesPerTest: a step is tested as up to this many straight pieces (also shots/impact.cpp Segments) (FlightLines: 8 x 24 bytes + count = 0xC4). Fixed by that layout:
 //   the game's hit::widen 0x428420, hit::meetsObject 0x98B370 and the sea tests 0x84B380 / 0x84B4B0 read it (static_assert there).

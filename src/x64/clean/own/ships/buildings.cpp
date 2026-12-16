@@ -2,10 +2,11 @@
 #include "site_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
+namespace ships { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace ships {
 namespace {
 // ---- forts
-constexpr s32 kFort = 0x1B, kFortProp = 0x36;
+constexpr s32 kFort = 27, kFortProp = 54;
 constexpr Tables kFortTables{::game::exe::vtable::Fort, ::game::exe::vtable::Fort_at010, ::game::exe::vtable::Fort_at024, ::game::exe::vtable::Fort_at170, ::game::exe::vtable::Fort_at1E4, ::game::exe::vtable::Fort_at310, ::game::exe::vtable::Fort_at38C, ::game::exe::vtable::Fort_at72C};
 Fort* masterOrSelf(Fort* fort) { return fort->master ? fort->master.get() : fort; }
 s32 hasNoMaster(const Fort* fort) { return !fort->master; }
@@ -21,19 +22,18 @@ void setMaster(Fort* fort, Fort* master, s32 number) {                       // 
 }
 bool knowsCommand(const Fort*, const char* command) { return isSameWord(command, "settarget") || isSameWord(command, "clearorders") || isSameWord(command, "cleartarget"); }
 bool mayFollow(Fort* fort, const char* command, Unit* target) {
-    if (!vcall<bool, 0x168>(fort, command)) return false;
-    if (!target) return !vcall<bool, 8>(fastcall<void*, ::game::exe::fn::commandRegistry::findByName>(command, 0));       // only commands without a target
+    if (!vcall<bool, exe::slot::unit::acceptsCommand>(fort, command)) return false;
+    if (!target) return !vcall<bool, exe::slot::command::needsTarget>(fastcall<void*, ::game::exe::fn::commandRegistry::findByName>(command, 0));       // only commands without a target
     if (!target->is(Kind::WithHealth) && !target->is(Kind::Squadron) && !target->is(Kind::Group)) return false;
     if (target->isDead || relationOf(fort->side, target->side) == kFriend) return false;
     return !target->is(Kind::Submarine) || thiscall<bool, ::game::exe::fn::entity::isAtTorpedoDepth>(target);          // not while it is deep
 }
 struct FireNote { union { FIELD(0x10, u8, kind); FIELD(0x1C, s32, effect); FIELD(0x20, s32, unknown20); FIELD(0x24, float, seconds); FIELD(0x28, u8, isAlive); }; };
 bool handleMessage(Fort* fort, const FireNote* note) {
-    constexpr u8 kFireNote = 0xD1, kRoleNote = 0x4B;
-    constexpr u32 kBurn = 0x208, kBurnAsRuin = 0x20C;
+    constexpr u8 kFireNote = 209, kRoleNote = 75;
     if (note->kind != kFireNote) return thiscall<bool, ::game::exe::fn::ship::handleMessage>(fort, note) || note->kind == kRoleNote;
-    if (note->isAlive) vcall<void, kBurn>(fort, note->effect, note->seconds);
-    else vcall<void, kBurnAsRuin>(fort, note->effect, note->unknown20);
+    if (note->isAlive) vcall<void, exe::slot::unit::burn>(fort, note->effect, note->seconds);
+    else vcall<void, exe::slot::unit::burnAsRuin>(fort, note->effect, note->unknown20);
     return true;
 }
 Fort* constructFort(Fort* fort, void* description) {                         // the memory is empty
@@ -42,7 +42,7 @@ Fort* constructFort(Fort* fort, void* description) {                         // 
     const auto at = [fort](u32 offset) -> u32& { return *reinterpret_cast<u32*>(reinterpret_cast<u8*>(fort) + offset); };
     const Tables& t = kFortTables;
     at(0) = t.at000; at(0x10) = t.at010; at(0x24) = t.at024; at(0x170) = t.at170; at(0x1E4) = t.at1E4; at(0x310) = t.at310; at(0x38C) = t.at38C; at(0x72C) = t.at72C;
-    at(0xC4) = kFort;
+    at(196) = kFort;
     fort->master.address = fort->fire.address = fort->deathFire.address = 0;
     fort->numberInMaster = 0;
     fort->firePause = 0.0f;
@@ -63,7 +63,7 @@ void die(Fort* fort) {
     if (fort->isDead) return;
     if (fort->staysAsRuin) {
         const game::OwnedString failure("InferiorFailure");
-        vcall<void, 0x194>(fort, &failure, 0);
+        vcall<void, exe::slot::unit::failureStarts>(fort, &failure, 0);
         return;
     }
     if (!hasParts(fort)) return;
@@ -84,7 +84,7 @@ void destructProp(Prop* prop) {
     thiscall<void, ::game::exe::fn::ship::destructProp>(prop);
 }
 Prop* createProp(const void* propClass) {
-    constexpr u32 kSize = 0x1AC;
+    constexpr u32 kSize = 428;
     void* const memory = allocate(kSize);
     if (!memory) return nullptr;
     std::memset(memory, 0, kSize);
@@ -128,7 +128,7 @@ const char* nameOf(const Shipyard* yard) {                                   // 
     return reinterpret_cast<const Ref<const char>*>(reinterpret_cast<const u8*>(yard->yardClass.get()) + 0x54)->get();
 }
 Vec3* launchPlace(Shipyard* yard, Vec3* out) {
-    if (Unit* const hangar = thiscall<Unit*, ::game::exe::fn::shipyard::firstLiveHangarObject>(yard)) vcall<void, 0xC4>(hangar, out);
+    if (Unit* const hangar = thiscall<Unit*, ::game::exe::fn::shipyard::firstLiveHangarObject>(yard)) vcall<void, exe::slot::unit::launchPlace>(hangar, out);
     else *out = yard->place();
     return out;
 }
@@ -140,7 +140,7 @@ void destructShipyard(Shipyard* yard) {
 }
 struct YardNote { union { FIELD(0x10, u8, kind); FIELD(0x14, s32, player); FIELD(0x20, s32, value); FIELD(0x24, u8, slot); }; };       // ? player
 bool handleOrder(Shipyard* yard, const YardNote* note) {
-    enum : u8 { kShipKind = 0xA7, kEquipment = 0xA8, kLaunch = 0xA9, kNewShip = 0xAA };
+    enum : u8 { kShipKind = 167, kEquipment = 168, kLaunch = 169, kNewShip = 170 };
     const u32 slot = note->slot;
     switch (note->kind) {
     case kShipKind: thiscall<void, ::game::exe::fn::shipyard::changeSlotClass>(yard, note->player, note->value, slot); return true;
@@ -153,10 +153,9 @@ bool handleOrder(Shipyard* yard, const YardNote* note) {
 
 // ---- zones for repair. A unit may own one
 struct RepairZoneSlot { u32 vtable; Ref<Unit> unit; Ref<void> zone; };
-constexpr u32 kSlotTable = ::game::exe::vtable::Slot;
-RepairZoneSlot* constructSlot(RepairZoneSlot* slot) { *slot = {kSlotTable, {}, {}}; return slot; }
+RepairZoneSlot* constructSlot(RepairZoneSlot* slot) { *slot = {exe::vtable::Slot, {}, {}}; return slot; }
 void destructSlot(RepairZoneSlot* slot) {
-    slot->vtable = kSlotTable;
+    slot->vtable = exe::vtable::Slot;
     deleteObject<0>(slot->zone);
 }
 RepairZoneSlot* deleteSlot(RepairZoneSlot* slot, u8 freeIt) {
@@ -169,7 +168,7 @@ void loadSlot(RepairZoneSlot* slot, Unit* unit, u32 name, const Property* proper
     setRef(slot->unit, unit);
     bool isGiven = property->kind == 1;
     if (property->kind == 2) {
-        const auto* const object = vcall<const u8*, 0x18>(property->value.get());
+        const auto* const object = vcall<const u8*, exe::slot::propertyValue::object>(property->value.get());
         isGiven = object && object[4];
     }
     if (isGiven) slot->zone.address = fastcall<u32, ::game::exe::fn::ship::loadSlot>(unit, name, property);
@@ -182,7 +181,7 @@ void* zoneAround(void* unit, u32 side, const Vec3* place) {                  // 
 }
 
 Unit* createBuoy(const void* buoyClass) {
-    constexpr u32 kSize = 0x18C, kBuoy = 0x3C;
+    constexpr u32 kSize = 396, kBuoy = 60;
     void* const memory = allocate(kSize);
     if (!memory) return nullptr;
     std::memset(memory, 0, kSize);

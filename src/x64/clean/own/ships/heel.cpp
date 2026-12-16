@@ -126,11 +126,11 @@ HeelKind heelKindOf(s32 kind, bool isSubmarine, float length) {
     switch (kind) {
     case 7: return kHeelDD;
     case 9: return kHeelCV;
-    case 0xA: return length >= 170.0f ? kHeelCA : kHeelCL;
-    case 0xB: return kHeelAP;
-    case 0xC: return kHeelLS;
-    case 0xD: return kHeelBB;
-    case 0xE: return kHeelPT;
+    case 10: return length >= 170.0f ? kHeelCA : kHeelCL;
+    case 11: return kHeelAP;
+    case 12: return kHeelLS;
+    case 13: return kHeelBB;
+    case 14: return kHeelPT;
     default: break;
     }
     if (length < 40.0f) return kHeelPT;                                      // a kind without a row: by its length

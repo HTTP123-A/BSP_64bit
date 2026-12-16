@@ -79,8 +79,8 @@ Archive* newArchive(bool forWriting) {
 void newStore() { open.clear(); store.clear(); store.push_back({}); open.push_back(&store.back()); }
 
 void makeNames() {
-    for (int i = 0; i < 4; ++i) setRef((&game::global<Ref<char>>(calls::kPartyNames))[i], newText(say("party%d", i).c_str())->characters.get());
-    for (int i = 0; i < 19; ++i) setRef((&game::global<Ref<char>>(calls::kCategoryNames))[i], newText(say("category%d", i).c_str())->characters.get());
+    for (int i = 0; i < 4; ++i) setRef((&game::global<Ref<char>>(::game::exe::var::mission::partyNames))[i], newText(say("party%d", i).c_str())->characters.get());
+    for (int i = 0; i < 19; ++i) setRef((&game::global<Ref<char>>(::game::exe::var::ship::categoryNamed))[i], newText(say("category%d", i).c_str())->characters.get());
 }
 
 // ---- made-up records

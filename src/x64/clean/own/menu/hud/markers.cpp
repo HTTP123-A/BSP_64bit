@@ -5,19 +5,16 @@ namespace menu {
 namespace {
 constexpr char kModule[] = "menu_markers";
 namespace fn {
-constexpr u32 kIsLow = game::exe::fn::submarine::isLow, kProject = game::exe::fn::hud::project, kProjectArrow = game::exe::fn::hud::projectArrow, kBounds = game::exe::fn::hud::bounds, kAddUnitMarker = game::exe::fn::hud::addUnitMarker, kFreeArrow = game::exe::fn::hud::freeArrow, kShowArrow = game::exe::fn::hud::showArrow;
-constexpr u32 kEmitBox = game::exe::fn::hud::emitBox, kEmitPointer = game::exe::fn::hud::emitPointer, kUpdateLead = game::exe::fn::hud::updateLead, kPlayerUnit = game::exe::fn::hud::playerUnit, kNameFor = game::exe::fn::side::nameFor, kRelation = game::exe::fn::side::relation, kIsTarget = game::exe::fn::hud::isTarget, kTargetOrder = game::exe::fn::hud::targetOrder;
-constexpr u32 kHealth = game::exe::fn::entity::health, kIsLeader = game::exe::fn::plane::isLeader, kIsInSight = game::exe::fn::entity::isInSight, kLength = game::exe::fn::math::length, kFindChild = game::exe::fn::widget::findChild, kClone = game::exe::fn::widget::clone;
 }  // namespace fn
 // ---- making the widgets
 Widget* cloneOf(Widget* page, const char* name) {
     const OwnedString text(name);
-    return call<Widget*>(fn::kClone, call(fn::kFindChild, page, {&text, 1}), {0});
+    return call<Widget*>(exe::fn::widget::clone, call(exe::fn::widget::findChild, page, {&text, 1}), {0});
 }
 Marker* constructMarker(Marker* m, Widget* page) {
     m->table = game::exe::vtable::Marker;
     const OwnedString name("CLOSE_Group");
-    auto* close = call<Widget*>(fn::kFindChild, page, {&name, 1});
+    auto* close = call<Widget*>(exe::fn::widget::findChild, page, {&name, 1});
     for (u32 kind = 0; kind < game::limits::kMarkerColours; ++kind)
         for (Ref<Widget>& part : m->closeParts[kind]) { setRef(part, cloneOf(close, object<char>(game::exe::var::hud::markerColourNames + 4 * kind))); show(part, false); }
     setRef(m->health, cloneOf(page, "HPCsik_Icon"));
@@ -58,15 +55,15 @@ Colour* healthColour(Colour* to, float health) {                          // 0 r
 }
 float distanceTo(const Unit* unit, const Unit* from) {
     const Vec3 own = placeOfUnit(from), other = placeOfUnit(unit), between{other.x - own.x, other.y - own.y, other.z - own.z};
-    return callFloat(fn::kLength, &between);
+    return callFloat(exe::fn::math::length, &between);
 }
-Unit* ownUnit() { return object<Unit>(calls::kControlledUnit); }
+Unit* ownUnit() { return object<Unit>(exe::var::playerObject); }
 void writeDistance(void*, String* to, const Unit* unit) {                 // "3.4 km": one digit behind the point. The game counts 100 m as a kilometre
     to->assign(std::string_view());
     if (!ownUnit() || !unit) return;
     float distance = distanceTo(unit, ownUnit());
     if (distance == 0) return;
-    const bool inMiles = global<u8>(calls::kSettings + 8) != 0;
+    const bool inMiles = global<u8>(exe::var::settingsObject + 8) != 0;
     distance /= inMiles ? 185.2f : 100.0f;
     const s32 all = static_cast<s32>(distance);
     s32 whole = all / 10, tenths = all % 10;
@@ -83,26 +80,26 @@ u32 playerParty() { return field<u32>(ofPlayer<void>(0x18CC), 0x28); }
 enum ColourOfMarker : s32 { kParty1 = 0, kParty0 = 1, kOrder0 = 2, kOrder1 = 3, kOrder3 = 4, kUnknownUnit = 5 };
 s32 colourOf(void*, const Unit* unit) {                                   // units of an order of the player have colours of their own
     const s32 usual = unit->party == 0 ? kParty0 : unit->party == 1 ? kParty1 : kUnknownUnit;
-    if (callRegisters<s32>(fn::kRelation, playerParty(), unit) != 1) return usual;
+    if (callRegisters<s32>(exe::fn::side::relation, playerParty(), unit) != 1) return usual;
     void* targets = ofPlayer<void>(0x21A4);
-    if (!call<bool>(fn::kIsTarget, targets, {unit})) return usual;
-    switch (field<s32>(call<void*>(fn::kTargetOrder, targets, {unit}), 0x18)) {
+    if (!call<bool>(exe::fn::hud::isTarget, targets, {unit})) return usual;
+    switch (field<s32>(call<void*>(exe::fn::hud::targetOrder, targets, {unit}), 0x18)) {
     case 0: return kOrder0;
     case 1: return kOrder1;
     case 3: case 4: return kOrder3;
     default: return usual;
     }
 }
-u32 nameOf(u32 unit) { return callRegisters(fn::kNameFor, playerParty(), unit); }                          // as far as the player's side knows it
+u32 nameOf(u32 unit) { return callRegisters(exe::fn::side::nameFor, playerParty(), unit); }                          // as far as the player's side knows it
 bool isUnknownName(u32 name) { return compareNames("globals.unknown", &global<char>(name)) == 0; }
 
 // ---- where
-bool project(const Vec3& place, Vec3* onScreen) { return callRegisters<bool>(fn::kProject, &place, onScreen); }                      // true = in view
+bool project(const Vec3& place, Vec3* onScreen) { return callRegisters<bool>(exe::fn::hud::project, &place, onScreen); }                      // true = in view
 void liftToSurface(const Unit* unit, Vec3* place) {                       // a submarine under water, seen from above: its mark floats
-    if (is(unit, kSubmarine) && call<bool>(fn::kIsLow, unit) && placeOfUnit(ofGame<Ref<Unit>>(0x1ED4).get()).y > 0) place->y = 0;
+    if (is(unit, kSubmarine) && call<bool>(exe::fn::submarine::isLow, unit) && placeOfUnit(ofGame<Ref<Unit>>(0x1ED4).get()).y > 0) place->y = 0;
 }
 struct Arrow { float x, y, angle; };
-Arrow arrowTo(const Vec3& place) { Arrow a; callRegisters(fn::kProjectArrow, &place, &a.x, {&a.y, &a.angle}); return a; }
+Arrow arrowTo(const Vec3& place) { Arrow a; callRegisters(exe::fn::hud::projectArrow, &place, &a.x, {&a.y, &a.angle}); return a; }
 
 void boundsOnScreen(Markers* all, float x, float y, float z, const Unit* unit, u8* isPoint, float* left, float* top, float* right, float* bottom) {
     Vec3 middle{x, y, z};
@@ -146,7 +143,7 @@ struct Corners { Vec2 at[4], middle; };
 Corners cornersOf(Markers* all, Marker* m, const Vec3& place, const Unit* unit, const Vec3& seen) {
     alignas(4) u8 isPoint[4];
     float left, top, right, bottom;
-    call(fn::kBounds, all, {place.x, place.y, place.z, unit, isPoint, &left, &top, &right, &bottom});
+    call(exe::fn::hud::bounds, all, {place.x, place.y, place.z, unit, isPoint, &left, &top, &right, &bottom});
     m->isPoint = isPoint[0];
     return {{{left, top}, {left, bottom}, {right, bottom}, {right, top}}, {seen.x, seen.y}};
 }
@@ -157,13 +154,13 @@ void emitBox(Markers* all, Marker* m, const Corners& corners, s32 colour, u32 na
     const String distance = distanceText(all, unit);
     Colour health;
     healthColour(&health, 1.0f);
-    call(fn::kEmitBox, m, {&corners, colour, isChosen, 0, name, unit, distance.length, distance.characters, callFloat(fn::kHealth, healthOf), health.r, health.g, health.b, health.a, last});
+    call(exe::fn::hud::emitBox, m, {&corners, colour, isChosen, 0, name, unit, distance.length, distance.characters, callFloat(exe::fn::entity::health, healthOf), health.r, health.g, health.b, health.a, last});
 }
 void emitPointer(Markers* all, Marker* m, const Arrow& at, s32 colour, u32 name, const Unit* unit, const Unit* healthOf, bool isBig) {
     const String distance = distanceText(all, unit);
     Colour health;
     healthColour(&health, 1.0f);
-    call(fn::kEmitPointer, m, {unit, at.x, at.y, at.angle, colour, health.r, health.g, health.b, health.a, name, distance.length, distance.characters, callFloat(fn::kHealth, healthOf), isBig});
+    call(exe::fn::hud::emitPointer, m, {unit, at.x, at.y, at.angle, colour, health.r, health.g, health.b, health.a, name, distance.length, distance.characters, callFloat(exe::fn::entity::health, healthOf), isBig});
 }
 bool canBeMarked(const Unit* unit) { return unit && unit->isAlive && !unit->unknown5D && !unit->unknown60 && !unit->unknown5E; }
 
@@ -199,14 +196,14 @@ void markUnit(Markers* all, Unit* unit, bool isNamed, bool b, bool c, u32 last, 
     Vec3 place = placeOfUnit(unit), seen;
     liftToSurface(unit, &place);
     const bool isInView = project(place, &seen), isAircraft = is(unit, kPlane);
-    const auto isLeader = [&] { return call<bool>(fn::kIsLeader, unit); };
+    const auto isLeader = [&] { return call<bool>(exe::fn::plane::isLeader, unit); };
     const auto name = [&](bool ofSquadron) {                              // a plane is called by its squadron
         const u32 text = !isAircraft ? nameOf(addressOf(partyOf(unit))) : ofSquadron ? nameOf(unit->squadron) : calls::kEmptyText;
         if (isUnknownName(text)) colour = kUnknownUnit;
         return text;
     };
     const auto isAway = [&] { return ownUnit() && distanceTo(unit, ownUnit()) != 0; };
-    if (isInView && (colour == kOrder0 || how == Show::kBox || (how == Show::kBoxInSight && call<bool>(fn::kIsInSight, hudScreen(0xCC), {unit})))) {
+    if (isInView && (colour == kOrder0 || how == Show::kBox || (how == Show::kBoxInSight && call<bool>(exe::fn::entity::isInSight, hudScreen(0xCC), {unit})))) {
         Marker* m = nextMarker(all, isPlain);
         const Corners corners = cornersOf(all, m, place, unit, seen);
         const bool leads = isAircraft && isLeader();
@@ -221,21 +218,21 @@ void markUnit(Markers* all, Unit* unit, bool isNamed, bool b, bool c, u32 last, 
         const u32 text = name(isAircraft && isLeader());
         if (isAway()) emitPointer(all, nextMarker(all, 0), arrow, colour, text, unit, partyOf(unit), true);
     }
-    if (isAircraft && all->lead && is(all->lead.get(), kPlane)) call(fn::kUpdateLead, all, {unit});
+    if (isAircraft && all->lead && is(all->lead.get(), kPlane)) call(exe::fn::hud::updateLead, all, {unit});
 }
 
 // a place or a unit that an objective of the mission names
 void markObjective(Markers* all, float x, float y, float z, const u8* objective, const Ref<Unit>* target) {
-    if (!call(fn::kPlayerUnit, theGame())) return;
+    if (!call(exe::fn::hud::playerUnit, theGame())) return;
     Vec3 place{x, y, z}, seen;
     if (*target) liftToSurface(target->get(), &place);
     Arrow at;
     const bool isInView = project(place, &seen);
-    if (isInView && *target) { call(fn::kAddUnitMarker, all, {*target, 0, 0, 2}); return; }
+    if (isInView && *target) { call(exe::fn::hud::addUnitMarker, all, {*target, 0, 0, 2}); return; }
     if (isInView) at = {seen.x + 0.002f, seen.y, all->unknown2C};
     else if (field<u32>(objective, 0x18) == 0) at = arrowTo(place);
     else return;
-    call(fn::kShowArrow, call(fn::kFreeArrow, all), {at.x, at.y, at.angle, objective, target, isInView, all->chosen});
+    call(exe::fn::hud::showArrow, call(exe::fn::hud::freeArrow, all), {at.x, at.y, at.angle, objective, target, isInView, all->chosen});
 }
 
 x32::Rep rows[] = {

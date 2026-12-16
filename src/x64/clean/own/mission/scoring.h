@@ -88,7 +88,7 @@ struct Scoring {
     void clear();
     void startMission();
     void grantSupportAward(u32 player);
-    void grant(u32 player, const String& name, s32 value) { call(calls::kGrantAward, this, {player, &name, value, 0}); }
+    void grant(u32 player, const String& name, s32 value) { call(exe::fn::mission::grantAward, this, {player, &name, value, 0}); }
 };
 AT(Scoring, records, 4); AT(Scoring, suicidePoints, 0x1428); AT(Scoring, longUnitTime, 0x1470); AT(Scoring, finalScoringFunction, 0x147C); AT(Scoring, ignoresOwnLosses, 0x1484);
 AT(Scoring, countedUnits, 0x1488); AT(Scoring, playTimeRuns, 0x14A4);

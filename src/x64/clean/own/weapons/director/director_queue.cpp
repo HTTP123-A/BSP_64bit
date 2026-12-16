@@ -2,6 +2,7 @@
 #include "director_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
+namespace weapons { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace weapons {
 // ---- questions
 bool acceptsTarget(const OrderObject* order, const OrderTarget* target) {
@@ -9,8 +10,8 @@ bool acceptsTarget(const OrderObject* order, const OrderTarget* target) {
         const Entity* entity = target->resolve();
         if (!entity || entity->isDead) return false;
     }
-    if (order == orderOf(Order::torpedo)) return callRegisters<bool>(calls::kKindOrFakedKind, target->resolve(), kShip);
-    if (order == orderOf(Order::moveOnPath) && target->isEntity) return call(calls::kPathOf, target->resolve()) != 0;
+    if (order == orderOf(Order::torpedo)) return callRegisters<bool>(exe::fn::entity::kindOrFakedKind, target->resolve(), kShip);
+    if (order == orderOf(Order::moveOnPath) && target->isEntity) return call(exe::fn::entity::pathOf, target->resolve()) != 0;
     return true;
 }
 namespace {
@@ -74,10 +75,10 @@ struct PathPoint { Vec3 place; u8 isValid; };
 PathPoint* placeOfCurrent(const Director* d, PathPoint* out) {
     const OrderTarget& target = d->slots[0].target;
     if (d->currentIs(Order::moveOnPath)) {
-        if (d->paths[0]) call(calls::kLastPathPoint, d->paths[0]->cursor, {out}); else out->isValid = 0;
+        if (d->paths[0]) call(exe::fn::path::lastPoint, d->paths[0]->cursor, {out}); else out->isValid = 0;
     } else if (target.isPlace || target.isEntity) {
         Vec3 room;
-        out->place = *call<const Vec3*>(calls::kTargetPosition, &target, {&room});
+        out->place = *call<const Vec3*>(exe::fn::orderTarget::position, &target, {&room});
         out->isValid = 1;
     } else out->isValid = 0;
     return out;
@@ -91,17 +92,17 @@ struct RoomForMessage { u8 bytes[0x80]; };                                // mor
 void tellDone(const Director* d, bool queue) {                            // the guests hear of it from the host
     if (isGuest()) return;
     RoomForMessage room;
-    route(d, call<const void*>(calls::kClearOrderMessage, &room, {queue, 0}));
+    route(d, call<const void*>(exe::fn::message::clearOrder, &room, {queue, 0}));
 }
 void sendOverride(const Director* d, const OrderObject* order, const OrderTarget* target) {
     if (d->overrideLock >= 0.0f) return;
     RoomForMessage room;
-    route(d, call<const void*>(calls::kSetOrderMessage, &room, {order, target, 0}));
+    route(d, call<const void*>(exe::fn::message::setOrder, &room, {order, target, 0}));
 }
 }  // namespace
 void sendRemove(const Director* d, int slot) {
     RemoveMessage message;
-    startMessage(message, 0x5D, calls::kClearOrdersTable);
+    startMessage(message, 93, exe::vtable::ClearOrdersMessage);
     message.fromQueue = 1;
     message.slot = slot;
     route(d, &message);
@@ -138,14 +139,14 @@ void endOrder(Director* d, const OrderObject* order, bool isDone) {
 
 // ---- changes of the queue
 void watch(Director* d, const OrderTarget& target) {
-    if (Entity* e = target.resolve()) callRegisters(calls::kWatch, e, &d->watcher);
+    if (Entity* e = target.resolve()) callRegisters(exe::fn::entity::watch, e, &d->watcher);
 }
 void stopWatching(Director* d, const OrderTarget& target) {
-    if (Entity* e = target.resolve()) callRegisters(calls::kStopWatching, e, &d->watcher);
+    if (Entity* e = target.resolve()) callRegisters(exe::fn::entity::watchEnds, e, &d->watcher);
 }
 bool sameTarget(const OrderTarget* a, const OrderTarget* b) {             // the same entity, and places no more than 1 m apart
     if (a->resolve() != b->resolve()) return false;
-    const Vec3 nowhere = global<Vec3>(calls::kNowhere), p = a->isPlace ? a->place : nowhere, q = b->isPlace ? b->place : nowhere;
+    const Vec3 nowhere = global<Vec3>(exe::var::nowhere), p = a->isPlace ? a->place : nowhere, q = b->isPlace ? b->place : nowhere;
     return flatDistance2(p, q) + (p.y - q.y) * (p.y - q.y) <= 1.0f;
 }
 OrderTarget* copyTarget(OrderTarget* to, const OrderTarget* from) { *to = *from; return to; }
@@ -169,7 +170,7 @@ void clearOverride(Director* d) {
     d->active = kQueue;
     if (Entity* entity = target.resolve()) {
         target = OrderTarget::at(positionOf(entity));                     // the place stays: gunners may go on firing at it ?
-        callRegisters(calls::kStopWatching, entity, &d->watcher);
+        callRegisters(exe::fn::entity::watchEnds, entity, &d->watcher);
     }
     d->override.order.address = 0;
     restart(d, false);
@@ -211,7 +212,7 @@ void targetIsGone(Watcher* watcher, Entity* entity) {
 bool giveNewTarget(Director* d, OrderTarget* target, bool queue) {
     const Entity* entity = target->resolve();
     const bool isRunning = (queue ? d->slots[0].target : d->override.target).resolve() == entity;
-    if (!call<bool>(calls::kStillValid, d, {target, queue})) return false;
+    if (!call<bool>(exe::fn::director::stillValid, d, {target, queue})) return false;
     if (!isRunning || isGuest()) return true;
     const OrderObject* order = queue ? d->current() : d->override.order.get();
     if (order != orderOf(Order::moveTo) && order != orderOf(Order::attackMove)) return true;
@@ -226,7 +227,7 @@ bool cancelSelfTarget(Director* d, const OrderObject* order, OrderTarget* target
 }
 void followOnly(Director* d, Entity* leader) {
     for (int i = Director::kSlots - 1; i >= 0; --i)
-        if (d->slots[i].order) call(calls::kClearQueued, d, {i});
+        if (d->slots[i].order) call(exe::fn::director::clearQueued, d, {i});
     const OrderTarget target = OrderTarget::of(leader);
     setOrder(d, orderOf(Order::follow), &target);
 }
@@ -239,18 +240,18 @@ bool needsNewPath(const Director* d) {                                    // fal
     const OrderTarget& target = d->slots[last].target;
     if (!target.isEntity) return false;
     Entity* entity = target.resolve();
-    return entity && callVirtual<int>(reinterpret_cast<const u8*>(entity) + 0x170, 0) == 0x12;                               // ?
+    return entity && callVirtual<int>(reinterpret_cast<const u8*>(entity) + 368, 0) == 18;                               // ?
 }
 void addPathPoint(Director* d, const Vec3* point) {
     const int n = d->filled();
     if (!needsNewPath(d)) {
-        call(calls::kAddPathPoint, d->paths[n - 1], {point, 0, n - 1});
+        call(exe::fn::path::addPoint, d->paths[n - 1], {point, 0, n - 1});
         return;
     }
-    if (acceptsOrder(d, orderOf(Order::moveOnPath)) && n < Director::kSlots) call(calls::kAddPathPoint, d->paths[n], {point, 1, n});
+    if (acceptsOrder(d, orderOf(Order::moveOnPath)) && n < Director::kSlots) call(exe::fn::path::addPoint, d->paths[n], {point, 1, n});
 }
 void clearPathPoints(Director* d) {
-    if (UserPath* path = d->lastPath()) call(calls::kClearPathPoints, path);
+    if (UserPath* path = d->lastPath()) call(exe::fn::path::clearPoints, path);
 }
 void setFollowMode(Director* d, const FollowMode* mode) {
     if (UserPath* path = d->lastPath()) path->mode = *mode;
@@ -272,10 +273,10 @@ Entity* nearestPartyUnit(const Vec3* place) {                             // on 
 void issue(Director* d, const OrderObject* order, OrderTarget* target) {
     const Entity* unit = callVirtual<Entity*>(d->unit.get(), 80);
     const u32 group = unit && isKind(unit, kEntity) ? *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(unit) + 0x16C) : 0;
-    if (group && !isFollower(unit)) call(calls::kForwardToGroup, group, {order, target});
+    if (group && !isFollower(unit)) call(exe::fn::group::forwardOrder, group, {order, target});
     makeRoom(d, order, target);
     RoomForMessage room;
-    route(d, call<const void*>(calls::kSetOrderMessage, &room, {order, target, 1}));
+    route(d, call<const void*>(exe::fn::message::setOrder, &room, {order, target, 1}));
 }
 
 namespace {

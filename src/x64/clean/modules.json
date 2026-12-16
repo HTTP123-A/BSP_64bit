@@ -80,6 +80,7 @@
  "physics_broad_phase": {"own": "physics/broad_phase.cpp", "inc": []},
  "physics_collide": {"own": "physics/collide.cpp", "inc": []},
  "physics_world": {"own": "physics/world.cpp", "inc": []},
+ "physics_integrate": {"own": "physics/integrate.cpp", "inc": []},
  "physics_shapes": {"own": "physics/shapes.cpp", "inc": []},
  "physics_touch_ball": {"own": "physics/touch_ball.cpp", "inc": []},
  "physics_touch_brick": {"own": "physics/touch_brick.cpp", "inc": []},

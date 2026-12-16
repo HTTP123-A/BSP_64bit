@@ -4,6 +4,7 @@
 #include <map>
 #include <vector>
 
+namespace mission { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace mission {
 namespace {
 constexpr s32 kTorpedo = 10;
@@ -36,7 +37,7 @@ bool hasQuickSeries(std::vector<float> times, size_t wanted, float longest) {
 // a unit of the list that lived on for some seconds; those that are gone leave the list
 bool hasSurvivor(Vector<UnitTime>& units) {
     constexpr float kLongEnough = 5;
-    const float now = game::global<float>(calls::kTime);
+    const float now = game::global<float>(exe::var::gameTime);
     UnitTime* kept = units.begin();
     bool isFound = false;
     for (const UnitTime& item : units) {

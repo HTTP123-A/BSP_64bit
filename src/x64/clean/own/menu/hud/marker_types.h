@@ -4,7 +4,7 @@
 #include "../../shared/limits.h"
 
 namespace menu {
-enum Kind : s32 { kMoves = 6, kSubmarine = 8, kPlane = 0xF, kCanBeOut = 0x1B, kBuilding = 0x1C };
+enum Kind : s32 { kMoves = 6, kSubmarine = 8, kPlane = 15, kCanBeOut = 27, kBuilding = 28 };
 struct UnitClass { GAP(0, A0); float length, width, height; };
 struct Unit {
     u32 table; GAP(4, 54);

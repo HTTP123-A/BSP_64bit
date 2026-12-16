@@ -52,7 +52,7 @@ struct RoleNote : Message {                                                  // 
     s32 role, player, newPlayer;                                             // ? the last one
     u8 unknown30, unknown31[3];
     RoleNote(s32 role_, s32 player_, s32 newPlayer_)
-        : Message(0x4B, ::game::exe::vtable::RoleMessage), unknown1C{}, unknown20(0), unknown21{}, role(role_), player(player_), newPlayer(newPlayer_), unknown30(0), unknown31{} {}
+        : Message(75, ::game::exe::vtable::RoleMessage), unknown1C{}, unknown20(0), unknown21{}, role(role_), player(player_), newPlayer(newPlayer_), unknown30(0), unknown31{} {}
 };
 static_assert(sizeof(RoleNote) == 0x34);
 void openRoles(Unit* unit, u32 roles, s32 who) {                             // roles: one bit each
@@ -66,7 +66,7 @@ void openRoles(Unit* unit, u32 roles, s32 who) {                             // 
 }
 void openRolesAndShow(Unit* unit, u32 roles, s32 who) {
     thiscall<void, ::game::exe::fn::ship::openRolesAndShow>(unit, roles, who);
-    constexpr Kind kFort{0x1B};
+    constexpr Kind kFort{27};
     if (!unit->is(Kind::WithHealth) || unit->is(Kind::CommandBuilding) || unit->is(kFort)) return;
     const s32 first = unit->roleAvailable[0], local = theGame()->localPlayer;
     if (first == kEverybody || first == local || local < 0 || local >= kPlayers || !events()) return;

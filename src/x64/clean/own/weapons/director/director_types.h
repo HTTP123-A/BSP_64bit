@@ -6,6 +6,7 @@
 #include <cmath>
 #include <cstddef>
 
+namespace weapons { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace weapons {
 using namespace game;
 #define FIELD_AT(TYPE, FIELD, OFFSET) static_assert(offsetof(TYPE, FIELD) == OFFSET)
@@ -17,7 +18,7 @@ enum class Order {
     follow, moveTo, cruise, attackMove, moveOnPath, stop, retreat, returnToBase, land, closeToShip, leave, disband, tutorial
 };
 enum Purpose { kAimsOnly = 1, kAttacks = 2, kMoves = 3 };
-inline OrderObject* orderOf(Order order) { return &global<OrderObject>(calls::kOrders) + static_cast<int>(order); }
+inline OrderObject* orderOf(Order order) { return &global<OrderObject>(exe::var::orders) + static_cast<int>(order); }
 inline bool needsTarget(const OrderObject* order) { return callVirtual<bool>(order, 2); }
 inline bool isAttack(const OrderObject* order) {
     const int purpose = callVirtual<int>(order, 3);
@@ -56,11 +57,11 @@ FIELD_AT(Entity, side, 0x54); FIELD_AT(Entity, isDead, 0x5D); FIELD_AT(Entity, i
 FIELD_AT(Entity, isSteeredByHand, 0x184); FIELD_AT(Entity, formation, 0x284); FIELD_AT(Entity, unitClass, 0x538); FIELD_AT(Entity, navigator, 0x73C);
 FIELD_AT(Entity, pathFinder, 0x740); FIELD_AT(Entity, cruiseThrust, 0x980); FIELD_AT(Entity, length, 0x9C8);
 
-enum Kind { kEntity = kinds::kInWorld2, kShip = kinds::kShip, kMayNotMove = 9, kMayNotFire = 11, kBase = 0x1C, kAlwaysATarget = 0x41 };   // the last four: ?
+enum Kind { kEntity = kinds::kInWorld2, kShip = kinds::kShip, kMayNotMove = 9, kMayNotFire = 11, kBase = 28, kAlwaysATarget = 65 };   // the last four: ?
 // kEntity was "kUnit": every thing in the world answers 2 (bombs too, ../object_kinds.h); units are 5
 inline bool isKind(const Entity* e, Kind kind) { return callVirtual<bool>(e, 23, {kind}); }
 inline float speedOf(const Entity* e) { return callVirtualFloat(e, 20); }
-inline const Vec3& positionOf(Entity* e) { return *call<const Vec3*>(calls::kWorldPosition, e); }
+inline const Vec3& positionOf(Entity* e) { return *call<const Vec3*>(exe::fn::entity::worldPosition, e); }
 inline Entity* leaderOf(const Entity* e) { return e->formation ? e->formation->leader.get() : nullptr; }
 inline bool isFollower(const Entity* e) { return e->formation && leaderOf(e) != e; }
 inline float flatDistance2(const Vec3& a, const Vec3& b) { return (a.x - b.x) * (a.x - b.x) + (a.z - b.z) * (a.z - b.z); }
@@ -73,8 +74,8 @@ struct OrderTarget {
     Vec3 place;
     float unknown14;
 
-    Entity* resolve() const { return call<Entity*>(calls::kResolveTarget, this); }                     // looks the id up when entity is not known yet
-    static OrderTarget none() { return {0, 0, 0, {0}, global<Vec3>(calls::kNowhere), 0.0f}; }
+    Entity* resolve() const { return call<Entity*>(exe::fn::crew::orderedTarget, this); }                     // looks the id up when entity is not known yet
+    static OrderTarget none() { return {0, 0, 0, {0}, global<Vec3>(exe::var::nowhere), 0.0f}; }
     static OrderTarget of(Entity* e) {
         OrderTarget target = none();
         setRef(target.entity, e);
@@ -162,10 +163,10 @@ inline bool mayBeRemoved(Director* d, const OrderObject* order, int slot) { retu
 
 // ---- the game around
 struct PartyUnit { u32 unknown00; Ref<PartyUnit> next; Ref<Entity> unit; };
-inline s32 gameField(u32 offset) { return global<s32>(global<u32>(calls::kGame) + offset); }
+inline s32 gameField(u32 offset) { return global<s32>(global<u32>(exe::var::theGame) + offset); }
 inline bool isGuest() { return gameField(0x1FE4) == 2; }                  // in a game of several players the host decides, a guest only hears of it
 inline bool missionRuns() { return gameField(0x5D4) >= 12; }              // ?
-inline bool sessionDecides() { return call<bool>(calls::kSessionDecides, global<u32>(calls::kGame) + 0x1EF0); }
+inline bool sessionDecides() { return call<bool>(exe::fn::session::decides, global<u32>(exe::var::theGame) + 0x1EF0); }
 
 // ---- messages to the unit's director, on this computer and on the others
 struct Message {
@@ -176,13 +177,13 @@ struct Message {
 };
 static_assert(sizeof(Message) == 0x20);
 inline void startMessage(Message& message, u32 opcode, u32 table) {
-    call(calls::kStartMessage, &message, {opcode});
+    call(exe::fn::message::construct, &message, {opcode});
     message.table = table;
     message.isReliable = 1;
     message.unknown18 = 0;
     message.unknown1A = message.unknown1C = 0;
 }
-inline void route(const Director* d, const void* message) { call(calls::kRouteMessage, d->unit, {message, 7, 0}); }
+inline void route(const Director* d, const void* message) { call(exe::fn::message::sendToHost, d->unit, {message, 7, 0}); }
 
 // director_queue.cpp
 bool acceptsTarget(const OrderObject* order, const OrderTarget* target);

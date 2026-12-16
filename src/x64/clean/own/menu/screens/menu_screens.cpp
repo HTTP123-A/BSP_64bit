@@ -22,8 +22,8 @@ Widget* at(void* s, u32 offset) { return field<Ref<Widget>>(s, offset).get(); }
 u8* mainScreen() { return menuScreen<u8>(kMainScreen); }
 u8* optionsManager() { return object<u8>(calls::kOptionsMenu); }
 u8* optionsPart(u32 offset) { return field<Ref<u8>>(optionsManager(), offset).get(); }
-void saveSettings() { call(calls::kSaveSettings, calls::kSettings, {calls::kNothingToDo}); }
-void applySettings() { call(fn::kApplySettings, calls::kSettings); }
+void saveSettings() { call(calls::kSaveSettings, exe::var::settingsObject, {calls::kNothingToDo}); }
+void applySettings() { call(fn::kApplySettings, exe::var::settingsObject); }
 void recaptureScroller(u8* s, u32 offset) { call(calls::kRecaptureScroller, s + offset); }
 template <u32 OFFSET> void recaptureScrollerAt(u8* s) { recaptureScroller(s, OFFSET); }
 
@@ -295,7 +295,7 @@ void promptComplete(u8* s, s32 answer) {
     slot[0x40] = 1;
     call(fn::kDismissPrompt, s, {field<s32>(s, 0x258)});
     if (callback) call(callback, answer);
-    call(calls::kUpdateInput, input(), {0.0f});
+    call(exe::fn::input::update, input(), {0.0f});
     u8* devices = object<u8>(calls::kInputDevices);
     devices[0xDD] = callRegistersVia<bool>(k3_00A91020, 0xA91020, devices, 0);            // the key that answered counts as pressed
 }

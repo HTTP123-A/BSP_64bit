@@ -85,7 +85,7 @@ void addSector(Mount* mount, Sector* s) {
 
 namespace {
 Mount* construct(Mount* mount) {
-    mount->table = calls::kMountTable;
+    mount->table = exe::vtable::Mount;
     mount->users = 1;
     mount->unknown0C = mount->unknown0D = 0;
     mount->unknown10.construct();
@@ -97,14 +97,14 @@ Mount* construct(Mount* mount) {
     return mount;
 }
 void destruct(Mount* mount) {
-    mount->table = calls::kMountTable;
+    mount->table = exe::vtable::Mount;
     game::release(mount->unknown8C.get());
     mount->unknown8C.address = 0;
     mount->sectors.destroy();
     mount->unknown28.destroy();
     mount->unknown1C.destroy();
     mount->unknown10.destroy();
-    call(calls::kEndCounted, mount);
+    call(exe::fn::counted::end, mount);
 }
 void clearList(List<Counted<CountedObject>>* list) { list->clear(); }
 

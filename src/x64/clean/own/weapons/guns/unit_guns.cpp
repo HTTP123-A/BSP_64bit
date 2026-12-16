@@ -129,13 +129,13 @@ float barrelsOf(const Unit* unit, u32 categories, bool onlyWorking) {
     forGuns(unit, categories, [&](const Gun& gun) { if (!onlyWorking || !gun.isDestroyed) barrels += static_cast<float>(gun.barrelCount); });
     return barrels;
 }
-float artilleryBarrels(const Unit* unit) { return barrelsOf(unit, calls::kArtillery, false); }
-float antiAirBarrels(const Unit* unit) { return barrelsOf(unit, calls::kAntiAir, false); }
-float torpedoBarrels(const Unit* unit) { return barrelsOf(unit, calls::kTorpedoes, false); }
-float depthChargeBarrels(const Unit* unit) { return barrelsOf(unit, calls::kDepthCharges, false); }
-float workingArtilleryBarrels(const Unit* unit) { return barrelsOf(unit, calls::kArtillery, true); }
-float workingTorpedoBarrels(const Unit* unit) { return barrelsOf(unit, calls::kTorpedoes, true); }
-float workingDepthChargeBarrels(const Unit* unit) { return barrelsOf(unit, calls::kDepthCharges, true); }
+float artilleryBarrels(const Unit* unit) { return barrelsOf(unit, exe::var::categories::artillery, false); }
+float antiAirBarrels(const Unit* unit) { return barrelsOf(unit, exe::var::categories::antiAir, false); }
+float torpedoBarrels(const Unit* unit) { return barrelsOf(unit, exe::var::categories::torpedoes, false); }
+float depthChargeBarrels(const Unit* unit) { return barrelsOf(unit, exe::var::categories::depthCharges, false); }
+float workingArtilleryBarrels(const Unit* unit) { return barrelsOf(unit, exe::var::categories::artillery, true); }
+float workingTorpedoBarrels(const Unit* unit) { return barrelsOf(unit, exe::var::categories::torpedoes, true); }
+float workingDepthChargeBarrels(const Unit* unit) { return barrelsOf(unit, exe::var::categories::depthCharges, true); }
 s32 allTorpedoTubes(const Unit* unit) {
     s32 tubes = 0;
     forParts(unit, kGunKind, [&](const Gun& gun) { if (gun.cls->category == kTorpedoTube) tubes += gun.barrelCount; });
@@ -159,12 +159,12 @@ void emptyOneTube(Unit* ship) {                                           // any
         for (s32 i = 0; i < node->gun->barrelCount; ++i) if (!isEmpty(node->gun->reloadLeft.get()[i])) loaded.emplace_back(node->gun.get(), i);
     if (loaded.empty()) return;
     const s32 count = static_cast<s32>(loaded.size());
-    const s32 chosen = static_cast<s32>(callFloat(calls::kRandomBetween, 1, {0.0f, static_cast<float>(count)}));
+    const s32 chosen = static_cast<s32>(callFloat(exe::fn::random::between, 1, {0.0f, static_cast<float>(count)}));
     const auto [gun, barrel] = loaded[static_cast<size_t>(std::clamp(chosen, 0, count - 1))];
-    call(calls::kSetReload, gun, {barrel, kNever, 0});
+    call(exe::fn::gun::setReload, gun, {barrel, kNever, 0});
 }
 void setTorpedoStock(Unit* ship, s32 torpedoes) {                         // in the tubes first, the rest is spare
-    const auto loadedTubes = [ship] { return call<s32>(calls::kLoadedTubes, ship); };
+    const auto loadedTubes = [ship] { return call<s32>(exe::fn::unit::loadedTubes, ship); };
     s32 loaded = loadedTubes();
     ship->spareTorpedoes = std::max(torpedoes - loaded, 0);
     while (loaded > std::max(torpedoes, 0)) {
@@ -175,7 +175,7 @@ void setTorpedoStock(Unit* ship, s32 torpedoes) {                         // in 
     }
     forParts(ship, kGunKind, [](Gun& gun) {
         if (gun.cls->category != kTorpedoTube) return;
-        for (s32 i = 0; i < gun.barrelCount; ++i) if (isEmpty(gun.reloadLeft.get()[i])) call(calls::kRearmBarrel, &gun, {i, true});
+        for (s32 i = 0; i < gun.barrelCount; ++i) if (isEmpty(gun.reloadLeft.get()[i])) call(exe::fn::gun::rearmBarrel, &gun, {i, true});
     });
 }
 
@@ -191,7 +191,7 @@ float torpedoHitsToSink(const Unit* unit, const Shot* shot, float spared) {
     const float share = least == most ? 1.0f : std::clamp(1.0f + (armour - least) / (most - least) * -1.0f, 0.0f, 1.0f);             // of the hits that go through
     if (share <= 0.0f) return kNever;
     const float through = least > armour ? (least + most) * 0.5f - armour : (most - armour) * 0.5f;
-    const auto* settings = reinterpret_cast<const u8*>(call<const void*>(calls::kSettings, 0));
+    const auto* settings = reinterpret_cast<const u8*>(call<const void*>(exe::fn::settings::get, 0));
     const float splashFactor = *reinterpret_cast<const float*>(settings + 0x3B0);
     return health / ((shot->splash * splashFactor * 0.5f + through) * share);
 }
@@ -209,7 +209,7 @@ void damageByDistance(Unit* unit, DamageQuestion& question) {             // 60 
     question.distance = kStep;
     question.angle = wrapped(question.angle);
     for (s32 i = 0; i < kSteps; ++i) {
-        const float damage = callFloat(calls::kExpectedDamage, unit, {&question});
+        const float damage = callFloat(exe::fn::unit::expectedDamage, unit, {&question});
         results[i] = prefersFar ? damage - static_cast<float>(kSteps - i) : damage;
         question.distance += kStep;
     }

@@ -304,6 +304,30 @@ constexpr u32 LeaveShipyardMessage = 0xD03310;   //
 constexpr u32 UnknownText = 0xCE4180;   // 
 constexpr u32 DepthLevelMessage = 0xD02E70;   // 
 constexpr u32 RoleMessage = 0xD02C90;   // 
+constexpr u32 WeaponGroupWatcher = 0xCEDD88;   // lifted
+constexpr u32 WeaponGroupUnitWatcher = 0xCEDDA0;   // lifted
+constexpr u32 WeaponGroupCameraWatcher = 0xCEDD70;   // lifted
+constexpr u32 WeaponGroupBomber = 0xCEC590;   // lifted
+constexpr u32 WeaponGroupBomberWatcher = 0xCEC578;   // lifted
+constexpr u32 ObjectiveSet = 0xD1610C;   // lifted
+constexpr u32 Warning = 0xD1B104;   // lifted
+constexpr u32 PowerupWarning = 0xD1B4B0;   // lifted
+constexpr u32 NewUnitWarning = 0xD1B460;   // lifted
+constexpr u32 ExitWarning = 0xD1B344;   // lifted
+constexpr u32 ExitLink = 0xD1B32C;   // lifted
+constexpr u32 TextWarning = 0xD1B4F8;   // lifted
+constexpr u32 EventText = 0xD1AFE4;   // lifted
+constexpr u32 Event = 0xD1AF18;   // lifted
+constexpr u32 Clip = 0xCF0DD0;   // lifted
+constexpr u32 Unit = 0xF88A50;   // lifted
+constexpr u32 Powerups = 0xD1629C;   // lifted
+constexpr u32 MessagePowerup = 0xD0366C;   // lifted
+constexpr u32 Profile = 0xD08D1C;   // lifted; table of functions of a profile
+constexpr u32 Storage = 0xD68C10;   // lifted
+constexpr u32 FileWriter = 0xCE4104;   // lifted
+constexpr u32 ReadPart = 0xCE3768;   // lifted
+constexpr u32 WritePart = 0xCE3794;   // lifted
+constexpr u32 New = 0xB67930;   // lifted
 }  // namespace exe::vtable
 namespace exe::slot {
 namespace object {
@@ -311,15 +335,155 @@ constexpr u32 destruct = 0x0;   // argument 1 = free the memory too
 }  // namespace object
 namespace node {
 constexpr u32 setPose = 0x38;   // a scene node, the matrix
+constexpr u32 setPlace = 0x2C;   // byte offset in the class table
+constexpr u32 setPlace2 = 0x30;   // ? next to node::setPlace 0x2C
+constexpr u32 setTurn = 0x34;   // ?
 }  // namespace node
 namespace deck {
 constexpr u32 planeArrived = 0x50;   // DeckTraffic: (slot, plane, late seconds)
 }  // namespace deck
 namespace unit {
 constexpr u32 afterPlacing = 0xD8;
+constexpr u32 hasAmmunition = 0x1F4;   // byte offset in the class table
+constexpr u32 useAmmunition = 0x1F8;   // byte offset in the class table
+constexpr u32 tellFireEffect = 0x200;   // byte offset in the class table
+constexpr u32 acceptsCommand = 0x168;   // ?
+constexpr u32 failureStarts = 0x194;   // (name, ?)
+constexpr u32 launchPlace = 0xC4;   // (out place)
+constexpr u32 familyStep = 0x1EC;   // what its family does besides
+constexpr u32 heading = 0x50;   // byte offset in the class table
+constexpr u32 lookFor = 0x190;   // (detail)
+constexpr u32 scriptClass = 0x10;   // byte offset in the class table
+constexpr u32 wakeSize = 0x38;   // ?
+constexpr u32 base = 0x174;   // ?
+constexpr u32 damage = 0x1AC;   // byte offset in the class table
+constexpr u32 failureIsOver = 0x19C;   // byte offset in the class table
+constexpr u32 viewedUnit = 0x18;   // ?
+constexpr u32 healthChanged = 0x1B0;   // byte offset in the class table
+constexpr u32 destroy = 0x70;   // byte offset in the class table
+constexpr u32 stepOneself = 0x1F0;   // byte offset in the class table
+constexpr u32 stepOutsideMap = 0x1D8;   // byte offset in the class table
+constexpr u32 deviceIsReady = 0x210;   // ? (order 45 launch, 0)
+constexpr u32 showDamageLook = 0x1B4;   // byte offset in the class table
+constexpr u32 burn = 0x208;   // (effect, seconds) a fort that is alive
+constexpr u32 burnAsRuin = 0x20C;   // (effect, ?)
+constexpr u32 name = 0x14;   // "globals.unknown"
 }  // namespace unit
 namespace ship {
 constexpr u32 startFromMessage = 0x220;   // the failure functions
 constexpr u32 endFromMessage = 0x224;
+constexpr u32 mayBeCaptured = 0x240;   // ?
 }  // namespace ship
+namespace entity {
+constexpr u32 isKind = 0x5C;   // byte offset in the class table
+constexpr u32 velocityOf = 0x34;   // byte offset in the class table
+constexpr u32 bulkOf = 0x54;   // byte offset in the class table
+constexpr u32 notHitBy = 0xB0;   // byte offset in the class table
+constexpr u32 movesBetweenSteps = 0x8C;   // byte offset in the class table
+constexpr u32 movementSince = 0x94;   // byte offset in the class table
+constexpr u32 guardOf = 0x114;   // byte offset in the class table
+constexpr u32 pointOnHull = 0x100;   // byte offset in the class table
+constexpr u32 crewAccuracy = 0x58;   // ?
+constexpr u32 origin = 0x108;   // the gun or unit that fired
+}  // namespace entity
+namespace director {
+constexpr u32 target = 0x2C;   // byte offset in the class table
+constexpr u32 orderedTarget = 0x2C;   // the unit it was ordered to
+}  // namespace director
+namespace gun {
+constexpr u32 canFireNow = 0x1D0;   // byte offset in the class table
+constexpr u32 trigger = 0x1E8;   // byte offset in the class table
+constexpr u32 fire = 0x1D8;   // byte offset in the class table
+constexpr u32 launch = 0x1F0;   // byte offset in the class table
+constexpr u32 receivesShot = 0x1E4;   // byte offset in the class table
+constexpr u32 shotDirection = 0x1E0;   // byte offset in the class table
+constexpr u32 tellDestroyed = 0x1B4;   // byte offset in the class table
+constexpr u32 letGo = 0x154;   // ? called with (0, 8) when the player leaves the gun
+}  // namespace gun
+namespace message {
+constexpr u32 isKind = 0xC;   // byte offset in the class table
+}  // namespace message
+namespace crew {
+constexpr u32 targetOf = 0x44;   // byte offset in the class table
+constexpr u32 forgetTarget = 0x38;   // byte offset in the class table
+constexpr u32 acceptsTarget = 0x1C;   // byte offset in the class table
+constexpr u32 scatterFactorOf = 0x24;   // byte offset in the class table
+}  // namespace crew
+namespace reader {
+constexpr u32 readField = 0x10;   // byte offset in the class table
+}  // namespace reader
+namespace snapshot {
+constexpr u32 read = 0x14;   // byte offset in the class table
+}  // namespace snapshot
+namespace shot {
+constexpr u32 countAs = 0x20;   // byte offset in the class table
+constexpr u32 setLook = 0x34;   // byte offset in the class table
+constexpr u32 isInWater = 0x2C;   // byte offset in the class table
+constexpr u32 mayEnterWater = 0x30;   // byte offset in the class table
+constexpr u32 entersWater = 0x28;   // byte offset in the class table
+constexpr u32 leavesWater = 0x24;   // byte offset in the class table
+}  // namespace shot
+namespace shell {
+constexpr u32 fallStep = 0x11C;   // byte offset in the class table
+constexpr u32 waterStep = 0x120;   // byte offset in the class table
+}  // namespace shell
+namespace bomb {
+constexpr u32 fallStep = 0x19C;   // byte offset in the class table
+constexpr u32 waterStep = 0x1A0;   // byte offset in the class table
+}  // namespace bomb
+namespace planeWheels {
+constexpr u32 touch = 0x38;   // byte offset in the class table
+}  // namespace planeWheels
+namespace shotClass {
+constexpr u32 makeShot = 0x20;   // byte offset in the class table
+}  // namespace shotClass
+namespace unitClass {
+constexpr u32 kindNumber = 0x1C;   // ?
+constexpr u32 is = 0x18;   // (class kind)
+}  // namespace unitClass
+namespace command {
+constexpr u32 needsTarget = 0x8;   // ?
+}  // namespace command
+namespace propertyValue {
+constexpr u32 object = 0x18;   // ?
+}  // namespace propertyValue
+namespace ammunition {
+constexpr u32 valueB = 0x10;   // ?
+constexpr u32 failureChance = 0x18;   // ?
+constexpr u32 valueA = 0x14;   // ?
+}  // namespace ammunition
+namespace shipClass {
+constexpr u32 underwaterArmour = 0x24;   // byte offset in the class table
+constexpr u32 canLand = 0x2C;
+}  // namespace shipClass
+namespace body {
+constexpr u32 step = 0x0;   // ?
+}  // namespace body
+namespace sightListener {
+constexpr u32 levelChanged = 0x0;   // byte offset in the class table
+}  // namespace sightListener
+namespace sensedPart {
+constexpr u32 category = 0x4;   // byte offset in the class table
+}  // namespace sensedPart
+namespace eventCondition {
+constexpr u32 holds = 0x0;   // byte offset in the class table
+}  // namespace eventCondition
+namespace model {
+constexpr u32 partsFor = 0x8;   // ?
+}  // namespace model
+namespace base {
+constexpr u32 isPlayers = 0x8;   // ?
+}  // namespace base
+namespace vehiclePart {
+constexpr u32 moved = 0xC;   // byte offset in the class table
+}  // namespace vehiclePart
+namespace sound {
+constexpr u32 setVolume = 0xC;   // ?
+}  // namespace sound
+namespace archive {
+constexpr u32 begin = 0x4;   // byte offset in the class table
+constexpr u32 end = 0x8;   // byte offset in the class table
+constexpr u32 read = 0x10;   // byte offset in the class table
+constexpr u32 write = 0xC;   // byte offset in the class table
+}  // namespace archive
 }  // namespace exe::slot

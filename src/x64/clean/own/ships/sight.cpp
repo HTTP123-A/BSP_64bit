@@ -2,6 +2,7 @@
 #include "sight_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
+namespace ships { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace ships {
 namespace {
 float reportAge(const SeenUnit* unit) { constexpr float kStep = 0.05f; return static_cast<float>(stepNumber() - unit->reportStep) * kStep; }
@@ -12,14 +13,13 @@ s32 knownLevel(const SeenUnit* unit) {                                       // 
 }
 s32 relationAsSeen(s32 side, const SeenUnit* unit) { return unit->sightings[side].now() < kRecognised ? kUnknown : relationOf(side, unit->side); }
 const char* nameAsSeen(s32 side, Unit* unit) {
-    constexpr u32 kUnknownText = ::game::exe::vtable::UnknownText, kName = 0x14;                     // "globals.unknown"
-    if (reinterpret_cast<const SeenUnit*>(unit)->sightings[side].now() < kRecognised) return &global<const char>(kUnknownText);
-    return vcall<const char*, kName>(unit);
+    if (reinterpret_cast<const SeenUnit*>(unit)->sightings[side].now() < kRecognised) return &global<const char>(exe::vtable::UnknownText);
+    return vcall<const char*, exe::slot::unit::name>(unit);
 }
 void stopForcing(Sighting* sighting) {
     const s32 before = sighting->now();
     sighting->isForced = 0;
-    if (before != sighting->level) vcall<void, 0>(sighting->listener.get(), sighting->unit.get(), before, sighting->level);
+    if (before != sighting->level) vcall<void, exe::slot::sightListener::levelChanged>(sighting->listener.get(), sighting->unit.get(), before, sighting->level);
 }
 
 // ---- the reports of one side: three lists
@@ -33,13 +33,12 @@ s32 indexInOwn(const SightTable* reports, u32 unit) { return indexIn(reports->ow
 s32 indexInEnemy(const SightTable* reports, u32 unit) { return indexIn(reports->enemy, unit); }
 s32 indexInNeutral(const SightTable* reports, u32 unit) { return indexIn(reports->neutral, unit); }
 
-constexpr u32 kTables = ::game::exe::var::ship::tables;                                            // what each of three sides sees, one object per side
 void deleteTables() {
     for (int i = 0; i < 3; ++i)
-        if (void* const table = global<Ref<void>>(kTables + 4 * i).get()) vcall<void, 0>(table, 1);
+        if (void* const table = global<Ref<void>>(exe::var::ship::tables + 4 * i).get()) vcall<void, exe::slot::object::destruct>(table, 1);
 }
 void tableIsOld(s32 side) {
-    if (u8* const table = global<Ref<u8>>(kTables + 4 * side).get()) table[0x25] = 1;
+    if (u8* const table = global<Ref<u8>>(exe::var::ship::tables + 4 * side).get()) table[0x25] = 1;
     Game* const game = theGame();
     const s32 local = game->localPlayer;
     if (local >= 0 && local < kPlayers && game->players[local]->side == side) reinterpret_cast<u8*>(game)[0x193C] = 0;         // ? the map is drawn anew

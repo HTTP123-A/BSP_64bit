@@ -2,11 +2,10 @@
 #include "../../shared/game.h"
 #include "../../exe/addresses.h"
 
+namespace weapons { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace weapons::world_lists {
 using namespace game;
 namespace calls {
-constexpr u32 kEnterWorld = game::exe::fn::entity::enterWorld, kAppend = game::exe::fn::list::append, kErase = game::exe::fn::list::erase;
-constexpr u32 kOrdnanceLeaves = game::exe::fn::ordnance::leaves, kPlaneLeaves = game::exe::fn::plane::leaves, kShipLeaves = game::exe::fn::ship::leaves;                         // what the basic kind does when it leaves
 }  // namespace calls
 namespace {
 struct Thing;
@@ -20,12 +19,12 @@ struct World { ThingList& list(WhichList which) { return *reinterpret_cast<Thing
 struct Thing { u8 unknown00[0x30]; Ref<World> world; };
 
 template <WhichList... LISTS> void enter(Thing* thing) {
-    call(calls::kEnterWorld, thing);
-    (call(calls::kAppend, &thing->world->list(LISTS), {thing}), ...);
+    call(exe::fn::entity::enterWorld, thing);
+    (call(exe::fn::list::append, &thing->world->list(LISTS), {thing}), ...);
 }
 void erase(ThingList& list, Thing* thing) {
     for (Place* place = list.first.get(); place; place = place->next.get())
-        if (place->thing.get() == thing) { call(calls::kErase, &list, {place}); return; }
+        if (place->thing.get() == thing) { call(exe::fn::list::erase, &list, {place}); return; }
 }
 template <u32 BASIC_KIND_LEAVES, WhichList... LISTS> void leave(Thing* thing) {
     call(BASIC_KIND_LEAVES, thing);
@@ -35,15 +34,15 @@ template <u32 BASIC_KIND_LEAVES, WhichList... LISTS> void leave(Thing* thing) {
 #define ENTER(ADDRESS, NAME, ...) {ADDRESS, "weapon_lists", NAME, entryOf<x32::CC_THISCALL, &enter<__VA_ARGS__>>()}
 #define LEAVE(ADDRESS, NAME, ...) {ADDRESS, "weapon_lists", NAME, entryOf<x32::CC_THISCALL, &leave<__VA_ARGS__>>()}
 x32::Rep rows[] = {
-    ENTER(0x6FD190, "depthChargeEnters", kAllThings, kOrdnance, kDepthCharges), LEAVE(0x6FD1D0, "depthChargeLeaves", calls::kOrdnanceLeaves, kDepthCharges),
-    ENTER(0x80AD40, "rocketEnters", kAllThings, kOrdnance, kRockets), LEAVE(0x80AD80, "rocketLeaves", calls::kOrdnanceLeaves, kRockets),
-    ENTER(0x856360, "torpedoEnters", kAllThings, kOrdnance, kTorpedoes), LEAVE(0x8563A0, "torpedoLeaves", calls::kOrdnanceLeaves, kTorpedoes),
-    ENTER(0x6FEB30, "dummyKamikazeEnters", kAllThings, kOrdnance, kDummies, kDummyKamikazes), LEAVE(0x6FEB80, "dummyKamikazeLeaves", calls::kOrdnanceLeaves, kDummies, kDummyKamikazes),
-    ENTER(0x7D78E0, "levelBomberEnters", kAllThings, kUnits, kMovingUnits, kPlanes, kLevelBombers), LEAVE(0x7D7930, "levelBomberLeaves", calls::kPlaneLeaves, kLevelBombers),
-    ENTER(0x9561B0, "kamikazeEnters", kAllThings, kUnits, kMovingUnits, kPlanes, kKamikazes), LEAVE(0x956200, "kamikazeLeaves", calls::kPlaneLeaves, kKamikazes),
-    ENTER(0x956300, "diveBomberEnters", kAllThings, kUnits, kMovingUnits, kPlanes, kDiveBombers), LEAVE(0x956350, "diveBomberLeaves", calls::kPlaneLeaves, kDiveBombers),
-    ENTER(0x956450, "torpedoBomberEnters", kAllThings, kUnits, kMovingUnits, kPlanes, kTorpedoBombers), LEAVE(0x9564A0, "torpedoBomberLeaves", calls::kPlaneLeaves, kTorpedoBombers),
-    ENTER(0x857EB0, "torpedoBoatEnters", kAllThings, kUnits, kMovingUnits, kShips, kTorpedoBoats), LEAVE(0x857F00, "torpedoBoatLeaves", calls::kShipLeaves, kTorpedoBoats),
+    ENTER(0x6FD190, "depthChargeEnters", kAllThings, kOrdnance, kDepthCharges), LEAVE(0x6FD1D0, "depthChargeLeaves", exe::fn::ordnance::leaves, kDepthCharges),
+    ENTER(0x80AD40, "rocketEnters", kAllThings, kOrdnance, kRockets), LEAVE(0x80AD80, "rocketLeaves", exe::fn::ordnance::leaves, kRockets),
+    ENTER(0x856360, "torpedoEnters", kAllThings, kOrdnance, kTorpedoes), LEAVE(0x8563A0, "torpedoLeaves", exe::fn::ordnance::leaves, kTorpedoes),
+    ENTER(0x6FEB30, "dummyKamikazeEnters", kAllThings, kOrdnance, kDummies, kDummyKamikazes), LEAVE(0x6FEB80, "dummyKamikazeLeaves", exe::fn::ordnance::leaves, kDummies, kDummyKamikazes),
+    ENTER(0x7D78E0, "levelBomberEnters", kAllThings, kUnits, kMovingUnits, kPlanes, kLevelBombers), LEAVE(0x7D7930, "levelBomberLeaves", exe::fn::plane::leaves, kLevelBombers),
+    ENTER(0x9561B0, "kamikazeEnters", kAllThings, kUnits, kMovingUnits, kPlanes, kKamikazes), LEAVE(0x956200, "kamikazeLeaves", exe::fn::plane::leaves, kKamikazes),
+    ENTER(0x956300, "diveBomberEnters", kAllThings, kUnits, kMovingUnits, kPlanes, kDiveBombers), LEAVE(0x956350, "diveBomberLeaves", exe::fn::plane::leaves, kDiveBombers),
+    ENTER(0x956450, "torpedoBomberEnters", kAllThings, kUnits, kMovingUnits, kPlanes, kTorpedoBombers), LEAVE(0x9564A0, "torpedoBomberLeaves", exe::fn::plane::leaves, kTorpedoBombers),
+    ENTER(0x857EB0, "torpedoBoatEnters", kAllThings, kUnits, kMovingUnits, kShips, kTorpedoBoats), LEAVE(0x857F00, "torpedoBoatLeaves", exe::fn::ship::leaves, kTorpedoBoats),
 };
 const bool installed = game::install(rows);
 }  // namespace

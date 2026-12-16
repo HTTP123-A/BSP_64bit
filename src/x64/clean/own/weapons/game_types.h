@@ -19,8 +19,8 @@ struct Effect : Shared { uint8_t unknown08, startedHere; };                  // 
 
 // ---- objects with a place in the world
 enum ObjectKind : int32_t {                                                  // asked with isKind(); one object can be several kinds. ? words from use
-    kUnit = 5, kShip = 6, kSubmarine = 8, kFlyingC = 0xC, kFlyingE = 0xE, kPlane = 0xF, kSquadron = 0x18, kPlaneGun = 0x21, kRemoteGun = 0x23,
-    kSharedGun = 0x24, kTorpedo = 0x2A, kPlatform = 0x44, kPlatformPart = 0x46, kRepaired = 0x69,
+    kUnit = 5, kShip = 6, kSubmarine = 8, kFlyingC = 12, kFlyingE = 14, kPlane = 15, kSquadron = 24, kPlaneGun = 33, kRemoteGun = 35,
+    kSharedGun = 36, kTorpedo = 42, kPlatform = 68, kPlatformPart = 70, kRepaired = 105,
 };
 constexpr int32_t kNobody = 8;                                               // controllingPlayer: the computer
 
@@ -148,7 +148,7 @@ AT(UnitClass, mounts, 0x94);
 
 // ---- what is fired
 enum ShotKind : int32_t {                                                    // ? words from the crews that fire them
-    kBulletFirst = 1, kBulletLast = 3, kShellFirst = 4, kShellLast = 7, kTorpedoShot = 0xA, kDepthCharge = 0xB, kFlakShot = 0x10, kCrashingPlane = 0x11,
+    kBulletFirst = 1, kBulletLast = 3, kShellFirst = 4, kShellLast = 7, kTorpedoShot = 10, kDepthCharge = 11, kFlakShot = 16, kCrashingPlane = 17,
 };
 struct ShotClass {
     uint32_t vtable;
@@ -533,7 +533,7 @@ struct Settings {
 };
 AT(Settings, errorAgainstComputer, 0x750); AT(Settings, errorAgainstPlayer, 0x754); AT(Settings, leadExtraTime, 0x758);
 AT(Settings, leadExtraTimePerKm, 0x75C); AT(Settings, exactGuns, 0x760);
-enum Modifier : int32_t { kScatterModifier = 7, kReloadModifier = 8, kTorpedoSpeedModifier = 0xE, kTorpedoTurnModifier = 0xF };
+enum Modifier : int32_t { kScatterModifier = 7, kReloadModifier = 8, kTorpedoSpeedModifier = 14, kTorpedoTurnModifier = 15 };
 struct Modifiers {
     // power-ups and difficulty
     uint8_t unknown000[0xE8];

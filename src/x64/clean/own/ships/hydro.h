@@ -26,7 +26,7 @@ static_assert(sizeof(HullElement) == 0x24);
 struct HullList { union { FIELD(0x52C, Ref<HullElement>, first); FIELD(0x530, Ref<HullElement>, end); }; };         // of BuildingClass
 
 // unit kinds of the class tables (Unit::is), besides those script::Kind names
-constexpr Kind kDestroyer{7}, kCruiser{0xA}, kCargo{0xB}, kLandingShip{0xC}, kBattleship{0xD}, kTorpedoBoat{0xE};
+constexpr Kind kDestroyer{7}, kCruiser{10}, kCargo{11}, kLandingShip{12}, kBattleship{13}, kTorpedoBoat{14};
 
 inline Body* bodyOf(const HullBody* controller) { return static_cast<Body*>(controller->physics.get()); }
 inline Motion* motionOf(const HullBody* controller) { return bodyOf(controller)->motion.get(); }

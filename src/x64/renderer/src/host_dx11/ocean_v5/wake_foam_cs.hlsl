@@ -1,7 +1,7 @@
 // wake_foam_cs.hlsl - S3 foam history of the ship wake (16/12). One camera-centred, world-aligned texture (RGBA8: r = thick foam,
 // g = thin / breaking foam, b = slick = calm water left by the wash), ping-pong, run once per frame by bsp_r4host_wake.inl:
 //   scroll by the snapped camera offset -> spread (D dt / texel^2 per channel) -> decay exp(-dt / tau) -> max with this frame's seeds.
-// tau: thick 30 s, thin 8 s, slick 150 s, divided by (1 + Hs/2) / (1 + Hs/3) by the host (rough sea = foam goes faster).
+// tau: thick 30 s, thin 3 s (18/12, was 8), slick 150 s, divided by (1 + Hs/2) / (1 + Hs/3) by the host (rough sea = foam goes faster).
 // Seeds = foam_seed() of the offline study (README of MOD\agents\claude1\wake_viz_1612): bow cushion, bow ridge, side band, quarter,
 // stern wash, the outer band of a turn; thin foam where the wake slope breaks (|grad h| 0.28 .. 0.45, 17/12: thin Kelvin lines). Stored with a dither so the slow
 // decay (0.9993 a frame) does not stall in 8 bits.
@@ -33,7 +33,10 @@ float3 wkSeed(int i, float2 p) {
         float skid = tf * sw * exp(-(out_ * out_) / (sk * sk)) * smoothstep(0.25 * L, 0.5 * L, u) * (1.0 - smoothstep(0.95 * L, 1.1 * L, u)) * outer;
         float vw = v / (0.6 * B * (1.0 + pl));
         float wash = sw * (1.0 + 0.8 * pl) * smoothstep(0.9 * L, 1.0 * L, u) * (1.0 - smoothstep(1.06 * L, 1.15 * L, u)) * exp(-vw * vw * vw * vw);
-        thick = saturate(max(max(thick, side), max(max(quarter, skid), wash)));
+        // 18/12 (owner: "cow spots"): bow cushion, ridge and side move with the ship; kept 30 s they painted a filled band on both
+        // sides. Long-lived (r) = the propeller wash, the stern quarter and the turn skid only; bow / ridge / side = breaking foam (g, 3 s)
+        float brk = saturate(max(thick, side));
+        thick = saturate(max(0.5 * quarter, max(skid, wash)));
         float slick = max(thick, saturate(wash * 1.2));
         // thin foam from the slope of the wake (only behind the bow and within 2.6 L), the near field + Kelvin of this ship
         float thin = 0.0;
@@ -41,7 +44,7 @@ float3 wkSeed(int i, float2 p) {
             float3 hs = wkShip(i, p, wkMap.z * 0.6);
             thin = smoothstep(0.28, 0.45, length(hs.yz)) * smoothstep(2.0, 6.0, V) * smoothstep(0.05 * L, 0.25 * L, u) * 0.7;
         }
-        return float3(thick, thin, slick);
+        return float3(thick, max(thin, 0.8 * brk), slick);
     }
     float thin = 0.0;
     [branch] if (V > 2.0) {

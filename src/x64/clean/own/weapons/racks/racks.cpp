@@ -33,7 +33,7 @@ const Vec3* aimAt(Gun* rack, const Vec3* target, const Vec3* target2) {
     s.target2 = *target2;
     return target2;
 }
-bool canFire(Gun* rack, u32 barrel) { return call<bool>(calls::kGunCanFire, rack, {barrel}) && hasOrdnance(rack); }
+bool canFire(Gun* rack, u32 barrel) { return call<bool>(exe::fn::gun::baseCanFire, rack, {barrel}) && hasOrdnance(rack); }
 const Shot* loadedClass(const Gun* rack) {
     const Ammunition* ammunition = rack->ammunition.get();
     const Shot* shot = ammunition ? ammunition->shot.get() : nullptr;
@@ -55,10 +55,10 @@ struct Loadout { u32 unknown00; Ref<LoadoutNode> first; };
 struct ArmedPlane : Unit { s32 loadout() const { return *reinterpret_cast<const s32*>(reinterpret_cast<const u8*>(this) + 0xC54); } };
 void init(Gun* rack) {
     constexpr s32 kPlaneKind = kinds::kPlane;
-    call(calls::kInitGun, rack);
+    call(exe::fn::gun::init, rack);
     const auto* plane = static_cast<const ArmedPlane*>(rack->unit.get());
     if (plane && plane->isKindOf(kPlaneKind) && plane->loadout() > 0) {
-        const Loadout* loadout = call<const Loadout*>(calls::kLoadoutOf, plane->cls.get(), {plane->loadout()});
+        const Loadout* loadout = call<const Loadout*>(exe::fn::rack::loadoutOf, plane->cls.get(), {plane->loadout()});
         for (const LoadoutNode* node = loadout->first.get(); node; node = node->next.get()) {
             const LoadoutItem& item = *node->item.get();
             if (item.rounds <= 0 || item.gunClass != classOf(rack)->id) continue;
@@ -72,9 +72,9 @@ void init(Gun* rack) {
 }
 
 // ---- orders. They go through the session to all computers; alone they come back at once
-enum MessageKind : u8 { kFireGun = 0xAD, kBombFalls = 0xB1, kRoundIsReady = 0xB2, kMakeRound = 0xB3 };
+enum MessageKind : u8 { kFireGun = 173, kBombFalls = 177, kRoundIsReady = 178, kMakeRound = 179 };
 u32 makeMessage(Message& m, MessageKind kind, u32 table) {
-    call(calls::kBaseMessage, &m, {kind});
+    call(exe::fn::message::construct, &m, {kind});
     m.words[0] = table;
     m.words[1] = 1;
     m.words[6] &= 0xFF000000;                                             // a short and a byte
@@ -82,34 +82,34 @@ u32 makeMessage(Message& m, MessageKind kind, u32 table) {
 }
 void orderRound(Gun* rack, s32 place, Receiver receiver) {
     Message m;
-    makeMessage(m, kMakeRound, calls::kMakeRoundTable);
+    makeMessage(m, kMakeRound, exe::vtable::MakeRoundMessage);
     m.words[7] = static_cast<u32>(place);
     route(rack, addressOf(&m), receiver);
 }
 void reload(Gun* rack, float seconds) {
     if (!callVirtual<bool>(rack, 131)) return;                            // not empty yet
     RackState& s = stateOf(rack);
-    s.reloadLeft -= seconds * global<float>(calls::kReloadSpeed);
+    s.reloadLeft -= seconds * global<float>(exe::var::reloadSpeed);
     if (s.reloadLeft >= 0.0f) return;
     if (!decidesHere()) { s.reloadLeft = 0.0f; return; }                  // a guest waits for the message
     Message m;
-    route(rack, call(calls::kReloadMessage, &m, {-1}), kEverybody);
+    route(rack, call(exe::fn::rack::reloadMessage, &m, {-1}), kEverybody);
     s.reloadLeft = s.reloadTime;
 }
 bool handleMessage(Gun* rack, const u8* message) {
     switch (message[0x10]) {
     case kBombFalls: callVirtual(rack, 138, {message}); break;
     case kRoundIsReady: callVirtual(rack, 128); break;
-    default: call(calls::kGunHandlesMessage, rack, {message});
+    default: call(exe::fn::gun::handleMessage, rack, {message});
     }
     return true;
 }
 bool fireIfReady(Gun* rack) {
-    if (!call<bool>(calls::kGunFires, rack)) return false;
+    if (!call<bool>(exe::fn::gun::fires, rack)) return false;
     if (!decidesHere()) return true;
     RackState& s = stateOf(rack);
     Message m;
-    call(calls::kBroadcast, rack, {call(calls::kFireMessage, &m, {rack, s.bomb, &s.start, &s.velocity, &s.push}), 0});
+    call(exe::fn::unit::sendToOthers, rack, {call(exe::fn::rack::fireMessage, &m, {rack, s.bomb, &s.start, &s.velocity, &s.push}), 0});
     callVirtual(rack, 125, {s.player});
     return true;
 }
@@ -120,7 +120,7 @@ s32 firstRound(const RackState& s) {
     return -1;
 }
 void removeRound(RackState& s, s32 i) {
-    call(calls::kKill, s.rounds[i].get(), {0});
+    call(exe::fn::entity::remove, s.rounds[i].get(), {0});
     s.rounds[i].address = 0;
     --s.hanging;
 }
@@ -139,14 +139,14 @@ s32 rackCountOfKind(Gun* rack, s32 kind) {
     const s32 loose = countOfKind(rack, kind), hanging = stateOf(rack).hanging;
     return hanging > 0 && (loose > 0 || callVirtual<bool>(rack, 132, {kind, 0})) ? loose + hanging : loose;
 }
-const ShotClass* classOfRound(const Entity* round) { return callRegisters<const ShotClass*>(calls::kBombClass, global<u32>(addressOf(round) + 0x188), 0); }
+const ShotClass* classOfRound(const Entity* round) { return callRegisters<const ShotClass*>(exe::fn::rack::bombClass, global<u32>(addressOf(round) + 0x188), 0); }
 bool rackHasRound(Gun* rack, s32 kind, u32 which) {
-    if (call<bool>(calls::kHasRound, rack, {kind, which})) return true;
+    if (call<bool>(exe::fn::rack::hasRound, rack, {kind, which})) return true;
     const s32 i = firstRound(stateOf(rack));
     return i >= 0 && callVirtual<bool>(classOfRound(stateOf(rack).rounds[i].get()), 2, {kind});
 }
 const ShotClass* rackLoadedClass(Gun* rack, u32 which) {
-    if (const auto* cls = call<const ShotClass*>(calls::kLoadedClass, rack, {which})) return cls;
+    if (const auto* cls = call<const ShotClass*>(exe::fn::rack::loadedClass, rack, {which})) return cls;
     const s32 i = firstRound(stateOf(rack));
     return i >= 0 ? classOfRound(stateOf(rack).rounds[i].get()) : nullptr;
 }
@@ -173,7 +173,7 @@ void askForRounds(Gun* rack) {                                            // a g
 }
 void reloadRack(Gun* rack, float seconds) {
     RackState& s = stateOf(rack);
-    seconds *= global<float>(calls::kReloadSpeed);
+    seconds *= global<float>(exe::var::reloadSpeed);
     for (s32 i = 0; i < kPlaces; ++i) {
         if (s.reloads[i] < 0.0f) continue;
         s.reloads[i] -= seconds;
@@ -183,7 +183,7 @@ void reloadRack(Gun* rack, float seconds) {
         ++s.rackAmmo;
         if (!decidesHere()) { s.isOrdered[i] = 1; continue; }
         Message m;
-        makeMessage(m, kRoundIsReady, calls::kReloadRoundTable);
+        makeMessage(m, kRoundIsReady, exe::vtable::ReloadRoundMessage);
         m.words[7] = 0;
         m.words[8] = static_cast<u32>(i);
         route(rack, addressOf(&m), kEverybody);
@@ -210,7 +210,7 @@ void stepRack(void* step, float seconds) {
     constexpr float kNoOrder = 100.0f, kNothingHangs = 999.0f;
     Gun* rack = gunOfStep(step);
     RackState& s = stateOf(rack);
-    call(calls::kStepGun, step, {seconds});
+    call(exe::fn::gun::fixedStep, step, {seconds});
     if (sessionMode() == kGuest) matchRounds(rack);
     else if (s.untilOrder < kNoOrder) {
         s.untilOrder -= seconds;
@@ -222,7 +222,7 @@ void stepRack(void* step, float seconds) {
     }
     s.untilNextDrop = -1.0f;                                              // all at once, not one after the other
     const bool drops = s.drops && seconds > 0.0f;
-    call(calls::kStepRack, step, {seconds});
+    call(exe::fn::rack::step, step, {seconds});
     if (drops) s.drops = 0;
 }
 bool rackHandlesMessage(Gun* rack, const u8* message) {
@@ -234,29 +234,29 @@ bool rackHandlesMessage(Gun* rack, const u8* message) {
         return handleMessage(rack, message);
     case kBombFalls: {
         if (s.hanging > 0) { --s.rackAmmo; matchRounds(rack); }
-        const u32 bomb = callRegisters(calls::kEntityOfHandle, number(0x20) & 0xFFFF, 0);
+        const u32 bomb = callRegisters(exe::fn::entity::ofHandle, number(0x20) & 0xFFFF, 0);
         callVirtual(rack, 125, {bomb ? global<s32>(bomb + 0x460) : -1});
         return handleMessage(rack, message);
     }
-    case kRoundIsReady: call(calls::kMakeRounds, rack, {number(0x20)}); return true;
-    case kMakeRound: call(calls::kMakeRounds, rack, {number(0x1C)}); return true;
-    default: return call<bool>(calls::kGunHandlesMessage, rack, {message});
+    case kRoundIsReady: call(exe::fn::rack::makeRounds, rack, {number(32)}); return true;
+    case kMakeRound: call(exe::fn::rack::makeRounds, rack, {number(28)}); return true;
+    default: return call<bool>(exe::fn::gun::handleMessage, rack, {message});
     }
 }
 s32 isRackOfKind(const Gun* rack, s32 kind) {
-    for (s32 mine : {0x26, 0x25, 0x20, 0x1E, 4, 2, 1, 0}) if (kind == mine) return 1;
+    for (s32 mine : {38, 37, 32, 30, 4, 2, 1, 0}) if (kind == mine) return 1;
     return kind == global<s32>(addressOf(rack) + 0xC4);
 }
 void setUpRack(Gun* rack) {                                               // depth charge rails: the rounds fall towards the axis of the ship
-    call(guns::calls::kSetUpGun, rack);
+    call(exe::fn::gun::setUp, rack);
     const Mount* mount = rack->mount();
     if (!mount) return;
     Matrix& local = localOf(rack);
     local = mount->frame;
     const Vec3 place = local.place;
     local.forward = Vec3{0.0f, 0.0f, global<float>(addressOf(mount) + 0x48)} - place;
-    callRegisters(calls::kNormalize, &local.forward, 0);
-    call(calls::kMakeSquare, &local);
+    callRegisters(exe::fn::math::normalize, &local.forward, 0);
+    call(exe::fn::math::makeSquare, &local);
     local.place = place;
     forgetWorld(rack);
     if (rack->muzzleNode) callVirtual(rack->muzzleNode.get(), 14, {&local});
@@ -267,14 +267,14 @@ struct BombNode { u32 unknown00; Ref<BombNode> next; Ref<Entity> bomb; };
 struct BombList { u32 unknown00; Ref<BombNode> first; };
 BombList& listOfWorld(const Entity* bomb, u32 offset) { return global<BombList>(addressOf(bomb->descriptor.get()) + offset); }
 void enterWorld(Entity* bomb) {
-    call(calls::kEnterWorld, bomb);
-    for (u32 list : {0x30u, 0x210u}) call(calls::kAppendToList, &listOfWorld(bomb, list), {bomb});
+    call(exe::fn::entity::enterWorld, bomb);
+    for (u32 list : {0x30u, 0x210u}) call(exe::fn::list::append, &listOfWorld(bomb, list), {bomb});
 }
 void leaveWorld(Entity* bomb) {
-    call(calls::kLeaveWorld, bomb);
+    call(exe::fn::entity::leaveWorld, bomb);
     for (u32 offset : {0x30u, 0x210u}) {
         BombList& list = listOfWorld(bomb, offset);
-        for (BombNode* node = list.first.get(); node; node = node->next.get()) if (node->bomb.get() == bomb) { call(calls::kEraseFromList, &list, {node}); break; }
+        for (BombNode* node = list.first.get(); node; node = node->next.get()) if (node->bomb.get() == bomb) { call(exe::fn::list::erase, &list, {node}); break; }
     }
 }
 

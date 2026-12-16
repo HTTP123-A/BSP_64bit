@@ -2,6 +2,7 @@
 #include "ship_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
+namespace ships { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace ships {
 namespace {
 // ---- what a unit is. It stands in one list of the world for each of its kinds, behind those of all things (0, 1)
@@ -16,7 +17,7 @@ void leaveList(Unit* unit, s32 kind) {
 template <s32... KINDS> struct Family {
     static s32 is(const Unit* unit, s32 asked) { return isOneOf(asked, 0, 1, KINDS..., classOf(unit)); }
     static void enter(Unit* unit) {
-        thiscall<void, kJoinParent>(unit);
+        thiscall<void, exe::fn::entity::enterWorld>(unit);
         (addTo(worldOf(unit)->lists[KINDS], unit), ...);
     }
 };
@@ -24,8 +25,8 @@ template <u32 COMMON, s32... KINDS> void leave(Unit* unit) {                 // 
     thiscall<void, COMMON>(unit);
     (leaveList(unit, KINDS), ...);
 }
-enum : s32 { kNetworked = 2, kVehicle = 4, kWithHealth = 5, kShip = 6, kDestroyer = 7, kSubmarine = 8, kCruiser = 10, kCargo = 11, kLandingShip = 12, kBattleship = 13, kFort = 0x1B,
-             kLandingPoint = 0x1D, kBullet = 0x29, kBomb = 0x2A, kDummy = 0x2D, kDummySubmarine = 0x30, kShipyard = 0x46 };
+enum : s32 { kNetworked = 2, kVehicle = 4, kWithHealth = 5, kShip = 6, kDestroyer = 7, kSubmarine = 8, kCruiser = 10, kCargo = 11, kLandingShip = 12, kBattleship = 13, kFort = 27,
+             kLandingPoint = 29, kBullet = 41, kBomb = 42, kDummy = 45, kDummySubmarine = 48, kShipyard = 70 };
 using AnyShip = Family<kNetworked, kVehicle, kWithHealth, kShip>;
 template <s32 KIND> using ShipFamily = Family<kNetworked, kVehicle, kWithHealth, kShip, KIND>;
 template <s32 KIND> using BuildingFamily = Family<kNetworked, kVehicle, kWithHealth, KIND>;
@@ -122,17 +123,17 @@ x32::Rep rows[] = {
     {0x846CF0, "ship_families", "enterShipyard", GAME_MEMBER(BuildingFamily<kShipyard>::enter)},
     {0x4E9670, "ship_families", "enterLandingPoint", GAME_MEMBER(PointFamily::enter)},
     {0x4F1870, "ship_families", "enterNetworked", GAME_MEMBER(Family<kNetworked>::enter)},
-    {0x8530E0, "ship_families", "leaveSubmarine", GAME_MEMBER((leave<kLeaveListsOfShip, kSubmarine>))},
-    {0x6EB460, "ship_families", "leaveCargo", GAME_MEMBER((leave<kLeaveListsOfShip, kCargo>))},
-    {0x6FB510, "ship_families", "leaveCruiser", GAME_MEMBER((leave<kLeaveListsOfShip, kCruiser>))},
-    {0x6FE670, "ship_families", "leaveDestroyer", GAME_MEMBER((leave<kLeaveListsOfShip, kDestroyer>))},
-    {0x74BD20, "ship_families", "leaveLandingShip", GAME_MEMBER((leave<kLeaveListsOfShip, kLandingShip>))},
-    {0x6FF9C0, "ship_families", "leaveDummySubmarine", GAME_MEMBER((leave<kLeaveListsOfBomb, kDummy, kDummySubmarine>))},
-    {0x6F59F0, "ship_families", "leaveFort", GAME_MEMBER((leave<kLeaveListsOfBuilding, kWithHealth, kFort>))},
-    {0x846D30, "ship_families", "leaveShipyard", GAME_MEMBER((leave<kLeaveListsOfBuilding, kWithHealth, kShipyard>))},
-    {0x6D36A0, "ship_families", "leaveWithHealth", GAME_MEMBER((leave<kLeaveListsOfBuilding, kWithHealth>))},
-    {0x4E9690, "ship_families", "leaveLandingPoint", GAME_MEMBER((leave<kLeaveParent, kLandingPoint>))},
-    {0x4F1890, "ship_families", "leaveNetworked", GAME_MEMBER((leave<kLeaveParent, kNetworked>))},
+    {0x8530E0, "ship_families", "leaveSubmarine", GAME_MEMBER((leave<exe::fn::ship::leaves, kSubmarine>))},
+    {0x6EB460, "ship_families", "leaveCargo", GAME_MEMBER((leave<exe::fn::ship::leaves, kCargo>))},
+    {0x6FB510, "ship_families", "leaveCruiser", GAME_MEMBER((leave<exe::fn::ship::leaves, kCruiser>))},
+    {0x6FE670, "ship_families", "leaveDestroyer", GAME_MEMBER((leave<exe::fn::ship::leaves, kDestroyer>))},
+    {0x74BD20, "ship_families", "leaveLandingShip", GAME_MEMBER((leave<exe::fn::ship::leaves, kLandingShip>))},
+    {0x6FF9C0, "ship_families", "leaveDummySubmarine", GAME_MEMBER((leave<exe::fn::ordnance::leaves, kDummy, kDummySubmarine>))},
+    {0x6F59F0, "ship_families", "leaveFort", GAME_MEMBER((leave<exe::fn::worldList::leaveListsOfBuilding, kWithHealth, kFort>))},
+    {0x846D30, "ship_families", "leaveShipyard", GAME_MEMBER((leave<exe::fn::worldList::leaveListsOfBuilding, kWithHealth, kShipyard>))},
+    {0x6D36A0, "ship_families", "leaveWithHealth", GAME_MEMBER((leave<exe::fn::worldList::leaveListsOfBuilding, kWithHealth>))},
+    {0x4E9690, "ship_families", "leaveLandingPoint", GAME_MEMBER((leave<exe::fn::entity::leaveWorld, kLandingPoint>))},
+    {0x4F1890, "ship_families", "leaveNetworked", GAME_MEMBER((leave<exe::fn::entity::leaveWorld, kNetworked>))},
     {0x852F10, "ship_families", "constructSubmarine", GAME_MEMBER(constructSubmarine)},
     {0x853110, "ship_families", "destructSubmarine", GAME_MEMBER(destructSubmarine)},
     {0x6DFC90, "ship_families", "constructBattleship", GAME_MEMBER((construct<kBattleshipTables, kBattleship>))},
@@ -149,9 +150,9 @@ x32::Rep rows[] = {
     {0x6FE590, "ship_families", "createDestroyer", GAME_MEMBER((create<0x1188, 0x6FE460>))},
     {0x74BE00, "ship_families", "createLandingShip", GAME_MEMBER((create<0x122C, 0x74BB00>))},
     {0x758D30, "ship_families", "createMotherShip", GAME_MEMBER((create<0x12C8, 0x758550>))},
-    {0x80DEC0, "ship_families", "createShipBody", GAME_MEMBER((createBody<0x390, kShipBody>))},
-    {0x749790, "ship_families", "createLandingShipBody", GAME_MEMBER((createBody<0x390, kLandingShipBody>))},
-    {0x857C20, "ship_families", "createSubmarineBody", GAME_MEMBER((createBody<0x394, kSubmarineBody>))},
+    {0x80DEC0, "ship_families", "createShipBody", GAME_MEMBER((createBody<0x390, exe::fn::unitLife::shipBody>))},
+    {0x749790, "ship_families", "createLandingShipBody", GAME_MEMBER((createBody<0x390, exe::fn::unitLife::landingShipBody>))},
+    {0x857C20, "ship_families", "createSubmarineBody", GAME_MEMBER((createBody<0x394, exe::fn::unitLife::submarineBody>))},
     {0x6DFD80, "ship_families", "surfaceLayer", GAME_MEMBER(surfaceLayer)},
     {0x6DFD90, "ship_families", "surfaceGroup", GAME_MEMBER(surfaceGroup)},
     {0x749810, "ship_families", "boatLands", GAME_MEMBER(boatLands)},

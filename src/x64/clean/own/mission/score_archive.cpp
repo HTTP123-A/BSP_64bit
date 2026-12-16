@@ -4,8 +4,8 @@
 namespace mission {
 namespace {
 enum { kCategoryCount = 19 };
-const Ref<char>* partyNames() { return &game::global<Ref<char>>(calls::kPartyNames); }
-const Ref<char>* categoryNames() { return &game::global<Ref<char>>(calls::kCategoryNames); }
+const Ref<char>* partyNames() { return &game::global<Ref<char>>(exe::var::mission::partyNames); }
+const Ref<char>* categoryNames() { return &game::global<Ref<char>>(exe::var::ship::categoryNamed); }
 // an unknown name is the number behind the last one, as in the game
 s32 indexOf(const char* name, const Ref<char>* names, s32 count) {
     for (s32 i = 0; i < count; ++i) if (game::compareNames(names[i] ? names[i].get() : "", name) == 0) return i;

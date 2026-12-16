@@ -12,7 +12,7 @@ Vec3 turnedAbout(const Vec3& v, const Vec3& axis, float angle) {          // axi
 void turnInPlace(Matrix* out, const Matrix* from, const Vec3* axis, float angle) {
     out->forward = turnedAbout(from->forward, *axis, angle);
     out->up = turnedAbout(from->up, *axis, angle);
-    call(racks::calls::kMakeSquare, out);
+    call(exe::fn::math::makeSquare, out);
 }
 void turnAround(Matrix* out, const Matrix* from, const Vec3* centre, const Vec3* axis, float angle) {
     const Vec3 arm = from->place - *centre;                               // out may be the same matrix

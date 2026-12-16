@@ -234,6 +234,7 @@ template <class Old, class New> void same(const Built& base, const char* what, i
 
 int main(int argc, char** argv) {
     namespace wg = weapon_groups;
+    namespace wm = weapons::missile;
     std::mt19937 rng(20261216);
     for (int seed = 0; seed < 4000; ++seed) {
         const Built world = build(rng);
@@ -336,8 +337,9 @@ int main(int argc, char** argv) {
         expect(wg::luaRoleName(8) == std::string("invalid") && wg::luaRoleName(-1) == std::string("invalid"), "outside the table", 0, 8);
     }
     // ---- the Burke of the Lenovo run (16/12), from the asset tables: devices 678 Tomahawk (LIGHTARTILLERY), 676 Harpoon (TORPEDO) x2,
-    //      681 Standard (FLAK), a 5 inch gun, a CIWS, and a radar part first in the list whose +3F4h points at the crash address
-    {
+    //      681 Standard (FLAK), a 5 inch gun, a CIWS, and a radar part first in the list whose +3F4h points at the crash address.
+    //      M1 (section 8): the same ship once as today (DummyKamikazePlane 0Dh, vehicle at +DCh) and once with Type "Missile" (14h, vehicle at +E8h)
+    for (const s32 shotKind : {wm::kDummyKamikazePlaneShot, wm::kMissileShot}) {
         World w;
         FakeEnv e{&w};
         const u32 vt = 0x30000000, session = 0x30001000;
@@ -358,7 +360,8 @@ int main(int argc, char** argv) {
             w.kinds[g].push_back(0x20);
             w.aa[g] = aa; w.art[g] = art;
             w.w32(g + 0x3F4, cls); w.w32(cls + 0x80, function); w.w32(cls + 0x74, ammo); w.w32(ammo + 0x34, shot);
-            w.w32(shot + 8, d ? 0xD : 1); w.w32(shot + 0xDC, vehicle); w.w32(vehicle + 0x70, d ? (u32)d->vehicle : 0u); w.w32(vehicle + 0x54, name);
+            w.w32(shot + 8, d ? (u32)shotKind : 1); w.w32(vehicle + 0x70, d ? (u32)d->vehicle : 0u); w.w32(vehicle + 0x54, name);
+            if (d) w.w32(shot + (u32)wm::vehicleFieldOf(shotKind), vehicle);
             const char* n = d ? d->name : "5in";
             for (u32 i = 0; n[i]; ++i) w.mem[name + i] = (u8)n[i];
             return g;
@@ -386,6 +389,9 @@ int main(int argc, char** argv) {
             expect(std::string(wg::missileLine(e, ship, 6)) == std::string("^ANTI-SHIP  ") + tomahawk->name, "Burke: HUD line", 0, 6);
             expect(wg::missileAccepts(e, radar) == -1, "a part that is no gun is left to the game", 0, -1);
             expect(w.wild == 0, "no read through a part that is no gun (Lenovo crash 38FD86B4)", (int)w.wild, 6);
+            // M1: who fires each launcher when the shot is a Missile: the one crew of its Function (crewFor, gun.h)
+            expect(wm::missileCrewOf(2) == wm::Crew::Shell && wm::missileCrewOf(7) == wm::Crew::Torpedo && wm::missileCrewOf(5) == wm::Crew::Flak,
+                   "Burke: Tomahawk by the shell crew, Harpoon by the torpedo crew, Standard by the flak crew", shotKind, 6);
         }
         // every ship launcher of the assets is claimed by group 6 or 7; bombs (Ohka 156, Funryu 370) and air-launched ones are not
         for (const AssetMissile& d : kAssetMissiles) {
@@ -394,6 +400,29 @@ int main(int argc, char** argv) {
             expect(onShip ? (g == 6 || g == 7) : (d.vehicle != 156 && d.vehicle != 370) || g == 0, "assets: ship launcher claimed / bomb not", d.device, (int)g);
             if (onShip) expect((g == 7) == (std::strcmp(d.function, "FLAK") == 0), "assets: FLAK launchers are SAM (7), the others anti-ship (6)", d.device, (int)g);
         }
+    }
+    // ---- M1 (section 8): the shot kind Missile. Every launcher of the assets, as if its bullet's Type were "Missile": the ship launchers get
+    //      a crew (so the gunnery AI 864FE0 gives them targets), the racks of planes (BOMBPLATFORM) none; the group is the same as today
+    {
+        struct Named { const char* name; s32 function; };
+        constexpr Named kFunctions[] = {{"AAMACHINEGUN", wm::kAaMachineGun}, {"LIGHTARTILLERY", wm::kLightArtillery}, {"MEDIUMARTILLERY", wm::kMediumArtillery},
+            {"HEAVYARTILLERY", wm::kHeavyArtillery}, {"FLAK", wm::kFlak}, {"LIGHTARTILLERYFLAK", wm::kLightArtilleryFlak}, {"TORPEDO", wm::kTorpedo},
+            {"DEPTHCHARGE", wm::kDepthCharge}, {"DEPTHCHARGELAUNCHER", wm::kDepthChargeLauncher}, {"BOMBPLATFORM", wm::kBombPlatform}, {"CATAPULT", wm::kCatapult}};
+        int crewed = 0, uncrewed = 0;
+        for (const AssetMissile& d : kAssetMissiles) {
+            s32 function = -1;
+            for (const Named& n : kFunctions) if (std::strcmp(n.name, d.function) == 0) function = n.function;
+            expect(function >= 0, "assets: missile launcher Function is known", d.device, -1);
+            const bool onShip = function != wm::kBombPlatform;
+            const wm::Crew crew = wm::missileCrewOf(function);
+            expect(onShip == (crew != wm::Crew::None), "M1: ship launchers get a crew, plane racks none", d.device, (int)crew);
+            (crew != wm::Crew::None ? crewed : uncrewed) += 1;
+        }
+        expect(crewed == 8 && uncrewed == 11, "M1: 8 ship launchers, 11 plane racks (BOMBPLATFORM) in the assets", crewed, uncrewed);
+        expect(wm::vehicleFieldOf(wm::kMissileShot) == 0xE8 && wm::vehicleFieldOf(wm::kDummyKamikazePlaneShot) == 0xDC && wm::vehicleFieldOf(0x12) == -1,
+               "M1: vehicle fields (Missile behind the rocket's 0xE8 bytes, DummyKamikazePlane +DCh, a plain Rocket none)", 0, -1);
+        expect(wm::kMissileClassSize == 0xEC && std::strcmp(wm::kOwnShotKindNames[wm::kMissileShot - game::limits::kShotKindsOfGame], "MISSILE") == 0,
+               "M1: class size and name", 0, -1);
     }
     // ---- item 2, SAM targets: every missile of the assets flies as a Kamikaze-type vehicle (kind 23 once it is a squadron), each is in
     //      exactly one list; an anti-ship missile is a SAM target (priority 2) before a plane (1); SAMs and AAMs are not
@@ -513,6 +542,64 @@ int main(int argc, char** argv) {
         // item 2: the game's AA rank list for FLAK (category 5, 97 kinds each) starts with kind 23 (kamikaze = a missile in flight)
         const u32 flakOrder = game::exe::var::targetOrders + 5 * 97 * 4;
         expect(fileAt(flakOrder) && rd(fileAt(flakOrder)) == 23, "targetOrders: FLAK ranks kind 23 first", (int)rd(fileAt(flakOrder)), 5);
+
+        // ---- M1 against the machine code
+        // shot kind names (shotKindNames 0xE08E58): the game's end at 0x13 WATERMINE, 0x14 is empty -> ours start there, no name taken twice
+        const u32 kindNames = game::exe::var::shotKindNames;
+        expect(str(rd(fileAt(kindNames + 4 * 0x12))) == "ROCKET" && str(rd(fileAt(kindNames + 4 * 0x13))) == "WATERMINE" &&
+               str(rd(fileAt(kindNames + 4 * game::limits::kShotKindsOfGame))).empty(), "shotKindNames: 0x12 ROCKET, 0x13 WATERMINE, 0x14 empty", 0, -1);
+        for (int k = 0; k < game::limits::kShotKindsOfGame; ++k)
+            for (const char* own : wm::kOwnShotKindNames) expect(str(rd(fileAt(kindNames + 4 * k))) != own, "shotKindNames: our name is new", k, -1);
+        // constructors: Rocket sets kind 12h (6EA348), DummyKamikazePlane 0Dh (6EA808): C7 46 08 imm32
+        auto bytesAt = [&](u32 va, std::initializer_list<int> b) { const size_t o = fileAt(va); size_t i = 0; for (int x : b) if (!o || d[o + i++] != x) return false; return true; };
+        expect(bytesAt(game::exe::fn::shotClass::makeRocket + 0x18, {0xC7, 0x46, 0x08, 0x12, 0, 0, 0}) &&
+               bytesAt(game::exe::fn::shotClass::makeDummyKamikazePlane + 0x18, {0xC7, 0x46, 0x08, 0x0D, 0, 0, 0}), "constructors: Rocket 12h, DummyKamikazePlane 0Dh", 0, -1);
+        // DummyKamikazePlane keeps its vehicle at +DCh (6FF1EE: 89 86 DC 00 00 00)
+        expect(bytesAt(0x6FF1EE, {0x89, 0x86, 0xDC, 0, 0, 0}), "DummyKamikazePlane: vehicle at +DCh", 0, -1);
+        // Function names -> numbers (7327B0): push "<name>" then mov [esi+80h], imm32 (C7 86 80 00 00 00 imm)
+        int functions = 0;
+        for (u32 va = 0x7327B0; va < 0x7329A0; ++va) {
+            if (!bytesAt(va, {0x68})) continue;
+            const std::string name = str(rd(fileAt(va + 1)));
+            for (u32 m = va + 5; m < va + 0x24; ++m)
+                if (bytesAt(m, {0xC7, 0x86, 0x80, 0, 0, 0})) {
+                    const s32 value = (s32)rd(fileAt(m + 6));
+                    for (const auto& [n, number] : std::initializer_list<std::pair<const char*, s32>>{{"AAMACHINEGUN", wm::kAaMachineGun}, {"MEDIUMARTILLERY", wm::kMediumArtillery},
+                             {"HEAVYARTILLERY", wm::kHeavyArtillery}, {"FLAK", wm::kFlak}, {"LIGHTARTILLERYFLAK", wm::kLightArtilleryFlak}, {"TORPEDO", wm::kTorpedo},
+                             {"DEPTHCHARGE", wm::kDepthCharge}, {"DEPTHCHARGELAUNCHER", wm::kDepthChargeLauncher}, {"BOMBPLATFORM", wm::kBombPlatform}, {"CATAPULT", wm::kCatapult}})
+                        if (name == n) { ++functions; expect(value == number, "Function number (7327B0)", value, number); }
+                    break;
+                }
+        }
+        expect(functions == 10, "Function numbers: 10 read with an immediate (LIGHTARTILLERY = ebx, PLANEGUN = ebp)", functions, -1);
+        // the crews a Gun gets by its Function (72C6A0): each test and each store, as the machine code has them
+        struct Site { u32 va; std::initializer_list<int> bytes; };
+        const Site kCrewSites[] = {
+            {0x72C6BF, {0x83, 0xB8, 0x80, 0, 0, 0, 0x01}}, {0x72C741, {0x89, 0x86, 0x90, 0x03, 0, 0}},                 // 1 -> bullet crew +390h
+            {0x72C769, {0x83, 0xF8, 0x05}}, {0x72C76E, {0x83, 0xF8, 0x06}}, {0x72C7A7, {0x89, 0x86, 0x94, 0x03, 0, 0}},  // 5, 6 -> flak crew +394h
+            {0x72C7E7, {0x83, 0xF8, 0x02}}, {0x72C7EC, {0x83, 0xF8, 0x03}}, {0x72C7F1, {0x83, 0xF8, 0x04}}, {0x72C7F6, {0x83, 0xF8, 0x06}},
+            {0x72C826, {0x89, 0x86, 0x98, 0x03, 0, 0}},                                                                // 2, 3, 4, 6 -> shell crew +398h
+            {0x72C83C, {0x83, 0xB9, 0x80, 0, 0, 0, 0x07}}, {0x72C879, {0x89, 0x86, 0x9C, 0x03, 0, 0}},                 // 7 -> torpedo crew +39Ch
+            {0x72C897, {0x83, 0xB9, 0x80, 0, 0, 0, 0x08}}, {0x72C8F2, {0x83, 0xB9, 0x80, 0, 0, 0, 0x09}}};             // 8, 9 -> depth charge crews
+        for (const Site& s : kCrewSites) expect(bytesAt(s.va, s.bytes), "72C6A0: crew by Function", (int)s.va, -1);
+        const std::map<s32, std::vector<wm::Crew>> crewsOf = {{1, {wm::Crew::Bullet}}, {2, {wm::Crew::Shell}}, {3, {wm::Crew::Shell}}, {4, {wm::Crew::Shell}},
+            {5, {wm::Crew::Flak}}, {6, {wm::Crew::Flak, wm::Crew::Shell}}, {7, {wm::Crew::Torpedo}}};       // 8, 9: depth charge crews (not in missile::Crew)
+        for (s32 function = 0; function <= wm::kCatapult; ++function) {
+            const auto it = crewsOf.find(function);
+            const bool one = it != crewsOf.end() && it->second.size() == 1;
+            expect(wm::missileCrewOf(function) == (one ? it->second[0] : wm::Crew::None), "missile crew = the only crew the game makes for that Function", function, -1);
+        }
+        // the gunnery AI asks every gun 729BC0 (our crewAcceptsTarget -> crewFor) and then gives the target with 727F10: the auto-fire path
+        int asks = 0, gives = 0;
+        for (u32 va = 0x864FE0; va < 0x8658A0; ++va) {                     // the function ends at 86589E
+            if (!bytesAt(va, {0xE8})) continue;
+            const u32 to = va + 5 + rd(fileAt(va + 1));
+            asks += to == 0x729BC0; gives += to == 0x727F10;
+        }
+        expect(asks == 1 && gives == 1, "864FE0 calls Gun_BotSlotAcceptsTarget and Gun_SetBotFireTarget", asks, gives);
+        // 727F10 hands the target to every crew the gun has (+390h..+3A4h), whatever the shot: a missile's crew gets it too
+        expect(bytesAt(0x727F13, {0x83, 0xBE, 0x90, 0x03, 0, 0, 0}) && bytesAt(0x727F2F, {0x83, 0xBE, 0x9C, 0x03, 0, 0, 0}) &&
+               bytesAt(0x727F86, {0x83, 0xBE, 0x98, 0x03, 0, 0, 0}) && bytesAt(0x727FB3, {0x83, 0xBE, 0x94, 0x03, 0, 0, 0}), "727F10: every crew of the gun", 0, -1);
     }
     std::printf("weapon_groups.h: %d checks, %d failed\n", checks, fails);
     return fails ? 1 : 0;

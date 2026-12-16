@@ -6,7 +6,7 @@ namespace mission {
 namespace {
 // kinds of values that only the writer knows, next to those of Archive
 enum Kind : u32 { kReference = 4, kVector3 = 5, kVector2 = 6, kMatrix = 7, kVector4 = 8, kNumberAsText = 10 };
-bool isScrambled() { return game::global<u8>(calls::kScrambled) != 0; }
+bool isScrambled() { return game::global<u8>(exe::var::mission::scrambled) != 0; }
 
 struct TextWriter {                                                       // FileWriter in archive.h is the same without a file
     u32 table;
@@ -21,8 +21,8 @@ void send(u32 file, const std::string& text) {
     }
     if (out.empty()) return;
     const OwnedString data(out);
-    if (file || isScrambled()) call(calls::kWriteToFile, 0, {data.text(), 1, data.length, file});
-    else call(calls::kAppendText, game::global<Ref<Storage>>(calls::kStorage).get(), {&data});
+    if (file || isScrambled()) call(exe::fn::mission::writeToFile, 0, {data.text(), 1, data.length, file});
+    else call(exe::fn::mission::appendText, game::global<Ref<Storage>>(exe::var::mission::storage).get(), {&data});
 }
 
 // ---- numbers as the game prints them
@@ -75,7 +75,7 @@ std::string valueText(u32 kind, u32 value) {
     case Archive::kWhole: return textOf(static_cast<s32>(value));
     case Archive::kFloat: return textOf(floatOf(value));
     case Archive::kYesNo: return value & 0xFF ? "true" : "false";
-    case kReference: return textOf(call<s32>(game::global<u32>(calls::kNumberOfReference), value));
+    case kReference: return textOf(call<s32>(game::global<u32>(exe::var::mission::numberOfReference), value));
     case kVector3: return row(numbers, 3);
     case kVector2: return row(numbers, 2);
     case kMatrix: return matrix(numbers);
@@ -106,8 +106,8 @@ void write(TextWriter* writer, u32 file, u32 keyKind, u32 key, u32 kind, u32 val
 }
 class Scrambled {
 public:
-    Scrambled() { game::global<u8>(calls::kScrambled) = 1; }
-    ~Scrambled() { game::global<u8>(calls::kScrambled) = 0; }
+    Scrambled() { game::global<u8>(exe::var::mission::scrambled) = 1; }
+    ~Scrambled() { game::global<u8>(exe::var::mission::scrambled) = 0; }
 };
 
 void openInStorage(TextWriter* writer, u32 keyKind, u32 key) { open(writer, 0, keyKind, key); }
@@ -142,10 +142,10 @@ x32::Rep rows[] = {
     {0xBD6DB0, "mission_archive_text", "writePlain", GAME_MEMBER(writePlain)},
     {0xBD8DD0, "mission_archive_text", "openScrambled", GAME_MEMBER(openScrambled)},
     {0xBD8DF0, "mission_archive_text", "writeScrambled", GAME_MEMBER(writeScrambled)},
-    {0xBD4EB0, "mission_archive_text", "openPart (reading)", GAME_MEMBER(openPart<calls::kReadPartTable>)},
-    {0xBD4F30, "mission_archive_text", "openPart (writing)", GAME_MEMBER(openPart<calls::kWritePartTable>)},
-    {0xBD4FE0, "mission_archive_text", "partOf (reading)", GAME_MEMBER(partOf<calls::kReadPartTable>)},
-    {0xBD5010, "mission_archive_text", "partOf (writing)", GAME_MEMBER(partOf<calls::kWritePartTable>)},
+    {0xBD4EB0, "mission_archive_text", "openPart (reading)", GAME_MEMBER(openPart<exe::vtable::ReadPart>)},
+    {0xBD4F30, "mission_archive_text", "openPart (writing)", GAME_MEMBER(openPart<exe::vtable::WritePart>)},
+    {0xBD4FE0, "mission_archive_text", "partOf (reading)", GAME_MEMBER(partOf<exe::vtable::ReadPart>)},
+    {0xBD5010, "mission_archive_text", "partOf (writing)", GAME_MEMBER(partOf<exe::vtable::WritePart>)},
 };
 const bool installed = game::install(rows);
 }  // namespace

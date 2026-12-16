@@ -108,7 +108,7 @@ void Profile::read(const Archive& archive) {
         unlocks.clear();
         readNames(archive, "Unlocks", unlocks);
         seenUnlocks.clear();
-        if (!call<List<String>*>(calls::kSeenHints, 0)->isEmpty()) seenHints.clear();       // sic: else those of the file come behind the old ones
+        if (!call<List<String>*>(exe::fn::mission::hintsOwner, 0)->isEmpty()) seenHints.clear();       // sic: else those of the file come behind the old ones
         if (archive.has("AllSeenHints")) {
             readTexts(archive, "AllSeenHints", [this](const String& text) { seenHints.append(text); });
             if (seenHints.count > kMostHints) seenHints.clear();
@@ -122,7 +122,7 @@ void Profile::read(const Archive& archive) {
     }
     onlineScore = progress->onlineScore();
     checkpoints.clear();
-    call(calls::kRefreshCheckpoint, call<void*>(calls::kCheckpoints, 0));
+    call(exe::fn::mission::refreshCheckpoint, call<void*>(exe::fn::mission::checkpoints, 0));
 }
 
 // ---- requests to the storage
@@ -132,17 +132,17 @@ enum { kOnFirstFileOpen = 0x7FA670, kOnProfileOpen = 0x7FA120 };
 void onFirstFileOpen() {
     if (storage().result == Storage::kFailed) {
         profile().clearSaveName();
-        return callOnce(calls::kWhenDone);
+        return callOnce(exe::var::mission::whenDone);
     }
     const FileWriter writer;
-    call(calls::kWriteSettings, &game::global<u8>(calls::kSettings), {&writer});
-    Storage::afterwards(calls::kSettingsWritten);
+    call(exe::fn::mission::writeSettings, &game::global<u8>(exe::var::settingsObject), {&writer});
+    Storage::afterwards(exe::fn::mission::settingsWritten);
 }
 void onProfileOpen() {
-    if (storage().result == Storage::kFailed) return callOnce(calls::kWhenDone);
+    if (storage().result == Storage::kFailed) return callOnce(exe::var::mission::whenDone);
     const FileWriter writer;
     profile().write(writer.archive());
-    Storage::afterwards(calls::kProfileWritten);
+    Storage::afterwards(exe::fn::mission::profileWritten);
 }
 }  // namespace
 
@@ -153,23 +153,23 @@ void Profile::requestRead(const String& fileName, u32 function) {
         if (function) call(function, 0);
         return;
     }
-    game::global<u32>(calls::kWhenDone) = function;
-    storage().read(saveName, Storage::kProfile, calls::kProfileRead);
+    game::global<u32>(exe::var::mission::whenDone) = function;
+    storage().read(saveName, Storage::kProfile, exe::fn::mission::profileRead);
 }
 // the same file name again is only written when always is set
 void Profile::requestWrite(const String& fileName, u32 function, bool always) {
     const bool writes = always || !game::sameName(saveName, fileName);
     saveName.assign(fileName.view());
-    game::global<u32>(calls::kWhenDone) = function;
+    game::global<u32>(exe::var::mission::whenDone) = function;
     if (writes) storage().writeAll(fileName, kOnFirstFileOpen);
 }
 void Profile::requestWriteAgain(bool withCheckpoint, u32 function) {
     if (hasSaveName() && storage().canWrite) {
-        game::global<u32>(calls::kWhenDone) = function;
-        game::global<u8>(calls::kRewritesCheckpoint) = withCheckpoint;
+        game::global<u32>(exe::var::mission::whenDone) = function;
+        game::global<u8>(exe::var::mission::rewritesCheckpoint) = withCheckpoint;
         return storage().write(saveName, Storage::kProfile, kOnProfileOpen);
     }
-    if (withCheckpoint) call(calls::kClearCheckpoint, call<void*>(calls::kCheckpoints, 0));
+    if (withCheckpoint) call(exe::fn::mission::clearCheckpoint, call<void*>(exe::fn::mission::checkpoints, 0));
     if (function) call(function, 0);
 }
 

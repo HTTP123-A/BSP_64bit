@@ -26,7 +26,7 @@ template <class T> struct Note : Message {                                   // 
     Note(u8 kind, u32 vtable, T v) : Message(kind, vtable), unknown1C{}, value(v) {}
 };
 inline void sendToOthers(const Unit* unit, const Message& message) { thiscall<void, ::game::exe::fn::unit::sendToOthers>(unit, &message, 0); }
-inline bool isKind(const void* message, s32 kind) { return vcall<bool, 0xC>(message, kind); }
+inline bool isKind(const void* message, s32 kind) { return vcall<bool, exe::slot::message::isKind>(message, kind); }
 
 // ---- what the player and the mission script hear
 inline void* events() { return global<Ref<void>>(::game::exe::var::missionEvents).get(); }          // null: no mission runs
@@ -53,9 +53,9 @@ inline void countLeaving(const Unit* unit) { thiscall<void, ::game::exe::fn::eve
 
 // ---- units
 inline bool isLocalPlayer(const Unit* unit, s32 role = 0) { return thiscall<bool, ::game::exe::fn::unit::isLocalPlayersRole>(unit, role); }
-inline void damage(Unit* unit, float amount) { vcall<void, 0x1AC>(unit, amount); }
-inline void failureIsOver(Unit* unit, const String& name) { vcall<void, 0x19C>(unit, &name, 0); }
-inline Unit* viewedUnit(const Unit* unit) { return vcall<Unit*, 0x18>(unit); }       // ?
+inline void damage(Unit* unit, float amount) { vcall<void, exe::slot::unit::damage>(unit, amount); }
+inline void failureIsOver(Unit* unit, const String& name) { vcall<void, exe::slot::unit::failureIsOver>(unit, &name, 0); }
+inline Unit* viewedUnit(const Unit* unit) { return vcall<Unit*, exe::slot::unit::viewedUnit>(unit); }       // ?
 inline Unit* controlledUnit() { return global<Ref<Unit>>(::game::exe::var::shipUnit::controlledUnit).get(); }
 inline void endControl() { fastcall<void, ::game::exe::fn::shipUnit::endControl>(nullptr, 0); }
 inline void releaseModel(Unit* unit) { thiscall<void, ::game::exe::fn::shipUnit::releaseModel>(unit); }
@@ -63,7 +63,7 @@ template <u32 SLOT> void deleteObject(Ref<void>& object) {                    //
     if (object) vcall<void, SLOT>(object.get(), 1);
     object.address = 0;
 }
-inline void healthChanged(Unit* unit) { vcall<void, 0x1B0>(unit); }
+inline void healthChanged(Unit* unit) { vcall<void, exe::slot::unit::healthChanged>(unit); }
 
 // ---- effects: smoke, fire
 inline void stopEffect(CountedObject* effect) { thiscall<void, ::game::exe::fn::pointEffect::stopAllParts>(effect); }          // ? its parts
@@ -115,12 +115,11 @@ inline void approach(SmoothedValue& value, float target, float seconds) { thisca
 inline void directionOf(float heading, float out[2]) { thiscall<void, ::game::exe::fn::math::directionOf>(out, heading); }
 inline void fillInOrder(Helm& helm, float throttle, float rudder, bool isEmergency, s32 steps) { thiscall<void, ::game::exe::fn::helm::fillInOrder>(&helm, throttle, rudder, static_cast<u32>(isEmergency), steps); }
 inline HelmOrder clampedOrder(float throttle, float rudder, u32 isEmergency) { HelmOrder out; thiscall<void, ::game::exe::fn::helm::clampOrder>(&out, throttle, rudder, isEmergency); return out; }
-constexpr u32 kHelmDelay = ::game::exe::var::helmDelay;                                         // steps between an order and its effect
 inline s32 stepNumber() { return global<s32>(::game::exe::var::stepNumber); }
 inline void resetAfterMove(Unit* ship) { thiscall<void, ::game::exe::fn::ship::resetAfterMove>(ship); }
 inline void moveTo(Unit* unit, const Vec3& place) { thiscall<void, ::game::exe::fn::unit::setPlace>(unit, &place); }
 inline void moveTo(Unit* unit, const Matrix& matrix) { thiscall<void, ::game::exe::fn::unit::setMatrix>(unit, &matrix); }
-inline void afterPlacing(Unit* unit) { vcall<void, 0xD8>(unit); }
+inline void afterPlacing(Unit* unit) { vcall<void, exe::slot::unit::afterPlacing>(unit); }
 inline void pointOnWake(const Ship* leader, float distance, Vec3* place, Vec3* direction, float* rest) { thiscall<void, ::game::exe::fn::ship::pointOnWake>(&leader->wake, distance, place, direction, rest); }
 struct StationRow { u32 unknown00[4]; float aside[4], behind[4]; };           // of one ship in its formation, for each shape
 inline const StationRow* stationOf(const Formation* formation, const Unit* ship) { return thiscall<const StationRow*, ::game::exe::fn::formation::stationOf>(formation, ship); }
@@ -158,31 +157,30 @@ inline bool unitHasFailure(const Unit* unit, const String* name, u32 value, u8* 
 inline void jamEngine(Repair& repair, const void* arguments) { thiscall<void, ::game::exe::fn::failure::jamEngine>(&repair, arguments); }
 inline const DamageSection* sectionOf(const void* unitClass, s32 part, s32 section) { return thiscall<const DamageSection*, ::game::exe::fn::failure::sectionOf>(unitClass, part, section); }
 inline void startExplosion(Ship* ship, s32 part, s32 section, const Vec3& place, float valueA, float valueB, s32 valueC) {
-    void* const task = allocate(0x38);
+    void* const task = allocate(56);
     if (task) thiscall<void, ::game::exe::fn::failure::startExplosionTask>(task, &ship->vehiclePart, thiscall<void*, ::game::exe::fn::failure::explosionNode>(ship, part, section), place.x, place.y, place.z, valueA, valueB, valueC);
 }
 
 // ---- scene files and saved games. Every value has a name or a number
 enum ValueType : u32 { kWhole = 1, kNumber = 2, kYesNo = 3 };
 struct Reader { u32 vtable;
-    void begin(const char* name) { vcall<void, 4>(this, 0, name); }
-    void end() { vcall<void, 8>(this); }
-    template <class T> void read(const char* name, ValueType type, T* to) { vcall<void, 0x10>(this, 0, name, type, to); }
-    template <class T> void read(s32 number, ValueType type, T* to) { vcall<void, 0x10>(this, 1, number, type, to); }
+    void begin(const char* name) { vcall<void, exe::slot::archive::begin>(this, 0, name); }
+    void end() { vcall<void, exe::slot::archive::end>(this); }
+    template <class T> void read(const char* name, ValueType type, T* to) { vcall<void, exe::slot::archive::read>(this, 0, name, type, to); }
+    template <class T> void read(s32 number, ValueType type, T* to) { vcall<void, exe::slot::archive::read>(this, 1, number, type, to); }
 };
 struct Writer { u32 vtable;
-    void begin(const char* name) { vcall<void, 4>(this, 0, name); }
-    void end() { vcall<void, 8>(this); }
-    void write(const char* name, float value) { vcall<void, 0xC>(this, 0, name, kNumber, value); }
-    void write(const char* name, s32 value) { vcall<void, 0xC>(this, 0, name, kWhole, value); }
-    void write(const char* name, bool value) { vcall<void, 0xC>(this, 0, name, kYesNo, static_cast<u32>(value)); }
+    void begin(const char* name) { vcall<void, exe::slot::archive::begin>(this, 0, name); }
+    void end() { vcall<void, exe::slot::archive::end>(this); }
+    void write(const char* name, float value) { vcall<void, exe::slot::archive::write>(this, 0, name, kNumber, value); }
+    void write(const char* name, s32 value) { vcall<void, exe::slot::archive::write>(this, 0, name, kWhole, value); }
+    void write(const char* name, bool value) { vcall<void, exe::slot::archive::write>(this, 0, name, kYesNo, static_cast<u32>(value)); }
 };
 inline void writeShip(const Unit* ship, Writer* to) { thiscall<void, ::game::exe::fn::sceneFile::writeShip>(ship, to); }
 inline bool handleShipMessage(Unit* ship, const void* message) { return thiscall<bool, ::game::exe::fn::sceneFile::handleShipMessage>(ship, message); }
 inline bool catapultNeedsSurface(const Unit* submarine) { return thiscall<bool, ::game::exe::fn::sceneFile::catapultNeedsSurface>(submarine); }
 
 // ---- groups of guns
-constexpr u32 kFlakCategories = ::game::exe::var::categories::antiAir;
 inline s32 gunsIn(const Unit* unit, u32 categories) {
     u32 place[2];
     s32 count = 0;
@@ -191,7 +189,6 @@ inline s32 gunsIn(const Unit* unit, u32 categories) {
 }
 
 // ---- world lists: one per kind of object
-constexpr u32 kJoinParent = ::game::exe::fn::entity::enterWorld, kLeaveParent = ::game::exe::fn::entity::leaveWorld, kLeaveListsOfShip = ::game::exe::fn::ship::leaves, kLeaveListsOfBuilding = ::game::exe::fn::worldList::leaveListsOfBuilding, kLeaveListsOfBomb = ::game::exe::fn::ordnance::leaves;
 inline void addTo(UnitList& list, Unit* unit) { thiscall<void, ::game::exe::fn::list::append>(&list, unit); }
 inline void removeFrom(UnitList& list, UnitNode* node) { thiscall<void, ::game::exe::fn::list::erase>(&list, node); }
 
@@ -212,15 +209,15 @@ inline void setClass(Unit* unit, const void* unitClass) { thiscall<void, ::game:
 struct AirBasePart { u32 table; u8 unknown04[0x1C]; s32 unknown20; };
 inline void constructAirBase(AirBasePart* part, Ship* ship) { thiscall<void, ::game::exe::fn::unitLife::constructAirBase>(part, ship); part->table = ::game::exe::vtable::AirBasePart; }
 inline void destructAirBase(AirBasePart* part) { thiscall<void, ::game::exe::fn::unitLife::destructAirBase>(part); }
-inline void destroyUnit(Unit* unit, s32 way) { vcall<void, 0x70>(unit, way); }
+inline void destroyUnit(Unit* unit, s32 way) { vcall<void, exe::slot::unit::destroy>(unit, way); }
 inline void removeUnit(Unit* unit, s32 way) { thiscall<void, ::game::exe::fn::unitLife::removeUnit>(unit, way); }
 inline void leaveGroup(Unit* unit) { thiscall<void, ::game::exe::fn::unitLife::leaveGroup>(unit, 0); }
 inline void reportDeath(Unit* unit) { if (events()) thiscall<void, ::game::exe::fn::unitLife::reportDeath>(events(), unit); }
 inline bool& deathsAreSent() { return global<bool>(::game::exe::var::unitLife::deathsAreSent); }
 inline game::Lock* unitsLock() { return reinterpret_cast<const Ref<game::Lock>*>(cdecl_<const u8*, ::game::exe::fn::unitLife::unitsLock>() + 4)->get(); }
 inline s32 gameMode() { return thiscall<s32, ::game::exe::fn::session::gameMode>(theGame()); }
-inline void stepOneself(Unit* unit, float seconds) { vcall<void, 0x1F0>(unit, seconds); }
-inline void stepOutsideMap(Unit* unit, float seconds) { vcall<void, 0x1D8>(unit, seconds); }
+inline void stepOneself(Unit* unit, float seconds) { vcall<void, exe::slot::unit::stepOneself>(unit, seconds); }
+inline void stepOutsideMap(Unit* unit, float seconds) { vcall<void, exe::slot::unit::stepOutsideMap>(unit, seconds); }
 inline bool computerHolds(const Unit* unit, s32 player) { return thiscall<bool, ::game::exe::fn::entity::isComputerPlayer>(unit, player); }
 
 // what stands at the beginning of an object and of its other base classes: the tables of functions
@@ -233,7 +230,6 @@ inline constexpr Tables kDestroyerTables{::game::exe::vtable::Destroyer, ::game:
 inline constexpr Tables kLandingShipTables{::game::exe::vtable::LandingShip, ::game::exe::vtable::LandingShip_at010, ::game::exe::vtable::LandingShip_at024, ::game::exe::vtable::LandingShip_at170, ::game::exe::vtable::LandingShip_at1E4, ::game::exe::vtable::LandingShip_at310, ::game::exe::vtable::LandingShip_at38C, ::game::exe::vtable::LandingShip_at72C};
 inline constexpr Tables kMotherShipTables{::game::exe::vtable::MotherShip, ::game::exe::vtable::MotherShip_at010, ::game::exe::vtable::MotherShip_at024, ::game::exe::vtable::MotherShip_at170, ::game::exe::vtable::MotherShip_at1E4, ::game::exe::vtable::MotherShip_at310, ::game::exe::vtable::MotherShip_at38C, ::game::exe::vtable::MotherShip_at72C};
 inline constexpr Tables kShipyardTables{::game::exe::vtable::Shipyard, ::game::exe::vtable::Shipyard_at010, ::game::exe::vtable::Shipyard_at024, ::game::exe::vtable::Shipyard_at170, ::game::exe::vtable::Shipyard_at1E4, ::game::exe::vtable::Shipyard_at310, ::game::exe::vtable::Shipyard_at38C, ::game::exe::vtable::Shipyard_at72C};
-constexpr u32 kShipBody = ::game::exe::fn::unitLife::shipBody, kSubmarineBody = ::game::exe::fn::unitLife::submarineBody, kLandingShipBody = ::game::exe::fn::unitLife::landingShipBody;          // constructors
 inline void showDamage(Unit* unit) { thiscall<void, ::game::exe::fn::unitLife::showDamage>(unit); }
 inline bool hasBreakPoints(const UnitParts* body) { return thiscall<u32, ::game::exe::fn::unitLife::hasBreakPointsA>(body) && thiscall<u32, ::game::exe::fn::unitLife::hasBreakPointsB>(body); }
 inline void sendBreakUp(const Unit* unit) {
@@ -249,7 +245,7 @@ inline void sendHeading(const Unit* unit, float heading) {
     thiscall<void, ::game::exe::fn::place::sendHeading>(message, heading, 0);
     thiscall<void, ::game::exe::fn::unit::sendToOthers>(unit, message, 0);
 }
-inline void vehicleMoved(Living* unit) { vcall<void, 0xC>(&unit->vehiclePart); }
+inline void vehicleMoved(Living* unit) { vcall<void, exe::slot::vehiclePart::moved>(&unit->vehiclePart); }
 
 // ---- roles: who may take a place on a unit
 inline void rolesChanged(Unit* unit) { fastcall<void, ::game::exe::fn::entity::runsOut>(unit, 5, 0); }
@@ -257,7 +253,7 @@ inline u8& toBeShown(Unit* unit) { return *thiscall<u8*, ::game::exe::fn::role::
 
 // ---- planes of a ship
 inline void launchPlane(Ship* ship, u32 a, u32 b) { thiscall<void, ::game::exe::fn::shipPlanes::launchPlane>(ship, a, b); }
-inline bool deviceIsReady(const Unit* device) { return vcall<bool, 0x210>(device, 0x2D, 0); }        // ? for an order "launch"
+inline bool deviceIsReady(const Unit* device) { return vcall<bool, exe::slot::unit::deviceIsReady>(device, 45, 0); }        // ? for an order "launch"
 inline void watch(Watcher* watcher, Unit* target) {
     if (watcher->target.get() == target) return;
     if (watcher->target) fastcall<void, ::game::exe::fn::entity::watchEnds>(watcher->target.get(), game::addressOf(watcher));

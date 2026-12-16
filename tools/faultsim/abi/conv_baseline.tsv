@@ -1,0 +1,207 @@
+# conv_baseline.tsv - convention rows of BSP_Source main be15f7620 (16.12), src/x64/clean/own + src/game: accepted for the pre-flight gate so that only NEW rows fail it.
+# NOT triaged as harmless (lane C triaged its 41: 1 real, hud_screens.cpp:269, fixed on lanec2). Remove a row here when it is fixed or proven harmless.
+CERTAIN	LOST-ECX	src/x64/clean/own\generated_menu\h525250_calls.h:14	00523130	call direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\generated_menu\h62b110_calls.h:14	00580940	call direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/x64/clean/own\generated_menu\ha3f100_01.cpp:13	00BCCDC0	call through field_24 (set to 00BCCDC0 in another folder: LIKELY): the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\generated_menu\xmenu599340e_calls.h:75	005885D0	call direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\generated_mission\xmission4d7d50e_calls.h:71	00AEFF40	call direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/x64/clean/own\generated_network\xnetwork774dc0e_01.cpp:108	00BCCDA0	call through field_20 (set to 00BCCDA0 in another folder: LIKELY): the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/x64/clean/own\generated_network\xnetworka40020e_01.cpp:12	00BCCDA0	call through field_20 (set to 00BCCDA0 in another folder: LIKELY): the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/x64/clean/own\generated_network\xnetworka40020e_01.cpp:12	00BCCDA0	call through field_20 (set to 00BCCDA0 in another folder: LIKELY): the callee pops 4 bytes (ret 4), the call gives 0 words
+CERTAIN	LOST-EDX	src/x64/clean/own\generated_network\xnetworka40020e_01.cpp:59	00BCCDA0	call through field_20 (set to 00BCCDA0 in another folder: LIKELY): the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/x64/clean/own\generated_network\xnetworka40020e_01.cpp:59	00BCCDA0	call through field_20 (set to 00BCCDA0 in another folder: LIKELY): the callee pops 4 bytes (ret 4), the call gives 0 words
+CERTAIN	LOST-EDX	src/x64/clean/own\generated_ocean\xocean7cba50e_01.cpp:69	00BCCDC0	call through field_24 (set to 00BCCDC0 in another folder: LIKELY): the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/x64/clean/own\generated_ocean\xocean7cba50e_01.cpp:90	00BCCDC0	call through field_24 (set to 00BCCDC0 in another folder: LIKELY): the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/x64/clean/own\generated_ocean\xocean85eb20e_01.cpp:18	00BCCDA0	call through field_20 (set to 00BCCDA0 in another folder: LIKELY): the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\lanec_ships\xships425500_calls.h:66	00427040	call direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	LOST-ECX	src/x64/clean/own\lanec_ships\xships425500_calls.h:78	005885D0	call direct: the callee reads ecx before writing it, the call does not give it
+CERTAIN	STACK	src/game\ai\ai\planner\ports_ai_b14.h:426	0087FC30	call direct: the callee pops 12 bytes (ret 12), the call gives 0 words
+CERTAIN	STACK	src/game\ai\ai\planner\ports_ai_b18.h:341	0063C620	call direct: the callee pops 56 bytes (ret 56), the call gives 0 words
+CERTAIN	STACK	src/game\ai\ai\planner\ports_ai_b5.h:86	00A2B950	call direct: the callee pops 136 bytes (ret 136), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\core\app_core\src\appc_dynamics.h:143	00870CD0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\core\app_core\src\appc_dynamics.h:143	00870CD0	call direct: the callee pops 4 bytes (ret 4), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\core\app_core\src\appc_dynamics.h:153	008685E0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\core\app_core\src\appc_dynamics.h:153	008685E0	call direct: the callee pops 16 bytes (ret 16), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\core\app_core\src\appc_init.h:78	0044CE20	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\core\app_core\src\appc_init.h:78	0044CE20	call direct: the callee pops 16 bytes (ret 16), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\core\app_core\src\appc_unit.h:135	008689C0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\core\app_core\src\appc_unit.h:135	008689C0	call direct: the callee pops 20 bytes (ret 20), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\core\app_core\src\appc_unit.h:177	00415690	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\core\app_core\src\appc_unit.h:177	00415690	call direct: the callee pops 4 bytes (ret 4), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\core\audio_port\src\aup_sound5.h:241	00645160	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\core\audio_port\src\aup_sound5.h:316	006952A0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\core\audio_port\src\aup_sound5.h:501	005F3750	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\core\audio_port\src\aup_sound5.h:587	00803CE0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\core\audio_port\src\aup_sound5.h:633	00432050	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\core\audio_port\src\aup_sound5.h:633	00432050	call direct: the callee pops 8 bytes (ret 8), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\core\platform_core\src\pcore_port.h:293	006952A0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\core\platform_core\src\pcore_port.h:295	00694A60	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\core\platform_core\src\pcore_port.h:777	0098D4E0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\core\platform_core\src\pcore_port.h:777	0098D4E0	call direct: the callee pops 8 bytes (ret 8), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\core\platform_core\src\pcore_port.h:908	00964790	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\core\platform_core\src\pcore_port.h:1520	00415690	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\core\platform_core\src\pcore_port.h:1520	00415690	call direct: the callee pops 4 bytes (ret 4), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\core\vfs_asset\src\vfsa_r2.h:218	00BEE780	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\core\vfs_asset\src\vfsa_r2.h:288	00438E10	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\core\vfs_asset\src\vfsa_r2.h:312	004F1D70	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\core\vfs_asset\src\vfsa_r2.h:426	00BB6220	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\core\vfs_asset\src\vfsa_r2.h:426	00BB6220	call direct: the callee pops 8 bytes (ret 8), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\core\vfs_asset\src\vfsa_r3.h:113	00718F50	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\core\vfs_asset\src\vfsa_r4_7_res.h:292	00B93310	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\core\vfs_asset\src\vfsa_r4_7_res.h:362	00438E10	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\core\vfs_asset\src\vfsa_r4_7_res.h:685	00B7F290	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\core\vfs_asset\src\vfsa_r4_7_res.h:685	00B7F290	call direct: the callee pops 8 bytes (ret 8), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\core\vfs_asset\src\vfsa_r4_7_res.h:1072	0043C130	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\core\vfs_asset\src\vfsa_r4_7_res.h:1072	0043C130	call direct: the callee pops 4 bytes (ret 4), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\core\vfs_asset\src\vfsa_r4_8_vfs.h:48	00BDBFD0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\core\vfs_asset\src\vfsa_r4_8_vfs.h:48	00BDBFD0	call direct: the callee pops 16 bytes (ret 16), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\core\vfs_asset\src\vfsa_r4_8_vfs.h:138	00BC94D0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\core\vfs_asset\src\vfsa_r4_8_vfs.h:138	00BC94D0	call direct: the callee pops 8 bytes (ret 8), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\core\vfs_asset\src\vfsa_r4_8_vfs.h:283	00BEE340	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\core\vfs_asset\src\vfsa_r4_8_vfs.h:283	00BEE340	call direct: the callee pops 8 bytes (ret 8), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\core\vfs_asset\src\vfsa_r4_8_vfs.h:635	00BB5670	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\core\vfs_asset\src\vfsa_stream.h:160	00BC9890	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\mission\mission_rules\src\mr_rules3.h:1021	0041B680	call direct: the callee pops 8 bytes (ret 8), the call gives 0 words
+CERTAIN	STACK	src/game\mission\mission_rules\src\mr_rules4_handle.h:138	00946970	call direct: the callee pops 4 bytes (ret 4), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\mission\mission_rules\src\mr_rules4_spawn.h:31	00946570	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\mission\mission_rules\src\mr_rules4_spawn.h:31	00946570	call direct: the callee pops 12 bytes (ret 12), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\mission\mission_rules\src\mr_rules4_spawn.h:34	00947750	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\mission\mission_rules\src\mr_rules4_spawn.h:34	00947750	call direct: the callee pops 4 bytes (ret 4), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\mission\mission_rules\src\mr_rules4_spawn.h:42	009473B0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\mission\mission_rules\src\mr_rules4_spawn.h:42	009473B0	call direct: the callee pops 8 bytes (ret 8), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\mission\mission_rules\src\mr_rules4_spawn.h:60	00947680	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\mission\mission_rules\src\mr_rules4_spawn.h:60	00947680	call direct: the callee pops 4 bytes (ret 4), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\mission\mission_rules\src\mr_rules4_spawn.h:115	009480B0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\mission\mission_rules\src\mr_rules4_spawn.h:115	009480B0	call direct: the callee pops 8 bytes (ret 8), the call gives 0 words
+CERTAIN	STACK	src/game\mission\mission_rules\src\mr_rules5_marker.h:177	00BD2F10	call direct: the callee pops 8 bytes (ret 8), the call gives 0 words
+CERTAIN	STACK	src/game\mission\mission_rules\src\mr_rules5_misc_b.h:28	00BD2F10	call direct: the callee pops 8 bytes (ret 8), the call gives 0 words
+CERTAIN	STACK	src/game\mission\mission_rules\src\mr_rules5_misc_b.h:347	00495E20	call direct: the callee pops 80 bytes (ret 80), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\physics\physics_port\src\phy_port2.h:161	0059CB90	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\physics\physics_port\src\phy_port2.h:455	0042D2E0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\physics\physics_port\src\phy_port2.h:455	0042D2E0	call direct: the callee pops 8 bytes (ret 8), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\physics\physics_port\src\phy_port3.h:888	00803CE0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\physics\physics_port\src\phy_port3.h:906	0043A660	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\physics\physics_port\src\phy_port3.h:906	0043A660	call direct: the callee pops 8 bytes (ret 8), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\physics\physics_port\src\phy_port3.h:982	0043A660	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\physics\physics_port\src\phy_port3.h:982	0043A660	call direct: the callee pops 8 bytes (ret 8), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\physics\physics_port\src\phy_port3.h:1100	008685E0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\physics\physics_port\src\phy_port3.h:1100	008685E0	call direct: the callee pops 16 bytes (ret 16), the call gives 0 words
+CERTAIN	STACK	src/game\physics\physics_port\src\phy_port3.h:1130	00495D40	call direct: the callee pops 88 bytes (ret 88), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\physics\physics_port\src\phy_port3.h:1133	00480A90	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\physics\physics_port\src\phy_port4.h:92	008687C0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\physics\physics_port\src\phy_port4.h:92	008687C0	call direct: the callee pops 20 bytes (ret 20), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\physics\physics_port\src\phy_port4.h:815	006952A0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\physics\physics_port\src\phy_port4.h:817	00694A60	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\physics\physics_port\src\phy_port4.h:1097	00964790	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\physics\physics_port\src\phy_port4.h:1130	00694A60	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\physics\physics_port\src\phy_port4.h:1133	00694A60	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\physics\physics_port\src\phy_port4.h:1134	006BCD20	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\physics\physics_port\src\phy_port4.h:1153	00694A60	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\physics\physics_port\src\phy_port4.h:1176	00964790	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\physics\physics_port\src\phy_port5.h:212	00419510	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\physics\physics_port\src\phy_port5.h:262	00964790	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\physics\physics_port\src\phy_port6_a831840.h:246	0082FD20	call direct: the callee pops 84 bytes (ret 84), the call gives 0 words
+CERTAIN	STACK	src/game\physics\physics_port\src\phy_port6_a831840.h:285	0082F8E0	call direct: the callee pops 32 bytes (ret 32), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\physics\physics_port\src\phy_port6_b81f980.h:231	00B85200	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\physics\physics_port\src\phy_port6_b81f980.h:231	00B85200	call direct: the callee pops 4 bytes (ret 4), the call gives 0 words
+CERTAIN	STACK	src/game\physics\physics_port\src\phy_port6_e9f1bc0.h:359	0095F080	call direct: the callee pops 76 bytes (ret 76), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\physics\physics_port\src\phy_port6_f4a9bd0.h:222	0093A9E0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\physics\physics_port\src\phy_port6_f4a9bd0.h:222	0093A9E0	call direct: the callee pops 16 bytes (ret 16), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\physics\physics_port\src\phy_port6_i9e6e80.h:26	00B63D50	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\units\unit_entity\src\ue_l3_e.h:337	004F03C0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\units\unit_entity\src\ue_l3_e.h:337	004F03C0	call direct: the callee pops 4 bytes (ret 4), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\units\unit_entity\src\ue_l3_e.h:382	00868420	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\units\unit_entity\src\ue_l3_e.h:382	00868420	call direct: the callee pops 16 bytes (ret 16), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\units\unit_entity\src\ue_l3_e.h:906	008794F0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\units\unit_entity\src\ue_l3_e.h:906	008794F0	call direct: the callee pops 16 bytes (ret 16), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\units\unit_entity\src\ue_l3_e.h:909	008794F0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\units\unit_entity\src\ue_l3_e.h:909	008794F0	call direct: the callee pops 16 bytes (ret 16), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_spatial_fast.h:69	00B63D50	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_spatial_fast.h:85	0098A3D0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_spatial_fast.h:88	0098A310	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\world\game_world\src\gw_spatial_fast.h:88	0098A310	call direct: the callee pops 8 bytes (ret 8), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_world.h:303	00B63D50	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_world.h:311	0098AD60	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_world.h:312	0098AD60	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_world.h:319	0098A3D0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_world.h:322	0098A310	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\world\game_world\src\gw_world.h:322	0098A310	call direct: the callee pops 8 bytes (ret 8), the call gives 0 words
+CERTAIN	STACK	src/game\world\game_world\src\gw_world2.h:573	009269B0	call direct: the callee pops 28 bytes (ret 28), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_world2.h:1102	0085CAD0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\world\game_world\src\gw_world2.h:1102	0085CAD0	call direct: the callee pops 8 bytes (ret 8), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_world2.h:1124	00722B20	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\world\game_world\src\gw_world2.h:1124	00722B20	call direct: the callee pops 8 bytes (ret 8), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_world2.h:1126	0098AD60	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_world2.h:1127	0098AD60	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_world2.h:1143	0085CAD0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\world\game_world\src\gw_world2.h:1143	0085CAD0	call direct: the callee pops 8 bytes (ret 8), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_world2.h:1235	0098AD60	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_world2.h:1237	0098AD60	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_world2.h:1383	00B64640	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_world2.h:1385	00B646E0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_world2.h:1387	00B64780	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_world3.h:331	00419510	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_world3.h:536	00419510	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_world4.h:591	00871BA0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\world\game_world\src\gw_world4.h:591	00871BA0	call direct: the callee pops 4 bytes (ret 4), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_world4.h:849	0042D2E0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\world\game_world\src\gw_world4.h:849	0042D2E0	call direct: the callee pops 8 bytes (ret 8), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_world4.h:1150	004CD7F0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\world\game_world\src\gw_world4.h:1150	004CD7F0	call direct: the callee pops 4 bytes (ret 4), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_world4.h:1420	004CC760	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\world\game_world\src\gw_world4.h:1420	004CC760	call direct: the callee pops 8 bytes (ret 8), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_world4.h:1732	004CD7F0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\world\game_world\src\gw_world4.h:1732	004CD7F0	call direct: the callee pops 4 bytes (ret 4), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_world4.h:1752	00871BA0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\world\game_world\src\gw_world4.h:1752	00871BA0	call direct: the callee pops 4 bytes (ret 4), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_world4.h:1888	0094EC70	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\world\game_world\src\gw_world4.h:1888	0094EC70	call direct: the callee pops 4 bytes (ret 4), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_world4.h:2162	004CE520	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\world\game_world\src\gw_world4.h:2162	004CE520	call direct: the callee pops 8 bytes (ret 8), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_world4.h:2277	00871BA0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\world\game_world\src\gw_world4.h:2277	00871BA0	call direct: the callee pops 4 bytes (ret 4), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_world4.h:2312	00870CD0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\world\game_world\src\gw_world4.h:2312	00870CD0	call direct: the callee pops 4 bytes (ret 4), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\world\game_world\src\gw_world4.h:2333	00419510	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\world\scene_data\src\scd_port.h:499	004F03C0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\world\scene_data\src\scd_port.h:499	004F03C0	call direct: the callee pops 4 bytes (ret 4), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\world\scene_data\src\scd_port.h:566	004F5AD0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\world\scene_data\src\scd_port.h:566	004F5AD0	call direct: the callee pops 16 bytes (ret 16), the call gives 0 words
+CERTAIN	STACK	src/game\world\scene_data\src\scd_port.h:600	006CEAD0	call direct: the callee pops 32 bytes (ret 32), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\world\scene_data\src\scd_port.h:704	00B63D50	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\world\scene_data\src\scd_port.h:857	00964790	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\world\scene_data\src\scd_port.h:996	004F3EF0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\world\scene_data\src\scd_port.h:996	004F3EF0	call direct: the callee pops 36 bytes (ret 36), the call gives 0 words
+CERTAIN	STACK	src/game\world\scene_data\src\scd_port.h:1019	004F4C60	call direct: the callee pops 24 bytes (ret 24), the call gives 0 words
+CERTAIN	STACK	src/game\world\scene_data\src\scd_port.h:1026	004F4C60	call direct: the callee pops 24 bytes (ret 24), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\world\scene_data\src\scd_port.h:1353	0095C1C0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\world\scene_data\src\scd_port3.h:193	007B04C0	call direct: the callee pops 16 bytes (ret 16), the call gives 0 words
+CERTAIN	STACK	src/game\world\scene_data\src\scd_port3.h:213	007B03C0	call direct: the callee pops 16 bytes (ret 16), the call gives 0 words
+CERTAIN	STACK	src/game\world\scene_data\src\scd_port3.h:274	0087FA20	call direct: the callee pops 8 bytes (ret 8), the call gives 0 words
+CERTAIN	STACK	src/game\world\scene_data\src\scd_port3.h:279	0087FB90	call direct: the callee pops 12 bytes (ret 12), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\world\scene_data\src\scd_port3.h:307	00480A90	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\world\scene_data\src\scd_port3.h:338	00480A90	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\world\scene_data\src\scd_port3.h:407	00438E10	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\world\scene_data\src\scd_port4_bq.h:35	0043C130	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\world\scene_data\src\scd_port4_bq.h:35	0043C130	call direct: the callee pops 4 bytes (ret 4), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\world\scene_data\src\scd_port4_main.h:221	00B821C0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\world\scene_data\src\scd_port4_main.h:221	00B821C0	call direct: the callee pops 16 bytes (ret 16), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\world\scene_data\src\scd_port4_main.h:226	00B821C0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\world\scene_data\src\scd_port4_main.h:226	00B821C0	call direct: the callee pops 16 bytes (ret 16), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\world\world_geo\src\wgeo_l3.h:283	00AECA60	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\world\world_geo\src\wgeo_l3.h:283	00AECA60	call direct: the callee pops 8 bytes (ret 8), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\world\world_geo\src\wgeo_l5_coast.h:172	00BEE340	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\world\world_geo\src\wgeo_l5_coast.h:172	00BEE340	call direct: the callee pops 8 bytes (ret 8), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\world\world_geo\src\wgeo_l5_debris.h:96	008685E0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\world\world_geo\src\wgeo_l5_debris.h:96	008685E0	call direct: the callee pops 16 bytes (ret 16), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\world\world_geo\src\wgeo_l5_debris.h:144	008685E0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\world\world_geo\src\wgeo_l5_debris.h:144	008685E0	call direct: the callee pops 16 bytes (ret 16), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\world\world_geo\src\wgeo_l5_debris.h:176	00B646E0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\world\world_geo\src\wgeo_l5_debris.h:177	00B64640	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\world\world_geo\src\wgeo_l5_debris.h:178	00B64780	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	LOST-EDX	src/game\world\world_geo\src\wgeo_l5_debris.h:335	00432050	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\world\world_geo\src\wgeo_l5_debris.h:335	00432050	call direct: the callee pops 8 bytes (ret 8), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\world\world_geo\src\wgeo_pool.h:707	00412070	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\world\world_geo\src\wgeo_pool.h:707	00412070	call direct: the callee pops 20 bytes (ret 20), the call gives 0 words
+CERTAIN	LOST-EDX	src/game\world\world_geo\src\wgeo_pool.h:755	00B1DCE0	call direct: the callee reads edx before writing it, the call does not give it
+CERTAIN	STACK	src/game\world\world_geo\src\wgeo_pool.h:755	00B1DCE0	call direct: the callee pops 8 bytes (ret 8), the call gives 0 words

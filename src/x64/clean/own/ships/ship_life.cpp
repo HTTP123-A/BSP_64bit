@@ -45,7 +45,7 @@ void placeLike(Ship* ship, const Matrix* matrix) {
 void leaveMap(Ship* ship, const BorderExit* exit) {
     const bool guest = isGuest();
     const bool decides = !guest && (isSteeredByHand(ship) || !ship->formation || ship->formation->leader.get() == ship);
-    if (isLocalPlayer(ship) || decides) send(ship, Note<s32>(0x50, ::game::exe::vtable::LeaveMapMessage, exit->number), guest ? kToHost : kToAll);
+    if (isLocalPlayer(ship) || decides) send(ship, Note<s32>(80, ::game::exe::vtable::LeaveMapMessage, exit->number), guest ? kToHost : kToAll);
 }
 void watchBorder(Ship* ship, float seconds) {
     if (ship->isDead) return;
@@ -88,7 +88,7 @@ void leaveInTime(Living* unit) {                                             // 
 }
 
 // ---- the end
-bool hasPieces(const BuildingClass* kind) { return kind->piecesAEnd - kind->piecesA >= 0x50 || kind->piecesBEnd - kind->piecesB >= 0x1C; }
+bool hasPieces(const BuildingClass* kind) { return kind->piecesAEnd - kind->piecesA >= 80 || kind->piecesBEnd - kind->piecesB >= 28; }
 void breakUp(Ship* ship) {
     if (hasPieces(ship->shipClass.get())) forgetPieces(ship);
     breakInTwo(ship->body.get());
@@ -104,13 +104,13 @@ void sinkNow(Ship* ship, u32) {
     if (ship->isDead || ship->invincible > 0.0f) return;
     destroyUnit(ship, 1);
     ship->sinkingSeconds = ship->underWaterSeconds = 0.0f;
-    deleteObject<0x10>(ship->pilot);
+    deleteObject<16>(ship->pilot);
 }
 // The health is at its end: small hulls die at once, big ones may break in two
 void healthHasChanged(Ship* ship) {
     showDamage(ship);
     if (ship->health > 0.0f) return;
-    if (ship->shipClass->mass < 100.0f) { send(ship, Message(0x9A, ::game::exe::vtable::HealthChangedMessage), kToAll); return; }
+    if (ship->shipClass->mass < 100.0f) { send(ship, Message(154, ::game::exe::vtable::HealthChangedMessage), kToAll); return; }
     const auto* const body = reinterpret_cast<const UnitParts*>(ship->body.get());
     if (hasBreakPoints(body) && settings().breakUpChance > randomBetween(0.0f, 1.0f)) sendBreakUp(ship);
 }
@@ -118,7 +118,7 @@ void dropPart(Ship* ship, s32 part) { detachPart(ship->body.get(), part, {0.0f, 
 void destroyAndTell(Unit* unit, s32 way) {
     if (deathsAreSent() && theGame()->sessionMode <= 1) {
         struct DeathNote : Message { u8 unknown1C[4]; u8 way, unknown21[3]; u32 key; };
-        DeathNote note{Message(0x4E, ::game::exe::vtable::DeathMessage), {}, static_cast<u8>(way), {}, reinterpret_cast<const u32*>(unit)[0x70 / 4]};
+        DeathNote note{Message(78, ::game::exe::vtable::DeathMessage), {}, static_cast<u8>(way), {}, reinterpret_cast<const u32*>(unit)[112 / 4]};
         sendToOthers(unit, note);
         leaveGroup(unit);
     }
@@ -137,18 +137,16 @@ void addLaunched(Ship* ship, Unit* plane) {
     }
     if (ship->catapultStock > 0) --ship->catapultStock;
 }
-void leaveShipyard(const Ship* ship) { send(ship, Note<s32>(0x7A, ::game::exe::vtable::LeaveShipyardMessage, 0), kUsual); }
+void leaveShipyard(const Ship* ship) { send(ship, Note<s32>(122, ::game::exe::vtable::LeaveShipyardMessage, 0), kUsual); }
 
 // ---- bases to land at
 Unit* landingPlaceOf(Ship* ship) {                                           // where its orders send it, else the nearest
-    constexpr u32 kOrderedTarget = 0x2C;
     if (ship->director)
-        if (Unit* const base = vcall<Unit*, kOrderedTarget>(ship->director.get()); base && base->is(Kind::CommandBuilding)) return base;
+        if (Unit* const base = vcall<Unit*, exe::slot::director::orderedTarget>(ship->director.get()); base && base->is(Kind::CommandBuilding)) return base;
     return nearestLandingPlace(ship);
 }
 bool landAt(Ship* ship, Unit* base) {
-    constexpr u32 kCanLand = 0x2C;
-    if (!vcall<bool, kCanLand>(ship->shipClass.get()) || ship->landingPause > 0.0f) return false;
+    if (!vcall<bool, exe::slot::shipClass::canLand>(ship->shipClass.get()) || ship->landingPause > 0.0f) return false;
     if (!base) base = nearestLandingPlace(ship);
     return base && takeLandingPlace(base);
 }

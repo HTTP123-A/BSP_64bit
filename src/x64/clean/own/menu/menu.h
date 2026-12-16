@@ -13,6 +13,7 @@
 #define MENU_CDECL(ADDRESS, ...) {ADDRESS, kModule, #__VA_ARGS__, game::entryOf<x32::CC_CDECL, &__VA_ARGS__>()}
 #define MENU_STDCALL(ADDRESS, ...) {ADDRESS, kModule, #__VA_ARGS__, game::entryOf<x32::CC_STDCALL, &__VA_ARGS__>()}
 
+namespace menu { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace menu {
 using namespace game;
 struct Vec2 { float x, y; };
@@ -111,16 +112,16 @@ void destroyScreen(Screen* s);
 
 // ---- the one-of-a-kind objects
 struct Game;
-inline void* theGame() { return object<void>(calls::kGame); }
+inline void* theGame() { return object<void>(exe::var::theGame); }
 template <class T> T& ofGame(u32 offset) { return field<T>(theGame(), offset); }
 inline s32 missionState() { return ofGame<s32>(0x5D4); }
 inline bool isNetworkGame() { return ofGame<s32>(0x1FE4) != 0; }
 inline bool actionPressed(s32 action) { return call<bool>(calls::kActionPressed, theGame(), {action}); }                                // once per press
 inline bool actionRepeats(s32 action) { return call<bool>(calls::kActionRepeats, theGame(), {action}); }                                // once, then again while held
-inline void* input() { return call<void*>(calls::kInput, 0); }
+inline void* input() { return call<void*>(exe::fn::input::get, 0); }
 inline void setInputContext(s32 context, s32 level) { call(calls::kSetInputContext, input(), {context, level}); }
-inline Widget* controlledUnit() { return object<Widget>(calls::kControlledUnit); }
-inline void* hud() { return object<void>(calls::kHud); }                  // InGameInterface: the screens of a battle
+inline Widget* controlledUnit() { return object<Widget>(exe::var::playerObject); }
+inline void* hud() { return object<void>(exe::var::view); }                  // InGameInterface: the screens of a battle
 inline void* mainMenu() { return object<void>(calls::kMainMenu); }
 template <class T = Screen> T* hudScreen(u32 offset) { return field<Ref<T>>(hud(), offset).get(); }
 template <class T = Screen> T* menuScreen(u32 offset) { return field<Ref<T>>(mainMenu(), offset).get(); }

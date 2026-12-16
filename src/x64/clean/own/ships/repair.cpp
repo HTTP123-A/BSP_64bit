@@ -36,7 +36,7 @@ void repairFailures(Repair* r, float seconds) {
         struct Over : Note<s32> { s32 unknown24 = 0; u8 unknown28 = 0; using Note::Note; };
         const s32 kind = failure.kind;
         failureIsOver(r->ship.get(), failure.name);
-        send(r->ship.get(), Over(0x9B, ::game::exe::vtable::RepairOverMessage, kind), kToAll);
+        send(r->ship.get(), Over(155, ::game::exe::vtable::RepairOverMessage, kind), kToAll);
         if (i >= r->failures.size()) break;                                  // somebody cleared the list
         Failure& last = *(r->failures.end() - 1);
         Failure& hole = r->failures[i];
@@ -146,7 +146,7 @@ void destructRepair(Repair* r) {
 struct PointsMessage : Message {
     u8 unknown1C[4];
     s32 levels[kRepairKinds];
-    explicit PointsMessage(const Ship* ship) : Message(0x6F, ::game::exe::vtable::RepairPointsMessage), unknown1C{} { std::memcpy(levels, ship->repairLevels, sizeof levels); }
+    explicit PointsMessage(const Ship* ship) : Message(111, ::game::exe::vtable::RepairPointsMessage), unknown1C{} { std::memcpy(levels, ship->repairLevels, sizeof levels); }
 };
 static_assert(sizeof(PointsMessage) == 0x38);
 PointsMessage* constructPointsMessage(PointsMessage* message, const Ship* ship) { return new (message) PointsMessage(ship); }

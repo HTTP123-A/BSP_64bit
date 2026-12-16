@@ -4,8 +4,8 @@
 
 namespace weapons::guns {
 namespace {
-bool orderAngles(Gun* gun, float yaw, float pitch) { return call<bool>(calls::kOrderAngles, gun, {yaw, pitch}); }
-void turnModel(Gun* gun) { call(calls::kTurnModel, gun); }
+bool orderAngles(Gun* gun, float yaw, float pitch) { return call<bool>(exe::fn::turningGun::orderAngles, gun, {yaw, pitch}); }
+void turnModel(Gun* gun) { call(exe::fn::turningGun::turnModel, gun); }
 void jumpTo(Gun* gun, const Angles& to) { gun->now = gun->settled = gun->wanted = to; }
 
 // The yaw itself or one half a degree beside it, where the mount may turn. Angles come back from the network rounded.
@@ -47,7 +47,7 @@ FIELD_AT(SentAngles, isComplete, 0x1D); FIELD_AT(SentAngles, now, 0x20); FIELD_A
 void applySentAngles(Gun* gun, const SentAngles* sent) {
     if (gun->sentStep != -1 && sent->step < gun->sentStep) return;        // older than what we know
     gun->sentStep = sent->step;
-    for (const s32 player : {0, 1}) if (call<bool>(calls::kIsLocalPlayer, gun, {player})) return;                                // he aims it himself
+    for (const s32 player : {0, 1}) if (call<bool>(exe::fn::unit::isLocalPlayersRole, gun, {player})) return;                                // he aims it himself
     if (!sent->isComplete) return;
     gun->unknown49C = sent->unknown30;
     const float nowYaw = sent->hasNowYaw ? sent->now.yaw : gun->sentNow.yaw, nowPitch = sent->hasNowPitch ? sent->now.pitch : gun->sentNow.pitch;
@@ -66,7 +66,7 @@ Angles restingAngles(const Mount* mount) {
     return {0, 0};                                                        // may fire nowhere: the game used what lies behind the last sector
 }
 void setUp(Gun* gun) {
-    call(calls::kSetUpGun, gun);
+    call(exe::fn::gun::setUp, gun);
     Mount* mount = gun->mount();
     const bool hasOwnPlace = gun->descriptor.get()[0x4A4] != 0;           // ?
     const bool knowsNoSector = mount && mount->sectors.count <= 1 && !(mount->sectors.count == 1 && mount->sectors[0].allows & kMayTurn);
@@ -74,7 +74,7 @@ void setUp(Gun* gun) {
         const Vec3 forward = gun->yawNode->local.forward;
         const float yaw = std::atan2(-forward.x, forward.z), pitch = std::atan2(forward.y, forward.z);
         const Sector along{kMayTurn | kMayFire, {}, yaw, yaw, pitch, pitch};
-        callVia<u32>(k3_007F5A10, calls::kCutSector, mount, {&along});
+        callVia<u32>(k3_007F5A10, exe::fn::mount::cutSector, mount, {&along});
     }
     const auto* saved = reinterpret_cast<const Ref<SavedState>*>(&gun->unknown61[0xC0 - 0x61])->get();
     if (saved && saved->kind == 2) jumpTo(gun, *reinterpret_cast<const Angles*>(saved->data.get() + 0x118));
@@ -126,7 +126,7 @@ void turnAround(Vec3* out, const Vec3* v, const Vec3* axis, float angle) {
 // what a gun of a unit last aimed at: when, from where, along which way
 struct AimRecord { u8 unknown000[0x4A0]; float time; Vec3 from, direction; };
 void noteAim(AimRecord* unit, float x, float y, float z, float yaw, float pitch) {
-    unit->time = global<float>(calls::kGameTime);
+    unit->time = global<float>(exe::var::clockA8);
     unit->from = {x, y, z};
     unit->direction = {std::sin(yaw) * std::cos(pitch), std::sin(pitch), std::cos(yaw) * std::cos(pitch)};
 }

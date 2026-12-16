@@ -18,6 +18,7 @@ enum Kind : int32_t {
     kDummy = 45,                                                          // stands for another thing: DummyTarget, DummySubmarine, the piloted bomb
     kDummyKamikaze = 47,                                                  // the piloted bomb a plane carries (Lua DummyKamikazePlane)
     kParatrooper = 49, kFlakShell = 50, kRocket = 51,
-    kSoldier = 0x3A, kPlatform = 0x44,                                    // ? shots/impact.cpp
+    kMissile = 56,                                                        // ours: a rocket of the shot kind Missile (missile_kind.h); nobody in the exe asks 56
+    kSoldier = 58, kPlatform = 68,                                    // ? shots/impact.cpp
 };
 }  // namespace weapons::kinds

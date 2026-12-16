@@ -46,16 +46,16 @@ float accuracyOf(const Settings* settings, s32 category, float distance, float s
 // ? the part of the range where a shooter of that skill hits as often as wanted
 float goodRange(const Settings* settings, s32 category, float wanted, float range, float skill) {
     const Accuracy* table = tableOf(settings, category);
-    return table ? callFloat(calls::kAccuracyOf, table, {wanted, skill}) * range : range;
+    return table ? callFloat(exe::fn::settings::accuracyOf, table, {wanted, skill}) * range : range;
 }
 struct TorpedoSkill { float first, second, unknown08[3]; };               // ? of the computer's torpedo crews, one line per skill; the table begins 0x14 later
 struct TorpedoBot { u8 unknown00[0x34]; s32 skill; u8 unknown38[0x20]; Ref<Gun> tube; };
 FIELD_AT(TorpedoBot, tube, 0x58);
 float torpedoAttackRange(const TorpedoBot* bot, float wanted, bool useFirst) {
-    const TorpedoSkill& skill = (&global<TorpedoSkill>(global<u32>(calls::kTorpedoSkills) + 0x14))[bot->skill];
+    const TorpedoSkill& skill = (&global<TorpedoSkill>(global<u32>(exe::var::skills::torpedo) + 0x14))[bot->skill];
     const GunClass* cls = bot->tube->cls.get();
     const float range = cls->ammunitionCount != 0 ? cls->ammunition->shot->range : 1.0f;
-    return goodRange(call<const Settings*>(guns::calls::kSettings, 0), kTorpedoTube, wanted, range, useFirst ? skill.first : skill.second);
+    return goodRange(call<const Settings*>(exe::fn::settings::get, 0), kTorpedoTube, wanted, range, useFirst ? skill.first : skill.second);
 }
 
 // ---- how far apart the shells of the player's ship fall: better while he holds his fire or better while he fires, by the settings
@@ -69,9 +69,9 @@ struct PlayerShip : Entity {
 };
 FIELD_AT(PlayerShip, spread, 0x63C); FIELD_AT(PlayerShip, nextFire, 0x708);
 void stepSpread(PlayerShip* ship, float seconds) {
-    if (!call<bool>(guns::calls::kIsLocalPlayer, ship, {4})) { ship->spread = 1.0f; return; }
-    const float now = global<float>(calls::kSeconds);
-    const u8* trigger = call<const Ref<u8>*>(calls::kInput, 0)[1].get() + 0x1CB0;
+    if (!call<bool>(exe::fn::unit::isLocalPlayersRole, ship, {4})) { ship->spread = 1.0f; return; }
+    const float now = global<float>(exe::var::gameTime);
+    const u8* trigger = call<const Ref<u8>*>(exe::fn::input::get, 0)[1].get() + 0x1CB0;
     const bool held = trigger[0x28] && *reinterpret_cast<const float*>(trigger + 0x24) > 0.0f;
     float pause = 0.0f;
     if (held && (ship->triggerWasHeld || ship->nextFire >= ship->lastFire)) {
@@ -81,9 +81,9 @@ void stepSpread(PlayerShip* ship, float seconds) {
         ship->triggerWasHeld = 0;
         pause = now - ship->lastFire;
     }
-    const u32 camera = global<u32>(global<u32>(calls::kView) + 0xCC);
+    const u32 camera = global<u32>(global<u32>(exe::var::view) + 0xCC);
     const bool zoomed = global<u32>(camera + 0x4C) != 0;
-    const auto* s = call<const SpreadSettings*>(guns::calls::kSettings, 0);
+    const auto* s = call<const SpreadSettings*>(exe::fn::settings::get, 0);
     if (pause <= s->growsFor) {
         if (ship->spread < 1.0f) ship->spread = std::min(ship->spread + (zoomed ? s->growsZoomed : s->grows) * seconds, 1.0f);
     } else if (pause > s->growsFor + s->staysFor && ship->spread > 0.0f) ship->spread = std::max(ship->spread - s->shrinks * seconds, 0.0f);
@@ -98,7 +98,7 @@ float valueOf(const TargetValues* cls, const Entity* target) {
 struct VehicleClass { u32 table; u8 unknown004[0x4FC]; float topSpeed; u8 unknown504[0x304]; u8 isBig; };                            // ? words
 FIELD_AT(VehicleClass, topSpeed, 0x500); FIELD_AT(VehicleClass, isBig, 0x808);
 bool isSmallCraft(const VehicleClass* cls) {                              // torpedo boats and small landing ships
-    constexpr s32 kTorpedoBoat = 0xE, kLandingShip = 0xC;
+    constexpr s32 kTorpedoBoat = 14, kLandingShip = 12;
     const auto isKind = [cls](s32 kind) { return callVirtual<bool>(cls, 6, {kind}); };
     return isKind(kTorpedoBoat) || (isKind(kLandingShip) && !cls->isBig);
 }

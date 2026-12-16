@@ -2,6 +2,7 @@
 #pragma once
 #include "mission_game.h"
 
+namespace mission { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace mission {
 // Names are passed as text (kind 0) or as a number (kind 1); values as a number (1) or a float (2), for reading as a pointer to it.
 class Archive {
@@ -63,7 +64,7 @@ private:
 };
 // makes the file: the writer of the game behind the storage that is open now
 struct FileWriter {
-    u32 table = calls::kFileWriterTable, state = 0;
+    u32 table = exe::vtable::FileWriter, state = 0;
     const Archive& archive() const { return *reinterpret_cast<const Archive*>(this); }
 };
 // a part of the archive, open until the end of the block

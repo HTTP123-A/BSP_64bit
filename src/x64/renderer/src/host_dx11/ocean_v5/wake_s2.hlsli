@@ -130,4 +130,63 @@ float3 wkChurn(float2 p, float thick, float aChurn, float aa) {
     float a = aChurn * pow(saturate(thick), 0.8) * 2.0;
     return float3(a * (n.x - 0.5), a * n.yz);
 }
+
+// ---- 18/12 (owner on B10.17: "cow spots", no Kelvin V, no bow wave, the stern wash a puddle). Offline: wakeviz.py mode v4, README 6.
+// Foam fixed to the hull, at pixel resolution (the 2 m history cannot hold a 1 m hull line): bow roll on the outer face of the bow
+// ridge, stem cushion, thin hull line, stern quarter. 0..1 before the lace.
+float wkNearFoam(int i, float2 p) {
+    float L = wkB[i].x, B = wkB[i].y, sb = wkE[i].w, sw = wkF[i].x, wr = wkD[i].x;
+    float2 F = wkA[i].zw, n = float2(F.y, -F.x), d = p - wkA[i].xy;
+    float u = -dot(d, F), v = dot(d, n), av = abs(v);
+    if (u < -0.1 * L || u > 1.1 * L || av > 2.0 * B + 0.35 * L) return 0.0;
+    float out_ = max(av - wkHalfBeam(u, L, B), 0.0);
+    float dr = av - (0.15 * B + 0.30 * u), rq = (dr - 0.25 * wr) / (0.8 * wr);   // v5: wider, longer, stronger roll (USS Cooper photo: a white mound)
+    float roll = 1.25 * sb * exp(-rq * rq) * exp(-max(u, 0.0) / (0.2 * L)) * smoothstep(-0.01 * L, 0.005 * L, u);
+    float su = (u + 0.01 * L) / (0.025 * L + 0.1 * B), sv = v / (0.45 * B);
+    float stem = sb * exp(-su * su - sv * sv);
+    float hull = 1.0 * sb * exp(-out_ / (0.5 + 0.06 * B)) * smoothstep(0.03 * L, 0.12 * L, u) * (1.0 - smoothstep(0.9 * L, 1.02 * L, u)) * (av > 0.3 * B ? 1.0 : 0.0);
+    float qo = out_ / (0.15 * B + 0.3), qu = (u - 0.92 * L) / (0.08 * L);
+    float quarter = 0.6 * sw * exp(-qo * qo - qu * qu);
+    return saturate(max(max(roll, stem), max(hull, quarter)));
+}
+
+// Kelvin arms as the references show them: a thin broken foam line on the cusp (19.47 deg, tan = 0.3536) with its echelon crests, and
+// v5 (18/12, kelvin_avon photo: the arms are echelon crests, foam only when they break): the cusp crests (k = 1.2247 k0) + a fine chop (3x)
+// in a band along the arm (normal only, not in the VS) from Fr 0.10; the foam line from Fr 0.20, full at 0.40. Returns (foam, dh/dx, dh/dz) world.
+float3 wkArm(int i, float2 p, float aa) {
+    float L = wkB[i].x, k0 = wkB[i].w, Fr = wkB[i].z * rsqrt(9.81 * L);
+    float x, y; float2 gx, gy; wkTrail(i, p, x, y, gx, gy);
+    if (x <= 0.0 || x > wkF[i].w) return 0.0;
+    float ay = abs(y), T = ay / x, dT = T - 0.3536;
+    float wq = dT / (dT < 0.0 ? 0.12 : 0.04), lq = dT / 0.016;
+    float win = exp(-wq * wq), lineW = exp(-lq * lq);
+    float fx = smoothstep(0.05 * L, 0.2 * L, x) * exp(-x / (3.0 * L));
+    float sp = smoothstep(0.10, 0.25, Fr), spf = smoothstep(0.20, 0.40, Fr);
+    float kc = 1.2247 * k0, pc = kc * (x - ay * 0.7071);
+    float dsh = 0.5 + 0.5 * cos(2.0 * pc + 0.7854);
+    float foam = 0.6 * spf * fx * lineW * (0.4 + 0.6 * dsh * dsh);
+    float c = sp * fx * win * (0.12 * exp(-(kc * aa) * (kc * aa)) * cos(pc) + 0.05 * exp(-9.0 * (kc * aa) * (kc * aa)) * cos(3.0 * pc + 1.3));
+    float2 g = c * gx - c * 0.7071 * (y >= 0.0 ? 1.0 : -1.0) * gy;
+    return float3(foam, g);
+}
+
+// streaks along the course Fq: value-noise fbm stretched x6.7 along Fq, its across coordinate wiggled by a 9 m warp; ~uniform 0..1.
+// fp = pixel footprint (m): octaves a pixel cannot resolve go to 0.5.
+float wkStreak(float2 p, float2 Fq, float fp, float seed) {
+    float al = dot(p, Fq) * 0.15, ac = dot(p, float2(-Fq.y, Fq.x)) + 3.0 * (wkNoiseD(p / 9.0 + seed * 0.37 + 40.0).x - 0.5);
+    float2 q = float2(al, ac);
+    float n1 = wkNoiseD(q / 2.5 + seed).x, n2 = wkNoiseD(q / 1.1 + seed + 7.3).x, n3 = wkNoiseD(q / 0.5 + seed + 13.1).x;
+    float o2 = smoothstep(1.0 * fp, 3.0 * fp, 1.1), o3 = smoothstep(1.0 * fp, 3.0 * fp, 0.5), o4 = smoothstep(1.0 * fp, 3.0 * fp, 0.22);
+    float n4 = o4 > 0.0 ? wkNoiseD(q / 0.22 + seed + 29.7).x : 0.5;   // v5: 0.22 m octave (War Thunder: fine lace), only where a pixel resolves it
+    float nf = 0.45 * n1 + 0.28 * lerp(0.5, n2, o2) + 0.16 * lerp(0.5, n3, o3) + 0.11 * lerp(0.5, n4, o4);
+    return saturate((nf - 0.5) * 2.98 + 0.5);
+}
+
+// soft lace: wide threshold band (no hard-edged cow spots), solid only in the core; thin foam is translucent; fades with the pixel size
+float wkLace(float F, float n, float fp, float ex) {
+    float Fe = pow(saturate(F), ex);
+    float vis = smoothstep(n - 0.30, n + 0.10, Fe) * smoothstep(0.02, 0.15, F);
+    float core = smoothstep(0.65, 1.0, F) * (0.75 + 0.25 * n);
+    return max(vis * 0.9, core) * (0.55 + 0.45 * saturate(F * 1.5)) * (1.0 - 0.5 * smoothstep(1.5, 6.0, fp));
+}
 #endif

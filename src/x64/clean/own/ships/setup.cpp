@@ -25,7 +25,7 @@ const DamageSection* findSection(const BuildingClass* kind, s32 part, s32 sectio
         if (s->part == part && s->section == section) return s;
     return kind->sections.get();
 }
-constexpr Kind kNumbered{0x1B};                                              // ? other things with a number
+constexpr Kind kNumbered{27};                                              // ? other things with a number
 void setNumbering(Living* unit, s32 number) {
     if (unit->numbering == number) return;
     unit->numbering = number;
@@ -36,9 +36,9 @@ void makeModel(Living* unit) {
     unit->wholeBody.address = 0;
     if (!model) return;
     const float detail = unit->is(kNumbered) ? 0.95f : 1.0f;                 // ?
-    if (void* const memory = allocate(0x1AC)) {
-        const void* const look = vcall<const void*, 0x190>(unit, detail);
-        setRef(unit->wholeBody, thiscall<HullLooks*, ::game::exe::fn::ship::makeModel>(memory, unit, vcall<const void*, 8>(model, look)));
+    if (void* const memory = allocate(428)) {
+        const void* const look = vcall<const void*, exe::slot::unit::lookFor>(unit, detail);
+        setRef(unit->wholeBody, thiscall<HullLooks*, ::game::exe::fn::ship::makeModel>(memory, unit, vcall<const void*, exe::slot::model::partsFor>(model, look)));
     }
     const Description* const from = descriptionOf(unit);
     const bool isCopy = from && from->origin == kFromUnit;
@@ -66,9 +66,9 @@ void initModel(Ship* unit) {
     thiscall<void, ::game::exe::fn::unitInstance::initHealthAndParts>(unit);
     void* const node = reinterpret_cast<const Ref<void>*>(reinterpret_cast<const Ref<const u8>*>(reinterpret_cast<const u8*>(unit->wholeBody.get()) + 0x160)->get() + 0xC)->get();
     setRef(unit->modelNode, node);
-    vcall<void, 0x30>(node, &unit->place());
+    vcall<void, exe::slot::node::setPlace2>(node, &unit->place());
     thiscall<void, ::game::exe::fn::ship::initModel>(node, reinterpret_cast<const u32*>(theGame())[0x19EC / 4]);
-    thiscall<void, ::game::exe::fn::unit::bindLuaClass>(unit, unit->shipClass->createMessage, vcall<const void*, 0x10>(unit));                // the class in the scripts
+    thiscall<void, ::game::exe::fn::unit::bindLuaClass>(unit, unit->shipClass->createMessage, vcall<const void*, exe::slot::unit::scriptClass>(unit));                // the class in the scripts
     valueAt<u32>(unit, kDecals) = thiscall<u32, ::game::exe::fn::decals::newSet>(global<Ref<void>>(::game::exe::var::ship::initModel).get());
     if (const SceneValues* const scene = sceneOf(unit)) {
         if (scene->find("MinLevel")) unit->sceneValues.address = thiscall<u32, ::game::exe::fn::scenePropertyBag::clone>(scene);

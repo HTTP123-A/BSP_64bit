@@ -23,6 +23,12 @@ def parse_log(p):
         t = re.search(r'\[\s*([\d.]+)', l)
         cases.append({'kind': 'stop' if what.startswith('STOP') else 'fault', 'time': t[1] if t else '', 'what': what, 'regs': regs, 'rets': rets, 'chain': chain})
     return cases
+FD = r'C:\BSP\Battlestation Pacifics\MOD\agents\sub\faultsim_data'
+def home(d, build=None):
+    """where the case table of a flight lives: the flight folder itself when it lies in faultsim_data, else faultsim_data/<build> (other agents' folders stay as they are)"""
+    d = os.path.abspath(d); b = re.sub(r'\W', '_', build or os.path.basename(d.rstrip('\\/')))
+    if os.path.normcase(d).startswith(os.path.normcase(os.path.abspath(FD)) + os.sep) or os.path.exists(os.path.join(d, 'fs_cases.tsv')): return d
+    h = os.path.join(FD, b); os.makedirs(h, exist_ok=True); open(os.path.join(h, 'source.txt'), 'w').write(d + '\n'); return h
 def ingest(d, build=None):
     d = os.path.abspath(d); build = build or os.path.basename(d.rstrip('\\/')); build = re.sub(r'\W', '_', build)
     logs = glob.glob(d + '/**/guest64.log', recursive=True); caps = glob.glob(d + '/**/cap_*.bin', recursive=True); probes = glob.glob(d + '/**/probe.txt', recursive=True)
@@ -40,7 +46,7 @@ def ingest(d, build=None):
             if b[j:j + 4] == b'POST': j += 12 + sum(lens)
             i = j
     for va in sorted(capvas): rows.append(['cap', '', va, 'captured calls', '', ''])
-    out = d + '/fs_cases.tsv'; open(d + '/fs_build.txt', 'w').write(build + '\n')
+    hd = home(d, build); out = hd + '/fs_cases.tsv'; open(hd + '/fs_build.txt', 'w').write(build + '\n')
     with open(out, 'w', encoding='utf-8') as f:
         f.write('# case\tkind\ttime\trows\twhat\tsource\tchain\n')
         for k, r in enumerate(rows): f.write('%s%d\t%s\n' % (r[0][0], k, '\t'.join(r)))
@@ -50,10 +56,10 @@ def ingest(d, build=None):
     r = ub('rm -rf ingest/%s; mkdir -p ingest; mv fs_ingest_%s ingest/%s; ls ingest/%s | wc -l' % (build, build, build, build), tmp)
     print('%s: %d logs, %d probe files, %d capture files (%d rows captured), %d cases -> %s ; on big: ingest/%s (%s files)' % (build, len(logs), len(probes), len(caps), len(capvas), len(rows), out, build, r.strip()))
 def cases(d):
-    p = os.path.join(d, 'fs_cases.tsv')
+    d = home(d); p = os.path.join(d, 'fs_cases.tsv')
     return {l.split('\t')[0]: l.rstrip('\n').split('\t') for l in open(p, encoding='utf-8') if l.strip() and l[0] != '#'}
 def repro(d, case, n='80'):
-    C = cases(d); c = C[case]; build = open(os.path.join(d, 'fs_build.txt')).read().strip(); vas = [v for v in c[3].split(',') if v]
+    C = cases(d); c = C[case]; build = open(os.path.join(home(d), 'fs_build.txt')).read().strip(); vas = [v for v in c[3].split(',') if v]
     print('case %s (%s at %s s): %s\nrows: %s' % (case, c[1], c[2], c[4], ' '.join(vas)))
     cmd = ('cd ~/bsp_ci/agents/faultsim; I=ingest/%s; printf "%%s\\n" %s > $I/%s.lst; C=$(ls $I/cap_*.bin 2>/dev/null | tr "\\n" ","); rm -f $I/%s.fs; '
            'env ORA=$HOME/bsp_ci/agents/autocpp_judge/fsall/judge ORA_GUARD=1 ORA_FS_OUT=$PWD/$I/%s.fs ORA_ONLY=$PWD/out/allsel_fsall.only ${C:+ORA_CAPTURE=$C} '

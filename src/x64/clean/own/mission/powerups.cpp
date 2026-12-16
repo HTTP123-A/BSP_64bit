@@ -5,14 +5,14 @@
 namespace mission {
 namespace {
 constexpr float kForever = 1e10f;
-float now() { return game::global<float>(calls::kTime); }
+float now() { return game::global<float>(exe::var::gameTime); }
 bool isHost() { return theGame().sessionMode == kHost; }
 void setWhite(float* color) {
     color[0] = color[1] = 0;
     color[2] = color[3] = 1;
 }
 void refreshMenu() {
-    if (game::global<u32>(calls::kHud) && hud().powerups->isOpen) call(calls::kRefreshPowerupMenu, hud().powerups.get());
+    if (game::global<u32>(exe::var::view) && hud().powerups->isOpen) call(exe::fn::powerups::refresh, hud().powerups.get());
 }
 }  // namespace
 
@@ -61,9 +61,9 @@ void PowerupClass::loadUnits() {
     for (u32 side = 0; side < 2; ++side) {
         Party& party = parties[side];
         if (party.unitClass || !party.classId) continue;
-        game::callRegisters(calls::kNeedUnitClass, party.classId.address, side);
-        call(calls::kAddToStock, game::global<u32>(calls::kUnitStock), {party.classId.address});
-        party.unitClass.address = game::callRegisters(calls::kUnitClass, party.classId.address, 1);
+        game::callRegisters(exe::fn::mission::needUnitClass, party.classId.address, side);
+        call(exe::fn::mission::addToStock, game::global<u32>(exe::var::mission::unitStock), {party.classId.address});
+        party.unitClass.address = game::callRegisters(exe::fn::mission::unitClass, party.classId.address, 1);
     }
 }
 bool PowerupClass::acceptsUnit(Unit* unit) const {
@@ -75,7 +75,7 @@ bool PowerupClass::acceptsUnit(Unit* unit) const {
     if (unit->isA(kKind08)) return unitKinds & kPlanes;
     if (unit->isA(kShip)) return unitKinds & kShips;
     if (unit->isA(kSquadron)) return unitKinds & kSquadrons;
-    return call<bool>(calls::kIsFixed, unit) && unitKinds & kFixed;
+    return call<bool>(exe::fn::mission::isFixed, unit) && unitKinds & kFixed;
 }
 Unit* PowerupClass::targetNow() const {
     if (target != kOwnUnit && target != kEnemyUnit) return nullptr;
@@ -83,7 +83,7 @@ Unit* PowerupClass::targetNow() const {
     if (selected) selected = selected->whole();
     const bool isOwn = selected && theGame().hasLocalPlayer() && selected->side == theGame().players[theGame().localPlayer]->side;
     if (target == kEnemyUnit) return isOwn ? nullptr : selected;
-    return isOwn ? selected : game::global<Ref<Unit>>(calls::kControlledUnit).get();
+    return isOwn ? selected : game::global<Ref<Unit>>(exe::var::playerObject).get();
 }
 
 // ---- modifiers
@@ -108,12 +108,12 @@ bool Modifier::appliesTo(Unit* target) const {
     if (!target) return false;
     if (unit != 0 && target->isSeen() && target->whole()->number == unit) return true;
     if (side < 2 && side == target->side) return true;
-    if (player != kNobody && call<s32>(calls::kLossSlot, target) == player) return true;
+    if (player != kNobody && call<s32>(exe::fn::mission::lossSlot, target) == player) return true;
     Unit* leader = groupLeader != 0 ? unitOf(groupLeader) : nullptr;
     if (!leader || !leader->isSeen() || leader->side != target->side) return false;
     constexpr int kFormationSlot = 25;                                    // ? an object whose first function tells the reach, squared
     const float reach = game::callVirtualFloat(callVirtual<void*>(leader, kFormationSlot), 0);
-    for (Unit* one : {target, leader}) if (!one->isPlaceFresh) call(calls::kFreshPlace, one);
+    for (Unit* one : {target, leader}) if (!one->isPlaceFresh) call(exe::fn::entity::refreshWorld, one);
     const float x = leader->place.x - target->place.x, y = leader->place.y - target->place.y, z = leader->place.z - target->place.z;
     return reach > x * x + y * y + z * z;
 }
@@ -133,7 +133,7 @@ void PowerupItem::releaseModifiers() {
     for (auto* node = modifiers.head->next.get(); node != modifiers.head.get();) {
         Modifier* modifier = node->value.get();
         node = node->next.get();                                          // the modifier may take itself out of the list
-        if (kind->kind == PowerupClass::kWhileUnitsLive) call(calls::kExpireModifier, all, {modifier});
+        if (kind->kind == PowerupClass::kWhileUnitsLive) call(exe::fn::mission::expireModifier, all, {modifier});
         else modifier->item = {};
     }
 }
@@ -156,7 +156,7 @@ float PowerupSlot::waiting() const {
 Powerups* Powerups::construct() {
     unknown04 = {};
     unknown10 = 0;
-    table = calls::kPowerupsTable;
+    table = exe::vtable::Powerups;
     classes.construct();
     for (auto& list : items) list.construct();
     for (auto& list : modifiers) list.construct();
@@ -164,22 +164,22 @@ Powerups* Powerups::construct() {
     for (auto& map : slots) map.construct();
     unknown1AC.construct();
     unknown1B8.construct();
-    setRef(game::global<Ref<Powerups>>(calls::kPowerups), this);
+    setRef(game::global<Ref<Powerups>>(exe::var::modifiers), this);
     return this;
 }
 namespace {
 // tells the other PCs that an item is gone, when no group of units belongs to it
 struct PowerupMessage {
-    enum { kKind = 0x43, kGone = 2 };
+    enum { kKind = 67, kGone = 2 };
     u32 table, unknown04, unknown08[4];
     s32 player;
     String name;
     s32 count, event;
     u16 unit, unknown2E;
     PowerupMessage(s32 player, const PowerupItem& item) {
-        call(calls::kMessageBase, this, {kKind});
+        call(exe::fn::message::construct, this, {kKind});
         unknown04 = 1;
-        table = calls::kMessagePowerupTable;
+        table = exe::vtable::MessagePowerup;
         this->player = player;
         name.construct(item.kind->name.view());
         count = item.count;
@@ -201,10 +201,10 @@ void Powerups::removeItem(PowerupItem* item) {
             const PowerupMessage message(player, *item);
             if (item->group) {
                 alignas(8) u8 withUnit[0x30];
-                call(calls::kMessagePowerup, withUnit, {player, item, PowerupMessage::kGone, item->group->unit.address, 0});
-                call(calls::kSendToAll, theGame().session, {&withUnit[0], 0});
+                call(exe::fn::mission::messagePowerup, withUnit, {player, item, PowerupMessage::kGone, item->group->unit.address, 0});
+                call(exe::fn::mission::sendToAll, theGame().session, {&withUnit[0], 0});
                 reinterpret_cast<PowerupMessage*>(withUnit)->name.destroy();
-            } else call(calls::kSendToAll, theGame().session, {&message, 0});
+            } else call(exe::fn::mission::sendToAll, theGame().session, {&message, 0});
         }
         item->modifiers.destroy();
         list.erase(node);
@@ -214,9 +214,9 @@ void Powerups::removeItem(PowerupItem* item) {
 }
 void Powerups::listReady(s32 player, Vector<Ref<PowerupItem>>& ready) {
     ready.clear();
-    if (!game::global<u8>(calls::kPowerupsOn)) return;
+    if (!game::global<u8>(exe::var::modifiersOn)) return;
     for (PowerupItem& item : items[player]) {
-        const auto* slot = call<const PowerupSlot*>(calls::kSlotOfClass, &slots[player], {&item.kind});
+        const auto* slot = call<const PowerupSlot*>(exe::fn::mission::slotOfClass, &slots[player], {&item.kind});
         if (slot->isInstant || !(now() > slot->readyAt)) continue;
         Ref<PowerupItem> found;
         setRef(found, &item);
@@ -251,7 +251,7 @@ void Powerups::addModifier(s32 kind, float factor, const PowerupClass* from, Pow
     case PowerupClass::kSide: modifier.side = theGame().players[player]->side; break;
     default: break;
     }
-    if (isHost()) Message(calls::kMessageModifier, calls::kMessageModifierEnd, {&modifier, 0}).sendToAll();
+    if (isHost()) Message(exe::fn::mission::messageModifier, exe::fn::mission::messageModifierEnd, {&modifier, 0}).sendToAll();
 }
 
 namespace {

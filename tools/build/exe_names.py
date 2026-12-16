@@ -95,6 +95,43 @@ def census():
                 if c: out[p[len(ROOT) + 1:]] = c
     return out
 
+# ---- values in src/x64/clean/own (lane E rule, own/CONVENTIONS.md): addresses only by their exe.tsv names, other numbers decimal and named
+VALUES = EXE + '/value_baseline.tsv'
+ANY_HEX = re.compile(r'\b0x([0-9A-Fa-f]+)[uUlL]*\b')
+LAYOUT = re.compile(r'\b(?:\w+_)?(?:AT|FIELD|FIELD_AT|AT_OFFSET|MORE)\s*\(|\b(?:offsetof|sizeof|static_assert|alignas)\s*\(|\b(?:unknown|pad|gap|before_)\w*\s*\[|\[\s*0x[0-9A-Fa-f]+\s*(?:[-+]\s*0x[0-9A-Fa-f]+\s*)?\]')
+BITS = re.compile(r'(?<![&|])[&|^](?![&|=])|~|<<|>>|[&|^]=|(?i:flag|mask|bits?\b|bit[A-Z0-9_])')
+ROW = re.compile(r'^\s*\{\s*0x[0-9A-Fa-f]{6,8}u?\s*,')                                   # rows that start with a function of the game
+DEFINES = re.compile(r'\b(?:constexpr|const)\b'); ALIAS = re.compile(r'(?<![=!<>])=\s*(?:::)?(?:game::)?exe::(?:fn|var|vtable|slot)::')       # each name = exe::... in a definition
+RAW_CONST = re.compile(r'\b(?:constexpr|const)\b[^;=(]*\b(?:u32|uint32_t|uintptr_t|unsigned|int|s32)\b[^;(]*=\s*0x([0-9A-Fa-f]{6,8})\b')
+def pattern(v): return v >= 0xFF and (v + 1) & v == 0 or v == 0x80000000                 # all ones, the sign bit: bit patterns
+def values(path, lines=None):                                                # (address definitions, hex values that are not flags, addresses or layout)
+    text = open(path, encoding='utf-8', errors='replace').read()
+    text = re.sub(r'/\*.*?\*/', lambda m: '\n' * m[0].count('\n'), text, flags=re.S)
+    names = hexes = 0
+    for line in text.split('\n'):
+        line = re.sub(r'//.*', '', re.sub(r'"(?:\\.|[^"\\])*"', '""', line))
+        a = (len(ALIAS.findall(line)) if DEFINES.search(line) else 0) + sum(1 for m in RAW_CONST.finditer(line) if LOW <= int(m[1], 16) < HIGH)
+        h = 0 if TABLE.search(line) or ROW.search(line) or LAYOUT.search(line) or BITS.search(line) else sum(1 for m in ANY_HEX.finditer(line) if not LOW <= int(m[1], 16) < HIGH and not pattern(int(m[1], 16)))
+        names += a; hexes += h
+        if lines is not None and (a or h): lines.append(('name ' if a else 'hex  ') + line.strip()[:150])
+    return names, hexes
+def value_census():
+    out = {}
+    for d, _, fs in os.walk(X64):
+        d = d.replace('\\', '/')
+        if d != X64 and d[len(X64) + 1:].split('/')[0].startswith(SKIP): continue
+        for f in fs:
+            if f.endswith(('.cpp', '.h', '.inc', '.hpp')):
+                if d == X64 and f.startswith(SKIP): continue
+                p = d + '/' + f; n = values(p)
+                if any(n): out[p[len(ROOT) + 1:]] = n
+    return out
+def by_folder(c):
+    g = collections.OrderedDict()
+    for p, (a, h) in sorted(c.items()):
+        k = p.split('/')[4] if p.count('/') > 4 else '(top)'; x = g.setdefault(k, [0, 0]); x[0] += a; x[1] += h
+    return g
+
 def main():
     what = sys.argv[1] if len(sys.argv) > 1 else 'write'
     if what == 'write':
@@ -104,7 +141,19 @@ def main():
         return
     if what == 'count':
         c = census(); open(BASELINE, 'w', newline='\n').write('# raw_baseline.tsv - raw addresses of the game per source file (exe_names.py count). Only goes down.\n' +
-                                                              ''.join('%d\t%s\n' % (n, p) for p, n in sorted(c.items()))); print('%d raw addresses in %d files' % (sum(c.values()), len(c))); return
+                                                              ''.join('%d\t%s\n' % (n, p) for p, n in sorted(c.items()))); print('%d raw addresses in %d files' % (sum(c.values()), len(c)))
+    if what == 'values':                                                     # per folder of own: address definitions, hex values
+        for k, (a, h) in by_folder(value_census()).items(): print('%-16s names %4d  hex %5d' % (k, a, h))
+        return
+    if what == 'list':                                                       # list PATH-PART: the lines that count
+        for p in sorted(value_census()):
+            if sys.argv[2] in p:
+                ls = []; values(ROOT + '/' + p, ls); print('%s: %d %d' % ((p,) + values(ROOT + '/' + p))); print(''.join('   %s\n' % l for l in ls), end='')
+        return
+    if what == 'count':
+        c = value_census(); open(VALUES, 'w', newline='\n').write('# value_baseline.tsv - per file of src/x64/clean/own: address definitions outside exe.tsv, hex numbers that are no flag, address or\n'
+            '# struct layout (exe_names.py count; own/CONVENTIONS.md). Only goes down.\n' + ''.join('%d\t%d\t%s\n' % (a, h, p) for p, (a, h) in sorted(c.items())))
+        print('values: %d address definitions, %d hex numbers in %d files' % (sum(a for a, h in c.values()), sum(h for a, h in c.values()), len(c))); return
     if what == 'check':
         bad = [p for p, t in [(EXE + '/' + n, t) for n, t in headers().items()] + [(X64_NAMES, x64_names())] if not os.path.exists(p) or open(p, encoding='utf-8').read() != t]
         if bad: sys.exit('exe_names: %s older than exe.tsv: python -B tools/build/exe_names.py' % ', '.join(bad))
@@ -116,6 +165,13 @@ def main():
         fewer = [p for p, n in allowed.items() if c.get(p, 0) < n]
         if fewer: print('exe_names: fewer raw addresses than the baseline in %d files: run "python -B tools/build/exe_names.py count" to keep it so' % len(fewer))
         if more: sys.exit('exe_names: new raw addresses of the game (name them in src/game/exe/exe.tsv):\n' + '\n'.join('   %s: %d, allowed %d' % m for m in more))
-        print('exe_names: %d raw addresses in %d files, none new' % (sum(c.values()), len(c))); return
+        print('exe_names: %d raw addresses in %d files, none new' % (sum(c.values()), len(c)))
+        allowed = {}
+        if os.path.exists(VALUES):
+            for line in open(VALUES):
+                if line.strip() and not line.startswith('#'): a, h, p = line.rstrip('\n').split('\t'); allowed[p] = (int(a), int(h))
+        v = value_census(); worse = [(p, n, allowed.get(p, (0, 0))) for p, n in sorted(v.items()) if n[0] > allowed.get(p, (0, 0))[0] or n[1] > allowed.get(p, (0, 0))[1]]
+        if worse: sys.exit('exe_names: new address definitions or hex numbers in own (see own/CONVENTIONS.md; exe_names.py list PATH):\n' + '\n'.join('   %s: %s, allowed %s' % w for w in worse))
+        print('exe_names: own has %d address definitions and %d hex numbers outside exe.tsv, none new' % (sum(a for a, h in v.values()), sum(h for a, h in v.values()))); return
     sys.exit(__doc__ if False else 'use: exe_names.py [check|count]')
 if __name__ == '__main__': main()

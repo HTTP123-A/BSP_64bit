@@ -1,15 +1,17 @@
 // mission_game.h - the parts of the game's own objects that mission rules, scores and saves read or write.
 // The memory is the game's, so places are fixed: unknownXXX fills the gap that starts at XXX, AT() checks a place when compiling.
 #pragma once
-#include "game_calls.h"
+#include "../shared/containers.h"
+#include "../exe/addresses.h"
 #include "maps.h"
 
+namespace mission { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace mission {
 using game::Counted; using game::List; using game::OwnedString; using game::Ref; using game::String; using game::Tree; using game::Vector; using game::Vec3;
 using game::addressOf; using game::call; using game::callVirtual; using game::setRef; using game::Cpu; using game::u8; using game::u16; using game::u32; using game::u64; using game::s16; using game::s32;
 inline bool samePlace(const Vec3& a, const Vec3& b) { return a.x == b.x && a.y == b.y && a.z == b.z; }
 
-enum UnitKind : u32 { kScoredUnit = 5, kShip = 6, kKind07 = 7, kKind09 = 9, kKind0A = 0xA, kPlane = 0xD, kKind0F = 0xF, kKind10 = 0x10, kKind12 = 0x12, kKind17 = 0x17, kSquadron = 0x18, kGroup = 0x1A, kPart = 0x1B };
+enum UnitKind : u32 { kScoredUnit = 5, kShip = 6, kKind07 = 7, kKind09 = 9, kKind0A = 10, kPlane = 13, kKind0F = 15, kKind10 = 16, kKind12 = 18, kKind17 = 23, kSquadron = 24, kGroup = 26, kPart = 27 };
 
 struct Unit {
     u32 table;
@@ -65,8 +67,8 @@ struct UnitNumbers {                                                     // numb
 };
 AT(UnitNumbers, entries, 0x4C);
 inline Unit* unitOf(u16 number) {
-    const auto& numbers = game::global<UnitNumbers>(calls::kEntityIds);
-    return (number < numbers.end ? numbers : game::global<UnitNumbers>(calls::kOtherEntityIds)).at(number);
+    const auto& numbers = game::global<UnitNumbers>(exe::var::mission::entityIds);
+    return (number < numbers.end ? numbers : game::global<UnitNumbers>(exe::var::mission::otherEntityIds)).at(number);
 }
 
 struct UnitLink { u32 unknown0; Ref<UnitLink> next; Ref<Unit> unit; };
@@ -114,7 +116,7 @@ struct Game {
     bool hasLocalPlayer() const { return localPlayer >= 0 && localPlayer < 8; }
 };
 AT(Game, saveVersion, 0x738); AT(Game, onlineName, 0x1FF0); AT(Game, mission, 0x2198); AT(Game, scoring, 0x21A0); AT(Game, players, 0x18CC); AT(Game, localPlayer, 0x18EC); AT(Game, session, 0x1EF0); AT(Game, sessionMode, 0x1FE4); AT(Game, objectiveSets, 0x21A4); AT(Game, markers, 0x21D4); AT(Game, narrative, 0x21E8);
-inline Game& theGame() { return *game::global<Ref<Game>>(calls::kGame).get(); }
+inline Game& theGame() { return *game::global<Ref<Game>>(exe::var::theGame).get(); }
 
 struct HudPanel { u8 unknown00[0x14]; u8 isFresh; u8 unknown15[0x50]; u8 objectivesFresh; };   // 0 = fill it again
 AT(HudPanel, objectivesFresh, 0x65);
@@ -122,16 +124,16 @@ struct Selection { u32 unknown00[2]; Ref<Unit> unit; };
 struct PowerupMenu { u8 unknown00[5]; u8 isOpen; };                       // ?
 struct Hud { u8 unknown00[0x60]; Ref<HudPanel> objectives; u8 unknown64[0x40]; Ref<void> voices; u8 unknownA8[0xC]; Ref<Selection> selection; Ref<HudPanel> scores; u32 unknownBC; Ref<PowerupMenu> powerups; };
 AT(Hud, objectives, 0x60); AT(Hud, selection, 0xB4); AT(Hud, scores, 0xB8); AT(Hud, powerups, 0xC0);
-inline Hud& hud() { return *game::global<Ref<Hud>>(calls::kHud).get(); }
+inline Hud& hud() { return *game::global<Ref<Hud>>(exe::var::view).get(); }
 
 // what the local player reads on the screen
-inline void showNarrative(const String& text, const String& speaker) { call(calls::kAppendNarrative, theGame().narrative.get(), {&text, &speaker, 0}); }
+inline void showNarrative(const String& text, const String& speaker) { call(exe::fn::mission::appendNarrative, theGame().narrative.get(), {&text, &speaker, 0}); }
 
 // ---- who is told when an object dies
 namespace observers {
-inline bool isPair(const void* watched, const void* watcher) { return game::callRegisters<bool>(calls::kObserverIsPair, watched, watcher); }
-inline void add(const void* watched, const void* watcher) { if (!isPair(watched, watcher)) game::callRegisters(calls::kObserverAddPair, watched, watcher); }
-inline void remove(const void* watched, const void* watcher) { if (isPair(watched, watcher)) game::callRegisters(calls::kObserverRemovePair, watched, watcher); }
+inline bool isPair(const void* watched, const void* watcher) { return game::callRegisters<bool>(exe::fn::entity::isWatching, watched, watcher); }
+inline void add(const void* watched, const void* watcher) { if (!isPair(watched, watcher)) game::callRegisters(exe::fn::entity::watch, watched, watcher); }
+inline void remove(const void* watched, const void* watcher) { if (isPair(watched, watcher)) game::callRegisters(exe::fn::entity::watchEnds, watched, watcher); }
 }  // namespace observers
 
 // ---- a network message of the game, made by one of its constructors and gone at the end of the block
@@ -141,8 +143,8 @@ public:
     ~Message() { call(destructor_, bytes_); }
     Message(const Message&) = delete;
     Message& operator=(const Message&) = delete;
-    void sendToAll() const { call(calls::kSendToAll, theGame().session, {&bytes_[0], 0}); }
-    void sendTo(u32 peer) const { call(calls::kSendToPeer, theGame().session, {peer, &bytes_[0]}); }
+    void sendToAll() const { call(exe::fn::mission::sendToAll, theGame().session, {&bytes_[0], 0}); }
+    void sendTo(u32 peer) const { call(exe::fn::mission::sendToPeer, theGame().session, {peer, &bytes_[0]}); }
 private:
     u32 destructor_;
     alignas(8) u8 bytes_[0x80];                                           // the longest kind used here has 0x34

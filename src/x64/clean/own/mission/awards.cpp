@@ -54,7 +54,7 @@ Awards* loadAwards(Awards* awards) {
         if (!key.is(ScriptValue::kText)) return;
         const OwnedString name(key.text());
         awards->names.append(name);
-        readAward(value, *call<Award*>(calls::kFindAward, &awards->byName, {&name}));
+        readAward(value, *call<Award*>(exe::fn::mission::findAward, &awards->byName, {&name}));
         ++awards->count;
     });
     return awards;

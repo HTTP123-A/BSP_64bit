@@ -2,7 +2,7 @@
 #include "scoring.h"
 
 namespace mission {
-const Award& awardOf(const String& name) { return *call<const Award*>(calls::kFindAward, game::global<Ref<u8>>(calls::kAwards).get() + 0x10, {&name}); }
+const Award& awardOf(const String& name) { return *call<const Award*>(exe::fn::mission::findAward, game::global<Ref<u8>>(exe::var::mission::awards).get() + 0x10, {&name}); }
 s32 limitOf(const Award& award, s32 index) { return index < award.limits.size() ? award.limits[index] : INT32_MAX; }
 s32 limitOf(const char* award, s32 index) { return limitOf(awardOf(OwnedString(award)), index); }
 bool isBadge(const String& name) {
@@ -23,10 +23,10 @@ template <class ACTION> void forEach(const Counts3& map, ACTION action) {
     for (const auto& outer : map) for (const auto& middle : outer.value) for (const auto& inner : middle.value) action(outer.key, middle.key, inner.key, inner.value);
 }
 s32 damagePoints(const ScoreRecord& record, s32 victim, s32 party, s32 own, s32 damage) {
-    return call<s32>(calls::kDamagePoints, theGame().scoring.get(), {victim, own, party, damage, record.difficulty, record.isMultiplayer});
+    return call<s32>(exe::fn::mission::damagePoints, theGame().scoring.get(), {victim, own, party, damage, record.difficulty, record.isMultiplayer});
 }
 s32 killPoints(const ScoreRecord& record, s32 party, s32 middle, s32 inner, s32 count) {
-    return call<s32>(calls::kKillPoints, theGame().scoring.get(), {party, middle, inner, static_cast<float>(count), record.difficulty, record.isMultiplayer});
+    return call<s32>(exe::fn::mission::killPoints, theGame().scoring.get(), {party, middle, inner, static_cast<float>(count), record.difficulty, record.isMultiplayer});
 }
 }  // namespace
 
@@ -37,7 +37,7 @@ void ScoreRecord::countTotals() {
     forEach(playerDamages, [this](s32 victim, s32 party, s32 own, s32 damage) { actionTotal += damagePoints(*this, victim, party, own, damage); });
     forEach(playerKills, [this](s32 party, s32 middle, s32 inner, s32 count) { actionTotal += killPoints(*this, party, middle, inner, count); });
     forEach(partyKills, [this](s32 party, s32 middle, s32 inner, s32 count) { (isPlane(inner) ? planeTotal : shipTotal) += killPoints(*this, party, middle, inner, count); });
-    for (const auto& item : suicides) planeTotal += call<s32>(calls::kSuicidePoints, theGame().scoring.get(), {item.key, difficulty, ranking}) * item.value;
+    for (const auto& item : suicides) planeTotal += call<s32>(exe::fn::mission::suicidePoints, theGame().scoring.get(), {item.key, difficulty, ranking}) * item.value;
 
     if (completed) {
         if (mapUsage == 0) mapFreeWins = 1;

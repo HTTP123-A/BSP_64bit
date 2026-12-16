@@ -2,6 +2,7 @@
 #include "director_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
+namespace weapons { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace weapons {
 namespace {
 // ---- settings: every computer has to know of them, so they go out as messages and come back to applySetting
@@ -10,7 +11,7 @@ struct SettingMessage : Message { s32 setting, value; };
 static_assert(sizeof(SettingMessage) == 0x28);
 void sendSetting(const Director* d, Setting setting, s32 value) {
     SettingMessage message;
-    startMessage(message, 0x5A, calls::kSettingTable);
+    startMessage(message, 90, exe::vtable::DirectorSettingMessage);
     message.setting = setting;
     message.value = value;
     route(d, &message);
@@ -60,16 +61,16 @@ bool isCopiedCategoryOfShip(int category) { return category == 0 || category == 
 struct FireTargetMessage : Message { u16 id; u8 isEntity, isPrimary; };
 static_assert(sizeof(FireTargetMessage) == 0x24);
 FireTargetMessage* makeFireTargetMessage(FireTargetMessage* message, const Entity* target, bool isPrimary) {
-    startMessage(*message, 0x5E, calls::kFireTargetTable);
+    startMessage(*message, 94, exe::vtable::FireTargetMessage);
     message->id = target ? target->id : 0;
     message->isEntity = target && isKind(target, kEntity);
     message->isPrimary = isPrimary;
     return message;
 }
 void watchFireTarget(Director* d, Entity* target) {
-    if (Entity* before = d->fireTarget.entity.get()) callRegisters(calls::kStopWatching, before, &d->fireTarget);
+    if (Entity* before = d->fireTarget.entity.get()) callRegisters(exe::fn::entity::watchEnds, before, &d->fireTarget);
     setRef(d->fireTarget.entity, target);
-    if (target) callRegisters(calls::kWatch, target, &d->fireTarget);
+    if (target) callRegisters(exe::fn::entity::watch, target, &d->fireTarget);
 }
 bool mayReplace(const Director* d, bool isPrimary) { return isPrimary || !d->fireTargetIsPrimary || !d->fireTarget.entity; }  // the player's target stays
 void storeFireTarget(Director* d, Entity* target, bool isPrimary) {
@@ -87,7 +88,7 @@ bool isPresent(const Entity* e) { return e->isActive && !e->isDead && !e->isHidd
 void dropInvalidFireTarget(Director* d) {
     const Entity* target = d->fireTarget.entity.get();
     if (!target || isKind(target, kAlwaysATarget)) return;
-    if (isPresent(target) && target->side != d->unit->side && (isKind(target, kBase) || call<bool>(calls::kIsHostileTo, d->unit, {target->side}))) return;
+    if (isPresent(target) && target->side != d->unit->side && (isKind(target, kBase) || call<bool>(exe::fn::entity::isHostileTo, d->unit, {target->side}))) return;
     FireTargetMessage message;
     route(d, makeFireTargetMessage(&message, nullptr, true));
 }
@@ -99,11 +100,11 @@ void setFireTarget(Director* d, Entity* target, bool isPrimary) {
 
 namespace {
 void copyFrom(Director* d, Director* from) {
-    call(calls::kCopyBase, d, {from});
+    call(exe::fn::director::copyBase, d, {from});
     if (keepsFireTarget(from, 2) && from->fireTargetIsPrimary) storeFireTarget(d, fireTargetOf(from), true);
 }
 bool isSameOccupant(Director* d, Entity* other) {                         // ?
-    if (!call<bool>(calls::kIsOccupantOwner, d->unit)) return false;
+    if (!call<bool>(exe::fn::entity::isOccupantOwner, d->unit)) return false;
     if (!other) return true;
     const void* const occupant = callVirtual<const void*>(other, 69);
     return callVirtual<bool>(occupant, 19, {callVirtual<const void*>(d->unit.get(), 69)});

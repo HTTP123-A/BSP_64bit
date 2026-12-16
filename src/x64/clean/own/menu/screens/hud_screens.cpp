@@ -175,7 +175,7 @@ void hintsEnter(Screen* s) {
     show(at(s, 0x20), false);
     call(calls::kSetHintPause, theGame(), {0});
     show(at(s, 0x24), false);
-    call(fn::kClearHints, call<void*>(fn::kAwards, 0));
+    call(fn::kClearHints, call<void*>(exe::fn::hud::awards, 0));
 }
 void warningShowWait(Screen* s) { field<u8>(s, 0x2C) = 1; show(at(s, 0x68), true); setText(at(s, 0x50), "ingame.wait"); }
 void warningHideWait(Screen* s) { field<u8>(s, 0x2C) = 0; show(at(s, 0x68), false); setTextAt(at(s, 0x50), &global<char>(calls::kEmptyText)); }
@@ -327,7 +327,7 @@ void powerupListChanged(u8* part, u32) { call(game::exe::fn::powerups::refresh, 
 // ---- the picture that covers everything while the game loads
 void waitEnter(Screen* s) {
     callRegistersVia<u32>(k3_00A94C50, game::exe::fn::input::setPadShaking, 0, 0);                                        // no shaking game pads
-    call(calls::kUpdateInput, input(), {0.0f});
+    call(exe::fn::input::update, input(), {0.0f});
     field<float>(s, 0x10) = -1;
     call(game::exe::fn::gui::beginWait, guiManager());
     call(game::exe::fn::gui::setWaitInput, guiManager(), {0});

@@ -2,6 +2,7 @@
 #pragma once
 #include "../gui_common.h"
 #include "main_menu.h"
+#include "missile_icons.h"
 
 namespace gui::mainmenu_map {
 
@@ -65,7 +66,11 @@ inline int32_t __fastcall unitIconIndex(const Unit* unit, const VehicleClass* gi
         info = (isKind(unit, kSquadron) ? unit->leader() : unit)->vehicleClass;
     if (info != nullptr) {
         if (isClassKind(info, kShip)) return shipIcon(info);
-        if (isClassKind(info, kPlane)) return givenClass != nullptr ? planeClassIcon(info) : planeIcon(unit);
+        if (isClassKind(info, kPlane)) {
+            const int32_t missile = missile_icons::iconOf(missile_icons::lookOf(info->id));   // ours: a missile (missile_icons.h)
+            if (missile >= 0) return missile;
+            return givenClass != nullptr ? planeClassIcon(info) : planeIcon(unit);
+        }
         if (isClassKind(info, kOtherVehicle)) return 0xC;
     }
     return givenClass != nullptr || unit == nullptr ? 0 : otherUnitIcon(unit);

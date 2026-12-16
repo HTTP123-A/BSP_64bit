@@ -386,6 +386,17 @@ inline constexpr uint32_t bind = 0x549260;   // lifted
 inline constexpr uint32_t release = 0x5470C0;   // lifted
 inline constexpr uint32_t suspend = 0x545360;   // lifted
 inline constexpr uint32_t leaveView = 0x5464E0;   // lifted; msl_groups area; ? guessed from its one use in hud_screens.cpp
+inline constexpr uint32_t hasGroup = 0x9542B0;   // lifted
+inline constexpr uint32_t anyHasGroup = 0x545B30;   // lifted
+inline constexpr uint32_t giveAll = 0x545BD0;   // lifted
+inline constexpr uint32_t hint = 0x548360;   // lifted
+inline constexpr uint32_t hideSlots = 0x5452F0;   // lifted
+inline constexpr uint32_t turnCamera = 0x42C940;   // lifted
+inline constexpr uint32_t aimBinoculars = 0x51E730;   // lifted
+inline constexpr uint32_t loadPage = 0xAA5840;   // lifted
+inline constexpr uint32_t endScreen = 0x4F71A0;   // lifted
+inline constexpr uint32_t beginScreen = 0x4F71D0;   // lifted
+inline constexpr uint32_t bomberCamera = 0x5198F0;   // lifted
 }  // namespace weaponGroups
 namespace input {
 inline constexpr uint32_t get = 0x4BEC00;   // lifted; the Input object
@@ -528,6 +539,170 @@ inline constexpr uint32_t addVector = 0x8F37E0;   // lifted
 }  // namespace bag
 namespace mission {
 inline constexpr uint32_t supportPoints = 0x946F00;   // lifted
+inline constexpr uint32_t playSoundThrottled = 0x8DD460;   // lifted
+inline constexpr uint32_t appendNarrative = 0x734870;   // lifted
+inline constexpr uint32_t sendToPeer = 0x770B50;   // lifted
+inline constexpr uint32_t markerBindUnit = 0x6DE3D0;   // lifted
+inline constexpr uint32_t markerBindPlace = 0x6DE3E0;   // lifted
+inline constexpr uint32_t markerDropUnit = 0x6DE3F0;   // lifted
+inline constexpr uint32_t markerDropPlace = 0x6DE4C0;   // lifted
+inline constexpr uint32_t objectiveConstruct = 0x8DD5C0;   // lifted
+inline constexpr uint32_t addUnitOrGroup = 0x8DF9B0;   // lifted
+inline constexpr uint32_t removeUnitOrGroup = 0x8DFC00;   // lifted
+inline constexpr uint32_t applyAddUnit = 0x8E0060;   // lifted
+inline constexpr uint32_t applyRemoveUnit = 0x8E00B0;   // lifted
+inline constexpr uint32_t messageAdd = 0x8DD6A0;   // lifted
+inline constexpr uint32_t messageAddEnd = 0x8DC7A0;   // lifted
+inline constexpr uint32_t messageAddPlace = 0x8DD8C0;   // lifted
+inline constexpr uint32_t messageAddPlaceEnd = 0x8DCCC0;   // lifted
+inline constexpr uint32_t messageRemovePlace = 0x8DD970;   // lifted
+inline constexpr uint32_t messageRemovePlaceEnd = 0x8DCE40;   // lifted
+inline constexpr uint32_t messageCompleted = 0x8DDA20;   // lifted
+inline constexpr uint32_t messageCompletedEnd = 0x8DCFA0;   // lifted
+inline constexpr uint32_t messageFailed = 0x8DDB00;   // lifted
+inline constexpr uint32_t messageFailedEnd = 0x8DD120;   // lifted
+inline constexpr uint32_t findAward = 0x50FC30;   // lifted
+inline constexpr uint32_t grantAward = 0x90EDE0;   // lifted
+inline constexpr uint32_t damagePoints = 0x911CE0;   // lifted
+inline constexpr uint32_t killPoints = 0x911C00;   // lifted
+inline constexpr uint32_t suicidePoints = 0x910570;   // lifted
+inline constexpr uint32_t notifyUnit = 0x927F60;   // lifted; counts the time of the unit until now
+inline constexpr uint32_t syncProfileCounters = 0x90FA40;   // lifted
+inline constexpr uint32_t resetOnlineStatistics = 0x994310;   // lifted
+inline constexpr uint32_t lossSlot = 0x9FFD20;   // lifted; place in the records of the player who loses this unit
+inline constexpr uint32_t weaponSlot = 0x779A00;   // lifted
+inline constexpr uint32_t addState = 0x4D3ED0;   // lifted; (pointer to the state), this = queue
+inline constexpr uint32_t promptScreen = 0x425D10;   // lifted
+inline constexpr uint32_t refreshInput = 0xA93020;   // lifted
+inline constexpr uint32_t findSoundClass = 0xA7ACF0;   // lifted
+inline constexpr uint32_t pauseSoundClass = 0xA7F890;   // lifted
+inline constexpr uint32_t setLoudness = 0xA7A440;   // lifted
+inline constexpr uint32_t pauseDialogs = 0xA77760;   // lifted
+inline constexpr uint32_t openPauseMenu = 0x5FF0D0;   // lifted
+inline constexpr uint32_t closePauseMenu = 0x5FD440;   // lifted
+inline constexpr uint32_t nextTutorialStep = 0x54E440;   // lifted
+inline constexpr uint32_t hidePanels = 0x4D6480;   // lifted
+inline constexpr uint32_t showMissionHud = 0x4C9CA0;   // lifted
+inline constexpr uint32_t releaseDynamics = 0x447060;   // lifted
+inline constexpr uint32_t checkPlayers = 0x4D87B0;   // lifted
+inline constexpr uint32_t applyActivations = 0x903670;   // lifted
+inline constexpr uint32_t listLocalUnits = 0x4C3CB0;   // lifted
+inline constexpr uint32_t playFilm = 0x4F8A20;   // lifted
+inline constexpr uint32_t whenFilmEnds = 0x4F8970;   // lifted
+inline constexpr uint32_t filmEnded = 0x4F89D0;   // lifted
+inline constexpr uint32_t changeSounds = 0x4CD610;   // lifted
+inline constexpr uint32_t releaseResult = 0x4CC510;   // lifted
+inline constexpr uint32_t reloadMission = 0x772610;   // lifted
+inline constexpr uint32_t closeMenus = 0x4DB190;   // lifted
+inline constexpr uint32_t leaveSession = 0x4CCCC0;   // lifted
+inline constexpr uint32_t showTitle = 0x4C9A70;   // lifted
+inline constexpr uint32_t clearUnitLinks = 0x4BF8E0;   // lifted
+inline constexpr uint32_t setListener = 0xB0D7B0;   // lifted
+inline constexpr uint32_t createUnit = 0x46DC10;   // lifted
+inline constexpr uint32_t shareUnits = 0x4C3840;   // lifted
+inline constexpr uint32_t makeUnitWarning = 0x973BA0;   // lifted
+inline constexpr uint32_t makeTextWarning = 0x975AC0;   // lifted
+inline constexpr uint32_t makeConfirmWarning = 0x975540;   // lifted
+inline constexpr uint32_t reportWarning = 0x9763E0;   // lifted
+inline constexpr uint32_t takeFromList = 0x96C280;   // lifted
+inline constexpr uint32_t variantsOf = 0x8EC460;   // lifted
+inline constexpr uint32_t pickVariant = 0x979B50;   // lifted
+inline constexpr uint32_t nameOfUnitVoice = 0x97D650;   // lifted
+inline constexpr uint32_t addClip = 0x976B00;   // lifted
+inline constexpr uint32_t playVoice = 0x5BBC10;   // lifted
+inline constexpr uint32_t playVoiceAt = 0x5BBDC0;   // lifted
+inline constexpr uint32_t findVoice = 0x705E00;   // lifted
+inline constexpr uint32_t quietUntil = 0x975C40;   // lifted
+inline constexpr uint32_t raidSoundOf = 0x975D00;   // lifted
+inline constexpr uint32_t startRaidSound = 0x96C070;   // lifted
+inline constexpr uint32_t isSmallBoat = 0x827F70;   // lifted; this = class of the unit
+inline constexpr uint32_t listenersOf = 0x980150;   // lifted; map[channel] -> Tree*
+inline constexpr uint32_t endLink = 0x4B7EF0;   // lifted
+inline constexpr uint32_t openFile = 0xBF838E;   // lifted
+inline constexpr uint32_t seekFile = 0xBFB72B;   // lifted
+inline constexpr uint32_t placeInFile = 0xBFB636;   // lifted
+inline constexpr uint32_t readFromFile = 0xBFB483;   // lifted
+inline constexpr uint32_t closeFile = 0xBF8081;   // lifted
+inline constexpr uint32_t optionsPath = 0x8D5150;   // lifted; (String* out)
+inline constexpr uint32_t highestShaderModel = 0xB200B0;   // lifted
+inline constexpr uint32_t listAntialias = 0xB295C0;   // lifted
+inline constexpr uint32_t listFiles = 0x886280;   // lifted
+inline constexpr uint32_t openScanner = 0xBEF2E0;   // lifted
+inline constexpr uint32_t endScanner = 0xBEF220;   // lifted
+inline constexpr uint32_t peekWord = 0xBEE8E0;   // lifted
+inline constexpr uint32_t takeWord = 0xBEE800;   // lifted
+inline constexpr uint32_t scanText = 0xBEF020;   // lifted
+inline constexpr uint32_t hintsOwner = 0x4C1E90;   // lifted; () -> object
+inline constexpr uint32_t clearBits = 0x5F6190;   // lifted
+inline constexpr uint32_t appendBit = 0x49F2D0;   // lifted
+inline constexpr uint32_t sendGameSetup = 0x773860;   // lifted
+inline constexpr uint32_t needUnitClass = 0x95BA60;   // lifted
+inline constexpr uint32_t addToStock = 0x46BE90;   // lifted
+inline constexpr uint32_t isFixed = 0x9FE0B0;   // lifted
+inline constexpr uint32_t slotOfClass = 0x617030;   // lifted
+inline constexpr uint32_t expireModifier = 0x8E8C30;   // lifted
+inline constexpr uint32_t messagePowerup = 0x8E6E00;   // lifted
+inline constexpr uint32_t messageModifier = 0x8E6FB0;   // lifted
+inline constexpr uint32_t messageModifierEnd = 0x7658C0;   // lifted
+inline constexpr uint32_t sendToAll = 0x76A9F0;   // lifted
+inline constexpr uint32_t resetControls = 0x8D4820;   // lifted
+inline constexpr uint32_t resetGameSettings = 0x8D41C0;   // lifted
+inline constexpr uint32_t writeSettings = 0x8D64A0;   // lifted
+inline constexpr uint32_t checkpoints = 0x425C20;   // lifted
+inline constexpr uint32_t refreshCheckpoint = 0x4374F0;   // lifted
+inline constexpr uint32_t clearCheckpoint = 0x437C70;   // lifted
+inline constexpr uint32_t saveNow = 0x4389F0;   // lifted
+inline constexpr uint32_t writeOthers = 0x437C60;   // lifted
+inline constexpr uint32_t closeScripts = 0xB65E80;   // lifted
+inline constexpr uint32_t openScripts = 0xB6A020;   // lifted
+inline constexpr uint32_t runText = 0xB65EF0;   // lifted
+inline constexpr uint32_t constructScripts = 0xB66BD0;   // lifted
+inline constexpr uint32_t endScripts = 0xB669A0;   // lifted
+inline constexpr uint32_t runFile = 0xB69D40;   // lifted
+inline constexpr uint32_t storageBase = 0xBD47B0;   // lifted
+inline constexpr uint32_t storageBaseEnd = 0xBD4270;   // lifted
+inline constexpr uint32_t pack = 0xBC9610;   // lifted
+inline constexpr uint32_t unpack = 0xBC94D0;   // lifted
+inline constexpr uint32_t unitClasses = 0x437F50;   // lifted
+inline constexpr uint32_t unitClass = 0x964790;   // lifted
+inline constexpr uint32_t translate = 0xA9FAD0;   // lifted
+inline constexpr uint32_t appendText = 0xBD49B0;   // lifted
+inline constexpr uint32_t writeToFile = 0xBFB08B;   // lifted
+inline constexpr uint32_t afterStorage = 0x6ADB50;   // lifted; (function) calls it when the storage is ready
+inline constexpr uint32_t storageWriteTwo = 0xBD3DC0;   // lifted
+inline constexpr uint32_t storageWriteOne = 0xBD3E10;   // lifted
+inline constexpr uint32_t storageRead = 0xBD3D70;   // lifted
+inline constexpr uint32_t settingsRead = 0x8D79A0;   // lifted
+inline constexpr uint32_t storageCheckAgain = 0xBD3450;   // lifted
+inline constexpr uint32_t inputSettings = 0x5547D0;   // lifted
+inline constexpr uint32_t readKeyboard = 0x6ABA50;   // lifted
+inline constexpr uint32_t writeKeyboard = 0x6A51C0;   // lifted
+inline constexpr uint32_t writeOptionsText = 0x8D6170;   // lifted; options.txt, read by the game before there is a profile
+inline constexpr uint32_t setXboxCompatible = 0x8D44C0;   // lifted
+inline constexpr uint32_t settingsWritten = 0x7FA220;   // lifted
+inline constexpr uint32_t profileWritten = 0x7F8920;   // lifted
+inline constexpr uint32_t profileRead = 0x7FEFE0;   // lifted
+inline constexpr uint32_t valueType = 0xB65F80;   // lifted
+inline constexpr uint32_t valueAssign = 0xB67690;   // lifted
+inline constexpr uint32_t yesNo = 0xB66250;   // lifted
+inline constexpr uint32_t setTableAtName = 0xB67580;   // lifted
+inline constexpr uint32_t setTableAtIndex = 0xB66670;   // lifted
+inline constexpr uint32_t setNumberAtName = 0xB67400;   // lifted
+inline constexpr uint32_t setNumberAtIndex = 0xB66580;   // lifted
+inline constexpr uint32_t setYesNoAtIndex = 0xB66530;   // lifted
+inline constexpr uint32_t firstPair = 0xB67080;   // lifted
+inline constexpr uint32_t nextPair = 0xB67190;   // lifted
+inline constexpr uint32_t pairsOver = 0xB66420;   // lifted
+inline constexpr uint32_t isWhole = 0xB66A60;   // lifted
+inline constexpr uint32_t asUserdata = 0xB662D0;   // lifted
+inline constexpr uint32_t asPointer = 0xB662E0;   // lifted
+inline constexpr uint32_t setTextAtName = 0xB66790;   // lifted
+inline constexpr uint32_t setTextAtIndex = 0xB66740;   // lifted
+inline constexpr uint32_t setNilAtName = 0xB67350;   // lifted
+inline constexpr uint32_t setValueAtName = 0xB675D0;   // lifted
+inline constexpr uint32_t setValueAtIndex = 0xB666C0;   // lifted
+inline constexpr uint32_t setUserdataAtName = 0xB67530;   // lifted
+inline constexpr uint32_t setUserdataAtIndex = 0xB66620;   // lifted
 }  // namespace mission
 namespace lua {
 inline constexpr uint32_t end = 0xB67700;   // lifted
@@ -650,6 +825,7 @@ inline constexpr uint32_t rowData = 0xA9C990;   // lifted
 }  // namespace listbox
 namespace gui {
 inline constexpr uint32_t managerOf = 0x4C12B0;   // lifted
+inline constexpr uint32_t textureOf = 0xAA2660;   // lifted; thiscall on the gui manager (name, float area[4] out, Vec2 size out, float scale) -> the texture of a picture of an atlas
 inline constexpr uint32_t removePage = 0xAA31F0;   // lifted
 inline constexpr uint32_t addPage = 0x4D6790;   // lifted
 inline constexpr uint32_t setMenuInput = 0x4D6410;   // lifted
@@ -858,6 +1034,13 @@ inline constexpr uint32_t toNumber = 0xB66270;   // lifted; (LuaObject)
 inline constexpr uint32_t setField = 0xB67460;   // lifted; (table, key, value)
 inline constexpr uint32_t thisTableOf = 0x927B40;   // lifted; (unit, out LuaObject): the script table of the unit
 }  // namespace scriptArgs
+namespace unitClass {
+inline constexpr uint32_t byNumber = 0x964790;   // lifted; (number in ecx, 1 in edx = made when missing): the VehicleClass; the DummyKamikazePlane class reads its vehicle so (6FF1E5)
+}  // namespace unitClass
+namespace rocket {
+inline constexpr uint32_t airStep = 0x80A000;   // lifted; Rocket_AirStep(seconds), thiscall on the rocket (0x498 bytes, Flight at +310h): motor, homing of plane rockets (Homing at +468h), proximity fuze
+inline constexpr uint32_t fire = 0x80ADE0;   // lifted; RocketClass slot 8 (thiscall on the class): makes the rocket object (ctor 80AB40), its party at +54h, class at +314h
+}  // namespace rocket
 namespace unitLife {
 inline constexpr uint32_t destructShip = 0x81F3A0;   // lifted
 inline constexpr uint32_t constructBuilding = 0x95CC90;   // lifted
@@ -1211,6 +1394,37 @@ inline constexpr uint32_t updateSubmarine = 0xF8D39C;
 namespace buoys {
 inline constexpr uint32_t count = 0xF874F4;   // ? buoys counted in buildings.cpp
 }  // namespace buoys
+namespace weaponGroups {
+inline constexpr uint32_t red = 0xE192F4;   // lifted
+}  // namespace weaponGroups
+namespace mission {
+inline constexpr uint32_t partyNames = 0xE0B080;   // lifted
+inline constexpr uint32_t awards = 0xE19900;   // lifted; pointer to the list of medals; its map starts at +10
+inline constexpr uint32_t sounds = 0xF8BBD8;   // lifted
+inline constexpr uint32_t dialogs = 0xF8BBCC;   // lifted
+inline constexpr uint32_t loudness = 0xF889A0;   // lifted
+inline constexpr uint32_t windowIsAway = 0xE188AE;   // lifted
+inline constexpr uint32_t pausedForWindow = 0xE188BC;   // lifted
+inline constexpr uint32_t languages = 0xF88974;   // lifted
+inline constexpr uint32_t screenSizes = 0xF8895C;   // lifted
+inline constexpr uint32_t antialiasList = 0xF88968;   // lifted
+inline constexpr uint32_t fileSystem = 0x109CEEC;   // lifted
+inline constexpr uint32_t unitTableCount = 0xF88BC0;   // lifted
+inline constexpr uint32_t objectiveLists = 0xE196CC;   // lifted
+inline constexpr uint32_t lastMissionName = 0xE19798;   // lifted
+inline constexpr uint32_t lastMissionTitle = 0xE197A0;   // lifted
+inline constexpr uint32_t unitStock = 0xE18680;   // lifted
+inline constexpr uint32_t translator = 0xF8BC4C;   // lifted
+inline constexpr uint32_t storage = 0x109CECC;   // lifted; pointer
+inline constexpr uint32_t scrambled = 0x109CEE4;   // lifted
+inline constexpr uint32_t numberOfReference = 0x109CEDC;   // lifted
+inline constexpr uint32_t whenDone = 0xF87458;   // lifted
+inline constexpr uint32_t rewritesCheckpoint = 0xF87455;   // lifted
+inline constexpr uint32_t whenSettingsRead = 0xF88958;   // lifted
+inline constexpr uint32_t renderer = 0xF8D394;   // lifted; pointer
+inline constexpr uint32_t entityIds = 0xF89A08;   // lifted
+inline constexpr uint32_t otherEntityIds = 0xF89A5C;   // lifted
+}  // namespace mission
 }  // namespace var
 namespace vtable {                                                              // class tables
 inline constexpr uint32_t Mesh = 0xD62D60;   // scene/mesh.h Mesh = render Geometry
@@ -1513,6 +1727,30 @@ inline constexpr uint32_t LeaveShipyardMessage = 0xD03310;   //
 inline constexpr uint32_t UnknownText = 0xCE4180;   // 
 inline constexpr uint32_t DepthLevelMessage = 0xD02E70;   // 
 inline constexpr uint32_t RoleMessage = 0xD02C90;   // 
+inline constexpr uint32_t WeaponGroupWatcher = 0xCEDD88;   // lifted
+inline constexpr uint32_t WeaponGroupUnitWatcher = 0xCEDDA0;   // lifted
+inline constexpr uint32_t WeaponGroupCameraWatcher = 0xCEDD70;   // lifted
+inline constexpr uint32_t WeaponGroupBomber = 0xCEC590;   // lifted
+inline constexpr uint32_t WeaponGroupBomberWatcher = 0xCEC578;   // lifted
+inline constexpr uint32_t ObjectiveSet = 0xD1610C;   // lifted
+inline constexpr uint32_t Warning = 0xD1B104;   // lifted
+inline constexpr uint32_t PowerupWarning = 0xD1B4B0;   // lifted
+inline constexpr uint32_t NewUnitWarning = 0xD1B460;   // lifted
+inline constexpr uint32_t ExitWarning = 0xD1B344;   // lifted
+inline constexpr uint32_t ExitLink = 0xD1B32C;   // lifted
+inline constexpr uint32_t TextWarning = 0xD1B4F8;   // lifted
+inline constexpr uint32_t EventText = 0xD1AFE4;   // lifted
+inline constexpr uint32_t Event = 0xD1AF18;   // lifted
+inline constexpr uint32_t Clip = 0xCF0DD0;   // lifted
+inline constexpr uint32_t Unit = 0xF88A50;   // lifted
+inline constexpr uint32_t Powerups = 0xD1629C;   // lifted
+inline constexpr uint32_t MessagePowerup = 0xD0366C;   // lifted
+inline constexpr uint32_t Profile = 0xD08D1C;   // lifted; table of functions of a profile
+inline constexpr uint32_t Storage = 0xD68C10;   // lifted
+inline constexpr uint32_t FileWriter = 0xCE4104;   // lifted
+inline constexpr uint32_t ReadPart = 0xCE3768;   // lifted
+inline constexpr uint32_t WritePart = 0xCE3794;   // lifted
+inline constexpr uint32_t New = 0xB67930;   // lifted
 }  // namespace vtable
 namespace slot {                                                              // byte offsets in a class table
 namespace object {
@@ -1520,16 +1758,156 @@ inline constexpr uint32_t destruct = 0x0;   // argument 1 = free the memory too
 }  // namespace object
 namespace node {
 inline constexpr uint32_t setPose = 0x38;   // a scene node, the matrix
+inline constexpr uint32_t setPlace = 0x2C;   // byte offset in the class table
+inline constexpr uint32_t setPlace2 = 0x30;   // ? next to node::setPlace 0x2C
+inline constexpr uint32_t setTurn = 0x34;   // ?
 }  // namespace node
 namespace deck {
 inline constexpr uint32_t planeArrived = 0x50;   // DeckTraffic: (slot, plane, late seconds)
 }  // namespace deck
 namespace unit {
 inline constexpr uint32_t afterPlacing = 0xD8;
+inline constexpr uint32_t hasAmmunition = 0x1F4;   // byte offset in the class table
+inline constexpr uint32_t useAmmunition = 0x1F8;   // byte offset in the class table
+inline constexpr uint32_t tellFireEffect = 0x200;   // byte offset in the class table
+inline constexpr uint32_t acceptsCommand = 0x168;   // ?
+inline constexpr uint32_t failureStarts = 0x194;   // (name, ?)
+inline constexpr uint32_t launchPlace = 0xC4;   // (out place)
+inline constexpr uint32_t familyStep = 0x1EC;   // what its family does besides
+inline constexpr uint32_t heading = 0x50;   // byte offset in the class table
+inline constexpr uint32_t lookFor = 0x190;   // (detail)
+inline constexpr uint32_t scriptClass = 0x10;   // byte offset in the class table
+inline constexpr uint32_t wakeSize = 0x38;   // ?
+inline constexpr uint32_t base = 0x174;   // ?
+inline constexpr uint32_t damage = 0x1AC;   // byte offset in the class table
+inline constexpr uint32_t failureIsOver = 0x19C;   // byte offset in the class table
+inline constexpr uint32_t viewedUnit = 0x18;   // ?
+inline constexpr uint32_t healthChanged = 0x1B0;   // byte offset in the class table
+inline constexpr uint32_t destroy = 0x70;   // byte offset in the class table
+inline constexpr uint32_t stepOneself = 0x1F0;   // byte offset in the class table
+inline constexpr uint32_t stepOutsideMap = 0x1D8;   // byte offset in the class table
+inline constexpr uint32_t deviceIsReady = 0x210;   // ? (order 45 launch, 0)
+inline constexpr uint32_t showDamageLook = 0x1B4;   // byte offset in the class table
+inline constexpr uint32_t burn = 0x208;   // (effect, seconds) a fort that is alive
+inline constexpr uint32_t burnAsRuin = 0x20C;   // (effect, ?)
+inline constexpr uint32_t name = 0x14;   // "globals.unknown"
 }  // namespace unit
 namespace ship {
 inline constexpr uint32_t startFromMessage = 0x220;   // the failure functions
 inline constexpr uint32_t endFromMessage = 0x224;
+inline constexpr uint32_t mayBeCaptured = 0x240;   // ?
 }  // namespace ship
+namespace entity {
+inline constexpr uint32_t isKind = 0x5C;   // byte offset in the class table
+inline constexpr uint32_t velocityOf = 0x34;   // byte offset in the class table
+inline constexpr uint32_t bulkOf = 0x54;   // byte offset in the class table
+inline constexpr uint32_t notHitBy = 0xB0;   // byte offset in the class table
+inline constexpr uint32_t movesBetweenSteps = 0x8C;   // byte offset in the class table
+inline constexpr uint32_t movementSince = 0x94;   // byte offset in the class table
+inline constexpr uint32_t guardOf = 0x114;   // byte offset in the class table
+inline constexpr uint32_t pointOnHull = 0x100;   // byte offset in the class table
+inline constexpr uint32_t crewAccuracy = 0x58;   // ?
+inline constexpr uint32_t origin = 0x108;   // the gun or unit that fired
+}  // namespace entity
+namespace director {
+inline constexpr uint32_t target = 0x2C;   // byte offset in the class table
+inline constexpr uint32_t orderedTarget = 0x2C;   // the unit it was ordered to
+}  // namespace director
+namespace gun {
+inline constexpr uint32_t canFireNow = 0x1D0;   // byte offset in the class table
+inline constexpr uint32_t trigger = 0x1E8;   // byte offset in the class table
+inline constexpr uint32_t fire = 0x1D8;   // byte offset in the class table
+inline constexpr uint32_t launch = 0x1F0;   // byte offset in the class table
+inline constexpr uint32_t receivesShot = 0x1E4;   // byte offset in the class table
+inline constexpr uint32_t shotDirection = 0x1E0;   // byte offset in the class table
+inline constexpr uint32_t tellDestroyed = 0x1B4;   // byte offset in the class table
+inline constexpr uint32_t letGo = 0x154;   // ? called with (0, 8) when the player leaves the gun
+}  // namespace gun
+namespace message {
+inline constexpr uint32_t isKind = 0xC;   // byte offset in the class table
+}  // namespace message
+namespace crew {
+inline constexpr uint32_t targetOf = 0x44;   // byte offset in the class table
+inline constexpr uint32_t forgetTarget = 0x38;   // byte offset in the class table
+inline constexpr uint32_t acceptsTarget = 0x1C;   // byte offset in the class table
+inline constexpr uint32_t scatterFactorOf = 0x24;   // byte offset in the class table
+}  // namespace crew
+namespace reader {
+inline constexpr uint32_t readField = 0x10;   // byte offset in the class table
+}  // namespace reader
+namespace snapshot {
+inline constexpr uint32_t read = 0x14;   // byte offset in the class table
+}  // namespace snapshot
+namespace shot {
+inline constexpr uint32_t countAs = 0x20;   // byte offset in the class table
+inline constexpr uint32_t setLook = 0x34;   // byte offset in the class table
+inline constexpr uint32_t isInWater = 0x2C;   // byte offset in the class table
+inline constexpr uint32_t mayEnterWater = 0x30;   // byte offset in the class table
+inline constexpr uint32_t entersWater = 0x28;   // byte offset in the class table
+inline constexpr uint32_t leavesWater = 0x24;   // byte offset in the class table
+}  // namespace shot
+namespace shell {
+inline constexpr uint32_t fallStep = 0x11C;   // byte offset in the class table
+inline constexpr uint32_t waterStep = 0x120;   // byte offset in the class table
+}  // namespace shell
+namespace bomb {
+inline constexpr uint32_t fallStep = 0x19C;   // byte offset in the class table
+inline constexpr uint32_t waterStep = 0x1A0;   // byte offset in the class table
+}  // namespace bomb
+namespace planeWheels {
+inline constexpr uint32_t touch = 0x38;   // byte offset in the class table
+}  // namespace planeWheels
+namespace shotClass {
+inline constexpr uint32_t makeShot = 0x20;   // byte offset in the class table
+}  // namespace shotClass
+namespace unitClass {
+inline constexpr uint32_t kindNumber = 0x1C;   // ?
+inline constexpr uint32_t is = 0x18;   // (class kind)
+}  // namespace unitClass
+namespace command {
+inline constexpr uint32_t needsTarget = 0x8;   // ?
+}  // namespace command
+namespace propertyValue {
+inline constexpr uint32_t object = 0x18;   // ?
+}  // namespace propertyValue
+namespace ammunition {
+inline constexpr uint32_t valueB = 0x10;   // ?
+inline constexpr uint32_t failureChance = 0x18;   // ?
+inline constexpr uint32_t valueA = 0x14;   // ?
+}  // namespace ammunition
+namespace shipClass {
+inline constexpr uint32_t underwaterArmour = 0x24;   // byte offset in the class table
+inline constexpr uint32_t canLand = 0x2C;
+}  // namespace shipClass
+namespace body {
+inline constexpr uint32_t step = 0x0;   // ?
+}  // namespace body
+namespace sightListener {
+inline constexpr uint32_t levelChanged = 0x0;   // byte offset in the class table
+}  // namespace sightListener
+namespace sensedPart {
+inline constexpr uint32_t category = 0x4;   // byte offset in the class table
+}  // namespace sensedPart
+namespace eventCondition {
+inline constexpr uint32_t holds = 0x0;   // byte offset in the class table
+}  // namespace eventCondition
+namespace model {
+inline constexpr uint32_t partsFor = 0x8;   // ?
+}  // namespace model
+namespace base {
+inline constexpr uint32_t isPlayers = 0x8;   // ?
+}  // namespace base
+namespace vehiclePart {
+inline constexpr uint32_t moved = 0xC;   // byte offset in the class table
+}  // namespace vehiclePart
+namespace sound {
+inline constexpr uint32_t setVolume = 0xC;   // ?
+}  // namespace sound
+namespace archive {
+inline constexpr uint32_t begin = 0x4;   // byte offset in the class table
+inline constexpr uint32_t end = 0x8;   // byte offset in the class table
+inline constexpr uint32_t read = 0x10;   // byte offset in the class table
+inline constexpr uint32_t write = 0xC;   // byte offset in the class table
+}  // namespace archive
 }  // namespace slot
 }  // namespace game::exe

@@ -2,6 +2,7 @@
 #pragma once
 #include "reload_keeper.h"
 #include "game_calls.h"
+#include "missile_kind.h"
 
 namespace weapon_cpp::gun {
 inline Gun* gunOf(uint32_t* tickPart) { return reinterpret_cast<Gun*>(reinterpret_cast<uint8_t*>(tickPart) - offsetof(Gun, tickPart)); }
@@ -24,7 +25,16 @@ inline bool __fastcall canFire(Gun* gun, Edx, bool now) {
     if (positionOf(gun).y < 1.0f && (isAntiAir(kind) || isArtillery(kind))) return false;                // under water
     return now ? hasBarrelReadyIn(gun, 0, 0.0f) : gun->barrelCount > 0;
 }
+// a missile is fired by the one crew its launcher's Function has (missile_kind.h kMissileCrewByFunction); nullptr = no crew: never by the AI
+inline constexpr Ptr32<Crew> Gun::* kCrewOf[] = {nullptr, &Gun::bulletCrew, &Gun::flakCrew, &Gun::shellCrew, &Gun::torpedoCrew};   // by missile::Crew
+static_assert(weapons::missile::kAaMachineGun == kMachineGun && weapons::missile::kLightArtillery == kLightArtillery && weapons::missile::kFlak == kFlak &&
+              weapons::missile::kTorpedo == kTorpedoTube && weapons::missile::kDepthChargeLauncher == kDepthChargeThrower, "one numbering of Function");
+inline Crew* missileCrewFor(const Gun* gun) {
+    const auto crew = kCrewOf[static_cast<uint8_t>(weapons::missile::missileCrewOf(gun->cls->kind))];
+    return crew != nullptr ? static_cast<Crew*>(gun->*crew) : nullptr;
+}
 inline Crew* crewFor(const Gun* gun, int32_t shotKind) {
+    if (shotKind == weapons::missile::kMissileShot) return missileCrewFor(gun);
     if (shotKind >= kShellFirst && shotKind <= kShellLast) return gun->shellCrew;
     if (shotKind >= kBulletFirst && shotKind <= kBulletLast) return gun->bulletCrew;
     if (shotKind == kFlakShot) return gun->flakCrew;
@@ -82,7 +92,7 @@ inline void agePending(PendingTimers& timers, float dt) {                    // 
 }
 inline void sendFireOnce(const Gun* gun, uint16_t targetId) {
     struct { Message base; uint16_t target; uint8_t unknown22[2]; } m;
-    startMessage(&m.base, kFireOnceMessage, kFireOnceVtable);
+    startMessage(&m.base, kFireOnceMessage, exe::vtable::FireOnceMessage);
     m.target = targetId;
     sendToHost(gun, &m.base);
 }
@@ -130,7 +140,7 @@ inline void __fastcall holdTrigger(Gun* gun, Edx, bool wish) {
     if ((gun->triggerHeld != 0) == holds) return;
     if (isKind(gun, kRemoteGun)) {
         struct { Message base; uint8_t held, unknown21[3]; } m;
-        startMessage(&m.base, kTriggerMessage, kTriggerVtable);
+        startMessage(&m.base, kTriggerMessage, exe::vtable::TriggerMessage);
         m.held = holds;
         sendToAll(gun, &m.base);
     }

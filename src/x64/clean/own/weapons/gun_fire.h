@@ -166,7 +166,7 @@ inline Tracer nextInPattern(Gun* gun, bool isLast) {
     gun->patternPlace = length == 0 ? 0 : (gun->patternPlace + 1) % length;
     return result;
 }
-inline bool isMadeByHost(int32_t shotKind) { return (shotKind >= 8 && shotKind <= 0xF) || shotKind == 0x12 || shotKind == 0x13; }
+inline bool isMadeByHost(int32_t shotKind) { return (shotKind >= 8 && shotKind <= 15) || shotKind == 18 || shotKind == 19; }
 inline void createAll(Gun* gun, const Vec3* place, const Vec3& direction, bool tracer) {       // some guns fire a ring of shots
     const int32_t count = gun->cls->shotsPerTrigger;
     if (count <= 1) { weapon_cpp::createShot(gun, place, &direction, tracer); return; }
@@ -286,7 +286,7 @@ inline ShotOrder* __fastcall readShotOrder(void* reader, Edx) {
     if (type.text != nullptr && gun::isSameText(type.text, "flak")) {
         if (void* const room = newMemory(8)) order = flakOrder(room);
     } else if (type.text != nullptr && gun::isSameText(type.text, "torpedo")) {
-        if (void* const room = newMemory(0x24)) order = torpedoOrder(room, 0.0f, -2.5f, nullptr);
+        if (void* const room = newMemory(36)) order = torpedoOrder(room, 0.0f, -2.5f, nullptr);
     }
     if (order != nullptr) readOrder(order, reader);
     return order;

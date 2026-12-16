@@ -1,7 +1,7 @@
 // script_world.h - a state of the game's own Lua library (the one in the exe) for tests.
 #pragma once
 #include "mission_world.h"
-#include "../../own/mission/game_calls.h"
+#include "../../own/exe/addresses.h"
 #include <filesystem>
 #include <fstream>
 #include <iterator>

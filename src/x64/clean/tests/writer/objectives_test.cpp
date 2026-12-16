@@ -27,15 +27,15 @@ void messageKind(Cpu& c) { leave(c, 1, argument(c, 0) == x32::m32(c.ecx + 4)); }
 void applyUnit(Cpu& c) { notes() += "apply unit; "; leave(c, 1); }
 
 void install() {
-    standIn(calls::kMarkerBindUnit, markUnit<0xB1>); standIn(calls::kMarkerDropUnit, markUnit<0xD1>);
-    standIn(calls::kMarkerBindPlace, markPlace<0xB2>); standIn(calls::kMarkerDropPlace, markPlace<0xD2>);
-    standIn(calls::kAppendNarrative, narrative); standIn(calls::kPlaySoundThrottled, sound); standIn(calls::kGlobalConfig, config);
-    standIn(calls::kAddUnitOrGroup, unitOrGroup); standIn(calls::kRemoveUnitOrGroup, unitOrGroup);
-    standIn(calls::kObserverIsPair, isObserved); standIn(calls::kObserverAddPair, observer); standIn(calls::kObserverRemovePair, observer); standIn(calls::kObserverOwnerDestruct, ownerGone);
-    standIn(calls::kMessageAdd, message<56, 1>); standIn(calls::kMessageAddPlace, message<59, 2>); standIn(calls::kMessageRemovePlace, message<60, 2>);
-    standIn(calls::kMessageCompleted, message<61, 3>); standIn(calls::kMessageFailed, message<62, 3>); standIn(calls::kSendToPeer, send);
-    for (u32 end : {calls::kMessageAddEnd, calls::kMessageAddPlaceEnd, calls::kMessageRemovePlaceEnd, calls::kMessageCompletedEnd, calls::kMessageFailedEnd}) standIn(end, messageGone);
-    standIn(calls::kApplyAddUnit, applyUnit); standIn(calls::kApplyRemoveUnit, applyUnit);
+    standIn(::game::exe::fn::mission::markerBindUnit, markUnit<0xB1>); standIn(::game::exe::fn::mission::markerDropUnit, markUnit<0xD1>);
+    standIn(::game::exe::fn::mission::markerBindPlace, markPlace<0xB2>); standIn(::game::exe::fn::mission::markerDropPlace, markPlace<0xD2>);
+    standIn(::game::exe::fn::mission::appendNarrative, narrative); standIn(::game::exe::fn::mission::playSoundThrottled, sound); standIn(::game::exe::fn::score::settings, config);
+    standIn(::game::exe::fn::mission::addUnitOrGroup, unitOrGroup); standIn(::game::exe::fn::mission::removeUnitOrGroup, unitOrGroup);
+    standIn(::game::exe::fn::entity::isWatching, isObserved); standIn(::game::exe::fn::entity::watch, observer); standIn(::game::exe::fn::entity::watchEnds, observer); standIn(::game::exe::fn::observer::end, ownerGone);
+    standIn(::game::exe::fn::mission::messageAdd, message<56, 1>); standIn(::game::exe::fn::mission::messageAddPlace, message<59, 2>); standIn(::game::exe::fn::mission::messageRemovePlace, message<60, 2>);
+    standIn(::game::exe::fn::mission::messageCompleted, message<61, 3>); standIn(::game::exe::fn::mission::messageFailed, message<62, 3>); standIn(::game::exe::fn::mission::sendToPeer, send);
+    for (u32 end : {::game::exe::fn::mission::messageAddEnd, ::game::exe::fn::mission::messageAddPlaceEnd, ::game::exe::fn::mission::messageRemovePlaceEnd, ::game::exe::fn::mission::messageCompletedEnd, ::game::exe::fn::mission::messageFailedEnd}) standIn(end, messageGone);
+    standIn(::game::exe::fn::mission::applyAddUnit, applyUnit); standIn(::game::exe::fn::mission::applyRemoveUnit, applyUnit);
 }
 u32 tableOf(void (*slot0)(Cpu&), void (*slot3)(Cpu&)) {
     u32* table = fresh<u32>(8);

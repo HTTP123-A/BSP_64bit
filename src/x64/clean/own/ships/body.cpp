@@ -8,18 +8,23 @@ namespace {
 template <class F> void forShapes(const HullBody* body, F&& action) {
     for (Shape* shape = firstShape(body); shape; shape = shape->next.get()) action(shape);
 }
+// collision group bits of the physics, one per kind of ship
+enum CollisionGroup : u32 {
+    kBattleshipGroup = 1u << 4, kMotherShipGroup = 1u << 5, kDestroyerGroup = 1u << 6, kTorpedoBoatGroup = 1u << 7, kLandingShipGroup = 1u << 8, kSecondLandingShipGroup = 1u << 9,
+    kCargoGroup = 1u << 10, kCruiserGroup = 1u << 11, kHeavyCruiserGroup = 1u << 12, kSubmarineGroup = 1u << 13,
+};
 u32 groupsOf(const Ship* ship) {                                             // one bit per kind of ship, some kinds have two
     const auto* const unitClass = ship->shipClass.get();
-    const bool second = reinterpret_cast<const u8*>(unitClass)[0x808] != 0;  // ? depends on the kind
-    switch (vcall<s32, 0x1C>(unitClass)) {
-    case 7: return 0x40;
-    case 8: return 0x2000;
-    case 9: return 0x20;
-    case 10: return second ? 0x1000 : 0x800;
-    case 11: return 0x400;
-    case 12: return second ? 0x200 : 0x100;
-    case 13: return 0x10;
-    case 14: return 0x80;
+    const bool second = reinterpret_cast<const u8*>(unitClass)[0x808] != 0;  // ? depends on the kind; heavy cruiser for cruisers
+    switch (vcall<s32, exe::slot::unitClass::kindNumber>(unitClass)) {
+    case 7: return kDestroyerGroup;
+    case 8: return kSubmarineGroup;
+    case 9: return kMotherShipGroup;
+    case 10: return second ? kHeavyCruiserGroup : kCruiserGroup;
+    case 11: return kCargoGroup;
+    case 12: return second ? kSecondLandingShipGroup : kLandingShipGroup;
+    case 13: return kBattleshipGroup;
+    case 14: return kTorpedoBoatGroup;
     default: return 0;
     }
 }

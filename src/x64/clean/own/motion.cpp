@@ -1,10 +1,9 @@
 // motion.cpp - the laws of motion over the translation: ships, planes, all physics bodies, collision search of two convex shapes.
 // Same sources as the 32-bit game (dll\features\ship_law.h, plane_law.h, world_motion.cpp; entry_x64\common\*_kernel.h; modules\dyn_gjk): read the game's
 // objects, compute in plain C++, write back. One program: no batch for BSP.exe, no second round, each call is answered where it is made.
-// Switches in clean\replace.ini: motion_ships, motion_planes, motion_bodies, motion_gjk. A case the C++ does not know (logged) runs the translation.
+// Switches in clean\replace.ini: motion_ships, motion_planes, motion_gjk (motion_bodies: own/physics/integrate.cpp). A case the C++ does not know (logged) runs the translation.
 #include "x64/reg_common.inc"
 #include "gen_src/dll/features/ship_law.h"
-#include "gen_src/entry_x64/common/motion_kernel.h"
 #include "gen_src/modules/dyn_gjk/dyn_gjk.h"
 #include "gen_src/modules/physics/hook/shipphys.h"
 #include <atomic>
@@ -40,31 +39,8 @@ void plane(Cpu& c) {
     plaw::Gather(r, ctl, arg(c, 0), arg(c, 1), arg(c, 2), x32::m32(c.esp + 16), M<u8>(0x7DBE34) == 0xE9, pc);   // patch CEILJET of the exe file
     const plk::Rec before = r; plk::Compute(r, t); plaw::Apply(r, before, ctl);
 }
-// ---- bodies: speeds (world in esi) and positions (world in ebx) of every body for one physics step, argument = step. Only at 24 bits, as the game runs them
-template <class F> u32 walk(u32 world, F&& f) { u32 n = 0; for (u32 b = M<u32>(world + 0x204); b != world + 0x208; b = M<u32>(b + 0x84)) if (!(M<u32>(b + 0x50) & 0x10)) f(b, M<u32>(b + 4)), ++n; return n; }
-motk::World world_of(u32 w, float dt) {
-    motk::World g{}; g.dt = dt; plaw::Read(g.gravity, w + 4, 12); g.sleepV = M<float>(w + 0x3C); g.sleepW = M<float>(w + 0x40); g.sleepSteps = M<u32>(w + 0x44);
-    g.scale = 100.0f; g.eps = 1.0e-5f; g.sleepDamp = 0.9f; return g;   // the exe's constants 0xD7A220, 0xD7A310, 0xD7A390
-}
+// ---- bodies: own/physics/integrate.cpp (0xC41550 speeds, 0xC5B1B0 positions, both precisions; same switch motion_bodies)
 void put(u32 a, const void* s, size_t n) { memcpy(x32::gp(a), s, n); }
-void speeds(Cpu& c) {
-    const u32 w = c.esi; if (plaw::PcFlag() != plk::F_PC24) return old_way(c, 0xC41550, "x87 is not at 24 bits");
-    thread_local std::vector<motk::VelIn> in; thread_local std::vector<motk::VelOut> out; in.clear();
-    walk(w, [&](u32 b, u32 m) { motk::VelIn r{}; r.key = b; r.mkey = m; r.flags = M<u32>(b + 0x50); r.noInertia = M<u8>(m + 0xB4); plaw::Read(r.rot, b + 8, 36); plaw::Read(r.v, m, 24); plaw::Read(r.force, m + 0x38, 24);
-        r.invMass = M<float>(m + 0x50); plaw::Read(r.invI, m + 0x54, 12); plaw::Read(r.dampV, m + 0xB8, 8); in.push_back(r); });
-    out.resize(in.size()); u32 bad = 0; if (!motk::RunVel(world_of(w, arg(c, 0)), in.data(), out.data(), (u32)in.size(), bad)) return old_way(c, 0xC41550, "a body holds no number");
-    for (size_t i = 0; i < in.size(); ++i) { put(in[i].mkey, out[i].v, 24); put(in[i].mkey + 0x60, out[i].t, 36); }
-    c.esp += 8;
-}
-void positions(Cpu& c) {
-    const u32 w = c.ebx; if (plaw::PcFlag() != plk::F_PC24) return old_way(c, 0xC5B1B0, "x87 is not at 24 bits");
-    thread_local std::vector<motk::PosIn> in; thread_local std::vector<motk::PosOut> out; in.clear();
-    if (M<u32>(w + 0x290)) walk(w, [&](u32 b, u32 m) { motk::PosIn r{}; r.key = b; r.mkey = m; r.flags = M<u32>(b + 0x50); r.counter = M<u32>(b + 0x54); plaw::Read(r.pose, b + 8, 48); plaw::Read(r.v, m, 24); plaw::Read(r.pv, m + 0x20, 24);
-        plaw::Read(r.maxV, m + 0x18, 8); plaw::Read(r.dampV, m + 0xB8, 8); in.push_back(r); });
-    out.resize(in.size()); u32 bad = 0; if (!motk::RunPos(world_of(w, arg(c, 0)), in.data(), out.data(), (u32)in.size(), bad)) return old_way(c, 0xC5B1B0, "a body holds no number");
-    for (size_t i = 0; i < in.size(); ++i) { const u32 b = in[i].key, m = in[i].mkey; put(b + 8, out[i].pose, 48); put(b + 0x50, &out[i].flags, 8); put(m, out[i].v, 24); memset(x32::gp(m + 0x20), 0, 24); memset(x32::gp(m + 0x38), 0, 24); }
-    c.esp += 8;
-}
 // ---- do two convex shapes touch, and where: bool 0xC53010(solver, contact, shape A), ecx = pose of A, eax = pose of B, edx = shape B; pops 12
 const char* shape(gjk::Shape& s, u32 at) {
     switch (M<u32>(M<u32>(at) + 0xC)) {                                    // its support function says what it is
@@ -93,8 +69,6 @@ static const bool g_reg = [] {
         {0x00936DC0, "motion_ships", "ship_submarine", &ship<0x936DC0>},
         {0x00937630, "motion_ships", "ship_landing", &ship<0x937630>},
         {0x007DB680, "motion_planes", "plane_flight_law", &plane},
-        {0x00C41550, "motion_bodies", "bodies_speeds", &speeds},
-        {0x00C5B1B0, "motion_bodies", "bodies_positions", &positions},
         {0x00C53010, "motion_gjk", "shapes_touch", &touch},
     };
     for (x32::Rep& r : rows) x32::rep_own(&r);

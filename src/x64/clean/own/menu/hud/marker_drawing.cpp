@@ -5,7 +5,6 @@ namespace menu {
 namespace {
 constexpr char kModule[] = "menu_marker_drawing";
 namespace fn {
-constexpr u32 kClamp = game::exe::fn::hud::clamp, kSetLocalPlace = game::exe::fn::widget::setLocalPlace, kSetPlace = game::exe::fn::widget::setPlace, kSetTextSource = game::exe::fn::widget::setTextSource, kIconOfUnit = game::exe::fn::hud::iconOfUnit, kIsNear = game::exe::fn::hud::isNear, kFindChild = game::exe::fn::widget::findChild;
 }  // namespace fn
 constexpr Colour kWhite{1, 1, 1, 1}, kGrey{0.5f, 0.5f, 0.5f, 1};
 constexpr Vec2 kNormalCorner{0.035416f, 0.077778f}, kBigCorner{0.053124f, 0.116666995f}, kSmallCorner{0.017708f, 0.038889f};
@@ -14,13 +13,13 @@ constexpr float kInFront = -23, kQuarterTurn = 1.57079637f, kHalfTurn = 3.141592
 template <class T> void hide(const Ref<T>& w) { show(w, false); }
 void turn(Widget* w, float angle) { callVirtual(w, 17, {angle}); }
 void setSize(Widget* w, Vec2 size) { callVirtual(w, 22, {&size}); }
-void setLocalPlace(Widget* w, const Vec3& place) { call(fn::kSetLocalPlace, w, {&place}); }
-void setPlace(Widget* w, const Vec3& place) { call(fn::kSetPlace, w, {&place}); }
-void clampToScreen(float* x, float* y) { callRegisters(fn::kClamp, x, y); }
-Widget* childOf(const Ref<Widget>& w, const char* name) { const OwnedString text(name); return call<Widget*>(fn::kFindChild, w, {&text, 1}); }
+void setLocalPlace(Widget* w, const Vec3& place) { call(exe::fn::widget::setLocalPlace, w, {&place}); }
+void setPlace(Widget* w, const Vec3& place) { call(exe::fn::widget::setPlace, w, {&place}); }
+void clampToScreen(float* x, float* y) { callRegisters(exe::fn::hud::clamp, x, y); }
+Widget* childOf(const Ref<Widget>& w, const char* name) { const OwnedString text(name); return call<Widget*>(exe::fn::widget::findChild, w, {&text, 1}); }
 float widthOfText(const Widget* text) { return field<float>(text, 0x114) / 960.0f; }
-bool isNear(const Unit* unit) { return object<Unit>(calls::kControlledUnit) && call<bool>(fn::kIsNear, hudScreen(0x48), {unit}); }
-s32 iconOf(const Unit* unit) { return callRegisters<s32>(fn::kIconOfUnit, partyOf(unit), 0); }
+bool isNear(const Unit* unit) { return object<Unit>(exe::var::playerObject) && call<bool>(exe::fn::hud::isNear, hudScreen(0x48), {unit}); }
+s32 iconOf(const Unit* unit) { return callRegisters<s32>(exe::fn::hud::iconOfUnit, partyOf(unit), 0); }
 bool isOut(const Unit* unit) { return is(unit, kCanBeOut) && unit->isOut; }                               // drawn in grey
 bool sameSize(const Vec2& a, const Vec2& b) { return a.x == b.x && a.y == b.y; }
 
@@ -35,7 +34,7 @@ void hideCorners(Marker* m, Vec2* corners) {                              // and
         }
 }
 float pulseOf(s32 colour, bool isStrong) {
-    const float pulse = global<float>(calls::kSettings + 0x80);
+    const float pulse = global<float>(exe::var::settingsObject + 0x80);
     return colour >= 2 && colour <= 4 ? pulse + 0.5f : isStrong ? pulse + 0.29f : pulse;
 }
 void drawCorners(Marker* m, const Vec2* corners, s32 colour, bool isChosen, bool isStrong) {
@@ -53,7 +52,7 @@ void drawCorners(Marker* m, const Vec2* corners, s32 colour, bool isChosen, bool
 void drawDetails(Marker* m, const Unit* unit, const String* distance, float health, const Colour& healthColour) {       // below the name: icon, distance, health
     const bool near = isNear(unit);
     show(m->distance, true);
-    call(fn::kSetTextSource, m->distance, {distance, 1});
+    call(exe::fn::widget::setTextSource, m->distance, {distance, 1});
     setColour(m->distance.get(), near ? Colour{1, 1, 1, 0.9f} : Colour{0.9f, 0.9f, 0.9f, 0.7f});
     const Vec3 name = placeOf(m->device.get());
     const float halfName = widthOfText(m->device.get()) * 0.5f;
@@ -93,7 +92,7 @@ void drawBox(Marker* m, Vec2* corners, s32 colour, bool isChosen, bool nameIsAbo
         setLocalPlace(building, {corners[4].x, corners[4].y, 0});
         setFrame(childOf(m->building, "commandbuilding_Icon"), unit->party);
         for (const Ref<Widget>& part : m->closeParts[colour]) show(part, isChosen);
-        hasDetails = object<Unit>(calls::kControlledUnit) != unit;
+        hasDetails = object<Unit>(exe::var::playerObject) != unit;
     } else {
         hide(m->building);
         for (const Ref<Widget>& part : m->closeParts[colour]) show(part, true);
@@ -150,7 +149,7 @@ void drawPointer(Marker* m, const Unit* unit, float x, float y, float angle, s32
     Widget* barBack = childOf(m->side, "HP_BG_Icon");
     Widget* type = childOf(m->side, "type_Icon");
     show(distanceText, true);
-    { const OwnedString text(distance.view()); call(fn::kSetTextSource, distanceText, {&text, 1}); }
+    { const OwnedString text(distance.view()); call(exe::fn::widget::setTextSource, distanceText, {&text, 1}); }
     setColour(distanceText, isNear(unit) ? kWhite : kGrey);
     setTextAt(nameText, name);
     setColour(nameText, kWhite);

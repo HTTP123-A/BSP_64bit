@@ -13,7 +13,7 @@ Matrix multiplied(const Matrix& a, const Matrix& b) {
     thiscall<void*, ::game::exe::fn::ship::multiplied>(&a, &out, &b);
     return out;
 }
-void setPose(void* node, const Matrix& pose) { vcall<void, 0x34>(node, &pose); }
+void setPose(void* node, const Matrix& pose) { vcall<void, exe::slot::node::setTurn>(node, &pose); }
 void dropEffect(Counted<CountedObject>& effect) {
     stopEffect(effect.get());
     stateOf(effect.get()).isOver = 1;
@@ -67,7 +67,7 @@ void showPeriscopeWake(Submarine* s) {                                       // 
         s->periscopeWake.set(effect.get());
         stateOf(s->periscopeWake.get()).isOver = 1;
     } else if (isCut) {
-        stateOf(wake).size = vcall<float, 0x38>(s);
+        stateOf(wake).size = vcall<float, exe::slot::unit::wakeSize>(s);
         thiscall<void, ::game::exe::fn::shot::touchWater>(wake, &place);
         stateOf(wake).slowness = 1.0f / referenceSpeed(s);
         stateOf(wake).direction = axis(s->matrix().forward);
@@ -100,7 +100,7 @@ void movePeriscope(Submarine* s, float seconds) {
         anchor.y = place.y - s->periscopeHeight + bodyOf(s)->periscopeBase;
         thiscall<void, ::game::exe::fn::joint::setAnchor>(joint, &anchor);
     }
-    vcall<void, 0x2C>(node, &place);
+    vcall<void, exe::slot::node::setPlace>(node, &place);
     if (goesUp && place.y >= top - 1.0f) s->periscopeIsOut = 1;
 }
 void updateSubmarine(Submarine* s, float seconds) {
@@ -158,15 +158,15 @@ void moveRamps(LandingShip* ship) {
         Matrix rotation;
         fastcall<void*, ::game::exe::fn::ship::moveRamps>(&rotation, game::addressOf(&turn));
         const Matrix pose = multiplied(rotation, ramp->pose);
-        vcall<void, 0x38>(ramp->node.get(), &pose);
+        vcall<void, exe::slot::node::setPose>(ramp->node.get(), &pose);
     }
 }
 void updateLandingShip(LandingShip* ship, float seconds) {
     thiscall<void, ::game::exe::fn::unit::update>(ship, seconds);
     if (!isAlive(ship)) return;
     if (!isGuest() && ship->landingPlace) waitOnBeach(ship, seconds);
-    if (!ship->rampIsDown && !ship->landingPlace && vcall<bool, 0x240>(ship))
-        if (const void* const base = vcall<const void*, 0x174>(ship); base && !vcall<bool, 8>(base)) thiscall<void, ::game::exe::fn::warningManager::reportCaptureShip>(events(), 0, ship);      // warning: go and take it
+    if (!ship->rampIsDown && !ship->landingPlace && vcall<bool, exe::slot::ship::mayBeCaptured>(ship))
+        if (const void* const base = vcall<const void*, exe::slot::unit::base>(ship); base && !vcall<bool, exe::slot::base::isPlayers>(base)) thiscall<void, ::game::exe::fn::warningManager::reportCaptureShip>(events(), 0, ship);      // warning: go and take it
     const float before = ship->rampShare;
     if (!ship->rampIsDown) ship->rampShare = before > 0.0f ? std::max(before - seconds / ship->rampSeconds, 0.0f) : before;
     else if (before < 1.0f) ship->rampShare = std::min(before + seconds / ship->rampSeconds, 1.0f);

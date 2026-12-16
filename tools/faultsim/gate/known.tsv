@@ -1,0 +1,1 @@
+# known.tsv - rows of the U3 sweep that are diff/crash/abi and understood (address<TAB>why). The gate fails on any other.

@@ -12,7 +12,7 @@
 namespace turn_loss {
 
 // unit kind ids of 0x746B90 (the same as hydro.h kindOf)
-enum : uint32_t { kDD = 7, kSS = 8, kCV = 9, kCruiser = 0x0A, kCargo = 0x0B, kLS = 0x0C, kBB = 0x0D, kPT = 0x0E };
+enum : uint32_t { kDD = 7, kSS = 8, kCV = 9, kCruiser = 10, kCargo = 11, kLS = 12, kBB = 13, kPT = 14 };
 
 struct Tune {
     float c_scale = 1.0f;     // multiplies every c (0.5 mild, 1 default, 1.25 heavy)

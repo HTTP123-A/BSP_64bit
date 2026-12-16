@@ -71,7 +71,7 @@ BodyDescription describe(Thing& thing, const Break& b) {
     if (!thing.isMatrixFresh) call(kUpdateMatrix, &thing);
     d.pose = thing.world.pose();
     d.pose.place = d.pose.toWorld(thing.middle);
-    d.spin = spinOutwards(d.pose.place - thing.world.place.v, call<const Settings*>(kSettings, 0)->breakSpin * b.strength);
+    d.spin = spinOutwards(d.pose.place - thing.world.place.v, call<const Settings*>(exe::fn::settings::get, 0)->breakSpin * b.strength);
     Vec3 room;
     d.speed = *callVirtual<const Vec3*>(b.unit.get(), kSpeedOfUnit, {&room});
     return d;

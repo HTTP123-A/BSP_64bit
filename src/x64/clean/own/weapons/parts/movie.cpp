@@ -6,7 +6,6 @@ namespace weapons::parts {
 using namespace weapons::racks;
 namespace {
 namespace scene {
-constexpr u32 kNewAction = game::exe::fn::movie::newAction, kNewMessage = game::exe::fn::message::construct, kCatapultTable = game::exe::vtable::CatapultAction;
 }
 template <class T> T& at(void* object, u32 offset) { return *reinterpret_cast<T*>(static_cast<u8*>(object) + offset); }
 struct Action {                                                           // one line of a scene
@@ -23,7 +22,7 @@ constexpr s32 kUnitKind = kinds::kUnit, kPlaneKind = kinds::kPlane, kSquadronKin
 constexpr s32 kShooterKind = kinds::kSingleTurningGun;                    // turrets with one gun and depth charge racks (built on them)
 
 template <s32 KIND, u32 TABLE> Action* newAction(Action* action, float time) {
-    call(scene::kNewAction, action, {time});
+    call(exe::fn::movie::newAction, action, {time});
     action->table = TABLE;
     action->kind = KIND;
     return action;
@@ -53,7 +52,7 @@ void fireAtTargetOnly(const Action* action, Unit* unit) {
     if (void* gunnery = at<Ref<void>>(unit, 0x6DC).get()) at<u8>(gunnery, 0x59) = action->says("TargetOnly");
 }
 void turnGuns(const Action* action, const Unit* unit) {
-    forDevices(unit, kShooterKind, [action](Gun* gun) { if (isMeant(action, gun)) call(guns::calls::kOrderAngles, gun, {action->yaw, action->pitch}); });
+    forDevices(unit, kShooterKind, [action](Gun* gun) { if (isMeant(action, gun)) call(exe::fn::turningGun::orderAngles, gun, {action->yaw, action->pitch}); });
 }
 void dropDepthCharges(const Action* action, const Unit* unit) {
     constexpr s32 kDepthCharges = 8;
@@ -62,16 +61,16 @@ void dropDepthCharges(const Action* action, const Unit* unit) {
 void launchTorpedoes(const Action*, const Unit* unit) {
     constexpr float kDownRange = 80.0f;                                   // ?
     forDevices(unit, guns::kGunKind, [](Gun* gun) {
-        for (s32 barrel = 0; barrel < gun->barrelCount; ++barrel) call(guns::calls::kSetReload, gun, {barrel, 0.0f, 0});
+        for (s32 barrel = 0; barrel < gun->barrelCount; ++barrel) call(exe::fn::gun::setReload, gun, {barrel, 0.0f, 0});
         callVirtual(gun, 118, {0, kDownRange, kDownRange});
     });
 }
 void launchPlane(const Action* action, Unit* ship) {
-    constexpr u32 kUseCatapult = 0x7B;
+    constexpr u32 kUseCatapult = 123;
     constexpr float kDegree = kPi / 180.0f;
     Message m;
-    call(scene::kNewMessage, &m, {kUseCatapult});
-    m.words[0] = scene::kCatapultTable;
+    call(exe::fn::message::construct, &m, {kUseCatapult});
+    m.words[0] = exe::vtable::CatapultAction;
     m.words[1] = 1;
     m.words[6] &= 0xFF000000;
     m.words[7] &= 0xFFFFFF00;

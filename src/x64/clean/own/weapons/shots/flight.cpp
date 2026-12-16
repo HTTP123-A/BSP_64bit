@@ -59,7 +59,7 @@ Bomb* bombOf(StepPart* step) { return reinterpret_cast<Bomb*>(reinterpret_cast<u
 
 void setVisible(Bomb* bomb, bool visible) {
     bomb->isVisible = visible;
-    if (const Model* model = bomb->model.get()) call(calls::kShowNode, model->node.get(), {visible ? 1.0f : 0.0f, 0});
+    if (const Model* model = bomb->model.get()) call(exe::fn::node::setVisibility, model->node.get(), {visible ? 1.0f : 0.0f, 0});
 }
 void settleBomb(StepPart* step) {
     Bomb* bomb = bombOf(step);
@@ -80,20 +80,20 @@ void fall(Bomb* bomb, float seconds) {                                    // in 
     const float speed = std::sqrt(dot(velocity, velocity));
     Matrix& local = localOf(bomb);                                        // the nose follows the way slowly
     local.forward.y = local.forward.y * 0.9f + (speed > 0.0f ? velocity.y / speed : 0.0f) * 0.1f;
-    call(calls::kMakeSquare, &local);
+    call(exe::fn::math::makeSquare, &local);
 }
 float bombSpeed(const Bomb* bomb) { return flightSpeed(&bomb->flight); }
 struct LaunchMessage { u8 unknown00[0xC]; s32 step; u8 unknown10[0x2C]; Vec3 velocity, push; };
 FIELD_AT(LaunchMessage, velocity, 0x3C);
 void launch(Bomb* bomb, const LaunchMessage* message) {                   // from another computer: runs the steps that passed on the way
     Matrix start;
-    bomb->settled = *call<const Matrix*>(calls::kLaunchMatrix, message, {&start});
+    bomb->settled = *call<const Matrix*>(exe::fn::shot::launchMatrix, message, {&start});
     bomb->flight.velocity = message->velocity;
     bomb->flight.push = message->push;
-    const s32 late = global<s32>(calls::kStep) - message->step;
+    const s32 late = global<s32>(exe::var::stepNumber) - message->step;
     if (late <= 0) return;
-    call(calls::kRunSteps, &bomb->step, {late});
-    callVirtual(&bomb->step, 1, {global<float>(calls::kStepSeconds)});
+    call(exe::fn::shot::runSteps, &bomb->step, {late});
+    callVirtual(&bomb->step, 1, {global<float>(exe::var::stepSeconds)});
 }
 
 struct TrailNode { u8 unknown00[0x110]; Ref<Node> end; };
@@ -105,7 +105,7 @@ void showTrails(Bomb* bomb) {
         if (!trail) return;
         const Matrix& world = worldOf(flight.entity.get());
         const Vec3 place = turned(flight.trailPlace, world) + world.place;
-        call(calls::kPlaceEffect, trail, {&place});
+        call(exe::fn::shot::touchWater, trail, {&place});
         return;
     }
     Effect* trail = flight.airTrail.get();
@@ -114,11 +114,11 @@ void showTrails(Bomb* bomb) {
     trailEnd(reinterpret_cast<const TrailNode*>(trail), &end);
     Matrix m = worldOf(bomb);
     const Vec3 place = m.place, way = place - end;
-    call(calls::kPlaceEffect, trail, {&place});
+    call(exe::fn::shot::touchWater, trail, {&place});
     if (dot(way, way) <= 1e-4f) return;
     m.forward = way;                                                      // the puffs lie along the way
-    call(calls::kMakeSquare, &m);
-    call(calls::kTurnEffect, trail, {&m});
+    call(exe::fn::math::makeSquare, &m);
+    call(exe::fn::shot::splash, trail, {&m});
 }
 void showBomb(StepPart* step, float seconds) {
     Bomb* bomb = bombOf(step);
@@ -140,7 +140,7 @@ void startEffect(Counted<Effect>& place, Effect* description, const Vec3& at) {
     if (!description) return;
     _InterlockedIncrement(reinterpret_cast<long*>(&description->users));                                                             // the game lets go of it
     Counted<Effect> made{};
-    callRegisters(calls::kCreateEffect, &made, global<u32>(global<u32>(calls::kGame) + 0x19EC), {description, &at, 1, 0});
+    callRegisters(exe::fn::effect::startAtPlace, &made, global<u32>(global<u32>(exe::var::theGame) + 0x19EC), {description, &at, 1, 0});
     place.set(made.get());
     made.set(nullptr);
 }
@@ -157,8 +157,8 @@ void startMotor(Flight* flight) {
 void leaveWater(Flight* flight, u32) {
     if (!flight->isInWater) return;
     flight->isInWater = 0;
-    if (flight->airTrail) call(calls::kStopEffect, flight->airTrail.get());
-    if (flight->waterTrail) call(calls::kStopEffectParts, flight->waterTrail.get());
+    if (flight->airTrail) call(exe::fn::effect::stop, flight->airTrail.get());
+    if (flight->waterTrail) call(exe::fn::pointEffect::stopAllParts, flight->waterTrail.get());
 }
 void ageOwner(Flight* flight, float seconds) {                            // after a while a shot can hit the one who fired it
     flight->ownerIsSafe -= seconds;
@@ -213,7 +213,7 @@ void setHomingTarget(Homing* homing, Entity* target, const Vec3* place, float se
         homing->seconds = seconds;
     } else {
         watch(&homing->target, nullptr);
-        homing->place = global<Vec3>(calls::kNowhere);
+        homing->place = global<Vec3>(exe::var::nowhere);
         homing->seconds = 0.0f;
     }
 }
@@ -233,7 +233,8 @@ s32 deriveRange(ShotClass* cls) {
     } else if (kind == kMachineGunShot || kind == kMachineGunShotAgainstShips || kind == kMachineGunShotAgainstPlanes || kind == kFlakShot) {
         if (cls->givenRange > 0.0f) cls->seconds = cls->givenRange / cls->speed;
         cls->range = cls->seconds * cls->speed;
-    } else cls->range = kind == kDepthChargeShot ? kDepthChargeRange : kOtherRange;
+    } else if (kind == kMissileShot && cls->givenRange > 0.0f) cls->range = cls->givenRange;                  // ours: its Range (Harpoon 18 km)
+    else cls->range = kind == kDepthChargeShot ? kDepthChargeRange : kOtherRange;
 
     if (kind == kMachineGunShot) cls->kind = cls->name && std::strstr(cls->name.get(), "AA") ? kMachineGunShotAgainstPlanes : kMachineGunShotAgainstShips;                                              // machine guns: 3 = against aircraft, by the name
     if (kind == kArtilleryShell) {                                                      // shells: light, medium, heavy, by what they do

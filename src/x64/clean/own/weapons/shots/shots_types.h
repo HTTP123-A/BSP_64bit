@@ -3,6 +3,7 @@
 #include "../guns/guns_types.h"
 #include "shots_calls.h"
 #include "../../shared/limits.h"
+#include "../missile_kind.h"
 
 namespace weapons::shots {
 using namespace weapons::guns;
@@ -48,17 +49,18 @@ enum ShotKindNumber : s32 {
     kLightShell = 5, kMediumShell = 6, kHeavyShell = 7,
     kTorpedoShot = 10,
     kDepthChargeShot = 11,                                                // range 240 m; meets the belt below the water like a torpedo
-    kFlakShot = 0x10,                                                     // range from seconds x speed like the machine guns
-    kCrashingPlaneShot = 0x11,                                            // does not hit planes of its own squadron
-    kRocketShot = 0x12,
+    kFlakShot = 16,                                                     // range from seconds x speed like the machine guns
+    kCrashingPlaneShot = 17,                                            // does not hit planes of its own squadron
+    kRocketShot = 18,
+    kMissileShot = missile::kMissileShot,                                 // ours: a rocket that knows its missile (missile_kind.h)
 };
 
 struct Watcher { u32 unknown00[5]; Ref<Entity> target; };                 // hears of the end of its target
 inline void watch(Watcher* watcher, Entity* target) {
     if (watcher->target.get() == target) return;
-    if (watcher->target) callRegisters(calls::kStopWatching, watcher->target.get(), watcher);
+    if (watcher->target) callRegisters(exe::fn::entity::watchEnds, watcher->target.get(), watcher);
     setRef(watcher->target, target);
-    if (target) callRegisters(calls::kWatch, target, watcher);
+    if (target) callRegisters(exe::fn::entity::watch, target, watcher);
 }
 struct Flight {                                                           // the part that bullets, bombs and torpedoes have in common
     u32 table;
@@ -88,12 +90,12 @@ static_assert(sizeof(Flight) == 0xD4);
 
 inline Matrix& localOf(Entity* e) { return *reinterpret_cast<Matrix*>(reinterpret_cast<u8*>(e) + 0x74); }
 inline const Matrix& worldOf(Entity* e) {
-    if (!e->worldIsFresh) call(guns::calls::kRefreshWorld, e);
+    if (!e->worldIsFresh) call(exe::fn::entity::refreshWorld, e);
     return e->world;
 }
 inline void forgetWorld(Entity* e) {                                      // after its place inside the parent has changed
     e->worldIsFresh = e->inverseIsFresh = 0;
-    for (Entity* part = e->firstChild.get(); part; part = part->next.get()) call(calls::kForgetWorld, part);
+    for (Entity* part = e->firstChild.get(); part; part = part->next.get()) call(exe::fn::entity::forgetWorld, part);
 }
 inline float lengthOf(const Vec3& v) { const float n = std::sqrt(dot(v, v)); return n > kNoLength ? n : 0.0f; }
 // straight line through (x0, y0) and (x1, y1), held between y0 and y1

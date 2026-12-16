@@ -179,6 +179,7 @@ interface\textures\common_dxt1.ats	interface\textures\common_dxt1.ats	1436
 interface\textures\common_dxt5_1.ats	interface\textures\common_dxt5_1.ats	18224
 interface\textures\common_dxt5_2.ats	interface\textures\common_dxt5_2.ats	13436
 interface\textures\common_dxt5_3.ats	interface\textures\common_dxt5_3.ats	3399
+interface\textures\common_msl_icons.ats	interface\textures\common_msl_icons.ats	961
 interface\textures\game_dxt1.ats	interface\textures\game_dxt1.ats	4844
 interface\textures\game_dxt5_1.ats	interface\textures\game_dxt5_1.ats	27375
 interface\textures\game_dxt5_2.ats	interface\textures\game_dxt5_2.ats	10642
@@ -20873,6 +20874,7 @@ textures\interface\textures\common_dxt1.dds	interface\textures\common_dxt1.dds	4
 textures\interface\textures\common_dxt5_1.dds	interface\textures\common_dxt5_1.dds	1048704
 textures\interface\textures\common_dxt5_2.dds	interface\textures\common_dxt5_2.dds	524416
 textures\interface\textures\common_dxt5_3.dds	interface\textures\common_dxt5_3.dds	65664
+textures\interface\textures\common_msl_icons.dds	interface\textures\common_msl_icons.dds	16512
 textures\interface\textures\fe\achievement\coral_sea.dds	interface\textures\fe\achievement\coral_sea.dds	52865
 textures\interface\textures\fe\achievement\defending_midway.dds	interface\textures\fe\achievement\defending_midway.dds	120875
 textures\interface\textures\fe\briefings\BSM01.dds	interface\textures\fe\briefings\BSM01.dds	4194432
@@ -39858,7 +39860,7 @@ textures\models\shinden_cockpit_shadow.dds	models\textures\shinden_cockpit_shado
 textures\models\ship.dds	models\textures\ship.dds	5592584
 textures\models\ship_atlas_detail.dds	models\textures\ship_atlas_detail.dds	16777343
 textures\models\ship_bump.dds	models\textures\ship_bump.dds	5592584
-textures\models\ship_specular.dds	models\textures\ship_specular.dds	1398280
+textures\models\ship_specular.dds	models\textures\ship_specular.dds	5592584
 textures\models\ShipFlat_bump.dds	models\textures\ShipFlat_bump.dds	312
 textures\models\ShipGrey_spec.dds	models\textures\ShipGrey_spec.dds	312
 textures\models\Shiratsuyu_1945_Bump.dds	models\textures\Shiratsuyu_1945_Bump.dds	5592552

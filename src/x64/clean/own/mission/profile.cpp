@@ -4,7 +4,7 @@
 
 namespace mission {
 Profile* Profile::construct() {
-    table = calls::kProfileTable;
+    table = exe::vtable::Profile;
     seenHints.construct();
     lobbyFilters.construct();
     for (String* text : {&saveName, &name, &displayName, &selectedMission}) text->construct();
@@ -25,7 +25,7 @@ static void deleteProgress(Ref<MissionProgress>& progress) {
     progress.address = 0;
 }
 void Profile::destruct() {
-    table = calls::kProfileTable;
+    table = exe::vtable::Profile;
     deleteProgress(progress);
     unknownCC.destroy();
     newBonuses.destroy();
@@ -72,9 +72,9 @@ void Profile::reset() {
     dropRateDC = dropRateTC = 0;
     unknownCC.clear();
     unknownD8 = unknownDC = 0;
-    u8* settings = &game::global<u8>(calls::kSettings);
-    call(calls::kResetControls, settings);
-    call(calls::kResetGameSettings, settings);
+    u8* settings = &game::global<u8>(exe::var::settingsObject);
+    call(exe::fn::mission::resetControls, settings);
+    call(exe::fn::mission::resetGameSettings, settings);
 }
 
 // ---- names

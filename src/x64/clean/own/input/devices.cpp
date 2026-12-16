@@ -12,15 +12,15 @@ template <class... A> u32 directInput(const Ref<void>& object, int slot, A... ar
 }
 enum DirectInputSlot : int { kAcquire = 7, kGetDeviceState = 9, kSetCooperativeLevel = 13, kPoll = 25 };
 constexpr u32 kExclusiveForeground = 5;                                   // DISCL_EXCLUSIVE | DISCL_FOREGROUND
-constexpr u32 kErrorDeviceNotConnected = 0x48F;
-constexpr u32 kSwapButtons = 0x17;                                        // SM_SWAPBUTTON
-constexpr u32 kLeftAlt = 0x38, kRightAlt = 0xB8;                          // DIK_LMENU, DIK_RMENU
-constexpr s16 kStickDeadZone = 0x1999;                                    // a tenth of the range: XInput's own dead zone is 7849 / 8689
+constexpr u32 kErrorDeviceNotConnected = 1167;
+constexpr u32 kSwapButtons = 23;                                        // SM_SWAPBUTTON
+constexpr u32 kLeftAlt = 56, kRightAlt = 184;                          // DIK_LMENU, DIK_RMENU
+constexpr s16 kStickDeadZone = 6553;                                    // a tenth of the range: XInput's own dead zone is 7849 / 8689
 constexpr double kStickGain = 1.2499809265136719;                         // what is left after the dead zone, back to the full range
 constexpr double kJoystickDeadZone = 0.20000000298023224, kJoystickGain = 1.2500000046566129;
 constexpr u32 kHatCentred = 0xFFFF, kHatUp = 0, kHatRight = 9000, kHatDown = 18000, kHatLeft = 27000;   // hundredths of a degree
 constexpr u32 kTimeOfLastInput = 60;                                      // seconds to add, see Joystick::quietUntil
-constexpr u32 kJoystickQueries = 0x5A;                                    // controls asked for "was anything moved"
+constexpr u32 kJoystickQueries = 90;                                    // controls asked for "was anything moved"
 constexpr float kMovedEnough = 0.25f;
 
 s32 activeCount(const ClassDevices& c) { return c.active.first ? static_cast<s32>(c.active.last.address - c.active.first.address) >> 2 : 0; }
@@ -128,7 +128,7 @@ bool tickMouse(Mouse* m, float) {                                          // 0x
         m->doubleClickSeconds = static_cast<float>(static_cast<double>(call(global<u32>(calls::kGetDoubleClickTime), 0)) / 1000.0);
     }
     if (static_cast<s32>(directInput(m->directInput, kPoll)) < 0) { directInput(m->directInput, kAcquire); return false; }
-    if (static_cast<s32>(directInput(m->directInput, kGetDeviceState, 0x14u, addressOf(m->moved))) >= 0) m->isRead = true;   // DIMOUSESTATE2
+    if (static_cast<s32>(directInput(m->directInput, kGetDeviceState, 20u, addressOf(m->moved))) >= 0) m->isRead = true;   // DIMOUSESTATE2
     for (int i = 0; i < 3; ++i) m->movedInAll[i] += m->moved[i];
     call(calls::kButtonHistory, m);
     return true;

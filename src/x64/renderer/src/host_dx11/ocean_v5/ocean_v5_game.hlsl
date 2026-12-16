@@ -210,37 +210,45 @@ PSOUT PS_OceanV5(DX9V IN) {
         float wkAa = 0.6 * max(length(ddx(xz)), length(ddy(xz)));                          // anti-alias length of the Kelvin waves (m)
         [branch] if (wkHead.x > 0.5 || wkMap.w > 0.0) {   // ships, or foam of ships that left
             float wkFade = saturate(1.0 - (distXZ - wkHead.w) / 1000.0);   // camera distance: gone 1 km after the start (the grid normal is flat there anyway)
-            float3 hs = 0.0;
-            [branch] if (all(xz >= wkBox.xy) && all(xz <= wkBox.zw)) { hs = wkStruct(xz, wkAa); wkIn = 1.0; }
+            float3 hs = 0.0; float wkNear = 0.0; float3 wkArmF = 0.0;
+            [branch] if (all(xz >= wkBox.xy) && all(xz <= wkBox.zw)) {
+                hs = wkStruct(xz, wkAa); wkIn = 1.0;
+                // 18/12: foam fixed to the hull (bow roll, stem, hull line, quarter) and the Kelvin arms (cusp foam line + short ripples)
+                [loop] for (int wi = 0; wi < (int)wkHead.x; wi++) {
+                    float2 q0 = xz - wkE[wi].xy;
+                    [branch] if (dot(q0, q0) < wkE[wi].z) {
+                        wkNear = max(wkNear, wkNearFoam(wi, xz));
+                        float3 am = wkArm(wi, xz, wkAa);
+                        wkArmF = float3(max(wkArmF.x, am.x), wkArmF.yz + am.yz);
+                    }
+                }
+            }
             float2 fuv = (xz - wkMap.xy) * wkMap.w;
             float3 fh = (all(fuv > 0.0) && all(fuv < 1.0)) ? tWakeFoam.SampleLevel(sWake, fuv, 0).rgb : 0.0;
             float3 ch = 0.0;
             [branch] if (fh.r > 0.01) ch = wkChurn(xz, fh.r, wkD[0].w, wkAa);   // churn: the wash has relief (a_churn of the nearest ship)
-            wkG = clamp((hs.yz + 0.5 * ch.yz) * wkHead.z, -0.3, 0.3) * wkFade;   // 17/12: churn x0.5, tilt <= 0.3 (steeper = a white sky-mirror sheet); the sea's own
-            // detail normal (Nv) and roughness stay: the wake is added on top, nothing is flattened
+            wkG = clamp((hs.yz + 0.8 * ch.yz + wkArmF.yz) * wkHead.z, -0.3, 0.3) * wkFade;   // 18/12: churn x0.8 + arm ripples; tilt <= 0.3 (steeper = a white
+            // sky-mirror sheet); the sea's own detail normal (Nv) and roughness stay: the wake is added on top, nothing is flattened
             float hb0 = max(wkC[0].z, 0.2);
             wkCrest = saturate((hs.x - 0.25 * hb0) / (0.75 * hb0)) * 0.5 * wkFade;   // thin raised crest (bow wave, Kelvin crests): translucent
             Nv = normalize(Nv + float3(-wkG.x, 0.0, -wkG.y));
             // (16/12) the wake height is NOT added to h: crest SSS on the wake crests gave turquoise streaks in a rough sea
-            [branch] if (max(fh.r, fh.g) * wkFade > 0.01) {
-                // 17/12 lace (owner: B10.16 one opaque white sheet). The detail-map noise of S1b was nearly flat (n ~ 0.5) -> every F > 0.23
-                // became solid white. Now: world-fixed value-noise fbm (cells 3.2 / 1.4 / 0.6 m x B/12), stretched x3 along the nearest ship's
-                // course (streaks), made ~uniform; foam where F^1.2 > n (dark water through the holes), solid only in the core F > 0.65..0.92
-                // (bow crest, the band right behind the stern); thin foam (cusp crests) as narrow lines; both fade with the pixel size.
+            [branch] if (max(max(fh.r, fh.g), max(wkNear, wkArmF.x)) * wkFade > 0.01) {
+                // 18/12 soft streak lace (owner on B10.17: flat hard-edged "cow spots"). Streaks: noise stretched x6.7 along the nearest ship's
+                // course with a 9 m warp; wide threshold band = soft edges, solid only in the core; thin foam translucent. The long-lived
+                // history (r) now holds only the propeller wash (narrow at the transom, widening by spreading, fading); bow / ridge / side
+                // foam is short-lived (g, 3 s) plus the pixel-sharp near foam and arm lines above.
                 float2 Fq = wkHead.x > 0.5 ? wkA[0].zw : float2(1, 0);
-                float2 sq = float2(dot(xz, Fq) * 0.32, dot(xz, float2(Fq.y, -Fq.x)));
-                float ns = clamp((wkHead.x > 0.5 ? wkB[0].y : 12.0) / 12.0, 0.5, 1.3), fp = wkAa / 0.6;
-                float n1 = wkNoiseD(sq / (3.2 * ns)).x, n2 = wkNoiseD(sq / (1.4 * ns) + 7.3).x, n3 = wkNoiseD(sq / (0.6 * ns) + 13.1).x;
-                float o2 = smoothstep(1.0 * fp, 3.0 * fp, 1.4 * ns), o3 = smoothstep(1.0 * fp, 3.0 * fp, 0.6 * ns);
-                float nf = (0.5 * n1 + 0.32 * lerp(0.5, n2, o2) + 0.18 * lerp(0.5, n3, o3));
-                float nz = saturate((nf - 0.5) * 2.98 + 0.5);
-                float nz2 = saturate((0.6 * n2 + 0.4 * lerp(0.5, wkNoiseD(sq / (0.9 * ns) + 3.7).x, o3) - 0.5) * 2.6 + 0.5);
+                float fp = wkAa / 0.6;
+                float s1 = wkStreak(xz, Fq, fp, 1.0), s2 = wkStreak(xz, Fq, fp, 21.0);
                 float Ft = fh.r * wkLight.y * wkFade, Fn = fh.g * wkLight.y * wkFade;
-                float vt = max(smoothstep(nz - 0.06, nz + 0.06, pow(saturate(Ft), 0.6)) * 0.85 * smoothstep(0.04, 0.12, Ft), smoothstep(0.55, 0.82, Ft));   // 17/12b: tuned to WoWs refs (README 5)
-                float vn = smoothstep(nz2 - 0.04, nz2 + 0.04, Fn) * 0.6 * smoothstep(0.04, 0.12, Fn);
-                vt *= 1.0 - 0.5 * smoothstep(1.5, 6.0, fp); vn *= 1.0 - 0.7 * smoothstep(1.0, 4.0, fp);
+                float vt = wkLace(Ft, s1, fp, 0.6);
+                float vn = max(max(wkLace(Fn * 0.9, s2, fp, 0.75) * 0.85, wkLace(saturate(wkNear * wkLight.y * wkFade), s2, fp, 0.5) * 0.95), wkLace(wkArmF.x * wkLight.y * wkFade, s2, fp, 0.75) * 0.8);   // v5: near foam denser (bow mound, continuous hull line)
                 wkFoam = max(vt, vn);
                 wkAer = saturate(Ft * 1.6) * (1.0 - wkFoam);              // aerated water next to the foam (light, not turquoise: see body below)
+                // foam relief: the foam is lumpy, not a decal (normal from the churn noise, x0.45 of the foam)
+                float3 fb = wkNoiseD(xz / 1.7 + 17.0);
+                Nv = normalize(Nv + float3(-fb.y, 0.0, -fb.z) * (0.45 * 0.5 / 1.7) * wkFoam);
             }
         }
 #endif

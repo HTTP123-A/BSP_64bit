@@ -1,0 +1,53 @@
+#!/bin/bash
+# linux_sim.sh ["COMMANDS"]: builds the Linux test host (bsp_linux_sim, MOD\docs\LINUX_TEST_HOST.md) on the Ubuntu machine big (~/bsp_ci/agents/linuxhost)
+# from this tree and runs COMMANDS there (default: the ship pilot and the Lua stage). Same .cpp files as the Windows build; only linux/ is Linux-only.
+#   bash src/x64/clean/linux/linux_sim.sh                     (from the repo root; GAME=<game folder> defaults to <repo>/out/game)
+#   bash src/x64/clean/linux/linux_sim.sh gate                (the fault-sim gate stage: PASS/FAIL line, exit 0/1/2; under a minute)
+#   bash src/x64/clean/linux/linux_sim.sh nightly             (the same with the long captain run)
+#   bash src/x64/clean/linux/linux_sim.sh "./sim ships Fletcher"      (setarch -R: about 1 run in 8 the exe image cannot be mapped at 0x7C000000 with ASLR)
+# Programs there:  ./sim ships|captain|gunnery [CLASS]   env TICKS DT SWELL HEEL2 HULL=box STUB_YAW SHOW_SPLIT
+#                  ./msl_step game/scripts/global/smartweapons.lua msl/step_world.lua SEEDS TICKS
+H="$(cd "$(dirname "$0")" && pwd)"; C="$H/.."; R="$(cd "$C/../../.." && pwd)"; OUT="$R/out/linux/sim"; mkdir -p "$OUT"
+GAME="${GAME:-$R/out/game}"; MSL="$R/../Battlestation Pacifics/MOD/native/test/msl/step"
+[ -f "$GAME/scripts/datatables/autoload/vehicleclasses.lua" ] || { echo "INFRA: no game data in $GAME"; exit 2; }
+cd "$C" && { for f in geometry library_arrays library_objects library_trees memory observers strings tick_order; do echo own/shared/$f.cpp; done
+             for f in ../own/physics/*.cpp; do echo own/physics/$(basename $f); done; for f in ship_drive ship_steering ship_neighbours path_nodes; do echo own/ai/$f.cpp; done; echo own/weapon_cpp.cpp; echo own/gui_call.cpp; echo own/weapons/shots/flight.cpp; echo own/ships/hydro.cpp; echo own/ships/turning.cpp; echo own/units/power_ups.cpp; echo own/ocean/spectrum.cpp; echo own/ocean/coverage.cpp; echo own/ocean/field.cpp; echo own/ocean/heights.cpp; echo own/ships/heel.cpp; echo own/ships/helm.cpp; echo tests/writer/harness.cpp; echo linux/bsp_linux_sim.cpp; } > "$OUT/linux_sources.txt"
+python -I -B "$H/settings_keys.py" own/generated_script/xscript83b5e0l_01.cpp > "$H/settings_keys.tsv" || exit 1
+rm -rf "$OUT/stage" && mkdir -p "$OUT/stage/game/scripts/datatables/autoload" "$OUT/stage/game/scripts/global" "$OUT/stage/msl" "$OUT/stage/shared"
+S="$GAME/scripts"; cp "$S/fundamentals.lua" "$OUT/stage/game/scripts/"; cp "$S/datatables/shipglobals.lua" "$S/datatables/scriptoptions.lua" "$OUT/stage/game/scripts/datatables/"
+cp "$S/datatables/autoload/vehicleclasses.lua" "$OUT/stage/game/scripts/datatables/autoload/"; mkdir -p "$OUT/stage/game/scripts/datatables/classtables/realistic"; cp "$S/datatables/classtables/realistic/"*.lua "$OUT/stage/game/scripts/datatables/classtables/realistic/"; cp "$S/global/smartweapons.lua" "$OUT/stage/game/scripts/global/"
+cp "$MSL/step_diff.cpp" "$MSL/step_world.lua" "$OUT/stage/msl/"; mkdir -p "$OUT/stage/mmod" "$OUT/stage/game/universe/scenes/missions/bsm"; cp "$GAME/universe/scenes/missions/bsm/bsm_01_stationed_at_pearl.scn" "$OUT/stage/game/universe/scenes/missions/bsm/"; cp "$R"/vendor/bsp_src/src/modules/mmod/mmod.* "$OUT/stage/mmod/"
+python -I -B - "$S/datatables/autoload/vehicleclasses.lua" "$GAME" "$OUT/stage/game" <<'PY'
+import os, re, shutil, sys
+text = open(sys.argv[1], encoding='latin1').read()
+wanted = ["Fletcher 1943", "Atlanta 1942", "Iowa 1944", "Yamato 1945", "Hornet 1942", "Elco PT 80'"]
+for name in wanted:
+    at = text.find('["Comment"] = "%s"' % name)
+    start = text.rfind('VehicleClass[', 0, at)
+    mesh = re.search(r'\["Mesh"\] = Platform\(\s*"([^"]+)"', text[start:]).group(1)
+    folder, base = os.path.split(mesh.replace('\\', '/'))
+    src = next((os.path.join(sys.argv[2], folder, f) for f in os.listdir(os.path.join(sys.argv[2], folder)) if f.lower() == base.lower()), None)
+    os.makedirs(os.path.join(sys.argv[3], folder), exist_ok=True)
+    shutil.copy(src, os.path.join(sys.argv[3], folder, os.path.basename(src)))
+PY
+cp "$R"/src/shared/msl_*.h "$R"/src/shared/r4_ipc.h "$R"/src/shared/r7_ipc.h "$OUT/stage/shared/"; cp "$H/linux_sim.mk" "$OUT/linux_sources.txt" "$OUT/stage/"
+tar --exclude='own/generated_*' --exclude='own/lanec_*' -czf "$OUT/stage/clean.tgz" *.h own tests/writer linux || exit 1
+# gate: the stage of the fault-sim pre-flight gate (tools/faultsim/gate/gate.py). Fresh binaries; ships + captain + gunnery against the exe, r4null on the
+# reference trace (must be CLEAN with the recorded draw-list hash). Last line "LINUXHOST PASS|FAIL ... (N s)"; exit 0 / 1, 2 = could not run.
+# nightly: the same with the slow lengths (captain 2400 ticks = 2 min of sea); gate keeps every build under a minute (captain 1200 ticks).
+GATE=0; PRE=":"; CAPT="TICKS=1200"; SEEDS=8
+[ "$1" = nightly ] && { CAPT="TICKS=2400"; SEEDS=20; set -- gate; }
+if [ "$1" = gate ]; then
+  GATE=1; PRE="rm -f sim r4null"
+  set -- "t0=\$(date +%s); bad=; for g in ships captain gunnery integrate lead; do s0=\$(date +%s); o=\$( [ \$g = captain ] && export $CAPT; nice -n 19 setarch -R ./sim \$g 2>&1); l=\$(echo \"\$o\" | tail -1); f=\$(echo \"\$o\" | grep -c ' FAIL'); echo \"\$g: \$l, \$f FAIL verdicts (\$((\$(date +%s)-s0)) s)\"; { echo \"\$l\" | grep -qE '^[1-9][0-9]* tests, 0 not equal, 0 without' && [ \$f = 0 ]; } || bad=\"\$bad \$g\"; done
+[ -f traces/trace.rec ] || bad=\"\$bad r4null-no-trace\"; l=\$(nice -n 19 ./r4null traces/trace.rec 2>&1 | tail -1); echo \"r4null: \$l\"; [ \"\$l\" = 'draw list $(cat "$H/r4null_expected.txt"), CLEAN' ] || bad=\"\$bad r4null\"
+s0=\$(date +%s); m=\$(nice -n 19 ./msl_step game/scripts/global/smartweapons.lua msl/step_world.lua $SEEDS 600 2>&1); x=\$(echo \"\$m\" | grep -o 'C++ vs Lua: [0-9]*' | grep -o '[0-9]*\$'); d=\$(echo \"\$m\" | grep -oE '(SAM|AAM|torpedo) ticks differ [0-9]*' | tr '\\n' ' '); echo \"lua smartweapons ($SEEDS seeds, shipped script vs src/shared/msl_*.h): \$d missile \$x (\$((\$(date +%s)-s0)) s)\"; { [ \"\$x\" = 0 ] && ! echo \"\$d\" | grep -qE 'differ [1-9]' && echo \"\$m\" | grep -qx PASS; } || bad=\"\$bad lua\"
+echo \"LINUXHOST \$( [ -z \"\$bad\" ] && echo PASS || echo FAIL\$bad ) (run \$((\$(date +%s)-t0)) s)\""
+fi
+CMD="${1:-for g in ships captain gunnery; do nice -n 19 setarch -R ./sim \$g | tail -1; done; nice -n 19 ./msl_step game/scripts/global/smartweapons.lua msl/step_world.lua 20 600 | tail -6}"
+bash "$R/../Battlestation Pacifics/MOD/tools/autotest/ub.sh" big linuxhost "renice -n 19 \$\$ >/dev/null; cp -r stage/. . && rm -rf stage
+ln -sfn ../fn_ora/bodies/runtime runtime; mkdir -p clean new && rm -rf new/* && tar -xzf clean.tgz -C new && rsync -rc new/ clean/ && { [ -d clean/lua ] || cp -r ../laneE_hydro/clean/lua clean/; }
+[ -f lua51/liblua.a ] || { rm -rf lua51 && cp -r ~/lua51src/lua-5.1.5/src lua51 && sed -i \"s/^#define LUA_COMPAT_LSTR\t\t1/#define LUA_COMPAT_LSTR\t\t2/\" lua51/luaconf.h && make -C lua51 -j8 liblua.a CFLAGS=\"-O2 -DLUA_USE_LINUX\" > lua51.log 2>&1; }
+$PRE; make -k -j8 -f linux_sim.mk all > make.log 2>&1 || echo BUILD FAILED; grep -E 'error|undefined|multiple' make.log | sort -u | head -40 | cut -c1-260
+export ORA_EXE=\$PWD/../fn_ora/bsp_hybrid.exe GAME=\$PWD/game/scripts KEYS=\$PWD/clean/linux/settings_keys.tsv LC_ALL=C; $CMD" "$OUT/stage" | tee "$OUT/last.txt"
+if [ $GATE = 1 ]; then grep -q '^LINUXHOST PASS' "$OUT/last.txt" && exit 0; grep -q '^LINUXHOST FAIL' "$OUT/last.txt" && exit 1; echo "LINUXHOST INFRA (no verdict)"; exit 2; fi

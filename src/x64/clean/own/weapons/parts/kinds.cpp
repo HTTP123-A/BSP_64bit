@@ -2,6 +2,7 @@
 // The game asks this more often than anything else, so each answer is one look into a set of bits.
 #include "../../shared/game.h"
 #include "../object_kinds.h"
+#include "../missile_kind.h"
 
 namespace weapons::kinds {
 using namespace game;
@@ -16,6 +17,18 @@ constexpr u64 kInWorld = setOf({kInWorld2, kInWorld1, kInWorld0}), kOrdnanceThin
 struct Thing { u8 unknown00[0xC4]; s32 kind; };
 template <u64 KINDS> s32 classIs(s32 kind) { return holds(KINDS, kind); }
 template <u64 KINDS> s32 thingIs(const Thing* thing, s32 kind) { return holds(KINDS, kind) || kind == thing->kind; }
+
+// a rocket whose class is of the shot kind Missile is also a kMissile: the class answers by its kind (ShotClass+8), the rocket by its class
+// (Bomb+310h Flight, +4 its class). Both are the game's Rocket objects otherwise (the Missile row of racks/launch.cpp makes a RocketClass).
+struct ShotClassHead { u32 table, unknown04; s32 kind; };
+struct RocketThing { u8 unknown000[0xC4]; s32 kind; u8 unknown0C8[0x314 - 0xC8]; Ref<ShotClassHead> cls; };
+static_assert(offsetof(RocketThing, cls) == 0x314);
+constexpr u64 kRocketClass = kOrdnanceClass | setOf({kRocket}), kRocketThing = kOrdnanceThing | setOf({kRocket});
+bool isMissileClass(const ShotClassHead* cls) { return cls != nullptr && cls->kind == missile::kMissileShot; }
+s32 rocketClassIs(const ShotClassHead* cls, s32 kind) { return holds(kRocketClass, kind) || (kind == kMissile && isMissileClass(cls)); }
+s32 rocketIs(const RocketThing* rocket, s32 kind) {
+    return holds(kRocketThing, kind) || kind == rocket->kind || (kind == kMissile && isMissileClass(rocket->cls.get()));
+}
 
 template <u32 VALUE> u32 always() { return VALUE; }                       // the name of a class, the number of a kind
 float one() { return 1.0f; }
@@ -32,7 +45,7 @@ x32::Rep rows[] = {
     CLASS(0x442E50, "rapidTurningGunClassIs", kGunClass | setOf({kTurningGun, kRapidTurningGun})),
     CLASS(0x442EE0, "singleTurningGunClassIs", kGunClass | setOf({kTurningGun, kSingleTurningGun})),
     CLASS(0x443010, "catapultClassIs", kGunClass | setOf({kCatapult})),
-    CLASS(0x6EA370, "rocketClassIs", kOrdnanceClass | setOf({kRocket})),
+    {0x6EA370, "weapon_kinds", "rocketClassIs", entryOf<x32::CC_THISCALL, &rocketClassIs>()},
     CLASS(0x6EA3E0, "depthChargeClassIs", kOrdnanceClass | setOf({kDepthCharge})),
     CLASS(0x6EA550, "torpedoClassIs", kOrdnanceClass | setOf({kTorpedo})),
     CLASS(0x6EA830, "dummyKamikazeClassIs", kOrdnanceClass | setOf({kDummy, kDummyKamikaze, kKamikaze})),
@@ -47,7 +60,7 @@ x32::Rep rows[] = {
     THING(0x6FE050, "depthChargeRackIs", kGunClass | kInWorld | setOf({kTurningGun, kSingleTurningGun, kDepthChargeRack})),
     THING(0x6FEA30, "dummyKamikazeIs", kOrdnanceThing | setOf({kDummy, kDummyKamikaze})),
     THING(0x70CB80, "flakShellIs", setOf({kFlakShell, kShot, kInWorld0})),
-    THING(0x80ACB0, "rocketIs", kOrdnanceThing | setOf({kRocket})),
+    {0x80ACB0, "weapon_kinds", "rocketIs", entryOf<x32::CC_THISCALL, &rocketIs>()},
     THING(0x856260, "torpedoIs", kOrdnanceThing | setOf({kTorpedo})),
     THING(0x857DC0, "torpedoBoatIs", kInWorld | setOf({kTorpedoBoat, kShip, kUnit, kDevice})),
     THING(0x9534A0, "kamikazeIs", kPlaneThing | setOf({kKamikaze})),

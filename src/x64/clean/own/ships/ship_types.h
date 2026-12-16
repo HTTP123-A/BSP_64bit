@@ -2,6 +2,7 @@
 //   MORE(0x9C0, float, topSpeed);    one line per field, any order. Names come from what the functions do with the field; "?" = guessed.
 #pragma once
 #include "../shared/limits.h"
+#include "../exe/addresses.h"
 #include "../script/calls.h"
 #include "../shared/containers.h"
 #include <algorithm>
@@ -9,6 +10,7 @@
 #include <numbers>
 
 namespace ships {
+namespace exe = ::game::exe;                                                  // the names of src/game/exe/exe.tsv
 using namespace script;
 using game::s32; using game::u32; using game::u8; using u16 = std::uint16_t; using game::Counted; using game::CountedObject; using game::Vector; using game::Array; using game::setRef;
 struct Ship; struct Submarine;

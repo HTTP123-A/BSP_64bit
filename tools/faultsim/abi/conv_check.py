@@ -18,7 +18,7 @@ def load(path):
             if sva <= r < sva + max(vs, rs): o = r - sva + ro; return B[o:o + n]
         return b''
     return read
-read = load(args[0]); md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32); md.detail = True
+read = load(args[0]) if args else None; md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32); md.detail = True
 R32 = {'eax': ('eax', 'ax', 'al', 'ah'), 'ecx': ('ecx', 'cx', 'cl', 'ch'), 'edx': ('edx', 'dx', 'dl', 'dh')}
 memo = {}
 def conv(va):
@@ -36,6 +36,8 @@ def conv(va):
             except capstone.CsError: rd, wr = [], []
             names_r = {ins.reg_name(x) for x in rd}; names_w = {ins.reg_name(x) for x in wr}
             if ins.mnemonic == 'pop' or (ins.mnemonic == 'push' and ins.op_str == 'ecx'): names_r = set()          # push ecx = room on the stack (MSVC); push edx/eax = an argument: a read
+            if ins.mnemonic == 'lea' and re.fullmatch(r'(e\w\w), \[\1\]', ins.op_str): names_r = set(); names_w = set()   # lea r,[r] = nop
+            if ins.mnemonic == 'or' and re.fullmatch(r'e\w\w, 0xffffffff', ins.op_str): names_r = set()      # or r,-1 = mov r,-1
             if ins.mnemonic in ('xor', 'sub', 'sbb') and len(ins.operands) == 2 and ins.op_str.split(', ')[0] == ins.op_str.split(', ')[-1]: names_r = set()
             for r, al in R32.items():
                 if r not in w and names_r & set(al): used.add(r)
@@ -54,6 +56,18 @@ def conv(va):
             if ins.mnemonic == 'int3': break
             a = ins.address + ins.size
     memo[va] = (used, pops); return memo[va]
+def selftest():
+    """--selftest: fixtures of the patterns that gave false rows (lane C 16.12: 27 of 41) and of real register arguments"""
+    global read
+    F = {0x1000: (bytes.fromhex('8d1231c0c3'), set()),            # lea edx,[edx] (a no-op MSVC pads with); xor eax,eax; ret  -> edx is NOT an argument
+         0x2000: (bytes.fromhex('83c9ff89c8c3'), set()),          # or ecx,-1 (= mov ecx,-1); mov eax,ecx; ret               -> ecx is NOT an argument
+         0x3000: (bytes.fromhex('89d0c3'), {'edx'}),              # mov eax,edx; ret                                          -> edx IS an argument
+         0x4000: (bytes.fromhex('8d0989c8c3'), {'ecx'}),          # lea ecx,[ecx]; mov eax,ecx; ret                           -> ecx IS (the no-op does not write it)
+         0x5000: (bytes.fromhex('5131d2c20800'), {'ecx'} - {'ecx'})}   # push ecx (room); xor edx,edx; ret 8                    -> nothing read
+    read = lambda va, n: next((c[va - a:va - a + n] for a, (c, _) in F.items() if a <= va < a + len(c)), b'')
+    bad = [('%X' % a, sorted(conv(a)[0]), sorted(want)) for a, (_, want) in F.items() if conv(a)[0] != want]
+    print('selftest: %d fixtures, %s' % (len(F), 'all good' if not bad else 'WRONG ' + str(bad))); sys.exit(1 if bad else 0)
+if '--selftest' in sys.argv: selftest()
 def words(s):          # top-level items of a {..} list
     s = s.strip()
     if not s.startswith('{'): return 0

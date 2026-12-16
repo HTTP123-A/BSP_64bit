@@ -12,16 +12,16 @@ constexpr const char* kSecondaryPrefix = "missionglobals.secobjprefix|.: |";
 struct TargetMarker {                                                     // calls of the marker manager
     OwnedString name{kMarkerName};
     MarkerManager* markers() const { return theGame().markers.get(); }
-    void bind(Unit* unit) const { call(calls::kMarkerBindUnit, markers(), {&name, unit}); }
-    void drop(Unit* unit) const { call(calls::kMarkerDropUnit, markers(), {&name, unit}); }
-    void bind(const Vec3& place) const { call(calls::kMarkerBindPlace, markers(), {&name, place.x, place.y, place.z}); }
-    void drop(const Vec3& place) const { call(calls::kMarkerDropPlace, markers(), {&name, place.x, place.y, place.z}); }
+    void bind(Unit* unit) const { call(exe::fn::mission::markerBindUnit, markers(), {&name, unit}); }
+    void drop(Unit* unit) const { call(exe::fn::mission::markerDropUnit, markers(), {&name, unit}); }
+    void bind(const Vec3& place) const { call(exe::fn::mission::markerBindPlace, markers(), {&name, place.x, place.y, place.z}); }
+    void drop(const Vec3& place) const { call(exe::fn::mission::markerDropPlace, markers(), {&name, place.x, place.y, place.z}); }
 };
 
 enum ObjectiveSound : s32 { kNewObjective, kObjectiveCompleted, kObjectiveFailed };
 void playSound(ObjectiveSound sound) {
     constexpr u32 kSounds = 0x2C0;                                        // place of the objective sounds in the settings
-    call(calls::kPlaySoundThrottled, call<u8*>(calls::kGlobalConfig, 0) + kSounds, {sound});
+    call(exe::fn::mission::playSoundThrottled, call<u8*>(exe::fn::score::settings, 0) + kSounds, {sound});
 }
 Target* newTarget(Unit* unit, const Vec3& place) {
     Target* target = static_cast<Target*>(game::allocate(sizeof(Target)));
@@ -58,7 +58,7 @@ bool Objective::hasUnit(const Unit* unit) const {
 
 // ---- the set
 ObjectiveSet* ObjectiveSet::construct(s32 ofSide) {
-    table = calls::kObjectiveSetTable;
+    table = exe::vtable::ObjectiveSet;
     observerList[0] = observerList[1] = observerList[2] = 0;
     unknown10 = 0;
     side = ofSide;
@@ -67,11 +67,11 @@ ObjectiveSet* ObjectiveSet::construct(s32 ofSide) {
     return this;
 }
 void ObjectiveSet::destruct() {
-    table = calls::kObjectiveSetTable;
+    table = exe::vtable::ObjectiveSet;
     deleteObjectives();
     objectives.destroy();
     markedUnits.destroy();
-    call(calls::kObserverOwnerDestruct, this);
+    call(exe::fn::observer::end, this);
 }
 void ObjectiveSet::deleteObjectives() {
     constexpr int kDelete = 0;
@@ -99,8 +99,8 @@ u32 ObjectiveSet::peer() const { return theGame().sessionMode == kHost ? theGame
 
 void ObjectiveSet::add(const String& name, const String& text, ObjectiveType type, u32 isSilent) {
     auto* objective = static_cast<Objective*>(game::allocate(sizeof(Objective)));
-    call(calls::kObjectiveConstruct, objective, {&name, &text, type, isSilent});
-    if (const u32 other = peer()) Message(calls::kMessageAdd, calls::kMessageAddEnd, {objective}).sendTo(other);
+    call(exe::fn::mission::objectiveConstruct, objective, {&name, &text, type, isSilent});
+    if (const u32 other = peer()) Message(exe::fn::mission::messageAdd, exe::fn::mission::messageAddEnd, {objective}).sendTo(other);
     appendRef(objectives, objective);
     if ((isSilent & 0xFF) == 0) announceAdded(objective);
     hud().objectives->objectivesFresh = 0;
@@ -128,14 +128,14 @@ void ObjectiveSet::removeUnit(const String& name, Unit* unit) {
     TargetMarker().drop(unit);
 }
 void ObjectiveSet::addPlace(const String& name, Vec3 place) {
-    if (const u32 other = peer()) Message(calls::kMessageAddPlace, calls::kMessageAddPlaceEnd, {&name, &place}).sendTo(other);
+    if (const u32 other = peer()) Message(exe::fn::mission::messageAddPlace, exe::fn::mission::messageAddPlaceEnd, {&name, &place}).sendTo(other);
     Objective* objective = find(name);
     if (objective == nullptr) return;
     objective->addPlace(place);
     if (objective->showsMarkers()) TargetMarker().bind(place);
 }
 void ObjectiveSet::removePlace(const String& name, Vec3 place) {
-    if (const u32 other = peer()) Message(calls::kMessageRemovePlace, calls::kMessageRemovePlaceEnd, {&name, &place}).sendTo(other);
+    if (const u32 other = peer()) Message(exe::fn::mission::messageRemovePlace, exe::fn::mission::messageRemovePlaceEnd, {&name, &place}).sendTo(other);
     Objective* objective = find(name);
     if (objective == nullptr) return;
     objective->removePlace(place);
@@ -156,7 +156,7 @@ void ObjectiveSet::clearMarkers(Objective* objective) {
         if (target->unit) marker.drop(target->unit.get());
         else marker.drop(target->place);
     }
-    for (const Ref<Unit> unit : units) call(calls::kRemoveUnitOrGroup, this, {&objective->name, unit});
+    for (const Ref<Unit> unit : units) call(exe::fn::mission::removeUnitOrGroup, this, {&objective->name, unit});
     units.destroy();
 }
 
@@ -169,7 +169,7 @@ void ObjectiveSet::finish(const String& name, const String& text, u32 isSilent, 
     clearMarkers(objective);
     objective->state = state;
     if (const u32 other = peer()) {
-        Message(isCompleted ? calls::kMessageCompleted : calls::kMessageFailed, isCompleted ? calls::kMessageCompletedEnd : calls::kMessageFailedEnd, {objective, &text, isSilent})
+        Message(isCompleted ? exe::fn::mission::messageCompleted : exe::fn::mission::messageFailed, isCompleted ? exe::fn::mission::messageCompletedEnd : exe::fn::mission::messageFailedEnd, {objective, &text, isSilent})
             .sendTo(other);
     }
 }
@@ -199,7 +199,7 @@ void ObjectiveSet::receiveAll(const ObjectiveMessage* message) {
     for (const Ref<Objective> objective : message->all.objectives) objectives.append(objective);
     for (const Ref<Objective> objective : objectives) announceAdded(objective.get());
     for (const TargetEntry& target : message->all.targets) {
-        if (target.isUnit) call(calls::kAddUnitOrGroup, this, {&target.objective, target.unit});
+        if (target.isUnit) call(exe::fn::mission::addUnitOrGroup, this, {&target.objective, target.unit});
         else addPlace(target.objective, target.place);
     }
 }
@@ -211,14 +211,14 @@ void ObjectiveSet::receiveFailed(const ObjectiveMessage* message) { fail(message
 void ObjectiveMessage::apply() const {
     if (!theGame().hasLocalPlayer()) return;
     ObjectiveSet* set = theGame().objectiveSets[theGame().localPlayer].get();
-    if (isKind(0x37)) set->receiveAll(this);
-    else if (isKind(0x38)) set->add(added.name, added.text, added.type, added.isSilent);
-    else if (isKind(0x39)) call(calls::kApplyAddUnit, set, {this});
-    else if (isKind(0x3A)) call(calls::kApplyRemoveUnit, set, {this});
-    else if (isKind(0x3B)) set->receivePlace(this);
-    else if (isKind(0x3C)) set->receivePlaceGone(this);
-    else if (isKind(0x3D)) set->receiveCompleted(this);
-    else if (isKind(0x3E)) set->receiveFailed(this);
+    if (isKind(55)) set->receiveAll(this);
+    else if (isKind(56)) set->add(added.name, added.text, added.type, added.isSilent);
+    else if (isKind(57)) call(exe::fn::mission::applyAddUnit, set, {this});
+    else if (isKind(58)) call(exe::fn::mission::applyRemoveUnit, set, {this});
+    else if (isKind(59)) set->receivePlace(this);
+    else if (isKind(60)) set->receivePlaceGone(this);
+    else if (isKind(61)) set->receiveCompleted(this);
+    else if (isKind(62)) set->receiveFailed(this);
 }
 
 namespace {

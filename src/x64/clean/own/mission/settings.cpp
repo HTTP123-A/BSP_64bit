@@ -8,11 +8,11 @@ namespace {
 // what equals the default is left out of the file; the defaults must be the ones that read() uses
 void writeUnless(const Archive& archive, const char* name, u8 value, bool usual) { if (value != static_cast<u8>(usual)) archive.writeByte(name, value); }
 void writeUnless(const Archive& archive, const char* name, s32 value, s32 usual) { if (value != usual) archive.write(name, value); }
-void* keyboard() { return call<void*>(calls::kInputSettings, 0); }
+void* keyboard() { return call<void*>(exe::fn::mission::inputSettings, 0); }
 }  // namespace
 
 void Settings::write(const Archive& archive) {
-    call(calls::kWriteOptionsText, this);
+    call(exe::fn::mission::writeOptionsText, this);
     const ArchivePart part(archive, "Options");
     writeUnless(archive, "imperial", hasImperialUnits, true);
     writeUnless(archive, "subtitle", hasSubtitles, false);
@@ -31,7 +31,7 @@ void Settings::write(const Archive& archive) {
     {
         void* keys = keyboard();
         const ArchivePart setup(archive, "keyboardSetup");
-        call(calls::kWriteKeyboard, keys, {&archive});
+        call(exe::fn::mission::writeKeyboard, keys, {&archive});
     }
     writeUnless(archive, "HardwareReported", hasReportedHardware, false);
     writeUnless(archive, "waterDrops", hasWaterDrops, true);
@@ -65,11 +65,11 @@ void Settings::read(const Archive& archive) {
         archive.readOr("invertPlaneY", invertsPlane, true);
         archive.readOr("swapMapSticks", swapsMapSticks, false);
         archive.readOr("XboxCompatibilityMode", isXboxCompatible, false);
-        call(calls::kSetXboxCompatible, this, {isXboxCompatible});        // the scripts are told, too
+        call(exe::fn::mission::setXboxCompatible, this, {isXboxCompatible});        // the scripts are told, too
         {
             void* keys = keyboard();
             const ArchivePart setup(archive, "keyboardSetup");
-            call(calls::kReadKeyboard, keys, {&archive});
+            call(exe::fn::mission::readKeyboard, keys, {&archive});
         }
         archive.readOr("HardwareReported", hasReportedHardware, false);
         archive.readOr("waterDrops", hasWaterDrops, true);
@@ -95,10 +95,10 @@ void Settings::read(const Archive& archive) {
 void Settings::readForProfile(u32 whenDone) {
     Storage& files = storage();
     files.checkAgain();
-    if (files.canWrite && game::global<u32>(calls::kGame) && profile().hasSaveName() && files.hasFile(profile().saveName, Storage::kSettings)) {
-        game::global<u32>(calls::kWhenSettingsRead) = whenDone;
+    if (files.canWrite && game::global<u32>(exe::var::theGame) && profile().hasSaveName() && files.hasFile(profile().saveName, Storage::kSettings)) {
+        game::global<u32>(exe::var::mission::whenSettingsRead) = whenDone;
         const OwnedString name(profile().saveName.view());                // the request must not change when the profile does
-        return files.read(name, Storage::kSettings, calls::kSettingsRead);
+        return files.read(name, Storage::kSettings, exe::fn::mission::settingsRead);
     }
     if (whenDone) call(whenDone, 0);
 }

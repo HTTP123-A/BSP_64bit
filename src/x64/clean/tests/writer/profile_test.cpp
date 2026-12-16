@@ -57,7 +57,7 @@ std::string show(Profile& p, bool withTexts = true) {
     for (const String& b : p.bonusNames) s += describe(b);
     for (const Bonus& b : p.newBonuses) s += describe(b.title) + describe(b.text) + describe(b.picture) + say("%d", b.unknown18);
     s += showList(p.unknownCC) + say("%u %d %d %d %d %d %d %d %d %d ", p.hasVoice, p.difficulty, p.selectedDifficulty, p.unknownD8, p.unknownDC, p.japaneseNoseArt, p.alliedNoseArt, p.version, p.dropRateTC, p.dropRateDC);
-    s += say("shown %.32s game %X back %u ", theGame().onlineName, game::global<u32>(calls::kWhenDone), game::global<u8>(calls::kRewritesCheckpoint)) + notes();
+    s += say("shown %.32s game %X back %u ", theGame().onlineName, game::global<u32>(::game::exe::var::mission::whenDone), game::global<u8>(::game::exe::var::mission::rewritesCheckpoint)) + notes();
     notes().clear();
     if (p.progress) { for (PlayedMission& m : p.progress->missions) m.sum.isMultiplayer = 0; s += show(*p.progress.get()); }
     return s;
@@ -67,8 +67,8 @@ std::string show(Profile& p, bool withTexts = true) {
 void makeRealNames() {
     static const char* const kParties[] = {"OWN", "ENEMY", "NEUTRAL", "UNKNOWN"};
     static const char* const kCategories[] = {"mothership", "destroyer", "torpedoboat", "battleship", "cruiser", "cargo", "landingship", "levelbomber", "divebomber", "torpedobomber", "fighter", "reconplane", "kamikaze", "submarine", "landvehicle", "landfort", "airfield", "shipyard", "path"};
-    for (int i = 0; i < 4; ++i) setRef((&game::global<Ref<char>>(calls::kPartyNames))[i], newText(kParties[i])->characters.get());
-    for (int i = 0; i < 19; ++i) setRef((&game::global<Ref<char>>(calls::kCategoryNames))[i], newText(kCategories[i])->characters.get());
+    for (int i = 0; i < 4; ++i) setRef((&game::global<Ref<char>>(::game::exe::var::mission::partyNames))[i], newText(kParties[i])->characters.get());
+    for (int i = 0; i < 19; ++i) setRef((&game::global<Ref<char>>(::game::exe::var::ship::categoryNamed))[i], newText(kCategories[i])->characters.get());
 }
 
 // ---- stand-ins
@@ -96,9 +96,9 @@ template <class Make> void onProfile(const char* name, u32 function, Make make) 
         table[7] = hostFunction(hasFile);
         *reinterpret_cast<u32*>(storage) = addressOf(table);
         storage[8] = static_cast<u8>(r.below(3)); storage[0x21] = static_cast<u8>(r.below(2)); storage[0x30] = static_cast<u8>(r.below(2));
-        game::global<u32>(calls::kStorage) = addressOf(storage);
-        game::global<u32>(calls::kWhenDone) = r.chance(50) ? hostFunction(done) : 0;
-        game::global<u8>(calls::kRewritesCheckpoint) = 0;
+        game::global<u32>(::game::exe::var::mission::storage) = addressOf(storage);
+        game::global<u32>(::game::exe::var::mission::whenDone) = r.chance(50) ? hostFunction(done) : 0;
+        game::global<u8>(::game::exe::var::mission::rewritesCheckpoint) = 0;
         return make(run, r, *newProfile(r));
     });
 }
@@ -106,11 +106,11 @@ template <class... A> void simple(const char* name, u32 function, bool hasResult
     onProfile(name, function, [=](Run& run, Random&, Profile& p) { run(function, &p); return (hasResult ? say("= %d ", run.result & 0xFF) : "") + show(p); });
 }
 void profiles() {
-    standIn(calls::kSeenHints, seenHints); standIn(calls::kCheckpoints, manager);
-    standIn(calls::kRefreshCheckpoint, told<'r' * 256 + 'c'>); standIn(calls::kClearCheckpoint, told<'c' * 256 + 'c'>);
-    standIn(calls::kResetControls, told<'c' * 256 + 'o'>); standIn(calls::kResetGameSettings, told<'g' * 256 + 'a'>);
-    standIn(calls::kAfterStorage, afterStorage); standIn(calls::kWriteSettings, writeSettings);
-    standIn(calls::kStorageWriteTwo, request<1>); standIn(calls::kStorageWriteOne, request<2>); standIn(calls::kStorageRead, request<2>);
+    standIn(::game::exe::fn::mission::hintsOwner, seenHints); standIn(::game::exe::fn::mission::checkpoints, manager);
+    standIn(::game::exe::fn::mission::refreshCheckpoint, told<'r' * 256 + 'c'>); standIn(::game::exe::fn::mission::clearCheckpoint, told<'c' * 256 + 'c'>);
+    standIn(::game::exe::fn::mission::resetControls, told<'c' * 256 + 'o'>); standIn(::game::exe::fn::mission::resetGameSettings, told<'g' * 256 + 'a'>);
+    standIn(::game::exe::fn::mission::afterStorage, afterStorage); standIn(::game::exe::fn::mission::writeSettings, writeSettings);
+    standIn(::game::exe::fn::mission::storageWriteTwo, request<1>); standIn(::game::exe::fn::mission::storageWriteOne, request<2>); standIn(::game::exe::fn::mission::storageRead, request<2>);
 
     onProfile("Profile::construct", 0x7FEE20, [](Run& run, Random&, Profile& p) { clearProfile(p); run(0x7FEE20, &p); return show(p); });
     onProfile("Profile::destruct", 0x7FD8A0, [](Run& run, Random&, Profile& p) { run(0x7FD8A0, &p); return show(p, false); });
@@ -138,7 +138,7 @@ void profiles() {
     });
     onProfile("onFirstFileOpen", 0x7FA670, [](Run& run, Random&, Profile& p) { run(0x7FA670, 0); return show(p); });
     onProfile("onProfileOpen", 0x7FA120, [](Run& run, Random&, Profile& p) { 
-        x32::m32(game::global<u32>(calls::kStorage) + 8) = 1;             // the other way needs the real file writer: see Profile::write
+        x32::m32(game::global<u32>(::game::exe::var::mission::storage) + 8) = 1;             // the other way needs the real file writer: see Profile::write
         run(0x7FA120, 0); return show(p); });
     onProfile("Profile::requestRead", 0x7FF100, [](Run& run, Random& r, Profile& p) { run(0x7FF100, &p, {newText(sentence(r)), r.chance(50) ? hostFunction(done) : 0}); return show(p); });
     onProfile("Profile::requestWrite", 0x7FA710, [](Run& run, Random& r, Profile& p) { run(0x7FA710, &p, {newText(sentence(r)), 0x1234, r.below(2)}); return show(p); });
@@ -147,7 +147,7 @@ void profiles() {
     resetGlobals = true;
     standIn(kAppendToFile, appendToFile);
     // a made-up profile through the game's writer of text, and back through its reader
-    const auto writer = [] { fileWritten().clear(); auto* w = fresh<FileWriter>(); w->table = calls::kFileWriterTable; return w; };
+    const auto writer = [] { fileWritten().clear(); auto* w = fresh<FileWriter>(); w->table = ::game::exe::vtable::FileWriter; return w; };
     onProfile("a file, written", 0x7F9540, [=](Run& run, Random&, Profile& p) { run(0x7F9540, &p, {writer()}); notes().clear(); return fileWritten(); });
     onProfile("a file, written, read and written again", 0x7F9540, [=](Run& run, Random&, Profile& p) {
         p.progress->missions.clear();                                     // names of categories are made up here, so maps in maps have no text of their own
@@ -183,7 +183,7 @@ void profiles() {
                 p.read(*static_cast<const Archive*>(newReader(world)));
                 fileWritten().clear();
                 auto* writer = fresh<FileWriter>();
-                writer->table = calls::kFileWriterTable;
+                writer->table = ::game::exe::vtable::FileWriter;
                 run(function, &p, {writer});
             }
             notes().clear();

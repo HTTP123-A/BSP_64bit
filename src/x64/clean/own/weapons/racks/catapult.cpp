@@ -31,12 +31,12 @@ void setStock(CatapultShip* ship, s32 planes) {
 }
 bool canPay(CatapultShip* ship, s32 player) {                           // only in the modes with support points
     constexpr s32 kLastModeWithPoints = 3;
-    const u32 game = global<u32>(calls::kGame);
-    if (sessionMode() == kAlone || call<u32>(calls::kGameMode, game) > static_cast<u32>(kLastModeWithPoints)) return true;
+    const u32 game = global<u32>(exe::var::theGame);
+    if (sessionMode() == kAlone || call<u32>(exe::fn::session::gameMode, game) > static_cast<u32>(kLastModeWithPoints)) return true;
     if (player < 0) player = global<s32>(game + 0x18EC);
     if (player < 0) return true;
-    const float points = callFloat(calls::kSupportPoints, player);
-    return points >= static_cast<float>(callRegisters<const PlaneClass*>(calls::kPlaneClass, ship->shipClass()->planeType, 0)->cost);
+    const float points = callFloat(exe::fn::mission::supportPoints, player);
+    return points >= static_cast<float>(callRegisters<const PlaneClass*>(exe::fn::plane::classOf, ship->shipClass()->planeType, 0)->cost);
 }
 void order(Gun* catapult, float yaw) {
     if (!canStart(catapult)) return;
@@ -49,7 +49,7 @@ void launchTowards(CatapultShip* ship, float yaw, s32 player) {
     float least = kNever;
     forParts(ship, kCatapultKind, [&](Gun& catapult) {                    // the one that points there best; all must be ready
         if (!canStart(&catapult)) isReady = false;
-        const float gap = gapBetween(yaw, callFloat(calls::kLaunchHeading, &catapult, {yaw}));
+        const float gap = gapBetween(yaw, callFloat(exe::fn::launch::heading, &catapult, {yaw}));
         if (best && gap >= least) return;
         least = gap;
         best = &catapult;
@@ -72,32 +72,32 @@ s32 canFire(Gun* catapult, u32) {
 void beginLaunch(Gun* catapult, s32 step) {                               // also from a message that comes late
     CatapultState& c = catapultOf(catapult);
     c.launchStep = step;
-    const float late = static_cast<float>(global<s32>(calls::kStep) - step) * kStepLength;
-    call(guns::calls::kSetReload, catapult, {0, classOf(catapult)->reloadSeconds - late, 0});
+    const float late = static_cast<float>(global<s32>(exe::var::stepNumber) - step) * kStepLength;
+    call(exe::fn::gun::setReload, catapult, {0, classOf(catapult)->reloadSeconds - late, 0});
     --c.stock;
 }
-struct PropertyBag { u32 words[0x114 / 4]; };
+struct PropertyBag { u32 words[276 / 4]; };
 void createPlane(Gun* catapult, u32, u32, u32) {                          // a squadron of one, standing on the catapult
     CatapultShip* ship = shipOf(catapult);
     const s32 type = ship->planeType() >= 0 ? ship->planeType() : ship->shipClass()->planeType;
     const s32 equipment = ship->planeEquipment() >= 0 ? ship->planeEquipment() : ship->shipClass()->planeEquipment;
-    const PlaneClass* cls = callRegisters<const PlaneClass*>(calls::kPlaneClass, type, 0);
+    const PlaneClass* cls = callRegisters<const PlaneClass*>(exe::fn::plane::classOf, type, 0);
     constexpr s32 kStandsOnCatapult = 3;
     PropertyBag bag;
-    call(calls::kMakeBag, &bag, {0});
+    call(exe::fn::bag::make, &bag, {0});
     const std::pair<const char*, s32> properties[] = {
         {"Type", type}, {"WingCount", 1}, {"Skill", callVirtual<s32>(ship, 75)}, {"Race", ship->field<s32>(0x58)}, {"Party", ship->field<s32>(0x54)}, {"OwnerPlayer", ship->field<s32>(0x188)},
         {"State", kStandsOnCatapult}, {"PlaneParentID", ship->field<game::u16>(0x174)}, {"Equipment", equipment}, {"Behaviour", 1}};
-    for (const auto& [name, value] : properties) call(calls::kAddInt, &bag, {name, value});
-    call(calls::kAddFloat, &bag, {"ResourceUsage", static_cast<float>(cls->cost)});
+    for (const auto& [name, value] : properties) call(exe::fn::bag::addInt, &bag, {name, value});
+    call(exe::fn::bag::addFloat, &bag, {"ResourceUsage", static_cast<float>(cls->cost)});
     const Matrix place = worldOf(catapult);
-    auto* squadron = callRegisters<Entity*>(calls::kCreateSquadron, type, cls->name ? cls->name.get() : "", {0, &place, &bag, 0});
+    auto* squadron = callRegisters<Entity*>(exe::fn::squadron::create, type, cls->name ? cls->name.get() : "", {0, &place, &bag, 0});
     watch(&catapultOf(catapult).squadron, squadron);
     if (squadron) {
-        if (void* kept = game::allocate(0xC)) global<u32>(addressOf(squadron) + 0xC0) = call(calls::kKeepBag, kept, {&bag});
-        beginLaunch(catapult, global<s32>(calls::kStep));
+        if (void* kept = game::allocate(0xC)) global<u32>(addressOf(squadron) + 0xC0) = call(exe::fn::bag::keep, kept, {&bag});
+        beginLaunch(catapult, global<s32>(exe::var::stepNumber));
     }
-    call(calls::kEndBag, &bag);
+    call(exe::fn::bag::end, &bag);
 }
 
 // ---- how it turns: in fixed steps, the settled values are those of the end of the step
@@ -125,7 +125,7 @@ void startIfOrdered(Gun* catapult, float seconds) {
     if (!c.isOrdered || seconds <= 0.0f) return;
     if (canStart(catapult)) {
         Message m;
-        route(catapult, call(calls::kGunFireMessage, &m, {0}), kEverybody);                                                          // its answer is createPlane
+        route(catapult, call(exe::fn::rack::gunFireMessage, &m, {0}), kEverybody);                                                          // its answer is createPlane
     } else if (catapult->isDestroyed || c.stock <= 0) c.isOrdered = 0;
 }
 void releasePlane(CatapultState& c) {
@@ -135,7 +135,7 @@ void releasePlane(CatapultState& c) {
     const Vec3 velocity = turned(Vec3{0.0f, 0.0f, c.sledgeSpeed}, localOf(plane));
     callVirtual(plane, 16, {&velocity});
     Message m;
-    route(plane, call(calls::kTakeOffMessage, &m, {1}), kEverybody);
+    route(plane, call(exe::fn::rack::takeOffMessage, &m, {1}), kEverybody);
     watch(&c.squadron, nullptr);
 }
 // The way of a launch, in seconds since its begin: 1 waiting, 2 turning, then also raising, the sledge runs, after half a second the plane is free.
@@ -145,20 +145,20 @@ void stepCatapult(void* step, float seconds) {
     Gun* catapult = gunOfStep(step);
     CatapultState& c = catapultOf(catapult);
     const RackClass* cls = classOf(catapult);
-    call(calls::kStepGun, step, {seconds});
+    call(exe::fn::gun::fixedStep, step, {seconds});
     startIfOrdered(catapult, seconds);
     if (c.launchStep < 0) return;
     c.isOrdered = 0;
 
-    const float since = static_cast<float>(global<s32>(calls::kStep) - c.launchStep) * kStepLength;
-    const float heading = callFloat(calls::kLaunchHeading, catapult, {c.orderedYaw});
+    const float since = static_cast<float>(global<s32>(exe::var::stepNumber) - c.launchStep) * kStepLength;
+    const float heading = callFloat(exe::fn::launch::heading, catapult, {c.orderedYaw});
     const float turns = cls->yawSpeed > 0.0f ? gapBetween(heading, c.rest.yaw) / cls->yawSpeed : 0.0f;
     const float raises = cls->pitchSpeed > 0.0f ? std::fabs(cls->launchPitch) / cls->pitchSpeed : 0.0f;
     const float ready = std::clamp(std::max(turns, raises + 1.0f), 1.0f, 4.0f) + kReadyAfterTurn;
     if (since > 1.0f && c.squadron.target && !c.isAnnounced && decidesHere()) {
         c.isAnnounced = 1;
         Message m;
-        route(catapult->unit.get(), call(calls::kPlaneAddedMessage, &m, {c.squadron.target.get()}), kCarrierList);
+        route(catapult->unit.get(), call(exe::fn::rack::planeAddedMessage, &m, {c.squadron.target.get()}), kCarrierList);
     }
     if (since < 2.0f) {
         c.wanted = {since < 1.0f ? c.rest.yaw : heading, c.rest.pitch};

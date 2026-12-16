@@ -23,17 +23,17 @@ inline void* newMemory(uint32_t size) { return cdecl_<void*, exe::fn::crt::newMe
 inline const Vec3* noVelocity() { return ptr<const Vec3>(exe::var::nowhere); }        // the game's (0, 0, 0)
 
 // ---- objects in the world
-inline bool isKind(const Entity* e, int32_t kind) { return vcall<bool, 0x5C>(e, kind); }
+inline bool isKind(const Entity* e, int32_t kind) { return vcall<bool, exe::slot::entity::isKind>(e, kind); }
 inline void refresh(Entity* e) { if (e->worldIsFresh == 0) thiscall<void, exe::fn::entity::refreshWorld>(e); }
 inline const Vec3& positionOf(Entity* e) { refresh(e); return e->world.place; }
 inline const Matrix& inverseOf(Entity* e) { return *thiscall<const Matrix*, exe::fn::entity::inverseOf>(e); }
-inline Vec3 velocityOf(const Entity* e) { alignas(16) Vec3 v; vcall<const Vec3*, 0x34>(e, &v); return v; }
-inline float bulkOf(const Entity* e) { return vcall<float, 0x54>(e); }       // ?
-inline const void* notHitBy(const Entity* owner) { return vcall<const void*, 0xB0>(owner); }       // what its own shots fly through
+inline Vec3 velocityOf(const Entity* e) { alignas(16) Vec3 v; vcall<const Vec3*, exe::slot::entity::velocityOf>(e, &v); return v; }
+inline float bulkOf(const Entity* e) { return vcall<float, exe::slot::entity::bulkOf>(e); }       // ?
+inline const void* notHitBy(const Entity* owner) { return vcall<const void*, exe::slot::entity::notHitBy>(owner); }       // what its own shots fly through
 // things on a moving deck: how far it has moved since the last fixed step ?
-inline bool movesBetweenSteps(const Entity* e) { return vcall<bool, 0x8C>(e); }
-inline const Matrix* movementSince(const Entity* e, Matrix* room) { return vcall<const Matrix*, 0x94>(e, room); }
-inline void* guardOf(const Entity* e) { return vcall<void*, 0x114>(e); }
+inline bool movesBetweenSteps(const Entity* e) { return vcall<bool, exe::slot::entity::movesBetweenSteps>(e); }
+inline const Matrix* movementSince(const Entity* e, Matrix* room) { return vcall<const Matrix*, exe::slot::entity::movementSince>(e, room); }
+inline void* guardOf(const Entity* e) { return vcall<void*, exe::slot::entity::guardOf>(e); }
 inline void remove(Entity* e, int32_t how) { thiscall<void, exe::fn::entity::remove>(e, how); }              // 1 burst, 2 its time is over ?
 inline void runsOut(Entity* e) { fastcall<void, exe::fn::entity::runsOut>(e, 0, 0); remove(e, 2); }
 inline bool areHostile(int32_t side, int32_t other) { return fastcall<int32_t, exe::fn::entity::areHostile>(ptr<void>(static_cast<uint32_t>(side)), static_cast<uint32_t>(other)) != 0; }
@@ -41,7 +41,7 @@ inline SideKnowledge* knowledgeOf(int32_t side) { return thiscall<SideKnowledge*
 // a random point of the object's hull; box = part of its size that counts, lean = more towards which end ?
 inline Vec3 pointOnHull(const Entity* e, const Vec3* box, const Vec3* middle, const float (&lean)[4]) {
     alignas(16) Vec3 point;
-    vcall<const Vec3*, 0x100>(e, &point, box, middle, lean[0], lean[1], lean[2], lean[3]);
+    vcall<const Vec3*, exe::slot::entity::pointOnHull>(e, &point, box, middle, lean[0], lean[1], lean[2], lean[3]);
     return point;
 }
 inline bool isComputerPlayer(int32_t player) { return player == kNobody || stdcall_<bool, exe::fn::entity::isComputerPlayer>(player); }
@@ -50,7 +50,7 @@ inline bool computerHolds(const Entity* unit, int32_t seat) { return thiscall<bo
 inline Entity* asSubmarine(const Entity* e) { return fastcall<Entity*, exe::fn::entity::asSubmarine>(e, 0); }
 inline Ship* asShip(const Entity* e) { return fastcall<Ship*, exe::fn::entity::asShip>(e, 0); }
 inline Entity* castSubmarine(const void* e) { return fastcall<Entity*, exe::fn::entity::castSubmarine>(e, 0); }
-inline Entity* directorTarget(const void* director) { return vcall<Entity*, 0x2C>(director); }
+inline Entity* directorTarget(const void* director) { return vcall<Entity*, exe::slot::director::target>(director); }
 inline bool isAtTorpedoDepth(const Entity* submarine) { return thiscall<bool, exe::fn::entity::isAtTorpedoDepth>(submarine); }       // near the surface
 inline float depthInFuture(const Entity* submarine, float seconds) { return thiscall<float, exe::fn::entity::depthInFuture>(submarine, seconds); }
 inline float groundHeight(const Entity* platform, float x, float z) { return thiscall<float, exe::fn::entity::groundHeight>(platform, x, z); }
@@ -59,8 +59,8 @@ inline void watch(Actor* object, ObserverLink* link) { link->object = object; fa
 
 // ---- parts of a model
 inline const Matrix& worldOf(Node* n) { if ((n->flags & kWorldIsFresh) == 0) thiscall<void, exe::fn::node::refreshWorld>(n); return n->world; }
-inline void setLocal(Node* n, const Matrix* m) { vcall<void, 0x38>(n, m); }
-inline void setPlace(Node* n, const Vec3* place) { vcall<void, 0x2C>(n, place); }
+inline void setLocal(Node* n, const Matrix* m) { vcall<void, exe::slot::node::setPose>(n, m); }
+inline void setPlace(Node* n, const Vec3* place) { vcall<void, exe::slot::node::setPlace>(n, place); }
 inline void addChild(Node* parent, Node* child) { thiscall<void, exe::fn::node::addChild>(parent, child); }
 inline void setVisibility(Node* n, float visible) { thiscall<void, exe::fn::node::setVisibility>(n, visible, 0); }
 inline const char* nameOf(Node* n) { return thiscall<const NativeString*, exe::fn::node::nameOf>(n)->text; }
@@ -81,18 +81,18 @@ inline Mount* mountOf(Gun* gun) {
 }
 inline bool setTarget(Gun* gun, const Angles& a) { return thiscall<bool, exe::fn::turningGun::orderAngles>(gun, a.yaw, a.pitch); }
 inline bool baseCanFire(Gun* gun, bool now) { return thiscall<bool, exe::fn::gun::baseCanFire>(gun, now); }
-inline bool canFireNow(Gun* gun) { return vcall<bool, 0x1D0>(gun, true); }
-inline void trigger(Gun* gun, bool held) { vcall<void, 0x1E8>(gun, held); }
-inline void fire(Gun* gun) { vcall<void, 0x1D8>(gun, 0, 0.0f, 0.0f); }
-inline void launch(Gun* gun) { vcall<void, 0x1F0>(gun); }                    // fires the order it was given
+inline bool canFireNow(Gun* gun) { return vcall<bool, exe::slot::gun::canFireNow>(gun, true); }
+inline void trigger(Gun* gun, bool held) { vcall<void, exe::slot::gun::trigger>(gun, held); }
+inline void fire(Gun* gun) { vcall<void, exe::slot::gun::fire>(gun, 0, 0.0f, 0.0f); }
+inline void launch(Gun* gun) { vcall<void, exe::slot::gun::launch>(gun); }                    // fires the order it was given
 inline void giveOrder(Gun* gun, ShotOrder* order) { thiscall<void, exe::fn::gun::giveOrder>(gun, order); }
 inline float torpedoDepthFor(Gun* tube) { return thiscall<float, exe::fn::gun::torpedoDepthFor>(tube); }
 inline void setReload(Gun* gun, int32_t barrel, float seconds, bool wholeTime) { thiscall<void, exe::fn::gun::setReload>(gun, barrel, seconds, wholeTime); }
 inline void rearm(Gun* gun, int32_t barrel, bool randomTime) { thiscall<void, exe::fn::gun::rearmBarrel>(gun, barrel, randomTime); }
 inline void spawnShot(Gun* gun, const Vec3* place, const Vec3* muzzle, const Vec3* direction, bool last) { thiscall<void, exe::fn::gun::spawnShot>(gun, place, muzzle, direction, static_cast<uint32_t>(last)); }
 inline void createShot(Gun* gun, const Vec3* place, const Vec3* direction, bool tracer) { thiscall<void, exe::fn::gun::createShot>(gun, place, direction, static_cast<uint32_t>(tracer)); }
-inline void gunReceivesShot(Gun* gun, Shot* shot) { vcall<void, 0x1E4>(gun, shot); }
-inline void shotDirection(Gun* gun, Vec3* out, const Vec3* wanted) { vcall<void, 0x1E0>(gun, out, wanted); }
+inline void gunReceivesShot(Gun* gun, Shot* shot) { vcall<void, exe::slot::gun::receivesShot>(gun, shot); }
+inline void shotDirection(Gun* gun, Vec3* out, const Vec3* wanted) { vcall<void, exe::slot::gun::shotDirection>(gun, out, wanted); }
 inline void syncAnimation(Gun* gun, float seconds) { thiscall<void, exe::fn::gun::syncAnimation>(gun, seconds); }
 inline void updateRecoil(Gun* gun, float seconds) { thiscall<void, exe::fn::gun::updateRecoil>(gun, seconds); }
 inline void showState(Gun* gun) { thiscall<void, exe::fn::gun::showState>(gun); }
@@ -103,24 +103,24 @@ inline void fixedStepOfTurret(Gun* gun, float seconds) { thiscall<void, exe::fn:
 inline void stopFiringEffects(Gun* gun) { thiscall<void, exe::fn::gun::stopFiringEffects>(gun); }
 inline void startFeel(Ammunition* a, Gun* gun) { thiscall<void, exe::fn::gun::startFeel>(a, gun); }
 inline void stopFeel(Ammunition* a, Gun* gun) { thiscall<void, exe::fn::gun::stopLoopedEffect>(a, gun); }
-inline bool hasAmmunition(Unit* unit, GunClass* cls) { return vcall<bool, 0x1F4>(unit, cls); }
-inline void useAmmunition(Unit* unit, GunClass* cls) { vcall<void, 0x1F8>(unit, cls); }
-inline void tellFireEffect(Unit* unit, Gun* gun, Effect* effect) { vcall<void, 0x200>(unit, gun, effect); }
+inline bool hasAmmunition(Unit* unit, GunClass* cls) { return vcall<bool, exe::slot::unit::hasAmmunition>(unit, cls); }
+inline void useAmmunition(Unit* unit, GunClass* cls) { vcall<void, exe::slot::unit::useAmmunition>(unit, cls); }
+inline void tellFireEffect(Unit* unit, Gun* gun, Effect* effect) { vcall<void, exe::slot::unit::tellFireEffect>(unit, gun, effect); }
 inline float torpedoPauseFor(Unit* unit) { return thiscall<float, exe::fn::gun::torpedoPauseFor>(settings(), unit); }
 inline void damageDevice(Gun* gun, float damage) { thiscall<void, exe::fn::gun::damageDevice>(gun, damage); }
-inline bool messageIsKind(const void* message, int32_t kind) { return vcall<bool, 0xC>(message, kind); }
-inline void tellDestroyed(Gun* gun, bool destroyed) { vcall<void, 0x1B4>(gun, static_cast<uint32_t>(destroyed)); }
+inline bool messageIsKind(const void* message, int32_t kind) { return vcall<bool, exe::slot::message::isKind>(message, kind); }
+inline void tellDestroyed(Gun* gun, bool destroyed) { vcall<void, exe::slot::gun::tellDestroyed>(gun, static_cast<uint32_t>(destroyed)); }
 inline void showParts(Gun* gun, bool visible) { thiscall<void, exe::fn::gun::showParts>(gun, static_cast<uint32_t>(visible)); }
 inline void cancelRemoval(Gun* gun) { thiscall<void, exe::fn::gun::cancelRemoval>(gun); }
 inline void listWeaponsAgain(Unit* unit) { thiscall<void, exe::fn::gun::listWeaponsAgain>(unit); }
 inline GunClass* loadedClass(GunClass* cls) { return fastcall<GunClass*, exe::fn::gun::loadedClass>(cls, addressOf(cls) & 0xFFFFFF00u); }
 
 // ---- crews
-inline Actor* targetOf(const Crew* crew) { return vcall<Actor*, 0x44>(crew); }
-inline void forgetTarget(Crew* crew) { vcall<void, 0x38>(crew, nullptr); }
+inline Actor* targetOf(const Crew* crew) { return vcall<Actor*, exe::slot::crew::targetOf>(crew); }
+inline void forgetTarget(Crew* crew) { vcall<void, exe::slot::crew::forgetTarget>(crew, nullptr); }
 inline Actor* orderedTarget(Crew* crew) { return thiscall<Actor*, exe::fn::crew::orderedTarget>(&crew->ordered); }
-inline bool acceptsTarget(const Crew* crew, const Entity* target) { return vcall<bool, 0x1C>(crew, target); }
-inline float scatterFactorOf(const void* crewOrPilot) { return vcall<float, 0x24>(crewOrPilot); }
+inline bool acceptsTarget(const Crew* crew, const Entity* target) { return vcall<bool, exe::slot::crew::acceptsTarget>(crew, target); }
+inline float scatterFactorOf(const void* crewOrPilot) { return vcall<float, exe::slot::crew::scatterFactorOf>(crewOrPilot); }
 inline void rest(Crew* crew, float seconds, Gun* gun) { thiscall<void, exe::fn::crew::rest>(crew, seconds, gun); }     // pauses between bursts ?
 inline void holdTrigger(SpotCrew* crew, bool wish, float seconds) { thiscall<void, exe::fn::crew::holdTrigger>(crew, static_cast<uint32_t>(wish), seconds); }
 inline void newError(ShellCrew* crew) { thiscall<void, exe::fn::crew::newError>(crew); }
@@ -144,28 +144,28 @@ inline ShotOrder* flakOrder(void* room) { *static_cast<ShotOrder*>(room) = {exe:
 inline ShotOrder* torpedoOrder(void* room, float heading, float depth, const Entity* ship) { return thiscall<ShotOrder*, exe::fn::shotOrder::torpedoOrder>(room, heading, depth, ship); }
 inline void destroyOrder(ShotOrder* order) { vcall<void, 0>(order, 1); }
 inline void readOrder(ShotOrder* order, void* reader) { vcall<void, 4>(order, reader); }
-inline void readType(void* reader, NativeString* out) { vcall<void, 0x10>(reader, 0, ptr<const char>(exe::var::strings::type), 0, out); }      // field "Type"
-inline void readSnapshot(void* snapshot, const void* current) { vcall<void, 0x14>(snapshot, current); }
+inline void readType(void* reader, NativeString* out) { vcall<void, exe::slot::reader::readField>(reader, 0, ptr<const char>(exe::var::strings::type), 0, out); }      // field "Type"
+inline void readSnapshot(void* snapshot, const void* current) { vcall<void, exe::slot::snapshot::read>(snapshot, current); }
 
 // ---- shots
 inline Shot* makeShot(ShotClass* cls, int32_t side, const Vec3* place, const Vec3* direction, bool tracer, bool nearPlayer, ShotOrder* order) {
-    return vcall<Shot*, 0x20>(cls, 0, side, place, direction, static_cast<uint32_t>(tracer), static_cast<uint32_t>(nearPlayer), order);
+    return vcall<Shot*, exe::slot::shotClass::makeShot>(cls, 0, side, place, direction, static_cast<uint32_t>(tracer), static_cast<uint32_t>(nearPlayer), order);
 }
-inline void countAs(Shot* shot, float shots) { vcall<void, 0x20>(shot, shots); }
-inline void setLook(Shot* shot, const Vec3* size, const Vec3* turning) { vcall<void, 0x34>(shot, size, turning); }               // ?
+inline void countAs(Shot* shot, float shots) { vcall<void, exe::slot::shot::countAs>(shot, shots); }
+inline void setLook(Shot* shot, const Vec3* size, const Vec3* turning) { vcall<void, exe::slot::shot::setLook>(shot, size, turning); }               // ?
 inline void addShot(Unit* unit, Shot* shot) { thiscall<uint32_t, exe::fn::shot::addShot>(unit, shot); }
 inline void spareOwner(Shot* shot, float seconds) { thiscall<void, exe::fn::shot::spareOwner>(shot, seconds); }
 inline void steer(Torpedo* torpedo, float seconds) { thiscall<void, exe::fn::shot::steer>(torpedo, seconds); }
 inline void setOwner(Shot* shot, const Entity* owner) { thiscall<void, exe::fn::shot::setOwner>(shot, owner); }
 inline uint32_t shooterIdOf(const Actor* unit) { return vcall<uint32_t, 0>(&unit->identityPart); }
-inline bool isInWater(const Shot* shot) { return vcall<uint32_t, 0x2C>(shot) != 0; }
-inline bool mayEnterWater(const Shot* shot) { return vcall<bool, 0x30>(shot); }
-inline void entersWater(Shot* shot) { vcall<void, 0x28>(shot, 1); }
-inline void leavesWater(Shot* shot) { vcall<void, 0x24>(shot, 1); }
-inline void fallStep(Shell* shell, float seconds) { vcall<void, 0x11C>(shell, seconds); }
-inline void waterStep(Shell* shell, float seconds) { vcall<void, 0x120>(shell, seconds); }
-inline void fallStep(Bomb* bomb, float seconds) { vcall<void, 0x19C>(bomb, seconds); }
-inline void waterStep(Bomb* bomb, float seconds) { vcall<void, 0x1A0>(bomb, seconds); }
+inline bool isInWater(const Shot* shot) { return vcall<uint32_t, exe::slot::shot::isInWater>(shot) != 0; }
+inline bool mayEnterWater(const Shot* shot) { return vcall<bool, exe::slot::shot::mayEnterWater>(shot); }
+inline void entersWater(Shot* shot) { vcall<void, exe::slot::shot::entersWater>(shot, 1); }
+inline void leavesWater(Shot* shot) { vcall<void, exe::slot::shot::leavesWater>(shot, 1); }
+inline void fallStep(Shell* shell, float seconds) { vcall<void, exe::slot::shell::fallStep>(shell, seconds); }
+inline void waterStep(Shell* shell, float seconds) { vcall<void, exe::slot::shell::waterStep>(shell, seconds); }
+inline void fallStep(Bomb* bomb, float seconds) { vcall<void, exe::slot::bomb::fallStep>(bomb, seconds); }
+inline void waterStep(Bomb* bomb, float seconds) { vcall<void, exe::slot::bomb::waterStep>(bomb, seconds); }
 inline void shellStep(Shell* shell, float seconds) { thiscall<void, exe::fn::shot::shellStep>(&shell->tickPart, seconds); }
 inline void flakBursts(FlakShell* shell, bool planned) { thiscall<void, exe::fn::shot::flakBursts>(shell, static_cast<uint32_t>(planned)); }
 inline void endEffect(void* effect, const Vec3* place, const Vec3* direction) { fastcall<uint32_t, exe::fn::shot::endEffect>(effect, addressOf(place), direction); }
@@ -210,7 +210,7 @@ inline uint32_t shotHits(Shot* shot, bool decides, bool shows, const HitReport* 
     return fastcall<uint32_t, exe::fn::hit::shotHits>(shot, static_cast<uint32_t>(decides), static_cast<uint32_t>(shows), report, what, still);
 }
 inline void planeHitsWater(Plane* plane) { thiscall<void, exe::fn::hit::planeHitsWater>(plane); }
-inline bool wheelsTouch(const Plane* plane) { return vcall<bool, 0x38>(&plane->wheels); }                                         // ?
+inline bool wheelsTouch(const Plane* plane) { return vcall<bool, exe::slot::planeWheels::touch>(&plane->wheels); }                                         // ?
 inline uint32_t testLines(bool decides, bool shows, FlightLines* lines, Shot* shot, Entity* owner, ShotClass* cls, const void* still, const void* last) {
     return fastcall<uint32_t, exe::fn::hit::testLines>(ptr<void>(decides), shows, lines, shot, owner, cls, still, last);
 }
@@ -221,8 +221,7 @@ inline void testHit(bool decides, bool shows, const Vec3& from, const Vec3& to, 
 // ---- messages to the other players
 struct Message { uint32_t vtable; int32_t users; uint8_t unknown08[8], code, unknown11[3]; uint32_t sender; uint16_t value18; uint8_t value1A, unknown1B, value1C, unknown1D[3]; };
 static_assert(sizeof(Message) == 0x20);
-enum MessageCode : int32_t { kFireOnceMessage = 0xAD, kTriggerMessage = 0xAF };
-constexpr uint32_t kFireOnceVtable = exe::vtable::FireOnceMessage, kTriggerVtable = exe::vtable::TriggerMessage, kMessageVtable = exe::vtable::Message;
+enum MessageCode : int32_t { kFireOnceMessage = 173, kTriggerMessage = 175 };
 inline void startMessage(Message* m, int32_t code, uint32_t vtable) {
     thiscall<void, exe::fn::message::construct>(m, code);
     m->users = 1; m->value18 = 0; m->value1A = 0; m->value1C = 0; m->vtable = vtable;

@@ -7,8 +7,8 @@
 namespace mission {
 namespace {
 using Sizes = game::Array<ScreenSize>;
-Sizes& screenSizes() { return game::global<Sizes>(calls::kScreenSizes); }
-void* renderer() { return game::global<Ref<void>>(calls::kRenderer).get(); }
+Sizes& screenSizes() { return game::global<Sizes>(exe::var::mission::screenSizes); }
+void* renderer() { return game::global<Ref<void>>(exe::var::mission::renderer).get(); }
 template <class T> T& inRenderer(u32 at) { return *reinterpret_cast<T*>(static_cast<u8*>(renderer()) + at); }
 template <class T> void copyArray(game::Array<T>& to, const game::Array<T>& from) {
     to.resize(0);
@@ -23,14 +23,14 @@ s32 placeOf(const Sizes& sizes, ScreenSize size) {
 std::string readText(const char* path) {
     enum { kFromStart, kFromEnd = 2 };
     const OwnedString name(path), mode("rt");
-    const u32 file = call(calls::kOpenFile, 0, {name.text(), mode.text()});
+    const u32 file = call(exe::fn::mission::openFile, 0, {name.text(), mode.text()});
     if (!file) return {};
-    call(calls::kSeekFile, 0, {file, 0, kFromEnd});
-    const u32 size = call(calls::kPlaceInFile, 0, {file});
-    call(calls::kSeekFile, 0, {file, 0, kFromStart});
+    call(exe::fn::mission::seekFile, 0, {file, 0, kFromEnd});
+    const u32 size = call(exe::fn::mission::placeInFile, 0, {file});
+    call(exe::fn::mission::seekFile, 0, {file, 0, kFromStart});
     void* data = game::allocate(size);
-    const u32 done = call(calls::kReadFromFile, 0, {data, 1, size, file});
-    call(calls::kCloseFile, 0, {file});
+    const u32 done = call(exe::fn::mission::readFromFile, 0, {data, 1, size, file});
+    call(exe::fn::mission::closeFile, 0, {file});
     const std::string text(static_cast<const char*>(data), done);
     game::release(data);
     return text;
@@ -147,25 +147,25 @@ void Settings::loadFile(std::string_view text) {
 void Settings::load() {
     findLanguages();
     copyArray(screenSizes(), inRenderer<Sizes>(0x1C));
-    const auto highestModel = [] { return call<s32>(calls::kHighestShaderModel, renderer()); };
+    const auto highestModel = [] { return call<s32>(exe::fn::mission::highestShaderModel, renderer()); };
     shaderModel = highestModel();
     OwnedString path;
-    call(calls::kOptionsPath, this, {&path});
+    call(exe::fn::mission::optionsPath, this, {&path});
     if (const std::string text = readText(path.text()); !text.empty()) loadFile(text);
     else {                                                                // the first start
         isFullscreen = 1;
         screen = desktopSize();
         if (const s32 place = placeOf(screenSizes(), screen); place >= 0) screenPlace = place;
         if (const char* name = languageOfInstaller()) choose(name);
-        call(calls::kWriteOptionsText, this);
+        call(exe::fn::mission::writeOptionsText, this);
     }
     if (shaderModel < 1) shaderModel = highestModel();
     shaderModel = std::min(shaderModel, highestModel());
     leaveOutWhatTheCardCannot();
 
-    constexpr u32 kFloatColors = 0x71, kPlainColors = 0x15;               // formats of Direct3D
-    call(calls::kListAntialias, renderer(), {hasFloatColors ? kFloatColors : kPlainColors});
-    auto& samples = game::global<game::Array<s32>>(calls::kAntialiasList);
+    constexpr u32 kFloatColors = 113, kPlainColors = 21;               // formats of Direct3D
+    call(exe::fn::mission::listAntialias, renderer(), {hasFloatColors ? kFloatColors : kPlainColors});
+    auto& samples = game::global<game::Array<s32>>(exe::var::mission::antialiasList);
     copyArray(samples, inRenderer<game::Array<s32>>(0x28));
     for (s32 i = 0; i < samples.count; ++i) if (samples[i] == antialias) antialiasPlace = i;
     antialiasPlace = std::min(antialiasPlace, samples.count - 1);
@@ -173,7 +173,7 @@ void Settings::load() {
 }
 void Settings::leaveOutWhatTheCardCannot() {
     struct Card { u8 unknown00[0x28]; u32 pixelShader; };
-    constexpr int kCardSlot = 0x41;
+    constexpr int kCardSlot = 65;
     constexpr u32 kPixelShader2 = 0x200;
     if (callVirtual<Card*>(renderer(), kCardSlot)->pixelShader >= kPixelShader2) return;
     hasShadows = hasUnitShadows = 0;
@@ -193,9 +193,9 @@ void listUnits() {
         {"KW", "W", 1000}, {"Hp", "W", 746.043f}, {"DEG", "RAD", 0.0174532924f},
         {"min", "s", 60}, {"min", "sec", 60}, {"h", "min", 60}, {"h", "s", 3600}, {"h", "sec", 3600},
     };
-    s32& count = game::global<s32>(calls::kUnitTableCount);
+    s32& count = game::global<s32>(exe::var::mission::unitTableCount);
     for (const Pair& pair : kPairs) {
-        UnitPair& entry = (&game::global<UnitPair>(calls::kUnitTable))[count++];
+        UnitPair& entry = (&game::global<UnitPair>(exe::vtable::Unit))[count++];
         setRef(entry.from, pair.from);
         setRef(entry.to, pair.to);
         entry.factor = pair.factor;

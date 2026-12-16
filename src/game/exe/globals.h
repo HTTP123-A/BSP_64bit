@@ -138,4 +138,35 @@ inline u32& updateSubmarine() { return variable<u32>(0xF8D39C); }
 namespace buoys {
 inline s32& count() { return variable<s32>(0xF874F4); }   // ? buoys counted in buildings.cpp
 }  // namespace buoys
+namespace weaponGroups {
+inline -& red() { return variable<->(0xE192F4); }   // lifted
+}  // namespace weaponGroups
+namespace mission {
+inline -& partyNames() { return variable<->(0xE0B080); }   // lifted
+inline -& awards() { return variable<->(0xE19900); }   // lifted; pointer to the list of medals; its map starts at +10
+inline -& sounds() { return variable<->(0xF8BBD8); }   // lifted
+inline -& dialogs() { return variable<->(0xF8BBCC); }   // lifted
+inline -& loudness() { return variable<->(0xF889A0); }   // lifted
+inline -& windowIsAway() { return variable<->(0xE188AE); }   // lifted
+inline -& pausedForWindow() { return variable<->(0xE188BC); }   // lifted
+inline -& languages() { return variable<->(0xF88974); }   // lifted
+inline -& screenSizes() { return variable<->(0xF8895C); }   // lifted
+inline -& antialiasList() { return variable<->(0xF88968); }   // lifted
+inline -& fileSystem() { return variable<->(0x109CEEC); }   // lifted
+inline -& unitTableCount() { return variable<->(0xF88BC0); }   // lifted
+inline -& objectiveLists() { return variable<->(0xE196CC); }   // lifted
+inline -& lastMissionName() { return variable<->(0xE19798); }   // lifted
+inline -& lastMissionTitle() { return variable<->(0xE197A0); }   // lifted
+inline -& unitStock() { return variable<->(0xE18680); }   // lifted
+inline -& translator() { return variable<->(0xF8BC4C); }   // lifted
+inline -& storage() { return variable<->(0x109CECC); }   // lifted; pointer
+inline -& scrambled() { return variable<->(0x109CEE4); }   // lifted
+inline -& numberOfReference() { return variable<->(0x109CEDC); }   // lifted
+inline -& whenDone() { return variable<->(0xF87458); }   // lifted
+inline -& rewritesCheckpoint() { return variable<->(0xF87455); }   // lifted
+inline -& whenSettingsRead() { return variable<->(0xF88958); }   // lifted
+inline -& renderer() { return variable<->(0xF8D394); }   // lifted; pointer
+inline -& entityIds() { return variable<->(0xF89A08); }   // lifted
+inline -& otherEntityIds() { return variable<->(0xF89A5C); }   // lifted
+}  // namespace mission
 }  // namespace exe

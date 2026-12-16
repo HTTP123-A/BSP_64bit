@@ -100,10 +100,10 @@ struct Scene {
         storage[8] = static_cast<u8>(r.chance(70) ? 0 : 1 + r.below(2));
         storage[0x40] = r.chance(85);
         *reinterpret_cast<u32*>(storage + 0x30) = r.chance(50) ? addressOf(allocate(16)) : 0;
-        game::global<u32>(calls::kStorage) = addressOf(storage);
+        game::global<u32>(::game::exe::var::mission::storage) = addressOf(storage);
         u8* permission = fresh<u8>(0x140);
         permission[0x120] = r.chance(80);
-        game::global<u32>(calls::kCanSave) = addressOf(permission);
+        game::global<u32>(::game::exe::var::users) = addressOf(permission);
         s32* list = fresh<s32>(60);
         list[2] = 50;
         for (int i = 0; i < 50; ++i) list[4 + i] = i;
@@ -138,9 +138,9 @@ template <class Make> void onCheckpoints(const char* name, u32 function, Make ma
 void checkpoints() {
     resetGlobals = true;
     standIn(kAppendToFile, appendToFile);
-    standIn(calls::kStorageRead, readFile); standIn(calls::kStorageWriteOne, requestWrite); standIn(calls::kAfterStorage, afterwards);
-    standIn(calls::kCloseScripts, closeScripts);
-    standIn(calls::kUnitClasses, unitClasses); standIn(calls::kUnitClass, unitClass); standIn(calls::kTranslate, translate); standIn(calls::kCheckpoints, theCheckpoints);
+    standIn(::game::exe::fn::mission::storageRead, readFile); standIn(::game::exe::fn::mission::storageWriteOne, requestWrite); standIn(::game::exe::fn::mission::afterStorage, afterwards);
+    standIn(::game::exe::fn::mission::closeScripts, closeScripts);
+    standIn(::game::exe::fn::mission::unitClasses, unitClasses); standIn(::game::exe::fn::mission::unitClass, unitClass); standIn(::game::exe::fn::mission::translate, translate); standIn(::game::exe::fn::mission::checkpoints, theCheckpoints);
     for (auto [name, function] : {std::pair{"Checkpoints::refresh", 0x4374F0u}, {"Checkpoints::clear", 0x437C70u}, {"Checkpoints::save", 0x438020u}, {"Checkpoints::writeAll", 0x435F40u}, {"Checkpoints::writeOthers", 0x437250u}})
         onCheckpoints(name, function, [=](Run& call, Scene& s) { call(function, s.checkpoints); });
     onCheckpoints("saveNow", 0x4389F0, [](Run& call, Scene&) { call(0x4389F0, 0); });
@@ -163,8 +163,8 @@ void checkpoints() {
         ScriptGlobals globals;
         const ScriptValue all(globals, "BSP_Chk_Save");
         ScriptValue *key = new (fresh<u8>(0x14)) ScriptValue, *value = new (fresh<u8>(0x14)) ScriptValue, *to = new (fresh<u8>(0x14)) ScriptValue(globals, "saved");
-        game::call(calls::kFirstPair, &all, {key, value});
-        if (!game::call<bool>(calls::kPairsOver, &all, {key})) call(function, s.checkpoints, {to, key, value});
+        game::call(::game::exe::fn::mission::firstPair, &all, {key, value});
+        if (!game::call<bool>(::game::exe::fn::mission::pairsOver, &all, {key})) call(function, s.checkpoints, {to, key, value});
         run("loaded = saved");
     });
     onCheckpoints("writePair", 0x435D30, [](Run& call, Scene& s) {
@@ -172,17 +172,17 @@ void checkpoints() {
         const ScriptValue all(globals, "BSP_Chk_Save");
         ScriptValue *key = new (fresh<u8>(0x14)) ScriptValue, *value = new (fresh<u8>(0x14)) ScriptValue;
         FileWriter* writer = fresh<FileWriter>();
-        writer->table = calls::kFileWriterTable;
-        game::call(calls::kFirstPair, &all, {key, value});
-        if (!game::call<bool>(calls::kPairsOver, &all, {key})) call(0x435D30, s.checkpoints, {writer, key, value});
+        writer->table = ::game::exe::vtable::FileWriter;
+        game::call(::game::exe::fn::mission::firstPair, &all, {key, value});
+        if (!game::call<bool>(::game::exe::fn::mission::pairsOver, &all, {key})) call(0x435D30, s.checkpoints, {writer, key, value});
     });
     // what was saved comes back: written by one side, read by the same side
     compare("a checkpoint, saved and read again", 0, 80, [](Run& call, Random& r) {
         isOwnRun = call.own;
         Scene scene(r);
-        game::global<u8*>(calls::kCanSave);
-        x32::gp<u8>(game::global<u32>(calls::kCanSave))[0x120] = 1;
-        u8* storage = x32::gp<u8>(game::global<u32>(calls::kStorage));
+        game::global<u8*>(::game::exe::var::users);
+        x32::gp<u8>(game::global<u32>(::game::exe::var::users))[0x120] = 1;
+        u8* storage = x32::gp<u8>(game::global<u32>(::game::exe::var::mission::storage));
         storage[8] = 0; storage[0x40] = 1;
         profile().saveName.assign("player");
         scene.checkpoints[0x18] = 1;
@@ -233,7 +233,7 @@ std::string someAwards(Random& r) {
 }
 void tableFiles() {
     resetGlobals = true;
-    standIn(calls::kRunFile, runTableFile); standIn(calls::kOpenScripts, openTableScripts); standIn(calls::kEndScripts, endTableScripts);
+    standIn(::game::exe::fn::mission::runFile, runTableFile); standIn(::game::exe::fn::mission::openScripts, openTableScripts); standIn(::game::exe::fn::mission::endScripts, endTableScripts);
     compare("loadAwards", 0x6B9450, 60, [](Run& run, Random& r) {
         World world(r);
         newState(world);
@@ -243,7 +243,7 @@ void tableFiles() {
         run(0x6B9450, table);
         std::string s = notes() + say("%d %d ", *reinterpret_cast<s32*>(table + 0x1C), run.result == addressOf(table));
         for (const String& name : *reinterpret_cast<Vector<String>*>(table)) {
-            const Award& a = *call<Award*>(calls::kFindAward, table + 0x10, {&name});
+            const Award& a = *call<Award*>(::game::exe::fn::mission::findAward, table + 0x10, {&name});
             s += describe(name) + say(" %d %u %d %d ", a.id, a.isRepeated, a.points, a.consoleId);
             for (const String* text : {&a.title, &a.description, &a.picture, &a.sound, &a.unlockKind}) s += describe(*text);
             for (s32 number : a.unlocks) s += say(" u%d", number);

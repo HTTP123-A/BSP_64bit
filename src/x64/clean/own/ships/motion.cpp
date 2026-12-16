@@ -4,7 +4,7 @@
 namespace ships {
 namespace {
 constexpr u32 kVehiclePart = 0x310;
-constexpr Kind kFastBoat{0xE};                                               // a torpedo boat
+constexpr Kind kFastBoat{14};                                               // a torpedo boat
 Ship* shipOf(u8* vehiclePart) { return reinterpret_cast<Ship*>(vehiclePart - kVehiclePart); }
 
 // ---- timers
@@ -96,7 +96,7 @@ void drive(Ship* ship, float seconds) {
     if (ship->isDead) throttle = 0.0f;
     float speed = ship->topSpeed * modifier(kShipSpeedModifier, ship) * throttle * (engineRuns ? 1.0f : 0.0f);
     HullBody* const body = bodyOf(ship);
-    vcall<void, 0>(body, seconds);
+    vcall<void, exe::slot::body::step>(body, seconds);
     if (ship->is(kFastBoat)) boost(static_cast<FastBoat*>(ship), speed, seconds);
     if (!isInWater) return;
     thiscall<void, ::game::exe::fn::ship::drive>(body, speed, seconds);
@@ -121,12 +121,12 @@ void stepShip(u8* vehiclePart, float seconds) {
     else if (sink(ship, seconds)) return;
     if (isGuided(ship)) followEstimate(ship);
     drive(ship, seconds);
-    vcall<void, 0x1EC>(ship, seconds);                                       // what its family does besides
+    vcall<void, exe::slot::unit::familyStep>(ship, seconds);                                       // what its family does besides
     const float* const forward = ship->matrix().forward;
     ship->heading = std::atan2(forward[0], forward[2]);
     const float turn = yawRateNow(ship, ship->helm.rudder);
     const Vec3& place = ship->place();
-    thiscall<void, ::game::exe::fn::unitWake::appendSample>(&ship->wake, &place, vcall<float, 0x50>(ship), turn);
+    thiscall<void, ::game::exe::fn::unitWake::appendSample>(&ship->wake, &place, vcall<float, exe::slot::unit::heading>(ship), turn);
     if (thiscall<bool, ::game::exe::fn::entity::isOccupantOwner>(ship) && (ship->formationPause -= seconds) < 0.0f) {                 // it leads a formation
         ship->formationPause += settings().formationPause;
         thiscall<void, ::game::exe::fn::formation::step>(ship->formation.get());

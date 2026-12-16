@@ -2,6 +2,7 @@
 #include "site_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
+namespace ships { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace ships {
 namespace {
 constexpr u32 kVehiclePart = 0x310;
@@ -33,8 +34,7 @@ void beginLanding(LandingShip* ship, Unit* landingPlace, Unit* base) {
     thiscall<void, ::game::exe::fn::landingTroopManager::launchTroops>(reinterpret_cast<const Ref<void>*>(reinterpret_cast<const u8*>(theGame()) + 0x21D0)->get(), landingPlace, base, ship);       // the soldiers
     if (isGuestNow()) return;
     const MoveTarget target{0, 1, {}, {}, landingPlace->place(), 0.0f};
-    constexpr u32 kMoveCommand = ::game::exe::var::ship::moveCommand;
-    thiscall<void, ::game::exe::fn::unit::orderGiven>(ship, kMoveCommand, &target, 1);
+    thiscall<void, ::game::exe::fn::unit::orderGiven>(ship, exe::var::ship::moveCommand, &target, 1);
 }
 struct LandingEntry { Ref<u8> unit, unknown04, otherUnit; };
 void leaveLandingPlace(const u8* place) {                                    // its craft is gone: the soldiers of every entry stop

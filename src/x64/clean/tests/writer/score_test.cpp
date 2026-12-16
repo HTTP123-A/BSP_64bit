@@ -62,7 +62,7 @@ Scoring* newScoring(World& world, Random& r) {
     }
     setRef(world.game->world, fresh<mission::World>());
     setRef(world.game->world->units, before);
-    game::global<float>(calls::kTime) = 123.5f;
+    game::global<float>(::game::exe::var::gameTime) = 123.5f;
     return s;
 }
 std::string show(const World& world, const Scoring& s) {
@@ -135,7 +135,7 @@ Hit* newFight(World& world, Random& r) {
         if (r.chance(30)) valueOf(record.awards, r.chance(50) ? "RUA_KU" : "RUA_LBU") = 1;
         valueOf(record.awards, "Counter_RUA_DU") = r.below(3) * 20 - 1 + r.below(2); valueOf(record.awards, "Counter_RUA_DBU") = r.below(3) * 20 - 1 + r.below(2);
     }
-    game::global<u32>(calls::kAwards) = 0x2000;
+    game::global<u32>(::game::exe::var::mission::awards) = 0x2000;
     Hit* hit = fresh<Hit>();
     setRef(hit->source, r.chance(95) ? world.unit(r) : nullptr);
     hit->extraDamage = static_cast<u8>(r.below(9)); hit->damage = r.number(-20, 90); hit->damage2 = r.number(0, 9); hit->damage3 = r.number(0, 9);
@@ -162,8 +162,8 @@ template <class Make> void onFight(const char* name, u32 function, Make make) {
     });
 }
 void fights() {
-    standIn(calls::kFreshPlace, freshenPlace); standIn(calls::kUnitHealth, healthOfUnit); standIn(calls::kHasDepthCharges, depthCharges); standIn(0x4254B0, log);
-    standIn(calls::kFindAward, findAward); standIn(calls::kGrantAward, grantAward);
+    standIn(::game::exe::fn::entity::refreshWorld, freshenPlace); standIn(::game::exe::fn::entity::health, healthOfUnit); standIn(::game::exe::fn::plane::isKamikaze, depthCharges); standIn(0x4254B0, log);
+    standIn(::game::exe::fn::mission::findAward, findAward); standIn(::game::exe::fn::mission::grantAward, grantAward);
     onFight("Scoring::recordKill", 0x91BDA0, [](Run& run, Random&, Scoring* s, Unit* victim, Hit*) { run(0x91BDA0, s, {victim}); });
     onFight("Scoring::recordHit", 0x915F20, [](Run& run, Random&, Scoring* s, Unit* victim, Hit* hit) { run(0x915F20, s, {victim, hit}); });
     onFight("Scoring::recordFailure", 0x913D80, [](Run& run, Random& r, Scoring* s, Unit* victim, Hit* hit) { run(0x913D80, s, {victim, hit, r.chance(60) ? 8 : 3}); });
@@ -192,8 +192,8 @@ void countAchievements(Run& run, Random& r, World& world) {
         story.isKillCredited = r.chance(70); story.isNoEnemy = r.chance(20);
         record.hitStories.insert(story, StoryOrder());
     }
-    UnitNumbers& numbers = game::global<UnitNumbers>(calls::kEntityIds);
-    UnitNumbers& others = game::global<UnitNumbers>(calls::kOtherEntityIds);
+    UnitNumbers& numbers = game::global<UnitNumbers>(::game::exe::var::mission::entityIds);
+    UnitNumbers& others = game::global<UnitNumbers>(::game::exe::var::mission::otherEntityIds);
     numbers.first = 1; numbers.end = 4; others.first = 4; others.end = 10;
     setRef(numbers.entries, fresh<UnitNumbers::Entry>(20)); setRef(others.entries, fresh<UnitNumbers::Entry>(20));
     for (int i = 1; i < 10; ++i) {
@@ -203,13 +203,13 @@ void countAchievements(Run& run, Random& r, World& world) {
     }
     record.units14C.clear();
     for (int i = r.below(4); i-- > 0;) record.units14C.append({static_cast<u16>(1 + r.below(9)), 0, r.number(0, 20)});
-    game::global<float>(calls::kTime) = r.number(8, 22);
+    game::global<float>(::game::exe::var::gameTime) = r.number(8, 22);
     for (const char* name : {"GA_PL", "GA_AO", "RUA_FU"}) if (r.chance(25)) valueOf(record.awards, name) = 1;
     notes().clear();
     run(0x912A60, &record);
 }
 void achievements() {
-    standIn(calls::kFindAward, smallAward); standIn(calls::kGrantAward, grantAward);
+    standIn(::game::exe::fn::mission::findAward, smallAward); standIn(::game::exe::fn::mission::grantAward, grantAward);
     compare("ScoreRecord::countAchievements", 0x912A60, 400, [](Run& run, Random& r) {
         World world(r);
         newStore();
@@ -226,9 +226,9 @@ Group achievementGroup("achievements", achievements);
 void isSignedIn(Cpu& c) { leave(c, 0, x32::gp<u8>(c.ecx)[8]); }
 
 void scores() {
-    standIn(calls::kDamagePoints, damagePoints); standIn(calls::kKillPoints, killPoints); standIn(calls::kSuicidePoints, suicidePoints);
-    standIn(calls::kFindAward, findAward); standIn(calls::kGrantAward, grantAward); standIn(calls::kGlobalConfig, config); standIn(calls::kNotifyUnit, notifyUnit);
-    standIn(calls::kSyncProfileCounters, quiet); standIn(calls::kResetOnlineStatistics, quiet);
+    standIn(::game::exe::fn::mission::damagePoints, damagePoints); standIn(::game::exe::fn::mission::killPoints, killPoints); standIn(::game::exe::fn::mission::suicidePoints, suicidePoints);
+    standIn(::game::exe::fn::mission::findAward, findAward); standIn(::game::exe::fn::mission::grantAward, grantAward); standIn(::game::exe::fn::score::settings, config); standIn(::game::exe::fn::mission::notifyUnit, notifyUnit);
+    standIn(::game::exe::fn::mission::syncProfileCounters, quiet); standIn(::game::exe::fn::mission::resetOnlineStatistics, quiet);
 
     onRecord("ScoreRecord::construct", 0x91CE90, [](Run& run, Random&, World&) {
         auto* o = reinterpret_cast<ScoreRecord*>(std::memset(allocate(sizeof(ScoreRecord)), 0xCD, sizeof(ScoreRecord)));
@@ -317,7 +317,7 @@ void scores() {
         *reinterpret_cast<u32*>(statistics) = addressOf(table);
         statistics[8] = static_cast<u8>(r.below(2));
         statistics[0x4D] = static_cast<u8>(r.below(2));
-        game::global<u32>(calls::kOnlineStatistics) = addressOf(statistics);
+        game::global<u32>(::game::exe::var::networkSession) = addressOf(statistics);
         MissionProgress* p = newProgress(r);
         run(0x9205E0, p, {newText(someName(r)), newRecord(r)});
         for (PlayedMission& m : p->missions) m.sum.isMultiplayer = 0;   // the game leaves it as it was in a new record

@@ -2,6 +2,7 @@
 #include "languages.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
+namespace mission { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace mission {
 namespace {
 // the game's reader of words in a text file
@@ -9,18 +10,18 @@ class Scanner {
 public:
     explicit Scanner(const String& file) {
         const String copy = [&file] { String text; text.construct(file.view()); return text; }();
-        call(calls::kOpenScanner, data_, {copy.length, copy.characters.address, 0});                                            // the game ends the copy
+        call(exe::fn::mission::openScanner, data_, {copy.length, copy.characters.address, 0});                                            // the game ends the copy
     }
-    ~Scanner() { call(calls::kEndScanner, data_); }
+    ~Scanner() { call(exe::fn::mission::endScanner, data_); }
     Scanner(const Scanner&) = delete;
     Scanner& operator=(const Scanner&) = delete;
     const String& name() const { return field<String>(0x81C); }
     bool isAtEnd() const { return field<u8>(0x806) || (field<u8>(1) == 0 && field<u8>(0) == 0); }                              // no word, and no empty text in quotes
-    const char* peek() { return call<const char*>(calls::kPeekWord, data_); }
-    void take() { call(calls::kTakeWord, data_); }
+    const char* peek() { return call<const char*>(exe::fn::mission::peekWord, data_); }
+    void take() { call(exe::fn::mission::takeWord, data_); }
     const char* text() {
         u8 isFine = 0;
-        const char* text = call<const char*>(calls::kScanText, data_, {&isFine});
+        const char* text = call<const char*>(exe::fn::mission::scanText, data_, {&isFine});
         return text ? text : "";
     }
 private:
@@ -51,11 +52,11 @@ void findLanguages() {
     if (languages().count != 0) return;
     List<String> files;
     const OwnedString folder("lockit"), end(".lng");
-    call(calls::kListFiles, game::global<Ref<void>>(calls::kFileSystem).get(), {&files, &folder, &end, 0});
+    call(exe::fn::mission::listFiles, game::global<Ref<void>>(exe::var::mission::fileSystem).get(), {&files, &folder, &end, 0});
     for (const String& name : files) {
         Scanner file(name);
         struct HintsOwner { u32 unknown00[2]; u32 allowsAll; };           // ?
-        if (call<HintsOwner*>(calls::kHintsOwner, 0)->allowsAll == 0 && !isShipped(file.name().view())) continue;
+        if (call<HintsOwner*>(exe::fn::mission::hintsOwner, 0)->allowsAll == 0 && !isShipped(file.name().view())) continue;
         Language language{};
         readLanguage(file, language);
         languages().append(language);

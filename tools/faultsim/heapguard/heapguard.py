@@ -105,11 +105,37 @@ static void fs_judge(u32 va, Fn body, const std::vector<Call>* ref) {
 '''
 import os as _os
 REPLAY = open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'replay_part.cpp'), encoding='utf-8').read()
+PICK = r'''static void fs_game_pick() {
+    const char* p = getenv("ORA_SWITCHES"); if (!p) return;
+    std::map<std::string, int> sw; char l[300], k[120]; int v;
+    if (FILE* f = fopen(p, "r")) { while (fgets(l, sizeof l, f)) if (l[0] != ';' && sscanf(l, " %119[^= ] = %d", k, &v) == 2) sw[k] = v; fclose(f); } else { fprintf(stderr, "ORA_SWITCHES: no file %s\n", p); exit(2); }
+    auto on = [&](Rep* r) { char h[16], one[200]; snprintf(h, sizeof h, "%08X", r->va); snprintf(one, sizeof one, "%s:%s", h, r->module);
+        for (const char* key : {(const char*)one, (const char*)h, r->module, "all"}) { auto i = sw.find(key); if (i != sw.end()) return i->second != 0; } return false; };
+    std::set<u32> taken; unsigned kept = 0, off = 0, behind = 0; Rep** q = &g_rep;
+    while (*q) { Rep* r = *q; if (!taken.count(r->va) && on(r)) { taken.insert(r->va); ++kept; q = &r->next; } else { ++(taken.count(r->va) ? behind : off); *q = r->next; } }
+    fprintf(stderr, "ORA_SWITCHES: %u bodies the game runs, %u rows off, %u rows behind another body\n", kept, off, behind);
+}
+'''
+ALARM = r'''static int fs_alarm_ms() {
+    static const int ms = [] { if (const char* e = getenv("ORA_ALARM_MS")) return atoi(e);
+        double l[1] = {0}; const long n = sysconf(_SC_NPROCESSORS_ONLN); const double f = getloadavg(l, 1) == 1 && n > 0 ? l[0] / n : 0;
+        const double s = f <= 0.5 ? 1.0 : f >= 2.0 ? 3.0 : 1.0 + (f - 0.5) * (4.0 / 3.0); return (int)(1500 * s); }();
+    return ms;
+}
+'''
 def rep(d, f, old, new, count=1):
     assert d[f].count(old) == count, (f, old[:90], d[f].count(old)); d[f] = d[f].replace(old, new)
 def patch(g):
     r = 'rt.cpp'; c = 'cmp.cpp'
-    rep(g, r, '#include <cstdarg>\n', '#include <cstdarg>\n' + TOP)
+    rep(g, r, '#include <cstdarg>\n', '#include <cstdarg>\n#include <map>\n#include <set>\n#include <string>\n' + TOP)
+    # ORA_SWITCHES=replace.ini of the build: keep for every address only the body the game runs (replace.cpp replace_install: own rows first, then the
+    # newest registration; a row is on by its strongest line ADDRESS:module, ADDRESS, module, all). Rows the game leaves off are taken out (the exe runs there).
+    rep(g, r, 'void own_first() {', PICK + 'void own_first() { ')
+    # the CPU alarm of one run (1.5 s) scaled by the load at start: on a shared, busy host (pctest with shards + Linux host, a40) the same work takes 2-3x the
+    # CPU time (SMT, caches), and an alarm there is INFRA, not a finding. ORA_ALARM_MS fixes it by hand.
+    rep(g, r, 'static void alarm_in(int ms) {', ALARM + 'static void alarm_in(int ms) {')
+    rep(g, r, 'g_running = true; alarm_in(1500);', 'g_running = true; alarm_in(fs_alarm_ms());')
+    rep(g, r, 'o->next = g_rep; g_rep = o; } } }', 'o->next = g_rep; g_rep = o; } } fs_game_pick(); }')
     rep(g, r, 'u32 gmalloc(u32 n, bool zero) { ', 'u32 gmalloc(u32 n, bool zero) { if (ori::fsg::on_()) return ori::fsg::alloc(n, zero); ')
     rep(g, r, 'void gfree(u32) {}', 'void gfree(u32 p) { if (ori::fsg::on_()) ori::fsg::release(p, "gfree"); }')
     rep(g, r, 'u32 grealloc(u32 p, u32 n, bool zero) { ', 'u32 grealloc(u32 p, u32 n, bool zero) { if (ori::fsg::on_()) return ori::fsg::realloc_(p, n, zero); ')

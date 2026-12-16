@@ -16,6 +16,7 @@
 #include <map>
 #include "weapon_group_ids.h"
 #include "../../exe/addresses.h"
+#include "../missile_kind.h"
 
 namespace weapon_groups {
 using u8 = uint8_t;
@@ -87,10 +88,10 @@ constexpr u32 unitFirstGun = 0x48, gunNext = 0x44, gunClass = 0x3F4, classFuncti
 constexpr u32 unitPoseFresh = 0xC8, unitHeight = 0x100, sessionLocalSlot = 0x18EC;
 constexpr u32 slotIsKindOf = 0x5C;                                                                  // vtable slot: IsKindOf(kind)
 constexpr u32 kindSubmarine = 8, kindGun = 0x20, nobody = 9;
-// a missile = the gun's first ammunition shoots a DummyKamikazePlane (shot class +8 = 0Dh, set by its factory 6EA7F0) whose vehicle is a missile
-constexpr u32 classAmmunition = 0x74, ammunitionShot = 0x34, shotKind = 8, shotVehicleClass = 0xDC;   // GunClass / Ammunition / DummyKamikazePlaneClass
-constexpr u32 vehicleClassId = 0x70, vehicleClassName = 0x54;                                         // VehicleClass: Lua id, Ptr32<char> name
-constexpr u32 kindDummyKamikazePlane = 0xD;
+// a missile = the gun's first ammunition shoots a DummyKamikazePlane (shot class +8 = 0Dh, set by its factory 6EA7F0) or a Missile (14h, ours)
+// whose vehicle is a missile; where each keeps its vehicle: weapons::missile::kVehicleFields
+constexpr u32 classAmmunition = 0x74, ammunitionShot = 0x34, shotKind = 8;                            // GunClass / Ammunition / ShotClass
+constexpr u32 vehicleClassId = weapons::missile::kVehicleIdAt, vehicleClassName = 0x54;                                        // VehicleClass: Lua id, Ptr32<char> name
 }  // namespace at
 
 // ---- missiles. The vehicle classes of the mod (scripts\global\smartweapons.lua SmartMissile / SamProfiles, MOD design annex A).
@@ -103,15 +104,16 @@ constexpr u32 missileGroupOfClass(s32 id) {
     for (s32 m : kSamMissiles) if (m == id) return (u32)WeaponGroup::Sam;
     return 0;
 }
-// the vehicle class id the gun launches, -1 = not a DummyKamikazePlane. Reads memory only (no call of the game).
-template <class E> inline s32 missileClassOf(E& e, u32 gun) {
+// the VehicleClass the gun launches, 0 = it launches no vehicle (not a DummyKamikazePlane / Missile). Reads memory only (no call of the game).
+template <class E> inline u32 missileVehicleOf(E& e, u32 gun) {
     const u32 cls = e.r32(gun + at::gunClass);
     const u32 ammo = cls ? e.r32(cls + at::classAmmunition) : 0;
     const u32 shot = ammo ? e.r32(ammo + at::ammunitionShot) : 0;
-    if (!shot || e.r32(shot + at::shotKind) != at::kindDummyKamikazePlane) return -1;
-    const u32 vehicle = e.r32(shot + at::shotVehicleClass);
-    return vehicle ? (s32)e.r32(vehicle + at::vehicleClassId) : -1;
+    const int64_t field = shot ? weapons::missile::vehicleFieldOf((s32)e.r32(shot + at::shotKind)) : -1;
+    return field < 0 ? 0 : e.r32(shot + (u32)field);
 }
+// its Lua id, -1 = none
+template <class E> inline s32 missileClassOf(E& e, u32 gun) { const u32 vehicle = missileVehicleOf(e, gun); return vehicle ? (s32)e.r32(vehicle + at::vehicleClassId) : -1; }
 // ---- SAM targets (group 7; item 2 of section 7). A missile in flight is, after its first topSpeed seconds, a one-plane squadron whose
 // VehicleClass (Unit +538h, id +70h) is the missile and whose kind is 23 (kamikazeIs 0x9534A0; the asset Type of every missile is "Kamikaze",
 // checked by the test). Simple priority, nothing optimised: an incoming anti-ship missile (or a manned kamikaze such as Ohka) first, then
@@ -353,7 +355,7 @@ template <class E> inline const char* missileLine(E& e, u32 unit, u32 group) {
     const s32 type = unit ? chosenType(e, unit, group) : -1;
     u32 name = 0;
     for (u32 gun = unit ? e.r32(unit + at::unitFirstGun) : 0; gun != 0 && type >= 0 && !name; gun = e.r32(gun + at::gunNext))
-        if (isGun(e, gun) && missileClassOf(e, gun) == type) name = e.r32(e.r32(e.r32(e.r32(e.r32(gun + at::gunClass) + at::classAmmunition) + at::ammunitionShot) + at::shotVehicleClass) + at::vehicleClassName);
+        if (isGun(e, gun) && missileClassOf(e, gun) == type) name = e.r32(missileVehicleOf(e, gun) + at::vehicleClassName);
     int n = 0;
     for (const char* p = r->hudText; *p && n < 60; ++p) line[n++] = *p;
     if (name) { line[n++] = ' '; line[n++] = ' '; for (u32 a = name; e.r8(a) && n < 94; ++a) line[n++] = (char)e.r8(a); }

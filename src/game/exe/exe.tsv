@@ -653,6 +653,7 @@ fn	0xA9C990	listbox::rowData	-	lifted
 fn	0xAA7220	widget::recompose	-	lifted	
 fn	0xAA70E0	widget::refreshBounds	-	lifted	
 fn	0x4C12B0	gui::managerOf	-	lifted	
+fn	0xAA2660	gui::textureOf	-	lifted	thiscall on the gui manager (name, float area[4] out, Vec2 size out, float scale) -> the texture of a picture of an atlas
 fn	0xAA31F0	gui::removePage	-	lifted	
 fn	0x4F83B0	screen::commitVisibility	-	lifted	
 fn	0x4D6790	gui::addPage	-	lifted	
@@ -845,6 +846,9 @@ fn	0x952140	gunGroups::atEnd	-	lifted	(unit, categories, place)
 fn	0x9520E0	gunGroups::next	-	lifted	(unit, categories, place)
 fn	0x6D3620	worldList::leaveListsOfBuilding	-	lifted	
 fn	0xB66290	scriptArgs::toInteger	-	lifted	(LuaObject)
+fn	0x964790	unitClass::byNumber	-	lifted	(number in ecx, 1 in edx = made when missing): the VehicleClass; the DummyKamikazePlane class reads its vehicle so (6FF1E5)
+fn	0x80A000	rocket::airStep	-	lifted	Rocket_AirStep(seconds), thiscall on the rocket (0x498 bytes, Flight at +310h): motor, homing of plane rockets (Homing at +468h), proximity fuze
+fn	0x80ADE0	rocket::fire	-	lifted	RocketClass slot 8 (thiscall on the class): makes the rocket object (ctor 80AB40), its party at +54h, class at +314h
 fn	0xB677E0	scriptArgs::argument	-	lifted	(arguments, out LuaObject, i)
 fn	0xB66270	scriptArgs::toNumber	-	lifted	(LuaObject)
 fn	0xB67460	scriptArgs::setField	-	lifted	(table, key, value)
@@ -1154,3 +1158,317 @@ fn	0x977DA0	warningManager::reportCaptureShip	-	lifted	name from the decompile
 fn	0x745130	landFort::setEffectAnchor	-	lifted	name from the decompile
 fn	0x744870	sessionMessage::landforteffectConstruct	-	lifted	name from the decompile
 fn	0x956600	ship::updateFort	-	lifted	
+fn	0x9542B0	weaponGroups::hasGroup	-	lifted	
+fn	0x545B30	weaponGroups::anyHasGroup	-	lifted	
+fn	0x545BD0	weaponGroups::giveAll	-	lifted	
+fn	0x548360	weaponGroups::hint	-	lifted	
+fn	0x5452F0	weaponGroups::hideSlots	-	lifted	
+fn	0x42C940	weaponGroups::turnCamera	-	lifted	
+fn	0x51E730	weaponGroups::aimBinoculars	-	lifted	
+vtable	0xCEDD88	WeaponGroupWatcher	-	lifted	
+vtable	0xCEDDA0	WeaponGroupUnitWatcher	-	lifted	
+vtable	0xCEDD70	WeaponGroupCameraWatcher	-	lifted	
+var	0xE192F4	weaponGroups::red	-	lifted	
+vtable	0xCEC590	WeaponGroupBomber	-	lifted	
+vtable	0xCEC578	WeaponGroupBomberWatcher	-	lifted	
+fn	0xAA5840	weaponGroups::loadPage	-	lifted	
+fn	0x4F71A0	weaponGroups::endScreen	-	lifted	
+fn	0x4F71D0	weaponGroups::beginScreen	-	lifted	
+fn	0x5198F0	weaponGroups::bomberCamera	-	lifted	
+slot	0x5C	entity::isKind	-	-	byte offset in the class table
+slot	0x34	entity::velocityOf	-	-	byte offset in the class table
+slot	0x54	entity::bulkOf	-	-	byte offset in the class table
+slot	0xB0	entity::notHitBy	-	-	byte offset in the class table
+slot	0x8C	entity::movesBetweenSteps	-	-	byte offset in the class table
+slot	0x94	entity::movementSince	-	-	byte offset in the class table
+slot	0x114	entity::guardOf	-	-	byte offset in the class table
+slot	0x2C	director::target	-	-	byte offset in the class table
+slot	0x2C	node::setPlace	-	-	byte offset in the class table
+slot	0x1D0	gun::canFireNow	-	-	byte offset in the class table
+slot	0x1E8	gun::trigger	-	-	byte offset in the class table
+slot	0x1D8	gun::fire	-	-	byte offset in the class table
+slot	0x1F0	gun::launch	-	-	byte offset in the class table
+slot	0x1E4	gun::receivesShot	-	-	byte offset in the class table
+slot	0x1E0	gun::shotDirection	-	-	byte offset in the class table
+slot	0x1F4	unit::hasAmmunition	-	-	byte offset in the class table
+slot	0x1F8	unit::useAmmunition	-	-	byte offset in the class table
+slot	0x200	unit::tellFireEffect	-	-	byte offset in the class table
+slot	0xC	message::isKind	-	-	byte offset in the class table
+slot	0x1B4	gun::tellDestroyed	-	-	byte offset in the class table
+slot	0x44	crew::targetOf	-	-	byte offset in the class table
+slot	0x38	crew::forgetTarget	-	-	byte offset in the class table
+slot	0x1C	crew::acceptsTarget	-	-	byte offset in the class table
+slot	0x24	crew::scatterFactorOf	-	-	byte offset in the class table
+slot	0x10	reader::readField	-	-	byte offset in the class table
+slot	0x14	snapshot::read	-	-	byte offset in the class table
+slot	0x20	shot::countAs	-	-	byte offset in the class table
+slot	0x34	shot::setLook	-	-	byte offset in the class table
+slot	0x2C	shot::isInWater	-	-	byte offset in the class table
+slot	0x30	shot::mayEnterWater	-	-	byte offset in the class table
+slot	0x28	shot::entersWater	-	-	byte offset in the class table
+slot	0x24	shot::leavesWater	-	-	byte offset in the class table
+slot	0x11C	shell::fallStep	-	-	byte offset in the class table
+slot	0x120	shell::waterStep	-	-	byte offset in the class table
+slot	0x19C	bomb::fallStep	-	-	byte offset in the class table
+slot	0x1A0	bomb::waterStep	-	-	byte offset in the class table
+slot	0x38	planeWheels::touch	-	-	byte offset in the class table
+slot	0x100	entity::pointOnHull	-	-	byte offset in the class table
+slot	0x20	shotClass::makeShot	-	-	byte offset in the class table
+slot	0x154	gun::letGo	-	-	? called with (0, 8) when the player leaves the gun
+slot	0x1C	unitClass::kindNumber	-	-	?
+slot	0x168	unit::acceptsCommand	-	-	?
+slot	0x8	command::needsTarget	-	-	?
+slot	0x194	unit::failureStarts	-	-	(name, ?)
+slot	0xC4	unit::launchPlace	-	-	(out place)
+slot	0x18	propertyValue::object	-	-	?
+slot	0x58	entity::crewAccuracy	-	-	?
+slot	0x108	entity::origin	-	-	the gun or unit that fired
+slot	0x10	ammunition::valueB	-	-	?
+slot	0x18	ammunition::failureChance	-	-	?
+slot	0x14	ammunition::valueA	-	-	?
+slot	0x24	shipClass::underwaterArmour	-	-	byte offset in the class table
+slot	0x0	body::step	-	-	?
+slot	0x1EC	unit::familyStep	-	-	what its family does besides
+slot	0x50	unit::heading	-	-	byte offset in the class table
+slot	0x0	sightListener::levelChanged	-	-	byte offset in the class table
+slot	0x4	sensedPart::category	-	-	byte offset in the class table
+slot	0x0	eventCondition::holds	-	-	byte offset in the class table
+slot	0x190	unit::lookFor	-	-	(detail)
+slot	0x8	model::partsFor	-	-	?
+slot	0x30	node::setPlace2	-	-	? next to node::setPlace 0x2C
+slot	0x10	unit::scriptClass	-	-	byte offset in the class table
+slot	0x34	node::setTurn	-	-	?
+slot	0x38	unit::wakeSize	-	-	?
+slot	0x240	ship::mayBeCaptured	-	-	?
+slot	0x174	unit::base	-	-	?
+slot	0x8	base::isPlayers	-	-	?
+slot	0x1AC	unit::damage	-	-	byte offset in the class table
+slot	0x19C	unit::failureIsOver	-	-	byte offset in the class table
+slot	0x18	unit::viewedUnit	-	-	?
+slot	0x1B0	unit::healthChanged	-	-	byte offset in the class table
+slot	0x70	unit::destroy	-	-	byte offset in the class table
+slot	0x1F0	unit::stepOneself	-	-	byte offset in the class table
+slot	0x1D8	unit::stepOutsideMap	-	-	byte offset in the class table
+slot	0xC	vehiclePart::moved	-	-	byte offset in the class table
+slot	0x210	unit::deviceIsReady	-	-	? (order 45 launch, 0)
+slot	0xC	sound::setVolume	-	-	?
+slot	0x1B4	unit::showDamageLook	-	-	byte offset in the class table
+slot	0x4	archive::begin	-	-	byte offset in the class table
+slot	0x8	archive::end	-	-	byte offset in the class table
+slot	0x10	archive::read	-	-	byte offset in the class table
+slot	0xC	archive::write	-	-	byte offset in the class table
+slot	0x208	unit::burn	-	-	(effect, seconds) a fort that is alive
+slot	0x20C	unit::burnAsRuin	-	-	(effect, ?)
+slot	0x2C	director::orderedTarget	-	-	the unit it was ordered to
+slot	0x2C	shipClass::canLand	-	-	
+slot	0x14	unit::name	-	-	"globals.unknown"
+slot	0x18	unitClass::is	-	-	(class kind)
+fn	0x8DD460	mission::playSoundThrottled	-	lifted	
+fn	0x734870	mission::appendNarrative	-	lifted	
+fn	0x770B50	mission::sendToPeer	-	lifted	
+fn	0x6DE3D0	mission::markerBindUnit	-	lifted	
+fn	0x6DE3E0	mission::markerBindPlace	-	lifted	
+fn	0x6DE3F0	mission::markerDropUnit	-	lifted	
+fn	0x6DE4C0	mission::markerDropPlace	-	lifted	
+fn	0x8DD5C0	mission::objectiveConstruct	-	lifted	
+vtable	0xD1610C	ObjectiveSet	-	lifted	
+fn	0x8DF9B0	mission::addUnitOrGroup	-	lifted	
+fn	0x8DFC00	mission::removeUnitOrGroup	-	lifted	
+fn	0x8E0060	mission::applyAddUnit	-	lifted	
+fn	0x8E00B0	mission::applyRemoveUnit	-	lifted	
+fn	0x8DD6A0	mission::messageAdd	-	lifted	
+fn	0x8DC7A0	mission::messageAddEnd	-	lifted	
+fn	0x8DD8C0	mission::messageAddPlace	-	lifted	
+fn	0x8DCCC0	mission::messageAddPlaceEnd	-	lifted	
+fn	0x8DD970	mission::messageRemovePlace	-	lifted	
+fn	0x8DCE40	mission::messageRemovePlaceEnd	-	lifted	
+fn	0x8DDA20	mission::messageCompleted	-	lifted	
+fn	0x8DCFA0	mission::messageCompletedEnd	-	lifted	
+fn	0x8DDB00	mission::messageFailed	-	lifted	
+fn	0x8DD120	mission::messageFailedEnd	-	lifted	
+var	0xE0B080	mission::partyNames	-	lifted	
+var	0xE19900	mission::awards	-	lifted	pointer to the list of medals; its map starts at +10
+fn	0x50FC30	mission::findAward	-	lifted	
+fn	0x90EDE0	mission::grantAward	-	lifted	
+fn	0x911CE0	mission::damagePoints	-	lifted	
+fn	0x911C00	mission::killPoints	-	lifted	
+fn	0x910570	mission::suicidePoints	-	lifted	
+fn	0x927F60	mission::notifyUnit	-	lifted	counts the time of the unit until now
+fn	0x90FA40	mission::syncProfileCounters	-	lifted	
+fn	0x994310	mission::resetOnlineStatistics	-	lifted	
+fn	0x9FFD20	mission::lossSlot	-	lifted	place in the records of the player who loses this unit
+fn	0x779A00	mission::weaponSlot	-	lifted	
+fn	0x4D3ED0	mission::addState	-	lifted	(pointer to the state), this = queue
+fn	0x425D10	mission::promptScreen	-	lifted	
+fn	0xA93020	mission::refreshInput	-	lifted	
+var	0xF8BBD8	mission::sounds	-	lifted	
+var	0xF8BBCC	mission::dialogs	-	lifted	
+fn	0xA7ACF0	mission::findSoundClass	-	lifted	
+fn	0xA7F890	mission::pauseSoundClass	-	lifted	
+fn	0xA7A440	mission::setLoudness	-	lifted	
+fn	0xA77760	mission::pauseDialogs	-	lifted	
+var	0xF889A0	mission::loudness	-	lifted	
+var	0xE188AE	mission::windowIsAway	-	lifted	
+var	0xE188BC	mission::pausedForWindow	-	lifted	
+fn	0x5FF0D0	mission::openPauseMenu	-	lifted	
+fn	0x5FD440	mission::closePauseMenu	-	lifted	
+fn	0x54E440	mission::nextTutorialStep	-	lifted	
+fn	0x4D6480	mission::hidePanels	-	lifted	
+fn	0x4C9CA0	mission::showMissionHud	-	lifted	
+fn	0x447060	mission::releaseDynamics	-	lifted	
+fn	0x4D87B0	mission::checkPlayers	-	lifted	
+fn	0x903670	mission::applyActivations	-	lifted	
+fn	0x4C3CB0	mission::listLocalUnits	-	lifted	
+fn	0x4F8A20	mission::playFilm	-	lifted	
+fn	0x4F8970	mission::whenFilmEnds	-	lifted	
+fn	0x4F89D0	mission::filmEnded	-	lifted	
+fn	0x4CD610	mission::changeSounds	-	lifted	
+fn	0x4CC510	mission::releaseResult	-	lifted	
+fn	0x772610	mission::reloadMission	-	lifted	
+fn	0x4DB190	mission::closeMenus	-	lifted	
+fn	0x4CCCC0	mission::leaveSession	-	lifted	
+fn	0x4C9A70	mission::showTitle	-	lifted	
+fn	0x4BF8E0	mission::clearUnitLinks	-	lifted	
+fn	0xB0D7B0	mission::setListener	-	lifted	
+fn	0x46DC10	mission::createUnit	-	lifted	
+fn	0x4C3840	mission::shareUnits	-	lifted	
+vtable	0xD1B104	Warning	-	lifted	
+vtable	0xD1B4B0	PowerupWarning	-	lifted	
+vtable	0xD1B460	NewUnitWarning	-	lifted	
+vtable	0xD1B344	ExitWarning	-	lifted	
+vtable	0xD1B32C	ExitLink	-	lifted	
+vtable	0xD1B4F8	TextWarning	-	lifted	
+vtable	0xD1AFE4	EventText	-	lifted	
+vtable	0xD1AF18	Event	-	lifted	
+vtable	0xCF0DD0	Clip	-	lifted	
+fn	0x973BA0	mission::makeUnitWarning	-	lifted	
+fn	0x975AC0	mission::makeTextWarning	-	lifted	
+fn	0x975540	mission::makeConfirmWarning	-	lifted	
+fn	0x9763E0	mission::reportWarning	-	lifted	
+fn	0x96C280	mission::takeFromList	-	lifted	
+fn	0x8EC460	mission::variantsOf	-	lifted	
+fn	0x979B50	mission::pickVariant	-	lifted	
+fn	0x97D650	mission::nameOfUnitVoice	-	lifted	
+fn	0x976B00	mission::addClip	-	lifted	
+fn	0x5BBC10	mission::playVoice	-	lifted	
+fn	0x5BBDC0	mission::playVoiceAt	-	lifted	
+fn	0x705E00	mission::findVoice	-	lifted	
+fn	0x975C40	mission::quietUntil	-	lifted	
+fn	0x975D00	mission::raidSoundOf	-	lifted	
+fn	0x96C070	mission::startRaidSound	-	lifted	
+fn	0x827F70	mission::isSmallBoat	-	lifted	this = class of the unit
+fn	0x980150	mission::listenersOf	-	lifted	map[channel] -> Tree*
+fn	0x4B7EF0	mission::endLink	-	lifted	
+fn	0xBF838E	mission::openFile	-	lifted	
+fn	0xBFB72B	mission::seekFile	-	lifted	
+fn	0xBFB636	mission::placeInFile	-	lifted	
+fn	0xBFB483	mission::readFromFile	-	lifted	
+fn	0xBF8081	mission::closeFile	-	lifted	
+fn	0x8D5150	mission::optionsPath	-	lifted	(String* out)
+var	0xF88974	mission::languages	-	lifted	
+var	0xF8895C	mission::screenSizes	-	lifted	
+var	0xF88968	mission::antialiasList	-	lifted	
+fn	0xB200B0	mission::highestShaderModel	-	lifted	
+fn	0xB295C0	mission::listAntialias	-	lifted	
+fn	0x886280	mission::listFiles	-	lifted	
+var	0x109CEEC	mission::fileSystem	-	lifted	
+fn	0xBEF2E0	mission::openScanner	-	lifted	
+fn	0xBEF220	mission::endScanner	-	lifted	
+fn	0xBEE8E0	mission::peekWord	-	lifted	
+fn	0xBEE800	mission::takeWord	-	lifted	
+fn	0xBEF020	mission::scanText	-	lifted	
+fn	0x4C1E90	mission::hintsOwner	-	lifted	() -> object
+vtable	0xF88A50	Unit	-	lifted	
+var	0xF88BC0	mission::unitTableCount	-	lifted	
+var	0xE196CC	mission::objectiveLists	-	lifted	
+var	0xE19798	mission::lastMissionName	-	lifted	
+var	0xE197A0	mission::lastMissionTitle	-	lifted	
+fn	0x5F6190	mission::clearBits	-	lifted	
+fn	0x49F2D0	mission::appendBit	-	lifted	
+fn	0x773860	mission::sendGameSetup	-	lifted	
+vtable	0xD1629C	Powerups	-	lifted	
+fn	0x95BA60	mission::needUnitClass	-	lifted	
+var	0xE18680	mission::unitStock	-	lifted	
+fn	0x46BE90	mission::addToStock	-	lifted	
+fn	0x9FE0B0	mission::isFixed	-	lifted	
+fn	0x617030	mission::slotOfClass	-	lifted	
+fn	0x8E8C30	mission::expireModifier	-	lifted	
+fn	0x8E6E00	mission::messagePowerup	-	lifted	
+vtable	0xD0366C	MessagePowerup	-	lifted	
+fn	0x8E6FB0	mission::messageModifier	-	lifted	
+fn	0x7658C0	mission::messageModifierEnd	-	lifted	
+fn	0x76A9F0	mission::sendToAll	-	lifted	
+vtable	0xD08D1C	Profile	-	lifted	table of functions of a profile
+fn	0x8D4820	mission::resetControls	-	lifted	
+fn	0x8D41C0	mission::resetGameSettings	-	lifted	
+fn	0x8D64A0	mission::writeSettings	-	lifted	
+fn	0x425C20	mission::checkpoints	-	lifted	
+fn	0x4374F0	mission::refreshCheckpoint	-	lifted	
+fn	0x437C70	mission::clearCheckpoint	-	lifted	
+fn	0x4389F0	mission::saveNow	-	lifted	
+fn	0x437C60	mission::writeOthers	-	lifted	
+fn	0xB65E80	mission::closeScripts	-	lifted	
+fn	0xB6A020	mission::openScripts	-	lifted	
+fn	0xB65EF0	mission::runText	-	lifted	
+fn	0xB66BD0	mission::constructScripts	-	lifted	
+fn	0xB669A0	mission::endScripts	-	lifted	
+fn	0xB69D40	mission::runFile	-	lifted	
+vtable	0xD68C10	Storage	-	lifted	
+fn	0xBD47B0	mission::storageBase	-	lifted	
+fn	0xBD4270	mission::storageBaseEnd	-	lifted	
+fn	0xBC9610	mission::pack	-	lifted	
+fn	0xBC94D0	mission::unpack	-	lifted	
+fn	0x437F50	mission::unitClasses	-	lifted	
+fn	0x964790	mission::unitClass	-	lifted	
+var	0xF8BC4C	mission::translator	-	lifted	
+fn	0xA9FAD0	mission::translate	-	lifted	
+vtable	0xCE4104	FileWriter	-	lifted	
+var	0x109CECC	mission::storage	-	lifted	pointer
+fn	0xBD49B0	mission::appendText	-	lifted	
+fn	0xBFB08B	mission::writeToFile	-	lifted	
+var	0x109CEE4	mission::scrambled	-	lifted	
+var	0x109CEDC	mission::numberOfReference	-	lifted	
+vtable	0xCE3768	ReadPart	-	lifted	
+vtable	0xCE3794	WritePart	-	lifted	
+fn	0x6ADB50	mission::afterStorage	-	lifted	(function) calls it when the storage is ready
+fn	0xBD3DC0	mission::storageWriteTwo	-	lifted	
+fn	0xBD3E10	mission::storageWriteOne	-	lifted	
+fn	0xBD3D70	mission::storageRead	-	lifted	
+var	0xF87458	mission::whenDone	-	lifted	
+var	0xF87455	mission::rewritesCheckpoint	-	lifted	
+var	0xF88958	mission::whenSettingsRead	-	lifted	
+fn	0x8D79A0	mission::settingsRead	-	lifted	
+fn	0xBD3450	mission::storageCheckAgain	-	lifted	
+fn	0x5547D0	mission::inputSettings	-	lifted	
+fn	0x6ABA50	mission::readKeyboard	-	lifted	
+fn	0x6A51C0	mission::writeKeyboard	-	lifted	
+fn	0x8D6170	mission::writeOptionsText	-	lifted	options.txt, read by the game before there is a profile
+fn	0x8D44C0	mission::setXboxCompatible	-	lifted	
+var	0xF8D394	mission::renderer	-	lifted	pointer
+fn	0x7FA220	mission::settingsWritten	-	lifted	
+fn	0x7F8920	mission::profileWritten	-	lifted	
+fn	0x7FEFE0	mission::profileRead	-	lifted	
+fn	0xB65F80	mission::valueType	-	lifted	
+fn	0xB67690	mission::valueAssign	-	lifted	
+fn	0xB66250	mission::yesNo	-	lifted	
+vtable	0xB67930	New	-	lifted	
+fn	0xB67580	mission::setTableAtName	-	lifted	
+fn	0xB66670	mission::setTableAtIndex	-	lifted	
+fn	0xB67400	mission::setNumberAtName	-	lifted	
+fn	0xB66580	mission::setNumberAtIndex	-	lifted	
+fn	0xB66530	mission::setYesNoAtIndex	-	lifted	
+fn	0xB67080	mission::firstPair	-	lifted	
+fn	0xB67190	mission::nextPair	-	lifted	
+fn	0xB66420	mission::pairsOver	-	lifted	
+fn	0xB66A60	mission::isWhole	-	lifted	
+fn	0xB662D0	mission::asUserdata	-	lifted	
+fn	0xB662E0	mission::asPointer	-	lifted	
+fn	0xB66790	mission::setTextAtName	-	lifted	
+fn	0xB66740	mission::setTextAtIndex	-	lifted	
+fn	0xB67350	mission::setNilAtName	-	lifted	
+fn	0xB675D0	mission::setValueAtName	-	lifted	
+fn	0xB666C0	mission::setValueAtIndex	-	lifted	
+fn	0xB67530	mission::setUserdataAtName	-	lifted	
+fn	0xB66620	mission::setUserdataAtIndex	-	lifted	
+var	0xF89A08	mission::entityIds	-	lifted	
+var	0xF89A5C	mission::otherEntityIds	-	lifted	

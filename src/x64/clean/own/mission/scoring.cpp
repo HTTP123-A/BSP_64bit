@@ -8,13 +8,13 @@ enum { kOnlineDifficulty = 2 };
 s32 difficultyNow() { return theGame().sessionMode == kAlone ? theGame().difficulty : kOnlineDifficulty; }
 // globals.lua gives each difficulty a factor for the points
 float scoreFactor() {
-    constexpr int kFactors = 0x2C;
-    const auto& factors = *reinterpret_cast<const Vector<float>*>(call<u8*>(calls::kGlobalConfig, 0) + kFactors);
+    constexpr int kFactors = 44;
+    const auto& factors = *reinterpret_cast<const Vector<float>*>(call<u8*>(exe::fn::score::settings, 0) + kFactors);
     const s32 difficulty = difficultyNow();
     return difficulty >= 0 && difficulty < factors.size() ? factors[difficulty] : 1.0f;
 }
 void showScoresAgain() { hud().scores->isFresh = 0; }
-float now() { return game::global<float>(calls::kTime); }
+float now() { return game::global<float>(exe::var::gameTime); }
 bool isPlayer(u32 player) { return player < kPlayerCount; }
 }  // namespace
 
@@ -23,7 +23,7 @@ void Scoring::setCompleted(u32 player, bool completed) {
     if (!record.isCompleted() && completed) record.completionTime = now();
     record.completed = completed;
     for (UnitLink* link = theGame().world->units.get(); link; link = link->next.get())
-        if (link->unit && isPlayer(link->unit->player)) call(calls::kNotifyUnit, link->unit.get());
+        if (link->unit && isPlayer(link->unit->player)) call(exe::fn::mission::notifyUnit, link->unit.get());
 }
 
 void Scoring::setMissionScore(u32 player, const String& name, s32 points) {
@@ -88,14 +88,14 @@ void Scoring::startMission() {
         records[i].difficulty = difficultyNow();
         unknown14B0[i] = 0;
     }
-    call(calls::kResetOnlineStatistics, game::global<Ref<void>>(calls::kOnlineStatistics).get());
+    call(exe::fn::mission::resetOnlineStatistics, game::global<Ref<void>>(exe::var::networkSession).get());
     localPlayer = theGame().sessionMode == kAlone ? 0 : theGame().localPlayer;
     unknown1494 = interval14AC;
     unknown149C = interval14A8;
     playTimeRuns = unknown14A5 = 0;
     unknown1498 = 1;
     playTime = 0;
-    call(calls::kSyncProfileCounters, this);
+    call(exe::fn::mission::syncProfileCounters, this);
 }
 
 namespace {

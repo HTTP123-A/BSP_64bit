@@ -5,12 +5,6 @@
 
 namespace weapons::guns {
 namespace {
-namespace setup {
-namespace fn = calls::fn;
-constexpr u32 kPlaceDevice = fn::device::place, kResizeModes = fn::gun::resizeModes, kSelectMode = fn::gun::selectMode, kBaseMessage = fn::message::construct, kBroadcast = fn::unit::sendToOthers;
-constexpr u32 kModeMessageTable = game::exe::vtable::GunModeMessage, kPredicateTable = game::exe::vtable::LineOfFirePredicate;
-constexpr u32 kLoadModel = fn::gunClass::loadModel, kNeedModel = fn::gunClass::needModel, kShotClass = fn::shot::classOf, kResetHit = fn::hit::reset, kHasOrdnance = fn::armedPlane::hasOrdnance;
-}  // namespace setup
 struct FireMode { u32 unknown00, unknown04; s32 barrels; Ref<u32> unknown0C, pattern; };                                             // one per ammunition
 static_assert(sizeof(FireMode) == 0x14);
 struct ModeGun : Gun {                                                    // fields of Gun under other names
@@ -29,23 +23,23 @@ void selectMode(ModeGun* gun, s32 index, bool isFirst) {                  // ano
     setRef(gun->ammunition, cls->ammunition.get() + index);
     for (s32 barrel = 0; !isFirst && barrel < gun->barrelCount; ++barrel) {
         if (callVirtual<bool>(gun->unit.get(), 125, {cls})) callVirtual(gun->unit.get(), 126, {cls});                                // a round from the store of the unit ?
-        else call(calls::kSetReload, gun, {barrel, kNever, 0});
+        else call(exe::fn::gun::setReload, gun, {barrel, kNever, 0});
     }
-    constexpr s32 kModeMessage = 0xAC;
+    constexpr s32 kModeMessage = 172;
     u32 message[16] = {};
-    call(setup::kBaseMessage, message, {kModeMessage});
-    message[0] = setup::kModeMessageTable;
+    call(exe::fn::message::construct, message, {kModeMessage});
+    message[0] = exe::vtable::GunModeMessage;
     message[1] = 1;
     message[6] = 0;
     message[7] = 0;
     message[8] = static_cast<u32>(index);
-    call(setup::kBroadcast, gun, {message, 0});
+    call(exe::fn::unit::sendToOthers, gun, {message, 0});
 }
 void init(ModeGun* gun) {
-    call(setup::kPlaceDevice, gun);
+    call(exe::fn::device::place, gun);
     if (const s32 modes = gun->cls->ammunitionCount; modes > 0) {
-        call(setup::kResizeModes, &gun->modes(), {modes});
-        call(setup::kSelectMode, gun, {0, 1});
+        call(exe::fn::gun::resizeModes, &gun->modes(), {modes});
+        call(exe::fn::gun::selectMode, gun, {0, 1});
     }
     gun->unit.address = gun->parent.address;
 }
@@ -79,17 +73,17 @@ void makePatterns(ModeGun* gun) {
 
 // ---- its class
 bool loadClass(GunClass* cls) {
-    if (cls->unknown38) call(setup::kLoadModel, cls, {0});
+    if (cls->unknown38) call(exe::fn::gunClass::loadModel, cls, {0});
     return true;
 }
 void loadShots(GunClass* cls, u32 how) {                                  // the model and the classes of all its shots
     if (global<u8>(addressOf(cls) + 0x44)) return;                        // not wanted
-    call(setup::kNeedModel, cls, {how});
+    call(exe::fn::gunClass::needModel, cls, {how});
     for (s32 i = 0; i < cls->ammunitionCount; ++i) {
         const Shot* shot = cls->ammunition.get()[i].shot.get();
         if (!shot) continue;
         Counted<CountedObject> held{};
-        callRegisters(setup::kShotClass, &held, global<u32>(addressOf(shot) + 0xC));
+        callRegisters(exe::fn::shot::classOf, &held, global<u32>(addressOf(shot) + 0xC));
         held.set(nullptr);
     }
 }
@@ -111,8 +105,8 @@ void installLineOfFire(LineOfFire* line) {
     if (!isSmall(line->gun.get())) return;
     auto* predicate = static_cast<LinePredicate*>(game::allocate(sizeof(LinePredicate)));
     std::memset(static_cast<void*>(predicate), 0, sizeof(LinePredicate));
-    predicate->table = setup::kPredicateTable;
-    call(setup::kResetHit, predicate->hit);
+    predicate->table = exe::vtable::LineOfFirePredicate;
+    call(exe::fn::hit::reset, predicate->hit);
     predicate->owner = line->gun->parent;
     setRef(line->predicate, predicate);
 }
@@ -129,7 +123,7 @@ bool hasEmptyRack(ArmedPlane* plane) {
 enum OrdnanceKind : s32 {                                                 // ../object_kinds.h
     kTorpedo = kinds::kTorpedo, kDepthCharge = kinds::kDepthCharge, kPilotedBomb = kinds::kDummyKamikaze, kParatrooper = kinds::kParatrooper, kRocket = kinds::kRocket
 };
-template <s32 KIND> bool carries(const ArmedPlane* plane, u32 which) { return call<bool>(setup::kHasOrdnance, plane, {KIND, which}); }
+template <s32 KIND> bool carries(const ArmedPlane* plane, u32 which) { return call<bool>(exe::fn::armedPlane::hasOrdnance, plane, {KIND, which}); }
 s32 gunsAreBlocked(ArmedPlane* plane) { return plane->field<u8>(0xC3A) || plane->isDead; }
 bool hasGunners(const ArmedPlane* plane) {
     bool found = false;

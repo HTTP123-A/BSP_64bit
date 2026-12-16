@@ -6,12 +6,12 @@ namespace {
 template <int N> void note(Cpu& c);                                       // a game function that only says what it got
 struct Known { u32 function; const char* name; int arguments; bool isFloat; };
 const Known kKnown[] = {
-    {calls::kPauseSoundClass, "pause class", 2, false}, {calls::kSetLoudness, "loudness", 1, true}, {calls::kPauseDialogs, "dialogs", 1, false}, {calls::kOpenPauseMenu, "open", 0, false},
-    {calls::kClosePauseMenu, "close", 0, false}, {calls::kNextTutorialStep, "tutorial", 0, false}, {calls::kUpdateInput, "input", 1, true}, {calls::kRefreshInput, "refresh", 0, false},
-    {calls::kShowMissionHud, "hud", 1, false}, {calls::kReleaseDynamics, "dynamics", 0, false}, {calls::kApplyActivations, "activations", 0, false}, {calls::kListLocalUnits, "list", 0, false},
-    {calls::kWhenFilmEnds, "when", 1, false}, {calls::kChangeSounds, "sounds", 1, false}, {calls::kReleaseResult, "result", 0, false}, {calls::kReloadMission, "reload", 0, false},
-    {calls::kCloseMenus, "menus", 0, false}, {calls::kLeaveSession, "leave", 0, false}, {calls::kShowTitle, "title", 0, false}, {calls::kClearUnitLinks, "links", 0, false},
-    {calls::kSetListener, "listener", 1, false}, {calls::kShareUnits, "share", 1, false}, {calls::kSetCameraAngle, "camera", 1, true},
+    {::game::exe::fn::mission::pauseSoundClass, "pause class", 2, false}, {::game::exe::fn::mission::setLoudness, "loudness", 1, true}, {::game::exe::fn::mission::pauseDialogs, "dialogs", 1, false}, {::game::exe::fn::mission::openPauseMenu, "open", 0, false},
+    {::game::exe::fn::mission::closePauseMenu, "close", 0, false}, {::game::exe::fn::mission::nextTutorialStep, "tutorial", 0, false}, {::game::exe::fn::input::update, "input", 1, true}, {::game::exe::fn::mission::refreshInput, "refresh", 0, false},
+    {::game::exe::fn::mission::showMissionHud, "hud", 1, false}, {::game::exe::fn::mission::releaseDynamics, "dynamics", 0, false}, {::game::exe::fn::mission::applyActivations, "activations", 0, false}, {::game::exe::fn::mission::listLocalUnits, "list", 0, false},
+    {::game::exe::fn::mission::whenFilmEnds, "when", 1, false}, {::game::exe::fn::mission::changeSounds, "sounds", 1, false}, {::game::exe::fn::mission::releaseResult, "result", 0, false}, {::game::exe::fn::mission::reloadMission, "reload", 0, false},
+    {::game::exe::fn::mission::closeMenus, "menus", 0, false}, {::game::exe::fn::mission::leaveSession, "leave", 0, false}, {::game::exe::fn::mission::showTitle, "title", 0, false}, {::game::exe::fn::mission::clearUnitLinks, "links", 0, false},
+    {::game::exe::fn::mission::setListener, "listener", 1, false}, {::game::exe::fn::mission::shareUnits, "share", 1, false}, {::game::exe::fn::camera::setValue1C4, "camera", 1, true},
 };
 u8* base;                                                                 // the game object
 std::string where(u32 address) {                                          // an address in the game object as a distance
@@ -59,7 +59,7 @@ struct Scene {
         std::memcpy(base, world.game, 0x2400);
         world.game = reinterpret_cast<Game*>(base);
         world.game->localPlayer = r.below(3);
-        game::global<u32>(calls::kGame) = addressOf(base);
+        game::global<u32>(::game::exe::var::theGame) = addressOf(base);
         at<s32>(0x5D4) = r.chance(60) ? 13 : r.chance(50) ? 16 : r.below(17);
         const u32 blocks = 1 << r.below(3);
         at(0x5DC) = block(4 * blocks); at(0x5E0) = blocks; at(0x5E4) = r.below(static_cast<int>(4 * blocks)); at(0x5E8) = r.chance(50) ? 0 : 1 + r.below(static_cast<int>(4 * blocks) - 1);
@@ -96,13 +96,13 @@ struct Scene {
         *reinterpret_cast<u32*>(tutorial + 0x20) = addressOf(look);
         map = fresh<u8>(8); map[4] = r.below(2);
         part(0xA8) = addressOf(tutorial); part(0xD8) = 0xD8; part(0xE8) = r.chance(80) ? addressOf(map) : 0;
-        game::global<u32>(calls::kHud) = r.chance(85) ? addressOf(hud) : 0;
+        game::global<u32>(::game::exe::var::view) = r.chance(85) ? addressOf(hud) : 0;
         promptAddress = block(0x300); x32::gp<u8>(promptAddress)[0x25C] = r.chance(15);
         inputAddress = block(0x40); configAddress = block(0x200);
         for (int i = 0; i < 4; ++i) x32::gp<float>(configAddress + 0xF4)[i] = r.number(0.3f, 2);
-        game::global<u32>(calls::kSounds) = 0x50; game::global<u32>(calls::kDialogs) = 0x51; game::global<u32>(calls::kFilms) = 0x52; game::global<u32>(calls::kRenderResources) = 0x53; game::global<u32>(calls::kUnitStock) = 0x54;
-        game::global<u8>(calls::kNoVibration) = r.below(2); game::global<float>(calls::kLoudness) = r.number(0, 1); game::global<float>(calls::kViewFactor) = r.number(0.5f, 2);
-        game::global<u8>(calls::kPausedForWindow) = r.below(2); game::global<u8>(calls::kWindowIsAway) = 7;
+        game::global<u32>(::game::exe::var::mission::sounds) = 0x50; game::global<u32>(::game::exe::var::mission::dialogs) = 0x51; game::global<u32>(::game::exe::var::moviePlayer) = 0x52; game::global<u32>(::game::exe::var::ship::updateSubmarine) = 0x53; game::global<u32>(::game::exe::var::mission::unitStock) = 0x54;
+        game::global<u8>(::game::exe::var::settings::padShaking) = r.below(2); game::global<float>(::game::exe::var::mission::loudness) = r.number(0, 1); game::global<float>(::game::exe::var::settings::debugCameraValue) = r.number(0.5f, 2);
+        game::global<u8>(::game::exe::var::mission::pausedForWindow) = r.below(2); game::global<u8>(::game::exe::var::mission::windowIsAway) = 7;
         u32* table = fresh<u32>(90); table[23] = hostFunction(isA); table[6] = hostFunction(ear);
         for (int i = 0; i < 6; ++i) {
             Unit* unit = world.units[i].get();
@@ -123,8 +123,8 @@ struct Scene {
         for (u32 i = 0; i < 0x900; ++i) hash = (hash ^ lobby[i]) * 16777619u;
         s = say("%08X state %d queue %u %u mode %d paused %u %u menu %u ", hash, at<s32>(0x5D4), at(0x5E4), at(0x5E8), at<s32>(0x614), at<u8>(0x634), at<u8>(0x635), at<u8>(0x61F));
         for (int i = 0; i < 8; ++i) s += say("%d", world.game->players[i]->side);
-        s += say(" %u prompt %u input %u window %u %u listen %X ", x32::m32(world.game->players[world.game->localPlayer].address + 0x10), x32::gp<u8>(promptAddress)[0x261], x32::m32(inputAddress + 0x20), game::global<u8>(calls::kPausedForWindow), game::global<u8>(calls::kWindowIsAway), game::global<u32>(calls::kListener));
-        s += say("%d ", world.numberOf(x32::gp<Unit>(game::global<u32>(calls::kControlledUnit))));
+        s += say(" %u prompt %u input %u window %u %u listen %X ", x32::m32(world.game->players[world.game->localPlayer].address + 0x10), x32::gp<u8>(promptAddress)[0x261], x32::m32(inputAddress + 0x20), game::global<u8>(::game::exe::var::mission::pausedForWindow), game::global<u8>(::game::exe::var::mission::windowIsAway), game::global<u32>(::game::exe::var::shipUnit::controlledUnit));
+        s += say("%d ", world.numberOf(x32::gp<Unit>(game::global<u32>(::game::exe::var::playerObject))));
         for (u32 i = 0; i < at(0x5E0); ++i) for (u32 n = 0; n < 4; ++n) if (x32::m32(at(0x5DC) + 4 * i)) s += say("%d,", x32::m32(x32::m32(at(0x5DC) + 4 * i) + 4 * n));
         return s + " " + notes();
     }
@@ -133,11 +133,11 @@ template <class Make> void onFlow(const char* name, u32 function, Make make) { c
 void flowTests() {
     resetGlobals = true;
     standInAll(std::make_integer_sequence<int, sizeof(kKnown) / sizeof(kKnown[0])>());
-    standIn(calls::kFindSoundClass, findClass); standIn(calls::kAllowVibration, vibration); standIn(calls::kHidePanels, hidePanels); standIn(calls::kCheckPlayers, checkPlayers); standIn(calls::kPlayFilm, playFilm);
-    standIn(calls::kCreateUnit, createUnit); standIn(calls::kPromptScreen, prompt); standIn(calls::kInput, input); standIn(calls::kGlobalConfig, config);
+    standIn(::game::exe::fn::mission::findSoundClass, findClass); standIn(::game::exe::fn::input::setPadShaking, vibration); standIn(::game::exe::fn::mission::hidePanels, hidePanels); standIn(::game::exe::fn::mission::checkPlayers, checkPlayers); standIn(::game::exe::fn::mission::playFilm, playFilm);
+    standIn(::game::exe::fn::mission::createUnit, createUnit); standIn(::game::exe::fn::mission::promptScreen, prompt); standIn(::game::exe::fn::input::get, input); standIn(::game::exe::fn::score::settings, config);
     onFlow("setPaused", 0x4CD0F0, [](Run& run, Random& r, Scene&) { run(0x4CD0F0, base, {r.below(2), r.below(2), r.below(2)}); });
-    onFlow("pauseForWindow", 0x4CEB40, [](Run& run, Random& r, Scene& s) { if (!game::global<u32>(calls::kHud)) s.at<s32>(0x5D4) = 1; run(0x4CEB40, static_cast<u32>(r.below(2))); });
-    onFlow("Flow::setMenuOpen", 0x4D95F0, [](Run& run, Random& r, Scene& s) { if (!game::global<u32>(calls::kHud)) s.at<u8>(0x620) = 0; run(0x4D95F0, base, {r.below(2)}); });
+    onFlow("pauseForWindow", 0x4CEB40, [](Run& run, Random& r, Scene& s) { if (!game::global<u32>(::game::exe::var::view)) s.at<s32>(0x5D4) = 1; run(0x4CEB40, static_cast<u32>(r.below(2))); });
+    onFlow("Flow::setMenuOpen", 0x4D95F0, [](Run& run, Random& r, Scene& s) { if (!game::global<u32>(::game::exe::var::view)) s.at<u8>(0x620) = 0; run(0x4D95F0, base, {r.below(2)}); });
     onFlow("setMode", 0x4BC890, [](Run& run, Random& r, Scene&) { run(0x4BC890, base, {r.chance(40) ? 7 : r.below(10), r.below(2)}); });
     onFlow("Flow::enterMission", 0x4DA6C0, [](Run& run, Random&, Scene&) { run(0x4DA6C0, base); });
     onFlow("Flow::endMission", 0x4D7EA0, [](Run& run, Random&, Scene&) { run(0x4D7EA0, base); });

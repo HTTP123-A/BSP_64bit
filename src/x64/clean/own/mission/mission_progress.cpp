@@ -7,7 +7,7 @@ namespace {
 enum { kIsSignedInSlot = 0x198 / 4, kCountsOnline = 0x4D };
 // online sums only grow in a ranked session; without the online service there is none, and the sums stay as they are
 bool countsOnline() {
-    const u8* statistics = game::global<Ref<u8>>(calls::kOnlineStatistics).get();
+    const u8* statistics = game::global<Ref<u8>>(exe::var::networkSession).get();
     return statistics && callVirtual<bool>(statistics, kIsSignedInSlot) && statistics[kCountsOnline];
 }
 void writeNumbers(const Archive& archive, const char* name, const NamedNumbers& map) {

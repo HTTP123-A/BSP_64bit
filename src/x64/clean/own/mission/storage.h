@@ -9,7 +9,7 @@ struct Storage {
     enum FileKind : s32 { kSettings = 0, kProfile = 1, kCheckpoint = 2 };
     enum Request : s32 { kNoRequest, kCheck, kRead, kWriteAll, kWriteOne, kErase };                                              // kWriteAll: settings and profile
     enum Step : s32 { kReady = 0, kFailed = 1, kWaitsForText = 2, kWaitsForAnswer = 3 };
-    enum { kBlockSize = 0x10000, kYes = 1 };
+    enum { kBlockSize = 65536, kYes = 1 };
     struct Block { Ref<u8> data; u32 size; };
 
     u32 table;
@@ -37,11 +37,11 @@ struct Storage {
 
     // ---- requests. then = function of the game without arguments
     bool hasFile(const String& name, FileKind kind) const { return callVirtual<bool>(this, kHasFileSlot, {&name, kind}); }
-    void read(const String& name, FileKind kind, u32 then) { call(calls::kStorageRead, this, {&name, kind}); afterwards(then); }
-    void write(const String& name, FileKind kind, u32 then) { call(calls::kStorageWriteOne, this, {&name, kind}); afterwards(then); }
-    void writeAll(const String& name, u32 then) { call(calls::kStorageWriteTwo, this, {&name}); afterwards(then); }
-    static void afterwards(u32 then) { call(calls::kAfterStorage, then); }
-    void checkAgain() { call(calls::kStorageCheckAgain, this); }
+    void read(const String& name, FileKind kind, u32 then) { call(exe::fn::mission::storageRead, this, {&name, kind}); afterwards(then); }
+    void write(const String& name, FileKind kind, u32 then) { call(exe::fn::mission::storageWriteOne, this, {&name, kind}); afterwards(then); }
+    void writeAll(const String& name, u32 then) { call(exe::fn::mission::storageWriteTwo, this, {&name}); afterwards(then); }
+    static void afterwards(u32 then) { call(exe::fn::mission::afterStorage, then); }
+    void checkAgain() { call(exe::fn::mission::storageCheckAgain, this); }
     void requestRead(const String& name, s32 kind);
     void requestWrite(const String& name, s32 kind);
     void requestWriteAll(const String& name);
@@ -84,7 +84,7 @@ private:
 };
 AT(Storage, result, 8); AT(Storage, promptHasOk, 0xF); AT(Storage, prompt, 0x14); AT(Storage, canWrite, 0x21); AT(Storage, readKind, 0x2C); AT(Storage, fileText, 0x30); AT(Storage, scripts, 0x38); AT(Storage, writeName, 0x500);
 AT(Storage, blocks, 0x510); AT(Storage, blockUsed, 0x520); AT(Storage, writeState, 0x524); AT(Storage, folder, 0x530); AT(Storage, pattern, 0x538);
-inline Storage& storage() { return *game::global<Ref<Storage>>(calls::kStorage).get(); }
+inline Storage& storage() { return *game::global<Ref<Storage>>(exe::var::mission::storage).get(); }
 
 // calls the function kept at this address, once
 inline void callOnce(u32 keptAt) {

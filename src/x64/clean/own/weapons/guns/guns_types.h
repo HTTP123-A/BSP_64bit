@@ -7,6 +7,7 @@
 #include "guns_calls.h"
 #include "../object_kinds.h"
 
+namespace weapons { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace weapons::guns {
 using game::Array; using game::Counted; using game::CountedObject; using game::List; using game::Ref; using game::Vec3; using game::Vector; using game::Word;
 using game::addressOf; using game::call; using game::callFloat; using game::callRegisters; using game::callVirtual; using game::callVirtualFloat; using game::global; using game::setRef;
@@ -130,19 +131,19 @@ struct Entity {
 FIELD_AT(Entity, firstChild, 0x48); FIELD_AT(Entity, isActive, 0x5C); FIELD_AT(Entity, world, 0xCC); FIELD_AT(Entity, inverse, 0x110);
 constexpr s32 kGunKind = kinds::kGun, kTurretKind = kinds::kTurningGun;
 inline Vec3 positionOf(Entity* e) {
-    if (!e->worldIsFresh) call(calls::kRefreshWorld, e);
+    if (!e->worldIsFresh) call(exe::fn::entity::refreshWorld, e);
     return e->world.place;
 }
 inline const Matrix& inverseOf(Entity* e) {
     if (!e->inverseIsFresh) {
-        call(calls::kRefreshWorld, e);
-        callRegisters(calls::kInvert, &e->inverse, &e->world);
+        call(exe::fn::entity::refreshWorld, e);
+        callRegisters(exe::fn::math::invertAffine, &e->inverse, &e->world);
         e->inverseIsFresh = 1;
     }
     return e->inverse;
 }
 inline Vec3 positionOf(Node* node) {
-    if (!(node->state & 2)) call(calls::kRefreshNode, node);
+    if (!(node->state & 2)) call(exe::fn::node::refreshWorld, node);
     return node->world.place;
 }
 

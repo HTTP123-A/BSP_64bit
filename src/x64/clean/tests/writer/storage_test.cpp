@@ -166,7 +166,7 @@ void archives() {
             Storage* s = fresh<Storage>();
             fileWritten().clear();
             sentText.clear();
-            game::global<u32>(calls::kStorage) = addressOf(s);
+            game::global<u32>(::game::exe::var::mission::storage) = addressOf(s);
             game::global<u32>(0x109CEDC) = hostFunction(numberOfReference);
             game::global<u32>(0x109CEE0) = 0;
             game::global<u8>(0x109CEE4) = 0;
@@ -196,7 +196,7 @@ void archives() {
 }
 void storages() {
     resetGlobals = true;
-    standIn(calls::kCloseScripts, closed); standIn(calls::kOpenScripts, openScripts); standIn(calls::kRunText, runText);
+    standIn(::game::exe::fn::mission::closeScripts, closed); standIn(::game::exe::fn::mission::openScripts, openScripts); standIn(::game::exe::fn::mission::runText, runText);
     compare("construct", 0xBEB2C0, 10, [](Run& run, Random& r) { newDisk(r); folders = {"C:\\Docs"}; auto* s = fresh<Storage>(); run(0xBEB2C0, s); return say("%X %d ", s->table, run.result == addressOf(s)) + show(*s); });
     for (auto [name, function] : {std::pair{"checkAgain", 0xBD3450u}, {"endRequest", 0xBD3590u}, {"openBlock", 0xBD34C0u}, {"runFile", 0xBD3470u}, {"erasePlayer", 0xBD3530u}})
         onStorage(name, function, [=](Run& run, Random& r, Storage& s) {
@@ -283,7 +283,7 @@ void storages() {
     });
     archives();
     // copies of real files: the bytes on the disk are read, unpacked, packed and written again
-    standIn(calls::kRunText, keepText);
+    standIn(::game::exe::fn::mission::runText, keepText);
     for (const std::string& name : realSaves("", "")) {
         const std::string raw = realSave(name.c_str()), plain = realSave((name + ".lua").c_str());
         const s32 kind = name.find("quick") != name.npos ? 0 : 1;
@@ -311,7 +311,7 @@ void storages() {
             return say("text %s, %zu; bytes %s, %zu; failed %u ", text == plain ? "right" : "WRONG", text.size(), written == raw ? "the same" : "CHANGED", written.size(), s.hasFailed) + show(s);
         });
     }
-    standIn(calls::kRunText, runText);
+    standIn(::game::exe::fn::mission::runText, runText);
     resetGlobals = false;
 }
 Group group("storages", storages);

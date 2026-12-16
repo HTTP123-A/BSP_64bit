@@ -4,18 +4,18 @@
 
 namespace ships {
 namespace {
-constexpr Kind kCatapult{0x25};
+constexpr Kind kCatapult{37};
 float heightOf(Submarine* s) { return s->place().y; }
 void setDepthLevel(Submarine* s, s32 level) {
     level = std::clamp<s32>(level, kSurface, kDeepest);
     if (s->shipClass->shallowLimitA > 0.0f || s->shipClass->shallowLimitB > 0.0f) level = kPeriscopeDepth;                           // midget submarines ?
     if (s->depthLevel == level) return;
     s->depthLevel = level;
-    sendToOthers(s, Note<s32>(0xA2, ::game::exe::vtable::DepthLevelMessage, level));
+    sendToOthers(s, Note<s32>(162, ::game::exe::vtable::DepthLevelMessage, level));
 }
 struct DepthNote { union { FIELD(0x10, u8, kind); FIELD(0x20, s32, level); FIELD(0x20, u8, isUp); }; };
 bool handleMessage(Submarine* s, const DepthNote* note) {
-    constexpr u8 kOneStep = 0xA1, kLevel = 0xA2;
+    constexpr u8 kOneStep = 161, kLevel = 162;
     if (note->kind == kLevel) thiscall<void, ::game::exe::fn::shipAi::setDepthLevel>(s, note->level);
     else if (note->kind != kOneStep) return handleShipMessage(s, note);
     else if (note->isUp ? s->depthLevel > kSurface : s->depthLevel < kDeepest) thiscall<void, ::game::exe::fn::shipAi::setDepthLevel>(s, s->depthLevel + (note->isUp ? -1 : 1));

@@ -2,25 +2,25 @@
 #include "sight_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
+namespace ships { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace ships {
 namespace {
 // ---- one sighting. Its listener hears of every change of the level
 class LevelChange {
 public:
     explicit LevelChange(Sighting* sighting) : sighting_(sighting), before_(sighting->now()) {}
-    ~LevelChange() { if (const s32 now = sighting_->now(); now != before_) vcall<void, 0>(sighting_->listener.get(), sighting_->unit.get(), before_, now); }
+    ~LevelChange() { if (const s32 now = sighting_->now(); now != before_) vcall<void, exe::slot::sightListener::levelChanged>(sighting_->listener.get(), sighting_->unit.get(), before_, now); }
 private:
     Sighting* sighting_;
     s32 before_;
 };
 Sighting* constructSighting(Sighting* s) {
-    constexpr u32 kTable = ::game::exe::vtable::Sighting, kWatcherTable = ::game::exe::vtable::EntityWatcherB;
-    s->unknown00 = kTable;
+        s->unknown00 = exe::vtable::Sighting;
     s->level = s->forcedLevel = 0;
     s->certainty = 0.0f;
     s->isForced = 0;
     s->spotter = {};
-    s->spotter.unknown00[0] = kWatcherTable;
+    s->spotter.unknown00[0] = exe::vtable::EntityWatcherB;
     reinterpret_cast<u8&>(s->spotter.unknown00[4]) = 1;
     return s;
 }
@@ -62,18 +62,16 @@ void moveReport(ReportList* to, ReportList* from, ReportNode* node) {
 void moveAll(ReportList* to, ReportList* from) {
     while (from->count) moveReport(to, from, from->first.get());
 }
-s32 categoryOf(const SeenUnit* unit) { return vcall<s32, 4>(&unit->sensedPart); }
+s32 categoryOf(const SeenUnit* unit) { return vcall<s32, exe::slot::sensedPart::category>(&unit->sensedPart); }
 Report* constructReport(Report* report, const SeenUnit* unit, s32 level) {
-    constexpr u32 kTable = ::game::exe::vtable::UnitReportA;
-    *report = {kTable, {game::addressOf(unit)}, categoryOf(unit), level, 0, {}, {}};
+        *report = {exe::vtable::UnitReportA, {game::addressOf(unit)}, categoryOf(unit), level, 0, {}, {}};
     return report;
 }
 
 // ---- the table of one side
 SightTable* constructSightTable(SightTable* table, s32 side) {
-    constexpr u32 kTable = ::game::exe::vtable::UnitReportB, kObserverTable = ::game::exe::vtable::UnitReportB_observer;
-    table->vtable = kTable;
-    table->observerTable = kObserverTable;
+        table->vtable = exe::vtable::UnitReportB;
+    table->observerTable = exe::vtable::UnitReportB_observer;
     table->unknown04 = table->unknown18 = {};
     table->unknown10 = 0;
     std::memset(&table->friends, 0, sizeof(SightTable) - offsetof(SightTable, friends));
@@ -151,7 +149,7 @@ bool seesPoint(Ship* unit, const Vec3* point, u32 categories) {              // 
             const Sensors& list = (&sensors->rows)[kind].ranges[range];
             for (const Sensor* s = list.first.get(); s != list.first.get() + list.count; ++s) {
                 if (distance / factor > s->range || !(categories >> (s->category & 31) & 1)) continue;
-                if (!s->hasAngle || std::fabs(turnBetween(std::atan2(x, z), vcall<float, 0x50>(unit))) <= s->angle) return true;
+                if (!s->hasAngle || std::fabs(turnBetween(std::atan2(x, z), vcall<float, exe::slot::unit::heading>(unit))) <= s->angle) return true;
             }
         }
     }
@@ -160,7 +158,7 @@ bool seesPoint(Ship* unit, const Vec3* point, u32 categories) {              // 
 s32 categoryOfSquadron(const u8* sensedPart) {                               // that of its leader
     constexpr s32 kNoCategory = 6;
     const u8* const leader = reinterpret_cast<const Ref<const u8>*>(sensedPart + 0x1EC)->get();
-    return leader ? vcall<s32, 4>(leader + 0x1E4) : kNoCategory;
+    return leader ? vcall<s32, exe::slot::sensedPart::category>(leader + 0x1E4) : kNoCategory;
 }
 s32 categoryNamed(const String* name) {
     constexpr int kNames = 19;
@@ -173,7 +171,7 @@ struct ReportEvent { u32 unknown00; Ref<u32> values; Ref<u32> valuesEnd; };
 struct ReportFilter { u32 unknown00[3]; u32 conditions[4][4]; };
 s32 fits(const ReportFilter* filter, const ReportEvent* event) {
     for (int i = 0; i < 4; ++i)
-        if (!vcall<bool, 0>(filter->conditions[i], event->values.get()[i])) return false;
+        if (!vcall<bool, exe::slot::eventCondition::holds>(filter->conditions[i], event->values.get()[i])) return false;
     return true;
 }
 

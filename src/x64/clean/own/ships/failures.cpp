@@ -6,7 +6,7 @@ namespace ships {
 namespace {
 constexpr float kDefaultSeconds = 256.0f;                                    // ?
 using FailureNote = Note<float>;
-enum FailureMessage : u8 { kExplosionNote = 0x6A, kSteeringJamNote = 0x6B, kEngineJamNote = 0x6C, kSteeringFreeNote = 0x6D, kEngineFreeNote = 0x6E };
+enum FailureMessage : u8 { kExplosionNote = 106, kSteeringJamNote = 107, kEngineJamNote = 108, kSteeringFreeNote = 109, kEngineFreeNote = 110 };
 struct ExplosionNote : FailureNote {
     s32 part, section;
     float valueA, valueB;                                                    // ? seconds and size

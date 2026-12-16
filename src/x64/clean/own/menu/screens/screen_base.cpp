@@ -152,7 +152,7 @@ void forgetOverlayUnit(Observer* part, u32 gone) {                        // the
     target.address = 0;
 }
 void forgetControlledUnit(Observer* part, u32 gone) {
-    if (gone != global<u32>(calls::kControlledUnit)) return;
+    if (gone != global<u32>(exe::var::playerObject)) return;
     field<u32>(part, 0x14) = 0;
     callVia<u32>(k3_004C0890, 0x4C0890, 0);                                                    // the player controls nothing
     field<u8>(part, 0xBA) = 0;

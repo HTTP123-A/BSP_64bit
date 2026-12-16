@@ -2,6 +2,7 @@
 #include "ship_calls.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
+namespace ships { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace ships {
 namespace {
 // ---- the ring of orders
@@ -13,9 +14,9 @@ Helm* constructHelm(Helm* helm) {
         order.throttleMin = order.rudderMin = -2.0f;
         order.isEmergency = 0;
     }
-    global<s32>(kHelmDelay) = 4;
+    global<s32>(exe::var::helmDelay) = 4;
     helm->current = 0;
-    helm->newest = global<s32>(kHelmDelay);
+    helm->newest = global<s32>(exe::var::helmDelay);
     helm->throttle = helm->rudder = 0.0f;
     helm->throttleSpeed = 8.0f;
     helm->rudderSpeed = 2.0f;
@@ -53,7 +54,7 @@ void stepHelm(Helm* helm, float seconds) {
     helm->current = isGuest() ? (helm->current + 1) % Helm::kOrders : helm->newest;                  // only guests wait for late orders
     helm->newest = next;
 }
-struct HelmMessage : Message { u32 order[8]; HelmMessage() : Message(0x8E, ::game::exe::vtable::HelmMessage) { importance = 0; } };
+struct HelmMessage : Message { u32 order[8]; HelmMessage() : Message(142, ::game::exe::vtable::HelmMessage) { importance = 0; } };
 void steer(Ship* ship, float throttle, float rudder, u32 isEmergency) {
     const HelmOrder order = clampedOrder(throttle, rudder, isEmergency);
     giveOrder(ship, &order);
@@ -64,7 +65,7 @@ void steer(Ship* ship, float throttle, float rudder, u32 isEmergency) {
 }
 struct ArrivedOrder { union { FIELD(0x0C, s32, step); FIELD(0x1C, float, throttle); FIELD(0x20, float, rudder); FIELD(0x38, u8, isEmergency); }; };
 void takeLateOrder(Ship* ship, const ArrivedOrder* order) {
-    fillInOrder(ship->helm, order->throttle, order->rudder, order->isEmergency != 0, std::min(stepNumber() - order->step, global<s32>(kHelmDelay)));
+    fillInOrder(ship->helm, order->throttle, order->rudder, order->isEmergency != 0, std::min(stepNumber() - order->step, global<s32>(exe::var::helmDelay)));
 }
 
 // ---- levers judged by the movement of a ship that another machine steers
@@ -135,7 +136,7 @@ void resetAvoidance(Ship* ship, u8 isWanted) {
     driver->isDefault = 1;
     std::copy_n(settings().avoidance, std::size(driver->value), driver->value);
 }
-float flakMounts(const Ship* ship) { return static_cast<float>(gunsIn(ship, kFlakCategories)); }
+float flakMounts(const Ship* ship) { return static_cast<float>(gunsIn(ship, exe::var::categories::antiAir)); }
 CommandTarget* copyActiveTarget(const Ship* ship, CommandTarget* out) { return static_cast<CommandTarget*>(std::memcpy(out, activeTarget(reinterpret_cast<const WeaponDirector*>(ship->director.get())), sizeof *out)); }
 
 x32::Rep rows[] = {

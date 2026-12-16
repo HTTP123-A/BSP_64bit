@@ -69,7 +69,7 @@ struct Warnings {
     u8 raidSounds[0xC];                                                   // a map
 
     bool isOpen() const;                                                  // reports may come
-    void report(Warning* warning) { call(calls::kReportWarning, this, {warning}); }
+    void report(Warning* warning) { call(exe::fn::mission::reportWarning, this, {warning}); }
     bool knows(const String* type);
     void withdraw(Warning* warning);
     void speak(Warning* warning);
@@ -82,5 +82,5 @@ struct Warnings {
     void removeListener(const String* channel, const String* name);
 };
 AT(Warnings, isOff, 0xD0); AT(Warnings, waiting, 0xE0); AT(Warnings, speaking, 0xEC); AT(Warnings, channels, 0xF8); AT(Warnings, hasScriptText, 0x104); AT(Warnings, texts, 0x108); AT(Warnings, quietUnits, 0x15C); AT(Warnings, raidSounds, 0x184);
-inline Warnings* warnings() { return game::global<Ref<Warnings>>(calls::kWarnings).get(); }
+inline Warnings* warnings() { return game::global<Ref<Warnings>>(exe::var::missionEvents).get(); }
 }  // namespace mission

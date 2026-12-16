@@ -1,5 +1,7 @@
-// turning.cpp - how fast a class of ships turns: the radius grows with the speed along a curve of three points from the settings.
+// turning.cpp - how fast a class of ships turns: the radius grows with the speed along a curve of three points from the settings;
+// and the speed it turns with: how fast its physics body goes along its own front axis.
 #include "ship_calls.h"
+#include "../physics/physics_types.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
 namespace ships {
@@ -8,9 +10,8 @@ float between(float x, float x0, float y0, float x1, float y1) {             // 
     return x0 == x1 ? y0 : y0 + (y1 - y0) * std::clamp((x - x0) / (x1 - x0), 0.0f, 1.0f);
 }
 float turnRadius(const BuildingClass* kind) {
-    constexpr u32 kIs = 0x18;
     constexpr s32 kOtherClass = 14;                                          // ? a kind behind all classes of ships
-    const bool isOther = vcall<bool, kIs>(kind, kOtherClass);
+    const bool isOther = vcall<bool, exe::slot::unitClass::is>(kind, kOtherClass);
     return isOther ? kind->turnRadius : kind->turnRadius * settings().turnFastFactor;
 }
 float radiusFactor(const BuildingClass*, float speedShare) {                 // speedShare: 1 = top speed
@@ -21,6 +22,12 @@ float radiusFactor(const BuildingClass*, float speedShare) {                 // 
 float yawRateOf(const BuildingClass* kind, float rudder, float speed, float factor) {                  // radians per second
     const float share = speed / kind->topSpeed;
     return kind->turnRate / radiusFactor(kind, std::fabs(share)) * share * rudder * factor;
+}
+struct UnitController { u8 unknown00[0x2C]; game::Ref<game::physics::Body> body; };   // the controller of a unit: its physics body at 2Ch
+float speedAhead(const UnitController* controller) {                          // metres per second along the body's front, below 0 = astern
+    const game::physics::Body& body = *controller->body.get();
+    const game::Vec3 &speed = body.motion->speed, &front = body.pose.turn.front;
+    return speed.y * front.y + speed.x * front.x + speed.z * front.z;         // the exe's order
 }
 struct ProfilePoint { float unknown00, height, distance; };                  // of the keel, ordered along the ship
 float heightOfKeel(const void*, const ProfilePoint* first, const void*, const ProfilePoint* end, float distance) {
@@ -36,6 +43,7 @@ x32::Rep rows[] = {
     {0x82E890, "ship_turning", "radiusFactor", GAME_MEMBER(radiusFactor)},
     {0x82ECB0, "ship_turning", "yawRateOf", GAME_MEMBER(yawRateOf)},
     {0x82A920, "ship_turning", "heightOfKeel", GAME_STDCALL(heightOfKeel)},
+    {0x92D730, "ship_turning", "speedAhead", GAME_MEMBER(speedAhead)},
 };
 extern "C" const x32::Fn k3a_0082E850 = GAME_MEMBER(turnRadius); extern "C" void k3_0082E850(x32::Cpu& c) { k3a_0082E850(c); }   // K3 direct target
 const bool installed = game::install(rows);

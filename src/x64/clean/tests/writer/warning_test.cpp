@@ -95,13 +95,13 @@ struct Scene {
             places.construct();
             for (int n = r.below(5); n-- > 0;) places.append(1);
         }
-        game::global<u32>(calls::kControlledUnit) = r.chance(80) ? addressOf(world.unit(r)) : 0;
-        game::global<float>(calls::kTime) = r.chance(85) ? r.number(5, 50) : 2;
+        game::global<u32>(::game::exe::var::playerObject) = r.chance(80) ? addressOf(world.unit(r)) : 0;
+        game::global<float>(::game::exe::var::gameTime) = r.chance(85) ? r.number(5, 50) : 2;
         const u32 voices = 0x7777;
         world.hud->voices.address = voices;
         world.game->voiceNames.address = 0x8888;
         all = static_cast<Warnings*>(std::memset(allocate(sizeof(Warnings)), 0, sizeof(Warnings)));
-        setRef(game::global<Ref<Warnings>>(calls::kWarnings), all);
+        setRef(game::global<Ref<Warnings>>(::game::exe::var::missionEvents), all);
         if (r.chance(80)) setRef(all->lock, fresh<u8>(0x1C));
         all->isOff = r.chance(10);
         all->waiting.construct(); all->speaking.construct(); all->texts.construct();
@@ -122,11 +122,11 @@ template <class Make> void onWarnings(const char* name, u32 function, Make make)
 Vector<String>* someNames(Random& r, int least) { auto* names = fresh<Vector<String>>(); names->construct(); for (int i = least + r.below(4); i-- > 0;) names->append(*newText(someName(r))); return names; }
 void warningTests() {
     resetGlobals = true;
-    standIn(calls::kReportWarning, report); standIn(calls::kTakeFromList, takeFromList); standIn(calls::kPlayVoice, playVoice); standIn(calls::kPlayVoiceAt, playVoiceAt); standIn(calls::kFindVoice, findVoice);
-    standIn(calls::kVariantsOf, variantsOf); standIn(calls::kPickVariant, pickVariant); standIn(calls::kNameOfUnitVoice, nameOfUnitVoice); standIn(calls::kAddClip, addClip); standIn(calls::kQuietUntil, quietPlaceOf);
-    standIn(calls::kMutedUnit, mutedUnit); standIn(calls::kKnownRelation, relation); standIn(calls::kFreshPlace, freshPlace); standIn(calls::kRaidSoundOf, raidSoundOf); standIn(calls::kStartRaidSound, startRaid); standIn(calls::kStopEffect, stopEffect);
-    standIn(calls::kMakeUnitWarning, makeUnitWarning); standIn(calls::kMakeTextWarning, makeTextWarning); standIn(calls::kMakeConfirmWarning, makeConfirm); standIn(calls::kLinkUnit, linkUnit); standIn(calls::kUnlinkUnit, unlinkUnit); standIn(calls::kEndLink, endLink);
-    standIn(calls::kListenersOf, listenersOf); standIn(calls::kIsSmallBoat, isSmall);
+    standIn(::game::exe::fn::mission::reportWarning, report); standIn(::game::exe::fn::mission::takeFromList, takeFromList); standIn(::game::exe::fn::mission::playVoice, playVoice); standIn(::game::exe::fn::mission::playVoiceAt, playVoiceAt); standIn(::game::exe::fn::mission::findVoice, findVoice);
+    standIn(::game::exe::fn::mission::variantsOf, variantsOf); standIn(::game::exe::fn::mission::pickVariant, pickVariant); standIn(::game::exe::fn::mission::nameOfUnitVoice, nameOfUnitVoice); standIn(::game::exe::fn::mission::addClip, addClip); standIn(::game::exe::fn::mission::quietUntil, quietPlaceOf);
+    standIn(::game::exe::fn::role::toBeShown, mutedUnit); standIn(::game::exe::fn::side::relation, relation); standIn(::game::exe::fn::entity::refreshWorld, freshPlace); standIn(::game::exe::fn::mission::raidSoundOf, raidSoundOf); standIn(::game::exe::fn::mission::startRaidSound, startRaid); standIn(::game::exe::fn::pointEffect::stopAllParts, stopEffect);
+    standIn(::game::exe::fn::mission::makeUnitWarning, makeUnitWarning); standIn(::game::exe::fn::mission::makeTextWarning, makeTextWarning); standIn(::game::exe::fn::mission::makeConfirmWarning, makeConfirm); standIn(::game::exe::fn::entity::watch, linkUnit); standIn(::game::exe::fn::entity::watchEnds, unlinkUnit); standIn(::game::exe::fn::mission::endLink, endLink);
+    standIn(::game::exe::fn::mission::listenersOf, listenersOf); standIn(::game::exe::fn::mission::isSmallBoat, isSmall);
     for (auto [name, function] : {std::pair{"Warning::construct", 0x973A90u}, {"constructNewUnit", 0x9756A0u}}) onWarnings(name, function, [=](Run& run, Random&, Scene&) { auto* w = static_cast<Warning*>(std::memset(allocate(sizeof(Warning)), 0xCD, sizeof(Warning))); run(function, w); return show(*w); });
     onWarnings("constructPowerup", 0x9758E0, [](Run& run, Random& r, Scene&) { auto* w = static_cast<Warning*>(std::memset(allocate(sizeof(Warning)), 0xCD, sizeof(Warning))); run(0x9758E0, w, {newText(someName(r))}); return show(*w); });
     onWarnings("Warning::destruct", 0x96F170, [](Run& run, Random& r, Scene& s) { auto* w = s.warning(r); run(0x96F170, w); return say("%X %d ", w->table, w->clips.first.address) + notes(); });

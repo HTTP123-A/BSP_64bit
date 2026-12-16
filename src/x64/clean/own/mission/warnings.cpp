@@ -5,12 +5,12 @@
 
 namespace mission {
 namespace {
-float now() { return game::global<float>(calls::kTime); }
+float now() { return game::global<float>(exe::var::gameTime); }
 void watch(UnitWatch& link, Unit* unit) {
     if (link.unit.get() == unit) return;
-    if (link.unit) game::callRegisters(calls::kUnlinkUnit, link.unit.get(), &link);
+    if (link.unit) game::callRegisters(exe::fn::entity::watchEnds, link.unit.get(), &link);
     setRef(link.unit, unit);
-    if (unit) game::callRegisters(calls::kLinkUnit, unit, &link);
+    if (unit) game::callRegisters(exe::fn::entity::watch, unit, &link);
 }
 class Lock {                                                              // the sound thread uses the lists, too
 public:
@@ -36,11 +36,11 @@ template <class T> T* make() { return static_cast<T*>(game::allocate(sizeof(T)))
 
 // ---- one warning
 Warning* Warning::construct() {
-    table = calls::kWarningTable;
+    table = exe::vtable::Warning;
     type.construct();
     clips.construct();
     for (UnitWatch* link : {&speaker, &place, &reporter}) {
-        link->table = calls::kFreeLinkTable;
+        link->table = exe::vtable::EntityWatcherB;
         for (u32& word : link->unknown04) word = 0;
         link->unknown10 = 1;
         link->unit = {};
@@ -50,8 +50,8 @@ Warning* Warning::construct() {
     return this;
 }
 void Warning::destruct() {
-    table = calls::kWarningTable;
-    for (UnitWatch* link : {&reporter, &place, &speaker}) call(calls::kEndLink, link);
+    table = exe::vtable::Warning;
+    for (UnitWatch* link : {&reporter, &place, &speaker}) call(exe::fn::mission::endLink, link);
     clips.destroy();
     type.destroy();
 }
@@ -62,14 +62,14 @@ void Warning::wait() {
 bool Warning::repeats(const Warning* other) const { return other->kind() == kind() && sameName(other->type, type); }
 void Warning::addAnyClip() {
     Warnings* all = warnings();
-    const OwnedString name(call<const String*>(calls::kPickVariant, all, {call(calls::kVariantsOf, &all->texts, {&type})})->view());
-    call(calls::kAddClip, this, {&name});
+    const OwnedString name(call<const String*>(exe::fn::mission::pickVariant, all, {call(exe::fn::mission::variantsOf, &all->texts, {&type})})->view());
+    call(exe::fn::mission::addClip, this, {&name});
 }
 // small things that sink are not told one by one: planes, squadrons, landing craft and torpedo boats
 bool UnitWarning::repeatsKill(const Warning* other) const {
     if (other->kind() != kOfKill) return false;
     const Unit* unit = reinterpret_cast<const Ref<Unit>*>(other + 1)->get();                                                   // ? a kill keeps the unit where others keep the watch
-    if (!unit->isA(kSquadron) && !unit->isA(kKind0F) && !(unit->isA(kShip) && call<bool>(calls::kIsSmallBoat, unit->unitClass.get()))) return false;
+    if (!unit->isA(kSquadron) && !unit->isA(kKind0F) && !(unit->isA(kShip) && call<bool>(exe::fn::mission::isSmallBoat, unit->unitClass.get()))) return false;
     return repeats(other);
 }
 bool HitWarning::repeatsHit(const Warning* warning) const {
@@ -78,21 +78,21 @@ bool HitWarning::repeatsHit(const Warning* warning) const {
     if (repeats(warning)) return true;
     const auto* other = static_cast<const HitWarning*>(warning);
     if (!isNearby || !other->isNearby || !about.unit || !other->about.unit) return false;
-    for (const UnitWatch* link : {&other->about, &about}) if (!link->unit->isPlaceFresh) call(calls::kFreshPlace, link->unit.get());
+    for (const UnitWatch* link : {&other->about, &about}) if (!link->unit->isPlaceFresh) call(exe::fn::entity::refreshWorld, link->unit.get());
     const Vec3 &a = other->about.unit->place, &b = about.unit->place;
     const float x = a.x - b.x, y = a.y - b.y, z = a.z - b.z;
     return kNear > std::sqrt(x * x + y * y + z * z);
 }
 UnitWarning* UnitWarning::constructExit(Unit* unit, u32 isInside) {
-    call(calls::kMakeUnitWarning, this, {unit, 0});
-    table = calls::kExitWarningTable;
-    about.table = calls::kExitLinkTable;
+    call(exe::fn::mission::makeUnitWarning, this, {unit, 0});
+    table = exe::vtable::ExitWarning;
+    about.table = exe::vtable::ExitLink;
     std::string name = "exitzone";
     if ((isInside & 0xFF) == 0) {
         name += "enter";
         if (unit) {
             const Unit* whole = unit->isA(kKind0F) ? reinterpret_cast<const Ref<Unit>*>(reinterpret_cast<const u8*>(unit) + 0x9D4)->get() : unit;                      // the squadron of a plane
-            if (addressOf(whole) == game::global<u32>(calls::kControlledUnit)) {
+            if (addressOf(whole) == game::global<u32>(exe::var::playerObject)) {
                 name += "player";
                 if (unit->isA(kShip)) name += "ship";
             }
@@ -104,18 +104,18 @@ UnitWarning* UnitWarning::constructExit(Unit* unit, u32 isInside) {
 void HitWarning::start() {
     wait();
     Warnings* all = warnings();
-    OwnedString name(call<const String*>(calls::kPickVariant, all, {call(calls::kVariantsOf, &all->texts, {&type})})->view());
-    call(calls::kNameOfUnitVoice, warnings(), {&name, about.unit.get()});
-    const auto isNeutral = [this] { constexpr s32 kNeutral = 2; return game::callRegisters<s32>(calls::kKnownRelation, theGame().players[theGame().localPlayer]->side, about.unit.get()) == kNeutral; };
+    OwnedString name(call<const String*>(exe::fn::mission::pickVariant, all, {call(exe::fn::mission::variantsOf, &all->texts, {&type})})->view());
+    call(exe::fn::mission::nameOfUnitVoice, warnings(), {&name, about.unit.get()});
+    const auto isNeutral = [this] { constexpr s32 kNeutral = 2; return game::callRegisters<s32>(exe::fn::side::relation, theGame().players[theGame().localPlayer]->side, about.unit.get()) == kNeutral; };
     if (about.unit && isNeutral()) return;
-    call(calls::kAddClip, this, {&name});
+    call(exe::fn::mission::addClip, this, {&name});
 }
 
 // ---- texts of the mission scripts
 TextWarning* TextWarning::construct(const Vector<String>* texts, Unit* from, Unit* at) {
     Warning::construct();
     names.construct();
-    table = calls::kTextWarningTable;
+    table = exe::vtable::TextWarning;
     for (const String& name : *texts) names.append(name);
     watch(speaker, from);
     watch(place, at);
@@ -127,7 +127,7 @@ void TextWarning::destruct() {
 }
 void TextWarning::start() {
     wait();
-    for (const String& name : names) clips.append({calls::kClipTable, call(calls::kFindVoice, theGame().voiceNames.get(), {&name, 0}), 3});
+    for (const String& name : names) clips.append({exe::vtable::Clip, call(exe::fn::mission::findVoice, theGame().voiceNames.get(), {&name, 0}), 3});
 }
 
 // ---- all of them
@@ -146,21 +146,21 @@ void Warnings::withdraw(Warning* warning) {
     const Lock lock(this);
     Ref<Warning> item;
     setRef(item, warning);
-    if (warning->state == Warning::kWaits) call(calls::kTakeFromList, &waiting, {&item});
-    else if (warning->state == Warning::kSpeaks) call(calls::kTakeFromList, &speaking, {&item});
+    if (warning->state == Warning::kWaits) call(exe::fn::mission::takeFromList, &waiting, {&item});
+    else if (warning->state == Warning::kSpeaks) call(exe::fn::mission::takeFromList, &speaking, {&item});
     warning->deleteThis();
 }
 void Warnings::speak(Warning* warning) {
     void* voices = hud().voices.get();
     if (warning->place.unit) {
         const Warning::Clip& clip = warning->clips[0];
-        call(calls::kPlayVoiceAt, voices, {calls::kClipTable, clip.voice, clip.unknown08, warning->place.unit.address});
-    } else call(calls::kPlayVoice, voices, {&warning->clips, warning->speaker.unit.address, warning->reporter.unit.address});
+        call(exe::fn::mission::playVoiceAt, voices, {exe::vtable::Clip, clip.voice, clip.unknown08, warning->place.unit.address});
+    } else call(exe::fn::mission::playVoice, voices, {&warning->clips, warning->speaker.unit.address, warning->reporter.unit.address});
     warning->state = Warning::kSpeaks;
     warning->since = now();
     Ref<Warning> item;
     setRef(item, warning);
-    call(calls::kTakeFromList, &waiting, {&item});
+    call(exe::fn::mission::takeFromList, &waiting, {&item});
     speaking.append(item);
 }
 void Warnings::cancelAbout(Unit* unit) {
@@ -176,7 +176,7 @@ void Warnings::cancelAbout(Unit* unit) {
     }
     Ref<Unit> key;
     setRef(key, unit);
-    *call<float*>(calls::kQuietUntil, quietUnits, {&key}) = now() + kQuiet;
+    *call<float*>(exe::fn::mission::quietUntil, quietUnits, {&key}) = now() + kQuiet;
 }
 // units with sirens (a list of places on the model) sound them while a known enemy squadron is near
 void Warnings::playRaidSounds() {
@@ -186,7 +186,7 @@ void Warnings::playRaidSounds() {
     struct Scene { u8 unknown00[0x64]; Ref<UnitLink> siren; u8 unknown68[0x13C - 0x68]; Ref<UnitLink> squadrons; };
     AT(Scene, squadrons, 0x13C);
     const auto& scene = *reinterpret_cast<const Scene*>(theGame().world.get());
-    const auto freshen = [](Unit* unit) { if (!unit->isPlaceFresh) call(calls::kFreshPlace, unit); };
+    const auto freshen = [](Unit* unit) { if (!unit->isPlaceFresh) call(exe::fn::entity::refreshWorld, unit); };
     for (const UnitLink* link = scene.siren.get(); link; link = link->next.get()) {
         Unit* unit = link->unit.get();
         const auto& places = *reinterpret_cast<const Vector<u32>*>(reinterpret_cast<const u8*>(unit) + 0x344);
@@ -195,7 +195,7 @@ void Warnings::playRaidSounds() {
         bool isNear = false;
         for (const UnitLink* enemy = scene.squadrons.get(); enemy && !isNear; enemy = enemy->next.get()) {
             const Unit* squadron = enemy->unit.get();
-            if (!squadron->isSeen() || squadron->side == unit->side || game::callRegisters<s32>(calls::kKnownRelation, unit->side, squadron) != kKnownEnemy) continue;
+            if (!squadron->isSeen() || squadron->side == unit->side || game::callRegisters<s32>(exe::fn::side::relation, unit->side, squadron) != kKnownEnemy) continue;
             Unit* leader = reinterpret_cast<const Squadron*>(squadron)->planes[0].get();
             freshen(leader);
             const double x = unit->place.x - leader->place.x, y = unit->place.y - leader->place.y, z = unit->place.z - leader->place.z;
@@ -203,13 +203,13 @@ void Warnings::playRaidSounds() {
         }
         Ref<Unit> key;
         setRef(key, unit);
-        auto* sound = call<RaidSound*>(calls::kRaidSoundOf, raidSounds, {&key});
+        auto* sound = call<RaidSound*>(exe::fn::mission::raidSoundOf, raidSounds, {&key});
         if (isNear) {
-            call(calls::kStartRaidSound, this, {sound, unit});
+            call(exe::fn::mission::startRaidSound, this, {sound, unit});
             sound->until = now() + kLasting;
         } else if (now() > sound->until && sound->effect) {
             game::CountedObject* effect = sound->effect.get();
-            call(calls::kStopEffect, effect);
+            call(exe::fn::pointEffect::stopAllParts, effect);
             reinterpret_cast<u8*>(effect)[9] = 1;                         // ? ends when the last sound is over
             if (_InterlockedDecrement(reinterpret_cast<long*>(&effect->users)) == 0) callVirtual(effect, 0);
             sound->effect = {};
@@ -220,7 +220,7 @@ void Warnings::reportText(const Vector<String>* names) {
     if (!isOpen()) return;
     const Lock lock(this);
     auto* warning = static_cast<Warning*>(game::allocate(sizeof(Warning)));
-    call(calls::kMakeTextWarning, warning, {names->first.address});
+    call(exe::fn::mission::makeTextWarning, warning, {names->first.address});
     report(warning);
 }
 void Warnings::reportTexts(const Vector<String>* names, Unit* speaker, Unit* place) {
@@ -232,21 +232,21 @@ void Warnings::reportOrder(Unit* unit, s32 kind) {
     const Lock lock(this);
     Ref<Unit> key;
     setRef(key, unit);
-    if (!isOpen() || !unit->isSeen() || *call<const u8*>(calls::kMutedUnit, mutedUnits, {&key})) return;
+    if (!isOpen() || !unit->isSeen() || *call<const u8*>(exe::fn::role::toBeShown, mutedUnits, {&key})) return;
     if (unit->side != theGame().players[theGame().localPlayer]->side) return;
     auto* warning = make<UnitWarning>();
-    call(calls::kMakeConfirmWarning, warning, {unit, kind});
+    call(exe::fn::mission::makeConfirmWarning, warning, {unit, kind});
     report(warning);
 }
 static Warning* constructPowerup(Warning* warning, const String* name) {
     warning->construct();
-    warning->table = calls::kPowerupWarningTable;
+    warning->table = exe::vtable::PowerupWarning;
     warning->type.assign("powerup" + std::string(name->view()) + (theGame().sessionMode != kAlone ? "multi" : ""));
     return warning;
 }
 static Warning* constructNewUnit(Warning* warning) {
     warning->construct();
-    warning->table = calls::kNewUnitWarningTable;
+    warning->table = exe::vtable::NewUnitWarning;
     warning->type.assign("newunit");
     return warning;
 }
@@ -257,7 +257,7 @@ void Warnings::reportPowerup(s32 player, const String* name) {
 // ---- listeners: functions of the mission scripts that wait for an event
 void Warnings::removeListener(const String* channel, const String* name) {
     const Lock lock(this);
-    auto* listeners = call<Tree<NamedListener>*>(calls::kListenersOf, channels, {channel});
+    auto* listeners = call<Tree<NamedListener>*>(exe::fn::mission::listenersOf, channels, {channel});
     struct Order {
         bool operator()(const NamedListener& a, const String& b) const { return game::compareNames(a.name, b) < 0; }
         bool operator()(const String& a, const NamedListener& b) const { return game::compareNames(a, b.name) < 0; }
@@ -279,14 +279,14 @@ EventText* constructEventText(EventText* event, u32 length, u32 characters) {   
     String text;
     text.length = length;
     text.characters.address = characters;
-    event->table = calls::kEventTextTable;
+    event->table = exe::vtable::EventText;
     event->text.construct(text.view());
     text.destroy();
     return event;
 }
 void destructEventText(EventText* event) {
     event->text.destroy();
-    event->table = calls::kEventTable;
+    event->table = exe::vtable::Event;
 }
 void reportPowerup(Warnings* all, s32 player, u32, const String* name) { all->reportPowerup(player, name); }
 void reportText(Warnings* all, const Vector<String>* names, u32, u32) { all->reportText(names); }

@@ -9,11 +9,6 @@
 namespace weapons::groups {
 using namespace weapons::racks;
 namespace hud {
-constexpr u32 kIsMine = 0x927F30, kHasGroup = 0x9542B0, kTakeRoles = 0x77C470, kAnyHasGroup = 0x545B30, kGiveAll = 0x545BD0, kHint = 0x548360, kClearLocks = 0x5464E0, kHideSlots = 0x5452F0;
-constexpr u32 kTurnCamera = 0x42C940, kEndWatcher = 0x695870, kIsWatching = 0x694AF0, kScreens = 0xE198C4, kLesson = 0xE188D8, kResetBinoculars = 0x51E8E0, kAimBinoculars = 0x51E730;
-constexpr u32 kGroupWatcherTable = 0xCEDD88, kUnitTable = 0xCEDDA0, kCameraTable = 0xCEDD70, kRed = 0xE192F4;
-constexpr u32 kBomberTable = 0xCEC590, kBomberWatcherTable = 0xCEC578, kGui = 0x4C12B0, kRemovePage = 0xAA31F0, kLoadPage = 0xAA5840, kEndScreen = 0x4F71A0, kBeginScreen = 0x4F71D0;
-constexpr u32 kCollectPage = 0x4D6790, kBomberCamera = 0x5198F0;
 }  // namespace hud
 namespace {
 // the game's memory and calls for the functions of weapon_groups.h
@@ -47,16 +42,16 @@ UnitWatcher* begin(UnitWatcher* watcher, u32 table, Unit* unit) {
     watcher->links[0] = watcher->links[1] = watcher->links[2] = 0;
     watcher->isActive = 1;
     setRef(watcher->unit, unit);
-    if (unit) callRegisters(racks::calls::kWatch, unit, watcher);
+    if (unit) callRegisters(exe::fn::entity::watch, unit, watcher);
     return watcher;
 }
-UnitWatcher* beginPlain(UnitWatcher* watcher, Unit* unit) { return begin(watcher, hud::kGroupWatcherTable, unit); }
-UnitWatcher* beginUnit(UnitWatcher* watcher, Unit* unit) { return begin(watcher, hud::kUnitTable, unit); }
-UnitWatcher* copyPlain(UnitWatcher* watcher, const UnitWatcher* from) { return begin(watcher, hud::kGroupWatcherTable, from->unit.get()); }
+UnitWatcher* beginPlain(UnitWatcher* watcher, Unit* unit) { return begin(watcher, exe::vtable::WeaponGroupWatcher, unit); }
+UnitWatcher* beginUnit(UnitWatcher* watcher, Unit* unit) { return begin(watcher, exe::vtable::WeaponGroupUnitWatcher, unit); }
+UnitWatcher* copyPlain(UnitWatcher* watcher, const UnitWatcher* from) { return begin(watcher, exe::vtable::WeaponGroupWatcher, from->unit.get()); }
 template <u32 TABLE> void end(UnitWatcher* watcher) {
     watcher->table = TABLE;
-    if (watcher->unit) callRegisters(racks::calls::kStopWatching, watcher->unit.get(), watcher);
-    call(hud::kEndWatcher, watcher);
+    if (watcher->unit) callRegisters(exe::fn::entity::watchEnds, watcher->unit.get(), watcher);
+    call(exe::fn::observer::end, watcher);
 }
 void watchUnit(UnitWatcher* watcher, Unit* unit) { watch(reinterpret_cast<Watcher*>(watcher), unit); }
 
@@ -108,9 +103,9 @@ struct Screen {
 FIELD_AT(Screen, isShown, 0x1C); FIELD_AT(Screen, units, 0x20); FIELD_AT(Screen, camera, 0x2C); FIELD_AT(Screen, group, 0x44); FIELD_AT(Screen, isSuspended, 0xD4); FIELD_AT(Screen, lockMarks, 0xE4);
 FIELD_AT(Screen, lockTexts, 0xF0); FIELD_AT(Screen, unknown100, 0x100);
 Unit* unitOf(const Screen* s, s32 i) { return s->units.items[i].unit.get(); }
-bool hasMine(const Unit* unit, s32 role) { return call<bool>(hud::kIsMine, unit, {role}); }
-void takeRoles(const Unit* unit, u32 roles, s32 player) { call(hud::kTakeRoles, unit, {roles, player}); }
-bool anyHasGroup(const Screen* s, s32 group) { return call<bool>(hud::kAnyHasGroup, s, {group}); }
+bool hasMine(const Unit* unit, s32 role) { return call<bool>(exe::fn::unit::isLocalPlayersRole, unit, {role}); }
+void takeRoles(const Unit* unit, u32 roles, s32 player) { call(exe::fn::message::sendRole, unit, {roles, player}); }
+bool anyHasGroup(const Screen* s, s32 group) { return call<bool>(exe::fn::weaponGroups::anyHasGroup, s, {group}); }
 // the stations of a unit that a group needs
 u32 rolesOf(s32 group) { const weapon_groups::GroupRow* r = weapon_groups::rowOf(group); return r ? r->roleBits : 0; }
 bool iServe(const Screen* s, const Unit* unit) { return weapon_groups::holdsOnUnit(memory, addressOf(unit), s->group); }
@@ -197,13 +192,13 @@ void release(Screen* s) {                                                 // the
         if (unitOf(s, i)) guns::forParts(unitOf(s, i), kTurretKind, [](Gun& gun) { at<u8>(&gun, 0x490) = 0; });
     for (s32 i = 0; i < s->units.count; ++i)
         if (unitOf(s, i) && rolesOf(s->group)) takeRoles(unitOf(s, i), rolesOf(s->group), 0);
-    call(hud::kClearLocks, s);
+    call(exe::fn::weaponGroups::leaveView, s);
     s->unknown100 = 0;
     s->isRocketLesson = 0;
 }
 struct LessonUnit { u8 unknown00[0x64]; };
 void bind(Screen* s, Unit* unit, Entity* camera) {
-    constexpr s32 kFormationKind = 0x1C, kShipKind = 6, kFirstExcept = 8, kSecondExcept = 0xE, kFirstOfShips = 3;                     // ?
+    constexpr s32 kFormationKind = 28, kShipKind = 6, kFirstExcept = 8, kSecondExcept = 14, kFirstOfShips = 3;                     // ?
     watchUnit(&s->camera, static_cast<Unit*>(camera));
     s->unknown54 = 0;
     if (!unit) { resize(&s->units, 0); return; }
@@ -212,7 +207,7 @@ void bind(Screen* s, Unit* unit, Entity* camera) {
     UnitWatcher first;
     beginUnit(&first, unit);
     append(&s->units, &first);
-    end<hud::kGroupWatcherTable>(&first);
+    end<exe::vtable::WeaponGroupWatcher>(&first);
     if (unit->isKindOf(kFormationKind))
         for (s32 i = 0; i < at<s32>(unit, 0x77C); ++i) {
             const auto* member = reinterpret_cast<const UnitWatcher*>(&at<Ref<LessonUnit>>(unit, 0x778)[i]);
@@ -222,10 +217,10 @@ void bind(Screen* s, Unit* unit, Entity* camera) {
         s->group = 0;
         step(s, 1, 1);
         if (unit->isKindOf(kShipKind) && !unit->isKindOf(kFirstExcept) && !unit->isKindOf(kSecondExcept)) select(s, kFirstOfShips);
-    } else if (anyHasGroup(s, s->group)) call(hud::kGiveAll, s, {1});
+    } else if (anyHasGroup(s, s->group)) call(exe::fn::weaponGroups::giveAll, s, {1});
     else step(s, 1, 0);
-    call(hud::kHint, s);
-    const void* lesson = global<Ref<void>>(hud::kLesson).get();
+    call(exe::fn::weaponGroups::hint, s);
+    const void* lesson = global<Ref<void>>(exe::var::playerObject).get();
     s->isRocketLesson = lesson && std::strcmp(callVirtual<const char*>(lesson, 4), "LST - Rocket") == 0;
 }
 void rebind(Screen* s) { bind(s, s->units.count ? unitOf(s, 0) : nullptr, s->camera.unit.get()); }
@@ -239,7 +234,7 @@ void onEvent(u8* watcherPart, const Unit* unit, s32 event, u32) {         // a u
         return;
     }
 }
-void turnCamera(const Screen* s, float yaw) { if (s->camera.unit) call(hud::kTurnCamera, s->camera.unit, {yaw}); }
+void turnCamera(const Screen* s, float yaw) { if (s->camera.unit) call(exe::fn::weaponGroups::turnCamera, s->camera.unit, {yaw}); }
 void resetCamera(const Screen* s) { turnCamera(s, 0.0f); }
 void suspend(Screen* s) { s->isSuspended = 1; s->isShown = 0; }
 void resume(Screen* s) {
@@ -249,18 +244,18 @@ void resume(Screen* s) {
         callVirtual(s->lockMarks[i].get(), 13, {0});
         callVirtual(s->lockTexts[i].get(), 13, {0});
     }
-    call(hud::kHideSlots, s);
+    call(exe::fn::weaponGroups::hideSlots, s);
 }
 float* red() {
-    float* colour = &global<float>(hud::kRed);
+    float* colour = &global<float>(exe::var::weaponGroups::red);
     colour[0] = colour[3] = 1.0f;
     colour[1] = colour[2] = 0.0f;
     return colour;
 }
 
 // ---- the screen of the man at the bombs
-Screen* groupScreen() { return at<Ref<Screen>>(global<Ref<void>>(hud::kScreens).get(), 0x50).get(); }
-void* binoculars() { return at<Ref<void>>(global<Ref<void>>(hud::kScreens).get(), 0x4C).get(); }
+Screen* groupScreen() { return at<Ref<Screen>>(global<Ref<void>>(exe::var::view).get(), 0x50).get(); }
+void* binoculars() { return at<Ref<void>>(global<Ref<void>>(exe::var::view).get(), 0x4C).get(); }
 struct BomberScreen {
     u32 table, unknown04;
     UnitWatcher bomber;
@@ -270,8 +265,8 @@ struct BomberScreen {
     u32 page;
 };
 FIELD_AT(BomberScreen, camera, 0x28);
-bool isWatching(UnitWatcher& watcher) { return callRegisters<bool>(hud::kIsWatching, watcher.unit.get(), &watcher); }
-void startWatching(UnitWatcher& watcher) { if (watcher.unit && !isWatching(watcher)) callRegisters(racks::calls::kWatch, watcher.unit.get(), &watcher); }
+bool isWatching(UnitWatcher& watcher) { return callRegisters<bool>(exe::fn::entity::isWatching, watcher.unit.get(), &watcher); }
+void startWatching(UnitWatcher& watcher) { if (watcher.unit && !isWatching(watcher)) callRegisters(exe::fn::entity::watch, watcher.unit.get(), &watcher); }
 void giveBack(const BomberScreen* s) {                                    // all stations of the plane, and of the bomber that it leads ?
     release(groupScreen());
     Unit* bomber = s->bomber.unit.get();
@@ -285,34 +280,34 @@ void enterBomber(BomberScreen* s) {
 }
 void leaveBomber(const BomberScreen* s) {
     giveBack(s);
-    call(hud::kResetBinoculars, binoculars());
+    call(exe::fn::binoculars::reset, binoculars());
 }
 void bindBomber(BomberScreen* s, Unit* bomber) {
     giveBack(s);
-    if (s->bomber.unit && isWatching(s->bomber)) callRegisters(racks::calls::kStopWatching, s->bomber.unit.get(), &s->bomber);
+    if (s->bomber.unit && isWatching(s->bomber)) callRegisters(exe::fn::entity::watchEnds, s->bomber.unit.get(), &s->bomber);
     setRef(s->bomber.unit, bomber);
-    call(hud::kBomberCamera, s);
+    call(exe::fn::weaponGroups::bomberCamera, s);
     enterBomber(s);
     if (bomber) s->unknown24 = at<u32>(bomber, 0x9F0);
 }
 void beginBomberScreen(BomberScreen* s) {
-    call(hud::kBeginScreen, s);
+    call(exe::fn::weaponGroups::beginScreen, s);
     s->shown.address = s->bomber.unit.address = s->camera.address = 0;
     const game::OwnedString name("GUI_bomber");
-    s->page = call(hud::kLoadPage, call(hud::kGui, 0), {&name, 1, 0});
+    s->page = call(exe::fn::weaponGroups::loadPage, call(exe::fn::gui::managerOf, 0), {&name, 1, 0});
 }
 void endBomberScreen(BomberScreen* s) {
-    s->table = hud::kBomberTable;
-    s->bomber.table = hud::kBomberWatcherTable;
-    call(hud::kRemovePage, call(hud::kGui, 0), {s->page});
-    call(hud::kEndWatcher, &s->bomber);
-    call(hud::kEndScreen, s);
+    s->table = exe::vtable::WeaponGroupBomber;
+    s->bomber.table = exe::vtable::WeaponGroupBomberWatcher;
+    call(exe::fn::gui::removePage, call(exe::fn::gui::managerOf, 0), {s->page});
+    call(exe::fn::observer::end, &s->bomber);
+    call(exe::fn::weaponGroups::endScreen, s);
 }
-void collectPages(BomberScreen* s, void* list) { call(hud::kCollectPage, list, {&s->page}); }
+void collectPages(BomberScreen* s, void* list) { call(exe::fn::gui::addPage, list, {&s->page}); }
 
 #define ROW(ADDRESS, NAME, ...) {ADDRESS, "weapon_groups", NAME, game::entryOf<x32::CC_THISCALL, &__VA_ARGS__>()}
 x32::Rep rows[] = {
-    ROW(0x5460A0, "beginPlain", beginPlain), ROW(0x546310, "beginUnit", beginUnit), ROW(0x545F50, "copyPlain", copyPlain), ROW(0x545600, "endUnit", end<hud::kGroupWatcherTable>), ROW(0x545550, "endCamera", end<hud::kCameraTable>),
+    ROW(0x5460A0, "beginPlain", beginPlain), ROW(0x546310, "beginUnit", beginUnit), ROW(0x545F50, "copyPlain", copyPlain), ROW(0x545600, "endUnit", end<exe::vtable::WeaponGroupWatcher>), ROW(0x545550, "endCamera", end<exe::vtable::WeaponGroupCameraWatcher>),
     ROW(0x546370, "reserve", reserve), ROW(0x546730, "append", append), ROW(0x5467B0, "resize", resize),
     ROW(0x545370, "iServe", iServe), ROW(0x545B80, "iServeAny", iServeAny), ROW(0x5484B0, "select", select), ROW(0x548410, "step", step), ROW(0x5470C0, "release", release),
     ROW(0x545E50, "holdsGroup", holdsGroup), ROW(0x9542B0, "hasGroup", hasGroup), ROW(0x545410, "setUnitRoles", setUnitRoles), ROW(0x548300, "updateSight", updateSight),

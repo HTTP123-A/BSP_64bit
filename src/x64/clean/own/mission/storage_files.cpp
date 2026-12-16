@@ -6,7 +6,7 @@ namespace mission {
 namespace {
 constexpr const char* kFileNames[] = {"quick", "player", "game"};         // by FileKind
 constexpr char kValid[] = "valid";
-constexpr u64 kRoomForPlayer = 0x100000;
+constexpr u64 kRoomForPlayer = 1048576;
 constexpr char kLoadFailed[] = "globals.loadfailed", kSaveFailed[] = "globals.savefailed", kSaving[] = "globals.saving_pc", kAskErase[] = "globals.deleteslot";
 }  // namespace
 
@@ -128,8 +128,8 @@ void Storage::update() {
 
 namespace {
 Storage* construct(Storage* storage) {
-    call(calls::kStorageBase, storage);
-    storage->table = calls::kStorageTable;
+    call(exe::fn::mission::storageBase, storage);
+    storage->table = exe::vtable::Storage;
     storage->folder.construct();
     storage->pattern.construct();
     storage->findFolder();
@@ -138,7 +138,7 @@ Storage* construct(Storage* storage) {
 void destruct(Storage* storage) {
     storage->pattern.destroy();
     storage->folder.destroy();
-    call(calls::kStorageBaseEnd, storage);
+    call(exe::fn::mission::storageBaseEnd, storage);
 }
 Storage* destructAndDelete(Storage* storage, u32 isOnHeap) {
     destruct(storage);

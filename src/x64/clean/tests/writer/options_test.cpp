@@ -109,7 +109,7 @@ struct Scene {
         for (s32 count : {0, 2, 4, 8}) if (count == 0 || r.chance(60)) samples->append(count);
         card = fresh<u32>(16);
         card[10] = r.chance(70) ? 0x300 : 0x1FF;
-        game::global<u32>(calls::kRenderer) = addressOf(renderer);
+        game::global<u32>(::game::exe::var::mission::renderer) = addressOf(renderer);
         settings = fresh<Settings>();
         settings->hasFloatColors = static_cast<u8>(r.below(2)); settings->oldFilmEffect = 1;
         for (int i = r.below(4) + 1; i-- > 0;) languages().append(someLanguage(r));
@@ -123,16 +123,16 @@ struct Scene {
     std::string show() const {
         std::string s;
         for (u32 i = 0; i < sizeof(Settings) / 4; ++i) s += say("%X ", reinterpret_cast<const u32*>(settings)[i]);
-        for (ScreenSize size : game::global<game::Array<ScreenSize>>(calls::kScreenSizes)) s += say("%dx%d ", size.width, size.height);
-        for (s32 count : game::global<game::Array<s32>>(calls::kAntialiasList)) s += say("a%d ", count);
+        for (ScreenSize size : game::global<game::Array<ScreenSize>>(::game::exe::var::mission::screenSizes)) s += say("%dx%d ", size.width, size.height);
+        for (s32 count : game::global<game::Array<s32>>(::game::exe::var::mission::antialiasList)) s += say("a%d ", count);
         return s + showLanguages() + notes();
     }
 };
 void options() {
     openImports();
     resetGlobals = true;
-    standIn(calls::kOpenFile, openFile); standIn(calls::kSeekFile, seekFile); standIn(calls::kPlaceInFile, tellFile); standIn(calls::kReadFromFile, readFile); standIn(calls::kCloseFile, closeFile);
-    standIn(calls::kOptionsPath, optionsPath); standIn(calls::kWriteOptionsText, writeText); standIn(calls::kListAntialias, listAntialias);
+    standIn(::game::exe::fn::mission::openFile, openFile); standIn(::game::exe::fn::mission::seekFile, seekFile); standIn(::game::exe::fn::mission::placeInFile, tellFile); standIn(::game::exe::fn::mission::readFromFile, readFile); standIn(::game::exe::fn::mission::closeFile, closeFile);
+    standIn(::game::exe::fn::mission::optionsPath, optionsPath); standIn(::game::exe::fn::mission::writeOptionsText, writeText); standIn(::game::exe::fn::mission::listAntialias, listAntialias);
     compare("Settings::load", 0x8D8190, 400, [](Run& run, Random& r) {
         Scene s(r);
         optionsText = someOptions(r);
@@ -161,14 +161,14 @@ void options() {
     compare("listUnits", 0x8D9150, 2, [](Run& run, Random& r) {
         World world(r);
         run(0x8D9150, 0);
-        std::string s = say("%d\n", game::global<s32>(calls::kUnitTableCount));
-        for (u32 i = 0; i < 23; ++i) { const u32 at = calls::kUnitTable + 16 * i; s += say("%s %s %.9g\n", x32::m32(at) ? x32::gp<char>(x32::m32(at)) : "", x32::m32(at + 4) ? x32::gp<char>(x32::m32(at + 4)) : "", game::global<float>(at + 8)); }
+        std::string s = say("%d\n", game::global<s32>(::game::exe::var::mission::unitTableCount));
+        for (u32 i = 0; i < 23; ++i) { const u32 at = ::game::exe::vtable::Unit + 16 * i; s += say("%s %s %.9g\n", x32::m32(at) ? x32::gp<char>(x32::m32(at)) : "", x32::m32(at + 4) ? x32::gp<char>(x32::m32(at + 4)) : "", game::global<float>(at + 8)); }
         return s;
     });
     compare("constructLanguage", 0x8D5890, 40, [](Run& run, Random& r) { World world(r); auto *to = fresh<Language>(), *from = fresh<Language>(); *from = someLanguage(r); run(0x8D5890, to, {from}); languages().append(*to); return showLanguages(); });
     compare("reserveLanguages", 0x8D59C0, 40, [](Run& run, Random& r) { World world(r); for (int i = r.below(4); i-- > 0;) languages().append(someLanguage(r)); run(0x8D59C0, &languages(), {r.below(9)}); return showLanguages() + say("%d %d", languages().count, languages().capacity); });
     compare("appendLanguage", 0x8D6AF0, 40, [](Run& run, Random& r) { World world(r); for (int i = r.below(4); i-- > 0;) languages().append(someLanguage(r)); auto* one = fresh<Language>(); *one = someLanguage(r); run(0x8D6AF0, &languages(), {one}); return showLanguages() + say("%d", languages().count); });
-    standIn(calls::kListFiles, listFiles); standIn(calls::kOpenScanner, openScanner); standIn(calls::kEndScanner, endScanner); standIn(calls::kPeekWord, peekWord); standIn(calls::kTakeWord, takeWord); standIn(calls::kScanText, scanText); standIn(calls::kHintsOwner, hintsOwner);
+    standIn(::game::exe::fn::mission::listFiles, listFiles); standIn(::game::exe::fn::mission::openScanner, openScanner); standIn(::game::exe::fn::mission::endScanner, endScanner); standIn(::game::exe::fn::mission::peekWord, peekWord); standIn(::game::exe::fn::mission::takeWord, takeWord); standIn(::game::exe::fn::mission::scanText, scanText); standIn(::game::exe::fn::mission::hintsOwner, hintsOwner);
     compare("findLanguages", 0x8D7BC0, 200, [](Run& run, Random& r) {
         World world(r);
         if (r.chance(10)) languages().append(someLanguage(r));

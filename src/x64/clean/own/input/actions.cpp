@@ -41,7 +41,7 @@ bool modifiersAllow(const Binding& b) {
     for (const Modifier& m : b.mustBeUp) if ((callVirtual<u32>(m.device.get(), kIsDown, {m.control}) & 0xFF) == 1) return false;   // the game asks "== 1" here
     return true;
 }
-constexpr u32 kFirstPadStick = 0x3C, kLastPadStick = 0x3F;                // the two sticks of a pad: x, y, x, y; the other half of an axis is control ^ 1
+constexpr u32 kFirstPadStick = 60, kLastPadStick = 63;                // the two sticks of a pad: x, y, x, y; the other half of an axis is control ^ 1
 }  // namespace
 
 void pollBindings(Action* action) {                                       // 0xA92370

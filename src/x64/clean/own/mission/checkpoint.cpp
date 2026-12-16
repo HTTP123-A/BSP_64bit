@@ -29,7 +29,7 @@ struct Checkpoints {
 AT(Checkpoints, hasSaved, 0x18);
 
 bool canWriteFiles() {
-    const u8* const permission = game::global<Ref<u8>>(calls::kCanSave).get();
+    const u8* const permission = game::global<Ref<u8>>(exe::var::users).get();
     return permission[0x120] != 0;
 }
 bool storageWorks() { return storage().result != Storage::kFailed; }
@@ -96,17 +96,17 @@ struct UnitClasses {
 };
 struct UnitClassName { u8 unknown00[0x54]; Ref<char> nameKey; };
 void findUnlock(Checkpoint& checkpoint) {
-    const auto* classes = call<const UnitClasses*>(calls::kUnitClasses, 0);
+    const auto* classes = call<const UnitClasses*>(exe::fn::mission::unitClasses, 0);
     s32 place = 0;
     while (place < classes->count && classes->places[place] == place) ++place;
     if (place >= classes->count) return;
     checkpoint.unlockFrom = place;
     checkpoint.unlockTo = classes->places[place];
-    const auto* unitClass = game::callRegisters<const UnitClassName*>(calls::kUnitClass, checkpoint.unlockTo, 1);
+    const auto* unitClass = game::callRegisters<const UnitClassName*>(exe::fn::mission::unitClass, checkpoint.unlockTo, 1);
 
     struct WideText { s32 length; Ref<u16> characters; } wide{};
     const OwnedString key(unitClass ? unitClass->nameKey.get() : "globals.unknown");
-    call(calls::kTranslate, game::global<Ref<void>>(calls::kTranslator).get(), {&wide, &key});
+    call(exe::fn::mission::translate, game::global<Ref<void>>(exe::var::mission::translator).get(), {&wide, &key});
     std::string name;                                                     // the file has no letters above 255: the game keeps the lower half, too
     for (s32 i = 0; i < wide.length; ++i) name += static_cast<char>(wide.characters.get()[i]);
     checkpoint.unlockName.assign(name.c_str());
@@ -127,7 +127,7 @@ void Checkpoints::refresh() {
     Profile& player = profile();
     if (!player.hasSaveName() || !storage().hasFile(player.saveName, Storage::kCheckpoint)) return;
     storage().forgetFile();
-    storage().read(player.saveName, Storage::kCheckpoint, calls::kNoContinuation);
+    storage().read(player.saveName, Storage::kCheckpoint, exe::fn::session::nothingToDo);
 
     const ScriptValue file(ScriptGlobals(storage().scripts), kAllMissions);
     if (!file.is(ScriptValue::kTable)) return;
@@ -147,12 +147,12 @@ void Checkpoints::load(const ScriptValue& to) {
     const ScriptValue all(ScriptGlobals(), kAllMissions);
     const ScriptValue saved(all, theGame().mission.text());
     if (!saved.is(ScriptValue::kTable)) {
-        call(calls::kPushNil, &to);
+        call(exe::fn::lua::pushNil, &to);
         return;
     }
     scoring().playTime = ScriptValue(saved, kPlayTime).numberOr(0);
     ScriptValue table;
-    call(calls::kNewTable, &to, {&table});
+    call(exe::vtable::New, &to, {&table});
     copyPairs(table, saved);
 }
 // forgets the checkpoint of this mission, also in the file
@@ -162,13 +162,13 @@ void Checkpoints::clear() {
     Profile& player = profile();
     player.eraseCheckpoint(theGame().mission);
     if (!player.hasSaveName() || storage().result != 0 || !storage().hasFile(player.saveName, Storage::kCheckpoint)) return;
-    storage().write(player.saveName, Storage::kCheckpoint, calls::kWriteOthers);
+    storage().write(player.saveName, Storage::kCheckpoint, exe::fn::mission::writeOthers);
 }
 
 void Checkpoints::requestSave(const ScriptValue& table) {
     saved.become(table);
     hasSaved = 1;
-    if (canWriteFiles()) storage().write(profile().saveName, Storage::kCheckpoint, calls::kSaveNow);
+    if (canWriteFiles()) storage().write(profile().saveName, Storage::kCheckpoint, exe::fn::mission::saveNow);
     else save();                                                          // for this run of the game only
 }
 void Checkpoints::save() {
@@ -207,7 +207,7 @@ void Checkpoints::save() {
         }
         if (hasSaved) writeOtherMissions(archive);
     }
-    Storage::afterwards(calls::kNoContinuation);
+    Storage::afterwards(exe::fn::session::nothingToDo);
 }
 void Checkpoints::writeAll() {
     if (!canWriteFiles() || !storageWorks()) return;
@@ -217,7 +217,7 @@ void Checkpoints::writeAll() {
         const ScriptValue all(ScriptGlobals(), kAllMissions);
         if (all.is(ScriptValue::kTable)) writePairs(writer.archive(), all);
     }
-    Storage::afterwards(calls::kNoContinuation);
+    Storage::afterwards(exe::fn::session::nothingToDo);
 }
 void Checkpoints::writeOthers() {
     if (!storageWorks()) return;
@@ -226,11 +226,11 @@ void Checkpoints::writeOthers() {
         const ArchivePart part(writer.archive(), kAllMissions);
         writeOtherMissions(writer.archive());
     }
-    Storage::afterwards(calls::kNoContinuation);
+    Storage::afterwards(exe::fn::session::nothingToDo);
 }
 
 namespace {
-Checkpoints* checkpoints() { return call<Checkpoints*>(calls::kCheckpoints, 0); }
+Checkpoints* checkpoints() { return call<Checkpoints*>(exe::fn::mission::checkpoints, 0); }
 void saveNow() { checkpoints()->save(); }                                 // called by the storage
 void writeOthersNow() { checkpoints()->writeOthers(); }
 void copyPairFor(void*, ScriptValue* to, const ScriptValue* key, const ScriptValue* value) { copyPair(*to, *key, *value); }

@@ -130,7 +130,7 @@ static bool prepShip(const wake::Ship2& s, const float eye[3], Prep& o) {
     o.e[0] = cx; o.e[1] = cz; o.e[2] = r * r; o.e[3] = smooth01(0.08f, 0.6f, hBow);
     o.f[0] = smooth01(1.f, 6.f, V); o.f[1] = plane; o.f[2] = 1.f / L; o.f[3] = reach;
     o.box[0] = cx - r; o.box[1] = cz - r; o.box[2] = cx + r; o.box[3] = cz + r;
-    o.D[0] = 0.012f * B * V + 0.2f; o.D[1] = 0.05f * B * V + 0.5f;   // spreading of thick foam and slick (m^2/s)
+    o.D[0] = 0.025f * B * V + 0.2f; o.D[1] = 0.05f * B * V + 0.5f;   // spreading of thick foam and slick (m^2/s); 18/12: wash x2 (1 B at the transom -> 2-3 B at 2 L)
     return true;
 }
 
@@ -145,7 +145,7 @@ static bool runFoam(Cb& c, const float eye[3], float dt, float Hs, float Dthick,
     g_ox = ox; g_oz = oz; g_originSet = true;
     c.map[0] = ox * kTexel; c.map[1] = oz * kTexel; c.map[2] = kTexel; c.map[3] = 1.f / (kTex * kTexel);
     c.map2[0] = (float)std::clamp(sx, -kTex, kTex); c.map2[1] = (float)std::clamp(sz, -kTex, kTex); c.map2[2] = dt; c.map2[3] = (float)(g_frame & 1023);
-    const float tauT = 30.f / (1.f + Hs / 2.f), tauN = 8.f / (1.f + Hs / 2.f), tauS = 150.f / (1.f + Hs / 3.f);   // README: 20-40 s thick foam, faster in a rough sea
+    const float tauT = 30.f / (1.f + Hs / 2.f), tauN = 3.f / (1.f + Hs / 2.f), tauS = 150.f / (1.f + Hs / 3.f);   // README: 20-40 s thick foam (wash only), 3 s breaking foam (18/12), faster in a rough sea
     c.decay[0] = expf(-dt / tauT); c.decay[1] = expf(-dt / tauN); c.decay[2] = expf(-dt / tauS); c.decay[3] = (float)kTex;
     const float k = dt / (kTexel * kTexel);
     c.diff[0] = std::min(Dthick * k, 0.2f); c.diff[1] = std::min(0.3f * k, 0.2f); c.diff[2] = std::min(Dslick * k, 0.2f);   // diff[3]: set by the caller (PS)

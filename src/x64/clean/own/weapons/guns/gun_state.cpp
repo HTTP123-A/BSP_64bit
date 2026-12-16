@@ -50,7 +50,7 @@ void applyNodeFlags(Gun* gun) {
     if (!root) return;
     const auto apply = [root](u32 flag, bool on) {
         root->flags = on ? root->flags | flag : root->flags & ~flag;
-        for (Node* part = root->firstChild.get(); part; part = part->next.get()) call(on ? calls::kSetNodeFlags : calls::kClearNodeFlags, part, {flag});
+        for (Node* part = root->firstChild.get(); part; part = part->next.get()) call(on ? exe::fn::node::setFlags : exe::fn::node::clearFlags, part, {flag});
     };
     apply(4, gun->cls->nodeFlag4 != 0);
     apply(2, gun->cls->nodeFlag2 != 0);
@@ -63,44 +63,44 @@ void setShotOrder(Gun* gun, void* order) {                                // the
     setRef(gun->shotOrder, order);
 }
 void releaseTrigger(Gun* gun) {                                           // the player leaves the gun
-    callVirtual(gun, 0x154 / 4, {0, 8});
-    callVirtual(gun, 0x1E8 / 4, {0});
-    call(calls::kForgetTarget, gun);
+    callVirtual(gun, exe::slot::gun::letGo / 4, {0, 8});
+    callVirtual(gun, exe::slot::gun::trigger / 4, {0});
+    call(exe::fn::gun::forgetTarget, gun);
 }
 void stopFiringEffects(Gun* gun) {
     if (Effect* effect = gun->steadyFire.get()) {
-        call(calls::kStopEffect, effect);
+        call(exe::fn::pointEffect::stopAllParts, effect);
         effect->isEnding = 1;
         gun->steadyFire.set(nullptr);
     }
     if (gun->hasLoopedEffect) {
-        call(calls::kStopLoopedEffect, gun->ammunition.get(), {gun});
+        call(exe::fn::gun::stopLoopedEffect, gun->ammunition.get(), {gun});
         gun->hasLoopedEffect = 0;
     }
 }
 struct Failure { u8 unknown00[0x10]; };
 void takeFailure(Gun* gun, const void* message) {
-    constexpr s32 kDestroyed = 0x68;
+    constexpr s32 kDestroyed = 104;
     if (callVirtual<bool>(message, 3, {kDestroyed})) {
         gun->isDestroyed = 1;
         s32 worst = 0;                                                    // the last of the list = nothing works any more
         if (gun->failures) worst = std::max(reinterpret_cast<const Vector<Failure>*>(gun->failures.get() + 0x168)->size() - 1, 0);
-        callVirtual(gun, 0x1B4 / 4, {worst});
+        callVirtual(gun, exe::slot::gun::tellDestroyed / 4, {worst});
     }
     if (gun->isOperational()) return;
     stopFiringEffects(gun);
     rebuildGunLists(gun->unit.get());
 }
 void startWorking(Gun* gun) {
-    call(calls::kDeviceIsActive, gun);
+    call(exe::fn::device::isActive, gun);
     Unit* unit = gun->unit.get();
     if (!unit) return;
-    if (unit->isDead || unit->isDying) call(calls::kRemoveGun, unit, {gun});
+    if (unit->isDead || unit->isDying) call(exe::fn::unit::removeGun, unit, {gun});
     else rebuildGunLists(unit);
 }
 // planes ask their list of neighbours for a target
 void* findTarget(const Unit* unit, float a, float b, float c, float d, float e, u32 f, float g) {
-    return unit->neighbours ? call<void*>(calls::kFindAmongNeighbours, unit->neighbours.get(), {a, b, c, d, e, f, g}) : nullptr;
+    return unit->neighbours ? call<void*>(exe::fn::plane::findTarget, unit->neighbours.get(), {a, b, c, d, e, f, g}) : nullptr;
 }
 
 x32::Rep rows[] = {

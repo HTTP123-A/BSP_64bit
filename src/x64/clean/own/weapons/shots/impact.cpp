@@ -4,24 +4,17 @@
 
 namespace weapons::shots {
 namespace calls {
-constexpr u32 kSpawnEffect = game::exe::fn::shot::endEffect;                                    // (description place, where; along)
-constexpr u32 kHitMessage = game::exe::fn::hit::message, kRouteMessage = game::exe::fn::message::sendToHost;
-constexpr u32 kKill = game::exe::fn::entity::remove, kQueueHit = game::exe::fn::entity::queueHit, kExplode = game::exe::fn::shot::burstDamage;
-constexpr u32 kEndHit = game::exe::fn::hit::letGo, kSetShotOfHit = game::exe::fn::hit::setShot;
-constexpr u32 kSpatialIndex = game::exe::fn::hit::space, kSweep = game::exe::fn::hit::meetsObject, kWaterEntry = game::exe::fn::hit::meetSea, kWaterExit = game::exe::fn::hit::meetSeaFloor;
-constexpr u32 kCrashEffect = game::exe::fn::hit::planeHitsWater, kRandomWord = game::exe::fn::random::bits;
-constexpr u32 kSoldierStops = game::exe::fn::soldier::stops, kSoldierPlays = game::exe::fn::soldier::plays, kTellGroup = game::exe::fn::soldier::tellGroup;
 }  // namespace calls
 namespace {
 enum Surface : s32 { kNothing = 0, kUnitHit = 1, kWater = 2, kPlatform = 3, kPlaneHit = 4 };
 enum Kind : s32 { kPlaneKind = kinds::kPlane, kBombKind = kinds::kBomb, kSoldierKind = kinds::kSoldier, kPlatformKind = kinds::kPlatform };
 enum SessionMode : s32 { kAlone = 0, kHost = 1, kGuest = 2 };
 constexpr u32 kSessionModeAt = 0x1FE4;                                   // in the game object
-s32 sessionMode() { const u32 game = global<u32>(calls::kGame); return game ? global<s32>(game + kSessionModeAt) : kAlone; }
+s32 sessionMode() { const u32 game = global<u32>(exe::var::theGame); return game ? global<s32>(game + kSessionModeAt) : kAlone; }
 // functions of an entity's class table
 enum EntitySlot { kNotHitBy = 44, kTakesNews = 62 };
 
-struct Hit {                                                              // starts with nothing in it; the sweep may give it a list, which kEndHit frees
+struct Hit {                                                              // starts with nothing in it; the sweep may give it a list, which exe::fn::hit::letGo frees
     Ref<Entity> entity, shot;
     Vec3 place;
     u8 unknown14[0x54 - 0x14];
@@ -67,14 +60,14 @@ void fell(Landing& landing, Soldier& soldier) {
     const SoldierClass* cls = soldier.cls.get();
     soldier.state = kFallen;
     soldier.stateSeconds = kLiesFor;
-    call(calls::kSoldierStops, entity);
-    if (const s32 deaths = cls->deaths.size()) call(calls::kSoldierPlays, entity, {&cls->deaths[static_cast<s32>(call(calls::kRandomWord, 0) % static_cast<u32>(deaths))], 0, 0});
-    if (!cls->isAlone) call(calls::kTellGroup, &landing, {cls->fear});
+    call(exe::fn::soldier::stops, entity);
+    if (const s32 deaths = cls->deaths.size()) call(exe::fn::soldier::plays, entity, {&cls->deaths[static_cast<s32>(call(exe::fn::random::bits, 0) % static_cast<u32>(deaths))], 0, 0});
+    if (!cls->isAlone) call(exe::fn::soldier::tellGroup, &landing, {cls->fear});
 }
 void hitSoldiers(const Segments* way, float) {                            // the damage is not looked at
     constexpr float kRadius = 2.0f;
     constexpr u32 kSoldiersAt = 0x21D0, kLandingsAt = 0x28;               // game object -> its soldiers part -> the landings by id
-    auto& landings = global<game::Tree<LandingOfId>>(global<u32>(global<u32>(calls::kGame) + kSoldiersAt) + kLandingsAt);
+    auto& landings = global<game::Tree<LandingOfId>>(global<u32>(global<u32>(exe::var::theGame) + kSoldiersAt) + kLandingsAt);
     if (landings.isEmpty() || way->count == 0) return;
     Vec3 low = way->items[0].from, high = low;
     for (s32 i = 0; i < way->count; ++i) for (const Vec3& p : {way->items[i].from, way->items[i].to}) {
@@ -114,23 +107,23 @@ const Counted<Effect>* impactEffect(s32 surface, const ShotClass* cls, s32 moves
     }
 }
 void showImpact(s32 surface, const ShotClass* cls, s32 moves, const Vec3* place, const Vec3* along) {
-    if (const Counted<Effect>* effect = impactEffect(surface, cls, moves)) callRegisters(calls::kSpawnEffect, effect, place, {along});
+    if (const Counted<Effect>* effect = impactEffect(surface, cls, moves)) callRegisters(exe::fn::shot::endEffect, effect, place, {along});
 }
 struct HitMessage { u32 words[0x10]; };
 void tellGuests(Entity* bomb, s32 surface, const Vec3& place, const Vec3* along) {
     constexpr u32 kFlightPartAt = 0x310;                                  // where a bomb keeps its Flight (parts/births.cpp newBomb)
     const auto* flight = reinterpret_cast<const Flight*>(reinterpret_cast<const u8*>(bomb) + kFlightPartAt);
     HitMessage message;
-    const u32 ready = call(calls::kHitMessage, &message, {surface, flight->moves(), &place, along});
-    call(calls::kRouteMessage, bomb, {ready, 4, 0});
+    const u32 ready = call(exe::fn::hit::message, &message, {surface, flight->moves(), &place, along});
+    call(exe::fn::message::sendToHost, bomb, {ready, 4, 0});
 }
 void explode(Impact* impact) {
     constexpr float kBack = 0.05f;                                        // a little before the wall, so that the wall does not cover it
     const ShotClass* cls = impact->cls.get();
-    const float strength = callFloat(guns::calls::kRandomBetween, 1, {cls->armourMin, cls->armourMax});
+    const float strength = callFloat(exe::fn::random::between, 1, {cls->armourMin, cls->armourMax});
     const Vec3 place = impact->hit.place - impact->direction * kBack;
     const bool isFlak = cls->kind == kFlakShot;
-    callRegisters(calls::kExplode, &place, &cls->burst, {&strength, isFlak, impact->shooter, impact->hit.shot});
+    callRegisters(exe::fn::shot::burstDamage, &place, &cls->burst, {&strength, isFlak, impact->shooter, impact->hit.shot});
 }
 s32 finish(Flight*, bool damages, bool ends, Impact* impact, s32 surface, const Vec3* along) {
     if (surface == kUnitHit) surface = isKind(impact->hit.entity.get(), kPlatformKind) ? kPlatform : isKind(impact->hit.entity.get(), kPlaneKind) ? kPlaneHit : kUnitHit;
@@ -142,9 +135,9 @@ s32 finish(Flight*, bool damages, bool ends, Impact* impact, s32 surface, const 
     shot->inverseIsFresh = 0;
     if (sessionMode() == kHost) if (Entity* bomb = bombOf(shot)) tellGuests(bomb, surface, place, along);
     if (flight->showsImpact) showImpact(surface, impact->cls.get(), flight->moves(), &place, along);
-    if (ends) call(calls::kKill, shot, {1});
+    if (ends) call(exe::fn::entity::remove, shot, {1});
     if (!damages) return surface;
-    if (impact->hit.entity) callRegisters(calls::kQueueHit, &impact->hit, &impact->direction);
+    if (impact->hit.entity) callRegisters(exe::fn::entity::queueHit, &impact->hit, &impact->direction);
     if (impact->cls->bursts) explode(impact);
     return surface;
 }
@@ -166,7 +159,7 @@ bool isItsTarget(Plane* plane, const Entity* hit) {
 bool hitsUnit(const Segments* way, Entity* shooter, Plane* plane, Impact& impact) {
     constexpr int kSteeringSlot = 14;                                     // ? of its steering part: true while it steers
     const u32 ignored = shooter ? callVirtual(shooter, kNotHitBy) : 0;
-    bool hit = call<bool>(calls::kSweep, call(calls::kSpatialIndex, 0), {way, ignored, &impact.hit});
+    bool hit = call<bool>(exe::fn::hit::meetsObject, call(exe::fn::hit::space, 0), {way, ignored, &impact.hit});
     if (!plane) return hit;
     const Entity* entity = impact.hit.entity.get();
     if (plane->squadron && hit && entity) return !isOwnGroup(plane, entity, impact.cls.get()) & !isItsTarget(plane, entity);
@@ -176,7 +169,7 @@ bool hitsUnit(const Segments* way, Entity* shooter, Plane* plane, Impact& impact
 struct WaterCrossing { Vec3 place; u8 found, unknown0D[3]; };
 WaterCrossing crossingOf(const Segments* way, bool comesOut) {
     WaterCrossing room;
-    return *callRegisters<const WaterCrossing*>(comesOut ? calls::kWaterExit : calls::kWaterEntry, &room, way);
+    return *callRegisters<const WaterCrossing*>(comesOut ? exe::fn::hit::meetSeaFloor : exe::fn::hit::meetSea, &room, way);
 }
 struct HitNews { s32 kind; Ref<Entity> shot; u32 unknown08; };
 
@@ -191,7 +184,7 @@ s32 traceStep(bool damages, u32 ends, const Segments* way, Flight* flight, Entit
     impact.shooter.address = addressOf(shooter);
     impact.cls.address = addressOf(cls);
     impact.direction = path * (1.0f / std::sqrt(dot(path, path)));
-    call(calls::kSetShotOfHit, &impact.hit, {shot});
+    call(exe::fn::hit::setShot, &impact.hit, {shot});
 
     const WaterCrossing water = crossingOf(way, flight->swims() && !cls->burst.staysInWater);
     hitSoldiers(way, 0.0f);
@@ -207,14 +200,14 @@ s32 traceStep(bool damages, u32 ends, const Segments* way, Flight* flight, Entit
         }
         result = finish(flight, damages, ending, &impact, kUnitHit, along);
     } else if (water.found) {
-        if (plane && (plane->isDying || plane->isDead)) call(calls::kCrashEffect, plane);
+        if (plane && (plane->isDying || plane->isDead)) call(exe::fn::hit::planeHitsWater, plane);
         if (!flight->swims() && callVirtual<bool>(flight, Flight::kEndsAtWater)) {
             impact.hit.place = water.place;
             if (plane) result = hostDecides ? kNothing : kWater;
             else if (!hostDecides) result = finish(flight, damages, ending, &impact, kWater, along);
         } else callVirtual(flight, flight->swims() ? Flight::kComesOut : Flight::kDivesIn, {1});
     }
-    call(calls::kEndHit, &impact.hit);
+    call(exe::fn::hit::letGo, &impact.hit);
     return result;
 }
 

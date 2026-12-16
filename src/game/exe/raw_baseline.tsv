@@ -457,11 +457,10 @@
 13	src/x64/clean/own/menu/widgets/widget_parts.h
 20	src/x64/clean/own/menu/widgets/widget_update.cpp
 17	src/x64/clean/own/mission/files.cpp
-258	src/x64/clean/own/mission/game_calls.h
 2	src/x64/clean/own/mission/profile_archive.cpp
 5	src/x64/clean/own/mission/settings_load.cpp
 2	src/x64/clean/own/mission/warnings.cpp
-14	src/x64/clean/own/motion.cpp
+10	src/x64/clean/own/motion.cpp
 1	src/x64/clean/own/net/offline_stub.cpp
 31	src/x64/clean/own/no_online.cpp
 548	src/x64/clean/own/no_online_block.inc
@@ -547,4 +546,3 @@
 4	src/x64/clean/own/units/failures.cpp
 109	src/x64/clean/own/units/unit_calls.h
 7	src/x64/clean/own/weapons/module_keep.inc
-28	src/x64/clean/own/weapons/parts/weapon_groups.cpp

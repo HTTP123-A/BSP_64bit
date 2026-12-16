@@ -2,6 +2,7 @@
 #include "mission_game.h"
 #include "own/shared/k3_direct.h"   // K3: direct C++ -> C++ calls (k3/k3gen.py)
 
+namespace mission { namespace exe = ::game::exe; }   // names of src/game/exe/exe.tsv
 namespace mission {
 namespace {
 enum State : s32 { kReloading = 10, kInMission = 13, kAfterMission = 15, kLeaving = 16 };                                        // ? names
@@ -15,7 +16,7 @@ struct StateQueue {                                                       // sta
         const u32 place = first + count - 1;
         return blocks.get()[place / 4 % blockCount].get()[place % 4];
     }
-    void add(s32 state) { call(calls::kAddState, this, {&state}); }
+    void add(s32 state) { call(exe::fn::mission::addState, this, {&state}); }
 };
 struct Lobby {                                                            // how a mission with several players is set up
     struct Seat { s32 unknown00, side; u8 unknown08[0x118]; };
@@ -78,21 +79,21 @@ Flow& flow() { return *reinterpret_cast<Flow*>(&theGame()); }
 
 void* object(u32 pointer) { return game::global<Ref<void>>(pointer).get(); }
 template <class T> T& field(void* of, u32 at) { return *reinterpret_cast<T*>(static_cast<u8*>(of) + at); }
-bool hasHud() { return game::global<u32>(calls::kHud) != 0; }
+bool hasHud() { return game::global<u32>(exe::var::view) != 0; }
 void* hudPart(u32 at) { return field<Ref<void>>(&hud(), at).get(); }
 enum HudPart : u32 { kTutorial = 0xA8, kPauseMenu = 0xD8, kMap = 0xE8 };                                                         // ? the last one
-void* input() { return call<void*>(calls::kInput, 0); }
-void pauseDialogs(bool paused) { call(calls::kPauseDialogs, object(calls::kDialogs), {paused}); }
+void* input() { return call<void*>(exe::fn::input::get, 0); }
+void pauseDialogs(bool paused) { call(exe::fn::mission::pauseDialogs, object(exe::var::mission::dialogs), {paused}); }
 void pauseSounds(const char* kind, bool paused) {
-    void* sounds = object(calls::kSounds);
+    void* sounds = object(exe::var::mission::sounds);
     const OwnedString name(kind);
-    call(calls::kPauseSoundClass, sounds, {call(calls::kFindSoundClass, sounds, {&name}), paused});
+    call(exe::fn::mission::pauseSoundClass, sounds, {call(exe::fn::mission::findSoundClass, sounds, {&name}), paused});
 }
 
 // ---- pause
 void Flow::setPaused(bool paused, bool isSilent, bool stopsDialogs) {
     if (paused && !isAlone() && !mayPauseOnline && hasHud() && !isStarting) return;
-    auto* prompt = call<u8*>(calls::kPromptScreen, 0);
+    auto* prompt = call<u8*>(exe::fn::mission::promptScreen, 0);
     if (prompt[0x25C]) {                                                  // a question is open: the pause comes or goes with it
         prompt[0x261] = paused;
         return;
@@ -104,7 +105,7 @@ void Flow::setPaused(bool paused, bool isSilent, bool stopsDialogs) {
         pauseSounds("InGameGUI", paused);
         pauseSounds("Warnings", isQuiet);
         pauseSounds("Sonar", isQuiet);
-        game::callRegisters(calls::kAllowVibration, paused ? 0 : game::global<u8>(calls::kNoVibration) == 0, 0);
+        game::callRegisters(exe::fn::input::setPadShaking, paused ? 0 : game::global<u8>(exe::var::settings::padShaking) == 0, 0);
         if (paused) {
             if (stopsDialogs) pauseDialogs(true);
             unknown21F0 = 0;
@@ -115,22 +116,22 @@ void Flow::setPaused(bool paused, bool isSilent, bool stopsDialogs) {
 void pauseForWindow(u32 isAway) {                                         // the window of the game lost or got the focus
     const bool paused = (isAway & 0xFF) != 0;
     Flow& game = flow();
-    game::global<u8>(calls::kWindowIsAway) = paused;
-    u8& didPause = game::global<u8>(calls::kPausedForWindow);
+    game::global<u8>(exe::var::mission::windowIsAway) = paused;
+    u8& didPause = game::global<u8>(exe::var::mission::pausedForWindow);
     if (game.state != kInMission || (!game.isAlone() && !game.mayPauseOnline)) return;
     if (paused) {
         if (game.isPaused) return;
         didPause = 1;
         game.setPaused(true, false, false);
-        call(calls::kOpenPauseMenu, hudPart(kPauseMenu));
+        call(exe::fn::mission::openPauseMenu, hudPart(kPauseMenu));
         pauseDialogs(true);
         return;
     }
     if (didPause) {
         game.setPaused(false, false, false);
-        call(calls::kClosePauseMenu, hudPart(kPauseMenu));
+        call(exe::fn::mission::closePauseMenu, hudPart(kPauseMenu));
         pauseDialogs(false);
-        call(calls::kUpdateInput, input(), {0.0f});                       // forget the keys that were pressed elsewhere
+        call(exe::fn::input::update, input(), {0.0f});                       // forget the keys that were pressed elsewhere
     }
     didPause = 0;
 }
@@ -138,16 +139,16 @@ void Flow::setMenuOpen(u32 isOpenNow) {                                   // the
     const bool isOpen = (isOpenNow & 0xFF) != 0;
     if (isMenuOpen == static_cast<u8>(isOpenNow)) return;
     isMenuOpen = static_cast<u8>(isOpenNow);
-    if (isOpen && hasTutorial) call(calls::kNextTutorialStep, hudPart(kTutorial));
+    if (isOpen && hasTutorial) call(exe::fn::mission::nextTutorialStep, hudPart(kTutorial));
     if (!isAlone() && !isOpen && hasHud() && hudPart(kMap) && field<u8>(hudPart(kMap), 4)) {
         field<s32>(input(), 0x20) = 1;
-        call(calls::kRefreshInput, input());
+        call(exe::fn::mission::refreshInput, input());
     }
     static constexpr s32 kPanels[] = {13, 14, 15, 40, 60, 61, 83, 85, 87, 88, 89, 92, 93, 25, 94, 12};                           // parts of the HUD that go away
     Vector<s32> panels;
     panels.construct();
     for (const s32 panel : kPanels) panels.append(panel);
-    call(calls::kHidePanels, this, {&panels, isOpenNow});
+    call(exe::fn::mission::hidePanels, this, {&panels, isOpenNow});
     panels.destroy();
 }
 
@@ -161,15 +162,15 @@ void Flow::setMode(s32 to, bool isForced) {
 }
 void Flow::enterMission() {
     unknown21F0 = 0;
-    call(calls::kReleaseDynamics, dynamics.get());
+    call(exe::fn::mission::releaseDynamics, dynamics.get());
     unknown1EE1 = unknown1EE2 = unknown1EE4 = unknown1EE5 = 0;
     hasOthers = !isAlone();
     if (isAlone() && game().hasLocalPlayer()) field<u16>(game().players[game().localPlayer].get(), 0x10) = 1;
-    call(calls::kSetLoudness, object(calls::kSounds), {game::global<float>(calls::kLoudness)});
+    call(exe::fn::mission::setLoudness, object(exe::var::mission::sounds), {game::global<float>(exe::var::mission::loudness)});
     state = kInMission;
-    call(calls::kShowMissionHud, this, {0});
+    call(exe::fn::mission::showMissionHud, this, {0});
     if (!isAlone()) {
-        call(calls::kCheckPlayers, this);
+        call(exe::fn::mission::checkPlayers, this);
         if (state != kInMission) return;                                  // nobody else is there
     }
     setPaused(false, false, true);
@@ -180,18 +181,18 @@ void Flow::endMission() {
     if (next.count != 0 || !result) return;
     constexpr int kStepSlot = 3;
     for (int i = 0; i < 3; ++i) {                                         // what was decided in the last moment still happens
-        if (i > 0) call(calls::kApplyActivations, world.get());
+        if (i > 0) call(exe::fn::mission::applyActivations, world.get());
         callVirtual(world.get(), kStepSlot, {0.0f});
     }
-    call(calls::kListLocalUnits, this);
-    call(calls::kPlayFilm, object(calls::kFilms), {&result->film, 0, result->volume, 0});
-    call(calls::kWhenFilmEnds, object(calls::kFilms), {calls::kFilmEnded});
+    call(exe::fn::mission::listLocalUnits, this);
+    call(exe::fn::mission::playFilm, object(exe::var::moviePlayer), {&result->film, 0, result->volume, 0});
+    call(exe::fn::mission::whenFilmEnds, object(exe::var::moviePlayer), {exe::fn::mission::filmEnded});
     if (result->endsMission) {
         next.add(kAfterMission);
         stateIsForced = 1;
     }
-    call(calls::kChangeSounds, this, {1});
-    call(calls::kReleaseResult, &result);
+    call(exe::fn::mission::changeSounds, this, {1});
+    call(exe::fn::mission::releaseResult, &result);
 }
 s32 Flow::campaign() const {                                              // by the folder of the mission file
     enum { kNone, kJapan, kUsa, kTraining, kMultiplayer };
@@ -205,30 +206,30 @@ s32 Flow::campaign() const {                                              // by 
 void requestState(Flow* game, s32 state) { game->next.add(state); }
 void restart(Flow* game) {
     game->next.add(kReloading);
-    call(calls::kReloadMission, game->session);
+    call(exe::fn::mission::reloadMission, game->session);
 }
 void backToTitle(Flow* game) {
-    call(calls::kCloseMenus, game);
-    call(calls::kLeaveSession, game);
+    call(exe::fn::mission::closeMenus, game);
+    call(exe::fn::mission::leaveSession, game);
     game->unknown2180 = 0;
-    call(calls::kShowTitle, game);
+    call(exe::fn::mission::showTitle, game);
 }
 void forgetStates(Flow* game) { if (game->next.count != 0) game->next.first = game->next.count = 0; }
 void setMission(Flow* game, const String* name) { game->game().mission.assign(name->view()); }
 
 // ---- units and camera
-void forgetLocalUnits(Flow* game) { for (auto& list : game->unitLists) call(calls::kClearUnitLinks, &list); }
+void forgetLocalUnits(Flow* game) { for (auto& list : game->unitLists) call(exe::fn::mission::clearUnitLinks, &list); }
 void controlUnit(Unit* unit) {                                            // what the local player steers; it is also where he hears from
     constexpr int kSoundSlot = 6;
-    game::global<Ref<Unit>>(calls::kControlledUnit).address = addressOf(unit);
+    game::global<Ref<Unit>>(exe::var::playerObject).address = addressOf(unit);
     const Unit* ears = !unit ? nullptr : unit->isA(kScoredUnit) ? unit : unit->isA(kSquadron) ? reinterpret_cast<Squadron*>(unit)->planes[0].get() : nullptr;
     const u32 place = ears && (ears->isA(kKind0F) || ears->isA(kSquadron)) ? callVirtual(ears, kSoundSlot) : 0;
-    game::global<u32>(calls::kListener) = place;
-    call(calls::kSetListener, object(calls::kRenderResources), {place});
+    game::global<u32>(exe::var::shipUnit::controlledUnit) = place;
+    call(exe::fn::mission::setListener, object(exe::var::ship::updateSubmarine), {place});
 }
 void* createUnit(Flow* game, u32 a, u32 b, u32 c, float d) {
-    void* unit = call<void*>(calls::kCreateUnit, object(calls::kUnitStock), {a, b, c, d});
-    if (!game->isAlone()) call(calls::kShareUnits, game, {0});
+    void* unit = call<void*>(exe::fn::mission::createUnit, object(exe::var::mission::unitStock), {a, b, c, d});
+    if (!game->isAlone()) call(exe::fn::mission::shareUnits, game, {0});
     return unit;
 }
 void Flow::setView(float angle, s32 kind) {
@@ -241,8 +242,8 @@ void Flow::setView(float angle, s32 kind) {
         constexpr int kLetsLookSlot = 14;
         if (!callVirtual<bool>(field<Ref<void>>(hudPart(kTutorial), 0x20).get(), kLetsLookSlot)) return;
     }
-    void* settings = call<void*>(calls::kGlobalConfig, 0);
-    if (camera) call(calls::kSetCameraAngle, camera.get(), {static_cast<float>(static_cast<double>(field<float>(settings, 0xF4 + 4 * static_cast<u32>(kind))) * game::global<float>(calls::kViewFactor) * angle)});
+    void* settings = call<void*>(exe::fn::score::settings, 0);
+    if (camera) call(exe::fn::camera::setValue1C4, camera.get(), {static_cast<float>(static_cast<double>(field<float>(settings, 0xF4 + 4 * static_cast<u32>(kind))) * game::global<float>(exe::var::settings::debugCameraValue) * angle)});
 }
 void setPaused(Flow* game, u32 paused, u32 isSilent, u32 stopsDialogs) { game->setPaused(paused & 0xFF, isSilent & 0xFF, stopsDialogs & 0xFF); }
 void setMode(Flow* game, s32 mode, u32 isForced) { game->setMode(mode, isForced & 0xFF); }

@@ -6,15 +6,10 @@ namespace weapons::sight {
 using namespace weapons::racks;
 namespace calls {
 using namespace weapons::racks::calls;
-constexpr u32 kSpatialIndex = game::exe::fn::hit::space, kFirstOnLine = game::exe::fn::hit::lineThroughTree, kNearestUnitOnLine = game::exe::fn::hit::nearestUnitOnLine, kFirstInWorld = game::exe::fn::hit::firstInWorld, kEndHit = game::exe::fn::hit::letGo;
-constexpr u32 kIntercept = game::exe::fn::crew::leadTarget, kDirection = game::exe::fn::math::direction, kTurnAbout = game::exe::fn::turningGun::turnVector, kSightSettings = game::exe::fn::score::settings, kSeesPlace = game::exe::fn::hit::traceLine, kHasPoints = game::exe::fn::sight::hasPoints;
-constexpr u32 kRocketDrop = game::exe::fn::plane::rocketDrop, kDeckGunCanFire = game::exe::fn::submarine::deckGunCanFire, kTubesCanFire = game::exe::fn::submarine::tubesCanFire, kLeaderOf = game::exe::fn::entity::leaderOf;
-constexpr u32 kAllowTorpedoes = game::exe::fn::commander::allowTorpedoes, kAllowArtillery = game::exe::fn::commander::allowArtillery, kAllowAntiAir = game::exe::fn::commander::allowAntiAir, kAllowDepthCharges = game::exe::fn::commander::allowDepthCharges;
-constexpr u32 kAimErrorTable = game::exe::vtable::AimErrorTable, kAimErrors = game::exe::var::skills::aimErrors;
 }  // namespace calls
 namespace {
-u32 worldOfGame() { return global<u32>(global<u32>(calls::kGame) + 0x19CC); }
-float randomBetween(float low, float high) { return callFloat(calls::kRandomBetween, 1, {low, high}); }
+u32 worldOfGame() { return global<u32>(global<u32>(exe::var::theGame) + 0x19CC); }
+float randomBetween(float low, float high) { return callFloat(exe::fn::random::between, 1, {low, high}); }
 struct SightSettings {                                                    // a function gives their place
     u8 unknown00[0x88];
     float leadSeconds, rememberLine, eyeHeight;
@@ -24,13 +19,13 @@ struct SightSettings {                                                    // a f
     float rememberSeen, rememberHidden;
 };
 FIELD_AT(SightSettings, rememberHidden, 0xA4);
-const SightSettings& settings() { return *call<const SightSettings*>(calls::kSightSettings, 0); }
+const SightSettings& settings() { return *call<const SightSettings*>(exe::fn::score::settings, 0); }
 struct Hit {                                                              // what a line met first
     Ref<Entity> entity;
     u32 unknown04;
     Vec3 place;
     u8 unknown14[0x54 - 0x14] = {};
-    ~Hit() { call(calls::kEndHit, this); }
+    ~Hit() { call(exe::fn::hit::letGo, this); }
 };
 
 // ---- where the player's gun or a rocket would hit
@@ -38,11 +33,11 @@ Vec3* rocketImpact(const Plane* plane, Vec3* out) {                       // str
     constexpr float kFar = 10000.0f;
     Entity* entity = const_cast<Plane*>(plane);
     Vec3 from = positionOf(entity);
-    from.y -= callFloat(calls::kRocketDrop, plane);
+    from.y -= callFloat(exe::fn::plane::rocketDrop, plane);
     *out = from + worldOf(entity).forward * kFar;
     Hit hit{};
-    constexpr u32 kGroundAndShips = 0x44;                                 // ?
-    if (call<bool>(calls::kFirstInWorld, worldOfGame(), {kGroundAndShips, &from, out, &hit, 0})) *out = hit.place;
+    constexpr u32 kGroundAndShips = 68;                                 // ?
+    if (call<bool>(exe::fn::hit::firstInWorld, worldOfGame(), {kGroundAndShips, &from, out, &hit, 0})) *out = hit.place;
     if (from.y > 0.0f && out->y < 0.0f) {                                 // the sea is in between
         const float share = from.y / (from.y - out->y);
         *out = {from.x + (out->x - from.x) * share, 0.0f, from.z + (out->z - from.z) * share};
@@ -52,23 +47,23 @@ Vec3* rocketImpact(const Plane* plane, Vec3* out) {                       // str
 // Looking from `eye`: at a target the lead is worked out; else it is the first thing on the line, or the end of the gun's range on that line.
 void aimPoint(Unit* unit, Gun* gun, const Vec3& eye, float pitch, float yaw, Entity* target, Vec3* out) {
     const Shot* shot = gun->ammunition->shot.get();
-    const Vec3& nowhere = global<Vec3>(calls::kNowhere);
+    const Vec3& nowhere = global<Vec3>(exe::var::nowhere);
     *out = nowhere;
     if (target) {
         const Vec3 muzzle = positionOf(gun);
         Vec3 room;
         float seconds;
         const Vec3* velocity = unit->aaLeadsTarget ? callVirtual<const Vec3*>(unit, 13, {&room}) : &nowhere;
-        callRegisters(calls::kIntercept, &muzzle, target, {shot->speed, velocity, out, &seconds});
+        callRegisters(exe::fn::crew::leadTarget, &muzzle, target, {shot->speed, velocity, out, &seconds});
         return;
     }
     constexpr float kFar = 1000.0f, kLeastShare = 1.0f / 9.0f;
     Vec3 direction;
-    callRegisters(calls::kDirection, &direction, 0, {yaw, pitch});
+    callRegisters(exe::fn::math::direction, &direction, 0, {yaw, pitch});
     if (eye.x != 0.0f || eye.z != 0.0f) {
         const Vec3 end = eye + direction * kFar;
         Hit hit{};
-        if (call<bool>(calls::kFirstOnLine, call(calls::kSpatialIndex, 0), {&eye, &end, callVirtual(unit, 8), &hit, 0}) && hit.place.y > 0.0f) { *out = hit.place; return; }
+        if (call<bool>(exe::fn::hit::lineThroughTree, call(exe::fn::hit::space, 0), {&eye, &end, callVirtual(unit, 8), &hit, 0}) && hit.place.y > 0.0f) { *out = hit.place; return; }
     }
     const Vec3 muzzle = positionOf(gun);
     const Vec3 foot = eye + direction * dot(muzzle - eye, direction), gap = foot - muzzle;                                           // of the line, nearest to the gun
@@ -82,13 +77,13 @@ struct LinePredicate { u32 table; Hit hit; u32 ownGroup; };
 bool isBlocked(LinePredicate* p, const Vec3* muzzle, Entity* shooter, Entity* target, float) {
     if (!target) return false;
     constexpr float kAbove = 5.0f;
-    constexpr s32 kUnits = 5, kGround = 0x44;                             // ?
-    const u32 index = call(calls::kSpatialIndex, 0);
+    constexpr s32 kUnits = 5, kGround = 68;                             // ?
+    const u32 index = call(exe::fn::hit::space, 0);
     Vec3 to = positionOf(target), from = *muzzle;
     to.y = std::max(to.y + kAbove, kAbove);
     from.y += kAbove;
-    if (call<bool>(calls::kFirstOnLine, index, {muzzle, &to, 0, &p->hit, kGround})) return true;
-    if (!call<bool>(calls::kNearestUnitOnLine, index, {&from, &to, callVirtual(shooter, 44), callVirtual(target, 44), &p->hit, kUnits})) return false;
+    if (call<bool>(exe::fn::hit::lineThroughTree, index, {muzzle, &to, 0, &p->hit, kGround})) return true;
+    if (!call<bool>(exe::fn::hit::nearestUnitOnLine, index, {&from, &to, callVirtual(shooter, 44), callVirtual(target, 44), &p->hit, kUnits})) return false;
     const auto partyOf = [](const Entity* e) { return global<u32>(addressOf(e) + 0x54); };
     const Entity* inTheWay = p->hit.entity.get();
     return inTheWay && partyOf(inTheWay) == partyOf(shooter);
@@ -127,10 +122,10 @@ float heightOf(const Entity* target) {                                    // of 
     const UnitClass* cls = target->isKindOf(kUnitKind) ? static_cast<const Unit*>(target)->cls.get() : nullptr;
     if (!cls) return s.eyeHeight;
     const auto* model = global<Ref<const MastModel>>(addressOf(cls) + 0x50).get();
-    if (model && call<bool>(calls::kHasPoints, model)) return model->high + std::max((model->high - model->low) * s.mastShare, s.eyeHeight);
+    if (model && call<bool>(exe::fn::sight::hasPoints, model)) return model->high + std::max((model->high - model->low) * s.mastShare, s.eyeHeight);
     return global<float>(addressOf(cls) + 0xA8) + s.eyeHeight;
 }
-bool seesPlace(void* lookout, Vec3 place) { return call<bool>(calls::kSeesPlace, lookout, {place.x, place.y, place.z}); }
+bool seesPlace(void* lookout, Vec3 place) { return call<bool>(exe::fn::hit::traceLine, lookout, {place.x, place.y, place.z}); }
 bool sees(Lookout* lookout, Entity* target) {
     if (const Seen* seen = findSeen(lookout->memory, target)) return seen->isFree;
     Vec3 place = positionOf(target);
@@ -163,16 +158,16 @@ struct AimError {
 };
 FIELD_AT(AimError, targetBefore, 0x20); FIELD_AT(AimError, targetAhead, 0x60); FIELD_AT(AimError, offset, 0x74); FIELD_AT(AimError, isRanged, 0x88);
 AimError* beginAim(AimError* e, Entity* shooter, Entity* target) {
-    e->table = calls::kAimErrorTable;
+    e->table = exe::vtable::AimErrorTable;
     e->unknown04[0] = e->unknown04[1] = e->unknown04[2] = 0;
     e->unknown10 = 0;
     setRef(e->shooter, shooter);
     setRef(e->target, target);
     e->skill = global<s32>(addressOf(shooter) + 0x390);
-    callRegisters(calls::kWatch, target, e);
-    e->since80 = e->since = global<float>(calls::kSeconds);
+    callRegisters(exe::fn::entity::watch, target, e);
+    e->since80 = e->since = global<float>(exe::var::gameTime);
 
-    const ErrorOfSkill& error = global<ErrorOfSkill>(global<u32>(calls::kAimErrors) + static_cast<u32>(e->skill) * sizeof(ErrorOfSkill));
+    const ErrorOfSkill& error = global<ErrorOfSkill>(global<u32>(exe::var::skills::aimErrors) + static_cast<u32>(e->skill) * sizeof(ErrorOfSkill));
     const Vec3 place = positionOf(target);
     const float most = std::min(lengthOf(positionOf(shooter) - place) * error.perMetre, error.most);
     e->distance = randomBetween(most * error.spread, most);
@@ -209,7 +204,7 @@ struct Commander { u8 unknown00[0x3C]; u8 fireIsFree, isStill, unknown3E[0x220 -
 FIELD_AT(Commander, depthCharges, 0x223);
 struct Bridge { Ref<Crews> crews; Ref<Commander> commander; s32 untilAll; u8 fireIsFree, torpedoes, artillery, antiAir, depthCharges; };
 void passPermissions(Bridge* b, bool all) {
-    constexpr s32 kPlaneKind = 0xF, kEveryTenth = 10;
+    constexpr s32 kPlaneKind = 15, kEveryTenth = 10;
     Crews* crews = b->crews.get();
     const Commander* commander = b->commander.get();
     crews->isStill = commander->isStill;
@@ -224,14 +219,14 @@ void passPermissions(Bridge* b, bool all) {
         before = now;
         call(allow, crews, {now});
     };
-    pass(all, commander->torpedoes, b->torpedoes, calls::kAllowTorpedoes);
-    pass(all, commander->artillery, b->artillery, calls::kAllowArtillery);
-    pass(all, commander->antiAir, b->antiAir, calls::kAllowAntiAir);
-    pass(false, commander->depthCharges, b->depthCharges, calls::kAllowDepthCharges);
+    pass(all, commander->torpedoes, b->torpedoes, exe::fn::commander::allowTorpedoes);
+    pass(all, commander->artillery, b->artillery, exe::fn::commander::allowArtillery);
+    pass(all, commander->antiAir, b->antiAir, exe::fn::commander::allowAntiAir);
+    pass(false, commander->depthCharges, b->depthCharges, exe::fn::commander::allowDepthCharges);
 }
 bool submarineMayFire(const Crews* crews, s32 category) {                 // by its depth
-    if (category == kTorpedoTube) return call<bool>(calls::kTubesCanFire, crews->unit.get());
-    return category >= kMachineGun && category <= kDualPurpose && call<bool>(calls::kDeckGunCanFire, crews->unit.get());
+    if (category == kTorpedoTube) return call<bool>(exe::fn::submarine::tubesCanFire, crews->unit.get());
+    return category >= kMachineGun && category <= kDualPurpose && call<bool>(exe::fn::submarine::deckGunCanFire, crews->unit.get());
 }
 void* orderedTarget(const Crews* crews) {                                 // of the unit, else of the ship that leads its formation
     constexpr s32 kShipKind = 6;
@@ -239,7 +234,7 @@ void* orderedTarget(const Crews* crews) {                                 // of 
     if (!unit) return nullptr;
     if (void* target = callVirtual<void*>(unit, 11)) return target;
     const u32 formation = global<u32>(addressOf(unit) + 0x34);
-    const auto* leader = formation ? call<const Entity*>(calls::kLeaderOf, formation) : nullptr;
+    const auto* leader = formation ? call<const Entity*>(exe::fn::entity::leaderOf, formation) : nullptr;
     if (!leader || !leader->isKindOf(kShipKind)) return nullptr;
     return callVirtual<void*>(global<Ref<void>>(addressOf(leader) + 0x738).get(), 11);
 }

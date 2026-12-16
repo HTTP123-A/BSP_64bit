@@ -26,7 +26,7 @@ u32 readNumber(void* file) {
 }
 Vec3 readVector(void* file) {
     Vec3 v;
-    for (float* f : {&v.x, &v.y, &v.z}) call(kReadFloat, file, {f});
+    for (float* f : {&v.x, &v.y, &v.z}) call(exe::fn::physics::readFloat, file, {f});
     return v;
 }
 template <class T> T* blockFor(u32 count) { return static_cast<T*>(allocate(std::max(count * static_cast<u32>(sizeof(T)), 1u))); }

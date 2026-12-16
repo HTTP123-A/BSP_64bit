@@ -61,7 +61,7 @@ template <class Make> void onScripts(const char* name, u32 function, int rounds,
         newState(world);
         void* const entities[] = {entity(7), entity(0x2001)};
         for (int i = 0; i < 2; ++i) {                                     // two registries: numbers below 100 and from 2000h
-            u32* ids = &game::global<u32>(i ? calls::kOtherEntityIds : calls::kEntityIds);
+            u32* ids = &game::global<u32>(i ? ::game::exe::var::mission::otherEntityIds : ::game::exe::var::mission::entityIds);
             u32* entries = fresh<u32>(400);
             ids[1] = i ? 0x2000 : 0; ids[2] = i ? 0x2064 : 100; ids[0x13] = addressOf(entries);
             entries[(i ? 1 : 7) * 4 + 3] = addressOf(entities[i]);

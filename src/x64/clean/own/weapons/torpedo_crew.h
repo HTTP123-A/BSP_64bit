@@ -79,7 +79,7 @@ inline bool isTooDeepToFire(Submarine* own) { return own != nullptr && positionO
 inline void launchAlong(TorpedoCrew* crew, float heading) {
     Gun* const gun = crew->tube;
     Unit* const ship = static_cast<Unit*>(static_cast<Entity*>(gun->parent));
-    void* const room = newMemory(0x24);
+    void* const room = newMemory(36);
     giveOrder(gun, room != nullptr ? torpedoOrder(room, heading, torpedoDepthFor(gun), ship) : nullptr);
     launch(gun);
     nextTorpedoSpread(ship);

@@ -58,6 +58,8 @@ def main():
     os.makedirs(P + '/bin/clean', exist_ok=True); open(P + '/bin/clean/replace.ini', 'w', encoding='utf-8', newline='\r\n' if b'\r\n' in open(opt('--ini'), 'rb').read() else '\n').write(ini_text(opt('--ini')))   # line ends kept (make_package.py copies the file)
     put(REPO + '/config/game/bsp_ultra.ini', 'bin/bsp_ultra.ini')         # 16/12: the settings of this source tree; boot.exe reads them when neither user\ nor the game folder has a bsp_ultra.ini
     shutil.copytree(SET['shaders'], P + '/bin/renderer/analysis')
+    for f in sorted(glob.glob(REPO + '/src/x64/renderer/shaders/*/*.hlsl')):   # our shaders over the stock ones (ship_gloss, 16/12); a fresh time, so the host's cso cache compiles them again
+        d = P + '/bin/renderer/analysis/shaders_sm5/' + os.path.basename(f); assert os.path.exists(d), d; shutil.copyfile(f, d); os.utime(d)
     put(FZ + '/bink64.dll', 'bin/imports/films/bink64/bink64.dll')      # built by player.py films (bink64.dll is not in git)
     for n in ('COPYING.LGPLv2.1', 'README.txt'): put(X + '/imports/films/bink64/' + n, 'bin/imports/films/bink64/' + n)
     with zipfile.ZipFile(P + '/bin/imports/films/bink64/source.zip', 'w', zipfile.ZIP_DEFLATED) as z:   # LGPL: the source goes with the library

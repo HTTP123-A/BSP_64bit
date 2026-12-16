@@ -4,7 +4,7 @@
 namespace ships {
 namespace {
 constexpr s32 kHullPiece = 13;                                               // ? a part that can break off
-constexpr Kind kDepthCharge{0x2C};
+constexpr Kind kDepthCharge{44};
 constexpr float kBreaksFrom = 100.0f, kRollsFrom = 500.0f;                   // mass of the ship
 template <class M> void sendMade(const Unit* unit, const M* message) { send(unit, *reinterpret_cast<const Message*>(message), kToAll); }
 
@@ -13,7 +13,7 @@ void hitPiece(Ship* ship, const Hit* hit, s32 section, float damage) {
     Vec3 push{};
     if (hit->shooter) {
         Vec3 room;
-        push = *vcall<const Vec3*, 0x34>(hit->shooter.get(), &room);         // it goes the way of the shell
+        push = *vcall<const Vec3*, exe::slot::entity::velocityOf>(hit->shooter.get(), &room);         // it goes the way of the shell
     }
     thiscall<void, ::game::exe::fn::ship::hitPiece>(ship->body.get(), section, &push, damage);
 }
@@ -39,7 +39,7 @@ void rollFromTorpedo(Ship* ship, const Hit* hit) {                           // 
     if (!hit->shooter->is(Kind::Torpedo) || ship->shipClass->mass <= kRollsFrom || isGuest()) return;
     const float damage = thiscall<float, ::game::exe::fn::ship::rollFromTorpedo>(hit, 0.0f);
     Vec3 room;
-    const Vec3 way = *vcall<const Vec3*, 0x34>(hit->shooter.get(), &room);
+    const Vec3 way = *vcall<const Vec3*, exe::slot::entity::velocityOf>(hit->shooter.get(), &room);
     const float length = std::sqrt(dot(way, way));
     const Vec3 forward = *reinterpret_cast<const Vec3*>(thiscall<const u8*, ::game::exe::fn::object::fieldAt8Accessor>(bodyOf(ship)->physics.get()) + 0x18);
     const float cross = forward.z * (way.x / length) - forward.x * (way.z / length);
@@ -54,21 +54,21 @@ void burnOrLeak(Ship* ship, Hit* hit, const void* ammunition, float damage) {
         u32 message[16];
         sendMade(ship, thiscall<const u32*, ::game::exe::fn::unitMessage::setFireOrWaterDamageConstruct>(message, which, value, 1));
     };
-    hit->valueB = vcall<float, 0x10>(ammunition);
+    hit->valueB = vcall<float, exe::slot::ammunition::valueB>(ammunition);
     tell(kB, hit->valueB);
-    const float chance = damage > 0.0f ? vcall<float, 0x18>(ammunition) : 0.0f;
+    const float chance = damage > 0.0f ? vcall<float, exe::slot::ammunition::failureChance>(ammunition) : 0.0f;
     if (chance <= randomBetween(0.0f, 1.0f)) return;
-    hit->valueA = vcall<float, 0x14>(ammunition);
+    hit->valueA = vcall<float, exe::slot::ammunition::valueA>(ammunition);
     tell(kA, hit->valueA);
 }
 void hitHull(Ship* ship, Hit* hit) {
-    const float armour = hit->place.y < 0.0f ? vcall<float, 0x24>(ship->shipClass.get()) : ship->armour;                // under water another one counts
+    const float armour = hit->place.y < 0.0f ? vcall<float, exe::slot::shipClass::underwaterArmour>(ship->shipClass.get()) : ship->armour;                // under water another one counts
     const float through = thiscall<float, ::game::exe::fn::ship::rollFromTorpedo>(hit, armour);
     if (hit->part == kHullPiece) hitPiece(ship, hit, hit->section, through);
     const float damage = byDifficulty(ship, through);
     ship->sinceHit = 0.0f;
     if (hit->shooter) {
-        const void* const ammunition = vcall<const void*, 0x108>(hit->shooter.get());
+        const void* const ammunition = vcall<const void*, exe::slot::entity::origin>(hit->shooter.get());
         rollFromTorpedo(ship, hit);
         if (ammunition) burnOrLeak(ship, hit, ammunition, damage);
     }

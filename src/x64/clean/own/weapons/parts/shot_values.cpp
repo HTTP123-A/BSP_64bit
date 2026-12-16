@@ -7,16 +7,13 @@ using namespace weapons::racks;
 using game::String; using game::u16;
 namespace calls {
 using namespace weapons::racks::calls;
-constexpr u32 kShow = game::exe::fn::node::setVisibility, kSetTrigger = game::exe::fn::gun::setTrigger, kWorthAShot = game::exe::fn::gun::worthAShot, kIsLocalRole = game::exe::fn::unit::isLocalPlayersRole, kRampThroughTwo = game::exe::fn::math::rampThroughTwo, kCurrentOrder = game::exe::fn::director::currentOrder, kAppendMuzzle = game::exe::fn::effect::appendMuzzle;
-constexpr u32 kShotKindNames = game::exe::var::shotKindNames, kTargetOrders = game::exe::var::targetOrders, kTargetRanks = game::exe::var::targetRanks, kFlightWait = game::exe::fn::shot::flightWait, kRocketWait = game::exe::fn::shot::rocketWait, kTraceLine = game::exe::fn::hit::traceLine, kRoleOf = game::exe::fn::unit::isLocalPlayersRole;
-constexpr u32 kSelectMode = game::exe::fn::gun::selectMode, kSetAngles = game::exe::fn::turningGun::setAngles, kFlakOrderTable = game::exe::vtable::FlakOrder, kFirstOnLine = game::exe::fn::hit::lineThroughTree, kSpatialIndex = game::exe::fn::hit::space, kTurnVector = game::exe::fn::turningGun::turnVector;
 }  // namespace calls
 namespace {
 template <class T> T& at(void* object, u32 offset) { return *reinterpret_cast<T*>(static_cast<u8*>(object) + offset); }
 template <class T> const T& at(const void* object, u32 offset) { return *reinterpret_cast<const T*>(static_cast<const u8*>(object) + offset); }
 
 // ---- the part of a shot that flies
-float damageRoll(const ShotClass* cls) { return callFloat(calls::kRandomBetween, 1, {cls->damageMin, cls->damageMax}); }
+float damageRoll(const ShotClass* cls) { return callFloat(exe::fn::random::between, 1, {cls->damageMin, cls->damageMax}); }
 float rollOf(const Flight* shot) { return damageRoll(shot->cls.get()); }
 float splashOf(const Flight* shot) { return shot->cls->splash; }
 float secondSplashOf(const Flight* shot) { return at<float>(shot->cls.get(), 0xC0); }                                   // ? radius and damage at its edge
@@ -48,7 +45,7 @@ void* bombStep(Bomb* bomb) { return bomb ? bomb->step : nullptr; }
 u32 isWatched(const Bomb* bomb) { return bomb->isWatched; }
 u32 chargeFlag(const Bomb* bomb) { return at<u8>(bomb, 0x148); }          // ?
 void show(const Bomb* bomb, float howMuch) {
-    if (bomb->model) call(calls::kShow, at<Ref<Node>>(bomb->model.get(), 0xC), {howMuch, 0});
+    if (bomb->model) call(exe::fn::node::setVisibility, at<Ref<Node>>(bomb->model.get(), 0xC), {howMuch, 0});
 }
 void showIfVisible(const Bomb* bomb, float) { show(bomb, bomb->isVisible ? 1.0f : 0.0f); }
 void hide(const Bomb* bomb, float) { show(bomb, 0.0f); }
@@ -66,29 +63,33 @@ void bombLeaves(Bomb* bomb, Entity* carrier, Matrix* start) {             // a f
     const bool isFastPlane = carrier->isKindOf(kPlaneKind) && callVirtualFloat(carrier, 14) > kSlow;
     Vec3 velocity = *callVirtual<const Vec3*>(carrier, 13, {&room});
     if (isFastPlane) {
-        velocity.y -= global<float>(calls::kReleaseSpeed);
+        velocity.y -= global<float>(exe::var::releaseSpeed);
         start->forward = velocity;
-        call(calls::kMakeSquare, start);
+        call(exe::fn::math::makeSquare, start);
     }
     bomb->flight.velocity = velocity;
 }
 
 // ---- classes of shots
 float torpedoReach(const ShotClass* cls) { return cls->swimSpeed * 1.5f; } // ?
-constexpr int kShotKinds = 20;
+const char* shotKindName(s32 kind) {                                      // the game's table, then ours (missile_kind.h)
+    using game::limits::kShotKindsOfGame;
+    if (kind >= kShotKindsOfGame) return weapons::missile::kOwnShotKindNames[kind - kShotKindsOfGame];
+    const Ref<const char> name = (&global<Ref<const char>>(exe::var::shotKindNames))[kind];
+    return name ? name.get() : "";
+}
 s32 shotKindNamed(String& name) {                                         // 0: no such kind
-    const Ref<const char>* names = &global<Ref<const char>>(calls::kShotKindNames);
     int kind = 0;
-    while (kind < kShotKinds && game::compareNames(name.text(), names[kind] ? names[kind].get() : "") != 0) ++kind;
+    while (kind < game::limits::kShotKindCount && game::compareNames(name.text(), shotKindName(kind)) != 0) ++kind;
     name.destroy();
-    return kind < kShotKinds ? kind : 0;
+    return kind < game::limits::kShotKindCount ? kind : 0;
 }
 
 // ---- triggers. Immediate = one shot now, also when nobody holds the trigger
 constexpr u32 kShootsNow = 0x4D4, kMustShoot = 0x4D8;
 u8& isHeld(Gun* gun) { return at<u8>(gun, 0x454); }
 void holdTrigger(Gun* gun, u32 held) {
-    call(calls::kSetTrigger, gun, {held});
+    call(exe::fn::gun::setTrigger, gun, {held});
     if (!isHeld(gun)) at<u8>(gun, kShootsNow) = 0;
 }
 void holdTriggerOfSingle(Gun* gun, u32 held) {                            // a gun that must shoot does not hear "let go"
@@ -98,13 +99,13 @@ void shootNow(Gun* gun) { at<u8>(gun, kShootsNow) = 1; }
 u32 pullTrigger(const Gun* gun) { return callVirtual(gun, 122, {1}); }
 bool isTorpedoTube(const Gun* gun) { return gun->cls->category == 5 || gun->cls->category == 6; }                       // ?
 bool isDepthChargeGun(const Gun* gun) { return gun->cls->category == 8 || gun->cls->category == 9; }
-s32 worthAShot(Gun* gun, u32 target) { return call<s32>(calls::kWorthAShot, &at<u8>(gun, 0x424), {target}); }
+s32 worthAShot(Gun* gun, u32 target) { return call<s32>(exe::fn::gun::worthAShot, &at<u8>(gun, 0x424), {target}); }
 
 // where the gun really pointed when it last fired: for the crew of the next gun
 struct RecentShot { u8 unknown00[0x78]; float values[6]; u8 isSet; };
 void recentShot(const Gun* gun, RecentShot* out) {
     constexpr float kRecent = 0.25f;
-    if (!out || !(global<float>(guns::calls::kGameTime) - at<float>(gun, 0x4A0) < kRecent)) return;
+    if (!out || !(global<float>(exe::var::clockA8) - at<float>(gun, 0x4A0) < kRecent)) return;
     std::copy_n(&at<float>(gun, 0x4A4), 6, out->values);
     out->isSet = 1;
 }
@@ -114,15 +115,15 @@ struct AimMessage { u8 unknown00[0x20]; float yaw, pitch; u32 step; u8 fires, un
 FIELD_AT(AimMessage, barrel, 0x38); FIELD_AT(AimMessage, burstSeconds, 0x3C);
 constexpr s32 kDualPurposeCategory = 6;
 struct ShellOrder { u32 table; float burstSeconds; };
-void selectSecondMode(Gun* gun, u32 quietly) { if (gun->cls->category == kDualPurposeCategory) call(calls::kSelectMode, gun, {1, quietly}); }
+void selectSecondMode(Gun* gun, u32 quietly) { if (gun->cls->category == kDualPurposeCategory) call(exe::fn::gun::selectMode, gun, {1, quietly}); }
 void applyAimMessage(Gun* gun, const AimMessage* message) {
     at<u32>(gun, 0x4D0) = message->step;
-    call(calls::kSetAngles, gun, {message->yaw, message->pitch, message->yaw, message->pitch});
-    if (message->mode == 0) call(calls::kSelectMode, gun, {0, 1});
+    call(exe::fn::turningGun::setAngles, gun, {message->yaw, message->pitch, message->yaw, message->pitch});
+    if (message->mode == 0) call(exe::fn::gun::selectMode, gun, {0, 1});
     else {
         selectSecondMode(gun, 1);
         auto* order = static_cast<ShellOrder*>(game::allocate(sizeof(ShellOrder)));
-        *order = {calls::kFlakOrderTable, message->burstSeconds};
+        *order = {exe::vtable::FlakOrder, message->burstSeconds};
         if (gun->shotOrder) callVirtual(gun->shotOrder.get(), 0, {1});
         setRef(gun->shotOrder, static_cast<void*>(order));
     }

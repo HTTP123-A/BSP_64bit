@@ -97,7 +97,7 @@ struct Scene {
             u.number = static_cast<u16>(i + 1); u.exists = r.chance(90); u.player = r.below(4); u.isPlaceFresh = r.chance(50);
             u.place = {r.number(0, 300), r.number(0, 30), r.number(0, 300)};
         }
-        auto& numbers = game::global<UnitNumbers>(calls::kEntityIds);
+        auto& numbers = game::global<UnitNumbers>(::game::exe::var::mission::entityIds);
         numbers.first = 1; numbers.end = 20;
         setRef(numbers.entries, fresh<UnitNumbers::Entry>(20));
         for (int i = 0; i < 6; ++i) numbers.entries.get()[i].unit = world.units[i];
@@ -108,9 +108,9 @@ struct Scene {
         auto* menu = fresh<PowerupMenu>();
         menu->isOpen = r.below(2);
         setRef(world.hud->powerups, menu);
-        game::global<u32>(calls::kControlledUnit) = r.chance(70) ? addressOf(world.unit(r)) : 0;
-        game::global<float>(calls::kTime) = r.number(20, 80);
-        game::global<u8>(calls::kPowerupsOn) = r.chance(90);
+        game::global<u32>(::game::exe::var::playerObject) = r.chance(70) ? addressOf(world.unit(r)) : 0;
+        game::global<float>(::game::exe::var::gameTime) = r.number(20, 80);
+        game::global<u8>(::game::exe::var::modifiersOn) = r.chance(90);
         for (auto*& k : classes) k = newClass(r);
         all = reinterpret_cast<Powerups*>(std::memset(allocate(sizeof(Powerups)), 0, sizeof(Powerups)));
         all->construct();
@@ -126,7 +126,7 @@ struct Scene {
         }
         for (int player = 0; player < 2; ++player) for (auto* k : classes) {
             Ref<PowerupClass> key; setRef(key, k);
-            auto* slot = call<PowerupSlot*>(calls::kSlotOfClass, &all->slots[player], {&key});
+            auto* slot = call<PowerupSlot*>(::game::exe::fn::mission::slotOfClass, &all->slots[player], {&key});
             setRef(slot->kind, k); slot->readyAt = r.number(0, 99); slot->worksUntil = 5; slot->isInstant = r.chance(20); slot->unknown04 = 3; slot->isAnnounced = 1;
         }
         notes().clear();
@@ -136,8 +136,8 @@ struct Scene {
 template <class Make> void onPowerups(const char* name, u32 function, Make make) { compare(name, function, 200, [=](Run& run, Random& r) { Scene s(r); return make(run, r, s); }); }
 void powerupTests() {
     resetGlobals = true;
-    standIn(calls::kFreshPlace, freshenPlace); standIn(calls::kIsFixed, isFixed); standIn(calls::kLossSlot, lossSlot); standIn(calls::kNeedUnitClass, needClass); standIn(calls::kAddToStock, addToStock); standIn(calls::kUnitClass, makeClass);
-    standIn(calls::kExpireModifier, expire); standIn(calls::kRefreshPowerupMenu, refresh); standIn(calls::kSendToAll, sendAll); standIn(calls::kMessageModifier, modifierMessage); standIn(calls::kMessageModifierEnd, messageEnd);
+    standIn(::game::exe::fn::entity::refreshWorld, freshenPlace); standIn(::game::exe::fn::mission::isFixed, isFixed); standIn(::game::exe::fn::mission::lossSlot, lossSlot); standIn(::game::exe::fn::mission::needUnitClass, needClass); standIn(::game::exe::fn::mission::addToStock, addToStock); standIn(::game::exe::fn::mission::unitClass, makeClass);
+    standIn(::game::exe::fn::mission::expireModifier, expire); standIn(::game::exe::fn::powerups::refresh, refresh); standIn(::game::exe::fn::mission::sendToAll, sendAll); standIn(::game::exe::fn::mission::messageModifier, modifierMessage); standIn(::game::exe::fn::mission::messageModifierEnd, messageEnd);
     onPowerups("PowerupClass::loadUnits", 0x8E34F0, [](Run& run, Random&, Scene& s) { run(0x8E34F0, s.classes[0]); return show(*s.classes[0]) + notes(); });
     onPowerups("acceptsUnit", 0x8E35F0, [](Run& run, Random& r, Scene& s) { run(0x8E35F0, r.chance(5) ? nullptr : s.world.unit(r), {}, s.classes[0]); return say("%u", run.result & 0xFF); });
     onPowerups("targetNow", 0x8E45D0, [](Run& run, Random&, Scene& s) { run(0x8E45D0, s.all, {s.classes[0]}); return say("%d", s.world.numberOf(x32::gp<Unit>(run.result))); });

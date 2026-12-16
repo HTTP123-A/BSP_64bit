@@ -4,11 +4,9 @@
 namespace weapons::permissions {
 namespace calls {
 using namespace weapons::calls;
-constexpr u32 kSetCursor = game::exe::fn::path::setCursor, kCurrentOrder = game::exe::fn::director::currentOrder, kMoveStep = game::exe::fn::step::move, kBuildBase = game::exe::fn::director::buildBase, kApplyBase = game::exe::fn::director::applyBase, kStateTable = game::exe::vtable::DirectorStateMessage;
-constexpr u32 kTargetOrder = game::exe::var::targetOrders, kTargetRank = game::exe::var::targetRanks;
 }  // namespace calls
 namespace {
-u32 setPathPoint(const Director* d, s32 point) { return call(calls::kSetCursor, d->paths[0]->cursor, {point}); }
+u32 setPathPoint(const Director* d, s32 point) { return call(exe::fn::path::setCursor, d->paths[0]->cursor, {point}); }
 u32* pathCursorOf(UserPath* path) { return path->cursor; }
 u32 activeTarget(const Director* d) { return callVirtual(d, 6); }
 float cruiseSteerOrHeading(const Director* d) { return d->cruiseSteerOrHeading; }
@@ -19,11 +17,11 @@ void setFreedom(Director* d, s32 holdsPosition) {                         // it 
     callVirtual(d, 16, {1});
     callVirtual(d, 17, {holdsPosition == 0});
 }
-void moveStepPart(void* step, void* owner) { call(calls::kMoveStep, owner, {step}); }                                                // ?
+void moveStepPart(void* step, void* owner) { call(exe::fn::step::move, owner, {step}); }                                                // ?
 bool isNone(const void*, s32 stance) { return stance == 0; }
 struct GunBot { u8 unknown00[0x10]; u8 isRetired, isBusy; };              // ? words
 void retire(GunBot* bot) { bot->isRetired = 1; bot->isBusy = 0; }
-u32 currentOrder(const void* unit) { return call(calls::kCurrentOrder, *reinterpret_cast<const Ref<Director>*>(static_cast<const u8*>(unit) + 0x738)); }
+u32 currentOrder(const void* unit) { return call(exe::fn::director::currentOrder, *reinterpret_cast<const Ref<Director>*>(static_cast<const u8*>(unit) + 0x738)); }
 
 // what another computer gets to know about a ship's director
 struct StateMessage {
@@ -34,8 +32,8 @@ struct StateMessage {
 };
 FIELD_AT(StateMessage, artilleryEnabled, 0x40);
 StateMessage* tell(StateMessage* m, const Director* d) {
-    call(calls::kBuildBase, m, {d});
-    m->table = calls::kStateTable;
+    call(exe::fn::director::buildBase, m, {d});
+    m->table = exe::vtable::DirectorStateMessage;
     m->artilleryEnabled = d->artilleryEnabled; m->aaEnabled = d->aaEnabled; m->torpedoEnabled = d->torpedoEnabled; m->depthChargeEnabled = d->depthChargeEnabled;
     m->torpedoAvoidance = d->torpedoAvoidance; m->shipAvoidance = d->shipAvoidance; m->landAvoidance = d->landAvoidance;
     m->cruiseIsHeading = d->cruiseIsHeading;
@@ -44,15 +42,15 @@ StateMessage* tell(StateMessage* m, const Director* d) {
     return m;
 }
 void hear(const StateMessage* m, Director* d) {
-    call(calls::kApplyBase, m, {d});
+    call(exe::fn::director::applyBase, m, {d});
     d->artilleryEnabled = m->artilleryEnabled; d->aaEnabled = m->aaEnabled; d->torpedoEnabled = m->torpedoEnabled; d->depthChargeEnabled = m->depthChargeEnabled;
 }
 
 // which kind of unit each kind of gun fires at first: from lists of kinds to a rank for each kind, 0 = never
 constexpr int kGunCategories = 12, kUnitKinds = 97;
 void rankTargets() {
-    const auto& order = global<s32[kGunCategories][kUnitKinds]>(calls::kTargetOrder);
-    auto& rank = global<s32[kGunCategories][kUnitKinds]>(calls::kTargetRank);
+    const auto& order = global<s32[kGunCategories][kUnitKinds]>(exe::var::targetOrders);
+    auto& rank = global<s32[kGunCategories][kUnitKinds]>(exe::var::targetRanks);
     for (int gun = 0; gun < kGunCategories; ++gun) {
         for (s32& r : rank[gun]) r = 0;
         s32 next = 1;

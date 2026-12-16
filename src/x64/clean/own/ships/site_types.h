@@ -21,7 +21,7 @@ struct Lift {
 static_assert(sizeof(Lift) == 0x58);
 inline void carryPlane(Lift* lift) { thiscall<void, ::game::exe::fn::ship::carryPlane>(lift); }
 inline void setOnLift(Unit* plane, void* lift) { thiscall<void, ::game::exe::fn::plane::setElevatorAttachment>(plane, lift); }
-inline void setVolume(CountedObject* sound, float share) { vcall<void, 0xC>(sound, share); }       // ?
+inline void setVolume(CountedObject* sound, float share) { vcall<void, exe::slot::sound::setVolume>(sound, share); }       // ?
 inline void endWatcher(void* watcher) { thiscall<void, ::game::exe::fn::followObserverMember::destroy>(watcher); }
 
 // ---- the planes of a carrier
@@ -105,7 +105,7 @@ inline void releasePhysics(Ref<void> body) {
 }
 inline bool hasParts(const Unit* unit) { return reinterpret_cast<const u32*>(unit)[0x50 / 4] != 0; }       // ?
 inline s32 lastDamageLook(const Living* unit) { return thiscall<s32, ::game::exe::fn::ship::lastDamageLook>(unit); }
-inline void showDamageLook(Unit* unit, s32 look) { vcall<void, 0x1B4>(unit, look); }
+inline void showDamageLook(Unit* unit, s32 look) { vcall<void, exe::slot::unit::showDamageLook>(unit, look); }
 
 // ---- who is whose enemy
 enum Relation : s32 { kFriend = 0, kEnemy = 1, kNeutral = 2, kUnknown = 3 };

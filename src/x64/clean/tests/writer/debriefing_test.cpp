@@ -4,8 +4,8 @@
 namespace test {
 namespace {
 std::string showLists() {
-    const u32 at = calls::kObjectiveLists;
-    std::string s = describe(game::global<String>(calls::kLastMissionName)) + describe(game::global<String>(calls::kLastMissionTitle));
+    const u32 at = ::game::exe::var::mission::objectiveLists;
+    std::string s = describe(game::global<String>(::game::exe::var::mission::lastMissionName)) + describe(game::global<String>(::game::exe::var::mission::lastMissionTitle));
     for (u32 i = 0; i < 3; ++i) {
         s += say("\n%u:", i);
         for (const String& text : game::global<Vector<String>>(at + 0x10 * i)) s += describe(text);
@@ -40,15 +40,15 @@ std::string makeObjectives(Random& r) {
 }
 void fillLists(Random& r) {
     for (u32 i = 0; i < 3; ++i) for (int n = r.below(3); n-- > 0;) {
-        game::global<Vector<String>>(calls::kObjectiveLists + 0x10 * i).append(*newText(someName(r)));
-        call(calls::kAppendBit, calls::kObjectiveLists + 0x30 + 0x14 * i, {r.below(2)});
-        game::global<Vector<s32>>(calls::kObjectiveLists + 0x6C + 0x10 * i).append(r.below(8));
-        game::global<Vector<String>>(calls::kObjectiveLists + 0x9C + 0x10 * i).append(*newText(someName(r)));
+        game::global<Vector<String>>(::game::exe::var::mission::objectiveLists + 0x10 * i).append(*newText(someName(r)));
+        call(::game::exe::fn::mission::appendBit, ::game::exe::var::mission::objectiveLists + 0x30 + 0x14 * i, {r.below(2)});
+        game::global<Vector<s32>>(::game::exe::var::mission::objectiveLists + 0x6C + 0x10 * i).append(r.below(8));
+        game::global<Vector<String>>(::game::exe::var::mission::objectiveLists + 0x9C + 0x10 * i).append(*newText(someName(r)));
     }
 }
 void debriefings() {
     resetGlobals = true;
-    standIn(calls::kSendGameSetup, sendSetup);
+    standIn(::game::exe::fn::mission::sendGameSetup, sendSetup);
     compare("listObjectives", 0x627960, 250, [](Run& run_, Random& r) {
         World world(r);
         isOwnRun = run_.own;

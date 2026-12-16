@@ -9,8 +9,8 @@ struct Force { float damage, factor; };
 Force forceOf(const Hit* hit, float damage) {
     const Unit* const shooter = hit->shooter.get();
     if (!shooter) return {damage, 1.0f};
-    const float factor = vcall<float, 0x58>(shooter);                        // ? accuracy of the crew
-    const auto* origin = vcall<const u8*, 0x108>(shooter);
+    const float factor = vcall<float, exe::slot::entity::crewAccuracy>(shooter);                        // ? accuracy of the crew
+    const auto* origin = vcall<const u8*, exe::slot::entity::origin>(shooter);
     const auto* owner = origin ? reinterpret_cast<const Ref<void>*>(origin + 0xAC)->get() : nullptr;         // the unit that fired
     return {owner ? damage * modifier(kDamageModifier, owner) : damage, factor};
 }
@@ -44,7 +44,7 @@ bool isHeavyShell(const void*, const HitSource* source) {
 // ---- health
 struct HealthMessage : Message {
     s32 value;                                                               // 0 .. 255
-    explicit HealthMessage(s32 v) : Message(0xD2, ::game::exe::vtable::HealthMessage), value(v) {}
+    explicit HealthMessage(s32 v) : Message(210, ::game::exe::vtable::HealthMessage), value(v) {}
 };
 HealthMessage* constructHealthMessage(HealthMessage* message, s32 value) { return new (message) HealthMessage(value); }
 void setHealth(Living* unit, float value) {
