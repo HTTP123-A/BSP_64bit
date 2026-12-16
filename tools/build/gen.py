@@ -45,15 +45,21 @@ def k3_batches():
         lines[i] = '%s\tapplied\t%s' % (p[0], sha(K3 + '/' + p[0]))
         open(LIST, 'w', newline='\n').write('\n'.join(lines) + '\n')
 
+# what the generators may write (17/12, lane E2: README.md files that were merely untracked got committed as gen output): tracked files only, in these paths
+OUTPUTS = re.compile(GENERATED.pattern + r'|^src/game/exe/exe\.tsv$|^src/x64/k3/(batches|k3gen)\.txt$|^src/x64/clean/modules\.json$')
+def changed_outputs():
+    """{path: blob hash} of tracked declared outputs that differ from HEAD (never untracked files)"""
+    names = [l for l in git('diff', '--name-only', 'HEAD', '--', 'src').splitlines() if OUTPUTS.search(l)]
+    return {n: hashlib.sha1(open(ROOT + '/' + n, 'rb').read()).hexdigest() if os.path.exists(ROOT + '/' + n) else '-' for n in names}
 def steps():
-    before = set(git('status', '--porcelain', '-uall', '--', 'src').splitlines())
+    before = changed_outputs()
     print('gen 1 names', flush=True)
     run(['tools/build/name_generated.py', 'apply'] + folders())
     run(['tools/build/name_generated.py', 'dedupe'])
     print('gen 2 k3', flush=True); k3_batches()
     print('gen 3 headers', flush=True); run(['tools/build/exe_names.py'])
-    after = set(git('status', '--porcelain', '-uall', '--', 'src').splitlines())
-    changed = sorted(l[3:] for l in after - before)
+    after = changed_outputs()
+    changed = sorted(n for n, h in after.items() if before.get(n) != h)     # changed by these steps, declared outputs, tracked
     os.makedirs(ROOT + '/out', exist_ok=True); open(ROOT + '/out/gen_changed.txt', 'w').write('\n'.join(changed) + '\n')
     print('gen: %d files changed%s' % (len(changed), ''.join('\n  ' + c for c in changed[:20]) + ('\n  ...' if len(changed) > 20 else '')))
     return changed

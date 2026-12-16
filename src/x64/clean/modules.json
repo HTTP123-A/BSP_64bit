@@ -3127,6 +3127,7 @@
  "xaia2cdd0_lc5_01": {"own": "lanec_ai/xaia2cdd0_lc5_01.cpp", "inc": []},
  "xnetworka607e2_lc5_01": {"own": "lanec_shared/xnetworka607e2_lc5_01.cpp", "inc": []},
  "xshareda63b20_lc5_01": {"own": "lanec_shared/xshareda63b20_lc5_01.cpp", "inc": []},
+ "lanec_thunks": {"own": "lanec_shared/import_thunks.cpp", "inc": []},
  "xshareda65530_lc5_01": {"own": "lanec_script/xshareda65530_lc5_01.cpp", "inc": []},
  "xscripta6b640_lc5_01": {"own": "lanec_script/xscripta6b640_lc5_01.cpp", "inc": []},
  "xscripta6cf60_lc5_01": {"own": "lanec_script/xscripta6cf60_lc5_01.cpp", "inc": []},

@@ -421,7 +421,9 @@ def gen():
     r = subprocess.run([sys.executable, '-B', REPO + '/tools/build/gen.py'], cwd=REPO, capture_output=True, creationflags=HIDDEN | IDLE)
     text = (r.stdout + r.stderr).decode('mbcs', 'replace').strip(); log('gen code', r.returncode, text[-900:])
     if r.returncode: sys.exit('gen.py failed')
-    files = [l for l in open(REPO + '/out/gen_changed.txt').read().split('\n') if l]     # only the files gen.py changed
+    files = [l for l in open(REPO + '/out/gen_changed.txt').read().split('\n') if l]     # only tracked declared outputs gen.py changed (gen.py OUTPUTS)
+    tracked = set(subprocess.run(['git', 'ls-files', '--'] + files, cwd=REPO, capture_output=True, text=True).stdout.split('\n')) if files else set()
+    files = [f for f in files if f in tracked]                                         # never an untracked file
     if files:
         subprocess.run(['git', 'add', '--'] + files, cwd=REPO, check=True)
         c = subprocess.run(['git', 'commit', '-q', '-m', 'gen: tools/build/gen.py output (names, K3 batches, exe headers): %d files' % len(files), '--'] + files, cwd=REPO, capture_output=True, text=True)
